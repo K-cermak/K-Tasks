@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Node
+node_modules/
+frontend/dist/
+frontend/dev-dist/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+
+# Local data
+/data/
+backend/.data/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# The owner's local notes, plan and mockups, never committed
+/private/
+
+# Screenshots and logos, published on a CDN rather than kept in the repository
+/Images/
+
+# Playwright MCP screenshots
+.playwright-mcp/

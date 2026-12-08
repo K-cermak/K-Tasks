@@ -1,0 +1,547 @@
+# K-Tasks specification
+
+## 1. Product
+
+K-Tasks is a self-hosted app for the longer-running things in life and for overviews of them. It is the third app of a family: K-Notes holds quick notes, K-Calendar holds events in time, and K-Tasks sits between them. A user keeps **datasets**, small databases such as a to-do list, a shopping list, books read, films to see, a wishlist, recipes or a project, each with the properties the user chooses. The user then lays out **pages** of blocks that show those datasets as lists, tables, boards or galleries, filtered and sorted for that page, beside headings, text, links, images and embedded web pages. One person or a small group (family, friends) runs one instance. Each user's data is private; there is no sharing between users.
+
+The app is a web app. On phones it is used as a PWA added to the home screen, with no app store involved. It must work fully offline: everything a user can do with their data online, they can do without a connection, and the changes synchronise when the connection returns. The exceptions are things that need the server by nature: account, security and admin settings, downloading a file that is not yet on the device, subscribing a device to push notifications, and showing an embedded web page.
+
+K-Tasks is built from a copy of K-Notes 0.4.1 and keeps its architecture, sync protocol, accounts and look. Reminders (Web Push and e-mail), the mail server setting, the time zone in the profile and the newer shared interface components come from K-Calendar 0.4.1. Where this specification says "as in K-Notes" or "as in K-Calendar", that project's behaviour and code are the reference; both repositories sit next to this one (`../K-Notes`, `../K-Calendar`). (Decided by the owner on 2026-12-08, together with everything else in this first version of the specification.)
+
+### In scope
+
+- Datasets: flat databases (no nesting), created empty or from a template, with user-defined properties of the types in section 4.3. Every item has a title and a star; one property can mark items as done and one date property can be their due date (section 4.4).
+- Items with notes (rich text with lists), one level of subtasks, images and files.
+- Four layouts for showing a dataset: list (in the manner of Google Tasks), table, board and gallery, each with filters, sorts, grouping, visible properties and calculations.
+- Pages: rows of up to four columns, each column a stack of blocks, rearranged by dragging. Block kinds: dataset, heading, text, link, image, divider, web page.
+- A dataset library: every dataset can also be opened on a screen of its own.
+- Three fixed screens across all datasets: Today, Upcoming and Starred.
+- Reminders for items with a due date, by Web Push and by e-mail.
+- Search, archive, trash, multi-select with bulk actions, undo.
+- Light and dark theme; the interface in every language K-Notes ships (40).
+- Accounts as in K-Notes: first-run setup creates the admin; invites by link, optional open registration; password with optional TOTP, optional OIDC single sign-on; optional captcha; personal API tokens and a small REST API; storage quotas.
+- Offline-first sync across devices, near-instant when online.
+
+### Out of scope
+
+Do not build these, and do not add hooks or abstractions in anticipation of them:
+
+- Sharing datasets, items or pages between users; public links; collaborators.
+- Relations between datasets, rollups, formulas.
+- Repeating items. Quick add that reads dates, datasets or tags out of typed text.
+- Calendar and timeline (Gantt) layouts. Habit tracking.
+- Automation rules, webhooks.
+- Import and export of any kind (CSV, iCalendar, Google Tasks, Notion, backups); backup is copying the data directory.
+- Nested datasets, nested pages. Views across datasets other than Today, Upcoming and Starred. Blocks other than the seven in section 7.
+- Charts, number or summary blocks, embeds other than the web block.
+- Version history of items, time tracking.
+- Any AI or LLM feature.
+- PostgreSQL or any second database. Native apps, browser extensions. End-to-end encryption.
+
+### Look and feel
+
+The same visual design as K-Notes and K-Calendar (section 12, Visual design). Behaviour models: the list layout and the item checkbox follow Google Tasks; datasets, properties, view settings, tables, boards and galleries follow Notion's databases; pages follow Notion's columns; the shell, the gallery, sheets and gestures follow K-Notes. Do not use Google's or Notion's names, logos or typefaces.
+
+The name lives only in `branding.json` at the repository root (app name, short name, description, theme colour, and the background colour of the launch screen); the backend, the frontend and the web manifest read it from there. The icon is the mark from the owner's logo, kept in `frontend/public/icon.svg` as the favicon, the source of the PWA icons and the e-mail logo, and the logo in the top bar and drawer; the app shows it next to the name rather than using the wordmark. The owner supplies the artwork; until then a plain placeholder (an ink square with a check) stands in. As a picture the icon is exempt from the colour rules of section 12. The source artwork and the wordmark versions are kept outside the repository and published on a CDN for the README and the website.
+
+## 2. Architecture
+
+```
+Browser (Vue PWA)
+  UI  <->  Dexie (IndexedDB): datasets, properties, options, items, attachments,
+                pages, rows, columns, blocks, blobs, outbox, meta
+                |
+           sync engine  -- push ops / pull changes / SSE wake-up / blob transfer
+                |
+FastAPI  (/api/v1/*, and the built SPA on every other path)
+  auth, sync, blobs, admin, tokens, push, REST API for tokens
+  services/merge  (single write path)          background loop (asyncio task):
+                |                                reminders, trash purge, nightly cleanup
+        SQLite (WAL)  +  blob files          both under /data
+                                                  |              |
+                                             SMTP server    Push services
+                                             (optional)
+```
+
+Decisions and their reasons:
+
+- **Local database is the UI's source of truth**, as in K-Notes. Components read from Dexie through live queries and write through repository functions. The network is only touched by the sync engine. This is what makes offline work and keeps the UI instant.
+- **The server is the durable source of truth.** A browser may evict local data (iOS does this under storage pressure). Local data must always be rebuildable from the server; the only thing at risk is the outbox, so it is flushed as early as possible and its size is shown to the user.
+- **Views are evaluated in the browser.** Filters, sorts, grouping and calculations (section 6) run over the local data in pure functions in `frontend/src/query/`. The server never evaluates a view; it only stores view settings. This keeps every view working offline.
+- **Derived changes are computed on both sides with the same rules.** Some ops change other rows too (section 5.5: converting a property's type, deleting a property or option, moving an item to another dataset). The server applies these in the same transaction; the client applies the same rules locally so the UI is right offline. Shared test vectors in `shared/fixtures/` keep the Python and TypeScript implementations identical.
+- **SQLite only, one process.** One container, one volume, backup by copying a directory. SSE fan-out is an in-process registry, SQLite has a single writer, and the background loop must run once. Run uvicorn with exactly one worker. Do not add Redis or a broker.
+- **Sync SQLAlchemy sessions with plain `def` endpoints.** FastAPI runs them in its thread pool. Only the SSE endpoint is `async def`. Sync endpoints wake SSE listeners with `loop.call_soon_threadsafe`.
+- **SSE rather than WebSocket.** The server only needs to tell clients "something changed, pull".
+- **Field-level merge with conflict copies rather than a CRDT**, as in K-Notes. Data is personal, so real conflicts are rare.
+- **Cookie sessions rather than JWT in localStorage.**
+
+### SQLite settings
+
+Set on every connection: `journal_mode=WAL`, `foreign_keys=ON`, `busy_timeout=5000`, `synchronous=NORMAL`. Alembic migrations run automatically at startup before the app accepts requests.
+
+### API conventions
+
+Base path `/api/v1`, JSON. Errors have one consistent shape with a machine-readable code and a message. A resource that belongs to another user returns 404, not 403, so its existence is not revealed. The frontend never hand-writes API types: FastAPI publishes an OpenAPI schema, `openapi-typescript` turns it into types and `openapi-fetch` gives a typed client. CI fails if the generated file is out of date.
+
+| Area | Endpoints |
+| --- | --- |
+| Public | `GET /config`, `GET /health` |
+| Auth | `POST /auth/setup`, `/auth/login`, `/auth/login/totp`, `/auth/logout`, `/auth/register`, `/auth/invite/*`, `/auth/password-reset/*`, `GET /auth/oidc/login`, `GET /auth/oidc/callback`, `GET /auth/captcha/challenge` |
+| Account | `GET`, `PATCH` and `DELETE /me`, `/me/password`, `/me/totp/*`, `/me/sessions`, `/me/tokens`, `/me/oidc`, `/me/storage`, `/me/push-subscriptions` |
+| Sync | `POST /sync/push`, `GET /sync/pull`, `GET /sync/events` (section 5) |
+| Blobs | `HEAD`, `PUT` and `GET /blobs/{hash}` (section 9) |
+| REST API for tokens | `/datasets`, `/datasets/{id}/items`, `/items/{id}` (section 13) |
+| Admin | `/admin/users`, `/admin/invites`, `/admin/settings`, `/admin/captcha`, `/admin/status`, `/admin/test-email` |
+
+## 3. Configuration
+
+All settings are environment variables with the neutral prefix `APP_`, so a rename of the project does not break deployments. The app must start and be usable with nothing set except `APP_BASE_URL`. Validate configuration at startup and fail with a message that names the variable and the problem.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `APP_BASE_URL` | none | Public URL, such as `https://tasks.example.com`. Required. Used for links in e-mails, invite and reset links, the OIDC redirect, cookie security and the origin check |
+| `APP_DATA_DIR` | `/data` | SQLite file, blobs, generated secrets |
+| `APP_SECRET_KEY` | generated | If unset, generated on first start and kept in `APP_DATA_DIR/secret.key` |
+| `APP_PASSWORD_LOGIN_ENABLED` | `true` | `false` allows only OIDC; refused at startup unless OIDC is configured |
+| `APP_OIDC_DISCOVERY_URL`, `APP_OIDC_CLIENT_ID`, `APP_OIDC_CLIENT_SECRET` | none | OIDC is enabled when all three are set |
+| `APP_OIDC_PROVIDER_NAME` | `SSO` | Label of the sign-in button |
+| `APP_OIDC_AUTO_PROVISION` | `false` | Create accounts for people the provider knows but the app does not |
+| `APP_VAPID_PUBLIC_KEY`, `APP_VAPID_PRIVATE_KEY` | generated | Web Push keys, kept in `settings` when generated |
+| `APP_VAPID_CONTACT` | derived from the sender address or `APP_BASE_URL` | Contact sent to push services |
+| `APP_TRUSTED_PROXIES` | none | Proxies whose `X-Forwarded-*` headers are believed |
+| `APP_LOG_LEVEL` | `info` | |
+
+Instance settings that an admin changes in the administration, stored in the `settings` table (a missing key means the default):
+
+| Setting | Default | Range | Meaning |
+| --- | --- | --- | --- |
+| Delete from the trash after | `7` days | 0 to 3650 | Days before trashed items, datasets and pages are purged. `0` disables purging. Shortening it asks for confirmation |
+| Maximum image size | `10` MB | 1 to 100 | Largest image upload. The reverse proxy's body size limit must allow it |
+| Maximum file size | `25` MB | 1 to 500 | Largest upload of another file type |
+| Allowed file types | see section 9 | list of extensions | Files other than images that may be attached |
+| Web blocks | on | on or off | Off hides the web block and shows existing ones as links (section 7.7) |
+| Sign people out after inactivity | `180` days | 1 to 3650 | Sliding session lifetime |
+| Registration, captcha, mail server, default storage quota | as in K-Notes and K-Calendar | | |
+
+`GET /api/v1/config` is public and returns what the client needs before login: app name, version, whether first-run setup is still needed, whether registration is open, which login methods are enabled and the OIDC label, the trash period, the image and file limits and the allowed file types, whether web blocks are on, whether e-mail is configured, the VAPID public key, and the captcha (provider, site key, where it applies) or `null`.
+
+## 4. Data model
+
+IDs are UUIDs generated by the client with `crypto.randomUUID()`, so entities can be created offline. Timestamps are integers in milliseconds since the Unix epoch, UTC. Dates the user enters (due dates, date properties) are floating wall-clock strings (section 4.3).
+
+### 4.1 Synced entities
+
+Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every query filters by it; rows are keyed by (`user_id`, `id`)), `seq` (the user's change counter when the row last changed), `field_meta` (JSON map from field name to `{seq, at, dev}`) and `deleted` (tombstone; a tombstoned row keeps its ID and bookkeeping, its content is cleared, and it is kept permanently).
+
+**datasets**
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `id` | uuid | |
+| `kind` | `dataset` or `template` | Immutable. A template is a user's saved template (section 8.2): properties, options, roles and view, never items, never shown in the library |
+| `name` | string | At most 200 characters |
+| `icon` | string | Key of an icon from the curated Lucide set in `frontend/src/icons.ts` |
+| `color` | string | Palette key (section 12) |
+| `title_name` | string | The label of the title column, at most 100 characters; empty means the localised "Name" |
+| `done_property_id` | uuid or null | The property with the done role (section 4.4) |
+| `due_property_id` | uuid or null | The property with the due role |
+| `default_reminders` | JSON list | Reminders given to a new item when it gets a due date (section 10) |
+| view fields | | The settings of the dataset's own screen (section 6.1) |
+| `position` | string | Order in the library |
+| `archived` | bool | |
+| `trashed_at` | int or null | |
+| `created_at`, `updated_at` | int | |
+
+**properties**: `id`, `dataset_id` (immutable), `name` (at most 100 characters, unique per dataset compared case-insensitively; a push that creates a duplicate name gets ` (2)`, ` (3)`… as labels do in K-Notes), `type` (section 4.3), `config` (JSON, per type), `position` (order of columns and fields).
+
+**options** (of select, multi-select and status properties): `id`, `property_id` (immutable), `name` (at most 100 characters, unique per property case-insensitively, deduplicated like property names), `color` (palette key), `group` (`todo`, `progress` or `done` for status options, null otherwise), `position`.
+
+**items**
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `id` | uuid | |
+| `dataset_id` | uuid | Mutable: moving an item to another dataset (section 5.5) |
+| `parent_id` | uuid or null | Set on subtasks: the parent is a top-level item of the same dataset. One level only |
+| `title` | string | Plain text, at most 1000 characters |
+| `body` | JSON | Rich text, section 4.5. At most 100 000 characters serialised |
+| `starred` | bool | |
+| `values` | JSON map | Property id to value, section 4.3. Each value is its own field for merging, named `value:<property id>` |
+| `completed_at` | int or null | When the item became done; written by the client together with the change that makes it done or not done |
+| `reminders` | JSON list | Section 10 |
+| `position` | string | Among the top-level items of the dataset, or among the subtasks of the parent |
+| `trashed_at` | int or null | |
+| `conflict_of` | uuid or null | Set on conflict copies |
+| `created_at`, `updated_at` | int | `updated_at` moves on every change except `position`, `trashed_at` and `conflict_of` |
+
+**attachments**: `id`, `item_id` (immutable), `blob_hash` (immutable), `kind` (`image` or `file`), `mime`, `name` (file name, at most 255 characters), `size`, `width` and `height` (images), `position`.
+
+**pages**: `id`, `name` (at most 200 characters), `icon`, `position`, `archived`, `trashed_at`, `created_at`. Which page is the home page is a profile setting (`home_page_id`), so two devices cannot make two pages the home page.
+
+**rows**: `id`, `page_id` (immutable), `position`.
+
+**columns**: `id`, `row_id` (immutable), `width` (integer 2 to 12), `position`. Widths are read as ratios: the editing tools keep the columns of a row summing to 12, but a row whose widths sum to something else after concurrent edits is drawn in proportion.
+
+**blocks**
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `id` | uuid | |
+| `page_id` | uuid | Immutable |
+| `column_id` | uuid | Mutable: moving a block |
+| `position` | string | Order within the column |
+| `kind` | string | Immutable: `dataset`, `heading`, `text`, `link`, `image`, `divider`, `web` |
+| `height` | int or null | Pixels; null is the default for the kind (section 7) |
+| `dataset_id` | uuid | Dataset blocks; immutable |
+| view fields | | Dataset blocks: section 6.1 |
+| `text` | string | Heading (at most 200 characters) and text blocks (at most 5000) |
+| `title` | string | Link and web blocks, at most 200 characters; empty means the target's name or the address |
+| `target` | JSON | Link blocks: `{"page": id}`, `{"dataset": id}` or `{"url": "https://…"}` |
+| `url` | string | Web blocks, `https://` only, at most 2048 characters |
+| `blob_hash`, `mime`, `image_width`, `image_height` | | Image blocks: the picture, stored like an attachment (section 9) |
+| `caption` | string | Image blocks, at most 500 characters |
+
+### 4.2 Non-synced server tables
+
+As in K-Notes: `users`, `sessions`, `api_tokens`, `invites` (with `purpose`), `recovery_codes`, `blobs` (now with `kind`), `applied_ops`, `settings`. Users gain the profile fields of K-Calendar that K-Tasks needs: `timezone` (IANA name), `week_start` (monday or sunday), `device_locale`, `email_reminders_enabled`, plus `home_page_id`; `default_view` of K-Notes goes. From K-Calendar: `push_subscriptions`, `notification_log`, and a reminder schedule table (section 10).
+
+### 4.3 Property types and values
+
+| Type | Value | `config` | Notes |
+| --- | --- | --- | --- |
+| `text` | string, at most 10 000 characters | | Plain; URLs in it are clickable at render time |
+| `number` | finite number | `format` (`number`, `percent`, `currency`), `decimals` (0 to 6, or null for as entered), `currency` (ISO 4217), `unit` (at most 10 characters), `grouping` (bool, default true; off for years) | A percent of 50 is stored as 50 |
+| `checkbox` | bool | | A missing value is false |
+| `date` | `{"start": d, "end": d}` where `d` is `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`; `end` optional | `range` (bool: whether an end may be set) | Floating: no zone. Time is optional per value |
+| `select` | option id | | |
+| `multi` | list of option ids, at most 100 | | Merged as a set (section 5.2) |
+| `status` | option id | | Options belong to the groups `todo`, `progress`, `done` |
+| `rating` | integer 1 to 5 | | |
+| `url` | string, `http` or `https`, at most 2048 characters | | |
+| `email` | string, at most 320 characters | | |
+| `phone` | string, at most 64 characters | | |
+| `created`, `edited`, `completed` | none | | Read-only, from `created_at`, `updated_at`, `completed_at` |
+
+A new status property gets the options "Not started", "In progress" and "Done", one in each group. A status property may have several options in a group.
+
+### 4.4 Roles
+
+- **Done.** At most one property per dataset, a checkbox or a status. An item is done when its checkbox is checked, or when its status option is in the `done` group. Datasets without a done property have no checkbox in front of items and no Done section. Checking an item with a status sets the first option of the `done` group; unchecking sets the first of the `todo` group.
+- **Due.** At most one date property per dataset. Today, Upcoming and reminders use it; datasets without it do not appear there.
+
+A role pointing at a deleted property is treated as unset and cleared (section 5.5).
+
+### 4.5 Rich text
+
+`body` is a Tiptap (ProseMirror) JSON document restricted to the K-Notes schema (`doc`, `paragraph`, `heading` level 1 or 2, `text`, `hardBreak`, marks `bold`, `italic`, `underline`) plus `bulletList`, `orderedList` (with `start`) and `listItem` (a paragraph followed by at most one nested list), nested at most three levels. Typing `- `, `* ` or `1. ` at the start of a paragraph starts a list; Tab and Shift+Tab nest and un-nest; Enter on an empty item leaves the list. Links are not stored; URLs are detected at render time. The server validates the document with Pydantic and rejects anything else; the client renders only through Tiptap or a small JSON walker. Never store or render HTML strings. Both sides can turn a document into plain text (search, the REST API).
+
+### 4.6 Ordering
+
+Datasets, pages, properties, options, top-level items, subtasks, attachments, rows, columns and blocks are ordered by `position`, a fractional index string (`fractional-indexing`), then by `id`. Moving an entity writes one field on one row.
+
+### 4.7 Limits
+
+| What | Limit |
+| --- | --- |
+| Datasets per user (templates included) | 500 |
+| Properties per dataset | 100 |
+| Options per property | 500 |
+| Items per dataset | 20 000 (designed for 10 000 and 50 000 per user; section 14) |
+| Attachments per item | 100 |
+| Pages per user | 200 |
+| Columns per row | 4 (more after concurrent edits are drawn, never created) |
+| Blocks per page | 300 |
+
+Exceeding a limit in a push is `rejected` with `too_large`; the interface disables the action before that.
+
+## 5. Sync protocol
+
+The protocol of K-Notes (its SPEC section 5) applies unchanged except where this section says otherwise: the per-user change counter, ops with `upsert` and `purge`, `base_seq` and `edited_at`, push in batches of at most 200 ops and about 1 MB, `applied` / `gone` / `rejected` results, idempotent replays through `applied_ops`, the pull window of 1000 changes, SSE `change` events with a 25-second heartbeat, and the client's outbox, coalescing, apply rules, triggers, status display and auth edge cases.
+
+### 5.1 Entities
+
+Op entities: `dataset`, `property`, `option`, `item`, `attachment`, `page`, `row`, `column`, `block`. A pull returns `changes` with the keys `datasets`, `properties`, `options`, `items`, `attachments`, `pages`, `rows`, `columns`, `blocks`.
+
+### 5.2 Values and multi-select
+
+- An op sets one property value with the field `value:<property id>`. The server keeps field metadata per value under the same name, so edits of different properties of one item merge without conflict. `null` clears a value.
+- A multi-select value is sent as a change, `{"add": [ids], "remove": [ids]}`, which the server applies to the stored set. Two devices adding different tags offline both keep their tag. When the outbox merges an unsent op for the same value, the changes combine: `add = new.add ∪ (old.add − new.remove)`, `remove = new.remove ∪ (old.remove − new.add)`.
+- **Coercion on write.** A value whose shape does not fit the property's current type (written offline before a type change, for example) is converted as if it came from the type its shape suggests (a string from text, a number from number, a boolean from checkbox, an object with `start` from date, a list from multi-select), using the conversion rules of 5.5. If that fails, the value is dropped and the op is still `applied`.
+- A value for a property that does not belong to the item's dataset (any more) is dropped silently.
+- An option id that does not exist (any more) is dropped from the value.
+
+### 5.3 Merge rules
+
+The field rules of K-Notes 5.4 apply to every field of every entity. Content fields, whose losing value is kept in a conflict copy, are an item's `title`, `body` and the values of its `text` properties. Everything else, including names, view settings and layout, is settled silently by the later edit.
+
+### 5.4 Conflict copies
+
+As in K-Notes 5.5, per item: the copy starts from the item as it was before the batch, overlays the losing content values, gets new IDs for itself and its attachments (same blobs), `conflict_of` set, `starred` false, and a position right after the original. Subtasks are items of their own and are not copied with their parent.
+
+### 5.5 Derived changes
+
+These ops change other rows as well. The server applies the consequences in the same transaction, stamped with the op's device and time. The client applies the same rules locally without recording extra outbox entries, so the interface is right offline; the next pull brings the server's identical result. When such an op is answered `gone` or `rejected`, the client throws its local copy away and pulls everything again (as after a restore in K-Notes). Both implementations are tested against the vectors in `shared/fixtures/`.
+
+- **A property's type changes.** Every item's value is converted by the table below. Converting into select, multi-select or status creates the missing options with deterministic IDs (UUIDv5 with the property id as namespace and the case-folded name as name) and colours (the palette entry at FNV-1a 32-bit of the case-folded name modulo the palette size), so the client and the server create the same rows. Converting away from those types tombstones the options. Changing to or from `created`, `edited` and `completed` is not offered.
+- **A property is purged.** Its values are removed from the items and a role pointing at it is cleared. View settings that mention it ignore it from then on.
+- **An option is purged.** It is removed from every value that holds it.
+- **An item moves to another dataset** (`dataset_id` changes). Each value is kept when the target has a property with the same name (compared case-insensitively) and the same type, and dropped otherwise; select, multi-select and status values map to the target's options by name, creating missing options as in a type conversion. Its subtasks move with it. The client asks for confirmation when values would be dropped, naming them.
+- **An item is purged.** Its subtasks and attachments are tombstoned.
+- **A dataset is purged.** Its properties, options, items and attachments are tombstoned, and so are the blocks that show it; columns and rows left empty by that are tombstoned too.
+- **A page is purged.** Its rows, columns and blocks are tombstoned.
+
+Conversion table (anything not listed drops the value, after the confirmation dialog has said how many values that is):
+
+| From → to | Rule |
+| --- | --- |
+| any → text | The displayed text: numbers without grouping, dates as stored, option names joined with ", ", checkbox as "true"/"false", rating as the digit |
+| text → number | Trimmed, spaces removed, `,` or `.` as decimal point |
+| text → select, status | The trimmed text becomes an option (status options go to `todo`) |
+| text → multi | Split on `,`, each trimmed part an option |
+| text → checkbox | "true", "yes", "1", "x" (any case) are true, everything else false |
+| text → date | An ISO date or date-time |
+| text ↔ url, email, phone | Kept when valid for the target |
+| select ↔ status | Options kept; new status options go to `todo` |
+| select, status → multi | A one-element list |
+| multi → select, status | The first option by position |
+| number ↔ rating | Rounded and clamped to 1–5; 0 or less is dropped |
+| checkbox → select, status, multi | Checked becomes an option named "Yes" |
+
+### 5.6 Layout rules
+
+- A column or row can be purged only when it has no live children; otherwise the op is `rejected` with `not_empty`. A block or column pointing at a tombstoned parent is `rejected` with `parent_gone` and stays where it was.
+- A client that finds an empty column or row (left behind by concurrent edits) purges it; this is idempotent.
+- A row with more than four columns after concurrent edits is drawn as it is; the interface does not create a fifth.
+
+### 5.7 Trash purging
+
+The hourly background task purges items, datasets and pages whose `trashed_at` is older than the trash period (never when it is `0`), through the merge service. Afterwards it deletes blob files that no live attachment or image block of that user references.
+
+### 5.8 Local tables and derived fields
+
+Dexie tables: `datasets`, `properties`, `options`, `items`, `attachments`, `pages`, `rows`, `columns`, `blocks`, `blobs`, `outbox`, `meta`. Items carry derived local fields that are never sent: `searchText`, `done` (from the role), `dueDate` (the date part of the due value), indexed for Today and Upcoming, and recomputed when the item, its dataset's roles or a status option's group change.
+
+## 6. Views
+
+### 6.1 View settings
+
+A view is the way a dataset block, or a dataset's own screen, shows the dataset. Its settings are fields of the block or dataset row, each merged on its own:
+
+| Field | Meaning |
+| --- | --- |
+| `layout` | `list`, `table`, `board` or `gallery` |
+| `filter` | Conditions joined by `and` or `or`, with one level of groups, each group joined by `and` or `or` |
+| `sorts` | Ordered list of property (or `title`, `star`) and direction |
+| `group` | Property to group by, the bucket for dates, whether empty groups are hidden |
+| `props` | Visible properties in order; for tables also column widths |
+| `calcs` | Calculation per property: table footer, group headers, board column footers |
+| `show_done` | Whether done items are shown (the list layout keeps them in its Done section) |
+| `done_last` | Done items after the others when sorting |
+| `card` | Gallery and board: size (small, medium, large), whether to show the cover |
+
+The client evaluates views with pure functions in `frontend/src/query/` (no Vue, no Dexie), unit-tested in depth.
+
+- **Filter conditions** per type: text (contains, does not contain, is, is not, starts with, ends with, is empty, is not empty); number and rating (=, ≠, <, ≤, >, ≥, empty); checkbox (checked, not checked); date (is, before, after, on or before, on or after, within, empty) with relative values (today, tomorrow, yesterday; this, last and next week, month and year; the past or next N days), relative to the device's local date and the profile's week start; select and status (is any of, is none of, empty; status also by group); multi (contains any of, contains all of, contains none of, empty); star; done; title; created, edited and completed like dates.
+- **Sorts** apply in order. Without sorts, the manual order (`position`) applies and items can be dragged.
+- **Grouping** by select or status (by option, in option order; status optionally by group), multi (an item appears in each of its groups), checkbox, rating, date (by day, week, month or year; the due property also by "Overdue, Today, Tomorrow, This week, Later, No date"), created, edited, completed. Group headers show the name, the count and the group calculation. Whether a group is collapsed is kept on the device.
+- **Calculations**: count all, count values, count empty, count unique, percent empty, percent not empty; for numbers and ratings sum, average, median, minimum, maximum, range; for dates earliest, latest, range; for checkboxes checked, unchecked, percent checked; percent done (any dataset with a done role).
+
+### 6.2 List layout
+
+As in Google Tasks and in the mockup: a row per item with the done checkbox (when the dataset has a done role), the title, a second line with the visible properties (due date, chips, counts of subtasks and attachments) and the star on the right. Subtasks sit indented under their parent. Done items gather in a collapsed "Done (N)" section at the bottom, open or closed per device, as checked items do in K-Notes. An "Add" row at the top (desktop); a floating button on phones. Rows are separated by hairlines. Keyboard: Enter in a title adds an item below, Tab makes the item a subtask of the one above, Shift+Tab lifts it back, Backspace in an empty title removes it, arrow keys move between rows. Without sorts, rows are reordered by dragging (`vue-draggable-plus`, as checklist items in K-Notes); dragging right onto an item makes a subtask.
+
+Due dates read "Today", "Tomorrow", "Yesterday" or a short date, in `danger` when past (for a date-time, when the time has passed), in `ink` and weight 500 when today.
+
+### 6.3 Table layout
+
+A header row and the title column stay in place while scrolling. Columns can be resized and reordered by dragging; widths are saved in `props`. Cells are edited in place: text and numbers by typing, the other types in a small editor (popover on desktop, bottom sheet on phones). Keyboard: arrow keys move between cells, Enter edits, Escape cancels, Tab moves on, Space toggles a checkbox, typing starts editing. Pasting several lines into the title column creates items. A "New" row at the end of each group; group headers stay in place while their rows scroll; a footer with the calculations. Rows are virtualised (section 14). On phones the table scrolls sideways with the title column fixed.
+
+### 6.4 Board layout
+
+Columns by a select, status or checkbox property (status: one column per option), plus "No value" when needed, in option order; columns can be hidden in the settings. Dragging a card to another column sets the value; within a column, without sorts, it sets the position. Column headers show the colour, the name, the count and an add button; footers show the chosen calculation. A card shows the cover (first image attachment, if `card` says so), the title, the visible properties and the counts of subtasks and attachments. On phones each column takes 84 % of the width and snaps when scrolled sideways.
+
+### 6.5 Gallery layout
+
+The masonry grid of K-Notes (`useMasonry`) with cards of the chosen size: the cover (first image attachment), the title and the visible properties. Two columns on phones.
+
+## 7. Pages
+
+### 7.1 Layout
+
+A page is a list of rows; a row has one to four columns side by side; a column is a stack of blocks. Column widths are twelfths, at least 2/12. The columns of a row end on one line: the last block of each column stretches to the row's height, unless it is a link, text or divider block, which would only be an empty box when stretched. Each block has its own height (dragged at its bottom edge, 160 to 1200 px in steps of 8; content beyond it scrolls inside the block); null is the default of the kind.
+
+Below 1024 px of viewport width the columns of each row stack, and on phones every block takes the full width, in reading order: row by row, and within a row column by column from the left. Dragging blocks and column gaps is offered only where columns are side by side; the Move commands of the block menu (7.2) work everywhere.
+
+### 7.2 Editing
+
+- **Moving a block.** Every block has a grip (⠿) at the start of its header, shown on hover; on touch screens a long-press on it starts the drag. While dragging, an accent line shows where the block will land:
+  - beside a column (near the left or right edge of any block in it): a new column there, unless the row already has four;
+  - above or below a block: into that column at that place;
+  - in the gap between rows, or along a row's top or bottom edge: a new row.
+  A block alone in a single-column row has no "same column": above or below it means a new row.
+- **Widths.** A new column takes half the width of the column it was dropped beside (if that one is narrower than 4/12, half of the widest column instead); the other columns keep theirs. A column that loses its last block disappears and its width goes to the neighbour on its left (or right). Moving a block that is alone in its column within the same row moves the column with its width. Dragging the gap between two columns changes the ratio of those two in twelfths, showing it while dragging ("1 : 2").
+- **Without a pointer.** The block menu offers Move up, Move down and Move to a new row, so the layout can be changed from the keyboard and on touch.
+- **Adding.** "Add block" (in the page header, and at the end of the page) opens a dialog with the seven kinds and the fields of the chosen one; the block goes to a new row at the end of the page. Adding a dataset block offers the existing datasets and "New dataset…".
+- **Removing.** "Remove from page" in the block menu, with Undo. It never deletes the dataset.
+
+Layout changes are ops like any other (rows, columns and blocks are synced entities) and work offline.
+
+### 7.3 Dataset block
+
+Header: grip, the dataset's icon and name (a link to its screen), a short summary of the view (layout, filter, grouping) in `muted`, and on hover the tools: Filter, Sort, Group, Properties and a menu (layout, show done, card size, open the dataset, duplicate the block, move, remove). The tools open popovers on desktop and one bottom sheet on phones. The body is the layout of section 6 with the block's own view settings. Default height: 420 px. The same dataset may appear in any number of blocks, on one page or many, each with its own settings.
+
+When the block's dataset is in the trash, the block shows its name with "In the trash" and a Restore action; archived, it shows "Archived" and a link to it.
+
+### 7.4 Heading and text blocks
+
+A heading (weight 600, one step above body text) and a plain text paragraph with line breaks and clickable URLs, edited in place. No border.
+
+### 7.5 Link block
+
+A tile with an icon, the title and a second line: a page ("Page"), a dataset ("Dataset · N items") or a web address. Pages and datasets open in the app; web addresses open in a new tab with `rel="noopener noreferrer"`.
+
+### 7.6 Image block and divider
+
+An image uploaded like an attachment (section 9), cover-fitted into the block's height (default 220 px), with an optional caption under it; tapping it opens the image viewer of K-Notes. A divider is a hairline across the column.
+
+### 7.7 Web block
+
+An embedded web page: an `iframe` with `sandbox="allow-scripts allow-same-origin allow-forms allow-popups"` (never top navigation), `referrerpolicy="no-referrer"` and `loading="lazy"`. Header: grip, title, address, "Open in a new window", "Reload", menu. Default height 400 px.
+
+Limits accepted by the owner, and said in the dialog that adds the block: many sites forbid being embedded, and the browser does not tell the page, so "Open in a new window" is always there; signing in inside the frame usually fails because browsers block third-party cookies, except for services on the same site as the instance (such as `ha.example.com` next to `tasks.example.com`); offline, the block shows only its title and the link. The app's own Content-Security-Policy allows `frame-src 'self' https:` at all times, because the service worker keeps `index.html` with the headers it was first fetched with (the captcha lesson of K-Notes). When an admin turns web blocks off, clients hide "Web" in the add dialog and show existing web blocks as link tiles; the server keeps the rows.
+
+### 7.8 First run
+
+A new account gets, from the server and in the language of its `device_locale`: a dataset "My tasks" made from the Tasks template, and a page "Overview", set as the home page, with that dataset in a list block. The app opens the place last opened on the device; the first time, the home page.
+
+## 8. Datasets
+
+### 8.1 Library and dataset screen
+
+The drawer lists the datasets (icon in the dataset's colour, name, the count of items not done) in manual order. A dataset's screen shows: the dataset name and counts; "On pages: …" with links, and the template it came from; the actions Properties, Add to page and a menu (rename, icon and colour, save as template, archive, move to trash); a segmented layout switch; the tools of section 6; the dataset in its own view, which is saved on the dataset and so follows the user across devices.
+
+### 8.2 Templates
+
+Built-in templates are definitions in `frontend/src/templates/` with names from the locale files; creating a dataset copies them into new rows:
+
+| Template | Properties (role) | View of the dataset screen |
+| --- | --- | --- |
+| Tasks | Done (checkbox, done), Due (date, due) | List |
+| Tasks with priority | Done, Due, Priority (select: High, Medium, Low), Tags (multi) | List |
+| Shopping | Bought (checkbox, done), Quantity (text), Shop (select) | List grouped by Shop |
+| Books | Status (status: Want to read, Reading, Read; done), Author, Rating, Finished (date), Genre (multi), Pages (number) | Table grouped by Status |
+| Films and series | Status (Want to watch, Watching, Watched; done), Type (select: Film, Series), Rating, Year (number without grouping), Genre (multi) | Gallery |
+| Wishlist | Bought (checkbox, done), Price (number, currency), Link (url), For (select) | Table with the sum of Price |
+| Recipes | Category (select), Time (number, unit min), Rating, Source (url), Tags (multi) | Gallery |
+| Project | Status (Not started, In progress, Done; done), Due (date, due), Priority (select) | Board by Status |
+| Blank | none | Table |
+
+The currency of the templates follows the device's region where a small table in the templates module knows it, and is EUR otherwise. "Save as template" copies a dataset's properties, options, roles and view (never its items) into a dataset of kind `template`; the New dataset dialog lists them under "My templates" and can rename and delete them.
+
+### 8.3 Properties
+
+The Properties action and the column menus open the property editor: name, type (the fourteen types as tiles), role (none, Done for checkbox and status, Due for date), options with drag handles, colours from the palette and, for status, the three groups, and Delete. Changing the type first says how many values will be converted and how many dropped. Deleting a property or an option asks for confirmation and offers Undo.
+
+### 8.4 Items
+
+- **Detail panel.** Opening an item shows its detail beside the content on desktop (right, resizable 320 to 720 px, width kept on the device), over it below 1024 px, and full screen on phones with a back arrow. Contents: the done checkbox, the title, the star; all properties as rows of icon, name and value, editable in place, with the reminders under the due date; "Add property"; subtasks with their checkboxes and due dates, "Add subtask"; notes (section 4.5); attachments (image thumbnails, files with size and download); created and edited times; a menu with Move to…, Duplicate, Move to trash. The open item is in the URL (`?item=<id>`), so Back closes it.
+- **Subtasks** are items with `parent_id`, with all properties of their dataset, shown under the parent in list and table layouts and counted ("1/3") on cards. A subtask cannot have subtasks. Today, Upcoming and Starred show subtasks as items of their own, with the parent's title as context.
+- **Moving** (Move to…, or dragging an item onto a block of another dataset): section 5.5, with a confirmation that names the values that would be dropped.
+- **Duplicate** copies the item with its values, notes, subtasks and attachment references.
+- **Multi-select** in every layout (long-press on touch; Shift-click and Ctrl/Cmd-click on desktop; the rectangle selection of K-Notes in the gallery): a selection bar with the count, Done, Star, Set property…, Move to…, Duplicate, Move to trash.
+- **Gestures on phones** in the list layout: a swipe right toggles done (when the dataset has a done role), a swipe left moves the item to the trash, with Undo; the row follows the finger over a `success` or `danger` background; a short buzz on Android when the action is passed. Long-press starts selection or dragging as in K-Notes.
+
+## 9. Images and files
+
+Images follow K-Notes section 6 unchanged: processed on the device (longest edge at most 2560 px, re-encoded to JPEG 0.85 when resized or larger than 1 MB, GIFs untouched), identified by SHA-256, stored locally in `blobs` and uploaded in the next sync cycle, checked with Pillow on the server, cached as immutable, readable only by users linked to the hash, downloaded automatically unless the device setting "Download images on demand" is on, and shown through object URLs only while on screen.
+
+Other files:
+
+- **Allowed types** are an instance setting, a list of extensions; the default is `pdf, txt, md, csv, rtf, odt, ods, odp, doc, docx, xls, xlsx, ppt, pptx, epub, zip`. The server checks the extension and the size; it does not look inside.
+- **Served safely.** `GET /blobs/{hash}` for a file answers with `Content-Disposition: attachment` and the stored name, the stored MIME type only for a fixed list of harmless types (otherwise `application/octet-stream`), `X-Content-Type-Options: nosniff` and `Content-Security-Policy: sandbox`. A file is never shown inline in the app.
+- **On demand.** Files are not downloaded to every device. Opening one downloads it and keeps it in `blobs`; device settings show the space downloaded files take and can remove them. Files attached offline wait in the outbox like images.
+
+Storage quotas count as in K-Notes (section 7 there): the text of the user's items, values, notes, names and block texts, plus each stored blob once.
+
+## 10. Reminders and notifications
+
+Ported from K-Calendar (its sections 8 and 14), adapted to items:
+
+- An item's `reminders` is a list. For a due value with a time: minutes before it (at the time, 5, 10, 15, 30 minutes, 1 hour, 1 day, or custom). For a date-only due value: a time of day on the day itself or a number of days before (default 9:00 on the day). A dataset's `default_reminders` is copied to an item when it first gets a due date. Due values are interpreted in the profile's time zone (`timezone`, set at sign-up from the device and editable; the device-zone banner of K-Calendar appears when they differ).
+- The server keeps a non-synced schedule row per item reminder with `next_fire_at_utc`, recomputed by the merge service whenever an item's due value, reminders, done state, trash state or dataset roles change, and for all of a user's items when their time zone changes. Done, trashed and archived-dataset items do not remind. The background loop wakes every 30 seconds; a reminder more than 15 minutes late is skipped; delivery is logged in `notification_log` (unique per reminder and occurrence) and retried up to three times.
+- Channels are per user: Web Push to every subscribed device (VAPID keys generated on first start; subscribe in settings with the iOS Home Screen hint of K-Calendar; dead subscriptions deleted on 404 or 410), and e-mail when the user turned it on and SMTP is configured. The payload has the item title, the due time and the dataset name; tapping it opens the item.
+- E-mail: the mail server is set by an admin as in K-Calendar, with the test button and the HTML template in the look of the app. With e-mail configured, invites and password reset links can also be sent by e-mail (K-Calendar section 6); without it every e-mail feature disappears from the interface.
+- Texts for push and e-mail are rendered on the server in the recipient's language (`locale`, else `device_locale`, else English) from `backend/app/locales/`.
+
+## 11. Authentication and accounts
+
+K-Notes section 7 applies unchanged: first-run setup, invites, open registration, OIDC with the same resolution order and the rule against linking unverified e-mail, Argon2id passwords, sessions, CSRF origin check, TOTP with recovery codes, API tokens with `read` and `write` scopes that never reach account, security or admin endpoints, the admin area with its two guards, deleting one's own account, lost passwords and the CLI (`reset-password`, `disable-totp`, `make-admin`, `disable-captcha`), storage quotas, the captcha with its four providers and its same-origin frame, and secrets stored only as hashes. Token prefix: `tsk_`.
+
+Additions: password reset and invites by e-mail when SMTP is configured (K-Calendar); the admin's instance settings of section 3; the instance status shows version and whether OIDC, SMTP and push are configured.
+
+Security headers as in K-Notes: a Content-Security-Policy allowing scripts, styles and connections only from the app's own origin, images from `self`, `blob:` and `data:`, frames from `self` and `https:` (web blocks), `frame-ancestors 'none'`; `X-Content-Type-Options: nosniff`; `Referrer-Policy: no-referrer`. All fonts and icons are bundled. The captcha frame keeps its own policy.
+
+## 12. User interface
+
+Vue components styled with Tailwind; dialogs, popovers, menus and selects on Reka UI; icons from Lucide; Geist and Geist Mono, self-hosted. The mockups in the owner's `private/mockups/` show the intended screens; where they and this text differ, this text wins.
+
+### Shell
+
+- **Top bar**: menu button, icon and name, a wide search field, sync status, display options (theme, images on demand), account menu. On phones: menu, the screen's title, search, sync status, account.
+- **Drawer**: Today (with the count of items due today or overdue, in `danger` when any is overdue), Upcoming, Starred; Pages, with an add button and the home page marked; Datasets, with an add button and counts; Archive; Trash; storage use at the bottom. On desktop it collapses to an icon rail as in K-Notes; below 1024 px it is an overlay opened by the menu button or an edge swipe.
+- **Today** groups items due today or earlier and not done into "Overdue" and "Today"; **Upcoming** shows items due later, by day for the next 7 days and by month after that; **Starred** shows starred items not done, grouped by dataset. Each row shows its dataset. Items from archived or trashed datasets do not appear.
+- **Search** runs locally over titles, text values, option names, notes, and dataset and page names, ignoring case and diacritics as in K-Notes. Results group by dataset; archived ones apart; trash excluded.
+- **Archive** holds archived datasets and pages; **Trash** holds trashed items, datasets and pages, with Restore, Delete forever, Empty trash and the notice of the trash period. Trashing a dataset or page, removing a block, deleting a property or option, moving items and the swipe actions offer Undo in the snackbar.
+- **Settings**: as in K-Notes, plus time zone, week start, the notifications section of K-Calendar (push per device, e-mail reminders), the home page, and on the device the downloaded files.
+- **Keyboard**: `/` search, `n` new item in the focused block or dataset, `Esc` closes the topmost layer, plus the layout keys of section 6.
+
+### Visual design
+
+K-Notes section 9 "Visual design" applies unchanged: the tokens of `tokens.css` (bg, ink, muted, faint, line, line-hover, accent, accent-hover, danger, warning, success, scrim), monochrome first, square corners everywhere except the spinner, hairlines instead of shadows (only floating panels get `--float`), Geist with tabular figures for numbers that read as data and Geist Mono only for codes, small dense type on the type unit `--type`, thin square Lucide icons (stroke 1.6, square caps, mitred joins), quiet state changes with hover only under `(hover: hover) and (pointer: fine)`, reduced motion respected. The shared files `tokens.css`, `base.css` and `ui.css` are copied from K-Notes and kept in step with it; the components `UiSheet`, `UiMenu` and `focus.ts` come from K-Calendar.
+
+Colour belongs to the user's data:
+
+- **Palette.** The 13 hues of K-Calendar (`red`, `orange`, `amber`, `lime`, `green`, `teal`, `cyan`, `blue`, `indigo`, `violet`, `pink`, `brown`, `graphite`), in `palette.css`, serve dataset colours and option colours. A new option gets the hue least used among the property's options.
+- **Datasets** show their colour on their Lucide icon only.
+- **Chips** for select, multi-select and status values are a small square of the option's colour and its name inside a hairline box, as tags in K-Calendar.
+- **Items** have no colour. Ratings are five small stars, filled in `ink`. The star is drawn filled when set (it shows the state).
+- **Blocks** are hairline boxes on `bg`; headings, text and dividers have no box. The drop line while dragging and the gap handle are `accent`.
+
+Phones, sheets, safe areas, the 44 px tap targets, pressed states, the text size setting and iOS Dynamic Type, the zoom rules, the Back gesture closing the topmost layer, edge swipes and pull to sync behave as in K-Notes (its sections 9 and 10).
+
+### Internationalisation
+
+As in K-Notes: every string through vue-i18n with `frontend/src/locales/en.json` as the source and every language of `frontend/src/locales/index.ts` translated in the same change; `system` follows the device; plural categories per language; right-to-left best effort; languages loaded on demand and precached. As in K-Calendar, `backend/app/locales/` holds the texts written by the server (e-mail, push, the first dataset and page) in the same languages. Dates and numbers are formatted with `Intl` in the interface language, with the profile's 12 or 24-hour clock and week start.
+
+### Accessibility
+
+As in K-Notes: icon buttons have names, dialogs trap and restore focus, everything is reachable by keyboard, colour is never the only signal; `e2e/a11y.spec.ts` runs axe over the main screens in both themes (with `meta-viewport` off, as in K-Notes). Moving blocks has keyboard commands (7.2); reordering items without sorts is by pointer only, as in K-Notes.
+
+## 13. REST API for tokens
+
+A thin layer that builds ops and passes them to the merge service with the token's ID as device ID. GET needs `read`, the rest `write`.
+
+- `GET /datasets`: the datasets (not templates) with their properties and options.
+- `GET /datasets/{id}/items` with `done`, `starred`, `q`, `due_before`, `due_after`, `parent` and pagination.
+- `POST /datasets/{id}/items` with `title`, `values` keyed by property name (option values by option name; missing options are created), `due` as a shortcut for the due property, `starred`, `notes` (plain text), `parent`.
+- `GET`, `PATCH` and `DELETE /items/{id}` (DELETE moves to the trash).
+
+Creating items over the storage quota is refused with `storage_full`. FastAPI's OpenAPI page documents the API at `/api/v1/docs`.
+
+## 14. Performance
+
+Designed for 10 000 items in a dataset and 50 000 per user. Rows in the list and table layouts are virtualised; a gallery or board renders cards only near the viewport. Filtering, sorting, grouping and calculating 10 000 items takes under 50 ms on a desktop; a dataset of that size opens and scrolls without visible stutter on a mid-range phone. Dexie indexes: items by `dataset_id`, `[dataset_id+position]`, `parent_id`, `dueDate`, `starred`. Blocks render their content only when on screen. A type conversion of 10 000 values bumps 10 000 rows; the pull window handles that in ten pages.
+
+## 15. PWA
+
+As in K-Notes section 10, with the service worker in `injectManifest` mode as in K-Calendar, because push needs custom code: precache the shell and all bundled assets, fall back to `index.html` for navigation, never cache `/api/` or `/captcha.html`; the manifest from `branding.json` with a fixed `id` and no `lang`; the first service worker claims the page that installed it; "Update available" with Reload, never reloading by itself; the iOS hint for adding to the Home Screen on the sign-in page and in the app; HTTPS required (localhost excepted); push and notification-click handlers that open the item.
+
+## 16. Docker and release
+
+As in K-Notes section 11: a multi-stage `Dockerfile`, non-root, one volume at `/data`, port 8000, a health check on `/api/v1/health`, `docker-compose.yml` as a working example with OIDC commented out, the developer commands in a `justfile`, and GitHub Actions for checks on every push and pull request, a multi-architecture image (`linux/amd64`, `linux/arm64`) at `ghcr.io/k-cermak/k-tasks` on a `v*` tag (version and `latest`), and a `dev` image on every push to the `dev` branch. MIT licence. `README.md` (what it is, screenshots, quick start, configuration, reverse proxy and HTTPS with the SSE and body-size notes, backup and restore, admin CLI, adding a translation, development) and `CONTRIBUTING.md`; release notes by hand on each GitHub release, in the form given in `CLAUDE.md`.
+
+## 17. Testing
+
+- **pytest**: every merge rule of K-Notes 5.4 and 5.5 for the new entities; values as separate fields; multi-select changes and their merging; coercion on write; every row of the conversion table and every derived change of 5.5, against `shared/fixtures/`; deterministic option IDs and colours; moving items with subtasks and value mapping; the layout rules of 5.6; conflict copies of items; the trash purge and blob cleanup; the reminder schedule with frozen time (late, missed, done and trashed items, idempotency, retries, a time zone change, daylight saving in Europe/Prague and America/New_York), with push and SMTP mocked; auth, captcha, OIDC and token flows as in K-Notes; user isolation for every endpoint (another user's data answers 404).
+- **Vitest** with `fake-indexeddb`: the outbox, including multi-select change merging; applying pulled rows under pending ops; derived changes applied locally, against `shared/fixtures/`; the query functions (every filter operator, relative dates around a week start and a year end, sorts with done last, grouping with date buckets and multi-select, every calculation); the layout operations (drop targets, new column widths, emptied columns, ratio dragging); template definitions; search normalisation.
+- **Playwright** on a desktop and a phone viewport against the built image: first-run setup with the Overview page; creating a dataset from a template and changing a property's type; a change in one browser context appearing in another; an offline edit that syncs after reconnecting; a concurrent offline edit of an item's title producing a conflict copy; multi-select tags added on two offline devices both kept; building a page by dragging blocks into columns and rows and dragging a column gap; moving an item between datasets with the confirmation; attaching an image and a file offline; Today and Upcoming; the swipe gestures; axe in both themes.
