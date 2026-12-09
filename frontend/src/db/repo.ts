@@ -3,7 +3,7 @@
  * applies the derived changes of SPEC 5.5 and records the op in the outbox, in one transaction.
  * Components never call the network for synced data.
  */
-import { refreshDerived } from './derive'
+import { datasetContext, isDone, refreshDerived } from './derive'
 import {
   convertProperty,
   moveItem,
@@ -200,12 +200,18 @@ export async function create(
     if (entity === 'property' || entity === 'option') {
       row.name = uniqueName(row.name as string, await siblingsOf(db, entity, row), id)
     }
+    let sent = fields
     if (entity === 'item') {
       row.values = withValues({}, values)
       Object.assign(row, { searchText: '', done: 0, dueDate: '', star: 0 })
+      const ctx = await datasetContext(db, row.dataset_id as string)
+      if (!('completed_at' in own) && isDone(row as Pick<LocalItem, 'values'>, ctx)) {
+        row.completed_at = now
+        sent = { ...fields, completed_at: now }
+      }
     }
     await db.syncedTable(entity).put(row as never)
-    await enqueueUpsert(db, entity, id, fields, 0)
+    await enqueueUpsert(db, entity, id, sent, 0)
     await refreshAfter(db, entity, row)
   })
   return id
@@ -231,9 +237,17 @@ export async function update(
     if ((entity === 'property' || entity === 'option') && 'name' in own) {
       patch.name = uniqueName(own.name as string, await siblingsOf(db, entity, row), id)
     }
+    const moving = entity === 'item' && 'dataset_id' in own && own.dataset_id !== row.dataset_id
     if (entity === 'item') {
       patch.values = withValues(row.values as Record<string, unknown>, values)
       if (Object.keys(fields).some((name) => !NOT_EDITS.has(name))) patch.updated_at = Date.now()
+      // The client writes when an item became done, with the change that made it so (SPEC 4.1).
+      if (!moving && !('completed_at' in own) && Object.keys(values).length) {
+        const ctx = await datasetContext(db, row.dataset_id as string)
+        const was = isDone(row as Pick<LocalItem, 'values'>, ctx)
+        const is = isDone({ values: patch.values as LocalItem['values'] }, ctx)
+        if (was !== is) patch.completed_at = sent.completed_at = is ? Date.now() : null
+      }
     }
     if (entity === 'dataset' && Object.keys(own).some((name) => name !== 'position')) {
       patch.updated_at = Date.now()
@@ -244,7 +258,7 @@ export async function update(
       derived = true
       await convertProperty(db, next as never, row.type as string, yesWord)
     }
-    if (entity === 'item' && 'dataset_id' in own && own.dataset_id !== row.dataset_id) {
+    if (moving) {
       derived = true
       await moveItem(db, next as unknown as LocalItem, row.dataset_id as string, 'parent_id' in own)
     }
