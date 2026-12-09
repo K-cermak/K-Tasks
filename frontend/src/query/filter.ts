@@ -146,7 +146,7 @@ const NEEDS_NO_VALUE = new Set(['empty', 'not_empty', 'checked', 'unchecked'])
 /** A condition still waiting for its value, as while it is being written (SPEC 6.6). */
 function waiting(condition: Condition): boolean {
   if (NEEDS_NO_VALUE.has(condition.cond)) return false
-  const v = condition.value as unknown
+  const v = condition.value
   if (v === undefined || v === null) return true
   if (typeof v === 'string') return v.trim() === ''
   if (Array.isArray(v)) return v.length === 0
