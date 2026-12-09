@@ -12,7 +12,7 @@ test('an admin sets the instance limits, and shortening the trash period asks fi
     .filter({ has: page.getByRole('heading', { name: 'Limits' }) })
   const save = form.getByRole('button', { name: 'Save' })
   const days = form.getByLabel('Sign people out after inactivity (days)')
-  const trash = form.getByLabel('Delete notes from the trash after (days)')
+  const trash = form.getByLabel('Delete from the trash after (days)')
   await expect(days).toHaveValue('180')
 
   await days.fill('0')

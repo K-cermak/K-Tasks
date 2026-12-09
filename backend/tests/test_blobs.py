@@ -14,7 +14,7 @@ from app.models import Blob
 from app.services import blobs
 from app.services.clock import DAY_MS
 from tests.conftest import FakeClock
-from tests.sync_helpers import Device, new_id, note_fields
+from tests.sync_helpers import Device
 
 
 def image_bytes(fmt: str = "PNG", color: str = "red", size: tuple[int, int] = (4, 3)) -> bytes:
@@ -33,28 +33,6 @@ def upload(client: TestClient, data: bytes, blob_hash: str | None = None) -> Any
         content=data,
         headers={"Content-Type": "application/octet-stream"},
     )
-
-
-def attach(device: Device, blob_hash: str, note_id: str | None = None) -> tuple[str, str]:
-    note_id = note_id or new_id()
-    attachment_id = new_id()
-    device.sync(
-        device.op("note", note_id, note_fields(), base_seq=0),
-        device.op(
-            "attachment",
-            attachment_id,
-            {
-                "note_id": note_id,
-                "blob_hash": blob_hash,
-                "mime": "image/png",
-                "width": 4,
-                "height": 3,
-                "size": 10,
-                "position": "a0",
-            },
-        ),
-    )
-    return note_id, attachment_id
 
 
 def test_blob_endpoints_need_a_session(client: TestClient) -> None:
@@ -139,28 +117,20 @@ def test_accepted_formats(device: Device) -> None:
         assert upload(device.client, image_bytes(fmt, color="blue")).status_code == 204, fmt
 
 
-def test_cleanup_after_purge(app: FastAPI, device: Device, settings: Settings, fake_clock: FakeClock) -> None:
-    kept, purged, shared, unattached = (image_bytes(color=c) for c in ("red", "green", "blue", "white"))
-    for data in (kept, purged, shared, unattached):
-        assert upload(device.client, data).status_code == 204
-    attach(device, sha(kept))
-    gone_note, _ = attach(device, sha(purged))
-    shared_a, _ = attach(device, sha(shared))
-    attach(device, sha(shared))
-    device.sync(device.op("note", gone_note, kind="purge"), device.op("note", shared_a, kind="purge"))
+def test_unreferenced_uploads_go_after_the_grace_period(
+    app: FastAPI, device: Device, settings: Settings, fake_clock: FakeClock
+) -> None:
+    data = image_bytes()
+    assert upload(device.client, data).status_code == 204
 
-    # A fresh upload may still be waiting for its attachment op, so nothing goes at once.
+    # A fresh upload may still be waiting for the op that links it, so nothing goes at once.
     run_maintenance(app, clean_up=False)
-    assert all(blobs.blob_path(settings, sha(d)).exists() for d in (kept, purged, shared, unattached))
+    assert blobs.blob_path(settings, sha(data)).exists()
 
     fake_clock.advance(2 * DAY_MS)
     run_maintenance(app, clean_up=False)
-    assert blobs.blob_path(settings, sha(kept)).exists()
-    assert blobs.blob_path(settings, sha(shared)).exists()
-    assert not blobs.blob_path(settings, sha(purged)).exists()
-    assert not blobs.blob_path(settings, sha(unattached)).exists()
-    assert device.client.head(f"/api/v1/blobs/{sha(purged)}").status_code == 404
-    assert device.client.get(f"/api/v1/blobs/{sha(shared)}").status_code == 200
+    assert not blobs.blob_path(settings, sha(data)).exists()
+    assert device.client.head(f"/api/v1/blobs/{sha(data)}").status_code == 404
 
 
 def test_cleanup_keeps_a_file_another_user_still_has(
@@ -168,10 +138,9 @@ def test_cleanup_keeps_a_file_another_user_still_has(
 ) -> None:
     data = image_bytes()
     other = Device(make_user("b@example.com"))
-    for client in (device.client, other.client):
-        assert upload(client, data).status_code == 204
-    attach(other, sha(data))
+    assert upload(device.client, data).status_code == 204
     fake_clock.advance(2 * DAY_MS)
+    assert upload(other.client, data).status_code == 204
     run_maintenance(app, clean_up=False)
     assert device.client.head(f"/api/v1/blobs/{sha(data)}").status_code == 404
     assert other.client.get(f"/api/v1/blobs/{sha(data)}").content == data

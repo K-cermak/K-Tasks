@@ -80,7 +80,7 @@ describe('applyLocale', () => {
     await applyLocale('cs')
     expect(i18n.global.locale.value).toBe('cs')
     expect(document.documentElement.lang).toBe('cs')
-    expect(i18n.global.t('checklist.checked', { count: 3 }, 3)).toMatch(/^3 /)
+    expect(i18n.global.t('sync.unsent', { count: 3 }, 3)).toMatch(/^3 /)
     await applyLocale('ar')
     expect(document.documentElement.dir).toBe('rtl')
     await applyLocale('en')

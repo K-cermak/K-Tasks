@@ -6,7 +6,7 @@ import { iconButton } from '@/components/ui/menu'
 
 // Search runs locally as you type; the query lives in the URL, so Back leaves the results. The
 // search view opens with the first character, not on focus: tabbing through the field must not
-// take a keyboard user away from their notes.
+// take a keyboard user away from their screen.
 const route = useRoute()
 const router = useRouter()
 const input = ref<HTMLInputElement | null>(null)
@@ -25,7 +25,7 @@ function close(): void {
   input.value?.blur()
   if (route.name !== 'search') return
   if (window.history.state?.back) router.back()
-  else void router.replace('/')
+  else void router.replace({ name: 'home' })
 }
 
 defineExpose({ focus: () => input.value?.focus() })

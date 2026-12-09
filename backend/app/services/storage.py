@@ -1,9 +1,9 @@
 """Storage quotas (SPEC 7, Storage quotas): what a user stores, and how much they may."""
 
-from sqlalchemy import Text, cast, func, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import Blob, ChecklistItem, Note, Setting, User
+from app.models import Blob, Setting, User
 from app.schemas.account import StorageStatus
 
 DEFAULT_LIMIT_KEY = "default_storage_limit_bytes"
@@ -11,19 +11,9 @@ UNLIMITED = -1
 
 
 def used_bytes(db: Session, user: User) -> int:
-    """Note text, trash included, plus each of the user's stored images once."""
-    note_text = db.scalar(
-        select(
-            func.coalesce(func.sum(func.length(Note.title) + func.length(cast(Note.content, Text))), 0)
-        ).where(Note.user_id == user.id, Note.deleted.is_(False))
-    )
-    item_text = db.scalar(
-        select(func.coalesce(func.sum(func.length(ChecklistItem.text)), 0)).where(
-            ChecklistItem.user_id == user.id, ChecklistItem.deleted.is_(False)
-        )
-    )
-    images = db.scalar(select(func.coalesce(func.sum(Blob.size), 0)).where(Blob.user_id == user.id))
-    return int(note_text or 0) + int(item_text or 0) + int(images or 0)
+    """Each of the user's stored blobs once; the text of synced data joins it with its entities."""
+    blobs = db.scalar(select(func.coalesce(func.sum(Blob.size), 0)).where(Blob.user_id == user.id))
+    return int(blobs or 0)
 
 
 def default_limit(db: Session) -> int | None:

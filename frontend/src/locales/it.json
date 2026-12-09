@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Note che funzionano offline e si sincronizzano su tutti i tuoi dispositivi.",
     "version": "Versione {version}",
-    "loading": "Connessione al server…",
-    "error": "Impossibile raggiungere il server.",
-    "showcase": "Vetrina dell’interfaccia",
-    "signedInAs": "Accesso eseguito come {name} ({email}).",
     "signOut": "Esci"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Sistema",
     "light": "Chiaro",
     "dark": "Scuro"
-  },
-  "showcase": {
-    "title": "Vetrina dell’interfaccia",
-    "intro": "Componenti e token di design di base. Questa pagina serve per la revisione del design e verrà rimossa.",
-    "typography": "Tipografia",
-    "headingSample": "Spesa per il fine settimana",
-    "bodySample": "Il testo normale è Geist a 14 px. Le etichette sono a 13 px nel colore attenuato e i metadati a 12 px monospaziati.",
-    "metaSample": "Modificata: 14:32",
-    "buttons": "Pulsanti",
-    "primary": "Salva modifiche",
-    "secondary": "Annulla",
-    "ghost": "Altre opzioni",
-    "danger": "Elimina definitivamente",
-    "disabled": "Disattivato",
-    "loading": "Invio in corso",
-    "iconButton": "Archivia",
-    "pin": "Fissa",
-    "colour": "Colore",
-    "inputs": "Campi di testo",
-    "email": "Email",
-    "emailPlaceholder": "tu{'@'}esempio.com",
-    "password": "Password",
-    "passwordError": "Usa almeno 10 caratteri.",
-    "displayName": "Nome visualizzato",
-    "disabledInput": "Non modificabile",
-    "message": "Messaggio",
-    "messagePlaceholder": "Scrivi qualcosa…",
-    "checkboxes": "Caselle di controllo",
-    "checkboxMilk": "Latte",
-    "checkboxBread": "Pane",
-    "checkboxDisabled": "Disattivata",
-    "notices": "Avvisi",
-    "noticeNeutral": "Le note nel cestino vengono eliminate dopo 7 giorni.",
-    "noticeInfo": "È disponibile un aggiornamento.",
-    "noticeWarning": "3 modifiche non sono ancora state inviate.",
-    "noticeError": "La password non è corretta.",
-    "noticeSuccess": "Password modificata.",
-    "tokens": "Token",
-    "palette": "Colori delle note",
-    "noteTitle": "Titolo della nota",
-    "noteBody": "Testo color inchiostro sul colore della nota."
   },
   "notFound": "Questa pagina non esiste.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Riattiva",
       "delete": "Elimina account",
       "deleteTitle": "Eliminare {name}?",
-      "deleteMessage": "L’account, le note e le immagini di questa persona verranno eliminati definitivamente."
+      "deleteMessage": "L’account, i dati, le immagini e i file di questa persona verranno eliminati definitivamente."
     },
     "registration": {
       "title": "Registrazione",
@@ -176,8 +130,8 @@
       "title": "Limiti",
       "range": "Inserisci un numero intero da {min} a {max}.",
       "trash_retention_days": {
-        "label": "Elimina le note dal cestino dopo (giorni)",
-        "hint": "Si conta da quando una nota viene spostata nel cestino. Con 0 le note restano finché il cestino non viene svuotato manualmente."
+        "label": "Elimina dal cestino dopo (giorni)",
+        "hint": "Si conta da quando un elemento viene spostato nel cestino. Con 0 elementi, dataset e pagine restano finché il cestino non viene svuotato manualmente."
       },
       "max_image_mb": {
         "label": "Dimensione massima delle immagini (MB)",
@@ -187,9 +141,9 @@
         "label": "Disconnetti dopo un periodo di inattività (giorni)",
         "hint": "Per quanto tempo le persone restano connesse senza aprire l’app. Ogni visita azzera il conteggio."
       },
-      "shortenTitle": "Eliminare le note più vecchie nel cestino?",
+      "shortenTitle": "Eliminare gli elementi più vecchi dal cestino?",
       "shortenConfirm": "Salva ed elimina",
-      "shortenMessage": "Le note nel cestino da più di {days} giorno verranno eliminate definitivamente entro un’ora. | Le note nel cestino da più di {days} giorni verranno eliminate definitivamente entro un’ora."
+      "shortenMessage": "Tutto ciò che è nel cestino da più di {days} giorno verrà eliminato definitivamente entro un’ora. | Tutto ciò che è nel cestino da più di {days} giorni verrà eliminato definitivamente entro un’ora."
     },
     "status": {
       "title": "Istanza",
@@ -243,7 +197,7 @@
     "totp_enabled": "La verifica in due passaggi è già attiva.",
     "no_password": "Per gli account che usano il Single Sign-On, la verifica in due passaggi è gestita dal Single Sign-On stesso.",
     "insufficient_scope": "Questo token consente solo la lettura.",
-    "storage_full": "Lo spazio di archiviazione è pieno. Elimina note o immagini per liberare spazio.",
+    "storage_full": "Lo spazio di archiviazione è pieno. Elimina elementi, immagini o file per liberare spazio.",
     "captcha_failed": "Completa la verifica captcha.",
     "captcha_unavailable": "Impossibile raggiungere il servizio captcha. Riprova.",
     "captcha_secret_invalid": "Il provider del captcha non accetta questa chiave segreta.",
@@ -258,7 +212,7 @@
     "error": "Errore di sincronizzazione",
     "unauthorized": "Disconnesso",
     "unsent": "{count} modifica non inviata | {count} modifiche non inviate",
-    "signInAgain": "La sessione è scaduta. Le note restano su questo dispositivo; accedi di nuovo per sincronizzarle.",
+    "signInAgain": "La sessione è scaduta. I dati restano su questo dispositivo; accedi di nuovo per sincronizzarli.",
     "rejected": "Il server ha rifiutato {count} modifica. | Il server ha rifiutato {count} modifiche.",
     "unsentLabel": "Modifiche non inviate",
     "rejectedLabel": "Rifiutate dal server",
@@ -266,9 +220,9 @@
     "never": "Mai",
     "now": "Sincronizza ora",
     "pullFailed": {
-      "offline": "Sei offline. Le note verranno sincronizzate quando tornerai online.",
+      "offline": "Sei offline. Le modifiche verranno sincronizzate quando tornerai online.",
       "error": "Sincronizzazione non riuscita. Verrà ritentata automaticamente.",
-      "unauthorized": "La sessione è scaduta. Accedi di nuovo per sincronizzare le note."
+      "unauthorized": "La sessione è scaduta. Accedi di nuovo per sincronizzare le modifiche."
     },
     "about": {
       "idle": "Connessione al server.",
@@ -276,7 +230,7 @@
       "synced": "Tutto ciò che è su questo dispositivo è sul server.",
       "offline": "Le modifiche vengono salvate su questo dispositivo e sincronizzate quando tornerai online.",
       "error": "L’ultima sincronizzazione non è riuscita. Verrà ritentata automaticamente.",
-      "unauthorized": "Le note restano su questo dispositivo. Accedi di nuovo per sincronizzarle."
+      "unauthorized": "I dati restano su questo dispositivo. Accedi di nuovo per sincronizzarli."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Questo dispositivo ha {count} modifica che non ha raggiunto il server. Andrà persa. | Questo dispositivo ha {count} modifiche che non hanno raggiunto il server. Andranno perse.",
     "discard": "Scarta e continua"
   },
-  "note": {
-    "title": "Titolo",
-    "body": "Scrivi una nota…",
-    "untitled": "Nota senza titolo",
-    "emptyCard": "Nota vuota",
-    "editor": "Modifica nota",
-    "color": "Colore di sfondo",
-    "pin": "Fissa nota",
-    "unpin": "Sblocca nota",
-    "archive": "Archivia",
-    "unarchive": "Annulla archiviazione",
-    "more": "Altro",
-    "delete": "Elimina nota",
-    "copy": "Crea una copia",
-    "restore": "Ripristina",
-    "deleteForever": "Elimina definitivamente",
-    "deleteForeverTitle": "Eliminare definitivamente questa nota?",
-    "deleteForeverMessage": "Verrà rimossa da tutti i tuoi dispositivi. L’operazione non può essere annullata.",
-    "archived": "Nota archiviata",
-    "unarchived": "Nota rimossa dall’archivio",
-    "trashed": "Nota spostata nel cestino",
-    "discarded": "Nota vuota eliminata",
-    "restored": "Nota ripristinata",
-    "copied": "Copia creata",
-    "edited": "Modificata: {time}",
-    "conflictCopy": "Copia in conflitto",
-    "openOriginal": "Apri originale",
-    "dismissConflict": "Ignora",
-    "showCheckboxes": "Mostra caselle di controllo",
-    "hideCheckboxes": "Nascondi caselle di controllo"
-  },
-  "checklist": {
-    "item": "Elemento dell’elenco",
-    "add": "Elemento dell’elenco",
-    "remove": "Rimuovi elemento",
-    "checked": "{count} elemento spuntato | {count} elementi spuntati"
-  },
-  "colors": {
-    "default": "Predefinito",
-    "coral": "Corallo",
-    "peach": "Pesca",
-    "sand": "Sabbia",
-    "mint": "Menta",
-    "sage": "Salvia",
-    "fog": "Nebbia",
-    "storm": "Tempesta",
-    "dusk": "Crepuscolo",
-    "blossom": "Fiore",
-    "clay": "Argilla",
-    "chalk": "Gesso"
-  },
-  "format": {
-    "title": "Formattazione",
-    "h1": "Titolo 1",
-    "h2": "Titolo 2",
-    "normal": "Testo normale",
-    "bold": "Grassetto",
-    "italic": "Corsivo",
-    "underline": "Sottolineato",
-    "clear": "Cancella formattazione"
-  },
-  "composer": {
-    "placeholder": "Scrivi una nota…",
-    "new": "Nuova nota",
-    "newList": "Nuovo elenco"
-  },
-  "notes": {
-    "pinned": "Fissate",
-    "others": "Altre",
-    "active": "Note",
-    "archived": "Archivio"
-  },
-  "empty": {
-    "notes": "Le note che aggiungi vengono visualizzate qui",
-    "archive": "Le note archiviate vengono visualizzate qui",
-    "trash": "Nessuna nota nel cestino",
-    "label": "Ancora nessuna nota con questa etichetta",
-    "search": "Nessuna nota corrispondente",
-    "searchPrompt": "Cerca nelle tue note"
-  },
-  "trash": {
-    "notice": "Le note nel cestino vengono eliminate dopo {days} giorno. | Le note nel cestino vengono eliminate dopo {days} giorni.",
-    "empty": "Svuota cestino",
-    "emptyTitle": "Svuotare il cestino?",
-    "emptyMessage": "Tutte le note nel cestino verranno eliminate definitivamente da tutti i tuoi dispositivi."
-  },
   "nav": {
     "label": "Navigazione principale",
-    "notes": "Note",
     "archive": "Archivio",
-    "trash": "Cestino"
+    "trash": "Cestino",
+    "today": "Oggi",
+    "upcoming": "In arrivo",
+    "starred": "Preferiti",
+    "pages": "Pagine",
+    "datasets": "Dataset"
   },
   "topbar": {
     "menu": "Menu principale",
-    "settings": "Opzioni di visualizzazione",
-    "gridView": "Visualizzazione a griglia",
-    "listView": "Visualizzazione a elenco"
-  },
-  "labels": {
-    "edit": "Modifica etichette",
-    "new": "Crea nuova etichetta",
-    "add": "Aggiungi etichetta",
-    "pickerTitle": "Etichetta nota",
-    "filter": "Inserisci il nome dell’etichetta",
-    "create": "Crea “{name}”",
-    "exists": "Esiste già un’etichetta con questo nome.",
-    "deleted": "Etichetta eliminata",
-    "delete": "Elimina etichetta {name}",
-    "rename": "Rinomina etichetta {name}",
-    "remove": "Rimuovi etichetta {name}",
-    "removed": "Etichetta rimossa dalla nota"
+    "settings": "Opzioni di visualizzazione"
   },
   "pwa": {
     "updateReady": "Aggiornamento disponibile",
     "reload": "Ricarica",
-    "installHint": "Aggiungi questa app alla schermata Home: apri il menu Condividi di Safari (sugli iPhone più recenti si trova sotto ⋯), poi scegli “Aggiungi alla schermata Home” (sotto “Mostra altro” se non compare). Altrimenti Safari potrebbe rimuovere le tue note da questo dispositivo dopo una settimana di inutilizzo.",
+    "installHint": "Aggiungi questa app alla schermata Home: apri il menu Condividi di Safari (sugli iPhone più recenti si trova sotto ⋯), poi scegli “Aggiungi alla schermata Home” (sotto “Mostra altro” se non compare). Altrimenti Safari potrebbe rimuovere i tuoi dati da questo dispositivo dopo una settimana di inutilizzo.",
     "installFirst": "Aggiungi prima l’app alla schermata Home, così accedi una volta sola: apri il menu Condividi di Safari (sugli iPhone più recenti si trova sotto ⋯), poi scegli “Aggiungi alla schermata Home” (sotto “Mostra altro” se non compare).",
     "dismiss": "Ho capito"
-  },
-  "selection": {
-    "select": "Seleziona nota",
-    "count": "Selezionate: {count}",
-    "clear": "Annulla selezione",
-    "labels": "Modifica etichette",
-    "archived": "{count} nota archiviata | {count} note archiviate",
-    "unarchived": "{count} nota rimossa dall’archivio | {count} note rimosse dall’archivio",
-    "trashed": "{count} nota spostata nel cestino | {count} note spostate nel cestino",
-    "restored": "{count} nota ripristinata | {count} note ripristinate",
-    "deleteForeverTitle": "Eliminare definitivamente questa nota? | Eliminare definitivamente {count} note?"
   },
   "settings": {
     "downloadOnDemand": "Scarica le immagini su richiesta",
@@ -421,16 +266,13 @@
       "title": "Profilo",
       "language": "Lingua",
       "languageSystem": "Uguale al dispositivo",
-      "view": "Layout delle note",
-      "grid": "Griglia",
-      "list": "Elenco",
       "timeFormat": "Formato dell’ora",
       "hours24": "24 ore",
       "hours12": "12 ore"
     },
     "storage": {
       "title": "Spazio di archiviazione",
-      "intro": "Il testo delle tue note e le tue immagini, comprese le note nel cestino."
+      "intro": "Il testo dei tuoi dataset e delle tue pagine, le tue immagini e i tuoi file, compreso il contenuto del cestino."
     },
     "device": {
       "title": "Questo dispositivo",
@@ -438,7 +280,7 @@
       "textSize": "Dimensioni del testo",
       "textSizeHint": "Su iPhone o iPad il testo segue anche le dimensioni del testo impostate nel sistema.",
       "onDemandHint": "Le immagini restano sul server finché non le tocchi. Risparmia dati e spazio sul dispositivo.",
-      "usage": "{size} su questo dispositivo: l’app stessa più le note e le immagini scaricate",
+      "usage": "{size} su questo dispositivo: l’app stessa più i dati, le immagini e i file scaricati",
       "textSizes": {
         "s": "Piccole",
         "m": "Predefinite",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Elimina account",
-      "intro": "Elimina il tuo account con tutte le note, le etichette e le immagini, sul server e su questo dispositivo. L’operazione non può essere annullata.",
+      "intro": "Elimina il tuo account con tutti i dataset, le pagine, le immagini e i file, sul server e su questo dispositivo. L’operazione non può essere annullata.",
       "email": "Il tuo indirizzo email",
       "submit": "Elimina account",
       "confirmTitle": "Eliminare il tuo account?",
-      "confirmMessage": "Tutte le tue note, etichette e immagini verranno eliminate definitivamente.",
+      "confirmMessage": "Tutti i tuoi dataset, le pagine, le immagini e i file verranno eliminati definitivamente.",
       "lastAdmin": "Sei l’unico amministratore. Prima rendi amministratore qualcun altro."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "Token API",
-      "intro": "I token consentono agli script di leggere o modificare le tue note tramite l’API REST. Non possono accedere al tuo account, alle impostazioni di sicurezza o all’amministrazione.",
+      "intro": "I token consentono agli script di leggere o modificare i tuoi dataset e i relativi elementi tramite l’API REST. Non possono accedere al tuo account, alle impostazioni di sicurezza o all’amministrazione.",
       "docs": "Leggi la documentazione dell’API.",
       "name": "Nome",
       "scope": "Accesso",
@@ -519,21 +361,10 @@
       "title": "Sicurezza"
     }
   },
-  "images": {
-    "add": "Aggiungi immagine",
-    "newNote": "Nuova nota con immagine",
-    "remove": "Rimuovi immagine",
-    "download": "Scarica immagine",
-    "viewer": "Immagine",
-    "previous": "Immagine precedente",
-    "next": "Immagine successiva",
-    "unsupported": "Si possono aggiungere solo immagini JPEG, PNG, WebP e GIF.",
-    "unreadable": "Impossibile leggere questa immagine.",
-    "too_large": "Le immagini possono essere al massimo di {mb} MB."
-  },
   "search": {
     "placeholder": "Cerca",
-    "close": "Chiudi ricerca"
+    "close": "Chiudi ricerca",
+    "title": "Cerca"
   },
   "oidc": {
     "signIn": "Accedi con {provider}",
@@ -543,13 +374,16 @@
     "title": "Spazio di archiviazione",
     "used": "{used} di {limit} utilizzati",
     "usedUnlimited": "{used} utilizzati",
-    "full": "Lo spazio di archiviazione è pieno. Elimina note o immagini per liberare spazio.",
-    "fullNotice": "Lo spazio di archiviazione è pieno: puoi modificare ed eliminare le note, ma non crearne di nuove né aggiungere immagini finché non liberi spazio.",
+    "full": "Lo spazio di archiviazione è pieno. Elimina elementi, immagini o file per liberare spazio.",
+    "fullNotice": "Lo spazio di archiviazione è pieno: puoi modificare ed eliminare, ma non aggiungere elementi, immagini o file finché non liberi spazio.",
     "details": "Dettagli"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Impossibile caricare il captcha.",
     "retry": "Riprova"
+  },
+  "empty": {
+    "soon": "Questa parte dell’app è ancora in costruzione."
   }
 }

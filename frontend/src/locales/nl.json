@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Notities die offline werken en synchroniseren tussen je apparaten.",
     "version": "Versie {version}",
-    "loading": "Verbinding maken met de server…",
-    "error": "De server is niet bereikbaar.",
-    "showcase": "Designoverzicht",
-    "signedInAs": "Ingelogd als {name} ({email}).",
     "signOut": "Uitloggen"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Systeem",
     "light": "Licht",
     "dark": "Donker"
-  },
-  "showcase": {
-    "title": "Designoverzicht",
-    "intro": "Basisbedieningselementen en tokens. Deze pagina is bedoeld voor designreview en wordt verwijderd.",
-    "typography": "Typografie",
-    "headingSample": "Boodschappen voor het weekend",
-    "bodySample": "Lopende tekst is 14 px Geist. Labels zijn 13 px in de gedempte kleur en metagegevens 12 px mono.",
-    "metaSample": "Bewerkt: 14:32",
-    "buttons": "Knoppen",
-    "primary": "Wijzigingen opslaan",
-    "secondary": "Annuleren",
-    "ghost": "Meer opties",
-    "danger": "Definitief verwijderen",
-    "disabled": "Uitgeschakeld",
-    "loading": "Verzenden",
-    "iconButton": "Archiveren",
-    "pin": "Vastzetten",
-    "colour": "Kleur",
-    "inputs": "Invoervelden",
-    "email": "E-mail",
-    "emailPlaceholder": "jij{'@'}example.com",
-    "password": "Wachtwoord",
-    "passwordError": "Gebruik minstens 10 tekens.",
-    "displayName": "Weergavenaam",
-    "disabledInput": "Niet bewerkbaar",
-    "message": "Bericht",
-    "messagePlaceholder": "Schrijf iets…",
-    "checkboxes": "Selectievakjes",
-    "checkboxMilk": "Melk",
-    "checkboxBread": "Brood",
-    "checkboxDisabled": "Uitgeschakeld",
-    "notices": "Meldingen",
-    "noticeNeutral": "Notities in de prullenbak worden na 7 dagen verwijderd.",
-    "noticeInfo": "Er is een update beschikbaar.",
-    "noticeWarning": "3 wijzigingen zijn nog niet verzonden.",
-    "noticeError": "Het wachtwoord is onjuist.",
-    "noticeSuccess": "Wachtwoord gewijzigd.",
-    "tokens": "Tokens",
-    "palette": "Notitiekleuren",
-    "noteTitle": "Titel van notitie",
-    "noteBody": "Inktkleurige tekst op de notitiekleur."
   },
   "notFound": "Deze pagina bestaat niet.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Opnieuw activeren",
       "delete": "Account verwijderen",
       "deleteTitle": "{name} verwijderen?",
-      "deleteMessage": "Het account, de notities en de afbeeldingen van deze persoon worden definitief verwijderd."
+      "deleteMessage": "Het account, de gegevens, de afbeeldingen en de bestanden van deze persoon worden definitief verwijderd."
     },
     "registration": {
       "title": "Registratie",
@@ -176,8 +130,8 @@
       "title": "Limieten",
       "range": "Voer een geheel getal van {min} tot {max} in.",
       "trash_retention_days": {
-        "label": "Notities uit de prullenbak verwijderen na (dagen)",
-        "hint": "Gerekend vanaf het moment dat een notitie naar de prullenbak gaat. Bij 0 blijven notities staan tot de prullenbak handmatig wordt geleegd."
+        "label": "Uit de prullenbak verwijderen na (dagen)",
+        "hint": "Gerekend vanaf het moment dat iets naar de prullenbak gaat. Bij 0 blijven items, datasets en pagina’s staan tot de prullenbak handmatig wordt geleegd."
       },
       "max_image_mb": {
         "label": "Maximale afbeeldingsgrootte (MB)",
@@ -187,9 +141,9 @@
         "label": "Uitloggen na inactiviteit (dagen)",
         "hint": "Hoelang mensen ingelogd blijven zonder de app te openen. Elk bezoek zet de teller weer op nul."
       },
-      "shortenTitle": "Oudere notities in de prullenbak verwijderen?",
+      "shortenTitle": "Oudere dingen in de prullenbak verwijderen?",
       "shortenConfirm": "Opslaan en verwijderen",
-      "shortenMessage": "Notities die langer dan {days} dag in de prullenbak staan, worden binnen een uur definitief verwijderd. | Notities die langer dan {days} dagen in de prullenbak staan, worden binnen een uur definitief verwijderd."
+      "shortenMessage": "Alles wat langer dan {days} dag in de prullenbak staat, wordt binnen een uur definitief verwijderd. | Alles wat langer dan {days} dagen in de prullenbak staat, wordt binnen een uur definitief verwijderd."
     },
     "status": {
       "title": "Instantie",
@@ -243,7 +197,7 @@
     "totp_enabled": "Verificatie in twee stappen staat al aan.",
     "no_password": "Accounts met single sign-on krijgen verificatie in twee stappen daarvandaan.",
     "insufficient_scope": "Deze token kan alleen lezen.",
-    "storage_full": "Je opslag is vol. Verwijder notities of afbeeldingen om ruimte te maken.",
+    "storage_full": "Je opslag is vol. Verwijder items, afbeeldingen of bestanden om ruimte te maken.",
     "captcha_failed": "Voltooi de captcha-controle.",
     "captcha_unavailable": "De captcha-dienst is niet bereikbaar. Probeer het opnieuw.",
     "captcha_secret_invalid": "De captcha-provider accepteert deze geheime sleutel niet.",
@@ -258,7 +212,7 @@
     "error": "Synchronisatiefout",
     "unauthorized": "Uitgelogd",
     "unsent": "{count} niet-verzonden wijziging | {count} niet-verzonden wijzigingen",
-    "signInAgain": "Je sessie is verlopen. Je notities blijven op dit apparaat; log opnieuw in om ze te synchroniseren.",
+    "signInAgain": "Je sessie is verlopen. Je gegevens blijven op dit apparaat; log opnieuw in om ze te synchroniseren.",
     "rejected": "De server heeft {count} wijziging geweigerd. | De server heeft {count} wijzigingen geweigerd.",
     "unsentLabel": "Niet-verzonden wijzigingen",
     "rejectedLabel": "Geweigerd door de server",
@@ -266,9 +220,9 @@
     "never": "Nooit",
     "now": "Nu synchroniseren",
     "pullFailed": {
-      "offline": "Je bent offline. Je notities worden gesynchroniseerd zodra je weer online bent.",
+      "offline": "Je bent offline. Je wijzigingen worden gesynchroniseerd zodra je weer online bent.",
       "error": "Synchronisatie mislukt. Er wordt automatisch opnieuw geprobeerd.",
-      "unauthorized": "Je sessie is verlopen. Log opnieuw in om je notities te synchroniseren."
+      "unauthorized": "Je sessie is verlopen. Log opnieuw in om je wijzigingen te synchroniseren."
     },
     "about": {
       "idle": "Verbinding maken met de server.",
@@ -276,7 +230,7 @@
       "synced": "Alles op dit apparaat staat op de server.",
       "offline": "Wijzigingen worden op dit apparaat opgeslagen en gesynchroniseerd zodra je weer online bent.",
       "error": "De laatste synchronisatie is mislukt. Er wordt automatisch opnieuw geprobeerd.",
-      "unauthorized": "Je notities blijven op dit apparaat. Log opnieuw in om ze te synchroniseren."
+      "unauthorized": "Je gegevens blijven op dit apparaat. Log opnieuw in om ze te synchroniseren."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Dit apparaat heeft {count} wijziging die de server nog niet heeft bereikt. Die gaat verloren. | Dit apparaat heeft {count} wijzigingen die de server nog niet hebben bereikt. Die gaan verloren.",
     "discard": "Weggooien en doorgaan"
   },
-  "note": {
-    "title": "Titel",
-    "body": "Notitie maken…",
-    "untitled": "Naamloze notitie",
-    "emptyCard": "Lege notitie",
-    "editor": "Notitie bewerken",
-    "color": "Achtergrondkleur",
-    "pin": "Notitie vastzetten",
-    "unpin": "Notitie losmaken",
-    "archive": "Archiveren",
-    "unarchive": "Uit archief halen",
-    "more": "Meer",
-    "delete": "Notitie verwijderen",
-    "copy": "Kopie maken",
-    "restore": "Herstellen",
-    "deleteForever": "Definitief verwijderen",
-    "deleteForeverTitle": "Deze notitie definitief verwijderen?",
-    "deleteForeverMessage": "Ze wordt van al je apparaten verwijderd. Dit kan niet ongedaan worden gemaakt.",
-    "archived": "Notitie gearchiveerd",
-    "unarchived": "Notitie uit archief gehaald",
-    "trashed": "Notitie naar prullenbak verplaatst",
-    "discarded": "Lege notitie verwijderd",
-    "restored": "Notitie hersteld",
-    "copied": "Kopie gemaakt",
-    "edited": "Bewerkt: {time}",
-    "conflictCopy": "Conflictkopie",
-    "openOriginal": "Origineel openen",
-    "dismissConflict": "Verbergen",
-    "showCheckboxes": "Selectievakjes tonen",
-    "hideCheckboxes": "Selectievakjes verbergen"
-  },
-  "checklist": {
-    "item": "Lijstitem",
-    "add": "Lijstitem",
-    "remove": "Item verwijderen",
-    "checked": "{count} afgevinkt item | {count} afgevinkte items"
-  },
-  "colors": {
-    "default": "Standaard",
-    "coral": "Koraal",
-    "peach": "Perzik",
-    "sand": "Zand",
-    "mint": "Munt",
-    "sage": "Salie",
-    "fog": "Mist",
-    "storm": "Storm",
-    "dusk": "Schemer",
-    "blossom": "Bloesem",
-    "clay": "Klei",
-    "chalk": "Krijt"
-  },
-  "format": {
-    "title": "Opmaak",
-    "h1": "Kop 1",
-    "h2": "Kop 2",
-    "normal": "Normale tekst",
-    "bold": "Vet",
-    "italic": "Cursief",
-    "underline": "Onderstrepen",
-    "clear": "Opmaak wissen"
-  },
-  "composer": {
-    "placeholder": "Notitie maken…",
-    "new": "Nieuwe notitie",
-    "newList": "Nieuwe lijst"
-  },
-  "notes": {
-    "pinned": "Vastgezet",
-    "others": "Overige",
-    "active": "Notities",
-    "archived": "Archief"
-  },
-  "empty": {
-    "notes": "Notities die je toevoegt, worden hier weergegeven",
-    "archive": "Je gearchiveerde notities worden hier weergegeven",
-    "trash": "Geen notities in de prullenbak",
-    "label": "Nog geen notities met dit label",
-    "search": "Geen overeenkomende notities",
-    "searchPrompt": "Doorzoek je notities"
-  },
-  "trash": {
-    "notice": "Notities in de prullenbak worden na {days} dag verwijderd. | Notities in de prullenbak worden na {days} dagen verwijderd.",
-    "empty": "Prullenbak legen",
-    "emptyTitle": "Prullenbak legen?",
-    "emptyMessage": "Alle notities in de prullenbak worden definitief verwijderd, op al je apparaten."
-  },
   "nav": {
     "label": "Hoofdnavigatie",
-    "notes": "Notities",
     "archive": "Archief",
-    "trash": "Prullenbak"
+    "trash": "Prullenbak",
+    "today": "Vandaag",
+    "upcoming": "Binnenkort",
+    "starred": "Met ster",
+    "pages": "Pagina’s",
+    "datasets": "Datasets"
   },
   "topbar": {
     "menu": "Hoofdmenu",
-    "settings": "Weergaveopties",
-    "gridView": "Rasterweergave",
-    "listView": "Lijstweergave"
-  },
-  "labels": {
-    "edit": "Labels bewerken",
-    "new": "Nieuw label maken",
-    "add": "Label toevoegen",
-    "pickerTitle": "Notitie labelen",
-    "filter": "Labelnaam invoeren",
-    "create": "‘{name}’ maken",
-    "exists": "Er bestaat al een label met deze naam.",
-    "deleted": "Label verwijderd",
-    "delete": "Label {name} verwijderen",
-    "rename": "Label {name} hernoemen",
-    "remove": "Label {name} weghalen",
-    "removed": "Label van notitie weggehaald"
+    "settings": "Weergaveopties"
   },
   "pwa": {
     "updateReady": "Update beschikbaar",
     "reload": "Opnieuw laden",
-    "installHint": "Zet deze app op je beginscherm: open in Safari het menu ‘Deel’ (op nieuwere iPhones onder ⋯) en kies ‘Zet op beginscherm’ (onder ‘Toon meer’ als het er niet tussen staat). Anders kan Safari je notities van dit apparaat verwijderen als je de app een week niet gebruikt.",
+    "installHint": "Zet deze app op je beginscherm: open in Safari het menu ‘Deel’ (op nieuwere iPhones onder ⋯) en kies ‘Zet op beginscherm’ (onder ‘Toon meer’ als het er niet tussen staat). Anders kan Safari je gegevens van dit apparaat verwijderen als je de app een week niet gebruikt.",
     "installFirst": "Zet de app eerst op je beginscherm, dan hoef je maar één keer in te loggen: open in Safari het menu ‘Deel’ (op nieuwere iPhones onder ⋯) en kies ‘Zet op beginscherm’ (onder ‘Toon meer’ als het er niet tussen staat).",
     "dismiss": "OK"
-  },
-  "selection": {
-    "select": "Notitie selecteren",
-    "count": "{count} geselecteerd",
-    "clear": "Selectie wissen",
-    "labels": "Labels wijzigen",
-    "archived": "{count} notitie gearchiveerd | {count} notities gearchiveerd",
-    "unarchived": "{count} notitie uit archief gehaald | {count} notities uit archief gehaald",
-    "trashed": "{count} notitie naar prullenbak verplaatst | {count} notities naar prullenbak verplaatst",
-    "restored": "{count} notitie hersteld | {count} notities hersteld",
-    "deleteForeverTitle": "Deze notitie definitief verwijderen? | {count} notities definitief verwijderen?"
   },
   "settings": {
     "downloadOnDemand": "Afbeeldingen downloaden wanneer nodig",
@@ -421,16 +266,13 @@
       "title": "Profiel",
       "language": "Taal",
       "languageSystem": "Zelfde als het apparaat",
-      "view": "Indeling van notities",
-      "grid": "Raster",
-      "list": "Lijst",
       "timeFormat": "Tijdnotatie",
       "hours24": "24-uurs",
       "hours12": "12-uurs"
     },
     "storage": {
       "title": "Opslag",
-      "intro": "De tekst van je notities en je afbeeldingen, inclusief notities in de prullenbak."
+      "intro": "De tekst van je datasets en pagina’s, je afbeeldingen en je bestanden, inclusief de prullenbak."
     },
     "device": {
       "title": "Dit apparaat",
@@ -438,7 +280,7 @@
       "textSize": "Tekstgrootte",
       "textSizeHint": "Op een iPhone of iPad volgt de tekst ook de tekstgrootte van het systeem.",
       "onDemandHint": "Afbeeldingen blijven op de server tot je erop tikt. Bespaart data en ruimte op het apparaat.",
-      "usage": "{size} op dit apparaat: de app zelf en de notities en afbeeldingen die erop zijn gedownload",
+      "usage": "{size} op dit apparaat: de app zelf en de gegevens, afbeeldingen en bestanden die erop zijn gedownload",
       "textSizes": {
         "s": "Klein",
         "m": "Standaard",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Account verwijderen",
-      "intro": "Verwijdert je account met al je notities, labels en afbeeldingen, op de server en op dit apparaat. Dit kan niet ongedaan worden gemaakt.",
+      "intro": "Verwijdert je account met al je datasets, pagina’s, afbeeldingen en bestanden, op de server en op dit apparaat. Dit kan niet ongedaan worden gemaakt.",
       "email": "Je e-mailadres",
       "submit": "Account verwijderen",
       "confirmTitle": "Je account verwijderen?",
-      "confirmMessage": "Al je notities, labels en afbeeldingen worden definitief verwijderd.",
+      "confirmMessage": "Al je datasets, pagina’s, afbeeldingen en bestanden worden definitief verwijderd.",
       "lastAdmin": "Je bent de enige beheerder. Maak eerst iemand anders beheerder."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "API-tokens",
-      "intro": "Met tokens kunnen scripts je notities lezen of wijzigen via de REST API. Ze hebben geen toegang tot je account, beveiligingsinstellingen of beheer.",
+      "intro": "Met tokens kunnen scripts je datasets en items lezen of wijzigen via de REST API. Ze hebben geen toegang tot je account, beveiligingsinstellingen of beheer.",
       "docs": "Lees de API-documentatie.",
       "name": "Naam",
       "scope": "Toegang",
@@ -519,21 +361,10 @@
       "title": "Beveiliging"
     }
   },
-  "images": {
-    "add": "Afbeelding toevoegen",
-    "newNote": "Nieuwe notitie met afbeelding",
-    "remove": "Afbeelding verwijderen",
-    "download": "Afbeelding downloaden",
-    "viewer": "Afbeelding",
-    "previous": "Vorige afbeelding",
-    "next": "Volgende afbeelding",
-    "unsupported": "Je kunt alleen JPEG-, PNG-, WebP- en GIF-afbeeldingen toevoegen.",
-    "unreadable": "Deze afbeelding kan niet worden gelezen.",
-    "too_large": "Afbeeldingen mogen maximaal {mb} MB zijn."
-  },
   "search": {
     "placeholder": "Zoeken",
-    "close": "Zoeken sluiten"
+    "close": "Zoeken sluiten",
+    "title": "Zoeken"
   },
   "oidc": {
     "signIn": "Inloggen met {provider}",
@@ -543,13 +374,16 @@
     "title": "Opslag",
     "used": "{used} van {limit} gebruikt",
     "usedUnlimited": "{used} gebruikt",
-    "full": "Je opslag is vol. Verwijder notities of afbeeldingen om ruimte te maken.",
-    "fullNotice": "Je opslag is vol: je kunt notities bewerken en verwijderen, maar geen notities maken of afbeeldingen toevoegen tot je ruimte vrijmaakt.",
+    "full": "Je opslag is vol. Verwijder items, afbeeldingen of bestanden om ruimte te maken.",
+    "fullNotice": "Je opslag is vol: je kunt bewerken en verwijderen, maar geen items, afbeeldingen of bestanden toevoegen tot je ruimte vrijmaakt.",
     "details": "Details"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "De captcha kan niet worden geladen.",
     "retry": "Opnieuw proberen"
+  },
+  "empty": {
+    "soon": "Dit onderdeel van de app is nog in aanbouw."
   }
 }

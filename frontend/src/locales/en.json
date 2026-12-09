@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Notes that work offline and sync across your devices.",
     "version": "Version {version}",
-    "loading": "Connecting to the server…",
-    "error": "Could not reach the server.",
-    "showcase": "Design showcase",
-    "signedInAs": "Signed in as {name} ({email}).",
     "signOut": "Sign out"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "System",
     "light": "Light",
     "dark": "Dark"
-  },
-  "showcase": {
-    "title": "Design showcase",
-    "intro": "Base controls and tokens. This page exists for design review and will be removed.",
-    "typography": "Typography",
-    "headingSample": "Groceries for the weekend",
-    "bodySample": "Body text is 14 px Geist. Labels are 13 px in the muted colour, and meta is 12 px mono.",
-    "metaSample": "Edited 14:32",
-    "buttons": "Buttons",
-    "primary": "Save changes",
-    "secondary": "Cancel",
-    "ghost": "More options",
-    "danger": "Delete forever",
-    "disabled": "Disabled",
-    "loading": "Sending",
-    "iconButton": "Archive",
-    "pin": "Pin",
-    "colour": "Colour",
-    "inputs": "Inputs",
-    "email": "E-mail",
-    "emailPlaceholder": "you{'@'}example.com",
-    "password": "Password",
-    "passwordError": "Use at least 10 characters.",
-    "displayName": "Display name",
-    "disabledInput": "Not editable",
-    "message": "Message",
-    "messagePlaceholder": "Write something…",
-    "checkboxes": "Checkboxes",
-    "checkboxMilk": "Milk",
-    "checkboxBread": "Bread",
-    "checkboxDisabled": "Disabled",
-    "notices": "Notices",
-    "noticeNeutral": "Notes in the trash are deleted after 7 days.",
-    "noticeInfo": "An update is available.",
-    "noticeWarning": "3 changes have not been sent yet.",
-    "noticeError": "The password is not correct.",
-    "noticeSuccess": "Password changed.",
-    "tokens": "Tokens",
-    "palette": "Note colours",
-    "noteTitle": "Note title",
-    "noteBody": "Ink text on the note colour."
   },
   "notFound": "This page does not exist.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Reactivate",
       "delete": "Delete account",
       "deleteTitle": "Delete {name}?",
-      "deleteMessage": "Their account, notes and images are deleted forever."
+      "deleteMessage": "Their account, data, images and files are deleted forever."
     },
     "registration": {
       "title": "Registration",
@@ -176,8 +130,8 @@
       "title": "Limits",
       "range": "Enter a whole number from {min} to {max}.",
       "trash_retention_days": {
-        "label": "Delete notes from the trash after (days)",
-        "hint": "Counted from when a note is moved to the trash. 0 keeps notes until the trash is emptied manually."
+        "label": "Delete from the trash after (days)",
+        "hint": "Counted from when something is moved to the trash. 0 keeps items, datasets and pages until the trash is emptied manually."
       },
       "max_image_mb": {
         "label": "Maximum image size (MB)",
@@ -187,9 +141,9 @@
         "label": "Sign people out after inactivity (days)",
         "hint": "How long people stay signed in without opening the app. Each visit resets it."
       },
-      "shortenTitle": "Delete older notes in the trash?",
+      "shortenTitle": "Delete older things from the trash?",
       "shortenConfirm": "Save and delete",
-      "shortenMessage": "Notes that have been in the trash longer than {days} day will be deleted forever within the hour. | Notes that have been in the trash longer than {days} days will be deleted forever within the hour."
+      "shortenMessage": "Everything that has been in the trash longer than {days} day will be deleted forever within the hour. | Everything that has been in the trash longer than {days} days will be deleted forever within the hour."
     },
     "status": {
       "title": "Instance",
@@ -243,7 +197,7 @@
     "totp_enabled": "Two-step verification is already on.",
     "no_password": "Accounts that use single sign-on get two-step verification from it.",
     "insufficient_scope": "This token can only read.",
-    "storage_full": "Your storage is full. Delete notes or images to make room.",
+    "storage_full": "Your storage is full. Delete items, images or files to make room.",
     "captcha_failed": "Complete the captcha check.",
     "captcha_unavailable": "The captcha service could not be reached. Try again.",
     "captcha_secret_invalid": "The captcha provider does not accept this secret key.",
@@ -258,7 +212,7 @@
     "error": "Sync error",
     "unauthorized": "Signed out",
     "unsent": "{count} unsent change | {count} unsent changes",
-    "signInAgain": "Your session has ended. Your notes stay on this device; sign in again to sync them.",
+    "signInAgain": "Your session has ended. Your data stays on this device; sign in again to sync it.",
     "rejected": "The server refused {count} change. | The server refused {count} changes.",
     "unsentLabel": "Unsent changes",
     "rejectedLabel": "Refused by the server",
@@ -266,9 +220,9 @@
     "never": "Never",
     "now": "Sync now",
     "pullFailed": {
-      "offline": "You are offline. Your notes sync when you are back online.",
+      "offline": "You are offline. Your changes sync when you are back online.",
       "error": "Sync failed. It is retried automatically.",
-      "unauthorized": "Your session has ended. Sign in again to sync your notes."
+      "unauthorized": "Your session has ended. Sign in again to sync your changes."
     },
     "about": {
       "idle": "Connecting to the server.",
@@ -276,7 +230,7 @@
       "synced": "Everything on this device is on the server.",
       "offline": "Changes are saved on this device and sync when you are back online.",
       "error": "The last sync failed. It is retried automatically.",
-      "unauthorized": "Your notes stay on this device. Sign in again to sync them."
+      "unauthorized": "Your data stays on this device. Sign in again to sync it."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "This device has {count} change that has not reached the server. It will be lost. | This device has {count} changes that have not reached the server. They will be lost.",
     "discard": "Discard and continue"
   },
-  "note": {
-    "title": "Title",
-    "body": "Take a note…",
-    "untitled": "Untitled note",
-    "emptyCard": "Empty note",
-    "editor": "Edit note",
-    "color": "Background colour",
-    "pin": "Pin note",
-    "unpin": "Unpin note",
-    "archive": "Archive",
-    "unarchive": "Unarchive",
-    "more": "More",
-    "delete": "Delete note",
-    "copy": "Make a copy",
-    "restore": "Restore",
-    "deleteForever": "Delete forever",
-    "deleteForeverTitle": "Delete this note forever?",
-    "deleteForeverMessage": "It will be removed from all your devices. This cannot be undone.",
-    "archived": "Note archived",
-    "unarchived": "Note unarchived",
-    "trashed": "Note moved to trash",
-    "discarded": "Empty note discarded",
-    "restored": "Note restored",
-    "copied": "Copy created",
-    "edited": "Edited {time}",
-    "conflictCopy": "Conflicted copy",
-    "openOriginal": "Open original",
-    "dismissConflict": "Dismiss",
-    "showCheckboxes": "Show checkboxes",
-    "hideCheckboxes": "Hide checkboxes"
-  },
-  "checklist": {
-    "item": "List item",
-    "add": "List item",
-    "remove": "Remove item",
-    "checked": "{count} checked item | {count} checked items"
-  },
-  "colors": {
-    "default": "Default",
-    "coral": "Coral",
-    "peach": "Peach",
-    "sand": "Sand",
-    "mint": "Mint",
-    "sage": "Sage",
-    "fog": "Fog",
-    "storm": "Storm",
-    "dusk": "Dusk",
-    "blossom": "Blossom",
-    "clay": "Clay",
-    "chalk": "Chalk"
-  },
-  "format": {
-    "title": "Formatting",
-    "h1": "Heading 1",
-    "h2": "Heading 2",
-    "normal": "Normal text",
-    "bold": "Bold",
-    "italic": "Italic",
-    "underline": "Underline",
-    "clear": "Clear formatting"
-  },
-  "composer": {
-    "placeholder": "Take a note…",
-    "new": "New note",
-    "newList": "New list"
-  },
-  "notes": {
-    "pinned": "Pinned",
-    "others": "Others",
-    "active": "Notes",
-    "archived": "Archive"
-  },
-  "empty": {
-    "notes": "Notes you add appear here",
-    "archive": "Your archived notes appear here",
-    "trash": "No notes in the trash",
-    "label": "No notes with this label yet",
-    "search": "No matching notes",
-    "searchPrompt": "Search your notes"
-  },
-  "trash": {
-    "notice": "Notes in the trash are deleted after {days} day. | Notes in the trash are deleted after {days} days.",
-    "empty": "Empty trash",
-    "emptyTitle": "Empty the trash?",
-    "emptyMessage": "All notes in the trash will be deleted forever, on all your devices."
-  },
   "nav": {
     "label": "Main",
-    "notes": "Notes",
     "archive": "Archive",
-    "trash": "Trash"
+    "trash": "Trash",
+    "today": "Today",
+    "upcoming": "Upcoming",
+    "starred": "Starred",
+    "pages": "Pages",
+    "datasets": "Datasets"
   },
   "topbar": {
     "menu": "Main menu",
-    "settings": "Display options",
-    "gridView": "Grid view",
-    "listView": "List view"
-  },
-  "labels": {
-    "edit": "Edit labels",
-    "new": "Create new label",
-    "add": "Add label",
-    "pickerTitle": "Label note",
-    "filter": "Enter label name",
-    "create": "Create “{name}”",
-    "exists": "A label with this name already exists.",
-    "deleted": "Label deleted",
-    "delete": "Delete label {name}",
-    "rename": "Rename label {name}",
-    "remove": "Remove label {name}",
-    "removed": "Label removed from the note"
+    "settings": "Display options"
   },
   "pwa": {
     "updateReady": "Update available",
     "reload": "Reload",
-    "installHint": "Add this app to your Home Screen: open Safari’s Share menu (on newer iPhones it is under ⋯), then choose “Add to Home Screen” (under “View More” if it is not listed). Safari may otherwise remove your notes from this device after a week without use.",
+    "installHint": "Add this app to your Home Screen: open Safari’s Share menu (on newer iPhones it is under ⋯), then choose “Add to Home Screen” (under “View More” if it is not listed). Safari may otherwise remove your data from this device after a week without use.",
     "installFirst": "Add this app to your Home Screen first, so you only sign in once: open Safari’s Share menu (on newer iPhones it is under ⋯), then choose “Add to Home Screen” (under “View More” if it is not listed).",
     "dismiss": "Got it"
-  },
-  "selection": {
-    "select": "Select note",
-    "count": "{count} selected",
-    "clear": "Clear selection",
-    "labels": "Change labels",
-    "archived": "{count} note archived | {count} notes archived",
-    "unarchived": "{count} note unarchived | {count} notes unarchived",
-    "trashed": "{count} note moved to trash | {count} notes moved to trash",
-    "restored": "{count} note restored | {count} notes restored",
-    "deleteForeverTitle": "Delete this note forever? | Delete {count} notes forever?"
   },
   "settings": {
     "downloadOnDemand": "Download images on demand",
@@ -421,16 +266,13 @@
       "title": "Profile",
       "language": "Language",
       "languageSystem": "Same as the device",
-      "view": "Notes layout",
-      "grid": "Grid",
-      "list": "List",
       "timeFormat": "Time format",
       "hours24": "24-hour",
       "hours12": "12-hour"
     },
     "storage": {
       "title": "Storage",
-      "intro": "The text of your notes and your images, notes in the trash included."
+      "intro": "The text of your datasets and pages, your images and your files, the trash included."
     },
     "device": {
       "title": "This device",
@@ -438,7 +280,7 @@
       "textSize": "Text size",
       "textSizeHint": "On an iPhone or iPad, text also follows the system’s text size.",
       "onDemandHint": "Images stay on the server until you tap them. Saves data and space on the device.",
-      "usage": "{size} on this device: the app itself and the notes and images downloaded to it",
+      "usage": "{size} on this device: the app itself and the data, images and files downloaded to it",
       "textSizes": {
         "s": "Small",
         "m": "Default",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Delete account",
-      "intro": "Deletes your account with all your notes, labels and images, on the server and on this device. This cannot be undone.",
+      "intro": "Deletes your account with all your datasets, pages, images and files, on the server and on this device. This cannot be undone.",
       "email": "Your e-mail address",
       "submit": "Delete account",
       "confirmTitle": "Delete your account?",
-      "confirmMessage": "All your notes, labels and images will be deleted forever.",
+      "confirmMessage": "All your datasets, pages, images and files will be deleted forever.",
       "lastAdmin": "You are the only administrator. Make someone else an administrator first."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "API tokens",
-      "intro": "Tokens let scripts read or change your notes through the REST API. They cannot reach your account, security settings or administration.",
+      "intro": "Tokens let scripts read or change your datasets and items through the REST API. They cannot reach your account, security settings or administration.",
       "docs": "Read the API documentation.",
       "name": "Name",
       "scope": "Access",
@@ -519,21 +361,10 @@
       "title": "Security"
     }
   },
-  "images": {
-    "add": "Add image",
-    "newNote": "New note with image",
-    "remove": "Remove image",
-    "download": "Download image",
-    "viewer": "Image",
-    "previous": "Previous image",
-    "next": "Next image",
-    "unsupported": "Only JPEG, PNG, WebP and GIF images can be added.",
-    "unreadable": "This image could not be read.",
-    "too_large": "Images can be at most {mb} MB."
-  },
   "search": {
     "placeholder": "Search",
-    "close": "Close search"
+    "close": "Close search",
+    "title": "Search"
   },
   "oidc": {
     "signIn": "Sign in with {provider}",
@@ -543,13 +374,16 @@
     "title": "Storage",
     "used": "{used} of {limit} used",
     "usedUnlimited": "{used} used",
-    "full": "Your storage is full. Delete notes or images to make room.",
-    "fullNotice": "Your storage is full: you can edit and delete notes, but not create notes or add images until you free up space.",
+    "full": "Your storage is full. Delete items, images or files to make room.",
+    "fullNotice": "Your storage is full: you can edit and delete, but not add items, images or files until you free up space.",
     "details": "Details"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "The captcha could not be loaded.",
     "retry": "Try again"
+  },
+  "empty": {
+    "soon": "This part of the app is still being built."
   }
 }

@@ -12,7 +12,6 @@ const me: Me = {
   is_admin: false,
   locale: 'en',
   theme: 'system',
-  default_view: 'grid',
   time_format: '24h',
   totp_enabled: false,
   has_password: true,

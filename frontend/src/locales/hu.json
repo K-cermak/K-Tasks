@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Jegyzetek, amelyek offline is működnek, és szinkronizálódnak az eszközeid között.",
     "version": "Verzió: {version}",
-    "loading": "Csatlakozás a szerverhez…",
-    "error": "Nem sikerült elérni a szervert.",
-    "showcase": "Dizájnbemutató",
-    "signedInAs": "Bejelentkezve: {name} ({email}).",
     "signOut": "Kijelentkezés"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Rendszer",
     "light": "Világos",
     "dark": "Sötét"
-  },
-  "showcase": {
-    "title": "Dizájnbemutató",
-    "intro": "Alapvezérlők és tokenek. Ez az oldal a dizájn átnézésére szolgál, később eltávolítjuk.",
-    "typography": "Tipográfia",
-    "headingSample": "Bevásárlás a hétvégére",
-    "bodySample": "A szövegtörzs 14 px-es Geist. A címkék 13 px-esek, halványabb színnel, a metaadatok 12 px-es monospace betűvel.",
-    "metaSample": "Szerkesztve: 14:32",
-    "buttons": "Gombok",
-    "primary": "Módosítások mentése",
-    "secondary": "Mégse",
-    "ghost": "További lehetőségek",
-    "danger": "Végleges törlés",
-    "disabled": "Letiltva",
-    "loading": "Küldés",
-    "iconButton": "Archiválás",
-    "pin": "Kitűzés",
-    "colour": "Szín",
-    "inputs": "Beviteli mezők",
-    "email": "E-mail",
-    "emailPlaceholder": "nev{'@'}example.com",
-    "password": "Jelszó",
-    "passwordError": "Legalább 10 karaktert használj.",
-    "displayName": "Megjelenített név",
-    "disabledInput": "Nem szerkeszthető",
-    "message": "Üzenet",
-    "messagePlaceholder": "Írj valamit…",
-    "checkboxes": "Jelölőnégyzetek",
-    "checkboxMilk": "Tej",
-    "checkboxBread": "Kenyér",
-    "checkboxDisabled": "Letiltva",
-    "notices": "Értesítések",
-    "noticeNeutral": "A kukában lévő jegyzetek 7 nap után törlődnek.",
-    "noticeInfo": "Frissítés érhető el.",
-    "noticeWarning": "3 módosítás még nincs elküldve.",
-    "noticeError": "A jelszó nem megfelelő.",
-    "noticeSuccess": "Jelszó módosítva.",
-    "tokens": "Tokenek",
-    "palette": "Jegyzetszínek",
-    "noteTitle": "Jegyzet címe",
-    "noteBody": "Tintaszínű szöveg a jegyzet színén."
   },
   "notFound": "Ez az oldal nem létezik.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Újraaktiválás",
       "delete": "Fiók törlése",
       "deleteTitle": "Törlöd ezt a felhasználót: {name}?",
-      "deleteMessage": "A fiókja, a jegyzetei és a képei véglegesen törlődnek."
+      "deleteMessage": "A fiókja, az adatai, a képei és a fájljai véglegesen törlődnek."
     },
     "registration": {
       "title": "Regisztráció",
@@ -176,8 +130,8 @@
       "title": "Korlátok",
       "range": "Adj meg egy egész számot {min} és {max} között.",
       "trash_retention_days": {
-        "label": "Jegyzetek törlése a kukából ennyi nap után",
-        "hint": "Attól számítva, hogy a jegyzet a kukába kerül. 0 esetén a jegyzetek a kuka kézi ürítéséig megmaradnak."
+        "label": "Törlés a kukából ennyi nap után",
+        "hint": "Attól számítva, hogy valami a kukába kerül. 0 esetén az elemek, adatkészletek és oldalak a kuka kézi ürítéséig megmaradnak."
       },
       "max_image_mb": {
         "label": "Maximális képméret (MB)",
@@ -187,9 +141,9 @@
         "label": "Kijelentkeztetés inaktivitás után (nap)",
         "hint": "Meddig maradnak bejelentkezve a felhasználók, ha nem nyitják meg az alkalmazást. Minden látogatás újraindítja."
       },
-      "shortenTitle": "Törlöd a régebbi jegyzeteket a kukából?",
+      "shortenTitle": "Törlöd a régebbi elemeket a kukából?",
       "shortenConfirm": "Mentés és törlés",
-      "shortenMessage": "Azok a jegyzetek, amelyek {days} napnál régebben vannak a kukában, egy órán belül véglegesen törlődnek. | Azok a jegyzetek, amelyek {days} napnál régebben vannak a kukában, egy órán belül véglegesen törlődnek."
+      "shortenMessage": "Minden, ami {days} napnál régebben van a kukában, egy órán belül véglegesen törlődik. | Minden, ami {days} napnál régebben van a kukában, egy órán belül véglegesen törlődik."
     },
     "status": {
       "title": "Példány",
@@ -243,7 +197,7 @@
     "totp_enabled": "A kétlépcsős azonosítás már be van kapcsolva.",
     "no_password": "Az egyszeri bejelentkezést használó fiókok a kétlépcsős azonosítást is onnan kapják.",
     "insufficient_scope": "Ez a token csak olvasásra jogosít.",
-    "storage_full": "Megtelt a tárhelyed. Törölj jegyzeteket vagy képeket, hogy helyet szabadíts fel.",
+    "storage_full": "Megtelt a tárhelyed. Törölj elemeket, képeket vagy fájlokat, hogy helyet szabadíts fel.",
     "captcha_failed": "Teljesítsd a captcha-ellenőrzést.",
     "captcha_unavailable": "A captchaszolgáltatás nem érhető el. Próbáld újra.",
     "captcha_secret_invalid": "A captchaszolgáltató nem fogadja el ezt a titkos kulcsot.",
@@ -258,7 +212,7 @@
     "error": "Szinkronizálási hiba",
     "unauthorized": "Kijelentkezve",
     "unsent": "{count} el nem küldött módosítás | {count} el nem küldött módosítás",
-    "signInAgain": "A munkameneted lejárt. A jegyzeteid ezen az eszközön maradnak; a szinkronizáláshoz jelentkezz be újra.",
+    "signInAgain": "A munkameneted lejárt. Az adataid ezen az eszközön maradnak; a szinkronizáláshoz jelentkezz be újra.",
     "rejected": "A szerver elutasított {count} módosítást. | A szerver elutasított {count} módosítást.",
     "unsentLabel": "El nem küldött módosítások",
     "rejectedLabel": "A szerver elutasította",
@@ -266,9 +220,9 @@
     "never": "Soha",
     "now": "Szinkronizálás most",
     "pullFailed": {
-      "offline": "Offline vagy. A jegyzeteid szinkronizálódnak, amint újra online leszel.",
+      "offline": "Offline vagy. A módosításaid szinkronizálódnak, amint újra online leszel.",
       "error": "A szinkronizálás nem sikerült. Automatikusan újrapróbáljuk.",
-      "unauthorized": "A munkameneted lejárt. A jegyzeteid szinkronizálásához jelentkezz be újra."
+      "unauthorized": "A munkameneted lejárt. A módosításaid szinkronizálásához jelentkezz be újra."
     },
     "about": {
       "idle": "Csatlakozás a szerverhez.",
@@ -276,7 +230,7 @@
       "synced": "Az eszközön lévő minden adat a szerveren is megvan.",
       "offline": "A módosítások ezen az eszközön mentődnek, és szinkronizálódnak, amint újra online leszel.",
       "error": "Az utolsó szinkronizálás nem sikerült. Automatikusan újrapróbáljuk.",
-      "unauthorized": "A jegyzeteid ezen az eszközön maradnak. A szinkronizálásukhoz jelentkezz be újra."
+      "unauthorized": "Az adataid ezen az eszközön maradnak. A szinkronizálásukhoz jelentkezz be újra."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Ezen az eszközön {count} módosítás még nem jutott el a szerverre, és elvész. | Ezen az eszközön {count} módosítás még nem jutott el a szerverre, és elvész.",
     "discard": "Elvetés és folytatás"
   },
-  "note": {
-    "title": "Cím",
-    "body": "Jegyzet írása…",
-    "untitled": "Cím nélküli jegyzet",
-    "emptyCard": "Üres jegyzet",
-    "editor": "Jegyzet szerkesztése",
-    "color": "Háttérszín",
-    "pin": "Jegyzet kitűzése",
-    "unpin": "Kitűzés feloldása",
-    "archive": "Archiválás",
-    "unarchive": "Archiválás visszavonása",
-    "more": "Továbbiak",
-    "delete": "Jegyzet törlése",
-    "copy": "Másolat készítése",
-    "restore": "Visszaállítás",
-    "deleteForever": "Végleges törlés",
-    "deleteForeverTitle": "Véglegesen törlöd ezt a jegyzetet?",
-    "deleteForeverMessage": "Az összes eszközödről eltávolítjuk. Ez nem vonható vissza.",
-    "archived": "Jegyzet archiválva",
-    "unarchived": "Jegyzet archiválása visszavonva",
-    "trashed": "Jegyzet a kukába helyezve",
-    "discarded": "Üres jegyzet elvetve",
-    "restored": "Jegyzet visszaállítva",
-    "copied": "Másolat létrehozva",
-    "edited": "Szerkesztve: {time}",
-    "conflictCopy": "Ütköző másolat",
-    "openOriginal": "Eredeti megnyitása",
-    "dismissConflict": "Elvetés",
-    "showCheckboxes": "Jelölőnégyzetek megjelenítése",
-    "hideCheckboxes": "Jelölőnégyzetek elrejtése"
-  },
-  "checklist": {
-    "item": "Listaelem",
-    "add": "Listaelem",
-    "remove": "Elem eltávolítása",
-    "checked": "{count} bejelölt elem | {count} bejelölt elem"
-  },
-  "colors": {
-    "default": "Alapértelmezett",
-    "coral": "Korall",
-    "peach": "Barack",
-    "sand": "Homok",
-    "mint": "Menta",
-    "sage": "Zsálya",
-    "fog": "Köd",
-    "storm": "Vihar",
-    "dusk": "Alkony",
-    "blossom": "Virág",
-    "clay": "Agyag",
-    "chalk": "Kréta"
-  },
-  "format": {
-    "title": "Formázás",
-    "h1": "Címsor 1",
-    "h2": "Címsor 2",
-    "normal": "Normál szöveg",
-    "bold": "Félkövér",
-    "italic": "Dőlt",
-    "underline": "Aláhúzott",
-    "clear": "Formázás törlése"
-  },
-  "composer": {
-    "placeholder": "Jegyzet írása…",
-    "new": "Új jegyzet",
-    "newList": "Új lista"
-  },
-  "notes": {
-    "pinned": "Kitűzött",
-    "others": "Egyéb",
-    "active": "Jegyzetek",
-    "archived": "Archívum"
-  },
-  "empty": {
-    "notes": "A hozzáadott jegyzeteid itt jelennek meg",
-    "archive": "Az archivált jegyzeteid itt jelennek meg",
-    "trash": "Nincs jegyzet a kukában",
-    "label": "Még nincs jegyzet ezzel a címkével",
-    "search": "Nincs találat",
-    "searchPrompt": "Keresés a jegyzeteidben"
-  },
-  "trash": {
-    "notice": "A kukában lévő jegyzetek {days} nap után törlődnek. | A kukában lévő jegyzetek {days} nap után törlődnek.",
-    "empty": "Kuka ürítése",
-    "emptyTitle": "Kiüríted a kukát?",
-    "emptyMessage": "A kukában lévő összes jegyzet véglegesen törlődik, az összes eszközödön."
-  },
   "nav": {
     "label": "Fő navigáció",
-    "notes": "Jegyzetek",
     "archive": "Archívum",
-    "trash": "Kuka"
+    "trash": "Kuka",
+    "today": "Ma",
+    "upcoming": "Közelgő",
+    "starred": "Csillagozott",
+    "pages": "Oldalak",
+    "datasets": "Adatkészletek"
   },
   "topbar": {
     "menu": "Főmenü",
-    "settings": "Megjelenítési beállítások",
-    "gridView": "Rácsnézet",
-    "listView": "Listanézet"
-  },
-  "labels": {
-    "edit": "Címkék szerkesztése",
-    "new": "Új címke létrehozása",
-    "add": "Címke hozzáadása",
-    "pickerTitle": "Jegyzet címkézése",
-    "filter": "Add meg a címke nevét",
-    "create": "„{name}” létrehozása",
-    "exists": "Már van ilyen nevű címke.",
-    "deleted": "Címke törölve",
-    "delete": "Címke törlése: {name}",
-    "rename": "Címke átnevezése: {name}",
-    "remove": "Címke eltávolítása: {name}",
-    "removed": "Címke eltávolítva a jegyzetről"
+    "settings": "Megjelenítési beállítások"
   },
   "pwa": {
     "updateReady": "Frissítés érhető el",
     "reload": "Újratöltés",
-    "installHint": "Add hozzá az alkalmazást a kezdőképernyőhöz: nyisd meg a Safari Megosztás menüjét (újabb iPhone-okon a ⋯ alatt van), majd válaszd a „Főképernyőhöz adás” lehetőséget (a „Továbbiak megjelenítése” alatt, ha nem látod). Különben a Safari egy hét használaton kívüli idő után törölheti a jegyzeteidet erről az eszközről.",
+    "installHint": "Add hozzá az alkalmazást a kezdőképernyőhöz: nyisd meg a Safari Megosztás menüjét (újabb iPhone-okon a ⋯ alatt van), majd válaszd a „Főképernyőhöz adás” lehetőséget (a „Továbbiak megjelenítése” alatt, ha nem látod). Különben a Safari egy hét használaton kívüli idő után törölheti az adataidat erről az eszközről.",
     "installFirst": "Először add hozzá az alkalmazást a kezdőképernyőhöz, így csak egyszer kell bejelentkezned: nyisd meg a Safari Megosztás menüjét (újabb iPhone-okon a ⋯ alatt van), majd válaszd a „Főképernyőhöz adás” lehetőséget (a „Továbbiak megjelenítése” alatt, ha nem látod).",
     "dismiss": "Értem"
-  },
-  "selection": {
-    "select": "Jegyzet kijelölése",
-    "count": "{count} kijelölve",
-    "clear": "Kijelölés megszüntetése",
-    "labels": "Címkék módosítása",
-    "archived": "{count} jegyzet archiválva | {count} jegyzet archiválva",
-    "unarchived": "{count} jegyzet archiválása visszavonva | {count} jegyzet archiválása visszavonva",
-    "trashed": "{count} jegyzet a kukába helyezve | {count} jegyzet a kukába helyezve",
-    "restored": "{count} jegyzet visszaállítva | {count} jegyzet visszaállítva",
-    "deleteForeverTitle": "Véglegesen törlöd ezt a jegyzetet? | Véglegesen törölsz {count} jegyzetet?"
   },
   "settings": {
     "downloadOnDemand": "Képek letöltése igény szerint",
@@ -421,16 +266,13 @@
       "title": "Profil",
       "language": "Nyelv",
       "languageSystem": "Az eszköz nyelve",
-      "view": "Jegyzetek elrendezése",
-      "grid": "Rács",
-      "list": "Lista",
       "timeFormat": "Időformátum",
       "hours24": "24 órás",
       "hours12": "12 órás"
     },
     "storage": {
       "title": "Tárhely",
-      "intro": "A jegyzeteid szövege és a képeid, a kukában lévő jegyzetekkel együtt."
+      "intro": "Az adatkészleteid és oldalaid szövege, a képeid és a fájljaid, a kukában lévőkkel együtt."
     },
     "device": {
       "title": "Ez az eszköz",
@@ -438,7 +280,7 @@
       "textSize": "Szövegméret",
       "textSizeHint": "iPhone-on és iPaden a szöveg a rendszerben beállított szövegmérethez is igazodik.",
       "onDemandHint": "A képek a szerveren maradnak, amíg rájuk nem koppintasz. Adatforgalmat és tárhelyet takarít meg az eszközön.",
-      "usage": "Ezen az eszközön foglalt hely: {size} – maga az alkalmazás és a rá letöltött jegyzetek és képek",
+      "usage": "Ezen az eszközön foglalt hely: {size} – maga az alkalmazás és a rá letöltött adatok, képek és fájlok",
       "textSizes": {
         "s": "Kicsi",
         "m": "Alapértelmezett",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Fiók törlése",
-      "intro": "Törli a fiókodat az összes jegyzeteddel, címkéddel és képeddel együtt, a szerveren és ezen az eszközön is. Ez nem vonható vissza.",
+      "intro": "Törli a fiókodat az összes adatkészleteddel, oldaladdal, képeddel és fájloddal együtt, a szerveren és ezen az eszközön is. Ez nem vonható vissza.",
       "email": "Az e-mail-címed",
       "submit": "Fiók törlése",
       "confirmTitle": "Törlöd a fiókodat?",
-      "confirmMessage": "Az összes jegyzeted, címkéd és képed véglegesen törlődik.",
+      "confirmMessage": "Az összes adatkészleted, oldalad, képed és fájlod véglegesen törlődik.",
       "lastAdmin": "Te vagy az egyetlen rendszergazda. Előbb tegyél meg rendszergazdának valaki mást."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "API-tokenek",
-      "intro": "A tokenekkel szkriptek olvashatják vagy módosíthatják a jegyzeteidet a REST API-n keresztül. A fiókodhoz, a biztonsági beállításokhoz és az adminisztrációhoz nem férnek hozzá.",
+      "intro": "A tokenekkel szkriptek olvashatják vagy módosíthatják az adatkészleteidet és azok elemeit a REST API-n keresztül. A fiókodhoz, a biztonsági beállításokhoz és az adminisztrációhoz nem férnek hozzá.",
       "docs": "Olvasd el az API dokumentációját.",
       "name": "Név",
       "scope": "Hozzáférés",
@@ -519,21 +361,10 @@
       "title": "Biztonság"
     }
   },
-  "images": {
-    "add": "Kép hozzáadása",
-    "newNote": "Új jegyzet képpel",
-    "remove": "Kép eltávolítása",
-    "download": "Kép letöltése",
-    "viewer": "Kép",
-    "previous": "Előző kép",
-    "next": "Következő kép",
-    "unsupported": "Csak JPEG, PNG, WebP és GIF formátumú képek adhatók hozzá.",
-    "unreadable": "Ezt a képet nem sikerült beolvasni.",
-    "too_large": "Egy kép legfeljebb {mb} MB méretű lehet."
-  },
   "search": {
     "placeholder": "Keresés",
-    "close": "Keresés bezárása"
+    "close": "Keresés bezárása",
+    "title": "Keresés"
   },
   "oidc": {
     "signIn": "Bejelentkezés ezzel: {provider}",
@@ -543,13 +374,16 @@
     "title": "Tárhely",
     "used": "{used} / {limit} felhasználva",
     "usedUnlimited": "{used} felhasználva",
-    "full": "Megtelt a tárhelyed. Törölj jegyzeteket vagy képeket, hogy helyet szabadíts fel.",
-    "fullNotice": "Megtelt a tárhelyed: a jegyzeteket szerkesztheted és törölheted, de új jegyzetet nem hozhatsz létre, és képet sem adhatsz hozzá, amíg nem szabadítasz fel helyet.",
+    "full": "Megtelt a tárhelyed. Törölj elemeket, képeket vagy fájlokat, hogy helyet szabadíts fel.",
+    "fullNotice": "Megtelt a tárhelyed: szerkeszthetsz és törölhetsz, de elemet, képet vagy fájlt nem adhatsz hozzá, amíg nem szabadítasz fel helyet.",
     "details": "Részletek"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "A captchát nem sikerült betölteni.",
     "retry": "Újrapróbálás"
+  },
+  "empty": {
+    "soon": "Az alkalmazásnak ez a része még készül."
   }
 }

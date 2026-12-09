@@ -44,7 +44,7 @@ class Settings(BaseSettings):
     @field_validator("base_url")
     @classmethod
     def _check_base_url(cls, value: str) -> str:
-        _check_http_url(value, "https://notes.example.com")
+        _check_http_url(value, "https://tasks.example.com")
         parts = urlsplit(value)
         if parts.path not in ("", "/") or parts.query or parts.fragment:
             raise ValueError("must not contain a path, query or fragment")

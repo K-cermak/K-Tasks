@@ -7,7 +7,8 @@ from fastapi.testclient import TestClient
 
 from app.services import clock
 
-TABLES = ("notes", "checklist_items", "labels", "note_labels", "attachments")
+# The pull lists of SPEC 5.1; none is synced yet.
+TABLES: tuple[str, ...] = ()
 
 
 def new_id() -> str:
@@ -35,20 +36,13 @@ class Device:
         base_seq: int | None = None,
         edited_at: int | None = None,
     ) -> dict[str, Any]:
-        table = {
-            "note": "notes",
-            "checklist_item": "checklist_items",
-            "label": "labels",
-            "note_label": "note_labels",
-            "attachment": "attachments",
-        }.get(entity, "notes")
         return {
             "op_id": new_id(),
             "entity": entity,
             "id": row_id,
             "kind": kind,
             "fields": fields or {},
-            "base_seq": self.seq_of(table, row_id) if base_seq is None else base_seq,
+            "base_seq": self.seq_of(entity, row_id) if base_seq is None else base_seq,
             "edited_at": clock.now_ms() if edited_at is None else edited_at,
         }
 
@@ -81,14 +75,3 @@ class Device:
 
     def live(self, table: str) -> dict[str, dict[str, Any]]:
         return {k: v for k, v in self.rows[table].items() if not v["deleted"]}
-
-    def note(self, note_id: str) -> dict[str, Any]:
-        return self.rows["notes"][note_id]
-
-
-def note_fields(**overrides: Any) -> dict[str, Any]:
-    return {"type": "text", "position": "a0", **overrides}
-
-
-def doc(text: str) -> dict[str, Any]:
-    return {"type": "doc", "content": [{"type": "paragraph", "content": [{"type": "text", "text": text}]}]}

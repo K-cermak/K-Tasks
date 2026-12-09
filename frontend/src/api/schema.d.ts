@@ -230,7 +230,7 @@ export interface paths {
         post?: never;
         /**
          * Delete Me
-         * @description Deletes the account with all its notes and images. The last active admin cannot.
+         * @description Deletes the account with all its data, images and files. The last active admin cannot.
          */
         delete: operations["delete_me"];
         options?: never;
@@ -708,69 +708,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/notes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * List Notes
-         * @description Notes in the order the app shows them, pinned first. Needs the read scope.
-         */
-        get: operations["list_notes"];
-        put?: never;
-        /**
-         * Create Note
-         * @description Creates a text note from `text`, or a checklist from `items`, at the top. Needs the write scope.
-         */
-        post: operations["create_note"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/notes/{note_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Note */
-        get: operations["get_note"];
-        put?: never;
-        post?: never;
-        /**
-         * Trash Note
-         * @description Moves the note to the trash, from where it is purged after the retention period.
-         */
-        delete: operations["trash_note"];
-        options?: never;
-        head?: never;
-        /** Update Note */
-        patch: operations["update_note"];
-        trace?: never;
-    };
-    "/api/v1/labels": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Labels */
-        get: operations["list_labels"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/auth/oidc/login": {
         parameters: {
             query?: never;
@@ -876,115 +813,6 @@ export interface components {
             /** Signature */
             signature: string;
         };
-        /** ApiItem */
-        ApiItem: {
-            /** Id */
-            id: string;
-            /** Text */
-            text: string;
-            /** Checked */
-            checked: boolean;
-        };
-        /** ApiLabel */
-        ApiLabel: {
-            /** Id */
-            id: string;
-            /** Name */
-            name: string;
-        };
-        /** ApiNote */
-        ApiNote: {
-            /** Id */
-            id: string;
-            /**
-             * Type
-             * @enum {string}
-             */
-            type: "text" | "checklist";
-            /** Title */
-            title: string;
-            /**
-             * Text
-             * @description The body as plain text; empty for checklists
-             */
-            text: string;
-            /** Items */
-            items: components["schemas"]["ApiItem"][];
-            /**
-             * Color
-             * @enum {string}
-             */
-            color: "default" | "coral" | "peach" | "sand" | "mint" | "sage" | "fog" | "storm" | "dusk" | "blossom" | "clay" | "chalk";
-            /** Pinned */
-            pinned: boolean;
-            /** Archived */
-            archived: boolean;
-            /** Trashed */
-            trashed: boolean;
-            /** Labels */
-            labels: string[];
-            /** Created At */
-            created_at: number;
-            /** Updated At */
-            updated_at: number;
-        };
-        /** ApiNoteCreate */
-        ApiNoteCreate: {
-            /**
-             * Title
-             * @default
-             */
-            title: string;
-            /**
-             * Text
-             * @description Makes a text note
-             */
-            text?: string | null;
-            /**
-             * Items
-             * @description Makes a checklist
-             */
-            items?: string[] | null;
-            /**
-             * Color
-             * @default default
-             * @enum {string}
-             */
-            color: "default" | "coral" | "peach" | "sand" | "mint" | "sage" | "fog" | "storm" | "dusk" | "blossom" | "clay" | "chalk";
-            /**
-             * Pinned
-             * @default false
-             */
-            pinned: boolean;
-            /**
-             * Labels
-             * @description Created if missing
-             * @default []
-             */
-            labels: string[];
-        };
-        /** ApiNoteList */
-        ApiNoteList: {
-            /** Notes */
-            notes: components["schemas"]["ApiNote"][];
-            /** Total */
-            total: number;
-        };
-        /** ApiNotePatch */
-        ApiNotePatch: {
-            /** Title */
-            title?: string | null;
-            /** Text */
-            text?: string | null;
-            /** Color */
-            color?: ("default" | "coral" | "peach" | "sand" | "mint" | "sage" | "fog" | "storm" | "dusk" | "blossom" | "clay" | "chalk") | null;
-            /** Pinned */
-            pinned?: boolean | null;
-            /** Archived */
-            archived?: boolean | null;
-            /** Trashed */
-            trashed?: boolean | null;
-        };
         /** ApiTokenCreate */
         ApiTokenCreate: {
             /** Name */
@@ -1016,29 +844,6 @@ export interface components {
             last_used_at: number | null;
             /** Expires At */
             expires_at: number | null;
-        };
-        /** AttachmentRow */
-        AttachmentRow: {
-            /** Id */
-            id: string;
-            /** Seq */
-            seq: number;
-            /** Deleted */
-            deleted: boolean;
-            /** Note Id */
-            note_id: string;
-            /** Blob Hash */
-            blob_hash: string;
-            /** Mime */
-            mime: string;
-            /** Width */
-            width: number;
-            /** Height */
-            height: number;
-            /** Size */
-            size: number;
-            /** Position */
-            position: string;
         };
         /** CaptchaSettings */
         CaptchaSettings: {
@@ -1089,51 +894,11 @@ export interface components {
              */
             token?: string | null;
         };
-        /** Changes */
-        Changes: {
-            /**
-             * Notes
-             * @default []
-             */
-            notes: components["schemas"]["NoteRow"][];
-            /**
-             * Checklist Items
-             * @default []
-             */
-            checklist_items: components["schemas"]["ChecklistItemRow"][];
-            /**
-             * Labels
-             * @default []
-             */
-            labels: components["schemas"]["LabelRow"][];
-            /**
-             * Note Labels
-             * @default []
-             */
-            note_labels: components["schemas"]["NoteLabelRow"][];
-            /**
-             * Attachments
-             * @default []
-             */
-            attachments: components["schemas"]["AttachmentRow"][];
-        };
-        /** ChecklistItemRow */
-        ChecklistItemRow: {
-            /** Id */
-            id: string;
-            /** Seq */
-            seq: number;
-            /** Deleted */
-            deleted: boolean;
-            /** Note Id */
-            note_id: string;
-            /** Text */
-            text: string;
-            /** Checked */
-            checked: boolean;
-            /** Position */
-            position: string;
-        };
+        /**
+         * Changes
+         * @description The rows changed in a pull window, one list per entity (SPEC 5.1).
+         */
+        Changes: Record<string, never>;
         /**
          * CreatedApiToken
          * @description Includes the token itself, which is never shown again.
@@ -1178,33 +943,6 @@ export interface components {
             /** Message */
             message: string;
         };
-        /** HardBreak */
-        HardBreak: {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            type: "hardBreak";
-        };
-        /** Heading */
-        Heading: {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            type: "heading";
-            attrs: components["schemas"]["HeadingAttrs"];
-            /** Content */
-            content?: (components["schemas"]["Text"] | components["schemas"]["HardBreak"])[] | null;
-        };
-        /** HeadingAttrs */
-        HeadingAttrs: {
-            /**
-             * Level
-             * @enum {integer}
-             */
-            level: 1 | 2;
-        };
         /** HealthResponse */
         HealthResponse: {
             /**
@@ -1224,7 +962,7 @@ export interface components {
             default_storage_limit_bytes: number | null;
             /**
              * Trash Retention Days
-             * @description 0 when notes stay in the trash until deleted by hand
+             * @description 0 when items, datasets and pages stay in the trash until deleted by hand
              */
             trash_retention_days: number;
             /** Max Image Mb */
@@ -1274,17 +1012,6 @@ export interface components {
             /** Email */
             email?: string | null;
         };
-        /** LabelRow */
-        LabelRow: {
-            /** Id */
-            id: string;
-            /** Seq */
-            seq: number;
-            /** Deleted */
-            deleted: boolean;
-            /** Name */
-            name: string;
-        };
         /** LinkInfo */
         LinkInfo: {
             /** Email */
@@ -1298,14 +1025,6 @@ export interface components {
             password: string;
             /** Captcha Token */
             captcha_token?: string | null;
-        };
-        /** Mark */
-        Mark: {
-            /**
-             * Type
-             * @enum {string}
-             */
-            type: "bold" | "italic" | "underline";
         };
         /** Me */
         Me: {
@@ -1325,11 +1044,6 @@ export interface components {
              */
             theme: "system" | "light" | "dark";
             /**
-             * Default View
-             * @enum {string}
-             */
-            default_view: "grid" | "list";
-            /**
              * Time Format
              * @enum {string}
              */
@@ -1340,55 +1054,6 @@ export interface components {
             has_password: boolean;
             /** Oidc Linked */
             oidc_linked: boolean;
-        };
-        /** NoteLabelRow */
-        NoteLabelRow: {
-            /** Id */
-            id: string;
-            /** Seq */
-            seq: number;
-            /** Deleted */
-            deleted: boolean;
-            /** Note Id */
-            note_id: string;
-            /** Label Id */
-            label_id: string;
-        };
-        /** NoteRow */
-        NoteRow: {
-            /** Id */
-            id: string;
-            /** Seq */
-            seq: number;
-            /** Deleted */
-            deleted: boolean;
-            /**
-             * Type
-             * @enum {string}
-             */
-            type: "text" | "checklist";
-            /** Title */
-            title: string;
-            content: components["schemas"]["RichDoc"];
-            /**
-             * Color
-             * @enum {string}
-             */
-            color: "default" | "coral" | "peach" | "sand" | "mint" | "sage" | "fog" | "storm" | "dusk" | "blossom" | "clay" | "chalk";
-            /** Pinned */
-            pinned: boolean;
-            /** Archived */
-            archived: boolean;
-            /** Trashed At */
-            trashed_at: number | null;
-            /** Position */
-            position: string;
-            /** Conflict Of */
-            conflict_of: string | null;
-            /** Created At */
-            created_at: number;
-            /** Updated At */
-            updated_at: number;
         };
         /** Op */
         Op: {
@@ -1427,16 +1092,6 @@ export interface components {
             /** Error */
             error?: string | null;
         };
-        /** Paragraph */
-        Paragraph: {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            type: "paragraph";
-            /** Content */
-            content?: (components["schemas"]["Text"] | components["schemas"]["HardBreak"])[] | null;
-        };
         /** PasswordChange */
         PasswordChange: {
             /** Current Password */
@@ -1472,8 +1127,6 @@ export interface components {
             locale?: string | null;
             /** Theme */
             theme?: ("system" | "light" | "dark") | null;
-            /** Default View */
-            default_view?: ("grid" | "list") | null;
             /** Time Format */
             time_format?: ("24h" | "12h") | null;
         };
@@ -1555,19 +1208,6 @@ export interface components {
             /** Captcha Token */
             captcha_token?: string | null;
         };
-        /** RichDoc */
-        RichDoc: {
-            /**
-             * Type
-             * @constant
-             */
-            type: "doc";
-            /**
-             * Content
-             * @default []
-             */
-            content: (components["schemas"]["Paragraph"] | components["schemas"]["Heading"])[];
-        };
         /** SessionInfo */
         SessionInfo: {
             /** Id */
@@ -1607,21 +1247,9 @@ export interface components {
             limit_bytes: number | null;
             /**
              * Full
-             * @description At or over the limit: no new notes or images
+             * @description At or over the limit: no new items, images or files
              */
             full: boolean;
-        };
-        /** Text */
-        Text: {
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            type: "text";
-            /** Text */
-            text: string;
-            /** Marks */
-            marks?: components["schemas"]["Mark"][] | null;
         };
         /** TokenRequest */
         TokenRequest: {
@@ -3192,204 +2820,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
-            };
-            /** @description Default Response */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    list_notes: {
-        parameters: {
-            query?: {
-                /** @description Leave out for both */
-                archived?: boolean | null;
-                trashed?: boolean;
-                /** @description A label name */
-                label?: string | null;
-                /** @description Words that must all appear */
-                q?: string | null;
-                limit?: number;
-                offset?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiNoteList"];
-                };
-            };
-            /** @description Default Response */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    create_note: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ApiNoteCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiNote"];
-                };
-            };
-            /** @description Default Response */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_note: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                note_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiNote"];
-                };
-            };
-            /** @description Default Response */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    trash_note: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                note_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiNote"];
-                };
-            };
-            /** @description Default Response */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    update_note: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                note_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ApiNotePatch"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiNote"];
-                };
-            };
-            /** @description Default Response */
-            default: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    list_labels: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApiLabel"][];
-                };
             };
             /** @description Default Response */
             default: {

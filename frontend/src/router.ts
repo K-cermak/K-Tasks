@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { installLayers, layersSettled } from '@/history'
-import type { NotesView } from '@/notes'
 import { useInstanceStore } from '@/stores/instance'
 import { useSessionStore } from '@/stores/session'
 
@@ -11,23 +10,29 @@ declare module 'vue-router' {
     /** Only for visitors who are not signed in; signed-in users go home. */
     guestOnly?: boolean
     admin?: boolean
-    /** Which list the shell shows; note routes keep the previous one behind the editor. */
-    view?: NotesView
   }
 }
 
-// The shell carries Tiptap, so it loads on its own; every list route shares the one instance.
-const AppShell = () => import('@/views/AppShell.vue')
+const Placeholder = () => import('@/views/PlaceholderView.vue')
 
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', name: 'notes', component: AppShell, meta: { view: 'notes' } },
-    { path: '/archive', name: 'archive', component: AppShell, meta: { view: 'archive' } },
-    { path: '/trash', name: 'trash', component: AppShell, meta: { view: 'trash' } },
-    { path: '/label/:id', name: 'label', component: AppShell, meta: { view: 'label' } },
-    { path: '/search', name: 'search', component: AppShell, meta: { view: 'search' } },
-    { path: '/note/:id', name: 'note', component: AppShell },
+    {
+      // One shell for every screen inside the app; the screens change beside the drawer.
+      path: '/',
+      component: () => import('@/views/AppShell.vue'),
+      children: [
+        // The home page takes this place once pages exist (SPEC 7.8).
+        { path: '', name: 'home', redirect: { name: 'today' } },
+        { path: 'today', name: 'today', component: Placeholder },
+        { path: 'upcoming', name: 'upcoming', component: Placeholder },
+        { path: 'starred', name: 'starred', component: Placeholder },
+        { path: 'archive', name: 'archive', component: Placeholder },
+        { path: 'trash', name: 'trash', component: Placeholder },
+        { path: 'search', name: 'search', component: Placeholder },
+      ],
+    },
     {
       path: '/setup',
       name: 'setup',
@@ -97,12 +102,6 @@ export const router = createRouter({
       meta: { admin: true },
     },
     {
-      path: '/showcase',
-      name: 'showcase',
-      component: () => import('@/views/ShowcaseView.vue'),
-      meta: { public: true },
-    },
-    {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('@/views/NotFoundView.vue'),
@@ -121,15 +120,17 @@ router.beforeEach(async (to) => {
   if (!instance.config) return true
 
   if (instance.config.setup_required) {
-    return to.name === 'setup' || to.name === 'showcase' ? true : { name: 'setup' }
+    return to.name === 'setup' ? true : { name: 'setup' }
   }
   if (!session.loaded) await session.start()
-  if (to.name === 'setup') return { name: session.user ? 'notes' : 'login' }
-  if (to.meta.guestOnly && session.user && !session.expired) return { name: 'notes' }
+  if (to.name === 'setup') return { name: session.user ? 'home' : 'login' }
+  if (to.meta.guestOnly && session.user && !session.expired) return { name: 'home' }
   if (!to.meta.public && !session.user) {
-    return { name: 'login', query: to.fullPath === '/' ? {} : { next: to.fullPath } }
+    // The address typed, not the screen the home page redirected it to.
+    const path = to.redirectedFrom?.fullPath ?? to.fullPath
+    return { name: 'login', query: path === '/' ? {} : { next: path } }
   }
-  if (to.meta.admin && !session.user?.is_admin) return { name: 'notes' }
+  if (to.meta.admin && !session.user?.is_admin) return { name: 'home' }
   return true
 })
 

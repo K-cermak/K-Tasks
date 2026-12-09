@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Çevrimdışı çalışan ve tüm cihazlarınızda senkronize olan notlar.",
     "version": "Sürüm {version}",
-    "loading": "Sunucuya bağlanılıyor…",
-    "error": "Sunucuya ulaşılamadı.",
-    "showcase": "Tasarım vitrini",
-    "signedInAs": "{name} ({email}) olarak oturum açtınız.",
     "signOut": "Oturumu kapat"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Sistem",
     "light": "Açık",
     "dark": "Koyu"
-  },
-  "showcase": {
-    "title": "Tasarım vitrini",
-    "intro": "Temel denetimler ve tasarım token'ları. Bu sayfa tasarım incelemesi için var ve kaldırılacak.",
-    "typography": "Tipografi",
-    "headingSample": "Hafta sonu alışverişi",
-    "bodySample": "Gövde metni 14 px Geist. Etiketler soluk renkte 13 px, meta bilgiler ise 12 px eş aralıklı yazı tipindedir.",
-    "metaSample": "Düzenlenme: 14:32",
-    "buttons": "Düğmeler",
-    "primary": "Değişiklikleri kaydet",
-    "secondary": "İptal",
-    "ghost": "Diğer seçenekler",
-    "danger": "Kalıcı olarak sil",
-    "disabled": "Devre dışı",
-    "loading": "Gönderiliyor",
-    "iconButton": "Arşivle",
-    "pin": "Sabitle",
-    "colour": "Renk",
-    "inputs": "Giriş alanları",
-    "email": "E-posta",
-    "emailPlaceholder": "adiniz{'@'}example.com",
-    "password": "Şifre",
-    "passwordError": "En az 10 karakter kullanın.",
-    "displayName": "Görünen ad",
-    "disabledInput": "Düzenlenemez",
-    "message": "Mesaj",
-    "messagePlaceholder": "Bir şeyler yazın…",
-    "checkboxes": "Onay kutuları",
-    "checkboxMilk": "Süt",
-    "checkboxBread": "Ekmek",
-    "checkboxDisabled": "Devre dışı",
-    "notices": "Bildirimler",
-    "noticeNeutral": "Çöp kutusundaki notlar 7 gün sonra silinir.",
-    "noticeInfo": "Bir güncelleme mevcut.",
-    "noticeWarning": "3 değişiklik henüz gönderilmedi.",
-    "noticeError": "Şifre yanlış.",
-    "noticeSuccess": "Şifre değiştirildi.",
-    "tokens": "Tasarım token'ları",
-    "palette": "Not renkleri",
-    "noteTitle": "Not başlığı",
-    "noteBody": "Not renginin üzerinde mürekkep rengi metin."
   },
   "notFound": "Bu sayfa mevcut değil.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Yeniden etkinleştir",
       "delete": "Hesabı sil",
       "deleteTitle": "{name} silinsin mi?",
-      "deleteMessage": "Kullanıcının hesabı, notları ve görselleri kalıcı olarak silinir."
+      "deleteMessage": "Hesapları, verileri, görselleri ve dosyaları kalıcı olarak silinir."
     },
     "registration": {
       "title": "Kayıt",
@@ -176,8 +130,8 @@
       "title": "Sınırlar",
       "range": "{min} ile {max} arasında bir tam sayı girin.",
       "trash_retention_days": {
-        "label": "Notları çöp kutusundan silme süresi (gün)",
-        "hint": "Notun çöp kutusuna taşındığı andan itibaren sayılır. 0 girilirse notlar, çöp kutusu elle boşaltılana kadar kalır."
+        "label": "Çöp kutusundan silinme süresi (gün)",
+        "hint": "Bir şeyin çöp kutusuna taşındığı andan itibaren sayılır. 0, öğeleri, veri kümelerini ve sayfaları çöp kutusu elle boşaltılana kadar saklar."
       },
       "max_image_mb": {
         "label": "Maksimum görsel boyutu (MB)",
@@ -187,9 +141,9 @@
         "label": "Hareketsizlik sonrası oturumu kapatma süresi (gün)",
         "hint": "Kişilerin uygulamayı açmadan ne kadar süre oturumunun açık kalacağı. Her ziyaret bu süreyi sıfırlar."
       },
-      "shortenTitle": "Çöp kutusundaki eski notlar silinsin mi?",
+      "shortenTitle": "Çöp kutusundaki eski öğeler silinsin mi?",
       "shortenConfirm": "Kaydet ve sil",
-      "shortenMessage": "Çöp kutusunda {days} günden uzun süredir bulunan notlar bir saat içinde kalıcı olarak silinecek. | Çöp kutusunda {days} günden uzun süredir bulunan notlar bir saat içinde kalıcı olarak silinecek."
+      "shortenMessage": "Çöp kutusunda {days} günden uzun süredir bulunan her şey bir saat içinde kalıcı olarak silinecek. | Çöp kutusunda {days} günden uzun süredir bulunan her şey bir saat içinde kalıcı olarak silinecek."
     },
     "status": {
       "title": "Sunucu",
@@ -243,7 +197,7 @@
     "totp_enabled": "İki adımlı doğrulama zaten açık.",
     "no_password": "SSO kullanan hesaplarda iki adımlı doğrulamayı SSO sağlayıcısı yönetir.",
     "insufficient_scope": "Bu token yalnızca okuma yapabilir.",
-    "storage_full": "Depolama alanınız dolu. Yer açmak için not veya görsel silin.",
+    "storage_full": "Depolama alanınız dolu. Yer açmak için öğe, görsel veya dosya silin.",
     "captcha_failed": "Captcha doğrulamasını tamamlayın.",
     "captcha_unavailable": "Captcha hizmetine ulaşılamadı. Tekrar deneyin.",
     "captcha_secret_invalid": "Captcha sağlayıcısı bu gizli anahtarı kabul etmiyor.",
@@ -258,7 +212,7 @@
     "error": "Senkronizasyon hatası",
     "unauthorized": "Oturum kapalı",
     "unsent": "{count} gönderilmemiş değişiklik | {count} gönderilmemiş değişiklik",
-    "signInAgain": "Oturumunuz sona erdi. Notlarınız bu cihazda kalır; senkronize etmek için tekrar oturum açın.",
+    "signInAgain": "Oturumunuz sona erdi. Verileriniz bu cihazda kalır; senkronize etmek için tekrar oturum açın.",
     "rejected": "Sunucu {count} değişikliği reddetti. | Sunucu {count} değişikliği reddetti.",
     "unsentLabel": "Gönderilmemiş değişiklikler",
     "rejectedLabel": "Sunucu tarafından reddedildi",
@@ -266,9 +220,9 @@
     "never": "Hiçbir zaman",
     "now": "Şimdi senkronize et",
     "pullFailed": {
-      "offline": "Çevrimdışısınız. Notlarınız tekrar çevrimiçi olduğunuzda senkronize edilir.",
+      "offline": "Çevrimdışısınız. Değişiklikleriniz tekrar çevrimiçi olduğunuzda senkronize edilir.",
       "error": "Senkronizasyon başarısız oldu. Otomatik olarak yeniden denenecek.",
-      "unauthorized": "Oturumunuz sona erdi. Notlarınızı senkronize etmek için tekrar oturum açın."
+      "unauthorized": "Oturumunuz sona erdi. Değişikliklerinizi senkronize etmek için tekrar oturum açın."
     },
     "about": {
       "idle": "Sunucuya bağlanılıyor.",
@@ -276,7 +230,7 @@
       "synced": "Bu cihazdaki her şey sunucuda.",
       "offline": "Değişiklikler bu cihaza kaydedilir ve tekrar çevrimiçi olduğunuzda senkronize edilir.",
       "error": "Son senkronizasyon başarısız oldu. Otomatik olarak yeniden denenecek.",
-      "unauthorized": "Notlarınız bu cihazda kalır. Senkronize etmek için tekrar oturum açın."
+      "unauthorized": "Verileriniz bu cihazda kalır. Senkronize etmek için tekrar oturum açın."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Bu cihazda sunucuya ulaşmamış {count} değişiklik var. Bu değişiklik kaybolacak. | Bu cihazda sunucuya ulaşmamış {count} değişiklik var. Bu değişiklikler kaybolacak.",
     "discard": "Sil ve devam et"
   },
-  "note": {
-    "title": "Başlık",
-    "body": "Not alın…",
-    "untitled": "Başlıksız not",
-    "emptyCard": "Boş not",
-    "editor": "Notu düzenle",
-    "color": "Arka plan rengi",
-    "pin": "Notu sabitle",
-    "unpin": "Notun sabitlemesini kaldır",
-    "archive": "Arşivle",
-    "unarchive": "Arşivden çıkar",
-    "more": "Diğer",
-    "delete": "Notu sil",
-    "copy": "Kopya oluştur",
-    "restore": "Geri yükle",
-    "deleteForever": "Kalıcı olarak sil",
-    "deleteForeverTitle": "Bu not kalıcı olarak silinsin mi?",
-    "deleteForeverMessage": "Not tüm cihazlarınızdan kaldırılacak. Bu işlem geri alınamaz.",
-    "archived": "Not arşivlendi",
-    "unarchived": "Not arşivden çıkarıldı",
-    "trashed": "Not çöp kutusuna taşındı",
-    "discarded": "Boş not silindi",
-    "restored": "Not geri yüklendi",
-    "copied": "Kopya oluşturuldu",
-    "edited": "Düzenlenme: {time}",
-    "conflictCopy": "Çakışan kopya",
-    "openOriginal": "Orijinali aç",
-    "dismissConflict": "Kapat",
-    "showCheckboxes": "Onay kutularını göster",
-    "hideCheckboxes": "Onay kutularını gizle"
-  },
-  "checklist": {
-    "item": "Liste öğesi",
-    "add": "Liste öğesi",
-    "remove": "Öğeyi kaldır",
-    "checked": "{count} işaretli öğe | {count} işaretli öğe"
-  },
-  "colors": {
-    "default": "Varsayılan",
-    "coral": "Mercan",
-    "peach": "Şeftali",
-    "sand": "Kum",
-    "mint": "Nane",
-    "sage": "Adaçayı",
-    "fog": "Sis",
-    "storm": "Fırtına",
-    "dusk": "Alacakaranlık",
-    "blossom": "Çiçek",
-    "clay": "Kil",
-    "chalk": "Tebeşir"
-  },
-  "format": {
-    "title": "Biçimlendirme",
-    "h1": "Başlık 1",
-    "h2": "Başlık 2",
-    "normal": "Normal metin",
-    "bold": "Kalın",
-    "italic": "İtalik",
-    "underline": "Altı çizili",
-    "clear": "Biçimlendirmeyi temizle"
-  },
-  "composer": {
-    "placeholder": "Not alın…",
-    "new": "Yeni not",
-    "newList": "Yeni liste"
-  },
-  "notes": {
-    "pinned": "Sabitlenenler",
-    "others": "Diğerleri",
-    "active": "Notlar",
-    "archived": "Arşiv"
-  },
-  "empty": {
-    "notes": "Eklediğiniz notlar burada görünür",
-    "archive": "Arşivlenmiş notlarınız burada görünür",
-    "trash": "Çöp kutusunda not yok",
-    "label": "Bu etikete sahip not henüz yok",
-    "search": "Eşleşen not yok",
-    "searchPrompt": "Notlarınızda arayın"
-  },
-  "trash": {
-    "notice": "Çöp kutusundaki notlar {days} gün sonra silinir. | Çöp kutusundaki notlar {days} gün sonra silinir.",
-    "empty": "Çöp kutusunu boşalt",
-    "emptyTitle": "Çöp kutusu boşaltılsın mı?",
-    "emptyMessage": "Çöp kutusundaki tüm notlar, tüm cihazlarınızda kalıcı olarak silinecek."
-  },
   "nav": {
     "label": "Ana gezinme",
-    "notes": "Notlar",
     "archive": "Arşiv",
-    "trash": "Çöp kutusu"
+    "trash": "Çöp kutusu",
+    "today": "Bugün",
+    "upcoming": "Yaklaşanlar",
+    "starred": "Yıldızlılar",
+    "pages": "Sayfalar",
+    "datasets": "Veri kümeleri"
   },
   "topbar": {
     "menu": "Ana menü",
-    "settings": "Görünüm seçenekleri",
-    "gridView": "Izgara görünümü",
-    "listView": "Liste görünümü"
-  },
-  "labels": {
-    "edit": "Etiketleri düzenle",
-    "new": "Yeni etiket oluştur",
-    "add": "Etiket ekle",
-    "pickerTitle": "Notu etiketle",
-    "filter": "Etiket adını girin",
-    "create": "“{name}” oluştur",
-    "exists": "Bu ada sahip bir etiket zaten var.",
-    "deleted": "Etiket silindi",
-    "delete": "{name} etiketini sil",
-    "rename": "{name} etiketini yeniden adlandır",
-    "remove": "{name} etiketini kaldır",
-    "removed": "Etiket nottan kaldırıldı"
+    "settings": "Görünüm seçenekleri"
   },
   "pwa": {
     "updateReady": "Güncelleme mevcut",
     "reload": "Yeniden yükle",
-    "installHint": "Bu uygulamayı ana ekranınıza ekleyin: Safari’de Paylaş menüsünü açın (yeni iPhone’larda ⋯ altındadır), ardından “Ana Ekrana Ekle” seçeneğini seçin (listede yoksa “Daha Fazla Göster” altındadır). Aksi takdirde Safari, bir hafta kullanılmadığında notlarınızı bu cihazdan kaldırabilir.",
+    "installHint": "Bu uygulamayı ana ekranınıza ekleyin: Safari’de Paylaş menüsünü açın (yeni iPhone’larda ⋯ altındadır), ardından “Ana Ekrana Ekle” seçeneğini seçin (listede yoksa “Daha Fazla Göster” altındadır). Aksi takdirde Safari, bir hafta kullanılmadığında verilerinizi bu cihazdan kaldırabilir.",
     "installFirst": "Yalnızca bir kez oturum açmak için önce bu uygulamayı ana ekranınıza ekleyin: Safari’de Paylaş menüsünü açın (yeni iPhone’larda ⋯ altındadır), ardından “Ana Ekrana Ekle” seçeneğini seçin (listede yoksa “Daha Fazla Göster” altındadır).",
     "dismiss": "Anladım"
-  },
-  "selection": {
-    "select": "Notu seç",
-    "count": "{count} seçildi",
-    "clear": "Seçimi temizle",
-    "labels": "Etiketleri değiştir",
-    "archived": "{count} not arşivlendi | {count} not arşivlendi",
-    "unarchived": "{count} not arşivden çıkarıldı | {count} not arşivden çıkarıldı",
-    "trashed": "{count} not çöp kutusuna taşındı | {count} not çöp kutusuna taşındı",
-    "restored": "{count} not geri yüklendi | {count} not geri yüklendi",
-    "deleteForeverTitle": "Bu not kalıcı olarak silinsin mi? | {count} not kalıcı olarak silinsin mi?"
   },
   "settings": {
     "downloadOnDemand": "Görselleri gerektiğinde indir",
@@ -421,16 +266,13 @@
       "title": "Profil",
       "language": "Dil",
       "languageSystem": "Cihazla aynı",
-      "view": "Not düzeni",
-      "grid": "Izgara",
-      "list": "Liste",
       "timeFormat": "Saat biçimi",
       "hours24": "24 saat",
       "hours12": "12 saat"
     },
     "storage": {
       "title": "Depolama alanı",
-      "intro": "Çöp kutusundakiler dahil notlarınızın metni ve görselleriniz."
+      "intro": "Veri kümelerinizin ve sayfalarınızın metni, görselleriniz ve dosyalarınız; çöp kutusu dahil."
     },
     "device": {
       "title": "Bu cihaz",
@@ -438,7 +280,7 @@
       "textSize": "Metin boyutu",
       "textSizeHint": "iPhone veya iPad’de metin, sistemde ayarlanan metin boyutunu da izler.",
       "onDemandHint": "Görseller siz dokunana kadar sunucuda kalır. Cihazda veri ve alan tasarrufu sağlar.",
-      "usage": "Bu cihazda {size}: uygulamanın kendisi ile cihaza indirilen notlar ve görseller",
+      "usage": "Bu cihazda {size}: uygulamanın kendisi ile cihaza indirilen veriler, görseller ve dosyalar",
       "textSizes": {
         "s": "Küçük",
         "m": "Varsayılan",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Hesabı sil",
-      "intro": "Hesabınızı tüm notlarınız, etiketleriniz ve görsellerinizle birlikte hem sunucudan hem de bu cihazdan siler. Bu işlem geri alınamaz.",
+      "intro": "Hesabınızı; tüm veri kümelerinizi, sayfalarınızı, görsellerinizi ve dosyalarınızı sunucudan ve bu cihazdan siler. Bu işlem geri alınamaz.",
       "email": "E-posta adresiniz",
       "submit": "Hesabı sil",
       "confirmTitle": "Hesabınız silinsin mi?",
-      "confirmMessage": "Tüm notlarınız, etiketleriniz ve görselleriniz kalıcı olarak silinecek.",
+      "confirmMessage": "Tüm veri kümeleriniz, sayfalarınız, görselleriniz ve dosyalarınız kalıcı olarak silinecek.",
       "lastAdmin": "Tek yönetici sizsiniz. Önce başka birini yönetici yapın."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "API token'ları",
-      "intro": "Token'lar, betiklerin REST API üzerinden notlarınızı okumasına veya değiştirmesine olanak tanır. Hesabınıza, güvenlik ayarlarınıza veya yönetim bölümüne erişemezler.",
+      "intro": "Token'lar, betiklerin REST API üzerinden veri kümelerinizi ve öğelerinizi okumasına veya değiştirmesine olanak tanır. Hesabınıza, güvenlik ayarlarınıza veya yönetim bölümüne erişemezler.",
       "docs": "API belgelerini okuyun.",
       "name": "Ad",
       "scope": "Erişim",
@@ -519,21 +361,10 @@
       "title": "Güvenlik"
     }
   },
-  "images": {
-    "add": "Görsel ekle",
-    "newNote": "Görselli yeni not",
-    "remove": "Görseli kaldır",
-    "download": "Görseli indir",
-    "viewer": "Görsel",
-    "previous": "Önceki görsel",
-    "next": "Sonraki görsel",
-    "unsupported": "Yalnızca JPEG, PNG, WebP ve GIF görselleri eklenebilir.",
-    "unreadable": "Bu görsel okunamadı.",
-    "too_large": "Görseller en fazla {mb} MB olabilir."
-  },
   "search": {
     "placeholder": "Ara",
-    "close": "Aramayı kapat"
+    "close": "Aramayı kapat",
+    "title": "Ara"
   },
   "oidc": {
     "signIn": "{provider} ile oturum aç",
@@ -543,13 +374,16 @@
     "title": "Depolama alanı",
     "used": "{used} / {limit} kullanılıyor",
     "usedUnlimited": "{used} kullanılıyor",
-    "full": "Depolama alanınız dolu. Yer açmak için not veya görsel silin.",
-    "fullNotice": "Depolama alanınız dolu: notları düzenleyip silebilirsiniz, ancak yer açana kadar not oluşturamaz veya görsel ekleyemezsiniz.",
+    "full": "Depolama alanınız dolu. Yer açmak için öğe, görsel veya dosya silin.",
+    "fullNotice": "Depolama alanınız dolu: düzenleyebilir ve silebilirsiniz, ancak yer açana kadar öğe, görsel veya dosya ekleyemezsiniz.",
     "details": "Ayrıntılar"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Captcha yüklenemedi.",
     "retry": "Tekrar dene"
+  },
+  "empty": {
+    "soon": "Uygulamanın bu bölümü hâlâ yapım aşamasında."
   }
 }

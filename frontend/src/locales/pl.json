@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Notatki, które działają offline i synchronizują się między twoimi urządzeniami.",
     "version": "Wersja {version}",
-    "loading": "Łączenie z serwerem…",
-    "error": "Nie udało się połączyć z serwerem.",
-    "showcase": "Prezentacja wyglądu",
-    "signedInAs": "Zalogowano jako {name} ({email}).",
     "signOut": "Wyloguj się"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Systemowy",
     "light": "Jasny",
     "dark": "Ciemny"
-  },
-  "showcase": {
-    "title": "Prezentacja wyglądu",
-    "intro": "Podstawowe kontrolki i tokeny. Ta strona służy do przeglądu wyglądu i zostanie usunięta.",
-    "typography": "Typografia",
-    "headingSample": "Zakupy na weekend",
-    "bodySample": "Tekst główny ma 14 px i krój Geist. Etykiety mają 13 px i stonowany kolor, a metadane 12 px i krój o stałej szerokości.",
-    "metaSample": "Edytowano 14:32",
-    "buttons": "Przyciski",
-    "primary": "Zapisz zmiany",
-    "secondary": "Anuluj",
-    "ghost": "Więcej opcji",
-    "danger": "Usuń na zawsze",
-    "disabled": "Wyłączony",
-    "loading": "Wysyłanie",
-    "iconButton": "Archiwizuj",
-    "pin": "Przypnij",
-    "colour": "Kolor",
-    "inputs": "Pola",
-    "email": "E-mail",
-    "emailPlaceholder": "jan.kowalski{'@'}example.com",
-    "password": "Hasło",
-    "passwordError": "Użyj co najmniej 10 znaków.",
-    "displayName": "Wyświetlana nazwa",
-    "disabledInput": "Nie do edycji",
-    "message": "Wiadomość",
-    "messagePlaceholder": "Napisz coś…",
-    "checkboxes": "Pola wyboru",
-    "checkboxMilk": "Mleko",
-    "checkboxBread": "Chleb",
-    "checkboxDisabled": "Wyłączone",
-    "notices": "Komunikaty",
-    "noticeNeutral": "Notatki w koszu są usuwane po 7 dniach.",
-    "noticeInfo": "Dostępna jest aktualizacja.",
-    "noticeWarning": "3 zmiany nie zostały jeszcze wysłane.",
-    "noticeError": "Hasło jest nieprawidłowe.",
-    "noticeSuccess": "Hasło zostało zmienione.",
-    "tokens": "Tokeny",
-    "palette": "Kolory notatek",
-    "noteTitle": "Tytuł notatki",
-    "noteBody": "Tekst w kolorze ink na kolorze notatki."
   },
   "notFound": "Ta strona nie istnieje.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Aktywuj ponownie",
       "delete": "Usuń konto",
       "deleteTitle": "Usunąć użytkownika {name}?",
-      "deleteMessage": "Konto, notatki i obrazy tego użytkownika zostaną usunięte na zawsze."
+      "deleteMessage": "Konto, dane, obrazy i pliki tego użytkownika zostaną usunięte na zawsze."
     },
     "registration": {
       "title": "Rejestracja",
@@ -176,8 +130,8 @@
       "title": "Limity",
       "range": "Wpisz liczbę całkowitą od {min} do {max}.",
       "trash_retention_days": {
-        "label": "Usuwanie notatek z kosza po (liczba dni)",
-        "hint": "Liczone od przeniesienia notatki do kosza. Przy 0 notatki zostają w koszu, dopóki nie zostanie on ręcznie opróżniony."
+        "label": "Usuwanie z kosza po (liczba dni)",
+        "hint": "Liczone od przeniesienia czegoś do kosza. Przy 0 elementy, zbiory danych i strony zostają w koszu, dopóki nie zostanie on ręcznie opróżniony."
       },
       "max_image_mb": {
         "label": "Maksymalny rozmiar obrazu (MB)",
@@ -187,9 +141,9 @@
         "label": "Wylogowanie po bezczynności (liczba dni)",
         "hint": "Jak długo użytkownicy pozostają zalogowani bez otwierania aplikacji. Każda wizyta liczy ten czas od nowa."
       },
-      "shortenTitle": "Usunąć starsze notatki z kosza?",
+      "shortenTitle": "Usunąć starsze rzeczy z kosza?",
       "shortenConfirm": "Zapisz i usuń",
-      "shortenMessage": "Notatki, które są w koszu dłużej niż {days} dzień, zostaną usunięte na zawsze w ciągu godziny. | Notatki, które są w koszu dłużej niż {days} dni, zostaną usunięte na zawsze w ciągu godziny. | Notatki, które są w koszu dłużej niż {days} dni, zostaną usunięte na zawsze w ciągu godziny."
+      "shortenMessage": "Wszystko, co jest w koszu dłużej niż {days} dzień, zostanie usunięte na zawsze w ciągu godziny. | Wszystko, co jest w koszu dłużej niż {days} dni, zostanie usunięte na zawsze w ciągu godziny. | Wszystko, co jest w koszu dłużej niż {days} dni, zostanie usunięte na zawsze w ciągu godziny."
     },
     "status": {
       "title": "Instancja",
@@ -243,7 +197,7 @@
     "totp_enabled": "Weryfikacja dwuetapowa jest już włączona.",
     "no_password": "Konta korzystające z logowania jednokrotnego mają weryfikację dwuetapową od jego dostawcy.",
     "insufficient_scope": "Ten token ma tylko uprawnienia do odczytu.",
-    "storage_full": "Brak miejsca na dane. Usuń notatki lub obrazy, aby zwolnić miejsce.",
+    "storage_full": "Brak miejsca na dane. Usuń elementy, obrazy lub pliki, aby zwolnić miejsce.",
     "captcha_failed": "Ukończ weryfikację captcha.",
     "captcha_unavailable": "Nie udało się połączyć z usługą captcha. Spróbuj ponownie.",
     "captcha_secret_invalid": "Dostawca captchy nie akceptuje tego tajnego klucza.",
@@ -258,7 +212,7 @@
     "error": "Błąd synchronizacji",
     "unauthorized": "Wylogowano",
     "unsent": "{count} niewysłana zmiana | {count} niewysłane zmiany | {count} niewysłanych zmian",
-    "signInAgain": "Sesja wygasła. Notatki zostają na tym urządzeniu; zaloguj się ponownie, aby je zsynchronizować.",
+    "signInAgain": "Sesja wygasła. Twoje dane zostają na tym urządzeniu; zaloguj się ponownie, aby je zsynchronizować.",
     "rejected": "Serwer odrzucił {count} zmianę. | Serwer odrzucił {count} zmiany. | Serwer odrzucił {count} zmian.",
     "unsentLabel": "Niewysłane zmiany",
     "rejectedLabel": "Odrzucone przez serwer",
@@ -266,9 +220,9 @@
     "never": "Nigdy",
     "now": "Synchronizuj teraz",
     "pullFailed": {
-      "offline": "Jesteś offline. Notatki zsynchronizują się, gdy wrócisz do sieci.",
+      "offline": "Jesteś offline. Zmiany zsynchronizują się, gdy wrócisz do sieci.",
       "error": "Synchronizacja nie powiodła się. Zostanie automatycznie ponowiona.",
-      "unauthorized": "Sesja wygasła. Zaloguj się ponownie, aby zsynchronizować notatki."
+      "unauthorized": "Sesja wygasła. Zaloguj się ponownie, aby zsynchronizować zmiany."
     },
     "about": {
       "idle": "Łączenie z serwerem.",
@@ -276,7 +230,7 @@
       "synced": "Wszystko z tego urządzenia jest na serwerze.",
       "offline": "Zmiany są zapisywane na tym urządzeniu i zsynchronizują się, gdy wrócisz do sieci.",
       "error": "Ostatnia synchronizacja nie powiodła się. Zostanie automatycznie ponowiona.",
-      "unauthorized": "Notatki zostają na tym urządzeniu. Zaloguj się ponownie, aby je zsynchronizować."
+      "unauthorized": "Twoje dane zostają na tym urządzeniu. Zaloguj się ponownie, aby je zsynchronizować."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "To urządzenie ma {count} zmianę, która nie dotarła na serwer. Zostanie utracona. | To urządzenie ma {count} zmiany, które nie dotarły na serwer. Zostaną utracone. | To urządzenie ma {count} zmian, które nie dotarły na serwer. Zostaną utracone.",
     "discard": "Odrzuć i kontynuuj"
   },
-  "note": {
-    "title": "Tytuł",
-    "body": "Napisz notatkę…",
-    "untitled": "Notatka bez tytułu",
-    "emptyCard": "Pusta notatka",
-    "editor": "Edytuj notatkę",
-    "color": "Kolor tła",
-    "pin": "Przypnij notatkę",
-    "unpin": "Odepnij notatkę",
-    "archive": "Archiwizuj",
-    "unarchive": "Cofnij archiwizację",
-    "more": "Więcej",
-    "delete": "Usuń notatkę",
-    "copy": "Utwórz kopię",
-    "restore": "Przywróć",
-    "deleteForever": "Usuń na zawsze",
-    "deleteForeverTitle": "Usunąć tę notatkę na zawsze?",
-    "deleteForeverMessage": "Zostanie usunięta ze wszystkich twoich urządzeń. Tego nie można cofnąć.",
-    "archived": "Notatka zarchiwizowana",
-    "unarchived": "Cofnięto archiwizację notatki",
-    "trashed": "Notatka przeniesiona do kosza",
-    "discarded": "Pusta notatka odrzucona",
-    "restored": "Notatka przywrócona",
-    "copied": "Utworzono kopię",
-    "edited": "Edytowano {time}",
-    "conflictCopy": "Kopia konfliktowa",
-    "openOriginal": "Otwórz oryginał",
-    "dismissConflict": "Zamknij",
-    "showCheckboxes": "Pokaż pola wyboru",
-    "hideCheckboxes": "Ukryj pola wyboru"
-  },
-  "checklist": {
-    "item": "Element listy",
-    "add": "Element listy",
-    "remove": "Usuń element",
-    "checked": "{count} zaznaczony element | {count} zaznaczone elementy | {count} zaznaczonych elementów"
-  },
-  "colors": {
-    "default": "Domyślny",
-    "coral": "Koralowy",
-    "peach": "Brzoskwiniowy",
-    "sand": "Piaskowy",
-    "mint": "Miętowy",
-    "sage": "Szałwiowy",
-    "fog": "Mgła",
-    "storm": "Burza",
-    "dusk": "Zmierzch",
-    "blossom": "Kwiat",
-    "clay": "Glina",
-    "chalk": "Kreda"
-  },
-  "format": {
-    "title": "Formatowanie",
-    "h1": "Nagłówek 1",
-    "h2": "Nagłówek 2",
-    "normal": "Zwykły tekst",
-    "bold": "Pogrubienie",
-    "italic": "Kursywa",
-    "underline": "Podkreślenie",
-    "clear": "Wyczyść formatowanie"
-  },
-  "composer": {
-    "placeholder": "Napisz notatkę…",
-    "new": "Nowa notatka",
-    "newList": "Nowa lista"
-  },
-  "notes": {
-    "pinned": "Przypięte",
-    "others": "Inne",
-    "active": "Notatki",
-    "archived": "Archiwum"
-  },
-  "empty": {
-    "notes": "Tutaj pojawią się dodane notatki",
-    "archive": "Tutaj pojawią się zarchiwizowane notatki",
-    "trash": "Brak notatek w koszu",
-    "label": "Brak notatek z tą etykietą",
-    "search": "Brak pasujących notatek",
-    "searchPrompt": "Przeszukaj swoje notatki"
-  },
-  "trash": {
-    "notice": "Notatki w koszu są usuwane po {days} dniu. | Notatki w koszu są usuwane po {days} dniach. | Notatki w koszu są usuwane po {days} dniach.",
-    "empty": "Opróżnij kosz",
-    "emptyTitle": "Opróżnić kosz?",
-    "emptyMessage": "Wszystkie notatki w koszu zostaną usunięte na zawsze na wszystkich twoich urządzeniach."
-  },
   "nav": {
     "label": "Główna",
-    "notes": "Notatki",
     "archive": "Archiwum",
-    "trash": "Kosz"
+    "trash": "Kosz",
+    "today": "Dziś",
+    "upcoming": "Nadchodzące",
+    "starred": "Z gwiazdką",
+    "pages": "Strony",
+    "datasets": "Zbiory danych"
   },
   "topbar": {
     "menu": "Menu główne",
-    "settings": "Opcje wyświetlania",
-    "gridView": "Widok siatki",
-    "listView": "Widok listy"
-  },
-  "labels": {
-    "edit": "Edytuj etykiety",
-    "new": "Utwórz nową etykietę",
-    "add": "Dodaj etykietę",
-    "pickerTitle": "Oznacz notatkę etykietą",
-    "filter": "Wpisz nazwę etykiety",
-    "create": "Utwórz „{name}”",
-    "exists": "Etykieta o tej nazwie już istnieje.",
-    "deleted": "Usunięto etykietę",
-    "delete": "Usuń etykietę {name}",
-    "rename": "Zmień nazwę etykiety {name}",
-    "remove": "Usuń etykietę {name} z notatki",
-    "removed": "Usunięto etykietę z notatki"
+    "settings": "Opcje wyświetlania"
   },
   "pwa": {
     "updateReady": "Dostępna jest aktualizacja",
     "reload": "Odśwież",
-    "installHint": "Dodaj tę aplikację do ekranu początkowego: otwórz w Safari menu Udostępnij (w nowszych iPhone’ach jest pod ⋯), a potem wybierz „Do ekranu początkowego” (pod „Pokaż więcej”, jeśli go nie widać). W przeciwnym razie Safari może usunąć twoje notatki z tego urządzenia po tygodniu nieużywania.",
+    "installHint": "Dodaj tę aplikację do ekranu początkowego: otwórz w Safari menu Udostępnij (w nowszych iPhone’ach jest pod ⋯), a potem wybierz „Do ekranu początkowego” (pod „Pokaż więcej”, jeśli go nie widać). W przeciwnym razie Safari może usunąć twoje dane z tego urządzenia po tygodniu nieużywania.",
     "installFirst": "Najpierw dodaj aplikację do ekranu początkowego, aby zalogować się tylko raz: otwórz w Safari menu Udostępnij (w nowszych iPhone’ach jest pod ⋯), a potem wybierz „Do ekranu początkowego” (pod „Pokaż więcej”, jeśli go nie widać).",
     "dismiss": "Rozumiem"
-  },
-  "selection": {
-    "select": "Zaznacz notatkę",
-    "count": "Zaznaczono: {count}",
-    "clear": "Wyczyść zaznaczenie",
-    "labels": "Zmień etykiety",
-    "archived": "Zarchiwizowano {count} notatkę | Zarchiwizowano {count} notatki | Zarchiwizowano {count} notatek",
-    "unarchived": "Cofnięto archiwizację {count} notatki | Cofnięto archiwizację {count} notatek | Cofnięto archiwizację {count} notatek",
-    "trashed": "Przeniesiono {count} notatkę do kosza | Przeniesiono {count} notatki do kosza | Przeniesiono {count} notatek do kosza",
-    "restored": "Przywrócono {count} notatkę | Przywrócono {count} notatki | Przywrócono {count} notatek",
-    "deleteForeverTitle": "Usunąć tę notatkę na zawsze? | Usunąć {count} notatki na zawsze? | Usunąć {count} notatek na zawsze?"
   },
   "settings": {
     "downloadOnDemand": "Pobieraj obrazy na żądanie",
@@ -421,16 +266,13 @@
       "title": "Profil",
       "language": "Język",
       "languageSystem": "Jak na urządzeniu",
-      "view": "Układ notatek",
-      "grid": "Siatka",
-      "list": "Lista",
       "timeFormat": "Format godziny",
       "hours24": "24-godzinny",
       "hours12": "12-godzinny"
     },
     "storage": {
       "title": "Miejsce na dane",
-      "intro": "Tekst twoich notatek i twoje obrazy, łącznie z notatkami w koszu."
+      "intro": "Tekst twoich zbiorów danych i stron, twoje obrazy i pliki, łącznie z zawartością kosza."
     },
     "device": {
       "title": "To urządzenie",
@@ -438,7 +280,7 @@
       "textSize": "Rozmiar tekstu",
       "textSizeHint": "Na iPhonie lub iPadzie tekst dostosowuje się też do rozmiaru tekstu ustawionego w systemie.",
       "onDemandHint": "Obrazy zostają na serwerze, dopóki ich nie stukniesz. Oszczędza to transfer danych i miejsce na urządzeniu.",
-      "usage": "{size} na tym urządzeniu: sama aplikacja oraz pobrane na nie notatki i obrazy",
+      "usage": "{size} na tym urządzeniu: sama aplikacja oraz pobrane na nie dane, obrazy i pliki",
       "textSizes": {
         "s": "Mały",
         "m": "Domyślny",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Usuń konto",
-      "intro": "Usuwa twoje konto ze wszystkimi notatkami, etykietami i obrazami, na serwerze i na tym urządzeniu. Tego nie można cofnąć.",
+      "intro": "Usuwa twoje konto ze wszystkimi zbiorami danych, stronami, obrazami i plikami, na serwerze i na tym urządzeniu. Tego nie można cofnąć.",
       "email": "Twój adres e-mail",
       "submit": "Usuń konto",
       "confirmTitle": "Usunąć twoje konto?",
-      "confirmMessage": "Wszystkie twoje notatki, etykiety i obrazy zostaną usunięte na zawsze.",
+      "confirmMessage": "Wszystkie twoje zbiory danych, strony, obrazy i pliki zostaną usunięte na zawsze.",
       "lastAdmin": "Jesteś jedynym administratorem. Najpierw nadaj uprawnienia administratora komuś innemu."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "Tokeny API",
-      "intro": "Tokeny pozwalają skryptom odczytywać lub zmieniać twoje notatki przez REST API. Nie mają dostępu do twojego konta, ustawień zabezpieczeń ani administracji.",
+      "intro": "Tokeny pozwalają skryptom odczytywać lub zmieniać twoje zbiory danych i elementy przez REST API. Nie mają dostępu do twojego konta, ustawień zabezpieczeń ani administracji.",
       "docs": "Przeczytaj dokumentację API.",
       "name": "Nazwa",
       "scope": "Dostęp",
@@ -519,21 +361,10 @@
       "title": "Zabezpieczenia"
     }
   },
-  "images": {
-    "add": "Dodaj obraz",
-    "newNote": "Nowa notatka z obrazem",
-    "remove": "Usuń obraz",
-    "download": "Pobierz obraz",
-    "viewer": "Obraz",
-    "previous": "Poprzedni obraz",
-    "next": "Następny obraz",
-    "unsupported": "Można dodawać tylko obrazy JPEG, PNG, WebP i GIF.",
-    "unreadable": "Nie udało się odczytać tego obrazu.",
-    "too_large": "Obrazy mogą mieć maksymalnie {mb} MB."
-  },
   "search": {
     "placeholder": "Szukaj",
-    "close": "Zamknij wyszukiwanie"
+    "close": "Zamknij wyszukiwanie",
+    "title": "Szukaj"
   },
   "oidc": {
     "signIn": "Zaloguj się przez {provider}",
@@ -543,13 +374,16 @@
     "title": "Miejsce na dane",
     "used": "Wykorzystano {used} z {limit}",
     "usedUnlimited": "Wykorzystano {used}",
-    "full": "Brak miejsca na dane. Usuń notatki lub obrazy, aby zwolnić miejsce.",
-    "fullNotice": "Brak miejsca na dane: możesz edytować i usuwać notatki, ale nie możesz tworzyć nowych ani dodawać obrazów, dopóki nie zwolnisz miejsca.",
+    "full": "Brak miejsca na dane. Usuń elementy, obrazy lub pliki, aby zwolnić miejsce.",
+    "fullNotice": "Brak miejsca na dane: możesz edytować i usuwać, ale nie możesz dodawać elementów, obrazów ani plików, dopóki nie zwolnisz miejsca.",
     "details": "Szczegóły"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Nie udało się wczytać captchy.",
     "retry": "Spróbuj ponownie"
+  },
+  "empty": {
+    "soon": "Ta część aplikacji jest jeszcze w budowie."
   }
 }

@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Ghi chú dùng được cả khi ngoại tuyến và đồng bộ hóa trên mọi thiết bị của bạn.",
     "version": "Phiên bản {version}",
-    "loading": "Đang kết nối với máy chủ…",
-    "error": "Không thể kết nối với máy chủ.",
-    "showcase": "Trưng bày thiết kế",
-    "signedInAs": "Đã đăng nhập với tên {name} ({email}).",
     "signOut": "Đăng xuất"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Theo hệ thống",
     "light": "Sáng",
     "dark": "Tối"
-  },
-  "showcase": {
-    "title": "Trưng bày thiết kế",
-    "intro": "Các thành phần điều khiển và token cơ bản. Trang này dùng để duyệt thiết kế và sẽ bị gỡ bỏ.",
-    "typography": "Kiểu chữ",
-    "headingSample": "Đồ cần mua cho cuối tuần",
-    "bodySample": "Văn bản chính dùng phông Geist 14 px. Nhãn có cỡ 13 px với màu nhạt, còn thông tin phụ là phông đơn cách 12 px.",
-    "metaSample": "Đã chỉnh sửa 14:32",
-    "buttons": "Nút",
-    "primary": "Lưu thay đổi",
-    "secondary": "Hủy",
-    "ghost": "Tùy chọn khác",
-    "danger": "Xóa vĩnh viễn",
-    "disabled": "Đã tắt",
-    "loading": "Đang gửi",
-    "iconButton": "Lưu trữ",
-    "pin": "Ghim",
-    "colour": "Màu",
-    "inputs": "Trường nhập",
-    "email": "Email",
-    "emailPlaceholder": "ban{'@'}example.com",
-    "password": "Mật khẩu",
-    "passwordError": "Hãy dùng ít nhất 10 ký tự.",
-    "displayName": "Tên hiển thị",
-    "disabledInput": "Không thể chỉnh sửa",
-    "message": "Tin nhắn",
-    "messagePlaceholder": "Viết gì đó…",
-    "checkboxes": "Hộp kiểm",
-    "checkboxMilk": "Sữa",
-    "checkboxBread": "Bánh mì",
-    "checkboxDisabled": "Đã tắt",
-    "notices": "Thông báo",
-    "noticeNeutral": "Ghi chú trong thùng rác sẽ bị xóa sau 7 ngày.",
-    "noticeInfo": "Đã có bản cập nhật.",
-    "noticeWarning": "3 thay đổi chưa được gửi.",
-    "noticeError": "Mật khẩu không đúng.",
-    "noticeSuccess": "Đã đổi mật khẩu.",
-    "tokens": "Token",
-    "palette": "Màu ghi chú",
-    "noteTitle": "Tiêu đề ghi chú",
-    "noteBody": "Chữ màu mực trên nền màu ghi chú."
   },
   "notFound": "Trang này không tồn tại.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Kích hoạt lại",
       "delete": "Xóa tài khoản",
       "deleteTitle": "Xóa {name}?",
-      "deleteMessage": "Tài khoản, ghi chú và hình ảnh của người này sẽ bị xóa vĩnh viễn."
+      "deleteMessage": "Tài khoản, dữ liệu, hình ảnh và tệp của họ sẽ bị xóa vĩnh viễn."
     },
     "registration": {
       "title": "Đăng ký",
@@ -176,8 +130,8 @@
       "title": "Giới hạn",
       "range": "Nhập một số nguyên từ {min} đến {max}.",
       "trash_retention_days": {
-        "label": "Xóa ghi chú trong thùng rác sau (ngày)",
-        "hint": "Tính từ lúc ghi chú được chuyển vào thùng rác. Giá trị 0 sẽ giữ ghi chú cho đến khi thùng rác được dọn sạch thủ công."
+        "label": "Xóa khỏi thùng rác sau (ngày)",
+        "hint": "Tính từ lúc mục được chuyển vào thùng rác. Đặt 0 sẽ giữ lại các mục, bộ dữ liệu và trang cho đến khi dọn thùng rác thủ công."
       },
       "max_image_mb": {
         "label": "Kích thước hình ảnh tối đa (MB)",
@@ -187,9 +141,9 @@
         "label": "Tự động đăng xuất sau thời gian không hoạt động (ngày)",
         "hint": "Khoảng thời gian người dùng vẫn được đăng nhập mà không cần mở ứng dụng. Mỗi lần truy cập sẽ tính lại từ đầu."
       },
-      "shortenTitle": "Xóa các ghi chú cũ hơn trong thùng rác?",
+      "shortenTitle": "Xóa các mục cũ hơn khỏi thùng rác?",
       "shortenConfirm": "Lưu và xóa",
-      "shortenMessage": "Các ghi chú đã nằm trong thùng rác lâu hơn {days} ngày sẽ bị xóa vĩnh viễn trong vòng một giờ."
+      "shortenMessage": "Mọi thứ đã nằm trong thùng rác lâu hơn {days} ngày sẽ bị xóa vĩnh viễn trong vòng một giờ."
     },
     "status": {
       "title": "Hệ thống",
@@ -243,7 +197,7 @@
     "totp_enabled": "Xác minh 2 bước đã được bật.",
     "no_password": "Tài khoản dùng đăng nhập một lần sẽ nhận xác minh 2 bước từ dịch vụ đăng nhập đó.",
     "insufficient_scope": "Mã thông báo này chỉ có quyền đọc.",
-    "storage_full": "Bộ nhớ của bạn đã đầy. Hãy xóa ghi chú hoặc hình ảnh để giải phóng dung lượng.",
+    "storage_full": "Bộ nhớ của bạn đã đầy. Hãy xóa mục, hình ảnh hoặc tệp để giải phóng dung lượng.",
     "captcha_failed": "Hãy hoàn tất bước kiểm tra captcha.",
     "captcha_unavailable": "Không thể kết nối với dịch vụ captcha. Hãy thử lại.",
     "captcha_secret_invalid": "Nhà cung cấp captcha không chấp nhận khóa bí mật này.",
@@ -258,7 +212,7 @@
     "error": "Lỗi đồng bộ hóa",
     "unauthorized": "Đã đăng xuất",
     "unsent": "{count} thay đổi chưa gửi",
-    "signInAgain": "Phiên của bạn đã hết hạn. Ghi chú của bạn vẫn còn trên thiết bị này; hãy đăng nhập lại để đồng bộ hóa.",
+    "signInAgain": "Phiên của bạn đã hết hạn. Dữ liệu của bạn vẫn còn trên thiết bị này; hãy đăng nhập lại để đồng bộ hóa.",
     "rejected": "Máy chủ đã từ chối {count} thay đổi.",
     "unsentLabel": "Thay đổi chưa gửi",
     "rejectedLabel": "Bị máy chủ từ chối",
@@ -266,9 +220,9 @@
     "never": "Chưa bao giờ",
     "now": "Đồng bộ hóa ngay",
     "pullFailed": {
-      "offline": "Bạn đang ngoại tuyến. Ghi chú sẽ được đồng bộ hóa khi bạn có kết nối trở lại.",
+      "offline": "Bạn đang ngoại tuyến. Các thay đổi sẽ được đồng bộ hóa khi bạn có kết nối trở lại.",
       "error": "Đồng bộ hóa không thành công. Hệ thống sẽ tự động thử lại.",
-      "unauthorized": "Phiên của bạn đã hết hạn. Hãy đăng nhập lại để đồng bộ hóa ghi chú."
+      "unauthorized": "Phiên của bạn đã hết hạn. Hãy đăng nhập lại để đồng bộ hóa các thay đổi."
     },
     "about": {
       "idle": "Đang kết nối với máy chủ.",
@@ -276,7 +230,7 @@
       "synced": "Mọi dữ liệu trên thiết bị này đều đã có trên máy chủ.",
       "offline": "Thay đổi được lưu trên thiết bị này và sẽ đồng bộ hóa khi bạn có kết nối trở lại.",
       "error": "Lần đồng bộ hóa gần nhất không thành công. Hệ thống sẽ tự động thử lại.",
-      "unauthorized": "Ghi chú của bạn vẫn còn trên thiết bị này. Hãy đăng nhập lại để đồng bộ hóa."
+      "unauthorized": "Dữ liệu của bạn vẫn còn trên thiết bị này. Hãy đăng nhập lại để đồng bộ hóa."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Thiết bị này có {count} thay đổi chưa được gửi đến máy chủ. Các thay đổi này sẽ bị mất.",
     "discard": "Bỏ và tiếp tục"
   },
-  "note": {
-    "title": "Tiêu đề",
-    "body": "Tạo ghi chú…",
-    "untitled": "Ghi chú không có tiêu đề",
-    "emptyCard": "Ghi chú trống",
-    "editor": "Chỉnh sửa ghi chú",
-    "color": "Màu nền",
-    "pin": "Ghim ghi chú",
-    "unpin": "Bỏ ghim ghi chú",
-    "archive": "Lưu trữ",
-    "unarchive": "Hủy lưu trữ",
-    "more": "Thêm",
-    "delete": "Xóa ghi chú",
-    "copy": "Tạo bản sao",
-    "restore": "Khôi phục",
-    "deleteForever": "Xóa vĩnh viễn",
-    "deleteForeverTitle": "Xóa vĩnh viễn ghi chú này?",
-    "deleteForeverMessage": "Ghi chú sẽ bị xóa khỏi tất cả thiết bị của bạn. Bạn không thể hoàn tác thao tác này.",
-    "archived": "Đã lưu trữ ghi chú",
-    "unarchived": "Đã hủy lưu trữ ghi chú",
-    "trashed": "Đã chuyển ghi chú vào thùng rác",
-    "discarded": "Đã bỏ ghi chú trống",
-    "restored": "Đã khôi phục ghi chú",
-    "copied": "Đã tạo bản sao",
-    "edited": "Đã chỉnh sửa {time}",
-    "conflictCopy": "Bản sao xung đột",
-    "openOriginal": "Mở bản gốc",
-    "dismissConflict": "Bỏ qua",
-    "showCheckboxes": "Hiện hộp kiểm",
-    "hideCheckboxes": "Ẩn hộp kiểm"
-  },
-  "checklist": {
-    "item": "Mục danh sách",
-    "add": "Mục danh sách",
-    "remove": "Xóa mục",
-    "checked": "{count} mục đã đánh dấu"
-  },
-  "colors": {
-    "default": "Mặc định",
-    "coral": "San hô",
-    "peach": "Đào",
-    "sand": "Cát",
-    "mint": "Bạc hà",
-    "sage": "Xô thơm",
-    "fog": "Sương mù",
-    "storm": "Bão",
-    "dusk": "Hoàng hôn",
-    "blossom": "Hoa",
-    "clay": "Đất sét",
-    "chalk": "Phấn"
-  },
-  "format": {
-    "title": "Định dạng",
-    "h1": "Tiêu đề 1",
-    "h2": "Tiêu đề 2",
-    "normal": "Văn bản thường",
-    "bold": "In đậm",
-    "italic": "In nghiêng",
-    "underline": "Gạch chân",
-    "clear": "Xóa định dạng"
-  },
-  "composer": {
-    "placeholder": "Tạo ghi chú…",
-    "new": "Ghi chú mới",
-    "newList": "Danh sách mới"
-  },
-  "notes": {
-    "pinned": "Đã ghim",
-    "others": "Khác",
-    "active": "Ghi chú",
-    "archived": "Lưu trữ"
-  },
-  "empty": {
-    "notes": "Ghi chú bạn thêm sẽ xuất hiện ở đây",
-    "archive": "Ghi chú bạn đã lưu trữ sẽ xuất hiện ở đây",
-    "trash": "Không có ghi chú nào trong thùng rác",
-    "label": "Chưa có ghi chú nào có nhãn này",
-    "search": "Không có ghi chú phù hợp",
-    "searchPrompt": "Tìm kiếm ghi chú của bạn"
-  },
-  "trash": {
-    "notice": "Ghi chú trong thùng rác sẽ bị xóa sau {days} ngày.",
-    "empty": "Dọn sạch thùng rác",
-    "emptyTitle": "Dọn sạch thùng rác?",
-    "emptyMessage": "Mọi ghi chú trong thùng rác sẽ bị xóa vĩnh viễn trên tất cả thiết bị của bạn."
-  },
   "nav": {
     "label": "Chính",
-    "notes": "Ghi chú",
     "archive": "Lưu trữ",
-    "trash": "Thùng rác"
+    "trash": "Thùng rác",
+    "today": "Hôm nay",
+    "upcoming": "Sắp tới",
+    "starred": "Đã gắn sao",
+    "pages": "Trang",
+    "datasets": "Bộ dữ liệu"
   },
   "topbar": {
     "menu": "Trình đơn chính",
-    "settings": "Tùy chọn hiển thị",
-    "gridView": "Chế độ xem lưới",
-    "listView": "Chế độ xem danh sách"
-  },
-  "labels": {
-    "edit": "Chỉnh sửa nhãn",
-    "new": "Tạo nhãn mới",
-    "add": "Thêm nhãn",
-    "pickerTitle": "Gắn nhãn cho ghi chú",
-    "filter": "Nhập tên nhãn",
-    "create": "Tạo “{name}”",
-    "exists": "Đã có nhãn trùng tên.",
-    "deleted": "Đã xóa nhãn",
-    "delete": "Xóa nhãn {name}",
-    "rename": "Đổi tên nhãn {name}",
-    "remove": "Gỡ nhãn {name}",
-    "removed": "Đã gỡ nhãn khỏi ghi chú"
+    "settings": "Tùy chọn hiển thị"
   },
   "pwa": {
     "updateReady": "Đã có bản cập nhật",
     "reload": "Tải lại",
-    "installHint": "Thêm ứng dụng này vào màn hình chính: mở menu Chia sẻ của Safari (trên iPhone mới hơn, menu này nằm trong ⋯), rồi chọn “Thêm vào MH chính” (trong “Xem thêm” nếu không thấy). Nếu không, Safari có thể xóa ghi chú của bạn khỏi thiết bị này sau một tuần không sử dụng.",
+    "installHint": "Thêm ứng dụng này vào màn hình chính: mở menu Chia sẻ của Safari (trên iPhone mới hơn, menu này nằm trong ⋯), rồi chọn “Thêm vào MH chính” (trong “Xem thêm” nếu không thấy). Nếu không, Safari có thể xóa dữ liệu của bạn khỏi thiết bị này sau một tuần không sử dụng.",
     "installFirst": "Hãy thêm ứng dụng này vào màn hình chính trước để chỉ cần đăng nhập một lần: mở menu Chia sẻ của Safari (trên iPhone mới hơn, menu này nằm trong ⋯), rồi chọn “Thêm vào MH chính” (trong “Xem thêm” nếu không thấy).",
     "dismiss": "Đã hiểu"
-  },
-  "selection": {
-    "select": "Chọn ghi chú",
-    "count": "Đã chọn {count}",
-    "clear": "Bỏ chọn",
-    "labels": "Thay đổi nhãn",
-    "archived": "Đã lưu trữ {count} ghi chú",
-    "unarchived": "Đã hủy lưu trữ {count} ghi chú",
-    "trashed": "Đã chuyển {count} ghi chú vào thùng rác",
-    "restored": "Đã khôi phục {count} ghi chú",
-    "deleteForeverTitle": "Xóa vĩnh viễn {count} ghi chú?"
   },
   "settings": {
     "downloadOnDemand": "Chỉ tải hình ảnh xuống khi cần",
@@ -421,16 +266,13 @@
       "title": "Hồ sơ",
       "language": "Ngôn ngữ",
       "languageSystem": "Giống với thiết bị",
-      "view": "Bố cục ghi chú",
-      "grid": "Lưới",
-      "list": "Danh sách",
       "timeFormat": "Định dạng giờ",
       "hours24": "24 giờ",
       "hours12": "12 giờ"
     },
     "storage": {
       "title": "Bộ nhớ",
-      "intro": "Văn bản trong ghi chú và hình ảnh của bạn, kể cả ghi chú trong thùng rác."
+      "intro": "Nội dung văn bản của các bộ dữ liệu và trang, hình ảnh và tệp của bạn, bao gồm cả thùng rác."
     },
     "device": {
       "title": "Thiết bị này",
@@ -438,7 +280,7 @@
       "textSize": "Cỡ chữ",
       "textSizeHint": "Trên iPhone hoặc iPad, chữ cũng theo cỡ chữ đặt trong hệ thống.",
       "onDemandHint": "Hình ảnh nằm trên máy chủ cho đến khi bạn nhấn vào. Giúp tiết kiệm dữ liệu và dung lượng trên thiết bị.",
-      "usage": "{size} trên thiết bị này: gồm bản thân ứng dụng cùng các ghi chú và hình ảnh đã tải xuống",
+      "usage": "{size} trên thiết bị này: gồm bản thân ứng dụng cùng dữ liệu, hình ảnh và tệp đã tải xuống",
       "textSizes": {
         "s": "Nhỏ",
         "m": "Mặc định",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Xóa tài khoản",
-      "intro": "Xóa tài khoản của bạn cùng mọi ghi chú, nhãn và hình ảnh, trên máy chủ lẫn trên thiết bị này. Bạn không thể hoàn tác thao tác này.",
+      "intro": "Xóa tài khoản của bạn cùng mọi bộ dữ liệu, trang, hình ảnh và tệp, trên máy chủ và trên thiết bị này. Không thể hoàn tác.",
       "email": "Địa chỉ email của bạn",
       "submit": "Xóa tài khoản",
       "confirmTitle": "Xóa tài khoản của bạn?",
-      "confirmMessage": "Mọi ghi chú, nhãn và hình ảnh của bạn sẽ bị xóa vĩnh viễn.",
+      "confirmMessage": "Mọi bộ dữ liệu, trang, hình ảnh và tệp của bạn sẽ bị xóa vĩnh viễn.",
       "lastAdmin": "Bạn là quản trị viên duy nhất. Hãy đặt người khác làm quản trị viên trước."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "Mã thông báo API",
-      "intro": "Mã thông báo cho phép các tập lệnh đọc hoặc thay đổi ghi chú của bạn qua REST API. Mã thông báo không thể truy cập tài khoản, cài đặt bảo mật hoặc khu vực quản trị.",
+      "intro": "Mã thông báo cho phép các tập lệnh đọc hoặc thay đổi bộ dữ liệu và mục của bạn qua REST API. Mã thông báo không thể truy cập tài khoản, cài đặt bảo mật hoặc khu vực quản trị.",
       "docs": "Đọc tài liệu API.",
       "name": "Tên",
       "scope": "Quyền truy cập",
@@ -519,21 +361,10 @@
       "title": "Bảo mật"
     }
   },
-  "images": {
-    "add": "Thêm hình ảnh",
-    "newNote": "Ghi chú mới có hình ảnh",
-    "remove": "Xóa hình ảnh",
-    "download": "Tải hình ảnh xuống",
-    "viewer": "Hình ảnh",
-    "previous": "Hình ảnh trước",
-    "next": "Hình ảnh tiếp theo",
-    "unsupported": "Chỉ có thể thêm hình ảnh JPEG, PNG, WebP và GIF.",
-    "unreadable": "Không thể đọc hình ảnh này.",
-    "too_large": "Hình ảnh chỉ được có kích thước tối đa {mb} MB."
-  },
   "search": {
     "placeholder": "Tìm kiếm",
-    "close": "Đóng tìm kiếm"
+    "close": "Đóng tìm kiếm",
+    "title": "Tìm kiếm"
   },
   "oidc": {
     "signIn": "Đăng nhập bằng {provider}",
@@ -543,13 +374,16 @@
     "title": "Bộ nhớ",
     "used": "Đã dùng {used} trong tổng số {limit}",
     "usedUnlimited": "Đã dùng {used}",
-    "full": "Bộ nhớ của bạn đã đầy. Hãy xóa ghi chú hoặc hình ảnh để giải phóng dung lượng.",
-    "fullNotice": "Bộ nhớ của bạn đã đầy: bạn có thể chỉnh sửa và xóa ghi chú, nhưng không thể tạo ghi chú hoặc thêm hình ảnh cho đến khi giải phóng dung lượng.",
+    "full": "Bộ nhớ của bạn đã đầy. Hãy xóa mục, hình ảnh hoặc tệp để giải phóng dung lượng.",
+    "fullNotice": "Bộ nhớ của bạn đã đầy: bạn vẫn có thể chỉnh sửa và xóa, nhưng không thể thêm mục, hình ảnh hoặc tệp cho đến khi giải phóng dung lượng.",
     "details": "Chi tiết"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Không thể tải captcha.",
     "retry": "Thử lại"
+  },
+  "empty": {
+    "soon": "Phần này của ứng dụng vẫn đang được xây dựng."
   }
 }

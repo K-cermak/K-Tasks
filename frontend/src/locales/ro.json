@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Note care funcționează offline și se sincronizează pe toate dispozitivele dvs.",
     "version": "Versiunea {version}",
-    "loading": "Se conectează la server…",
-    "error": "Serverul nu a putut fi contactat.",
-    "showcase": "Prezentare design",
-    "signedInAs": "Cont conectat: {name} ({email}).",
     "signOut": "Deconectați-vă"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Sistem",
     "light": "Luminoasă",
     "dark": "Întunecată"
-  },
-  "showcase": {
-    "title": "Prezentare design",
-    "intro": "Controale și tokenuri de bază. Această pagină există pentru revizuirea designului și va fi eliminată.",
-    "typography": "Tipografie",
-    "headingSample": "Cumpărături pentru weekend",
-    "bodySample": "Textul principal este Geist de 14 px. Etichetele au 13 px, în culoarea estompată, iar metadatele au 12 px, cu font monospațiat.",
-    "metaSample": "Editată: 14:32",
-    "buttons": "Butoane",
-    "primary": "Salvați modificările",
-    "secondary": "Anulați",
-    "ghost": "Mai multe opțiuni",
-    "danger": "Ștergeți definitiv",
-    "disabled": "Dezactivat",
-    "loading": "Se trimite",
-    "iconButton": "Arhivați",
-    "pin": "Fixați",
-    "colour": "Culoare",
-    "inputs": "Câmpuri",
-    "email": "E-mail",
-    "emailPlaceholder": "nume{'@'}example.com",
-    "password": "Parolă",
-    "passwordError": "Folosiți cel puțin 10 caractere.",
-    "displayName": "Nume afișat",
-    "disabledInput": "Nu poate fi editat",
-    "message": "Mesaj",
-    "messagePlaceholder": "Scrieți ceva…",
-    "checkboxes": "Casete de selectare",
-    "checkboxMilk": "Lapte",
-    "checkboxBread": "Pâine",
-    "checkboxDisabled": "Dezactivat",
-    "notices": "Notificări",
-    "noticeNeutral": "Notele din coșul de gunoi sunt șterse după 7 zile.",
-    "noticeInfo": "Este disponibilă o actualizare.",
-    "noticeWarning": "3 modificări nu au fost trimise încă.",
-    "noticeError": "Parola nu este corectă.",
-    "noticeSuccess": "Parola a fost schimbată.",
-    "tokens": "Tokenuri",
-    "palette": "Culorile notelor",
-    "noteTitle": "Titlul notei",
-    "noteBody": "Text în culoarea cernelii pe culoarea notei."
   },
   "notFound": "Această pagină nu există.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Reactivați",
       "delete": "Ștergeți contul",
       "deleteTitle": "Ștergeți utilizatorul {name}?",
-      "deleteMessage": "Contul, notele și imaginile acestuia vor fi șterse definitiv."
+      "deleteMessage": "Contul, datele, imaginile și fișierele acestuia vor fi șterse definitiv."
     },
     "registration": {
       "title": "Înregistrare",
@@ -176,8 +130,8 @@
       "title": "Limite",
       "range": "Introduceți un număr întreg între {min} și {max}.",
       "trash_retention_days": {
-        "label": "Ștergeți notele din coșul de gunoi după (zile)",
-        "hint": "Se numără de la mutarea notei în coșul de gunoi. Cu 0, notele sunt păstrate până când coșul de gunoi este golit manual."
+        "label": "Ștergeți din coșul de gunoi după (zile)",
+        "hint": "Se numără de la mutarea unui element în coșul de gunoi. Cu 0, elementele, seturile de date și paginile sunt păstrate până când coșul de gunoi este golit manual."
       },
       "max_image_mb": {
         "label": "Dimensiunea maximă a imaginii (MB)",
@@ -187,9 +141,9 @@
         "label": "Deconectați utilizatorii după inactivitate (zile)",
         "hint": "Cât timp rămân utilizatorii conectați fără să deschidă aplicația. Fiecare vizită resetează intervalul."
       },
-      "shortenTitle": "Ștergeți notele mai vechi din coșul de gunoi?",
+      "shortenTitle": "Ștergeți elementele mai vechi din coșul de gunoi?",
       "shortenConfirm": "Salvați și ștergeți",
-      "shortenMessage": "Notele aflate în coșul de gunoi de mai mult de {days} zi vor fi șterse definitiv în decurs de o oră. | Notele aflate în coșul de gunoi de mai mult de {days} zile vor fi șterse definitiv în decurs de o oră. | Notele aflate în coșul de gunoi de mai mult de {days} de zile vor fi șterse definitiv în decurs de o oră."
+      "shortenMessage": "Tot ce se află în coșul de gunoi de mai mult de {days} zi va fi șters definitiv în decurs de o oră. | Tot ce se află în coșul de gunoi de mai mult de {days} zile va fi șters definitiv în decurs de o oră. | Tot ce se află în coșul de gunoi de mai mult de {days} de zile va fi șters definitiv în decurs de o oră."
     },
     "status": {
       "title": "Instanță",
@@ -243,7 +197,7 @@
     "totp_enabled": "Verificarea în doi pași este deja activată.",
     "no_password": "Conturile care folosesc autentificarea unică primesc verificarea în doi pași de la aceasta.",
     "insufficient_scope": "Acest token permite doar citirea.",
-    "storage_full": "Spațiul de stocare este plin. Ștergeți note sau imagini pentru a face loc.",
+    "storage_full": "Spațiul de stocare este plin. Ștergeți elemente, imagini sau fișiere pentru a face loc.",
     "captcha_failed": "Completați verificarea captcha.",
     "captcha_unavailable": "Serviciul captcha nu a putut fi contactat. Încercați din nou.",
     "captcha_secret_invalid": "Furnizorul captcha nu acceptă această cheie secretă.",
@@ -258,7 +212,7 @@
     "error": "Eroare de sincronizare",
     "unauthorized": "Deconectat",
     "unsent": "{count} modificare netrimisă | {count} modificări netrimise | {count} de modificări netrimise",
-    "signInAgain": "Sesiunea a expirat. Notele rămân pe acest dispozitiv; conectați-vă din nou pentru a le sincroniza.",
+    "signInAgain": "Sesiunea a expirat. Datele rămân pe acest dispozitiv; conectați-vă din nou pentru a le sincroniza.",
     "rejected": "Serverul a refuzat {count} modificare. | Serverul a refuzat {count} modificări. | Serverul a refuzat {count} de modificări.",
     "unsentLabel": "Modificări netrimise",
     "rejectedLabel": "Refuzate de server",
@@ -266,9 +220,9 @@
     "never": "Niciodată",
     "now": "Sincronizați acum",
     "pullFailed": {
-      "offline": "Sunteți offline. Notele se vor sincroniza când veți fi din nou online.",
+      "offline": "Sunteți offline. Modificările se vor sincroniza când veți fi din nou online.",
       "error": "Sincronizarea a eșuat. Se va reîncerca automat.",
-      "unauthorized": "Sesiunea a expirat. Conectați-vă din nou pentru a sincroniza notele."
+      "unauthorized": "Sesiunea a expirat. Conectați-vă din nou pentru a sincroniza modificările."
     },
     "about": {
       "idle": "Se conectează la server.",
@@ -276,7 +230,7 @@
       "synced": "Tot ce se află pe acest dispozitiv este și pe server.",
       "offline": "Modificările sunt salvate pe acest dispozitiv și se vor sincroniza când veți fi din nou online.",
       "error": "Ultima sincronizare a eșuat. Se va reîncerca automat.",
-      "unauthorized": "Notele rămân pe acest dispozitiv. Conectați-vă din nou pentru a le sincroniza."
+      "unauthorized": "Datele rămân pe acest dispozitiv. Conectați-vă din nou pentru a le sincroniza."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Acest dispozitiv are {count} modificare care nu a ajuns pe server. Se va pierde. | Acest dispozitiv are {count} modificări care nu au ajuns pe server. Se vor pierde. | Acest dispozitiv are {count} de modificări care nu au ajuns pe server. Se vor pierde.",
     "discard": "Renunțați și continuați"
   },
-  "note": {
-    "title": "Titlu",
-    "body": "Creați o notă…",
-    "untitled": "Notă fără titlu",
-    "emptyCard": "Notă goală",
-    "editor": "Editați nota",
-    "color": "Culoare de fundal",
-    "pin": "Fixați nota",
-    "unpin": "Anulați fixarea notei",
-    "archive": "Arhivați",
-    "unarchive": "Dezarhivați",
-    "more": "Mai multe",
-    "delete": "Ștergeți nota",
-    "copy": "Faceți o copie",
-    "restore": "Restabiliți",
-    "deleteForever": "Ștergeți definitiv",
-    "deleteForeverTitle": "Ștergeți definitiv această notă?",
-    "deleteForeverMessage": "Va fi eliminată de pe toate dispozitivele. Acțiunea nu poate fi anulată.",
-    "archived": "Nota a fost arhivată",
-    "unarchived": "Nota a fost dezarhivată",
-    "trashed": "Nota a fost mutată în coșul de gunoi",
-    "discarded": "Nota goală a fost eliminată",
-    "restored": "Nota a fost restabilită",
-    "copied": "Copia a fost creată",
-    "edited": "Editată: {time}",
-    "conflictCopy": "Copie în conflict",
-    "openOriginal": "Deschideți originalul",
-    "dismissConflict": "Ignorați",
-    "showCheckboxes": "Afișați casetele de selectare",
-    "hideCheckboxes": "Ascundeți casetele de selectare"
-  },
-  "checklist": {
-    "item": "Element din listă",
-    "add": "Element din listă",
-    "remove": "Eliminați elementul",
-    "checked": "{count} element bifat | {count} elemente bifate | {count} de elemente bifate"
-  },
-  "colors": {
-    "default": "Implicit",
-    "coral": "Coral",
-    "peach": "Piersică",
-    "sand": "Nisip",
-    "mint": "Mentă",
-    "sage": "Salvie",
-    "fog": "Ceață",
-    "storm": "Furtună",
-    "dusk": "Amurg",
-    "blossom": "Floare",
-    "clay": "Lut",
-    "chalk": "Cretă"
-  },
-  "format": {
-    "title": "Formatare",
-    "h1": "Titlu 1",
-    "h2": "Titlu 2",
-    "normal": "Text normal",
-    "bold": "Aldin",
-    "italic": "Cursiv",
-    "underline": "Subliniat",
-    "clear": "Eliminați formatarea"
-  },
-  "composer": {
-    "placeholder": "Creați o notă…",
-    "new": "Notă nouă",
-    "newList": "Listă nouă"
-  },
-  "notes": {
-    "pinned": "Fixate",
-    "others": "Altele",
-    "active": "Note",
-    "archived": "Arhivă"
-  },
-  "empty": {
-    "notes": "Notele pe care le adăugați apar aici",
-    "archive": "Notele arhivate apar aici",
-    "trash": "Nicio notă în coșul de gunoi",
-    "label": "Încă nu există note cu această etichetă",
-    "search": "Nicio notă găsită",
-    "searchPrompt": "Căutați în note"
-  },
-  "trash": {
-    "notice": "Notele din coșul de gunoi sunt șterse după {days} zi. | Notele din coșul de gunoi sunt șterse după {days} zile. | Notele din coșul de gunoi sunt șterse după {days} de zile.",
-    "empty": "Goliți coșul de gunoi",
-    "emptyTitle": "Goliți coșul de gunoi?",
-    "emptyMessage": "Toate notele din coșul de gunoi vor fi șterse definitiv, de pe toate dispozitivele."
-  },
   "nav": {
     "label": "Navigare principală",
-    "notes": "Note",
     "archive": "Arhivă",
-    "trash": "Coș de gunoi"
+    "trash": "Coș de gunoi",
+    "today": "Astăzi",
+    "upcoming": "Următoarele",
+    "starred": "Cu stea",
+    "pages": "Pagini",
+    "datasets": "Seturi de date"
   },
   "topbar": {
     "menu": "Meniu principal",
-    "settings": "Opțiuni de afișare",
-    "gridView": "Vizualizare grilă",
-    "listView": "Vizualizare listă"
-  },
-  "labels": {
-    "edit": "Editați etichetele",
-    "new": "Creați o etichetă nouă",
-    "add": "Adăugați o etichetă",
-    "pickerTitle": "Etichetați nota",
-    "filter": "Introduceți numele etichetei",
-    "create": "Creați „{name}”",
-    "exists": "Există deja o etichetă cu acest nume.",
-    "deleted": "Eticheta a fost ștearsă",
-    "delete": "Ștergeți eticheta {name}",
-    "rename": "Redenumiți eticheta {name}",
-    "remove": "Eliminați eticheta {name}",
-    "removed": "Eticheta a fost eliminată de pe notă"
+    "settings": "Opțiuni de afișare"
   },
   "pwa": {
     "updateReady": "Actualizare disponibilă",
     "reload": "Reîncărcați",
-    "installHint": "Adăugați această aplicație pe ecranul principal: deschideți meniul Partajează din Safari (pe iPhone-urile mai noi se află sub ⋯), apoi alegeți „Adaugă pe ecranul principal” (sub „Afișează mai multe”, dacă nu apare). Altfel, Safari poate elimina notele de pe acest dispozitiv după o săptămână de neutilizare.",
+    "installHint": "Adăugați această aplicație pe ecranul principal: deschideți meniul Partajează din Safari (pe iPhone-urile mai noi se află sub ⋯), apoi alegeți „Adaugă pe ecranul principal” (sub „Afișează mai multe”, dacă nu apare). Altfel, Safari poate elimina datele de pe acest dispozitiv după o săptămână de neutilizare.",
     "installFirst": "Adăugați mai întâi aplicația pe ecranul principal, ca să vă conectați o singură dată: deschideți meniul Partajează din Safari (pe iPhone-urile mai noi se află sub ⋯), apoi alegeți „Adaugă pe ecranul principal” (sub „Afișează mai multe”, dacă nu apare).",
     "dismiss": "Am înțeles"
-  },
-  "selection": {
-    "select": "Selectați nota",
-    "count": "Selectate: {count}",
-    "clear": "Anulați selecția",
-    "labels": "Modificați etichetele",
-    "archived": "{count} notă arhivată | {count} note arhivate | {count} de note arhivate",
-    "unarchived": "{count} notă dezarhivată | {count} note dezarhivate | {count} de note dezarhivate",
-    "trashed": "{count} notă mutată în coșul de gunoi | {count} note mutate în coșul de gunoi | {count} de note mutate în coșul de gunoi",
-    "restored": "{count} notă restabilită | {count} note restabilite | {count} de note restabilite",
-    "deleteForeverTitle": "Ștergeți definitiv această notă? | Ștergeți definitiv {count} note? | Ștergeți definitiv {count} de note?"
   },
   "settings": {
     "downloadOnDemand": "Descărcați imaginile la cerere",
@@ -421,16 +266,13 @@
       "title": "Profil",
       "language": "Limbă",
       "languageSystem": "La fel ca dispozitivul",
-      "view": "Aspectul notelor",
-      "grid": "Grilă",
-      "list": "Listă",
       "timeFormat": "Formatul orei",
       "hours24": "24 de ore",
       "hours12": "12 ore"
     },
     "storage": {
       "title": "Stocare",
-      "intro": "Textul notelor și imaginile, inclusiv notele din coșul de gunoi."
+      "intro": "Textul seturilor de date și al paginilor, imaginile și fișierele, inclusiv cele din coșul de gunoi."
     },
     "device": {
       "title": "Acest dispozitiv",
@@ -438,7 +280,7 @@
       "textSize": "Dimensiunea textului",
       "textSizeHint": "Pe iPhone sau iPad, textul urmează și dimensiunea textului setată în sistem.",
       "onDemandHint": "Imaginile rămân pe server până când le atingeți. Economisește date și spațiu pe dispozitiv.",
-      "usage": "{size} pe acest dispozitiv: aplicația propriu-zisă și notele și imaginile descărcate pe el",
+      "usage": "{size} pe acest dispozitiv: aplicația propriu-zisă și datele, imaginile și fișierele descărcate pe el",
       "textSizes": {
         "s": "Mică",
         "m": "Implicită",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Ștergeți contul",
-      "intro": "Vă șterge contul cu toate notele, etichetele și imaginile, de pe server și de pe acest dispozitiv. Acțiunea nu poate fi anulată.",
+      "intro": "Vă șterge contul cu toate seturile de date, paginile, imaginile și fișierele, de pe server și de pe acest dispozitiv. Acțiunea nu poate fi anulată.",
       "email": "Adresa dvs. de e-mail",
       "submit": "Ștergeți contul",
       "confirmTitle": "Vă ștergeți contul?",
-      "confirmMessage": "Toate notele, etichetele și imaginile vor fi șterse definitiv.",
+      "confirmMessage": "Toate seturile de date, paginile, imaginile și fișierele vor fi șterse definitiv.",
       "lastAdmin": "Sunteți singurul administrator. Mai întâi faceți pe altcineva administrator."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "Tokenuri API",
-      "intro": "Tokenurile permit scripturilor să citească sau să modifice notele prin API-ul REST. Nu au acces la cont, la setările de securitate sau la administrare.",
+      "intro": "Tokenurile permit scripturilor să citească sau să modifice seturile de date și elementele prin API-ul REST. Nu au acces la cont, la setările de securitate sau la administrare.",
       "docs": "Citiți documentația API.",
       "name": "Nume",
       "scope": "Acces",
@@ -519,21 +361,10 @@
       "title": "Securitate"
     }
   },
-  "images": {
-    "add": "Adăugați o imagine",
-    "newNote": "Notă nouă cu imagine",
-    "remove": "Eliminați imaginea",
-    "download": "Descărcați imaginea",
-    "viewer": "Imagine",
-    "previous": "Imaginea anterioară",
-    "next": "Imaginea următoare",
-    "unsupported": "Se pot adăuga doar imagini JPEG, PNG, WebP și GIF.",
-    "unreadable": "Imaginea nu a putut fi citită.",
-    "too_large": "Imaginile pot avea cel mult {mb} MB."
-  },
   "search": {
     "placeholder": "Căutați",
-    "close": "Închideți căutarea"
+    "close": "Închideți căutarea",
+    "title": "Căutare"
   },
   "oidc": {
     "signIn": "Conectați-vă cu {provider}",
@@ -543,13 +374,16 @@
     "title": "Stocare",
     "used": "Folosit: {used} din {limit}",
     "usedUnlimited": "Folosit: {used}",
-    "full": "Spațiul de stocare este plin. Ștergeți note sau imagini pentru a face loc.",
-    "fullNotice": "Spațiul de stocare este plin: puteți edita și șterge note, dar nu puteți crea note noi sau adăuga imagini până când nu eliberați spațiu.",
+    "full": "Spațiul de stocare este plin. Ștergeți elemente, imagini sau fișiere pentru a face loc.",
+    "fullNotice": "Spațiul de stocare este plin: puteți edita și șterge, dar nu puteți adăuga elemente, imagini sau fișiere până când nu eliberați spațiu.",
     "details": "Detalii"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Captcha nu a putut fi încărcat.",
     "retry": "Încercați din nou"
+  },
+  "empty": {
+    "soon": "Această parte a aplicației este încă în lucru."
   }
 }

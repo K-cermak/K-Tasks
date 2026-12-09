@@ -3,7 +3,7 @@ import { Failure } from '@/api/client'
 import { applyChanges, removeLocal, resetSyncedData } from '@/db/apply'
 import { getMeta } from '@/db/meta'
 import { localWrites } from '@/db/outbox'
-import type { NotesDatabase, OutboxEntry } from '@/db/schema'
+import type { AppDatabase, OutboxEntry } from '@/db/schema'
 
 type Schemas = components['schemas']
 export type PushRequest = Schemas['PushRequest']
@@ -16,11 +16,11 @@ export interface SyncTransport {
   pull(since: number): Promise<PullResponse>
 }
 
-/** Images move in the first and last step of a cycle. */
+/** Blobs move in the first and last step of a cycle. */
 export interface BlobTransfer {
   upload(): Promise<void>
   download(): Promise<void>
-  /** Attachment ops wait until their image is on the server. */
+  /** Ops that refer to a blob wait until it is on the server. */
   holdsBack(entry: OutboxEntry): Promise<boolean>
   /** The server answered blob_missing for an op that was not held back; true if it will upload. */
   missing(entry: OutboxEntry): Promise<boolean>
@@ -29,7 +29,7 @@ export interface BlobTransfer {
 export type SyncState = 'idle' | 'syncing' | 'synced' | 'offline' | 'error' | 'unauthorized'
 
 export interface EngineOptions {
-  db: NotesDatabase
+  db: AppDatabase
   transport: SyncTransport
   deviceId: string
   blobs?: BlobTransfer
@@ -59,7 +59,7 @@ const noBlobs: BlobTransfer = {
  * One cycle at a time; a request during a cycle runs another one right after it.
  */
 export class SyncEngine {
-  private readonly db: NotesDatabase
+  private readonly db: AppDatabase
   private readonly transport: SyncTransport
   private readonly blobs: BlobTransfer
   private readonly options: EngineOptions
@@ -216,7 +216,7 @@ export class SyncEngine {
       const byOp = new Map(batch.map((e) => [e.opId, e]))
       const rejected: OpResult[] = []
       const missing: OutboxEntry[] = []
-      await this.db.transaction('rw', [this.db.outbox, ...this.db.syncedTables], async () => {
+      await this.db.transaction('rw', this.db.outbox, async () => {
         for (const result of response.results) {
           const entry = byOp.get(result.op_id)
           if (!entry) continue
@@ -229,18 +229,9 @@ export class SyncEngine {
           }
           if (result.status === 'rejected') rejected.push(result)
           if (result.status === 'gone' && entry.kind === 'upsert') {
-            // The row, or the note or label it belongs to, is deleted on the server. A row made
-            // here would otherwise stay for good: no tombstone ever comes for it.
+            // The row, or the one it belongs to, is deleted on the server. A row made here would
+            // otherwise stay for good: no tombstone ever comes for it.
             await removeLocal(this.db, entry.entity, entry.entityId)
-          }
-          if (result.status === 'applied' && entry.kind === 'upsert' && entry.baseSeq === 0) {
-            // The server has the new row now. Until the pull brings its real seq, a serverSeq of 0
-            // would make a delete look like one of a row the server never saw, and it would be
-            // dropped. No other device can have changed a row created up to response.seq.
-            const table = this.db.syncedTable(entry.entity)
-            const row = await table.get(entry.entityId)
-            if (row?.serverSeq === 0)
-              await table.update(entry.entityId, { serverSeq: response.seq })
           }
           await this.db.outbox.delete(entry.seq)
         }

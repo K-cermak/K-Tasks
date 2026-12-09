@@ -1,43 +1,37 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-
-import { Archive, Lightbulb, Pencil, Tag, Trash2 } from '@lucide/vue'
-import { byName } from '@/db/labels'
-import { db } from '@/db/schema'
-import { useLiveQuery } from '@/composables/useLiveQuery'
+import { useRoute } from 'vue-router'
 import { inlineEnd, reducedMotion, useSwipe } from '@/composables/useSwipe'
+import { screens } from '@/screens'
 import { useSyncStore } from '@/stores/sync'
 import AppLogo from '@/components/AppLogo.vue'
 import StorageUsage from '@/components/StorageUsage.vue'
 import branding from '@branding'
-import type { NotesView } from '@/notes'
 
 /**
- * Desktop: an icon rail that expands on hover or with the menu button. Phone: an overlay opened
- * with the menu button (SPEC 9, Layout).
+ * Desktop: an icon rail that expands on hover or with the menu button. Below 1024 px: an overlay
+ * opened with the menu button or an edge swipe (SPEC 12, Shell).
  */
 const props = defineProps<{
   compact: boolean
-  current: NotesView
-  labelId?: string
-  /** How far a swipe from the screen's edge has pulled the phone drawer open, from 0 to 1. */
+  /** How far a swipe from the screen's edge has pulled the overlay open, from 0 to 1. */
   pull?: number | null
 }>()
 const open = defineModel<boolean>('open', { required: true })
-const emit = defineEmits<{ editLabels: [] }>()
 
+const route = useRoute()
 const sync = useSyncStore()
-const labels = useLiveQuery(async () => (await db.labels.toArray()).sort(byName), [])
 const expanded = computed(() => props.compact || open.value || hovered.value)
 
 const hovered = ref(false)
 let hoverTimer: ReturnType<typeof setTimeout> | null = null
 
-const items = [
-  { view: 'notes', to: '/', icon: Lightbulb },
-  { view: 'archive', to: '/archive', icon: Archive },
-  { view: 'trash', to: '/trash', icon: Trash2 },
+// Pages and datasets go between the two groups once they exist (milestones 3 and 5).
+const groups = [
+  ['today', 'upcoming', 'starred'],
+  ['archive', 'trash'],
 ] as const
+const sections = ['pages', 'datasets'] as const
 
 // A short delay keeps the rail from flickering open when the pointer only passes over it.
 function enter(): void {
@@ -51,7 +45,11 @@ const entry =
   'ui-press flex min-h-12 shrink-0 items-center gap-6 px-6 whitespace-nowrap transition-[color,background-color,box-shadow] duration-150 hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))]'
 const activeEntry = 'bg-[color-mix(in_srgb,var(--ink)_8%,var(--bg))] font-medium text-ink'
 const label = computed(() => [
-  'min-w-0 transition-opacity duration-150',
+  'min-w-0 truncate transition-opacity duration-150',
+  !expanded.value && 'opacity-0',
+])
+const heading = computed(() => [
+  'flex h-8 shrink-0 items-center px-6 text-meta font-medium tracking-[0.06em] whitespace-nowrap text-muted uppercase transition-opacity duration-150',
   !expanded.value && 'opacity-0',
 ])
 
@@ -145,38 +143,26 @@ const followStyle = computed(() =>
         branding.name
       }}</span>
     </div>
-    <template v-for="item in items" :key="item.view">
-      <RouterLink
-        :to="item.to"
-        :class="[entry, current === item.view && !labelId ? activeEntry : 'text-muted']"
-        :aria-current="current === item.view ? 'page' : undefined"
-        @click="navigated"
-      >
-        <component :is="item.icon" :size="20" />
-        <span :class="label">{{ $t(`nav.${item.view}`) }}</span>
-      </RouterLink>
-      <template v-if="item.view === 'notes'">
+    <template v-for="(group, index) in groups" :key="index">
+      <div class="flex flex-col py-1.5">
         <RouterLink
-          v-for="tag in labels"
-          :key="tag.id"
-          :to="`/label/${tag.id}`"
-          :class="[entry, labelId === tag.id ? activeEntry : 'text-muted']"
-          :aria-current="labelId === tag.id ? 'page' : undefined"
+          v-for="name in group"
+          :key="name"
+          :to="{ name }"
+          :class="[entry, route.name === name ? activeEntry : 'text-muted']"
+          :aria-current="route.name === name ? 'page' : undefined"
+          :data-testid="`nav-${name}`"
           @click="navigated"
         >
-          <Tag :size="20" />
-          <span :class="[label, 'truncate']">{{ tag.name }}</span>
+          <component :is="screens[name]!.icon" :size="20" class="shrink-0" />
+          <span :class="label">{{ $t(screens[name]!.title) }}</span>
         </RouterLink>
-        <button
-          type="button"
-          :class="[entry, 'w-full cursor-pointer text-start text-muted']"
-          data-testid="edit-labels-button"
-          @click="(navigated(), emit('editLabels'))"
-        >
-          <Pencil :size="20" />
-          <span :class="label">{{ $t('labels.edit') }}</span>
-        </button>
-      </template>
+      </div>
+      <div v-if="index === 0" class="flex flex-col py-1.5">
+        <h2 v-for="section in sections" :key="section" :class="heading">
+          {{ $t(`nav.${section}`) }}
+        </h2>
+      </div>
     </template>
     <!-- A fixed width keeps the text from wrapping while the rail animates open. -->
     <RouterLink

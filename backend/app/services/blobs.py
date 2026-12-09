@@ -8,12 +8,12 @@ from collections.abc import AsyncIterator
 from pathlib import Path
 
 from PIL import Image, UnidentifiedImageError
-from sqlalchemy import and_, delete, exists, select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.errors import AppError
-from app.models import Attachment, Blob
+from app.models import Blob
 from app.services import clock
 from app.services.clock import DAY_MS
 
@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 MIME_BY_FORMAT = {"JPEG": "image/jpeg", "PNG": "image/png", "WEBP": "image/webp", "GIF": "image/gif"}
 
-# An upload is linked to a note only by the attachment op that follows it; until then it is kept.
+# An upload is linked to its owner only by the op that follows it; until then it is kept.
 UNREFERENCED_GRACE_MS = DAY_MS
 
 
@@ -109,20 +109,14 @@ def store(db: Session, settings: Settings, user_id: str, blob_hash: str, upload:
 
 
 def clean_up(db: Session, settings: Settings) -> int:
-    """Unlinks blobs no live attachment of their user references, and deletes files nobody has.
+    """Unlinks blobs nothing of their user references, and deletes files nobody has.
 
     Runs after the trash purge (SPEC 5.7), in one write transaction. Returns the number of files
     deleted.
     """
     cutoff = clock.now_ms() - UNREFERENCED_GRACE_MS
-    referenced = exists().where(
-        and_(
-            Attachment.user_id == Blob.user_id,
-            Attachment.blob_hash == Blob.hash,
-            Attachment.deleted.is_(False),
-        )
-    )
-    db.execute(delete(Blob).where(Blob.created_at < cutoff, ~referenced))
+    # Nothing synced refers to a blob yet, so every upload past its grace period is unreferenced.
+    db.execute(delete(Blob).where(Blob.created_at < cutoff))
     kept = set(db.scalars(select(Blob.hash).distinct()))
     removed = 0
     root = blobs_dir(settings)

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
-from app.api import admin, auth, blobs, me, notes, oidc, public, sync
+from app.api import admin, auth, blobs, me, oidc, public, sync
 from app.branding import REPO_ROOT, get_branding
 from app.config import Settings, load_settings
 from app.db import Database
@@ -41,16 +41,13 @@ def run_maintenance(app: FastAPI, *, clean_up: bool) -> None:
     db: Database = app.state.db
     settings: Settings = app.state.settings
     with db.writer() as session:
-        changed = maintenance.purge_expired_trash(session)
         blob_store.clean_up(session, settings)
         if clean_up:
             maintenance.clean_up(session)
-    for user_id, seq in changed.items():
-        app.state.events.publish(user_id, seq)
 
 
 async def _maintenance_loop(app: FastAPI) -> None:
-    """Hourly trash purge, and the nightly cleanup once a day (SPEC 5.7 and 7)."""
+    """Hourly blob clean-up, and the nightly cleanup once a day (SPEC 5.7 and 11)."""
     last_cleanup = float("-inf")
     while True:
         due = time.monotonic() - last_cleanup >= DAY_MS / 1000
@@ -104,7 +101,6 @@ def create_app(settings: Settings | None = None, static_dir: Path | None = None)
         admin.router,
         sync.router,
         blobs.router,
-        notes.router,
         oidc.router,
     ):
         app.include_router(router, prefix=API_PREFIX)

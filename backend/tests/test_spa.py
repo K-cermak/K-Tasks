@@ -2,7 +2,7 @@ from fastapi.testclient import TestClient
 
 
 def test_client_routes_fall_back_to_index(client: TestClient) -> None:
-    for path in ("/", "/note/123", "/settings/profile"):
+    for path in ("/", "/datasets/123", "/settings/profile"):
         response = client.get(path)
         assert response.status_code == 200
         assert "<title>index</title>" in response.text
@@ -25,7 +25,7 @@ def test_path_traversal_serves_index(client: TestClient) -> None:
 
 
 def test_head_is_answered_like_get(client: TestClient) -> None:
-    for path in ("/", "/note/123", "/assets/app-abc123.js", "/api/v1/health"):
+    for path in ("/", "/datasets/123", "/assets/app-abc123.js", "/api/v1/health"):
         assert client.head(path).status_code == 200, path
 
 

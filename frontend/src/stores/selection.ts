@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 
-/** Notes selected for bulk actions (SPEC 9, Ordering and selection). */
+/** Items selected for bulk actions (SPEC 8.4, Multi-select). */
 export const useSelectionStore = defineStore('selection', () => {
   const ids = ref<string[]>([])
-  // Where a Shift+click range starts: the note last selected on its own.
+  // Where a Shift+click range starts: the item last selected on its own.
   let anchor: string | null = null
 
   const active = computed(() => ids.value.length > 0)
@@ -18,7 +18,7 @@ export const useSelectionStore = defineStore('selection', () => {
     anchor = id
   }
 
-  /** Selects every note between the anchor and this one, in the order they are shown. */
+  /** Selects every item between the anchor and this one, in the order they are shown. */
   function extend(id: string, order: string[]): void {
     const from = anchor ? order.indexOf(anchor) : -1
     const to = order.indexOf(id)
@@ -35,7 +35,7 @@ export const useSelectionStore = defineStore('selection', () => {
     anchor = null
   }
 
-  /** Selects exactly these notes, as a drawn selection rectangle does while it changes. */
+  /** Selects exactly these items, as a drawn selection rectangle does while it changes. */
   function replace(next: string[]): void {
     if (next.length === ids.value.length && next.every((id) => ids.value.includes(id))) return
     ids.value = next

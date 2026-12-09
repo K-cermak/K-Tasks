@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
-import { accountMenu, addNote, admin, card } from './helpers'
+import { accountMenu, admin } from './helpers'
 
 const friend = { name: 'Fred Friend', email: 'fred@example.com', password: 'friend-password' }
 
-test('first-run setup, first note, invite by link, sign out and sign in', async ({
+test('first-run setup, the empty shell, invite by link, sign out and sign in', async ({
   page,
   browser,
 }) => {
@@ -15,11 +15,17 @@ test('first-run setup, first note, invite by link, sign out and sign in', async 
   await page.getByRole('button', { name: 'Create account' }).click()
   await expect(page.getByTestId('sync-status')).toHaveAttribute('data-state', 'synced')
   await page.goto('/setup')
-  await expect(page).toHaveURL(/\/$/)
+  await expect(page).toHaveURL(/\/today$/)
   await expect(page.getByTestId('empty-state')).toBeVisible()
-  await addNote(page, 'First note', 'Hello')
+  for (const name of ['Upcoming', 'Starred', 'Archive', 'Trash', 'Today']) {
+    await page.getByTestId('drawer').getByRole('link', { name }).click()
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
+  }
   await page.reload()
-  await expect(card(page, 'First note')).toContainText('Hello')
+  await expect(page.getByTestId('drawer').getByRole('link', { name: 'Today' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
   await page.getByTestId('account-menu').click()
   await expect(page.getByTestId('signed-in-as')).toHaveText(admin.name)
   await page.getByRole('menuitem', { name: 'Administration' }).click()
@@ -35,7 +41,7 @@ test('first-run setup, first note, invite by link, sign out and sign in', async 
   await guest.getByLabel('E-mail').fill(friend.email)
   await guest.getByLabel('Password').fill(friend.password)
   await guest.getByRole('button', { name: 'Create account' }).click()
-  await expect(guest.getByTestId('composer')).toBeVisible()
+  await expect(guest.getByTestId('empty-state')).toBeVisible()
   await guest.getByTestId('account-menu').click()
   await expect(guest.getByRole('menuitem', { name: 'Administration' })).toHaveCount(0)
   await guest.keyboard.press('Escape')
@@ -52,7 +58,7 @@ test('first-run setup, first note, invite by link, sign out and sign in', async 
 
   await guest.getByLabel('Password').fill(friend.password)
   await guest.getByRole('button', { name: 'Sign in' }).click()
-  await expect(guest.getByTestId('composer')).toBeVisible()
+  await expect(guest.getByTestId('empty-state')).toBeVisible()
 
   await guest.goto(new URL(link).pathname)
   await expect(guest.getByRole('alert')).toContainText('already been used')

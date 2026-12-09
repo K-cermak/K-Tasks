@@ -1,11 +1,11 @@
 import type { TextSize } from '@/textSize'
-import type { NotesDatabase } from './schema'
+import type { AppDatabase } from './schema'
 
-export async function getMeta<T>(db: NotesDatabase, key: string): Promise<T | undefined> {
+export async function getMeta<T>(db: AppDatabase, key: string): Promise<T | undefined> {
   return (await db.meta.get(key))?.value as T | undefined
 }
 
-export async function setMeta(db: NotesDatabase, key: string, value: unknown): Promise<void> {
+export async function setMeta(db: AppDatabase, key: string, value: unknown): Promise<void> {
   await db.meta.put({ key, value })
 }
 
@@ -15,7 +15,7 @@ export interface DeviceSettings {
   textSize: TextSize
 }
 
-export async function deviceSettings(db: NotesDatabase): Promise<DeviceSettings> {
+export async function deviceSettings(db: AppDatabase): Promise<DeviceSettings> {
   return {
     downloadOnDemand: false,
     textSize: 'm',
@@ -24,14 +24,14 @@ export async function deviceSettings(db: NotesDatabase): Promise<DeviceSettings>
 }
 
 export async function setDeviceSettings(
-  db: NotesDatabase,
+  db: AppDatabase,
   patch: Partial<DeviceSettings>,
 ): Promise<void> {
   await setMeta(db, 'device', { ...(await deviceSettings(db)), ...patch })
 }
 
 /** A stable random ID for this browser, used as device_id when pushing. */
-export async function deviceId(db: NotesDatabase): Promise<string> {
+export async function deviceId(db: AppDatabase): Promise<string> {
   return db.transaction('rw', db.meta, async () => {
     const existing = await getMeta<string>(db, 'deviceId')
     if (existing) return existing

@@ -7,9 +7,10 @@ test('the first page shows the version from /config', async ({ page, request }) 
 })
 
 test('client routes survive a reload', async ({ page }) => {
-  await page.goto('/showcase?theme=dark')
+  await page.goto('/register')
+  await page.reload()
+  await expect(page).toHaveURL(/\/(register|login)$/)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
 })
 
 test('pages are served with a strict content security policy', async ({ page }) => {
@@ -17,7 +18,7 @@ test('pages are served with a strict content security policy', async ({ page }) 
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text())
   })
-  const response = await page.goto('/showcase')
+  const response = await page.goto('/login')
   expect(response?.headers()['content-security-policy']).toContain("script-src 'self'")
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   expect(errors.filter((e) => e.includes('Content Security Policy'))).toEqual([])

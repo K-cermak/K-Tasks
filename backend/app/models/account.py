@@ -21,7 +21,6 @@ class User(Base):
     oidc_subject: Mapped[str | None]
     locale: Mapped[str] = mapped_column(String(16), default="system")
     theme: Mapped[str] = mapped_column(String(8), default="system")
-    default_view: Mapped[str] = mapped_column(String(8), default="grid")
     time_format: Mapped[str] = mapped_column(String(4), default="24h")
     seq: Mapped[int] = mapped_column(default=0)
     created_at: Mapped[int]

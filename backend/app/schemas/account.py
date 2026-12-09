@@ -5,7 +5,6 @@ from pydantic import BaseModel, Field
 from app.schemas.admin import CAPTCHA_TOKEN_MAX
 
 Theme = Literal["system", "light", "dark"]
-View = Literal["grid", "list"]
 TimeFormat = Literal["24h", "12h"]
 
 
@@ -35,7 +34,6 @@ class Me(BaseModel):
     is_admin: bool
     locale: str
     theme: Theme
-    default_view: View
     time_format: TimeFormat
     totp_enabled: bool
     has_password: bool
@@ -47,7 +45,6 @@ class ProfileUpdate(BaseModel):
     # "system" follows the device's languages; otherwise a BCP 47 tag such as "pt-BR".
     locale: str | None = Field(default=None, pattern=r"^(system|[a-z]{2,3}(-[A-Za-z0-9]{2,8})*)$")
     theme: Theme | None = None
-    default_view: View | None = None
     time_format: TimeFormat | None = None
 
 
@@ -155,4 +152,4 @@ class CreatedApiToken(ApiTokenInfo):
 class StorageStatus(BaseModel):
     used_bytes: int
     limit_bytes: int | None = Field(description="None when unlimited")
-    full: bool = Field(description="At or over the limit: no new notes or images")
+    full: bool = Field(description="At or over the limit: no new items, images or files")

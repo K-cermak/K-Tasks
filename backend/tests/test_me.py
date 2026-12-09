@@ -12,17 +12,15 @@ def test_profile_update(admin: TestClient) -> None:
             "display_name": " Ada ",
             "locale": "cs",
             "theme": "dark",
-            "default_view": "list",
             "time_format": "12h",
         },
     )
     assert response.status_code == 200
     me = admin.get("/api/v1/me").json()
-    assert (me["display_name"], me["locale"], me["theme"], me["default_view"], me["time_format"]) == (
+    assert (me["display_name"], me["locale"], me["theme"], me["time_format"]) == (
         "Ada",
         "cs",
         "dark",
-        "list",
         "12h",
     )
 

@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Notater som fungerer uten nett og synkroniseres mellom enhetene dine.",
     "version": "Versjon {version}",
-    "loading": "Kobler til serveren…",
-    "error": "Kunne ikke nå serveren.",
-    "showcase": "Designoversikt",
-    "signedInAs": "Logget inn som {name} ({email}).",
     "signOut": "Logg ut"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "System",
     "light": "Lyst",
     "dark": "Mørkt"
-  },
-  "showcase": {
-    "title": "Designoversikt",
-    "intro": "Grunnleggende kontroller og tokens. Siden finnes for designgjennomgang og blir fjernet.",
-    "typography": "Typografi",
-    "headingSample": "Handleliste til helgen",
-    "bodySample": "Brødteksten er 14 px Geist. Etiketter er 13 px i den dempede fargen, og metatekst er 12 px mono.",
-    "metaSample": "Redigert 14:32",
-    "buttons": "Knapper",
-    "primary": "Lagre endringene",
-    "secondary": "Avbryt",
-    "ghost": "Flere alternativer",
-    "danger": "Slett permanent",
-    "disabled": "Deaktivert",
-    "loading": "Sender",
-    "iconButton": "Arkiver",
-    "pin": "Fest",
-    "colour": "Farge",
-    "inputs": "Inndatafelt",
-    "email": "E-post",
-    "emailPlaceholder": "deg{'@'}example.com",
-    "password": "Passord",
-    "passwordError": "Bruk minst 10 tegn.",
-    "displayName": "Visningsnavn",
-    "disabledInput": "Kan ikke redigeres",
-    "message": "Melding",
-    "messagePlaceholder": "Skriv noe…",
-    "checkboxes": "Avmerkingsbokser",
-    "checkboxMilk": "Melk",
-    "checkboxBread": "Brød",
-    "checkboxDisabled": "Deaktivert",
-    "notices": "Varsler",
-    "noticeNeutral": "Notater i papirkurven slettes etter 7 dager.",
-    "noticeInfo": "En oppdatering er tilgjengelig.",
-    "noticeWarning": "3 endringer er ikke sendt ennå.",
-    "noticeError": "Passordet er feil.",
-    "noticeSuccess": "Passordet er endret.",
-    "tokens": "Tokens",
-    "palette": "Notatfarger",
-    "noteTitle": "Notattittel",
-    "noteBody": "Blekktekst på notatfargen."
   },
   "notFound": "Denne siden finnes ikke.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Aktiver på nytt",
       "delete": "Slett kontoen",
       "deleteTitle": "Vil du slette {name}?",
-      "deleteMessage": "Brukerens konto, notater og bilder slettes permanent."
+      "deleteMessage": "Brukerens konto, data, bilder og filer slettes permanent."
     },
     "registration": {
       "title": "Registrering",
@@ -176,8 +130,8 @@
       "title": "Grenser",
       "range": "Skriv inn et heltall fra {min} til {max}.",
       "trash_retention_days": {
-        "label": "Slett notater fra papirkurven etter (dager)",
-        "hint": "Regnes fra når et notat flyttes til papirkurven. 0 beholder notatene til papirkurven tømmes manuelt."
+        "label": "Slett fra papirkurven etter (dager)",
+        "hint": "Regnes fra når noe flyttes til papirkurven. 0 beholder elementer, datasett og sider til papirkurven tømmes manuelt."
       },
       "max_image_mb": {
         "label": "Maksimal bildestørrelse (MB)",
@@ -187,9 +141,9 @@
         "label": "Logg ut etter inaktivitet (dager)",
         "hint": "Hvor lenge man forblir innlogget uten å åpne appen. Hvert besøk nullstiller tiden."
       },
-      "shortenTitle": "Vil du slette eldre notater i papirkurven?",
+      "shortenTitle": "Vil du slette eldre ting i papirkurven?",
       "shortenConfirm": "Lagre og slett",
-      "shortenMessage": "Notater som har ligget i papirkurven lenger enn {days} dag, slettes permanent innen en time. | Notater som har ligget i papirkurven lenger enn {days} dager, slettes permanent innen en time."
+      "shortenMessage": "Alt som har ligget i papirkurven lenger enn {days} dag, slettes permanent innen en time. | Alt som har ligget i papirkurven lenger enn {days} dager, slettes permanent innen en time."
     },
     "status": {
       "title": "Instans",
@@ -243,7 +197,7 @@
     "totp_enabled": "Totrinnsbekreftelse er allerede på.",
     "no_password": "Kontoer som bruker enkel pålogging, får totrinnsbekreftelse derfra.",
     "insufficient_scope": "Dette tokenet kan bare lese.",
-    "storage_full": "Lagringsplassen din er full. Slett notater eller bilder for å frigjøre plass.",
+    "storage_full": "Lagringsplassen din er full. Slett elementer, bilder eller filer for å frigjøre plass.",
     "captcha_failed": "Fullfør captcha-kontrollen.",
     "captcha_unavailable": "Kunne ikke nå captcha-tjenesten. Prøv igjen.",
     "captcha_secret_invalid": "Captcha-leverandøren godtar ikke denne hemmelige nøkkelen.",
@@ -258,7 +212,7 @@
     "error": "Synkroniseringsfeil",
     "unauthorized": "Logget ut",
     "unsent": "{count} usendt endring | {count} usendte endringer",
-    "signInAgain": "Økten din er avsluttet. Notatene blir værende på denne enheten. Logg inn igjen for å synkronisere dem.",
+    "signInAgain": "Økten din er avsluttet. Dataene blir værende på denne enheten. Logg inn igjen for å synkronisere dem.",
     "rejected": "Serveren avviste {count} endring. | Serveren avviste {count} endringer.",
     "unsentLabel": "Usendte endringer",
     "rejectedLabel": "Avvist av serveren",
@@ -266,9 +220,9 @@
     "never": "Aldri",
     "now": "Synkroniser nå",
     "pullFailed": {
-      "offline": "Du er frakoblet. Notatene synkroniseres når du er på nett igjen.",
+      "offline": "Du er frakoblet. Endringene synkroniseres når du er på nett igjen.",
       "error": "Synkroniseringen mislyktes. Den prøves på nytt automatisk.",
-      "unauthorized": "Økten din er avsluttet. Logg inn igjen for å synkronisere notatene."
+      "unauthorized": "Økten din er avsluttet. Logg inn igjen for å synkronisere endringene."
     },
     "about": {
       "idle": "Kobler til serveren.",
@@ -276,7 +230,7 @@
       "synced": "Alt på denne enheten er på serveren.",
       "offline": "Endringer lagres på denne enheten og synkroniseres når du er på nett igjen.",
       "error": "Den siste synkroniseringen mislyktes. Den prøves på nytt automatisk.",
-      "unauthorized": "Notatene blir værende på denne enheten. Logg inn igjen for å synkronisere dem."
+      "unauthorized": "Dataene blir værende på denne enheten. Logg inn igjen for å synkronisere dem."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Denne enheten har {count} endring som ikke har nådd serveren. Den går tapt. | Denne enheten har {count} endringer som ikke har nådd serveren. De går tapt.",
     "discard": "Forkast og fortsett"
   },
-  "note": {
-    "title": "Tittel",
-    "body": "Skriv et notat…",
-    "untitled": "Notat uten tittel",
-    "emptyCard": "Tomt notat",
-    "editor": "Rediger notat",
-    "color": "Bakgrunnsfarge",
-    "pin": "Fest notatet",
-    "unpin": "Løsne notatet",
-    "archive": "Arkiver",
-    "unarchive": "Fjern fra arkivet",
-    "more": "Mer",
-    "delete": "Slett notatet",
-    "copy": "Lag en kopi",
-    "restore": "Gjenopprett",
-    "deleteForever": "Slett permanent",
-    "deleteForeverTitle": "Vil du slette dette notatet permanent?",
-    "deleteForeverMessage": "Det fjernes fra alle enhetene dine. Dette kan ikke angres.",
-    "archived": "Notatet er arkivert",
-    "unarchived": "Notatet er fjernet fra arkivet",
-    "trashed": "Notatet er flyttet til papirkurven",
-    "discarded": "Tomt notat forkastet",
-    "restored": "Notatet er gjenopprettet",
-    "copied": "Kopien er opprettet",
-    "edited": "Redigert {time}",
-    "conflictCopy": "Konfliktkopi",
-    "openOriginal": "Åpne originalen",
-    "dismissConflict": "Ignorer",
-    "showCheckboxes": "Vis avmerkingsbokser",
-    "hideCheckboxes": "Skjul avmerkingsbokser"
-  },
-  "checklist": {
-    "item": "Listepunkt",
-    "add": "Listepunkt",
-    "remove": "Fjern punktet",
-    "checked": "{count} avmerket punkt | {count} avmerkede punkter"
-  },
-  "colors": {
-    "default": "Standard",
-    "coral": "Korall",
-    "peach": "Fersken",
-    "sand": "Sand",
-    "mint": "Mint",
-    "sage": "Salvie",
-    "fog": "Tåke",
-    "storm": "Storm",
-    "dusk": "Skumring",
-    "blossom": "Blomst",
-    "clay": "Leire",
-    "chalk": "Kritt"
-  },
-  "format": {
-    "title": "Formatering",
-    "h1": "Overskrift 1",
-    "h2": "Overskrift 2",
-    "normal": "Normal tekst",
-    "bold": "Fet",
-    "italic": "Kursiv",
-    "underline": "Understreking",
-    "clear": "Fjern formatering"
-  },
-  "composer": {
-    "placeholder": "Skriv et notat…",
-    "new": "Nytt notat",
-    "newList": "Ny liste"
-  },
-  "notes": {
-    "pinned": "Festet",
-    "others": "Andre",
-    "active": "Notater",
-    "archived": "Arkiv"
-  },
-  "empty": {
-    "notes": "Notater du legger til, vises her",
-    "archive": "De arkiverte notatene dine vises her",
-    "trash": "Ingen notater i papirkurven",
-    "label": "Ingen notater med denne etiketten ennå",
-    "search": "Ingen samsvarende notater",
-    "searchPrompt": "Søk i notatene dine"
-  },
-  "trash": {
-    "notice": "Notater i papirkurven slettes etter {days} dag. | Notater i papirkurven slettes etter {days} dager.",
-    "empty": "Tøm papirkurven",
-    "emptyTitle": "Vil du tømme papirkurven?",
-    "emptyMessage": "Alle notatene i papirkurven slettes permanent på alle enhetene dine."
-  },
   "nav": {
     "label": "Hovednavigasjon",
-    "notes": "Notater",
     "archive": "Arkiv",
-    "trash": "Papirkurv"
+    "trash": "Papirkurv",
+    "today": "I dag",
+    "upcoming": "Kommende",
+    "starred": "Stjernemerkede",
+    "pages": "Sider",
+    "datasets": "Datasett"
   },
   "topbar": {
     "menu": "Hovedmeny",
-    "settings": "Visningsalternativer",
-    "gridView": "Rutenettvisning",
-    "listView": "Listevisning"
-  },
-  "labels": {
-    "edit": "Rediger etiketter",
-    "new": "Opprett ny etikett",
-    "add": "Legg til etikett",
-    "pickerTitle": "Gi notatet etikett",
-    "filter": "Skriv inn etikettnavn",
-    "create": "Opprett «{name}»",
-    "exists": "Det finnes allerede en etikett med dette navnet.",
-    "deleted": "Etiketten er slettet",
-    "delete": "Slett etiketten {name}",
-    "rename": "Gi nytt navn til etiketten {name}",
-    "remove": "Fjern etiketten {name}",
-    "removed": "Etiketten er fjernet fra notatet"
+    "settings": "Visningsalternativer"
   },
   "pwa": {
     "updateReady": "Oppdatering tilgjengelig",
     "reload": "Last inn på nytt",
-    "installHint": "Legg til appen på Hjem-skjermen: Åpne Del-menyen i Safari (på nyere iPhoner ligger den under ⋯), og velg «Legg til på Hjem-skjerm» (under «Vis flere» hvis den ikke står der). Ellers kan Safari fjerne notatene dine fra denne enheten etter en uke uten bruk.",
+    "installHint": "Legg til appen på Hjem-skjermen: Åpne Del-menyen i Safari (på nyere iPhoner ligger den under ⋯), og velg «Legg til på Hjem-skjerm» (under «Vis flere» hvis den ikke står der). Ellers kan Safari fjerne dataene dine fra denne enheten etter en uke uten bruk.",
     "installFirst": "Legg til appen på Hjem-skjermen først, så du bare trenger å logge inn én gang: Åpne Del-menyen i Safari (på nyere iPhoner ligger den under ⋯), og velg «Legg til på Hjem-skjerm» (under «Vis flere» hvis den ikke står der).",
     "dismiss": "Skjønner"
-  },
-  "selection": {
-    "select": "Velg notatet",
-    "count": "{count} valgt",
-    "clear": "Fjern utvalget",
-    "labels": "Endre etiketter",
-    "archived": "{count} notat er arkivert | {count} notater er arkivert",
-    "unarchived": "{count} notat er fjernet fra arkivet | {count} notater er fjernet fra arkivet",
-    "trashed": "{count} notat er flyttet til papirkurven | {count} notater er flyttet til papirkurven",
-    "restored": "{count} notat er gjenopprettet | {count} notater er gjenopprettet",
-    "deleteForeverTitle": "Vil du slette dette notatet permanent? | Vil du slette {count} notater permanent?"
   },
   "settings": {
     "downloadOnDemand": "Last ned bilder ved behov",
@@ -421,16 +266,13 @@
       "title": "Profil",
       "language": "Språk",
       "languageSystem": "Samme som enheten",
-      "view": "Notatoppsett",
-      "grid": "Rutenett",
-      "list": "Liste",
       "timeFormat": "Tidsformat",
       "hours24": "24-timers",
       "hours12": "12-timers"
     },
     "storage": {
       "title": "Lagring",
-      "intro": "Teksten i notatene og bildene dine, inkludert notater i papirkurven."
+      "intro": "Teksten i datasettene og sidene dine, bildene og filene dine, inkludert det som ligger i papirkurven."
     },
     "device": {
       "title": "Denne enheten",
@@ -438,7 +280,7 @@
       "textSize": "Tekststørrelse",
       "textSizeHint": "På iPhone og iPad følger teksten også tekststørrelsen i systemet.",
       "onDemandHint": "Bildene blir liggende på serveren til du trykker på dem. Sparer data og plass på enheten.",
-      "usage": "{size} på denne enheten: selve appen og notatene og bildene som er lastet ned hit",
+      "usage": "{size} på denne enheten: selve appen og dataene, bildene og filene som er lastet ned hit",
       "textSizes": {
         "s": "Liten",
         "m": "Standard",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Slett kontoen",
-      "intro": "Sletter kontoen din med alle notater, etiketter og bilder, både på serveren og på denne enheten. Dette kan ikke angres.",
+      "intro": "Sletter kontoen din med alle datasett, sider, bilder og filer, både på serveren og på denne enheten. Dette kan ikke angres.",
       "email": "E-postadressen din",
       "submit": "Slett kontoen",
       "confirmTitle": "Vil du slette kontoen din?",
-      "confirmMessage": "Alle notatene, etikettene og bildene dine slettes permanent.",
+      "confirmMessage": "Alle datasettene, sidene, bildene og filene dine slettes permanent.",
       "lastAdmin": "Du er den eneste administratoren. Gjør noen andre til administrator først."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "API-tokens",
-      "intro": "Med tokens kan skript lese eller endre notatene dine via REST-API-et. De har ikke tilgang til kontoen din, sikkerhetsinnstillingene eller administrasjonen.",
+      "intro": "Med tokens kan skript lese eller endre datasettene og elementene dine via REST-API-et. De har ikke tilgang til kontoen din, sikkerhetsinnstillingene eller administrasjonen.",
       "docs": "Les API-dokumentasjonen.",
       "name": "Navn",
       "scope": "Tilgang",
@@ -519,21 +361,10 @@
       "title": "Sikkerhet"
     }
   },
-  "images": {
-    "add": "Legg til bilde",
-    "newNote": "Nytt notat med bilde",
-    "remove": "Fjern bildet",
-    "download": "Last ned bildet",
-    "viewer": "Bilde",
-    "previous": "Forrige bilde",
-    "next": "Neste bilde",
-    "unsupported": "Bare JPEG-, PNG-, WebP- og GIF-bilder kan legges til.",
-    "unreadable": "Kunne ikke lese bildet.",
-    "too_large": "Bilder kan være på maks {mb} MB."
-  },
   "search": {
     "placeholder": "Søk",
-    "close": "Lukk søket"
+    "close": "Lukk søket",
+    "title": "Søk"
   },
   "oidc": {
     "signIn": "Logg inn med {provider}",
@@ -543,13 +374,16 @@
     "title": "Lagring",
     "used": "{used} av {limit} brukt",
     "usedUnlimited": "{used} brukt",
-    "full": "Lagringsplassen din er full. Slett notater eller bilder for å frigjøre plass.",
-    "fullNotice": "Lagringsplassen din er full: du kan redigere og slette notater, men ikke opprette notater eller legge til bilder før du har frigjort plass.",
+    "full": "Lagringsplassen din er full. Slett elementer, bilder eller filer for å frigjøre plass.",
+    "fullNotice": "Lagringsplassen din er full: du kan redigere og slette, men ikke legge til elementer, bilder eller filer før du har frigjort plass.",
     "details": "Detaljer"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Kunne ikke laste inn captchaen.",
     "retry": "Prøv igjen"
+  },
+  "empty": {
+    "soon": "Denne delen av appen er fortsatt under utvikling."
   }
 }

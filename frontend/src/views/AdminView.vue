@@ -290,7 +290,7 @@ async function saveLimits(): Promise<void> {
   }
   if (Object.keys(limitErrors.value).length) return
   const retention = body.trash_retention_days
-  // Notes past the new period are purged within the hour, with no way back.
+  // Trashed things past the new period are purged within the hour, with no way back.
   if (retention > 0 && (savedRetention.value === 0 || retention < savedRetention.value)) {
     const sure = await confirm.ask({
       title: i18n.t('admin.limits.shortenTitle'),

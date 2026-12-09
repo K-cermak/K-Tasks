@@ -24,7 +24,12 @@ test('a chosen language follows the user to another device', async ({ browser })
   const language = phone.locator('#profile-language')
   await expect(language).toHaveValue('system')
   await expect(phone.getByText('Sprache', { exact: true })).toBeVisible()
+  // Saved on the server before the other device asks for the profile.
+  const saved = phone.waitForResponse(
+    (response) => response.url().endsWith('/api/v1/me') && response.request().method() === 'PATCH',
+  )
   await language.selectOption('ar')
+  await saved
   await expect(phone.locator('html')).toHaveAttribute('dir', 'rtl')
   await expect(phone.getByRole('heading', { name: 'الملف الشخصي' })).toBeVisible()
 

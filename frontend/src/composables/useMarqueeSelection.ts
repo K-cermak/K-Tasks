@@ -10,12 +10,12 @@ export interface MarqueeBox {
 
 // Movement before a press on empty space becomes a selection rectangle rather than a click.
 const THRESHOLD_PX = 4
-// Where a press starts a rectangle: empty space, not a note, a control or text being edited.
+// Where a press starts a rectangle: empty space, not a card, a control or text being edited.
 const NOT_EMPTY =
   '[data-masonry-key], button, a, input, textarea, select, label, [contenteditable="true"], [role="dialog"]'
 
 /**
- * Selecting several notes by drawing a rectangle over them with the mouse, as in Keep. Touch has
+ * Selecting several cards by drawing a rectangle over them with the mouse, as in Keep. Touch has
  * long-press for selection instead. A plain drag replaces the selection; with Shift, Ctrl or Cmd it
  * adds to it, as in a file manager. A click or tap on empty space clears the selection. Returns
  * the rectangle to draw, in viewport coordinates.

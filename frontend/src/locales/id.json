@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Catatan yang bisa digunakan secara offline dan disinkronkan di semua perangkat Anda.",
     "version": "Versi {version}",
-    "loading": "Menghubungkan ke server…",
-    "error": "Tidak dapat menghubungi server.",
-    "showcase": "Etalase desain",
-    "signedInAs": "Login sebagai {name} ({email}).",
     "signOut": "Logout"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Ikuti sistem",
     "light": "Terang",
     "dark": "Gelap"
-  },
-  "showcase": {
-    "title": "Etalase desain",
-    "intro": "Kontrol dasar dan token desain. Halaman ini dibuat untuk tinjauan desain dan akan dihapus.",
-    "typography": "Tipografi",
-    "headingSample": "Belanjaan untuk akhir pekan",
-    "bodySample": "Teks isi menggunakan Geist 14 px. Label berukuran 13 px dengan warna redup, dan meta 12 px mono.",
-    "metaSample": "Diedit 14:32",
-    "buttons": "Tombol",
-    "primary": "Simpan perubahan",
-    "secondary": "Batal",
-    "ghost": "Opsi lainnya",
-    "danger": "Hapus selamanya",
-    "disabled": "Nonaktif",
-    "loading": "Mengirim",
-    "iconButton": "Arsipkan",
-    "pin": "Sematkan",
-    "colour": "Warna",
-    "inputs": "Kolom input",
-    "email": "Email",
-    "emailPlaceholder": "anda{'@'}example.com",
-    "password": "Sandi",
-    "passwordError": "Gunakan minimal 10 karakter.",
-    "displayName": "Nama tampilan",
-    "disabledInput": "Tidak dapat diedit",
-    "message": "Pesan",
-    "messagePlaceholder": "Tulis sesuatu…",
-    "checkboxes": "Kotak centang",
-    "checkboxMilk": "Susu",
-    "checkboxBread": "Roti",
-    "checkboxDisabled": "Nonaktif",
-    "notices": "Pemberitahuan",
-    "noticeNeutral": "Catatan di sampah akan dihapus setelah 7 hari.",
-    "noticeInfo": "Pembaruan tersedia.",
-    "noticeWarning": "3 perubahan belum dikirim.",
-    "noticeError": "Sandi salah.",
-    "noticeSuccess": "Sandi diubah.",
-    "tokens": "Token",
-    "palette": "Warna catatan",
-    "noteTitle": "Judul catatan",
-    "noteBody": "Teks tinta di atas warna catatan."
   },
   "notFound": "Halaman ini tidak ada.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Aktifkan kembali",
       "delete": "Hapus akun",
       "deleteTitle": "Hapus {name}?",
-      "deleteMessage": "Akun, catatan, dan gambar milik pengguna ini akan dihapus selamanya."
+      "deleteMessage": "Akun, data, gambar, dan file milik pengguna ini akan dihapus selamanya."
     },
     "registration": {
       "title": "Pendaftaran",
@@ -176,8 +130,8 @@
       "title": "Batas",
       "range": "Masukkan bilangan bulat dari {min} hingga {max}.",
       "trash_retention_days": {
-        "label": "Hapus catatan dari sampah setelah (hari)",
-        "hint": "Dihitung sejak catatan dipindahkan ke sampah. Nilai 0 menyimpan catatan hingga sampah dikosongkan secara manual."
+        "label": "Hapus dari sampah setelah (hari)",
+        "hint": "Dihitung sejak item dipindahkan ke sampah. Nilai 0 menyimpan item, dataset, dan halaman hingga sampah dikosongkan secara manual."
       },
       "max_image_mb": {
         "label": "Ukuran gambar maksimum (MB)",
@@ -187,9 +141,9 @@
         "label": "Logout otomatis setelah tidak aktif (hari)",
         "hint": "Berapa lama orang tetap login tanpa membuka aplikasi. Hitungan dimulai ulang setiap kali aplikasi dibuka."
       },
-      "shortenTitle": "Hapus catatan lama di sampah?",
+      "shortenTitle": "Hapus item lama di sampah?",
       "shortenConfirm": "Simpan dan hapus",
-      "shortenMessage": "Catatan yang sudah berada di sampah lebih dari {days} hari akan dihapus selamanya dalam satu jam."
+      "shortenMessage": "Semua yang sudah berada di sampah lebih dari {days} hari akan dihapus selamanya dalam satu jam."
     },
     "status": {
       "title": "Instans",
@@ -243,7 +197,7 @@
     "totp_enabled": "Verifikasi 2 langkah sudah aktif.",
     "no_password": "Akun yang menggunakan single sign-on mendapatkan verifikasi 2 langkah dari layanan tersebut.",
     "insufficient_scope": "Token ini hanya dapat membaca.",
-    "storage_full": "Penyimpanan Anda penuh. Hapus catatan atau gambar untuk mengosongkan ruang.",
+    "storage_full": "Penyimpanan Anda penuh. Hapus item, gambar, atau file untuk mengosongkan ruang.",
     "captcha_failed": "Selesaikan pemeriksaan captcha.",
     "captcha_unavailable": "Layanan captcha tidak dapat dihubungi. Coba lagi.",
     "captcha_secret_invalid": "Penyedia captcha tidak menerima kunci rahasia ini.",
@@ -258,7 +212,7 @@
     "error": "Kesalahan sinkronisasi",
     "unauthorized": "Telah logout",
     "unsent": "{count} perubahan belum terkirim",
-    "signInAgain": "Sesi Anda telah berakhir. Catatan Anda tetap ada di perangkat ini; login lagi untuk menyinkronkannya.",
+    "signInAgain": "Sesi Anda telah berakhir. Data Anda tetap ada di perangkat ini; login lagi untuk menyinkronkannya.",
     "rejected": "Server menolak {count} perubahan.",
     "unsentLabel": "Perubahan belum terkirim",
     "rejectedLabel": "Ditolak oleh server",
@@ -266,9 +220,9 @@
     "never": "Belum pernah",
     "now": "Sinkronkan sekarang",
     "pullFailed": {
-      "offline": "Anda sedang offline. Catatan Anda akan disinkronkan saat Anda kembali online.",
+      "offline": "Anda sedang offline. Perubahan Anda akan disinkronkan saat Anda kembali online.",
       "error": "Sinkronisasi gagal. Akan dicoba lagi secara otomatis.",
-      "unauthorized": "Sesi Anda telah berakhir. Login lagi untuk menyinkronkan catatan Anda."
+      "unauthorized": "Sesi Anda telah berakhir. Login lagi untuk menyinkronkan perubahan Anda."
     },
     "about": {
       "idle": "Menghubungkan ke server.",
@@ -276,7 +230,7 @@
       "synced": "Semua yang ada di perangkat ini sudah ada di server.",
       "offline": "Perubahan disimpan di perangkat ini dan akan disinkronkan saat Anda kembali online.",
       "error": "Sinkronisasi terakhir gagal. Akan dicoba lagi secara otomatis.",
-      "unauthorized": "Catatan Anda tetap ada di perangkat ini. Login lagi untuk menyinkronkannya."
+      "unauthorized": "Data Anda tetap ada di perangkat ini. Login lagi untuk menyinkronkannya."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Perangkat ini memiliki {count} perubahan yang belum sampai ke server. Perubahan tersebut akan hilang.",
     "discard": "Buang dan lanjutkan"
   },
-  "note": {
-    "title": "Judul",
-    "body": "Buat catatan…",
-    "untitled": "Catatan tanpa judul",
-    "emptyCard": "Catatan kosong",
-    "editor": "Edit catatan",
-    "color": "Warna latar belakang",
-    "pin": "Sematkan catatan",
-    "unpin": "Lepas sematan catatan",
-    "archive": "Arsipkan",
-    "unarchive": "Batalkan pengarsipan",
-    "more": "Lainnya",
-    "delete": "Hapus catatan",
-    "copy": "Buat salinan",
-    "restore": "Pulihkan",
-    "deleteForever": "Hapus selamanya",
-    "deleteForeverTitle": "Hapus catatan ini selamanya?",
-    "deleteForeverMessage": "Catatan akan dihapus dari semua perangkat Anda. Tindakan ini tidak dapat diurungkan.",
-    "archived": "Catatan diarsipkan",
-    "unarchived": "Pengarsipan catatan dibatalkan",
-    "trashed": "Catatan dipindahkan ke sampah",
-    "discarded": "Catatan kosong dibuang",
-    "restored": "Catatan dipulihkan",
-    "copied": "Salinan dibuat",
-    "edited": "Diedit {time}",
-    "conflictCopy": "Salinan konflik",
-    "openOriginal": "Buka yang asli",
-    "dismissConflict": "Tutup",
-    "showCheckboxes": "Tampilkan kotak centang",
-    "hideCheckboxes": "Sembunyikan kotak centang"
-  },
-  "checklist": {
-    "item": "Item daftar",
-    "add": "Item daftar",
-    "remove": "Hapus item",
-    "checked": "{count} item dicentang"
-  },
-  "colors": {
-    "default": "Default",
-    "coral": "Koral",
-    "peach": "Persik",
-    "sand": "Pasir",
-    "mint": "Mint",
-    "sage": "Sage",
-    "fog": "Kabut",
-    "storm": "Badai",
-    "dusk": "Senja",
-    "blossom": "Bunga",
-    "clay": "Tanah liat",
-    "chalk": "Kapur"
-  },
-  "format": {
-    "title": "Pemformatan",
-    "h1": "Judul 1",
-    "h2": "Judul 2",
-    "normal": "Teks normal",
-    "bold": "Tebal",
-    "italic": "Miring",
-    "underline": "Garis bawah",
-    "clear": "Hapus format"
-  },
-  "composer": {
-    "placeholder": "Buat catatan…",
-    "new": "Catatan baru",
-    "newList": "Daftar baru"
-  },
-  "notes": {
-    "pinned": "Disematkan",
-    "others": "Lainnya",
-    "active": "Catatan",
-    "archived": "Arsip"
-  },
-  "empty": {
-    "notes": "Catatan yang Anda tambahkan akan muncul di sini",
-    "archive": "Catatan yang Anda arsipkan akan muncul di sini",
-    "trash": "Tidak ada catatan di sampah",
-    "label": "Belum ada catatan dengan label ini",
-    "search": "Tidak ada catatan yang cocok",
-    "searchPrompt": "Telusuri catatan Anda"
-  },
-  "trash": {
-    "notice": "Catatan di sampah akan dihapus setelah {days} hari.",
-    "empty": "Kosongkan sampah",
-    "emptyTitle": "Kosongkan sampah?",
-    "emptyMessage": "Semua catatan di sampah akan dihapus selamanya, di semua perangkat Anda."
-  },
   "nav": {
     "label": "Utama",
-    "notes": "Catatan",
     "archive": "Arsip",
-    "trash": "Sampah"
+    "trash": "Sampah",
+    "today": "Hari ini",
+    "upcoming": "Mendatang",
+    "starred": "Berbintang",
+    "pages": "Halaman",
+    "datasets": "Dataset"
   },
   "topbar": {
     "menu": "Menu utama",
-    "settings": "Opsi tampilan",
-    "gridView": "Tampilan petak",
-    "listView": "Tampilan daftar"
-  },
-  "labels": {
-    "edit": "Edit label",
-    "new": "Buat label baru",
-    "add": "Tambahkan label",
-    "pickerTitle": "Beri label catatan",
-    "filter": "Masukkan nama label",
-    "create": "Buat “{name}”",
-    "exists": "Label dengan nama ini sudah ada.",
-    "deleted": "Label dihapus",
-    "delete": "Hapus label {name}",
-    "rename": "Ganti nama label {name}",
-    "remove": "Lepas label {name}",
-    "removed": "Label dilepas dari catatan"
+    "settings": "Opsi tampilan"
   },
   "pwa": {
     "updateReady": "Pembaruan tersedia",
     "reload": "Muat ulang",
-    "installHint": "Tambahkan aplikasi ini ke layar utama: buka menu Bagikan di Safari (di iPhone yang lebih baru ada di bawah ⋯), lalu pilih “Tambah ke Layar Utama” (di bawah “Lihat Lainnya” jika tidak tercantum). Jika tidak, Safari dapat menghapus catatan Anda dari perangkat ini setelah seminggu tidak digunakan.",
+    "installHint": "Tambahkan aplikasi ini ke layar utama: buka menu Bagikan di Safari (di iPhone yang lebih baru ada di bawah ⋯), lalu pilih “Tambah ke Layar Utama” (di bawah “Lihat Lainnya” jika tidak tercantum). Jika tidak, Safari dapat menghapus data Anda dari perangkat ini setelah seminggu tidak digunakan.",
     "installFirst": "Tambahkan dulu aplikasi ini ke layar utama agar Anda cukup login sekali: buka menu Bagikan di Safari (di iPhone yang lebih baru ada di bawah ⋯), lalu pilih “Tambah ke Layar Utama” (di bawah “Lihat Lainnya” jika tidak tercantum).",
     "dismiss": "Oke"
-  },
-  "selection": {
-    "select": "Pilih catatan",
-    "count": "{count} dipilih",
-    "clear": "Hapus pilihan",
-    "labels": "Ubah label",
-    "archived": "{count} catatan diarsipkan",
-    "unarchived": "Pengarsipan {count} catatan dibatalkan",
-    "trashed": "{count} catatan dipindahkan ke sampah",
-    "restored": "{count} catatan dipulihkan",
-    "deleteForeverTitle": "Hapus {count} catatan selamanya?"
   },
   "settings": {
     "downloadOnDemand": "Download gambar hanya saat diperlukan",
@@ -421,16 +266,13 @@
       "title": "Profil",
       "language": "Bahasa",
       "languageSystem": "Sama dengan perangkat",
-      "view": "Tata letak catatan",
-      "grid": "Petak",
-      "list": "Daftar",
       "timeFormat": "Format waktu",
       "hours24": "24 jam",
       "hours12": "12 jam"
     },
     "storage": {
       "title": "Penyimpanan",
-      "intro": "Teks catatan dan gambar Anda, termasuk catatan di sampah."
+      "intro": "Teks dataset dan halaman Anda, gambar, serta file Anda, termasuk yang ada di sampah."
     },
     "device": {
       "title": "Perangkat ini",
@@ -438,7 +280,7 @@
       "textSize": "Ukuran teks",
       "textSizeHint": "Di iPhone atau iPad, teks juga mengikuti ukuran teks sistem.",
       "onDemandHint": "Gambar tetap di server hingga Anda mengetuknya. Menghemat kuota data dan ruang penyimpanan di perangkat.",
-      "usage": "{size} di perangkat ini: aplikasi itu sendiri serta catatan dan gambar yang didownload ke perangkat",
+      "usage": "{size} di perangkat ini: aplikasi itu sendiri serta data, gambar, dan file yang didownload ke perangkat",
       "textSizes": {
         "s": "Kecil",
         "m": "Default",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Hapus akun",
-      "intro": "Menghapus akun Anda beserta semua catatan, label, dan gambar, di server dan di perangkat ini. Tindakan ini tidak dapat diurungkan.",
+      "intro": "Menghapus akun Anda beserta semua dataset, halaman, gambar, dan file, di server dan di perangkat ini. Tindakan ini tidak dapat diurungkan.",
       "email": "Alamat email Anda",
       "submit": "Hapus akun",
       "confirmTitle": "Hapus akun Anda?",
-      "confirmMessage": "Semua catatan, label, dan gambar Anda akan dihapus selamanya.",
+      "confirmMessage": "Semua dataset, halaman, gambar, dan file Anda akan dihapus selamanya.",
       "lastAdmin": "Anda satu-satunya administrator. Jadikan orang lain administrator terlebih dahulu."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "Token API",
-      "intro": "Token memungkinkan skrip membaca atau mengubah catatan Anda melalui REST API. Token tidak dapat mengakses akun, setelan keamanan, atau administrasi Anda.",
+      "intro": "Token memungkinkan skrip membaca atau mengubah dataset dan item Anda melalui REST API. Token tidak dapat mengakses akun, setelan keamanan, atau administrasi Anda.",
       "docs": "Baca dokumentasi API.",
       "name": "Nama",
       "scope": "Akses",
@@ -519,21 +361,10 @@
       "title": "Keamanan"
     }
   },
-  "images": {
-    "add": "Tambahkan gambar",
-    "newNote": "Catatan baru dengan gambar",
-    "remove": "Hapus gambar",
-    "download": "Download gambar",
-    "viewer": "Gambar",
-    "previous": "Gambar sebelumnya",
-    "next": "Gambar berikutnya",
-    "unsupported": "Hanya gambar JPEG, PNG, WebP, dan GIF yang dapat ditambahkan.",
-    "unreadable": "Gambar ini tidak dapat dibaca.",
-    "too_large": "Ukuran gambar maksimal {mb} MB."
-  },
   "search": {
     "placeholder": "Telusuri",
-    "close": "Tutup penelusuran"
+    "close": "Tutup penelusuran",
+    "title": "Cari"
   },
   "oidc": {
     "signIn": "Login dengan {provider}",
@@ -543,13 +374,16 @@
     "title": "Penyimpanan",
     "used": "{used} dari {limit} digunakan",
     "usedUnlimited": "{used} digunakan",
-    "full": "Penyimpanan Anda penuh. Hapus catatan atau gambar untuk mengosongkan ruang.",
-    "fullNotice": "Penyimpanan Anda penuh: Anda dapat mengedit dan menghapus catatan, tetapi tidak dapat membuat catatan atau menambahkan gambar hingga Anda mengosongkan ruang.",
+    "full": "Penyimpanan Anda penuh. Hapus item, gambar, atau file untuk mengosongkan ruang.",
+    "fullNotice": "Penyimpanan Anda penuh: Anda dapat mengedit dan menghapus, tetapi tidak dapat menambahkan item, gambar, atau file hingga Anda mengosongkan ruang.",
     "details": "Detail"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Captcha tidak dapat dimuat.",
     "retry": "Coba lagi"
+  },
+  "empty": {
+    "soon": "Bagian aplikasi ini masih dalam pengembangan."
   }
 }

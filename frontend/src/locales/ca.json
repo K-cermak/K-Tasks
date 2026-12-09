@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Notes que funcionen sense connexió i se sincronitzen entre els teus dispositius.",
     "version": "Versió {version}",
-    "loading": "S’està connectant al servidor…",
-    "error": "No s’ha pogut connectar amb el servidor.",
-    "showcase": "Mostrari de disseny",
-    "signedInAs": "Has iniciat la sessió com a {name} ({email}).",
     "signOut": "Tanca la sessió"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Sistema",
     "light": "Clar",
     "dark": "Fosc"
-  },
-  "showcase": {
-    "title": "Mostrari de disseny",
-    "intro": "Controls i tokens de disseny bàsics. Aquesta pàgina serveix per revisar el disseny i se suprimirà.",
-    "typography": "Tipografia",
-    "headingSample": "Compra per al cap de setmana",
-    "bodySample": "El text del cos és Geist de 14 px. Les etiquetes són de 13 px en el color atenuat, i les metadades de 12 px en monoespai.",
-    "metaSample": "Modificada: 14:32",
-    "buttons": "Botons",
-    "primary": "Desa els canvis",
-    "secondary": "Cancel·la",
-    "ghost": "Més opcions",
-    "danger": "Suprimeix definitivament",
-    "disabled": "Desactivat",
-    "loading": "S’està enviant",
-    "iconButton": "Arxiva",
-    "pin": "Fixa",
-    "colour": "Color",
-    "inputs": "Camps d’entrada",
-    "email": "Correu electrònic",
-    "emailPlaceholder": "tu{'@'}exemple.com",
-    "password": "Contrasenya",
-    "passwordError": "Fes servir almenys 10 caràcters.",
-    "displayName": "Nom visible",
-    "disabledInput": "No editable",
-    "message": "Missatge",
-    "messagePlaceholder": "Escriu alguna cosa…",
-    "checkboxes": "Caselles de selecció",
-    "checkboxMilk": "Llet",
-    "checkboxBread": "Pa",
-    "checkboxDisabled": "Desactivada",
-    "notices": "Avisos",
-    "noticeNeutral": "Les notes de la paperera se suprimeixen al cap de 7 dies.",
-    "noticeInfo": "Hi ha una actualització disponible.",
-    "noticeWarning": "Encara no s’han enviat 3 canvis.",
-    "noticeError": "La contrasenya no és correcta.",
-    "noticeSuccess": "S’ha canviat la contrasenya.",
-    "tokens": "Tokens",
-    "palette": "Colors de les notes",
-    "noteTitle": "Títol de la nota",
-    "noteBody": "Text color tinta sobre el color de la nota."
   },
   "notFound": "Aquesta pàgina no existeix.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Reactiva",
       "delete": "Suprimeix el compte",
       "deleteTitle": "Vols suprimir {name}?",
-      "deleteMessage": "El seu compte, les seves notes i les seves imatges se suprimiran definitivament."
+      "deleteMessage": "El seu compte, dades, imatges i fitxers se suprimiran definitivament."
     },
     "registration": {
       "title": "Registre",
@@ -176,8 +130,8 @@
       "title": "Límits",
       "range": "Introdueix un nombre enter de {min} a {max}.",
       "trash_retention_days": {
-        "label": "Suprimeix les notes de la paperera al cap de (dies)",
-        "hint": "Es compta des que una nota es mou a la paperera. Amb 0, les notes es conserven fins que es buida la paperera manualment."
+        "label": "Suprimeix de la paperera al cap de (dies)",
+        "hint": "Es compta des que alguna cosa es mou a la paperera. Amb 0 es conserven els elements, els conjunts de dades i les pàgines fins que es buidi la paperera manualment."
       },
       "max_image_mb": {
         "label": "Mida màxima de les imatges (MB)",
@@ -187,9 +141,9 @@
         "label": "Tanca la sessió després d’un període d’inactivitat (dies)",
         "hint": "Quant de temps es manté la sessió iniciada sense obrir l’aplicació. Cada visita torna a començar el recompte."
       },
-      "shortenTitle": "Vols suprimir les notes més antigues de la paperera?",
+      "shortenTitle": "Vols suprimir les coses més antigues de la paperera?",
       "shortenConfirm": "Desa i suprimeix",
-      "shortenMessage": "Les notes que fa més de {days} dia que són a la paperera se suprimiran definitivament en menys d’una hora. | Les notes que fa més de {days} dies que són a la paperera se suprimiran definitivament en menys d’una hora."
+      "shortenMessage": "Tot el que fa més de {days} dia que és a la paperera se suprimirà definitivament en menys d’una hora. | Tot el que fa més de {days} dies que és a la paperera se suprimirà definitivament en menys d’una hora."
     },
     "status": {
       "title": "Instància",
@@ -243,7 +197,7 @@
     "totp_enabled": "La verificació en dos passos ja està activada.",
     "no_password": "Als comptes que fan servir l’inici de sessió únic, la verificació en dos passos la gestiona el mateix inici de sessió únic.",
     "insufficient_scope": "Aquest testimoni només permet la lectura.",
-    "storage_full": "L’emmagatzematge és ple. Suprimeix notes o imatges per alliberar espai.",
+    "storage_full": "L’emmagatzematge és ple. Suprimeix elements, imatges o fitxers per fer espai.",
     "captcha_failed": "Completa la comprovació del captcha.",
     "captcha_unavailable": "No s’ha pogut connectar amb el servei de captcha. Torna-ho a provar.",
     "captcha_secret_invalid": "El proveïdor del captcha no accepta aquesta clau secreta.",
@@ -258,7 +212,7 @@
     "error": "Error de sincronització",
     "unauthorized": "Sessió tancada",
     "unsent": "{count} canvi no enviat | {count} canvis no enviats",
-    "signInAgain": "La sessió ha caducat. Les notes es queden en aquest dispositiu; torna a iniciar la sessió per sincronitzar-les.",
+    "signInAgain": "La sessió ha caducat. Les dades es queden en aquest dispositiu; torna a iniciar la sessió per sincronitzar-les.",
     "rejected": "El servidor ha rebutjat {count} canvi. | El servidor ha rebutjat {count} canvis.",
     "unsentLabel": "Canvis no enviats",
     "rejectedLabel": "Rebutjats pel servidor",
@@ -266,9 +220,9 @@
     "never": "Mai",
     "now": "Sincronitza ara",
     "pullFailed": {
-      "offline": "No tens connexió. Les notes se sincronitzaran quan tornis a estar en línia.",
+      "offline": "No tens connexió. Els canvis se sincronitzaran quan tornis a estar en línia.",
       "error": "La sincronització ha fallat. Es tornarà a provar automàticament.",
-      "unauthorized": "La sessió ha caducat. Torna a iniciar la sessió per sincronitzar les notes."
+      "unauthorized": "La sessió ha caducat. Torna a iniciar la sessió per sincronitzar els canvis."
     },
     "about": {
       "idle": "S’està connectant al servidor.",
@@ -276,7 +230,7 @@
       "synced": "Tot el que hi ha en aquest dispositiu és al servidor.",
       "offline": "Els canvis es desen en aquest dispositiu i se sincronitzaran quan tornis a estar en línia.",
       "error": "La darrera sincronització ha fallat. Es tornarà a provar automàticament.",
-      "unauthorized": "Les notes es queden en aquest dispositiu. Torna a iniciar la sessió per sincronitzar-les."
+      "unauthorized": "Les dades es queden en aquest dispositiu. Torna a iniciar la sessió per sincronitzar-les."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Aquest dispositiu té {count} canvi que no ha arribat al servidor. Es perdrà. | Aquest dispositiu té {count} canvis que no han arribat al servidor. Es perdran.",
     "discard": "Descarta i continua"
   },
-  "note": {
-    "title": "Títol",
-    "body": "Escriu una nota…",
-    "untitled": "Nota sense títol",
-    "emptyCard": "Nota buida",
-    "editor": "Edita la nota",
-    "color": "Color de fons",
-    "pin": "Fixa la nota",
-    "unpin": "Deixa de fixar la nota",
-    "archive": "Arxiva",
-    "unarchive": "Desarxiva",
-    "more": "Més",
-    "delete": "Suprimeix la nota",
-    "copy": "Fes una còpia",
-    "restore": "Restaura",
-    "deleteForever": "Suprimeix definitivament",
-    "deleteForeverTitle": "Vols suprimir aquesta nota definitivament?",
-    "deleteForeverMessage": "Se suprimirà de tots els teus dispositius. Aquesta acció no es pot desfer.",
-    "archived": "S’ha arxivat la nota",
-    "unarchived": "S’ha desarxivat la nota",
-    "trashed": "S’ha mogut la nota a la paperera",
-    "discarded": "S’ha descartat la nota buida",
-    "restored": "S’ha restaurat la nota",
-    "copied": "S’ha creat una còpia",
-    "edited": "Modificada: {time}",
-    "conflictCopy": "Còpia en conflicte",
-    "openOriginal": "Obre l’original",
-    "dismissConflict": "Ignora",
-    "showCheckboxes": "Mostra les caselles de selecció",
-    "hideCheckboxes": "Amaga les caselles de selecció"
-  },
-  "checklist": {
-    "item": "Element de la llista",
-    "add": "Element de la llista",
-    "remove": "Suprimeix l’element",
-    "checked": "{count} element marcat | {count} elements marcats"
-  },
-  "colors": {
-    "default": "Per defecte",
-    "coral": "Corall",
-    "peach": "Préssec",
-    "sand": "Sorra",
-    "mint": "Menta",
-    "sage": "Sàlvia",
-    "fog": "Boira",
-    "storm": "Tempesta",
-    "dusk": "Capvespre",
-    "blossom": "Flor",
-    "clay": "Argila",
-    "chalk": "Guix"
-  },
-  "format": {
-    "title": "Format",
-    "h1": "Títol 1",
-    "h2": "Títol 2",
-    "normal": "Text normal",
-    "bold": "Negreta",
-    "italic": "Cursiva",
-    "underline": "Subratllat",
-    "clear": "Esborra el format"
-  },
-  "composer": {
-    "placeholder": "Escriu una nota…",
-    "new": "Nota nova",
-    "newList": "Llista nova"
-  },
-  "notes": {
-    "pinned": "Fixades",
-    "others": "Altres",
-    "active": "Notes",
-    "archived": "Arxiu"
-  },
-  "empty": {
-    "notes": "Les notes que afegeixis apareixeran aquí",
-    "archive": "Les notes arxivades apareixeran aquí",
-    "trash": "No hi ha cap nota a la paperera",
-    "label": "Encara no hi ha cap nota amb aquesta etiqueta",
-    "search": "No hi ha cap nota que coincideixi",
-    "searchPrompt": "Cerca a les teves notes"
-  },
-  "trash": {
-    "notice": "Les notes de la paperera se suprimeixen al cap de {days} dia. | Les notes de la paperera se suprimeixen al cap de {days} dies.",
-    "empty": "Buida la paperera",
-    "emptyTitle": "Vols buidar la paperera?",
-    "emptyMessage": "Totes les notes de la paperera se suprimiran definitivament de tots els teus dispositius."
-  },
   "nav": {
     "label": "Navegació principal",
-    "notes": "Notes",
     "archive": "Arxiu",
-    "trash": "Paperera"
+    "trash": "Paperera",
+    "today": "Avui",
+    "upcoming": "Properament",
+    "starred": "Amb estrella",
+    "pages": "Pàgines",
+    "datasets": "Conjunts de dades"
   },
   "topbar": {
     "menu": "Menú principal",
-    "settings": "Opcions de visualització",
-    "gridView": "Visualització en quadrícula",
-    "listView": "Visualització en llista"
-  },
-  "labels": {
-    "edit": "Edita les etiquetes",
-    "new": "Crea una etiqueta nova",
-    "add": "Afegeix una etiqueta",
-    "pickerTitle": "Etiqueta la nota",
-    "filter": "Introdueix el nom de l’etiqueta",
-    "create": "Crea «{name}»",
-    "exists": "Ja existeix una etiqueta amb aquest nom.",
-    "deleted": "S’ha suprimit l’etiqueta",
-    "delete": "Suprimeix l’etiqueta {name}",
-    "rename": "Canvia el nom de l’etiqueta {name}",
-    "remove": "Treu l’etiqueta {name}",
-    "removed": "S’ha tret l’etiqueta de la nota"
+    "settings": "Opcions de visualització"
   },
   "pwa": {
     "updateReady": "Hi ha una actualització disponible",
     "reload": "Torna a carregar",
-    "installHint": "Afegeix aquesta aplicació a la pantalla d’inici: obre el menú Comparteix del Safari (als iPhone més nous és a ⋯) i tria «Afegeix a la pantalla d’inici» (a «Mostra’n més» si no hi surt). Si no ho fas, és possible que Safari suprimeixi les notes d’aquest dispositiu després d’una setmana sense fer-la servir.",
+    "installHint": "Afegeix aquesta aplicació a la pantalla d’inici: obre el menú Comparteix del Safari (als iPhone més nous és a ⋯) i tria «Afegeix a la pantalla d’inici» (a «Mostra’n més» si no hi surt). Si no ho fas, és possible que Safari suprimeixi les dades d’aquest dispositiu després d’una setmana sense fer-la servir.",
     "installFirst": "Afegeix primer l’aplicació a la pantalla d’inici, així només iniciaràs la sessió una vegada: obre el menú Comparteix del Safari (als iPhone més nous és a ⋯) i tria «Afegeix a la pantalla d’inici» (a «Mostra’n més» si no hi surt).",
     "dismiss": "Entesos"
-  },
-  "selection": {
-    "select": "Selecciona la nota",
-    "count": "Seleccionades: {count}",
-    "clear": "Esborra la selecció",
-    "labels": "Canvia les etiquetes",
-    "archived": "{count} nota arxivada | {count} notes arxivades",
-    "unarchived": "{count} nota desarxivada | {count} notes desarxivades",
-    "trashed": "{count} nota moguda a la paperera | {count} notes mogudes a la paperera",
-    "restored": "{count} nota restaurada | {count} notes restaurades",
-    "deleteForeverTitle": "Vols suprimir aquesta nota definitivament? | Vols suprimir {count} notes definitivament?"
   },
   "settings": {
     "downloadOnDemand": "Baixa les imatges a demanda",
@@ -421,16 +266,13 @@
       "title": "Perfil",
       "language": "Llengua",
       "languageSystem": "La mateixa que el dispositiu",
-      "view": "Disposició de les notes",
-      "grid": "Quadrícula",
-      "list": "Llista",
       "timeFormat": "Format de l’hora",
       "hours24": "24 hores",
       "hours12": "12 hores"
     },
     "storage": {
       "title": "Emmagatzematge",
-      "intro": "El text de les teves notes i les teves imatges, incloses les notes de la paperera."
+      "intro": "El text dels teus conjunts de dades i pàgines, les imatges i els fitxers, inclòs el que hi ha a la paperera."
     },
     "device": {
       "title": "Aquest dispositiu",
@@ -438,7 +280,7 @@
       "textSize": "Mida del text",
       "textSizeHint": "A l’iPhone o l’iPad, el text també segueix la mida del text del sistema.",
       "onDemandHint": "Les imatges es queden al servidor fins que les toques. Estalvia dades i espai al dispositiu.",
-      "usage": "{size} en aquest dispositiu: l’aplicació i les notes i imatges que s’hi han baixat",
+      "usage": "{size} en aquest dispositiu: l’aplicació i les dades, imatges i fitxers que s’hi han baixat",
       "textSizes": {
         "s": "Petita",
         "m": "Per defecte",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Suprimeix el compte",
-      "intro": "Suprimeix el teu compte amb totes les notes, etiquetes i imatges, al servidor i en aquest dispositiu. Aquesta acció no es pot desfer.",
+      "intro": "Suprimeix el teu compte amb tots els conjunts de dades, pàgines, imatges i fitxers, al servidor i en aquest dispositiu. Aquesta acció no es pot desfer.",
       "email": "La teva adreça electrònica",
       "submit": "Suprimeix el compte",
       "confirmTitle": "Vols suprimir el teu compte?",
-      "confirmMessage": "Totes les teves notes, etiquetes i imatges se suprimiran definitivament.",
+      "confirmMessage": "Tots els teus conjunts de dades, pàgines, imatges i fitxers se suprimiran definitivament.",
       "lastAdmin": "Ets l’únic administrador. Primer fes administrador algú altre."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "Testimonis d’API",
-      "intro": "Els testimonis permeten que els scripts llegeixin o modifiquin les teves notes a través de l’API REST. No poden accedir al teu compte, a la configuració de seguretat ni a l’administració.",
+      "intro": "Els testimonis permeten que els scripts llegeixin o modifiquin els teus conjunts de dades i elements a través de l’API REST. No poden accedir al teu compte, a la configuració de seguretat ni a l’administració.",
       "docs": "Llegeix la documentació de l’API.",
       "name": "Nom",
       "scope": "Accés",
@@ -519,21 +361,10 @@
       "title": "Seguretat"
     }
   },
-  "images": {
-    "add": "Afegeix una imatge",
-    "newNote": "Nota nova amb imatge",
-    "remove": "Suprimeix la imatge",
-    "download": "Baixa la imatge",
-    "viewer": "Imatge",
-    "previous": "Imatge anterior",
-    "next": "Imatge següent",
-    "unsupported": "Només es poden afegir imatges JPEG, PNG, WebP i GIF.",
-    "unreadable": "No s’ha pogut llegir aquesta imatge.",
-    "too_large": "Les imatges poden tenir com a màxim {mb} MB."
-  },
   "search": {
     "placeholder": "Cerca",
-    "close": "Tanca la cerca"
+    "close": "Tanca la cerca",
+    "title": "Cerca"
   },
   "oidc": {
     "signIn": "Inicia la sessió amb {provider}",
@@ -543,13 +374,16 @@
     "title": "Emmagatzematge",
     "used": "{used} de {limit} utilitzats",
     "usedUnlimited": "{used} utilitzats",
-    "full": "L’emmagatzematge és ple. Suprimeix notes o imatges per alliberar espai.",
-    "fullNotice": "L’emmagatzematge és ple: pots editar i suprimir notes, però no en pots crear de noves ni afegir imatges fins que alliberis espai.",
+    "full": "L’emmagatzematge és ple. Suprimeix elements, imatges o fitxers per fer espai.",
+    "fullNotice": "L’emmagatzematge és ple: pots editar i suprimir, però no pots afegir elements, imatges ni fitxers fins que alliberis espai.",
     "details": "Detalls"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "No s’ha pogut carregar el captcha.",
     "retry": "Torna-ho a provar"
+  },
+  "empty": {
+    "soon": "Aquesta part de l’aplicació encara s’està construint."
   }
 }

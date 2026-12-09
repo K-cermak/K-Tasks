@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Des notes qui fonctionnent hors connexion et se synchronisent sur tous vos appareils.",
     "version": "Version {version}",
-    "loading": "Connexion au serveur…",
-    "error": "Impossible de joindre le serveur.",
-    "showcase": "Vitrine de l’interface",
-    "signedInAs": "Session ouverte : {name} ({email}).",
     "signOut": "Se déconnecter"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Système",
     "light": "Clair",
     "dark": "Sombre"
-  },
-  "showcase": {
-    "title": "Vitrine de l’interface",
-    "intro": "Composants et jetons de design de base. Cette page sert à la revue du design et sera supprimée.",
-    "typography": "Typographie",
-    "headingSample": "Courses pour le week-end",
-    "bodySample": "Le corps de texte est en Geist 14 px. Les libellés font 13 px dans la couleur atténuée, et les métadonnées 12 px en chasse fixe.",
-    "metaSample": "Modifiée : 14:32",
-    "buttons": "Boutons",
-    "primary": "Enregistrer les modifications",
-    "secondary": "Annuler",
-    "ghost": "Plus d’options",
-    "danger": "Supprimer définitivement",
-    "disabled": "Désactivé",
-    "loading": "Envoi",
-    "iconButton": "Archiver",
-    "pin": "Épingler",
-    "colour": "Couleur",
-    "inputs": "Champs de saisie",
-    "email": "Adresse e-mail",
-    "emailPlaceholder": "vous{'@'}exemple.com",
-    "password": "Mot de passe",
-    "passwordError": "Utilisez au moins 10 caractères.",
-    "displayName": "Nom d’affichage",
-    "disabledInput": "Non modifiable",
-    "message": "Message",
-    "messagePlaceholder": "Écrivez quelque chose…",
-    "checkboxes": "Cases à cocher",
-    "checkboxMilk": "Lait",
-    "checkboxBread": "Pain",
-    "checkboxDisabled": "Désactivée",
-    "notices": "Messages",
-    "noticeNeutral": "Les notes de la corbeille sont supprimées au bout de 7 jours.",
-    "noticeInfo": "Une mise à jour est disponible.",
-    "noticeWarning": "3 modifications n’ont pas encore été envoyées.",
-    "noticeError": "Le mot de passe est incorrect.",
-    "noticeSuccess": "Mot de passe modifié.",
-    "tokens": "Jetons",
-    "palette": "Couleurs des notes",
-    "noteTitle": "Titre de la note",
-    "noteBody": "Texte couleur encre sur la couleur de la note."
   },
   "notFound": "Cette page n’existe pas.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Réactiver",
       "delete": "Supprimer le compte",
       "deleteTitle": "Supprimer {name} ?",
-      "deleteMessage": "Son compte, ses notes et ses images seront supprimés définitivement."
+      "deleteMessage": "Son compte, ses données, ses images et ses fichiers seront supprimés définitivement."
     },
     "registration": {
       "title": "Inscription",
@@ -176,8 +130,8 @@
       "title": "Limites",
       "range": "Saisissez un nombre entier compris entre {min} et {max}.",
       "trash_retention_days": {
-        "label": "Supprimer les notes de la corbeille après (jours)",
-        "hint": "Compté à partir du moment où une note est placée dans la corbeille. Avec 0, les notes sont conservées jusqu’à ce que la corbeille soit vidée manuellement."
+        "label": "Supprimer de la corbeille après (jours)",
+        "hint": "Compté à partir du moment où un élément est placé dans la corbeille. Avec 0, les éléments, jeux de données et pages sont conservés jusqu’à ce que la corbeille soit vidée manuellement."
       },
       "max_image_mb": {
         "label": "Taille maximale des images (Mo)",
@@ -187,9 +141,9 @@
         "label": "Déconnecter après une période d’inactivité (jours)",
         "hint": "Durée pendant laquelle les personnes restent connectées sans ouvrir l’application. Chaque visite remet le compteur à zéro."
       },
-      "shortenTitle": "Supprimer les anciennes notes de la corbeille ?",
+      "shortenTitle": "Supprimer les anciens éléments de la corbeille ?",
       "shortenConfirm": "Enregistrer et supprimer",
-      "shortenMessage": "Les notes présentes dans la corbeille depuis plus de {days} jour seront supprimées définitivement d’ici une heure. | Les notes présentes dans la corbeille depuis plus de {days} jours seront supprimées définitivement d’ici une heure."
+      "shortenMessage": "Tout ce qui est dans la corbeille depuis plus de {days} jour sera supprimé définitivement d’ici une heure. | Tout ce qui est dans la corbeille depuis plus de {days} jours sera supprimé définitivement d’ici une heure."
     },
     "status": {
       "title": "Instance",
@@ -243,7 +197,7 @@
     "totp_enabled": "La validation en deux étapes est déjà activée.",
     "no_password": "Pour les comptes qui utilisent l’authentification unique, la validation en deux étapes est gérée par celle-ci.",
     "insufficient_scope": "Ce jeton permet uniquement la lecture.",
-    "storage_full": "Votre espace de stockage est plein. Supprimez des notes ou des images pour libérer de l’espace.",
+    "storage_full": "Votre espace de stockage est plein. Supprimez des éléments, des images ou des fichiers pour libérer de l’espace.",
     "captcha_failed": "Effectuez la vérification captcha.",
     "captcha_unavailable": "Impossible de joindre le service captcha. Réessayez.",
     "captcha_secret_invalid": "Le fournisseur de captcha n’accepte pas cette clé secrète.",
@@ -258,7 +212,7 @@
     "error": "Erreur de synchronisation",
     "unauthorized": "Déconnecté",
     "unsent": "{count} modification non envoyée | {count} modifications non envoyées",
-    "signInAgain": "Votre session a expiré. Vos notes restent sur cet appareil ; reconnectez-vous pour les synchroniser.",
+    "signInAgain": "Votre session a expiré. Vos données restent sur cet appareil ; reconnectez-vous pour les synchroniser.",
     "rejected": "Le serveur a refusé {count} modification. | Le serveur a refusé {count} modifications.",
     "unsentLabel": "Modifications non envoyées",
     "rejectedLabel": "Refusées par le serveur",
@@ -266,9 +220,9 @@
     "never": "Jamais",
     "now": "Synchroniser",
     "pullFailed": {
-      "offline": "Vous êtes hors connexion. Vos notes seront synchronisées une fois la connexion rétablie.",
+      "offline": "Vous êtes hors connexion. Vos modifications seront synchronisées une fois la connexion rétablie.",
       "error": "La synchronisation a échoué. Une nouvelle tentative aura lieu automatiquement.",
-      "unauthorized": "Votre session a expiré. Reconnectez-vous pour synchroniser vos notes."
+      "unauthorized": "Votre session a expiré. Reconnectez-vous pour synchroniser vos modifications."
     },
     "about": {
       "idle": "Connexion au serveur.",
@@ -276,7 +230,7 @@
       "synced": "Tout le contenu de cet appareil est sur le serveur.",
       "offline": "Les modifications sont enregistrées sur cet appareil et seront synchronisées une fois la connexion rétablie.",
       "error": "La dernière synchronisation a échoué. Une nouvelle tentative aura lieu automatiquement.",
-      "unauthorized": "Vos notes restent sur cet appareil. Reconnectez-vous pour les synchroniser."
+      "unauthorized": "Vos données restent sur cet appareil. Reconnectez-vous pour les synchroniser."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Cet appareil a {count} modification qui n’a pas atteint le serveur. Elle sera perdue. | Cet appareil a {count} modifications qui n’ont pas atteint le serveur. Elles seront perdues.",
     "discard": "Abandonner et continuer"
   },
-  "note": {
-    "title": "Titre",
-    "body": "Créer une note…",
-    "untitled": "Note sans titre",
-    "emptyCard": "Note vide",
-    "editor": "Modifier la note",
-    "color": "Couleur d’arrière-plan",
-    "pin": "Épingler la note",
-    "unpin": "Désépingler la note",
-    "archive": "Archiver",
-    "unarchive": "Désarchiver",
-    "more": "Plus",
-    "delete": "Supprimer la note",
-    "copy": "Créer une copie",
-    "restore": "Restaurer",
-    "deleteForever": "Supprimer définitivement",
-    "deleteForeverTitle": "Supprimer cette note définitivement ?",
-    "deleteForeverMessage": "Elle sera supprimée de tous vos appareils. Cette action est irréversible.",
-    "archived": "Note archivée",
-    "unarchived": "Note désarchivée",
-    "trashed": "Note placée dans la corbeille",
-    "discarded": "Note vide supprimée",
-    "restored": "Note restaurée",
-    "copied": "Copie créée",
-    "edited": "Modifiée : {time}",
-    "conflictCopy": "Copie en conflit",
-    "openOriginal": "Ouvrir l’original",
-    "dismissConflict": "Ignorer",
-    "showCheckboxes": "Afficher les cases à cocher",
-    "hideCheckboxes": "Masquer les cases à cocher"
-  },
-  "checklist": {
-    "item": "Élément de liste",
-    "add": "Élément de liste",
-    "remove": "Supprimer l’élément",
-    "checked": "{count} élément coché | {count} éléments cochés"
-  },
-  "colors": {
-    "default": "Par défaut",
-    "coral": "Corail",
-    "peach": "Pêche",
-    "sand": "Sable",
-    "mint": "Menthe",
-    "sage": "Sauge",
-    "fog": "Brume",
-    "storm": "Orage",
-    "dusk": "Crépuscule",
-    "blossom": "Fleur",
-    "clay": "Argile",
-    "chalk": "Craie"
-  },
-  "format": {
-    "title": "Mise en forme",
-    "h1": "Titre 1",
-    "h2": "Titre 2",
-    "normal": "Texte normal",
-    "bold": "Gras",
-    "italic": "Italique",
-    "underline": "Souligné",
-    "clear": "Effacer la mise en forme"
-  },
-  "composer": {
-    "placeholder": "Créer une note…",
-    "new": "Nouvelle note",
-    "newList": "Nouvelle liste"
-  },
-  "notes": {
-    "pinned": "Épinglées",
-    "others": "Autres",
-    "active": "Notes",
-    "archived": "Archives"
-  },
-  "empty": {
-    "notes": "Les notes que vous ajoutez s’affichent ici",
-    "archive": "Vos notes archivées s’affichent ici",
-    "trash": "Aucune note dans la corbeille",
-    "label": "Aucune note avec ce libellé pour le moment",
-    "search": "Aucune note correspondante",
-    "searchPrompt": "Rechercher dans vos notes"
-  },
-  "trash": {
-    "notice": "Les notes de la corbeille sont supprimées au bout de {days} jour. | Les notes de la corbeille sont supprimées au bout de {days} jours.",
-    "empty": "Vider la corbeille",
-    "emptyTitle": "Vider la corbeille ?",
-    "emptyMessage": "Toutes les notes de la corbeille seront supprimées définitivement, sur tous vos appareils."
-  },
   "nav": {
     "label": "Navigation principale",
-    "notes": "Notes",
     "archive": "Archives",
-    "trash": "Corbeille"
+    "trash": "Corbeille",
+    "today": "Aujourd’hui",
+    "upcoming": "À venir",
+    "starred": "Favoris",
+    "pages": "Pages",
+    "datasets": "Jeux de données"
   },
   "topbar": {
     "menu": "Menu principal",
-    "settings": "Options d’affichage",
-    "gridView": "Vue grille",
-    "listView": "Vue liste"
-  },
-  "labels": {
-    "edit": "Modifier les libellés",
-    "new": "Créer un libellé",
-    "add": "Ajouter un libellé",
-    "pickerTitle": "Libeller la note",
-    "filter": "Saisissez le nom du libellé",
-    "create": "Créer « {name} »",
-    "exists": "Un libellé portant ce nom existe déjà.",
-    "deleted": "Libellé supprimé",
-    "delete": "Supprimer le libellé {name}",
-    "rename": "Renommer le libellé {name}",
-    "remove": "Retirer le libellé {name}",
-    "removed": "Libellé retiré de la note"
+    "settings": "Options d’affichage"
   },
   "pwa": {
     "updateReady": "Mise à jour disponible",
     "reload": "Actualiser",
-    "installHint": "Ajoutez cette application à votre écran d’accueil : ouvrez le menu Partager de Safari (sous ⋯ sur les iPhone récents), puis choisissez « Sur l’écran d’accueil » (sous « Afficher plus » s’il n’apparaît pas). Sinon, Safari risque de supprimer vos notes de cet appareil après une semaine sans utilisation.",
+    "installHint": "Ajoutez cette application à votre écran d’accueil : ouvrez le menu Partager de Safari (sous ⋯ sur les iPhone récents), puis choisissez « Sur l’écran d’accueil » (sous « Afficher plus » s’il n’apparaît pas). Sinon, Safari risque de supprimer vos données de cet appareil après une semaine sans utilisation.",
     "installFirst": "Ajoutez d’abord l’application à votre écran d’accueil pour ne vous connecter qu’une seule fois : ouvrez le menu Partager de Safari (sous ⋯ sur les iPhone récents), puis choisissez « Sur l’écran d’accueil » (sous « Afficher plus » s’il n’apparaît pas).",
     "dismiss": "J’ai compris"
-  },
-  "selection": {
-    "select": "Sélectionner la note",
-    "count": "Sélection : {count}",
-    "clear": "Annuler la sélection",
-    "labels": "Modifier les libellés",
-    "archived": "{count} note archivée | {count} notes archivées",
-    "unarchived": "{count} note désarchivée | {count} notes désarchivées",
-    "trashed": "{count} note placée dans la corbeille | {count} notes placées dans la corbeille",
-    "restored": "{count} note restaurée | {count} notes restaurées",
-    "deleteForeverTitle": "Supprimer {count} note définitivement ? | Supprimer {count} notes définitivement ?"
   },
   "settings": {
     "downloadOnDemand": "Télécharger les images à la demande",
@@ -421,16 +266,13 @@
       "title": "Profil",
       "language": "Langue",
       "languageSystem": "Identique à l’appareil",
-      "view": "Disposition des notes",
-      "grid": "Grille",
-      "list": "Liste",
       "timeFormat": "Format de l’heure",
       "hours24": "24 heures",
       "hours12": "12 heures"
     },
     "storage": {
       "title": "Stockage",
-      "intro": "Le texte de vos notes et vos images, y compris les notes de la corbeille."
+      "intro": "Le texte de vos jeux de données et de vos pages, vos images et vos fichiers, corbeille comprise."
     },
     "device": {
       "title": "Cet appareil",
@@ -438,7 +280,7 @@
       "textSize": "Taille du texte",
       "textSizeHint": "Sur iPhone ou iPad, le texte suit aussi la taille du texte du système.",
       "onDemandHint": "Les images restent sur le serveur jusqu’à ce que vous les touchiez. Économise des données et de l’espace sur l’appareil.",
-      "usage": "{size} sur cet appareil : l’application elle-même ainsi que les notes et images qui y sont téléchargées",
+      "usage": "{size} sur cet appareil : l’application elle-même ainsi que les données, images et fichiers qui y sont téléchargés",
       "textSizes": {
         "s": "Petite",
         "m": "Par défaut",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Supprimer le compte",
-      "intro": "Supprime votre compte ainsi que toutes vos notes, tous vos libellés et toutes vos images, sur le serveur et sur cet appareil. Cette action est irréversible.",
+      "intro": "Supprime votre compte ainsi que tous vos jeux de données, pages, images et fichiers, sur le serveur et sur cet appareil. Cette action est irréversible.",
       "email": "Votre adresse e-mail",
       "submit": "Supprimer le compte",
       "confirmTitle": "Supprimer votre compte ?",
-      "confirmMessage": "Toutes vos notes, tous vos libellés et toutes vos images seront supprimés définitivement.",
+      "confirmMessage": "Tous vos jeux de données, pages, images et fichiers seront supprimés définitivement.",
       "lastAdmin": "Il n’y a pas d’autre administrateur que vous. Nommez d’abord quelqu’un d’autre administrateur."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "Jetons d’API",
-      "intro": "Les jetons permettent à des scripts de lire ou de modifier vos notes via l’API REST. Ils n’ont accès ni à votre compte, ni aux paramètres de sécurité, ni à l’administration.",
+      "intro": "Les jetons permettent à des scripts de lire ou de modifier vos jeux de données et leurs éléments via l’API REST. Ils n’ont accès ni à votre compte, ni aux paramètres de sécurité, ni à l’administration.",
       "docs": "Lire la documentation de l’API.",
       "name": "Nom",
       "scope": "Accès",
@@ -519,21 +361,10 @@
       "title": "Sécurité"
     }
   },
-  "images": {
-    "add": "Ajouter une image",
-    "newNote": "Nouvelle note avec image",
-    "remove": "Supprimer l’image",
-    "download": "Télécharger l’image",
-    "viewer": "Image",
-    "previous": "Image précédente",
-    "next": "Image suivante",
-    "unsupported": "Seules les images JPEG, PNG, WebP et GIF peuvent être ajoutées.",
-    "unreadable": "Impossible de lire cette image.",
-    "too_large": "Les images ne doivent pas dépasser {mb} Mo."
-  },
   "search": {
     "placeholder": "Rechercher",
-    "close": "Fermer la recherche"
+    "close": "Fermer la recherche",
+    "title": "Recherche"
   },
   "oidc": {
     "signIn": "Se connecter avec {provider}",
@@ -543,13 +374,16 @@
     "title": "Stockage",
     "used": "{used} utilisés sur {limit}",
     "usedUnlimited": "{used} utilisés",
-    "full": "Votre espace de stockage est plein. Supprimez des notes ou des images pour libérer de l’espace.",
-    "fullNotice": "Votre espace de stockage est plein : vous pouvez modifier et supprimer des notes, mais pas en créer ni ajouter d’images tant que vous n’aurez pas libéré de l’espace.",
+    "full": "Votre espace de stockage est plein. Supprimez des éléments, des images ou des fichiers pour libérer de l’espace.",
+    "fullNotice": "Votre espace de stockage est plein : vous pouvez modifier et supprimer, mais pas ajouter d’éléments, d’images ou de fichiers tant que vous n’aurez pas libéré de l’espace.",
     "details": "Détails"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Impossible de charger le captcha.",
     "retry": "Réessayer"
+  },
+  "empty": {
+    "soon": "Cette partie de l’application est encore en cours de développement."
   }
 }

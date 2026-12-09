@@ -1,22 +1,32 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { LayoutGrid, Menu, Rows3 } from '@lucide/vue'
+import { computed, nextTick, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { Menu, Search } from '@lucide/vue'
 import AppLogo from '@/components/AppLogo.vue'
 import branding from '@branding'
-import { useSessionStore } from '@/stores/session'
+import { screens } from '@/screens'
 import { iconButton } from '@/components/ui/menu'
 import SyncStatus from '@/components/SyncStatus.vue'
 import AccountMenu from './AccountMenu.vue'
 import SearchField from './SearchField.vue'
 import SettingsMenu from './SettingsMenu.vue'
 
-defineProps<{ compact: boolean; drawerOpen: boolean }>()
+/** Phones get the screen's title and a search button in place of the name and the search field. */
+const props = defineProps<{ compact: boolean; phone: boolean; drawerOpen: boolean }>()
 const emit = defineEmits<{ menu: [] }>()
+const route = useRoute()
+const router = useRouter()
 const search = ref<{ focus: () => void } | null>(null)
+const searching = computed(() => !props.phone || route.name === 'search')
+const title = computed(() => screens[String(route.name)]?.title)
 
-defineExpose({ focusSearch: () => search.value?.focus() })
+async function focusSearch(): Promise<void> {
+  if (!searching.value) await router.push({ name: 'search' })
+  await nextTick()
+  search.value?.focus()
+}
 
-const session = useSessionStore()
+defineExpose({ focusSearch })
 </script>
 
 <template>
@@ -33,39 +43,33 @@ const session = useSessionStore()
     >
       <Menu :size="20" />
     </button>
-    <RouterLink
-      v-if="!compact"
-      to="/"
-      class="ms-1 flex w-[200px] shrink-0 items-center gap-2.5 pe-4"
-    >
+    <RouterLink v-if="!phone" to="/" class="ms-1 flex w-[200px] shrink-0 items-center gap-2.5 pe-4">
       <AppLogo />
       <span class="text-[calc(var(--type)*1.0625)] font-semibold tracking-[-0.02em]">{{
         branding.name
       }}</span>
     </RouterLink>
-    <SearchField ref="search" class="mx-1 sm:mx-4" />
-    <div class="hidden flex-1 lg:block" />
-    <SyncStatus />
-    <template v-if="!compact">
+    <SearchField v-if="searching" ref="search" class="mx-1 sm:mx-4" />
+    <template v-else>
+      <span
+        class="min-w-0 flex-1 truncate ps-1.5 text-[calc(var(--type)*1.125)] font-semibold tracking-[-0.02em]"
+        data-testid="screen-title"
+        >{{ title ? $t(title) : '' }}</span
+      >
       <button
         type="button"
         :class="iconButton"
-        :aria-label="
-          $t(session.user?.default_view === 'list' ? 'topbar.gridView' : 'topbar.listView')
-        "
-        :title="$t(session.user?.default_view === 'list' ? 'topbar.gridView' : 'topbar.listView')"
-        data-testid="view-toggle"
-        @click="
-          session.updateProfile({
-            default_view: session.user?.default_view === 'list' ? 'grid' : 'list',
-          })
-        "
+        :aria-label="$t('search.placeholder')"
+        :title="$t('search.placeholder')"
+        data-testid="search-button"
+        @click="focusSearch"
       >
-        <LayoutGrid v-if="session.user?.default_view === 'list'" :size="18" />
-        <Rows3 v-else :size="18" />
+        <Search :size="20" />
       </button>
-      <SettingsMenu />
     </template>
-    <div class="ms-1.5"><AccountMenu :compact="compact" /></div>
+    <div class="hidden flex-1 lg:block" />
+    <SyncStatus />
+    <SettingsMenu v-if="!phone" />
+    <div class="ms-1.5"><AccountMenu :compact="phone" /></div>
   </header>
 </template>

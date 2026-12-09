@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Zapiski, ki delujejo brez povezave in se sinhronizirajo med vašimi napravami.",
     "version": "Različica {version}",
-    "loading": "Povezovanje s strežnikom …",
-    "error": "Strežnika ni bilo mogoče doseči.",
-    "showcase": "Prikaz oblikovanja",
-    "signedInAs": "Prijavljeni ste kot {name} ({email}).",
     "signOut": "Odjava"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Sistemska",
     "light": "Svetla",
     "dark": "Temna"
-  },
-  "showcase": {
-    "title": "Prikaz oblikovanja",
-    "intro": "Osnovni kontrolniki in oblikovalski žetoni. Ta stran je namenjena pregledu oblikovanja in bo odstranjena.",
-    "typography": "Tipografija",
-    "headingSample": "Nakupi za vikend",
-    "bodySample": "Besedilo je v pisavi Geist velikosti 14 px. Oznake so velike 13 px in v zadržani barvi, metapodatki pa 12 px v enakomerno široki pisavi.",
-    "metaSample": "Urejeno 14:32",
-    "buttons": "Gumbi",
-    "primary": "Shrani spremembe",
-    "secondary": "Prekliči",
-    "ghost": "Več možnosti",
-    "danger": "Trajno izbriši",
-    "disabled": "Onemogočeno",
-    "loading": "Pošiljanje",
-    "iconButton": "Arhiviraj",
-    "pin": "Pripni",
-    "colour": "Barva",
-    "inputs": "Vnosna polja",
-    "email": "E-pošta",
-    "emailPlaceholder": "ime{'@'}example.com",
-    "password": "Geslo",
-    "passwordError": "Uporabite vsaj 10 znakov.",
-    "displayName": "Prikazno ime",
-    "disabledInput": "Ni mogoče urejati",
-    "message": "Sporočilo",
-    "messagePlaceholder": "Napišite kaj …",
-    "checkboxes": "Potrditvena polja",
-    "checkboxMilk": "Mleko",
-    "checkboxBread": "Kruh",
-    "checkboxDisabled": "Onemogočeno",
-    "notices": "Obvestila",
-    "noticeNeutral": "Zapiski v košu se izbrišejo po 7 dneh.",
-    "noticeInfo": "Na voljo je posodobitev.",
-    "noticeWarning": "3 spremembe še niso bile poslane.",
-    "noticeError": "Geslo ni pravilno.",
-    "noticeSuccess": "Geslo je spremenjeno.",
-    "tokens": "Žetoni",
-    "palette": "Barve zapiskov",
-    "noteTitle": "Naslov zapiska",
-    "noteBody": "Besedilo v barvi črnila na barvi zapiska."
   },
   "notFound": "Ta stran ne obstaja.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Znova aktiviraj",
       "delete": "Izbriši račun",
       "deleteTitle": "Želite izbrisati račun {name}?",
-      "deleteMessage": "Uporabnikov račun, zapiski in slike bodo trajno izbrisani."
+      "deleteMessage": "Njihov račun, podatki, slike in datoteke bodo trajno izbrisani."
     },
     "registration": {
       "title": "Registracija",
@@ -176,8 +130,8 @@
       "title": "Omejitve",
       "range": "Vnesite celo število od {min} do {max}.",
       "trash_retention_days": {
-        "label": "Izbriši zapiske iz koša po (dneh)",
-        "hint": "Šteje se od trenutka, ko je zapisek premaknjen v koš. Pri 0 zapiski ostanejo, dokler koša ne izpraznite ročno."
+        "label": "Izbriši iz koša po (dneh)",
+        "hint": "Šteje se od premika v koš. Pri 0 se elementi, zbirke podatkov in strani ohranijo, dokler koša ne izpraznite ročno."
       },
       "max_image_mb": {
         "label": "Največja velikost slike (MB)",
@@ -187,9 +141,9 @@
         "label": "Odjavi uporabnike po nedejavnosti (dni)",
         "hint": "Kako dolgo uporabniki ostanejo prijavljeni, ne da bi odprli aplikacijo. Vsak obisk šteje znova."
       },
-      "shortenTitle": "Želite izbrisati starejše zapiske v košu?",
+      "shortenTitle": "Izbrišem starejše stvari iz koša?",
       "shortenConfirm": "Shrani in izbriši",
-      "shortenMessage": "Zapiski, ki so v košu dlje kot {days} dan, bodo v naslednji uri trajno izbrisani. | Zapiski, ki so v košu dlje kot {days} dneva, bodo v naslednji uri trajno izbrisani. | Zapiski, ki so v košu dlje kot {days} dni, bodo v naslednji uri trajno izbrisani. | Zapiski, ki so v košu dlje kot {days} dni, bodo v naslednji uri trajno izbrisani."
+      "shortenMessage": "Vse, kar je v košu dlje kot {days} dan, bo v naslednji uri trajno izbrisano. | Vse, kar je v košu dlje kot {days} dneva, bo v naslednji uri trajno izbrisano. | Vse, kar je v košu dlje kot {days} dni, bo v naslednji uri trajno izbrisano. | Vse, kar je v košu dlje kot {days} dni, bo v naslednji uri trajno izbrisano."
     },
     "status": {
       "title": "Instanca",
@@ -243,7 +197,7 @@
     "totp_enabled": "Preverjanje v dveh korakih je že vklopljeno.",
     "no_password": "Računi z enotno prijavo dobijo preverjanje v dveh korakih od ponudnika enotne prijave.",
     "insufficient_scope": "Ta žeton ima samo pravico branja.",
-    "storage_full": "Vaša shramba je polna. Izbrišite zapiske ali slike, da sprostite prostor.",
+    "storage_full": "Vaša shramba je polna. Izbrišite elemente, slike ali datoteke, da sprostite prostor.",
     "captcha_failed": "Opravite preverjanje captcha.",
     "captcha_unavailable": "Storitve captcha ni bilo mogoče doseči. Poskusite znova.",
     "captcha_secret_invalid": "Ponudnik captche ne sprejme tega skrivnega ključa.",
@@ -258,7 +212,7 @@
     "error": "Napaka pri sinhronizaciji",
     "unauthorized": "Odjavljeno",
     "unsent": "{count} neposlana sprememba | {count} neposlani spremembi | {count} neposlane spremembe | {count} neposlanih sprememb",
-    "signInAgain": "Vaša seja je potekla. Zapiski ostanejo v tej napravi; znova se prijavite, da jih sinhronizirate.",
+    "signInAgain": "Vaša seja je potekla. Podatki ostanejo v tej napravi; znova se prijavite, da jih sinhronizirate.",
     "rejected": "Strežnik je zavrnil {count} spremembo. | Strežnik je zavrnil {count} spremembi. | Strežnik je zavrnil {count} spremembe. | Strežnik je zavrnil {count} sprememb.",
     "unsentLabel": "Neposlane spremembe",
     "rejectedLabel": "Zavrnil strežnik",
@@ -266,9 +220,9 @@
     "never": "Nikoli",
     "now": "Sinhroniziraj zdaj",
     "pullFailed": {
-      "offline": "Nimate povezave. Zapiski se bodo sinhronizirali, ko boste spet povezani.",
+      "offline": "Nimate povezave. Spremembe se bodo sinhronizirale, ko boste spet povezani.",
       "error": "Sinhronizacija ni uspela. Samodejno se bo poskusila znova.",
-      "unauthorized": "Vaša seja je potekla. Znova se prijavite, da sinhronizirate zapiske."
+      "unauthorized": "Vaša seja je potekla. Za sinhronizacijo sprememb se znova prijavite."
     },
     "about": {
       "idle": "Povezovanje s strežnikom.",
@@ -276,7 +230,7 @@
       "synced": "Vse iz te naprave je na strežniku.",
       "offline": "Spremembe se shranijo v tej napravi in sinhronizirajo, ko boste spet povezani.",
       "error": "Zadnja sinhronizacija ni uspela. Samodejno se bo poskusila znova.",
-      "unauthorized": "Zapiski ostanejo v tej napravi. Znova se prijavite, da jih sinhronizirate."
+      "unauthorized": "Podatki ostanejo v tej napravi. Znova se prijavite, da jih sinhronizirate."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "V tej napravi je {count} sprememba, ki še ni prišla do strežnika. Izgubljena bo. | V tej napravi sta {count} spremembi, ki še nista prišli do strežnika. Izgubljeni bosta. | V tej napravi so {count} spremembe, ki še niso prišle do strežnika. Izgubljene bodo. | V tej napravi je {count} sprememb, ki še niso prišle do strežnika. Izgubljene bodo.",
     "discard": "Zavrzi in nadaljuj"
   },
-  "note": {
-    "title": "Naslov",
-    "body": "Napišite zapisek …",
-    "untitled": "Zapisek brez naslova",
-    "emptyCard": "Prazen zapisek",
-    "editor": "Urejanje zapiska",
-    "color": "Barva ozadja",
-    "pin": "Pripni zapisek",
-    "unpin": "Odpni zapisek",
-    "archive": "Arhiviraj",
-    "unarchive": "Odstrani iz arhiva",
-    "more": "Več",
-    "delete": "Izbriši zapisek",
-    "copy": "Ustvari kopijo",
-    "restore": "Obnovi",
-    "deleteForever": "Trajno izbriši",
-    "deleteForeverTitle": "Želite trajno izbrisati ta zapisek?",
-    "deleteForeverMessage": "Odstranjen bo iz vseh vaših naprav. Tega ni mogoče razveljaviti.",
-    "archived": "Zapisek je arhiviran",
-    "unarchived": "Zapisek je odstranjen iz arhiva",
-    "trashed": "Zapisek je premaknjen v koš",
-    "discarded": "Prazen zapisek je zavržen",
-    "restored": "Zapisek je obnovljen",
-    "copied": "Kopija je ustvarjena",
-    "edited": "Urejeno {time}",
-    "conflictCopy": "Konfliktna kopija",
-    "openOriginal": "Odpri izvirnik",
-    "dismissConflict": "Opusti",
-    "showCheckboxes": "Pokaži potrditvena polja",
-    "hideCheckboxes": "Skrij potrditvena polja"
-  },
-  "checklist": {
-    "item": "Element seznama",
-    "add": "Element seznama",
-    "remove": "Odstrani element",
-    "checked": "{count} označen element | {count} označena elementa | {count} označeni elementi | {count} označenih elementov"
-  },
-  "colors": {
-    "default": "Privzeto",
-    "coral": "Korala",
-    "peach": "Breskev",
-    "sand": "Pesek",
-    "mint": "Meta",
-    "sage": "Žajbelj",
-    "fog": "Megla",
-    "storm": "Nevihta",
-    "dusk": "Somrak",
-    "blossom": "Cvet",
-    "clay": "Glina",
-    "chalk": "Kreda"
-  },
-  "format": {
-    "title": "Oblikovanje",
-    "h1": "Naslov 1",
-    "h2": "Naslov 2",
-    "normal": "Navadno besedilo",
-    "bold": "Krepko",
-    "italic": "Ležeče",
-    "underline": "Podčrtano",
-    "clear": "Počisti oblikovanje"
-  },
-  "composer": {
-    "placeholder": "Napišite zapisek …",
-    "new": "Nov zapisek",
-    "newList": "Nov seznam"
-  },
-  "notes": {
-    "pinned": "Pripeto",
-    "others": "Drugo",
-    "active": "Zapiski",
-    "archived": "Arhiv"
-  },
-  "empty": {
-    "notes": "Zapiski, ki jih dodate, bodo prikazani tukaj",
-    "archive": "Arhivirani zapiski bodo prikazani tukaj",
-    "trash": "V košu ni zapiskov",
-    "label": "S to oznako še ni zapiskov",
-    "search": "Ni ustreznih zapiskov",
-    "searchPrompt": "Iščite po zapiskih"
-  },
-  "trash": {
-    "notice": "Zapiski v košu se izbrišejo po {days} dnevu. | Zapiski v košu se izbrišejo po {days} dneh. | Zapiski v košu se izbrišejo po {days} dneh. | Zapiski v košu se izbrišejo po {days} dneh.",
-    "empty": "Izprazni koš",
-    "emptyTitle": "Želite izprazniti koš?",
-    "emptyMessage": "Vsi zapiski v košu bodo trajno izbrisani v vseh vaših napravah."
-  },
   "nav": {
     "label": "Glavna navigacija",
-    "notes": "Zapiski",
     "archive": "Arhiv",
-    "trash": "Koš"
+    "trash": "Koš",
+    "today": "Danes",
+    "upcoming": "Prihajajoče",
+    "starred": "Z zvezdico",
+    "pages": "Strani",
+    "datasets": "Zbirke podatkov"
   },
   "topbar": {
     "menu": "Glavni meni",
-    "settings": "Možnosti prikaza",
-    "gridView": "Mrežni pogled",
-    "listView": "Pogled seznama"
-  },
-  "labels": {
-    "edit": "Uredi oznake",
-    "new": "Ustvari novo oznako",
-    "add": "Dodaj oznako",
-    "pickerTitle": "Označi zapisek",
-    "filter": "Vnesite ime oznake",
-    "create": "Ustvari „{name}“",
-    "exists": "Oznaka s tem imenom že obstaja.",
-    "deleted": "Oznaka je izbrisana",
-    "delete": "Izbriši oznako {name}",
-    "rename": "Preimenuj oznako {name}",
-    "remove": "Odstrani oznako {name}",
-    "removed": "Oznaka je odstranjena z zapiska"
+    "settings": "Možnosti prikaza"
   },
   "pwa": {
     "updateReady": "Na voljo je posodobitev",
     "reload": "Znova naloži",
-    "installHint": "Dodajte to aplikacijo na začetni zaslon: v Safariju odprite meni Deli (na novejših iPhonih je pod ⋯) in izberite „Dodaj na začetni zaslon“ (pod „Prikaži več“, če ga ni na seznamu). Sicer lahko Safari po tednu dni neuporabe odstrani vaše zapiske iz te naprave.",
+    "installHint": "Dodajte to aplikacijo na začetni zaslon: v Safariju odprite meni Deli (na novejših iPhonih je pod ⋯) in izberite „Dodaj na začetni zaslon“ (pod „Prikaži več“, če ga ni na seznamu). Sicer lahko Safari po tednu dni neuporabe odstrani vaše podatke iz te naprave.",
     "installFirst": "Najprej dodajte aplikacijo na začetni zaslon, da se boste prijavili samo enkrat: v Safariju odprite meni Deli (na novejših iPhonih je pod ⋯) in izberite „Dodaj na začetni zaslon“ (pod „Prikaži več“, če ga ni na seznamu).",
     "dismiss": "Razumem"
-  },
-  "selection": {
-    "select": "Izberi zapisek",
-    "count": "Izbrano: {count}",
-    "clear": "Počisti izbor",
-    "labels": "Spremeni oznake",
-    "archived": "{count} zapisek je arhiviran | {count} zapiska sta arhivirana | {count} zapiski so arhivirani | {count} zapiskov je arhiviranih",
-    "unarchived": "{count} zapisek je odstranjen iz arhiva | {count} zapiska sta odstranjena iz arhiva | {count} zapiski so odstranjeni iz arhiva | {count} zapiskov je odstranjenih iz arhiva",
-    "trashed": "{count} zapisek je premaknjen v koš | {count} zapiska sta premaknjena v koš | {count} zapiski so premaknjeni v koš | {count} zapiskov je premaknjenih v koš",
-    "restored": "{count} zapisek je obnovljen | {count} zapiska sta obnovljena | {count} zapiski so obnovljeni | {count} zapiskov je obnovljenih",
-    "deleteForeverTitle": "Želite trajno izbrisati {count} zapisek? | Želite trajno izbrisati {count} zapiska? | Želite trajno izbrisati {count} zapiske? | Želite trajno izbrisati {count} zapiskov?"
   },
   "settings": {
     "downloadOnDemand": "Prenašaj slike na zahtevo",
@@ -421,16 +266,13 @@
       "title": "Profil",
       "language": "Jezik",
       "languageSystem": "Kot v napravi",
-      "view": "Postavitev zapiskov",
-      "grid": "Mreža",
-      "list": "Seznam",
       "timeFormat": "Oblika časa",
       "hours24": "24-urna",
       "hours12": "12-urna"
     },
     "storage": {
       "title": "Shramba",
-      "intro": "Besedilo vaših zapiskov in vaše slike, vključno z zapiski v košu."
+      "intro": "Besedilo vaših zbirk podatkov in strani, vaše slike in datoteke, vključno s košem."
     },
     "device": {
       "title": "Ta naprava",
@@ -438,7 +280,7 @@
       "textSize": "Velikost besedila",
       "textSizeHint": "Na iPhonu ali iPadu besedilo sledi tudi velikosti besedila, nastavljeni v sistemu.",
       "onDemandHint": "Slike ostanejo na strežniku, dokler jih ne tapnete. Tako v napravi prihranite prenos podatkov in prostor.",
-      "usage": "{size} v tej napravi: aplikacija sama ter zapiski in slike, preneseni vanjo",
+      "usage": "{size} v tej napravi: aplikacija sama ter podatki, slike in datoteke, preneseni vanjo",
       "textSizes": {
         "s": "Majhna",
         "m": "Privzeta",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Izbris računa",
-      "intro": "Izbriše vaš račun z vsemi zapiski, oznakami in slikami na strežniku in v tej napravi. Tega ni mogoče razveljaviti.",
+      "intro": "Izbriše vaš račun z vsemi zbirkami podatkov, stranmi, slikami in datotekami, na strežniku in v tej napravi. Tega ni mogoče razveljaviti.",
       "email": "Vaš e-poštni naslov",
       "submit": "Izbriši račun",
       "confirmTitle": "Želite izbrisati svoj račun?",
-      "confirmMessage": "Vsi vaši zapiski, oznake in slike bodo trajno izbrisani.",
+      "confirmMessage": "Vse vaše zbirke podatkov, strani, slike in datoteke bodo trajno izbrisane.",
       "lastAdmin": "Ste edini skrbnik. Najprej dodelite skrbniške pravice še komu drugemu."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "Žetoni API",
-      "intro": "Žetoni omogočajo skriptom, da prek vmesnika REST API berejo ali spreminjajo vaše zapiske. Do vašega računa, varnostnih nastavitev in skrbništva nimajo dostopa.",
+      "intro": "Žetoni omogočajo skriptom, da prek vmesnika REST API berejo ali spreminjajo vaše zbirke podatkov in elemente. Do vašega računa, varnostnih nastavitev in skrbništva nimajo dostopa.",
       "docs": "Preberite dokumentacijo za API.",
       "name": "Ime",
       "scope": "Dostop",
@@ -519,21 +361,10 @@
       "title": "Varnost"
     }
   },
-  "images": {
-    "add": "Dodaj sliko",
-    "newNote": "Nov zapisek s sliko",
-    "remove": "Odstrani sliko",
-    "download": "Prenesi sliko",
-    "viewer": "Slika",
-    "previous": "Prejšnja slika",
-    "next": "Naslednja slika",
-    "unsupported": "Dodati je mogoče samo slike JPEG, PNG, WebP in GIF.",
-    "unreadable": "Te slike ni bilo mogoče prebrati.",
-    "too_large": "Slike so lahko velike največ {mb} MB."
-  },
   "search": {
     "placeholder": "Iskanje",
-    "close": "Zapri iskanje"
+    "close": "Zapri iskanje",
+    "title": "Iskanje"
   },
   "oidc": {
     "signIn": "Prijava s ponudnikom {provider}",
@@ -543,13 +374,16 @@
     "title": "Shramba",
     "used": "Porabljeno: {used} od {limit}",
     "usedUnlimited": "Porabljeno: {used}",
-    "full": "Vaša shramba je polna. Izbrišite zapiske ali slike, da sprostite prostor.",
-    "fullNotice": "Vaša shramba je polna: zapiske lahko urejate in brišete, ne morete pa ustvarjati novih zapiskov ali dodajati slik, dokler ne sprostite prostora.",
+    "full": "Vaša shramba je polna. Izbrišite elemente, slike ali datoteke, da sprostite prostor.",
+    "fullNotice": "Vaša shramba je polna: urejate in brišete lahko, dodajanje elementov, slik ali datotek pa ni mogoče, dokler ne sprostite prostora.",
     "details": "Podrobnosti"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Captche ni bilo mogoče naložiti.",
     "retry": "Poskusi znova"
+  },
+  "empty": {
+    "soon": "Ta del aplikacije je še v izdelavi."
   }
 }

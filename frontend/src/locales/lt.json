@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Užrašai, kurie veikia neprisijungus prie interneto ir sinchronizuojami visuose jūsų įrenginiuose.",
     "version": "Versija {version}",
-    "loading": "Jungiamasi prie serverio…",
-    "error": "Nepavyko pasiekti serverio.",
-    "showcase": "Dizaino demonstracija",
-    "signedInAs": "Prisijungėte kaip {name} ({email}).",
     "signOut": "Atsijungti"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Pagal sistemą",
     "light": "Šviesi",
     "dark": "Tamsi"
-  },
-  "showcase": {
-    "title": "Dizaino demonstracija",
-    "intro": "Pagrindiniai valdikliai ir dizaino kintamieji. Šis puslapis skirtas dizaino peržiūrai ir bus pašalintas.",
-    "typography": "Tipografija",
-    "headingSample": "Pirkiniai savaitgaliui",
-    "bodySample": "Pagrindinis tekstas – 14 px Geist. Etiketės – 13 px blankesne spalva, o metaduomenys – 12 px lygiapločiu šriftu.",
-    "metaSample": "Redaguota 14:32",
-    "buttons": "Mygtukai",
-    "primary": "Išsaugoti pakeitimus",
-    "secondary": "Atšaukti",
-    "ghost": "Daugiau parinkčių",
-    "danger": "Ištrinti visam laikui",
-    "disabled": "Išjungta",
-    "loading": "Siunčiama",
-    "iconButton": "Archyvuoti",
-    "pin": "Prisegti",
-    "colour": "Spalva",
-    "inputs": "Įvesties laukai",
-    "email": "El. paštas",
-    "emailPlaceholder": "vardas{'@'}example.com",
-    "password": "Slaptažodis",
-    "passwordError": "Naudokite bent 10 simbolių.",
-    "displayName": "Rodomas vardas",
-    "disabledInput": "Neredaguojama",
-    "message": "Žinutė",
-    "messagePlaceholder": "Parašykite ką nors…",
-    "checkboxes": "Žymimieji langeliai",
-    "checkboxMilk": "Pienas",
-    "checkboxBread": "Duona",
-    "checkboxDisabled": "Išjungta",
-    "notices": "Pranešimai",
-    "noticeNeutral": "Šiukšliadėžėje esantys užrašai ištrinami po 7 dienų.",
-    "noticeInfo": "Yra naujinys.",
-    "noticeWarning": "3 pakeitimai dar neišsiųsti.",
-    "noticeError": "Slaptažodis neteisingas.",
-    "noticeSuccess": "Slaptažodis pakeistas.",
-    "tokens": "Dizaino kintamieji",
-    "palette": "Užrašų spalvos",
-    "noteTitle": "Užrašo pavadinimas",
-    "noteBody": "Rašalo spalvos tekstas ant užrašo spalvos."
   },
   "notFound": "Šis puslapis neegzistuoja.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Vėl aktyvuoti",
       "delete": "Ištrinti paskyrą",
       "deleteTitle": "Ištrinti naudotoją {name}?",
-      "deleteMessage": "Naudotojo paskyra, užrašai ir vaizdai bus ištrinti visam laikui."
+      "deleteMessage": "Naudotojo paskyra, duomenys, vaizdai ir failai bus ištrinti visam laikui."
     },
     "registration": {
       "title": "Registracija",
@@ -176,8 +130,8 @@
       "title": "Apribojimai",
       "range": "Įveskite sveikąjį skaičių nuo {min} iki {max}.",
       "trash_retention_days": {
-        "label": "Ištrinti užrašus iš šiukšliadėžės po (dienų)",
-        "hint": "Skaičiuojama nuo tada, kai užrašas perkeliamas į šiukšliadėžę. Nurodžius 0, užrašai lieka, kol šiukšliadėžė išvaloma rankiniu būdu."
+        "label": "Ištrinti iš šiukšliadėžės po (dienų)",
+        "hint": "Skaičiuojama nuo tada, kai kažkas perkeliama į šiukšliadėžę. Nurodžius 0, įrašai, duomenų rinkiniai ir puslapiai lieka, kol šiukšliadėžė išvaloma rankiniu būdu."
       },
       "max_image_mb": {
         "label": "Didžiausias vaizdo dydis (MB)",
@@ -187,9 +141,9 @@
         "label": "Atjungti po neaktyvumo (dienų)",
         "hint": "Kiek laiko žmonės lieka prisijungę neatidarę programos. Kiekvienas apsilankymas laiką skaičiuoja iš naujo."
       },
-      "shortenTitle": "Ištrinti senesnius užrašus šiukšliadėžėje?",
+      "shortenTitle": "Ištrinti senesnius elementus šiukšliadėžėje?",
       "shortenConfirm": "Išsaugoti ir ištrinti",
-      "shortenMessage": "Užrašai, šiukšliadėžėje esantys ilgiau nei {days} dieną, per valandą bus ištrinti visam laikui. | Užrašai, šiukšliadėžėje esantys ilgiau nei {days} dienas, per valandą bus ištrinti visam laikui. | Užrašai, šiukšliadėžėje esantys ilgiau nei {days} dienų, per valandą bus ištrinti visam laikui."
+      "shortenMessage": "Viskas, kas šiukšliadėžėje yra ilgiau nei {days} dieną, per valandą bus ištrinta visam laikui. | Viskas, kas šiukšliadėžėje yra ilgiau nei {days} dienas, per valandą bus ištrinta visam laikui. | Viskas, kas šiukšliadėžėje yra ilgiau nei {days} dienų, per valandą bus ištrinta visam laikui."
     },
     "status": {
       "title": "Serveris",
@@ -243,7 +197,7 @@
     "totp_enabled": "Patvirtinimas dviem veiksmais jau įjungtas.",
     "no_password": "Paskyroms, kurios naudoja SSO, patvirtinimą dviem veiksmais užtikrina SSO teikėjas.",
     "insufficient_scope": "Šis prieigos raktas leidžia tik skaityti.",
-    "storage_full": "Jūsų saugykla pilna. Ištrinkite užrašų ar vaizdų, kad atlaisvintumėte vietos.",
+    "storage_full": "Jūsų saugykla pilna. Ištrinkite įrašų, vaizdų ar failų, kad atlaisvintumėte vietos.",
     "captcha_failed": "Atlikite captcha patikrą.",
     "captcha_unavailable": "Nepavyko pasiekti captcha paslaugos. Bandykite dar kartą.",
     "captcha_secret_invalid": "Captcha teikėjas nepriima šio slaptojo rakto.",
@@ -258,7 +212,7 @@
     "error": "Sinchronizavimo klaida",
     "unauthorized": "Atsijungta",
     "unsent": "{count} neišsiųstas pakeitimas | {count} neišsiųsti pakeitimai | {count} neišsiųstų pakeitimų",
-    "signInAgain": "Jūsų seansas baigėsi. Užrašai lieka šiame įrenginyje; prisijunkite iš naujo, kad juos sinchronizuotumėte.",
+    "signInAgain": "Jūsų seansas baigėsi. Duomenys lieka šiame įrenginyje; prisijunkite iš naujo, kad juos sinchronizuotumėte.",
     "rejected": "Serveris atmetė {count} pakeitimą. | Serveris atmetė {count} pakeitimus. | Serveris atmetė {count} pakeitimų.",
     "unsentLabel": "Neišsiųsti pakeitimai",
     "rejectedLabel": "Serverio atmesti",
@@ -266,9 +220,9 @@
     "never": "Niekada",
     "now": "Sinchronizuoti dabar",
     "pullFailed": {
-      "offline": "Esate neprisijungę prie interneto. Užrašai bus sinchronizuoti, kai vėl prisijungsite.",
+      "offline": "Esate neprisijungę prie interneto. Pakeitimai bus sinchronizuoti, kai vėl prisijungsite.",
       "error": "Sinchronizuoti nepavyko. Bus automatiškai bandoma dar kartą.",
-      "unauthorized": "Jūsų seansas baigėsi. Prisijunkite iš naujo, kad sinchronizuotumėte užrašus."
+      "unauthorized": "Jūsų seansas baigėsi. Prisijunkite iš naujo, kad sinchronizuotumėte pakeitimus."
     },
     "about": {
       "idle": "Jungiamasi prie serverio.",
@@ -276,7 +230,7 @@
       "synced": "Viskas, kas yra šiame įrenginyje, yra ir serveryje.",
       "offline": "Pakeitimai išsaugomi šiame įrenginyje ir bus sinchronizuoti, kai vėl prisijungsite prie interneto.",
       "error": "Paskutinis sinchronizavimas nepavyko. Bus automatiškai bandoma dar kartą.",
-      "unauthorized": "Užrašai lieka šiame įrenginyje. Prisijunkite iš naujo, kad juos sinchronizuotumėte."
+      "unauthorized": "Duomenys lieka šiame įrenginyje. Prisijunkite iš naujo, kad juos sinchronizuotumėte."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Šiame įrenginyje yra {count} pakeitimas, kuris nepasiekė serverio. Jis bus prarastas. | Šiame įrenginyje yra {count} pakeitimai, kurie nepasiekė serverio. Jie bus prarasti. | Šiame įrenginyje yra {count} pakeitimų, kurie nepasiekė serverio. Jie bus prarasti.",
     "discard": "Atmesti ir tęsti"
   },
-  "note": {
-    "title": "Pavadinimas",
-    "body": "Kurti užrašą…",
-    "untitled": "Užrašas be pavadinimo",
-    "emptyCard": "Tuščias užrašas",
-    "editor": "Redaguoti užrašą",
-    "color": "Fono spalva",
-    "pin": "Prisegti užrašą",
-    "unpin": "Atsegti užrašą",
-    "archive": "Archyvuoti",
-    "unarchive": "Išarchyvuoti",
-    "more": "Daugiau",
-    "delete": "Ištrinti užrašą",
-    "copy": "Sukurti kopiją",
-    "restore": "Atkurti",
-    "deleteForever": "Ištrinti visam laikui",
-    "deleteForeverTitle": "Ištrinti šį užrašą visam laikui?",
-    "deleteForeverMessage": "Jis bus pašalintas iš visų jūsų įrenginių. Šio veiksmo anuliuoti negalima.",
-    "archived": "Užrašas suarchyvuotas",
-    "unarchived": "Užrašas išarchyvuotas",
-    "trashed": "Užrašas perkeltas į šiukšliadėžę",
-    "discarded": "Tuščias užrašas atmestas",
-    "restored": "Užrašas atkurtas",
-    "copied": "Kopija sukurta",
-    "edited": "Redaguota {time}",
-    "conflictCopy": "Konflikto kopija",
-    "openOriginal": "Atidaryti originalą",
-    "dismissConflict": "Uždaryti",
-    "showCheckboxes": "Rodyti žymimuosius langelius",
-    "hideCheckboxes": "Slėpti žymimuosius langelius"
-  },
-  "checklist": {
-    "item": "Sąrašo elementas",
-    "add": "Sąrašo elementas",
-    "remove": "Pašalinti elementą",
-    "checked": "{count} pažymėtas elementas | {count} pažymėti elementai | {count} pažymėtų elementų"
-  },
-  "colors": {
-    "default": "Numatytoji",
-    "coral": "Koralas",
-    "peach": "Persikas",
-    "sand": "Smėlis",
-    "mint": "Mėta",
-    "sage": "Šalavijas",
-    "fog": "Rūkas",
-    "storm": "Audra",
-    "dusk": "Sutemos",
-    "blossom": "Žiedas",
-    "clay": "Molis",
-    "chalk": "Kreida"
-  },
-  "format": {
-    "title": "Formatavimas",
-    "h1": "1 antraštė",
-    "h2": "2 antraštė",
-    "normal": "Įprastas tekstas",
-    "bold": "Pusjuodis",
-    "italic": "Kursyvas",
-    "underline": "Pabraukimas",
-    "clear": "Išvalyti formatavimą"
-  },
-  "composer": {
-    "placeholder": "Kurti užrašą…",
-    "new": "Naujas užrašas",
-    "newList": "Naujas sąrašas"
-  },
-  "notes": {
-    "pinned": "Prisegti",
-    "others": "Kiti",
-    "active": "Užrašai",
-    "archived": "Archyvas"
-  },
-  "empty": {
-    "notes": "Čia bus rodomi jūsų pridėti užrašai",
-    "archive": "Čia bus rodomi archyvuoti užrašai",
-    "trash": "Šiukšliadėžėje užrašų nėra",
-    "label": "Su šia etikete užrašų dar nėra",
-    "search": "Atitinkančių užrašų nėra",
-    "searchPrompt": "Ieškokite užrašuose"
-  },
-  "trash": {
-    "notice": "Šiukšliadėžėje esantys užrašai ištrinami po {days} dienos. | Šiukšliadėžėje esantys užrašai ištrinami po {days} dienų. | Šiukšliadėžėje esantys užrašai ištrinami po {days} dienų.",
-    "empty": "Išvalyti šiukšliadėžę",
-    "emptyTitle": "Išvalyti šiukšliadėžę?",
-    "emptyMessage": "Visi šiukšliadėžėje esantys užrašai bus ištrinti visam laikui visuose jūsų įrenginiuose."
-  },
   "nav": {
     "label": "Pagrindinė navigacija",
-    "notes": "Užrašai",
     "archive": "Archyvas",
-    "trash": "Šiukšliadėžė"
+    "trash": "Šiukšliadėžė",
+    "today": "Šiandien",
+    "upcoming": "Artėjantys",
+    "starred": "Pažymėti žvaigždute",
+    "pages": "Puslapiai",
+    "datasets": "Duomenų rinkiniai"
   },
   "topbar": {
     "menu": "Pagrindinis meniu",
-    "settings": "Rodinio parinktys",
-    "gridView": "Tinklelio rodinys",
-    "listView": "Sąrašo rodinys"
-  },
-  "labels": {
-    "edit": "Redaguoti etiketes",
-    "new": "Kurti naują etiketę",
-    "add": "Pridėti etiketę",
-    "pickerTitle": "Užrašo etiketės",
-    "filter": "Įveskite etiketės pavadinimą",
-    "create": "Kurti „{name}“",
-    "exists": "Etiketė tokiu pavadinimu jau yra.",
-    "deleted": "Etiketė ištrinta",
-    "delete": "Ištrinti etiketę {name}",
-    "rename": "Pervadinti etiketę {name}",
-    "remove": "Pašalinti etiketę {name}",
-    "removed": "Etiketė pašalinta iš užrašo"
+    "settings": "Rodinio parinktys"
   },
   "pwa": {
     "updateReady": "Yra naujinys",
     "reload": "Įkelti iš naujo",
-    "installHint": "Pridėkite šią programą prie pagrindinio ekrano: „Safari“ atidarykite meniu „Bendrinti“ (naujesniuose „iPhone“ jis yra po ⋯) ir pasirinkite „Pridėti prie pagrindinio ekrano“ (po „Rodyti daugiau“, jei jo nematyti). Kitaip „Safari“ gali pašalinti jūsų užrašus iš šio įrenginio, jei programos nenaudosite savaitę.",
+    "installHint": "Pridėkite šią programą prie pagrindinio ekrano: „Safari“ atidarykite meniu „Bendrinti“ (naujesniuose „iPhone“ jis yra po ⋯) ir pasirinkite „Pridėti prie pagrindinio ekrano“ (po „Rodyti daugiau“, jei jo nematyti). Kitaip „Safari“ gali pašalinti jūsų duomenis iš šio įrenginio, jei programos nenaudosite savaitę.",
     "installFirst": "Pirmiausia pridėkite programą prie pagrindinio ekrano, kad prisijungtumėte tik kartą: „Safari“ atidarykite meniu „Bendrinti“ (naujesniuose „iPhone“ jis yra po ⋯) ir pasirinkite „Pridėti prie pagrindinio ekrano“ (po „Rodyti daugiau“, jei jo nematyti).",
     "dismiss": "Supratau"
-  },
-  "selection": {
-    "select": "Pasirinkti užrašą",
-    "count": "Pasirinkta: {count}",
-    "clear": "Išvalyti pasirinkimą",
-    "labels": "Keisti etiketes",
-    "archived": "{count} užrašas suarchyvuotas | {count} užrašai suarchyvuoti | {count} užrašų suarchyvuota",
-    "unarchived": "{count} užrašas išarchyvuotas | {count} užrašai išarchyvuoti | {count} užrašų išarchyvuota",
-    "trashed": "{count} užrašas perkeltas į šiukšliadėžę | {count} užrašai perkelti į šiukšliadėžę | {count} užrašų perkelta į šiukšliadėžę",
-    "restored": "{count} užrašas atkurtas | {count} užrašai atkurti | {count} užrašų atkurta",
-    "deleteForeverTitle": "Ištrinti {count} užrašą visam laikui? | Ištrinti {count} užrašus visam laikui? | Ištrinti {count} užrašų visam laikui?"
   },
   "settings": {
     "downloadOnDemand": "Atsisiųsti vaizdus tik prireikus",
@@ -421,16 +266,13 @@
       "title": "Profilis",
       "language": "Kalba",
       "languageSystem": "Kaip įrenginyje",
-      "view": "Užrašų išdėstymas",
-      "grid": "Tinklelis",
-      "list": "Sąrašas",
       "timeFormat": "Laiko formatas",
       "hours24": "24 valandų",
       "hours12": "12 valandų"
     },
     "storage": {
       "title": "Saugykla",
-      "intro": "Jūsų užrašų tekstas ir vaizdai, įskaitant užrašus šiukšliadėžėje."
+      "intro": "Jūsų duomenų rinkinių ir puslapių tekstas, vaizdai ir failai, įskaitant šiukšliadėžėje esančius."
     },
     "device": {
       "title": "Šis įrenginys",
@@ -438,7 +280,7 @@
       "textSize": "Teksto dydis",
       "textSizeHint": "„iPhone“ ar „iPad“ įrenginyje tekstas taip pat prisitaiko prie sistemos teksto dydžio.",
       "onDemandHint": "Vaizdai lieka serveryje, kol jų nepaliesite. Taupomi įrenginio duomenys ir vieta.",
-      "usage": "Šiame įrenginyje užimta {size}: pati programa ir į jį atsisiųsti užrašai bei vaizdai",
+      "usage": "Šiame įrenginyje užimta {size}: pati programa ir į jį atsisiųsti duomenys, vaizdai bei failai",
       "textSizes": {
         "s": "Mažas",
         "m": "Numatytasis",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Paskyros ištrynimas",
-      "intro": "Ištrina jūsų paskyrą su visais užrašais, etiketėmis ir vaizdais serveryje ir šiame įrenginyje. Šio veiksmo anuliuoti negalima.",
+      "intro": "Ištrina jūsų paskyrą su visais duomenų rinkiniais, puslapiais, vaizdais ir failais serveryje ir šiame įrenginyje. Šio veiksmo anuliuoti negalima.",
       "email": "Jūsų el. pašto adresas",
       "submit": "Ištrinti paskyrą",
       "confirmTitle": "Ištrinti jūsų paskyrą?",
-      "confirmMessage": "Visi jūsų užrašai, etiketės ir vaizdai bus ištrinti visam laikui.",
+      "confirmMessage": "Visi jūsų duomenų rinkiniai, puslapiai, vaizdai ir failai bus ištrinti visam laikui.",
       "lastAdmin": "Esate vienintelis administratorius. Pirmiausia paskirkite administratoriumi ką nors kitą."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "API prieigos raktai",
-      "intro": "Prieigos raktai leidžia scenarijams skaityti ar keisti jūsų užrašus per REST API. Jais negalima pasiekti jūsų paskyros, saugos nustatymų ar administravimo.",
+      "intro": "Prieigos raktai leidžia scenarijams skaityti ar keisti jūsų duomenų rinkinius ir įrašus per REST API. Jais negalima pasiekti jūsų paskyros, saugos nustatymų ar administravimo.",
       "docs": "Skaityti API dokumentaciją.",
       "name": "Pavadinimas",
       "scope": "Prieiga",
@@ -519,21 +361,10 @@
       "title": "Sauga"
     }
   },
-  "images": {
-    "add": "Pridėti vaizdą",
-    "newNote": "Naujas užrašas su vaizdu",
-    "remove": "Pašalinti vaizdą",
-    "download": "Atsisiųsti vaizdą",
-    "viewer": "Vaizdas",
-    "previous": "Ankstesnis vaizdas",
-    "next": "Kitas vaizdas",
-    "unsupported": "Galima pridėti tik JPEG, PNG, WebP ir GIF vaizdus.",
-    "unreadable": "Šio vaizdo nepavyko perskaityti.",
-    "too_large": "Vaizdas negali būti didesnis nei {mb} MB."
-  },
   "search": {
     "placeholder": "Ieškoti",
-    "close": "Uždaryti paiešką"
+    "close": "Uždaryti paiešką",
+    "title": "Paieška"
   },
   "oidc": {
     "signIn": "Prisijungti per {provider}",
@@ -543,13 +374,16 @@
     "title": "Saugykla",
     "used": "Naudojama {used} iš {limit}",
     "usedUnlimited": "Naudojama {used}",
-    "full": "Jūsų saugykla pilna. Ištrinkite užrašų ar vaizdų, kad atlaisvintumėte vietos.",
-    "fullNotice": "Jūsų saugykla pilna: galite redaguoti ir trinti užrašus, bet negalėsite kurti naujų užrašų ar pridėti vaizdų, kol neatlaisvinsite vietos.",
+    "full": "Jūsų saugykla pilna. Ištrinkite įrašų, vaizdų ar failų, kad atlaisvintumėte vietos.",
+    "fullNotice": "Jūsų saugykla pilna: galite redaguoti ir trinti, bet negalėsite pridėti įrašų, vaizdų ar failų, kol neatlaisvinsite vietos.",
     "details": "Išsami informacija"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Nepavyko įkelti captcha.",
     "retry": "Bandyti dar kartą"
+  },
+  "empty": {
+    "soon": "Ši programos dalis dar kuriama."
   }
 }

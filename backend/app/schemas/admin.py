@@ -51,7 +51,9 @@ class PendingInvite(BaseModel):
 class InstanceSettings(BaseModel):
     registration_enabled: bool
     default_storage_limit_bytes: int | None = Field(description="None when unlimited")
-    trash_retention_days: int = Field(description="0 when notes stay in the trash until deleted by hand")
+    trash_retention_days: int = Field(
+        description="0 when items, datasets and pages stay in the trash until deleted by hand"
+    )
     max_image_mb: int
     session_days: int
 

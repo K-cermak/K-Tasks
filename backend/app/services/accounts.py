@@ -100,7 +100,6 @@ def to_me(user: User) -> Me:
         is_admin=user.is_admin,
         locale=user.locale,
         theme=user.theme,  # pyright: ignore[reportArgumentType]
-        default_view=user.default_view,  # pyright: ignore[reportArgumentType]
         time_format=user.time_format,  # pyright: ignore[reportArgumentType]
         totp_enabled=user.totp_enabled,
         has_password=user.password_hash is not None,
@@ -115,8 +114,6 @@ def update_profile(db: Session, user: User, update: ProfileUpdate) -> User:
         user.locale = update.locale
     if update.theme is not None:
         user.theme = update.theme
-    if update.default_view is not None:
-        user.default_view = update.default_view
     if update.time_format is not None:
         user.time_format = update.time_format
     db.commit()
@@ -151,7 +148,7 @@ def delete_account(db: Session, user: User, *, password: str | None, email: str 
     elif (email or "").strip().lower() != user.email:
         raise InvalidInputError("wrong_email", "The e-mail address does not match this account")
     admin.ensure_admin_remains(db, user)
-    # Sessions, tokens and all note data go with the user through ON DELETE CASCADE; image files
+    # Sessions, tokens and all synced data go with the user through ON DELETE CASCADE; image files
     # nobody references any more go with the nightly clean-up.
     db.delete(user)
     db.commit()

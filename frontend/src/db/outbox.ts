@@ -1,9 +1,9 @@
-import type { Entity, NotesDatabase, OutboxEntry } from './schema'
+import type { Entity, AppDatabase, OutboxEntry } from './schema'
 
 /** Wakes the sync engine shortly after any local write. */
 export const localWrites = new EventTarget()
 
-function entriesFor(db: NotesDatabase, entity: Entity, entityId: string) {
+function entriesFor(db: AppDatabase, entity: Entity, entityId: string) {
   return db.outbox.where('[entity+entityId]').equals([entity, entityId])
 }
 
@@ -12,7 +12,7 @@ function entriesFor(db: NotesDatabase, entity: Entity, entityId: string) {
  * Must run inside a transaction that includes the outbox.
  */
 export async function enqueueUpsert(
-  db: NotesDatabase,
+  db: AppDatabase,
   entity: Entity,
   entityId: string,
   fields: Record<string, unknown>,
@@ -49,7 +49,7 @@ export async function enqueueUpsert(
  * Must run inside a transaction that includes the outbox.
  */
 export async function enqueuePurge(
-  db: NotesDatabase,
+  db: AppDatabase,
   entity: Entity,
   entityId: string,
   serverSeq: number,
@@ -75,7 +75,7 @@ export async function enqueuePurge(
 
 /** Drops ops for a row that no longer exists, such as a child of a purged note. */
 export async function dropPending(
-  db: NotesDatabase,
+  db: AppDatabase,
   entity: Entity,
   entityId: string,
 ): Promise<void> {
@@ -83,7 +83,7 @@ export async function dropPending(
 }
 
 export async function pendingFor(
-  db: NotesDatabase,
+  db: AppDatabase,
   entity: Entity,
   entityId: string,
 ): Promise<OutboxEntry[]> {

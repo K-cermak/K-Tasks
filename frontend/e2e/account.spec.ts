@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto'
 import { expect, test } from '@playwright/test'
-import { addNote, admin, newUser, signedIn } from './helpers'
+import { admin, newUser, signedIn } from './helpers'
 
 /** RFC 6238 TOTP for a base32 secret, as an authenticator app computes it. */
 function totp(secret: string, at = Date.now()): string {
@@ -52,9 +52,7 @@ test('two-step verification is set up in settings and asked for at sign-in', asy
   await context.close()
 })
 
-test('a read token lists notes and is refused when it writes or touches tokens', async ({
-  browser,
-}) => {
+test('a token is refused by account endpoints and can be revoked', async ({ browser }) => {
   const { page } = await signedIn(browser, await newUser(browser))
   await page.goto('/settings/tokens')
   const docs = page.getByTestId('api-docs')
@@ -68,11 +66,6 @@ test('a read token lists notes and is refused when it writes or touches tokens',
   // A bare client, as curl would be: no cookies, only the token.
   const request = await browser.newContext()
   const headers = { Authorization: `Bearer ${token}` }
-  const list = await request.request.get('/api/v1/notes', { headers })
-  expect(list.status()).toBe(200)
-  expect(((await list.json()) as { total: number }).total).toBe(0)
-  const write = await request.request.post('/api/v1/notes', { headers, data: { title: 'x' } })
-  expect(write.status()).toBe(403)
   const tokens = await request.request.get('/api/v1/me/tokens', { headers })
   expect(tokens.status()).toBe(403)
   await request.close()
@@ -109,8 +102,6 @@ test('an admin deactivates a user, who is then signed out', async ({ browser }) 
 test('a user deletes their own account', async ({ browser }) => {
   const user = await newUser(browser)
   const { page } = await signedIn(browser, user)
-  await addNote(page, 'Soon gone')
-  await expect(page.getByTestId('unsent')).toHaveCount(0)
   await page.goto('/settings/security')
   const section = page.getByTestId('delete-account')
   await section.getByRole('button', { name: 'Delete account' }).click()

@@ -3,11 +3,10 @@ import { liveQuery, type Subscription } from 'dexie'
 import { computed, ref } from 'vue'
 import { api, call, isFailure } from '@/api/client'
 import type { components } from '@/api/schema'
-import { deviceId, deviceSettings, getMeta, setMeta } from '@/db/meta'
+import { deviceId, getMeta, setMeta } from '@/db/meta'
 import { db } from '@/db/schema'
-import { BlobSync } from '@/sync/blobs'
 import { SyncEngine, type SyncState } from '@/sync/engine'
-import { apiTransport, blobApi } from '@/sync/transport'
+import { apiTransport } from '@/sync/transport'
 import { i18n } from '@/i18n'
 import { useSessionStore } from './session'
 import { useSnackbarStore } from './snackbar'
@@ -18,9 +17,9 @@ export const useSyncStore = defineStore('sync', () => {
   const state = ref<SyncState>('idle')
   const unsent = ref(0)
   const rejected = ref(0)
-  // Kept on the device, so an offline start can still tell when the notes last reached the server.
+  // Kept on the device, so an offline start can still tell when the data last reached the server.
   const lastSynced = ref<number | null>(null)
-  // The quota as of the last sync, kept for an offline start (SPEC 7, Storage quotas).
+  // The quota as of the last sync, kept for an offline start (SPEC 11, storage quotas).
   const storage = ref<StorageStatus | null>(null)
   const storageFull = computed(() => storage.value?.full ?? false)
   const snackbar = useSnackbarStore()
@@ -43,12 +42,6 @@ export const useSyncStore = defineStore('sync', () => {
     return false
   }
   let engine: SyncEngine | null = null
-  const blobs = new BlobSync(db, blobApi, {
-    onDemand: async () => (await deviceSettings(db)).downloadOnDemand,
-    onRefused: (count) => {
-      rejected.value += count
-    },
-  })
   let outboxCount: Subscription | null = null
 
   async function start(): Promise<void> {
@@ -57,7 +50,6 @@ export const useSyncStore = defineStore('sync', () => {
     engine = new SyncEngine({
       db,
       transport: apiTransport,
-      blobs,
       deviceId: await deviceId(db),
       onState: (value) => {
         state.value = value
@@ -104,11 +96,6 @@ export const useSyncStore = defineStore('sync', () => {
     return state.value
   }
 
-  /** Fetches one note's images now, for a device that downloads images on demand. */
-  async function downloadImages(noteId: string): Promise<void> {
-    await blobs.downloadNote(noteId)
-  }
-
   return {
     state,
     unsent,
@@ -122,6 +109,5 @@ export const useSyncStore = defineStore('sync', () => {
     resume,
     syncNow,
     syncAndWait,
-    downloadImages,
   }
 })

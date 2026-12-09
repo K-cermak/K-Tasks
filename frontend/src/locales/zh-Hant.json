@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "離線也能用，並在你所有裝置間同步的記事。",
     "version": "版本 {version}",
-    "loading": "正在連線至伺服器…",
-    "error": "無法連線至伺服器。",
-    "showcase": "設計展示",
-    "signedInAs": "已用 {name}（{email}）的身分登入。",
     "signOut": "登出"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "跟隨系統",
     "light": "淺色",
     "dark": "深色"
-  },
-  "showcase": {
-    "title": "設計展示",
-    "intro": "基本控制項與設計變數。這個頁面僅供設計審查使用，之後會移除。",
-    "typography": "字體排印",
-    "headingSample": "週末要買的東西",
-    "bodySample": "內文為 14 px 的 Geist。標籤為 13 px 的淡色文字，中繼資訊則為 12 px 等寬字型。",
-    "metaSample": "編輯時間：14:32",
-    "buttons": "按鈕",
-    "primary": "儲存變更",
-    "secondary": "取消",
-    "ghost": "更多選項",
-    "danger": "永久刪除",
-    "disabled": "已停用",
-    "loading": "傳送中",
-    "iconButton": "封存",
-    "pin": "固定",
-    "colour": "顏色",
-    "inputs": "輸入欄位",
-    "email": "電子郵件",
-    "emailPlaceholder": "you{'@'}example.com",
-    "password": "密碼",
-    "passwordError": "請至少使用 10 個字元。",
-    "displayName": "顯示名稱",
-    "disabledInput": "無法編輯",
-    "message": "訊息",
-    "messagePlaceholder": "寫點什麼…",
-    "checkboxes": "核取方塊",
-    "checkboxMilk": "牛奶",
-    "checkboxBread": "麵包",
-    "checkboxDisabled": "已停用",
-    "notices": "通知",
-    "noticeNeutral": "垃圾桶中的記事會在 7 天後刪除。",
-    "noticeInfo": "有可用的更新。",
-    "noticeWarning": "有 3 項變更尚未傳送。",
-    "noticeError": "密碼不正確。",
-    "noticeSuccess": "密碼已變更。",
-    "tokens": "設計變數",
-    "palette": "記事顏色",
-    "noteTitle": "記事標題",
-    "noteBody": "記事底色上的墨色文字。"
   },
   "notFound": "這個頁面不存在。",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "重新啟用",
       "delete": "刪除帳戶",
       "deleteTitle": "要刪除 {name} 嗎？",
-      "deleteMessage": "對方的帳戶、記事和圖片將遭到永久刪除。"
+      "deleteMessage": "其帳戶、資料、圖片和檔案將遭到永久刪除。"
     },
     "registration": {
       "title": "註冊",
@@ -176,8 +130,8 @@
       "title": "限制",
       "range": "請輸入 {min} 到 {max} 之間的整數。",
       "trash_retention_days": {
-        "label": "垃圾桶中的記事保留天數",
-        "hint": "從記事移至垃圾桶時起算。設為 0 會保留記事，直到手動清空垃圾桶為止。"
+        "label": "在垃圾桶中保留天數",
+        "hint": "從移入垃圾桶時開始計算。設為 0 時，項目、資料集和頁面會一直保留，直到手動清空垃圾桶。"
       },
       "max_image_mb": {
         "label": "圖片大小上限（MB）",
@@ -187,9 +141,9 @@
         "label": "閒置幾天後自動登出",
         "hint": "使用者未開啟應用程式時可保持登入的時間。每次造訪都會重新計算。"
       },
-      "shortenTitle": "要刪除垃圾桶中較舊的記事嗎？",
+      "shortenTitle": "要刪除垃圾桶中較早的內容嗎？",
       "shortenConfirm": "儲存並刪除",
-      "shortenMessage": "在垃圾桶中超過 {days} 天的記事，將在一小時內遭到永久刪除。"
+      "shortenMessage": "在垃圾桶中超過 {days} 天的所有內容，將在一小時內遭到永久刪除。"
     },
     "status": {
       "title": "執行個體",
@@ -243,7 +197,7 @@
     "totp_enabled": "兩步驟驗證已開啟。",
     "no_password": "使用單一登入的帳戶由單一登入服務提供兩步驟驗證。",
     "insufficient_scope": "這個權杖只能讀取。",
-    "storage_full": "你的儲存空間已滿。請刪除記事或圖片以釋出空間。",
+    "storage_full": "你的儲存空間已滿。請刪除項目、圖片或檔案以釋出空間。",
     "captcha_failed": "請完成人機驗證。",
     "captcha_unavailable": "無法連線至人機驗證服務，請再試一次。",
     "captcha_secret_invalid": "人機驗證服務不接受這個密鑰。",
@@ -258,7 +212,7 @@
     "error": "同步錯誤",
     "unauthorized": "已登出",
     "unsent": "{count} 項變更未傳送",
-    "signInAgain": "登入狀態已過期。你的記事仍保留在這部裝置上；重新登入即可同步。",
+    "signInAgain": "登入狀態已過期。你的資料仍保留在這部裝置上；重新登入即可同步。",
     "rejected": "伺服器拒絕了 {count} 項變更。",
     "unsentLabel": "未傳送的變更",
     "rejectedLabel": "遭伺服器拒絕",
@@ -266,9 +220,9 @@
     "never": "從未",
     "now": "立即同步",
     "pullFailed": {
-      "offline": "你目前處於離線狀態。恢復連線後，記事就會同步。",
+      "offline": "你目前處於離線狀態。恢復連線後，變更就會同步。",
       "error": "同步失敗，系統會自動重試。",
-      "unauthorized": "登入狀態已過期。請重新登入以同步記事。"
+      "unauthorized": "登入狀態已過期。請重新登入以同步你的變更。"
     },
     "about": {
       "idle": "正在連線至伺服器。",
@@ -276,7 +230,7 @@
       "synced": "這部裝置上的所有內容都已上傳至伺服器。",
       "offline": "變更會儲存在這部裝置上，恢復連線後就會同步。",
       "error": "上次同步失敗，系統會自動重試。",
-      "unauthorized": "你的記事仍保留在這部裝置上。請重新登入以同步。"
+      "unauthorized": "你的資料仍保留在這部裝置上。重新登入即可同步。"
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "這部裝置上有 {count} 項變更尚未傳送至伺服器，這些變更將會遺失。",
     "discard": "捨棄並繼續"
   },
-  "note": {
-    "title": "標題",
-    "body": "新增記事…",
-    "untitled": "未命名的記事",
-    "emptyCard": "空白記事",
-    "editor": "編輯記事",
-    "color": "背景顏色",
-    "pin": "固定記事",
-    "unpin": "取消固定記事",
-    "archive": "封存",
-    "unarchive": "取消封存",
-    "more": "更多",
-    "delete": "刪除記事",
-    "copy": "建立副本",
-    "restore": "還原",
-    "deleteForever": "永久刪除",
-    "deleteForeverTitle": "要永久刪除這則記事嗎？",
-    "deleteForeverMessage": "記事將從你的所有裝置中移除，且無法復原。",
-    "archived": "記事已封存",
-    "unarchived": "記事已取消封存",
-    "trashed": "記事已移至垃圾桶",
-    "discarded": "已捨棄空白記事",
-    "restored": "記事已還原",
-    "copied": "已建立副本",
-    "edited": "編輯時間：{time}",
-    "conflictCopy": "衝突副本",
-    "openOriginal": "開啟原始記事",
-    "dismissConflict": "關閉",
-    "showCheckboxes": "顯示核取方塊",
-    "hideCheckboxes": "隱藏核取方塊"
-  },
-  "checklist": {
-    "item": "清單項目",
-    "add": "清單項目",
-    "remove": "移除項目",
-    "checked": "{count} 個已勾選的項目"
-  },
-  "colors": {
-    "default": "預設",
-    "coral": "珊瑚",
-    "peach": "蜜桃",
-    "sand": "細沙",
-    "mint": "薄荷",
-    "sage": "鼠尾草",
-    "fog": "薄霧",
-    "storm": "暴風",
-    "dusk": "暮色",
-    "blossom": "花瓣",
-    "clay": "陶土",
-    "chalk": "粉筆"
-  },
-  "format": {
-    "title": "格式",
-    "h1": "標題 1",
-    "h2": "標題 2",
-    "normal": "一般文字",
-    "bold": "粗體",
-    "italic": "斜體",
-    "underline": "底線",
-    "clear": "清除格式"
-  },
-  "composer": {
-    "placeholder": "新增記事…",
-    "new": "新增記事",
-    "newList": "新增清單"
-  },
-  "notes": {
-    "pinned": "已固定",
-    "others": "其他",
-    "active": "記事",
-    "archived": "封存"
-  },
-  "empty": {
-    "notes": "你新增的記事會顯示在這裡",
-    "archive": "你封存的記事會顯示在這裡",
-    "trash": "垃圾桶中沒有記事",
-    "label": "目前沒有加上這個標籤的記事",
-    "search": "找不到相符的記事",
-    "searchPrompt": "搜尋你的記事"
-  },
-  "trash": {
-    "notice": "垃圾桶中的記事會在 {days} 天後刪除。",
-    "empty": "清空垃圾桶",
-    "emptyTitle": "要清空垃圾桶嗎？",
-    "emptyMessage": "垃圾桶中的所有記事都會從你的所有裝置上永久刪除。"
-  },
   "nav": {
     "label": "主要",
-    "notes": "記事",
     "archive": "封存",
-    "trash": "垃圾桶"
+    "trash": "垃圾桶",
+    "today": "今天",
+    "upcoming": "即將到來",
+    "starred": "已加星號",
+    "pages": "頁面",
+    "datasets": "資料集"
   },
   "topbar": {
     "menu": "主選單",
-    "settings": "顯示選項",
-    "gridView": "格狀檢視",
-    "listView": "清單檢視"
-  },
-  "labels": {
-    "edit": "編輯標籤",
-    "new": "建立新標籤",
-    "add": "新增標籤",
-    "pickerTitle": "為記事加上標籤",
-    "filter": "輸入標籤名稱",
-    "create": "建立「{name}」",
-    "exists": "已有同名的標籤。",
-    "deleted": "標籤已刪除",
-    "delete": "刪除標籤「{name}」",
-    "rename": "重新命名標籤「{name}」",
-    "remove": "移除標籤「{name}」",
-    "removed": "已從記事中移除標籤"
+    "settings": "顯示選項"
   },
   "pwa": {
     "updateReady": "有可用的更新",
     "reload": "重新載入",
-    "installHint": "將這個應用程式加入主畫面：打開 Safari 的「分享」選單（在較新的 iPhone 上位於 ⋯ 中），再選擇「加入主畫面」（如果沒有列出，請在「顯示更多」中尋找）。否則，Safari 可能會在一週未使用後，從這部裝置移除你的記事。",
+    "installHint": "將這個應用程式加入主畫面：打開 Safari 的「分享」選單（在較新的 iPhone 上位於 ⋯ 中），再選擇「加入主畫面」（如果沒有列出，請在「顯示更多」中尋找）。否則，Safari 可能會在一週未使用後，從這部裝置移除你的資料。",
     "installFirst": "請先將這個應用程式加入主畫面，這樣只需登入一次：打開 Safari 的「分享」選單（在較新的 iPhone 上位於 ⋯ 中），再選擇「加入主畫面」（如果沒有列出，請在「顯示更多」中尋找）。",
     "dismiss": "我知道了"
-  },
-  "selection": {
-    "select": "選取記事",
-    "count": "已選取 {count} 則",
-    "clear": "清除選取",
-    "labels": "變更標籤",
-    "archived": "已封存 {count} 則記事",
-    "unarchived": "已取消封存 {count} 則記事",
-    "trashed": "已將 {count} 則記事移至垃圾桶",
-    "restored": "已還原 {count} 則記事",
-    "deleteForeverTitle": "要永久刪除 {count} 則記事嗎？"
   },
   "settings": {
     "downloadOnDemand": "需要時才下載圖片",
@@ -421,16 +266,13 @@
       "title": "個人資料",
       "language": "語言",
       "languageSystem": "與裝置相同",
-      "view": "記事版面配置",
-      "grid": "格狀",
-      "list": "清單",
       "timeFormat": "時間格式",
       "hours24": "24 小時制",
       "hours12": "12 小時制"
     },
     "storage": {
       "title": "儲存空間",
-      "intro": "你的記事文字和圖片，包括垃圾桶中的記事。"
+      "intro": "你的資料集和頁面中的文字、圖片和檔案，包括垃圾桶中的內容。"
     },
     "device": {
       "title": "這部裝置",
@@ -438,7 +280,7 @@
       "textSize": "文字大小",
       "textSizeHint": "在 iPhone 或 iPad 上，文字也會依照系統設定的文字大小顯示。",
       "onDemandHint": "圖片會保留在伺服器上，直到你點一下才下載。可節省裝置的數據用量和儲存空間。",
-      "usage": "這部裝置上使用了 {size}：包括應用程式本身，以及下載到裝置上的記事和圖片",
+      "usage": "這部裝置上使用了 {size}：包括應用程式本身，以及下載到裝置上的資料、圖片和檔案",
       "textSizes": {
         "s": "小",
         "m": "預設",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "刪除帳戶",
-      "intro": "刪除你的帳戶以及所有記事、標籤和圖片，包括伺服器和這部裝置上的資料。這項操作無法復原。",
+      "intro": "將刪除你的帳戶及其所有資料集、頁面、圖片和檔案，包括伺服器上和這部裝置上的內容。此操作無法復原。",
       "email": "你的電子郵件地址",
       "submit": "刪除帳戶",
       "confirmTitle": "要刪除你的帳戶嗎？",
-      "confirmMessage": "你的所有記事、標籤和圖片都將遭到永久刪除。",
+      "confirmMessage": "你的所有資料集、頁面、圖片和檔案都將遭到永久刪除。",
       "lastAdmin": "你是唯一的管理員。請先將其他人設為管理員。"
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "API 權杖",
-      "intro": "權杖可讓指令碼透過 REST API 讀取或變更你的記事，但無法存取你的帳戶、安全性設定或管理功能。",
+      "intro": "權杖可讓指令碼透過 REST API 讀取或變更你的資料集和項目，但無法存取你的帳戶、安全性設定或管理功能。",
       "docs": "閱讀 API 說明文件。",
       "name": "名稱",
       "scope": "存取權限",
@@ -519,21 +361,10 @@
       "title": "安全性"
     }
   },
-  "images": {
-    "add": "新增圖片",
-    "newNote": "新增含圖片的記事",
-    "remove": "移除圖片",
-    "download": "下載圖片",
-    "viewer": "圖片",
-    "previous": "上一張圖片",
-    "next": "下一張圖片",
-    "unsupported": "只能新增 JPEG、PNG、WebP 和 GIF 圖片。",
-    "unreadable": "無法讀取這張圖片。",
-    "too_large": "圖片大小不得超過 {mb} MB。"
-  },
   "search": {
     "placeholder": "搜尋",
-    "close": "關閉搜尋"
+    "close": "關閉搜尋",
+    "title": "搜尋"
   },
   "oidc": {
     "signIn": "使用 {provider} 登入",
@@ -543,13 +374,16 @@
     "title": "儲存空間",
     "used": "已使用 {used}（共 {limit}）",
     "usedUnlimited": "已使用 {used}",
-    "full": "你的儲存空間已滿。請刪除記事或圖片以釋出空間。",
-    "fullNotice": "你的儲存空間已滿：你仍可編輯和刪除記事，但在釋出空間前，無法建立記事或新增圖片。",
+    "full": "你的儲存空間已滿。請刪除項目、圖片或檔案以釋出空間。",
+    "fullNotice": "你的儲存空間已滿：你仍可編輯和刪除，但在釋出空間之前無法新增項目、圖片或檔案。",
     "details": "詳細資料"
   },
   "captcha": {
     "title": "人機驗證",
     "failed": "無法載入人機驗證。",
     "retry": "再試一次"
+  },
+  "empty": {
+    "soon": "應用程式的這個部分仍在開發中。"
   }
 }

@@ -19,11 +19,6 @@ const session = useSessionStore()
 const snackbar = useSnackbarStore()
 const name = ref(session.user?.display_name ?? '')
 
-const views = computed(() => [
-  { value: 'grid' as const, label: t('settings.profile.grid') },
-  { value: 'list' as const, label: t('settings.profile.list') },
-])
-
 const languages = [...locales]
   .sort((a, b) => a.english.localeCompare(b.english, 'en'))
   .map((locale) => ({ value: locale.code, label: localeLabel(locale) }))
@@ -84,15 +79,6 @@ async function saveName(): Promise<void> {
       <ThemeSwitch
         :model-value="session.user?.theme ?? 'system'"
         @update:model-value="(theme) => update({ theme })"
-      />
-    </div>
-    <div class="flex flex-col gap-2">
-      <span class="ui-label">{{ $t('settings.profile.view') }}</span>
-      <UiSegmented
-        :model-value="session.user?.default_view ?? 'grid'"
-        :options="views"
-        :label="$t('settings.profile.view')"
-        @update:model-value="(view) => update({ default_view: view })"
       />
     </div>
     <div class="flex flex-col gap-2">

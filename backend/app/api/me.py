@@ -37,7 +37,7 @@ def update_me(body: ProfileUpdate, auth: CurrentAuth, db: DbSession) -> Me:
 def delete_me(
     body: AccountDelete, auth: CurrentAuth, db: DbSession, settings: AppSettings, response: Response
 ) -> None:
-    """Deletes the account with all its notes and images. The last active admin cannot."""
+    """Deletes the account with all its data, images and files. The last active admin cannot."""
     accounts.delete_account(db, auth.user, password=body.password, email=body.email)
     clear_session_cookie(response, settings)
 

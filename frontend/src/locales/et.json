@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Märkmed, mis töötavad ka võrguühenduseta ja sünkroonitakse kõigis sinu seadmetes.",
     "version": "Versioon {version}",
-    "loading": "Serveriga ühendamine…",
-    "error": "Serveriga ei saadud ühendust.",
-    "showcase": "Disaininäidis",
-    "signedInAs": "Sisse logitud kui {name} ({email}).",
     "signOut": "Logi välja"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Süsteem",
     "light": "Hele",
     "dark": "Tume"
-  },
-  "showcase": {
-    "title": "Disaininäidis",
-    "intro": "Põhilised juhtelemendid ja disainitokenid. See leht on mõeldud disaini ülevaatamiseks ja eemaldatakse hiljem.",
-    "typography": "Tüpograafia",
-    "headingSample": "Nädalavahetuse sisseostud",
-    "bodySample": "Põhitekst on 14 px Geist. Sildid on 13 px summutatud värvis ja metaandmed 12 px püsisammkirjas.",
-    "metaSample": "Muudetud 14:32",
-    "buttons": "Nupud",
-    "primary": "Salvesta muudatused",
-    "secondary": "Tühista",
-    "ghost": "Rohkem valikuid",
-    "danger": "Kustuta jäädavalt",
-    "disabled": "Keelatud",
-    "loading": "Saatmine",
-    "iconButton": "Arhiveeri",
-    "pin": "Kinnita",
-    "colour": "Värv",
-    "inputs": "Sisestusväljad",
-    "email": "E-post",
-    "emailPlaceholder": "nimi{'@'}example.com",
-    "password": "Parool",
-    "passwordError": "Kasuta vähemalt 10 märki.",
-    "displayName": "Kuvatav nimi",
-    "disabledInput": "Pole muudetav",
-    "message": "Sõnum",
-    "messagePlaceholder": "Kirjuta midagi…",
-    "checkboxes": "Märkeruudud",
-    "checkboxMilk": "Piim",
-    "checkboxBread": "Leib",
-    "checkboxDisabled": "Keelatud",
-    "notices": "Teated",
-    "noticeNeutral": "Prügikastis olevad märkmed kustutatakse 7 päeva pärast.",
-    "noticeInfo": "Saadaval on värskendus.",
-    "noticeWarning": "3 muudatust on veel saatmata.",
-    "noticeError": "Parool on vale.",
-    "noticeSuccess": "Parool on muudetud.",
-    "tokens": "Disainitokenid",
-    "palette": "Märkmete värvid",
-    "noteTitle": "Märkme pealkiri",
-    "noteBody": "Tindivärvi tekst märkme taustal."
   },
   "notFound": "Seda lehte pole olemas.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Aktiveeri uuesti",
       "delete": "Kustuta konto",
       "deleteTitle": "Kas kustutada kasutaja {name}?",
-      "deleteMessage": "Tema konto, märkmed ja pildid kustutatakse jäädavalt."
+      "deleteMessage": "Tema konto, andmed, pildid ja failid kustutatakse jäädavalt."
     },
     "registration": {
       "title": "Registreerimine",
@@ -176,8 +130,8 @@
       "title": "Piirangud",
       "range": "Sisesta täisarv vahemikus {min}–{max}.",
       "trash_retention_days": {
-        "label": "Kustuta märkmed prügikastist (päeva pärast)",
-        "hint": "Arvestatakse alates märkme prügikasti teisaldamisest. 0 korral jäävad märkmed alles, kuni prügikast käsitsi tühjendatakse."
+        "label": "Kustuta prügikastist (päeva pärast)",
+        "hint": "Arvestatakse hetkest, mil midagi prügikasti tõstetakse. Väärtus 0 säilitab kirjed, andmekogumid ja lehed, kuni prügikast käsitsi tühjendatakse."
       },
       "max_image_mb": {
         "label": "Pildi maksimaalne suurus (MB)",
@@ -187,9 +141,9 @@
         "label": "Logi mitteaktiivsed kasutajad välja (päeva pärast)",
         "hint": "Kui kaua jäävad kasutajad sisselogituks, kui nad rakendust ei ava. Iga külastus alustab arvestust uuesti."
       },
-      "shortenTitle": "Kas kustutada prügikastist vanemad märkmed?",
+      "shortenTitle": "Kas kustutada prügikastist vanemad asjad?",
       "shortenConfirm": "Salvesta ja kustuta",
-      "shortenMessage": "Märkmed, mis on olnud prügikastis üle {days} päeva, kustutatakse tunni jooksul jäädavalt. | Märkmed, mis on olnud prügikastis üle {days} päeva, kustutatakse tunni jooksul jäädavalt."
+      "shortenMessage": "Kõik, mis on olnud prügikastis üle {days} päeva, kustutatakse tunni jooksul jäädavalt. | Kõik, mis on olnud prügikastis üle {days} päeva, kustutatakse tunni jooksul jäädavalt."
     },
     "status": {
       "title": "Eksemplar",
@@ -243,7 +197,7 @@
     "totp_enabled": "Kaheastmeline kinnitamine on juba sisse lülitatud.",
     "no_password": "Ühekordset sisselogimist kasutavad kontod saavad kaheastmelise kinnitamise sealt.",
     "insufficient_scope": "Selle tõendiga saab ainult lugeda.",
-    "storage_full": "Sinu salvestusruum on täis. Ruumi vabastamiseks kustuta märkmeid või pilte.",
+    "storage_full": "Sinu salvestusruum on täis. Ruumi vabastamiseks kustuta kirjeid, pilte või faile.",
     "captcha_failed": "Läbi captcha kontroll.",
     "captcha_unavailable": "Captcha-teenusega ei saadud ühendust. Proovi uuesti.",
     "captcha_secret_invalid": "Captcha pakkuja ei aktsepteeri seda salajast võtit.",
@@ -258,7 +212,7 @@
     "error": "Sünkroonimisviga",
     "unauthorized": "Välja logitud",
     "unsent": "{count} saatmata muudatus | {count} saatmata muudatust",
-    "signInAgain": "Sinu seanss on lõppenud. Märkmed jäävad sellesse seadmesse; nende sünkroonimiseks logi uuesti sisse.",
+    "signInAgain": "Sinu seanss on lõppenud. Andmed jäävad sellesse seadmesse; nende sünkroonimiseks logi uuesti sisse.",
     "rejected": "Server lükkas tagasi {count} muudatuse. | Server lükkas tagasi {count} muudatust.",
     "unsentLabel": "Saatmata muudatused",
     "rejectedLabel": "Server lükkas tagasi",
@@ -266,9 +220,9 @@
     "never": "Mitte kunagi",
     "now": "Sünkrooni kohe",
     "pullFailed": {
-      "offline": "Sa oled võrguühenduseta. Märkmed sünkroonitakse, kui oled taas võrgus.",
+      "offline": "Sa oled võrguühenduseta. Muudatused sünkroonitakse, kui oled taas võrgus.",
       "error": "Sünkroonimine ebaõnnestus. Seda proovitakse automaatselt uuesti.",
-      "unauthorized": "Sinu seanss on lõppenud. Märkmete sünkroonimiseks logi uuesti sisse."
+      "unauthorized": "Sinu seanss on lõppenud. Muudatuste sünkroonimiseks logi uuesti sisse."
     },
     "about": {
       "idle": "Serveriga ühendamine.",
@@ -276,7 +230,7 @@
       "synced": "Kõik selles seadmes olev on ka serveris.",
       "offline": "Muudatused salvestatakse sellesse seadmesse ja sünkroonitakse, kui oled taas võrgus.",
       "error": "Viimane sünkroonimine ebaõnnestus. Seda proovitakse automaatselt uuesti.",
-      "unauthorized": "Märkmed jäävad sellesse seadmesse. Nende sünkroonimiseks logi uuesti sisse."
+      "unauthorized": "Sinu andmed jäävad sellesse seadmesse. Nende sünkroonimiseks logi uuesti sisse."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Selles seadmes on {count} muudatus, mis pole serverisse jõudnud. See läheb kaotsi. | Selles seadmes on {count} muudatust, mis pole serverisse jõudnud. Need lähevad kaotsi.",
     "discard": "Loobu ja jätka"
   },
-  "note": {
-    "title": "Pealkiri",
-    "body": "Tee märge…",
-    "untitled": "Pealkirjata märge",
-    "emptyCard": "Tühi märge",
-    "editor": "Muuda märget",
-    "color": "Taustavärv",
-    "pin": "Kinnita märge",
-    "unpin": "Vabasta märge",
-    "archive": "Arhiveeri",
-    "unarchive": "Eemalda arhiivist",
-    "more": "Rohkem",
-    "delete": "Kustuta märge",
-    "copy": "Tee koopia",
-    "restore": "Taasta",
-    "deleteForever": "Kustuta jäädavalt",
-    "deleteForeverTitle": "Kas kustutada see märge jäädavalt?",
-    "deleteForeverMessage": "See eemaldatakse kõigist sinu seadmetest. Seda ei saa tagasi võtta.",
-    "archived": "Märge arhiveeriti",
-    "unarchived": "Märge eemaldati arhiivist",
-    "trashed": "Märge teisaldati prügikasti",
-    "discarded": "Tühi märge visati ära",
-    "restored": "Märge taastati",
-    "copied": "Koopia loodi",
-    "edited": "Muudetud {time}",
-    "conflictCopy": "Konfliktne koopia",
-    "openOriginal": "Ava originaal",
-    "dismissConflict": "Ignoreeri",
-    "showCheckboxes": "Näita märkeruute",
-    "hideCheckboxes": "Peida märkeruudud"
-  },
-  "checklist": {
-    "item": "Loendi üksus",
-    "add": "Loendi üksus",
-    "remove": "Eemalda üksus",
-    "checked": "{count} märgitud üksus | {count} märgitud üksust"
-  },
-  "colors": {
-    "default": "Vaikimisi",
-    "coral": "Korall",
-    "peach": "Virsik",
-    "sand": "Liiv",
-    "mint": "Piparmünt",
-    "sage": "Salvei",
-    "fog": "Udu",
-    "storm": "Torm",
-    "dusk": "Hämarik",
-    "blossom": "Õis",
-    "clay": "Savi",
-    "chalk": "Kriit"
-  },
-  "format": {
-    "title": "Vormindus",
-    "h1": "Pealkiri 1",
-    "h2": "Pealkiri 2",
-    "normal": "Tavatekst",
-    "bold": "Paks",
-    "italic": "Kursiiv",
-    "underline": "Allakriipsutus",
-    "clear": "Eemalda vormindus"
-  },
-  "composer": {
-    "placeholder": "Tee märge…",
-    "new": "Uus märge",
-    "newList": "Uus loend"
-  },
-  "notes": {
-    "pinned": "Kinnitatud",
-    "others": "Muud",
-    "active": "Märkmed",
-    "archived": "Arhiiv"
-  },
-  "empty": {
-    "notes": "Lisatud märkmed kuvatakse siin",
-    "archive": "Arhiveeritud märkmed kuvatakse siin",
-    "trash": "Prügikastis pole märkmeid",
-    "label": "Selle sildiga märkmeid veel pole",
-    "search": "Sobivaid märkmeid pole",
-    "searchPrompt": "Otsi oma märkmetest"
-  },
-  "trash": {
-    "notice": "Prügikastis olevad märkmed kustutatakse {days} päeva pärast. | Prügikastis olevad märkmed kustutatakse {days} päeva pärast.",
-    "empty": "Tühjenda prügikast",
-    "emptyTitle": "Kas tühjendada prügikast?",
-    "emptyMessage": "Kõik prügikastis olevad märkmed kustutatakse jäädavalt kõigist sinu seadmetest."
-  },
   "nav": {
     "label": "Põhinavigatsioon",
-    "notes": "Märkmed",
     "archive": "Arhiiv",
-    "trash": "Prügikast"
+    "trash": "Prügikast",
+    "today": "Täna",
+    "upcoming": "Tulemas",
+    "starred": "Tärniga",
+    "pages": "Lehed",
+    "datasets": "Andmekogumid"
   },
   "topbar": {
     "menu": "Peamenüü",
-    "settings": "Kuvavalikud",
-    "gridView": "Ruudustikuvaade",
-    "listView": "Loendivaade"
-  },
-  "labels": {
-    "edit": "Muuda silte",
-    "new": "Loo uus silt",
-    "add": "Lisa silt",
-    "pickerTitle": "Sildista märge",
-    "filter": "Sisesta sildi nimi",
-    "create": "Loo „{name}“",
-    "exists": "Sellenimeline silt on juba olemas.",
-    "deleted": "Silt kustutati",
-    "delete": "Kustuta silt {name}",
-    "rename": "Nimeta silt {name} ümber",
-    "remove": "Eemalda silt {name}",
-    "removed": "Silt eemaldati märkmelt"
+    "settings": "Kuvavalikud"
   },
   "pwa": {
     "updateReady": "Värskendus on saadaval",
     "reload": "Laadi uuesti",
-    "installHint": "Lisa see rakendus avakuvale: ava Safaris menüü Jaga (uuematel iPhone’idel on see ⋯ all) ja vali „Lisa avakuvale“ (kui seda pole näha, siis „Kuva rohkem“ alt). Muidu võib Safari sinu märkmed pärast nädalast kasutamata jätmist sellest seadmest eemaldada.",
+    "installHint": "Lisa see rakendus avakuvale: ava Safaris menüü Jaga (uuematel iPhone’idel on see ⋯ all) ja vali „Lisa avakuvale“ (kui seda pole näha, siis „Kuva rohkem“ alt). Muidu võib Safari sinu andmed pärast nädalast kasutamata jätmist sellest seadmest eemaldada.",
     "installFirst": "Lisa rakendus kõigepealt avakuvale, siis pead sisse logima ainult üks kord: ava Safaris menüü Jaga (uuematel iPhone’idel on see ⋯ all) ja vali „Lisa avakuvale“ (kui seda pole näha, siis „Kuva rohkem“ alt).",
     "dismiss": "Selge"
-  },
-  "selection": {
-    "select": "Vali märge",
-    "count": "{count} valitud",
-    "clear": "Tühista valik",
-    "labels": "Muuda silte",
-    "archived": "{count} märge arhiveeriti | {count} märget arhiveeriti",
-    "unarchived": "{count} märge eemaldati arhiivist | {count} märget eemaldati arhiivist",
-    "trashed": "{count} märge teisaldati prügikasti | {count} märget teisaldati prügikasti",
-    "restored": "{count} märge taastati | {count} märget taastati",
-    "deleteForeverTitle": "Kas kustutada see märge jäädavalt? | Kas kustutada {count} märget jäädavalt?"
   },
   "settings": {
     "downloadOnDemand": "Laadi pilte alla vajaduse järgi",
@@ -421,16 +266,13 @@
       "title": "Profiil",
       "language": "Keel",
       "languageSystem": "Sama mis seadmes",
-      "view": "Märkmete paigutus",
-      "grid": "Ruudustik",
-      "list": "Loend",
       "timeFormat": "Kellaaja vorming",
       "hours24": "24-tunnine",
       "hours12": "12-tunnine"
     },
     "storage": {
       "title": "Salvestusruum",
-      "intro": "Sinu märkmete tekst ja pildid, kaasa arvatud prügikastis olevad märkmed."
+      "intro": "Sinu andmekogumite ja lehtede tekst, sinu pildid ja failid, sh prügikastis olevad."
     },
     "device": {
       "title": "See seade",
@@ -438,7 +280,7 @@
       "textSize": "Teksti suurus",
       "textSizeHint": "iPhone’is või iPadis järgib tekst ka süsteemi teksti suurust.",
       "onDemandHint": "Pildid jäävad serverisse, kuni neid puudutad. Säästab seadmes andmesidet ja ruumi.",
-      "usage": "Selles seadmes {size}: rakendus ise ning sellesse alla laaditud märkmed ja pildid",
+      "usage": "Selles seadmes {size}: rakendus ise ning sellesse alla laaditud andmed, pildid ja failid",
       "textSizes": {
         "s": "Väike",
         "m": "Vaikimisi",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Kustuta konto",
-      "intro": "Kustutab sinu konto koos kõigi märkmete, siltide ja piltidega nii serverist kui ka sellest seadmest. Seda ei saa tagasi võtta.",
+      "intro": "Kustutab sinu konto koos kõigi andmekogumite, lehtede, piltide ja failidega nii serverist kui ka sellest seadmest. Seda ei saa tagasi võtta.",
       "email": "Sinu e-posti aadress",
       "submit": "Kustuta konto",
       "confirmTitle": "Kas kustutada sinu konto?",
-      "confirmMessage": "Kõik sinu märkmed, sildid ja pildid kustutatakse jäädavalt.",
+      "confirmMessage": "Kõik sinu andmekogumid, lehed, pildid ja failid kustutatakse jäädavalt.",
       "lastAdmin": "Sa oled ainus administraator. Määra kõigepealt keegi teine administraatoriks."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "API-tõendid",
-      "intro": "Tõendite abil saavad skriptid REST API kaudu sinu märkmeid lugeda või muuta. Sinu kontole, turvaseadetele ega haldusele need ligi ei pääse.",
+      "intro": "Tõendite abil saavad skriptid REST API kaudu sinu andmekogumeid ja kirjeid lugeda või muuta. Sinu kontole, turvaseadetele ega haldusele need ligi ei pääse.",
       "docs": "Loe API dokumentatsiooni.",
       "name": "Nimi",
       "scope": "Juurdepääs",
@@ -519,21 +361,10 @@
       "title": "Turvalisus"
     }
   },
-  "images": {
-    "add": "Lisa pilt",
-    "newNote": "Uus märge pildiga",
-    "remove": "Eemalda pilt",
-    "download": "Laadi pilt alla",
-    "viewer": "Pilt",
-    "previous": "Eelmine pilt",
-    "next": "Järgmine pilt",
-    "unsupported": "Lisada saab ainult JPEG-, PNG-, WebP- ja GIF-pilte.",
-    "unreadable": "Seda pilti ei õnnestunud lugeda.",
-    "too_large": "Pildi suurus võib olla kuni {mb} MB."
-  },
   "search": {
     "placeholder": "Otsi",
-    "close": "Sulge otsing"
+    "close": "Sulge otsing",
+    "title": "Otsing"
   },
   "oidc": {
     "signIn": "Logi sisse teenusega {provider}",
@@ -543,13 +374,16 @@
     "title": "Salvestusruum",
     "used": "Kasutusel {used} / {limit}",
     "usedUnlimited": "Kasutusel {used}",
-    "full": "Sinu salvestusruum on täis. Ruumi vabastamiseks kustuta märkmeid või pilte.",
-    "fullNotice": "Sinu salvestusruum on täis: saad märkmeid muuta ja kustutada, kuid uusi märkmeid luua ega pilte lisada ei saa enne, kui oled ruumi vabastanud.",
+    "full": "Sinu salvestusruum on täis. Ruumi vabastamiseks kustuta kirjeid, pilte või faile.",
+    "fullNotice": "Sinu salvestusruum on täis: saad muuta ja kustutada, kuid kirjeid, pilte ega faile lisada ei saa enne, kui oled ruumi vabastanud.",
     "details": "Üksikasjad"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Captchat ei õnnestunud laadida.",
     "retry": "Proovi uuesti"
+  },
+  "empty": {
+    "soon": "See osa rakendusest on alles tegemisel."
   }
 }

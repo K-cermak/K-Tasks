@@ -23,7 +23,7 @@ from app.services.oidc import OidcClient
 from tests.conftest import ADMIN, FakeClock, setup_admin
 
 ISSUER = "https://idp.test"
-CLIENT_ID = "notes"
+CLIENT_ID = "tasks"
 CLIENT_SECRET = "client-secret"
 
 

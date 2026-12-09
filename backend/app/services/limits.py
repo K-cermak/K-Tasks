@@ -21,7 +21,7 @@ def set_value(db: Session, key: str, value: int) -> None:
 
 
 def trash_retention_days(db: Session) -> int:
-    """0 keeps notes in the trash until they are deleted by hand."""
+    """0 keeps items, datasets and pages in the trash until they are deleted by hand."""
     return _get(db, TRASH_RETENTION_DAYS)
 
 

@@ -1,11 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { expect, test, type Page } from '@playwright/test'
-import { addNote, card, newUser, retitle, signedIn } from './helpers'
-
-const PNG = Buffer.from(
-  'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAFElEQVR4nGM8YaPBgA0wYRWlkwQAsioBOPy3KEAAAAAASUVORK5CYII=',
-  'base64',
-)
+import { newUser, signedIn } from './helpers'
 
 /** Waits until the service worker has installed and controls the page. */
 async function controlled(page: Page): Promise<void> {
@@ -15,61 +10,22 @@ async function controlled(page: Page): Promise<void> {
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
 }
 
-test('after one online visit the app starts offline with its notes and images', async ({
-  browser,
-}) => {
+test('after one online visit the app starts offline', async ({ browser }) => {
   const { page, context } = await signedIn(browser, await newUser(browser))
-  await addNote(page, 'Offline trip', 'Tickets in the drawer')
-  await card(page, 'Offline trip').hover()
-  const chooser = page.waitForEvent('filechooser')
-  await card(page, 'Offline trip').getByTestId('card-add-image').click()
-  await (await chooser).setFiles({ name: 'map.png', mimeType: 'image/png', buffer: PNG })
-  await expect(page.getByTestId('unsent')).toHaveCount(0)
   await controlled(page)
 
   await context.setOffline(true)
   await page.reload()
-  await expect(card(page, 'Offline trip').getByTestId('card-body')).toHaveText(
-    'Tickets in the drawer',
-  )
-  await expect(card(page, 'Offline trip').getByTestId('note-image')).toHaveAttribute(
-    'data-loaded',
-    'true',
-  )
+  await expect(page.getByTestId('empty-state')).toBeVisible()
   await expect(page.getByTestId('sync-status')).toHaveAttribute('data-state', 'offline')
 
   // A route opened for the first time offline also comes from the cache.
   await page.goto('/archive')
-  await expect(page.getByTestId('empty-state')).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Archive' })).toBeVisible()
 })
 
-test('an edit made offline survives a reload offline and syncs once back online', async ({
-  browser,
-}) => {
-  const user = await newUser(browser)
-  const { page, context } = await signedIn(browser, user)
-  await addNote(page, 'Packing list')
-  await expect(page.getByTestId('unsent')).toHaveCount(0)
-  await controlled(page)
-
-  await context.setOffline(true)
-  await retitle(page, 'Packing list', 'Packing list, edited offline')
-  await page.reload()
-  await expect(card(page, 'Packing list, edited offline')).toBeVisible()
-  await expect(page.getByTestId('unsent')).toHaveText('1')
-
-  await context.setOffline(false)
-  await expect(page.getByTestId('unsent')).toHaveCount(0)
-  const other = await signedIn(browser, user)
-  await expect(card(other.page, 'Packing list, edited offline')).toBeVisible()
-})
-
-test('on a connection that never answers the app still opens with its notes', async ({
-  browser,
-}) => {
+test('on a connection that never answers the app still opens', async ({ browser }) => {
   const { page, context } = await signedIn(browser, await newUser(browser))
-  await addNote(page, 'Weak signal')
-  await expect(page.getByTestId('unsent')).toHaveCount(0)
   await controlled(page)
 
   // Unlike offline, requests neither fail nor finish, as on a weak mobile signal.
@@ -78,7 +34,7 @@ test('on a connection that never answers the app still opens with its notes', as
     () => {},
   )
   await page.reload()
-  await expect(card(page, 'Weak signal')).toBeVisible({ timeout: 3000 })
+  await expect(page.getByTestId('empty-state')).toBeVisible({ timeout: 3000 })
 })
 
 test('the first visit is controlled by the service worker without a reload', async ({

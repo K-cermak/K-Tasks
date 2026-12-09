@@ -1,9 +1,9 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { addNote, admin, card, openNote, signedIn } from './helpers'
+import { admin, signedIn } from './helpers'
 
-// One after another: they share the admin's notes, and a note another test adds would arrive over
-// the live sync mid-check, halfway through its entrance, and fail the contrast rule.
+// One after another: they share the admin's data, and a change another test makes would arrive
+// over the live sync mid-check, halfway through its entrance, and fail the contrast rule.
 test.describe.configure({ mode: 'serial' })
 
 /** Fails with axe's findings, as rule, impact and the elements involved, so the report is readable. */
@@ -19,7 +19,7 @@ async function expectAccessible(page: Page, where: string): Promise<void> {
   )
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    // The app does not zoom like a page, by the owner's decision (SPEC 9, Accessibility).
+    // The app does not zoom like a page, by the owner's decision (SPEC 12, Accessibility).
     .disableRules(['meta-viewport'])
     .analyze()
   const found = violations.map(
@@ -39,37 +39,28 @@ for (const colorScheme of ['light', 'dark'] as const) {
   }) => {
     const { page } = await signedIn(browser, admin)
     await page.emulateMedia({ colorScheme })
-    const title = `Accessible ${colorScheme}`
-    await addNote(page, title, 'Body text')
-    await card(page, title).hover()
-    await card(page, title).getByRole('button', { name: 'Background colour' }).click()
-    await page.getByRole('radio', { name: 'Coral' }).click()
+    await expectAccessible(page, 'today')
+    // The rail opens a moment after the pointer arrives, and its labels fade in after that.
+    await page.getByTestId('drawer').hover()
+    await expect
+      .poll(() => page.getByTestId('drawer').evaluate((el) => el.getBoundingClientRect().width))
+      .toBe(280)
+    await expect
+      .poll(() =>
+        page
+          .getByTestId('nav-trash')
+          .locator('span')
+          .evaluate((el) => getComputedStyle(el).opacity),
+      )
+      .toBe('1')
+    await expectAccessible(page, 'open rail')
+    await page.getByTestId('sync-status').getByRole('button').click()
+    await expectAccessible(page, 'sync details')
     await page.keyboard.press('Escape')
-    await expectAccessible(page, 'notes')
-
-    await card(page, title).hover()
-    await card(page, title).getByRole('button', { name: 'More' }).click()
-    await expectAccessible(page, 'note menu')
-    await page.keyboard.press('Escape')
-
-    await card(page, title).hover()
-    await card(page, title).getByRole('button', { name: 'Select note' }).click()
-    await expect(page.getByTestId('selection-bar')).toBeVisible()
-    await expectAccessible(page, 'selection')
-    await page.keyboard.press('Escape')
-
-    await page.getByTestId('edit-labels-button').click()
-    await expect(page.getByTestId('edit-labels')).toBeVisible()
-    await expectAccessible(page, 'edit labels')
-    await page.keyboard.press('Escape')
-
-    await openNote(page, title)
-    await expectAccessible(page, 'editor')
-    await page.getByTestId('close-note').click()
-    // Closing goes back in the history; a navigation started before that is done gets aborted.
-    await expect(page).not.toHaveURL(/\/note\//)
 
     for (const path of [
+      '/upcoming',
+      '/starred',
       '/archive',
       '/trash',
       '/search?q=accessible',
@@ -87,13 +78,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
   })
 }
 
-test('tabbing through the search field leads on to the notes', async ({ browser }) => {
+test('tabbing through the search field leaves the screen as it is', async ({ browser }) => {
   const { page } = await signedIn(browser, admin)
   await page.getByTestId('search').focus()
   await page.keyboard.press('Tab')
-  await expect(page).toHaveURL(/\/$/)
-  await page.getByTestId('composer').focus()
-  await expect(page.getByTestId('composer')).toBeFocused()
+  await expect(page).toHaveURL(/\/today$/)
   await page.getByTestId('search').focus()
   await page.keyboard.type('x')
   await expect(page).toHaveURL(/\/search\?q=x$/)
@@ -108,12 +97,12 @@ test('the sign-in page passes an accessibility check', async ({ page }) => {
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
 
-  test('the notes and the editor pass an accessibility check', async ({ browser }) => {
+  test('the shell and the open drawer pass an accessibility check', async ({ browser }) => {
     const { page } = await signedIn(browser, admin)
     await page.setViewportSize({ width: 390, height: 844 })
-    await expectAccessible(page, 'phone notes')
-    await page.getByTestId('note-card').first().click()
-    await expect(page.getByTestId('editor')).toBeVisible()
-    await expectAccessible(page, 'phone editor')
+    await expectAccessible(page, 'phone today')
+    await page.getByRole('button', { name: 'Main menu' }).click()
+    await expect(page.getByTestId('drawer-scrim')).toBeVisible()
+    await expectAccessible(page, 'phone drawer')
   })
 })

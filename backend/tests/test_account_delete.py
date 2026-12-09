@@ -6,21 +6,22 @@ from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
 from app.db import Database
-from app.models import Note, User
+from app.models import Blob, User
 from tests.conftest import ADMIN, PASSWORD, user_id
+from tests.test_blobs import image_bytes, upload
 
 
 def delete_me(client: TestClient, **body: Any) -> Any:
     return client.request("DELETE", "/api/v1/me", json=body)
 
 
-def notes_of(app: FastAPI, uid: str) -> int:
+def blobs_of(app: FastAPI, uid: str) -> int:
     database: Database = app.state.db
     with database.reader() as db:
-        return db.scalar(select(func.count()).select_from(Note).where(Note.user_id == uid)) or 0
+        return db.scalar(select(func.count()).select_from(Blob).where(Blob.user_id == uid)) or 0
 
 
-def test_a_user_deletes_their_account_with_their_notes(
+def test_a_user_deletes_their_account_with_their_data(
     app: FastAPI,
     admin: TestClient,
     make_user: Callable[..., TestClient],
@@ -28,15 +29,15 @@ def test_a_user_deletes_their_account_with_their_notes(
 ) -> None:
     user = make_user()
     uid = user_id(user)
-    assert user.post("/api/v1/notes", json={"title": "Mine"}).status_code == 201
-    admin.post("/api/v1/notes", json={"title": "The admin's"})
+    assert upload(user, image_bytes("PNG", "red")).status_code == 204
+    assert upload(admin, image_bytes("PNG", "blue")).status_code == 204
 
     response = delete_me(user, password=PASSWORD)
     assert response.status_code == 204
     assert "session=" in response.headers["set-cookie"]
     assert user.get("/api/v1/me").status_code == 401
-    assert notes_of(app, uid) == 0
-    assert notes_of(app, user_id(admin)) == 1
+    assert blobs_of(app, uid) == 0
+    assert blobs_of(app, user_id(admin)) == 1
     assert [u["email"] for u in admin.get("/api/v1/admin/users").json()] == [ADMIN["email"]]
     login = new_client().post("/api/v1/auth/login", json={"email": "user@example.com", "password": PASSWORD})
     assert login.status_code == 401

@@ -98,7 +98,7 @@ export const useSessionStore = defineStore('session', () => {
       await wipeLocalData(db)
     }
     await rememberUser(db, me)
-    // Asks the browser not to evict the notes under storage pressure (SPEC 6).
+    // Asks the browser not to evict the local data under storage pressure (SPEC 2).
     void navigator.storage?.persist?.().catch(() => false)
     user.value = me
     expired.value = false

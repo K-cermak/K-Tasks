@@ -103,6 +103,6 @@ def reset_totp(db: Session, user_id: str) -> None:
 def delete_user(db: Session, actor: User | None, user_id: str) -> None:
     user = _get(db, user_id)
     _guard(db, actor, user, removes_admin=True)
-    # Sessions, reset links and (later) all note data go with the user through ON DELETE CASCADE.
+    # Sessions, reset links and all synced data go with the user through ON DELETE CASCADE.
     db.delete(user)
     db.commit()

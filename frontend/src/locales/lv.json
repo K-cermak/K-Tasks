@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Piezīmes, kas darbojas bezsaistē un tiek sinhronizētas visās jūsu ierīcēs.",
     "version": "Versija {version}",
-    "loading": "Notiek savienošanās ar serveri…",
-    "error": "Neizdevās sazināties ar serveri.",
-    "showcase": "Dizaina paraugi",
-    "signedInAs": "Pierakstījāties kā {name} ({email}).",
     "signOut": "Izrakstīties"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Sistēmas",
     "light": "Gaišs",
     "dark": "Tumšs"
-  },
-  "showcase": {
-    "title": "Dizaina paraugi",
-    "intro": "Pamata vadīklas un dizaina mainīgie. Šī lapa paredzēta dizaina pārskatīšanai un tiks noņemta.",
-    "typography": "Tipogrāfija",
-    "headingSample": "Pirkumi nedēļas nogalei",
-    "bodySample": "Pamatteksts ir 14 px Geist. Uzraksti ir 13 px blāvākā krāsā, bet metadati — 12 px fiksēta platuma fontā.",
-    "metaSample": "Rediģēta 14:32",
-    "buttons": "Pogas",
-    "primary": "Saglabāt izmaiņas",
-    "secondary": "Atcelt",
-    "ghost": "Citas iespējas",
-    "danger": "Dzēst neatgriezeniski",
-    "disabled": "Atspējota",
-    "loading": "Notiek sūtīšana",
-    "iconButton": "Arhivēt",
-    "pin": "Piespraust",
-    "colour": "Krāsa",
-    "inputs": "Ievades lauki",
-    "email": "E-pasts",
-    "emailPlaceholder": "vards{'@'}example.com",
-    "password": "Parole",
-    "passwordError": "Izmantojiet vismaz 10 rakstzīmes.",
-    "displayName": "Parādāmais vārds",
-    "disabledInput": "Nav rediģējams",
-    "message": "Ziņa",
-    "messagePlaceholder": "Uzrakstiet kaut ko…",
-    "checkboxes": "Izvēles rūtiņas",
-    "checkboxMilk": "Piens",
-    "checkboxBread": "Maize",
-    "checkboxDisabled": "Atspējota",
-    "notices": "Paziņojumi",
-    "noticeNeutral": "Piezīmes miskastē tiek dzēstas pēc 7 dienām.",
-    "noticeInfo": "Ir pieejams atjauninājums.",
-    "noticeWarning": "3 izmaiņas vēl nav nosūtītas.",
-    "noticeError": "Parole nav pareiza.",
-    "noticeSuccess": "Parole nomainīta.",
-    "tokens": "Dizaina mainīgie",
-    "palette": "Piezīmju krāsas",
-    "noteTitle": "Piezīmes virsraksts",
-    "noteBody": "Tumšs teksts uz piezīmes krāsas."
   },
   "notFound": "Šī lapa nepastāv.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Aktivizēt atkārtoti",
       "delete": "Dzēst kontu",
       "deleteTitle": "Vai dzēst lietotāju {name}?",
-      "deleteMessage": "Lietotāja konts, piezīmes un attēli tiks neatgriezeniski dzēsti."
+      "deleteMessage": "Lietotāja konts, dati, attēli un faili tiks neatgriezeniski dzēsti."
     },
     "registration": {
       "title": "Reģistrācija",
@@ -176,8 +130,8 @@
       "title": "Ierobežojumi",
       "range": "Ievadiet veselu skaitli no {min} līdz {max}.",
       "trash_retention_days": {
-        "label": "Dzēst piezīmes no miskastes pēc (dienām)",
-        "hint": "Skaita no brīža, kad piezīme pārvietota uz miskasti. 0 nozīmē, ka piezīmes paliek, līdz miskaste tiek iztukšota manuāli."
+        "label": "Dzēst no miskastes pēc (dienām)",
+        "hint": "Skaita no brīža, kad kaut kas pārvietots uz miskasti. 0 nozīmē, ka ieraksti, datu kopas un lapas paliek, līdz miskaste tiek iztukšota manuāli."
       },
       "max_image_mb": {
         "label": "Maksimālais attēla izmērs (MB)",
@@ -187,9 +141,9 @@
         "label": "Izrakstīt pēc neaktivitātes (dienām)",
         "hint": "Cik ilgi lietotāji paliek pierakstīti, neatverot lietotni. Katrs apmeklējums sāk skaitīšanu no jauna."
       },
-      "shortenTitle": "Vai dzēst vecākas piezīmes miskastē?",
+      "shortenTitle": "Vai dzēst vecākus elementus miskastē?",
       "shortenConfirm": "Saglabāt un dzēst",
-      "shortenMessage": "Piezīmes, kas miskastē atrodas ilgāk par {days} dienām, stundas laikā tiks neatgriezeniski dzēstas. | Piezīmes, kas miskastē atrodas ilgāk par {days} dienu, stundas laikā tiks neatgriezeniski dzēstas. | Piezīmes, kas miskastē atrodas ilgāk par {days} dienām, stundas laikā tiks neatgriezeniski dzēstas."
+      "shortenMessage": "Viss, kas miskastē atrodas ilgāk par {days} dienām, stundas laikā tiks neatgriezeniski dzēsts. | Viss, kas miskastē atrodas ilgāk par {days} dienu, stundas laikā tiks neatgriezeniski dzēsts. | Viss, kas miskastē atrodas ilgāk par {days} dienām, stundas laikā tiks neatgriezeniski dzēsts."
     },
     "status": {
       "title": "Instance",
@@ -243,7 +197,7 @@
     "totp_enabled": "Divpakāpju verifikācija jau ir ieslēgta.",
     "no_password": "Konti, kas izmanto vienoto pierakstīšanos, divpakāpju verifikāciju saņem no tās.",
     "insufficient_scope": "Šim marķierim ir tikai lasīšanas piekļuve.",
-    "storage_full": "Jūsu krātuve ir pilna. Lai atbrīvotu vietu, dzēsiet piezīmes vai attēlus.",
+    "storage_full": "Jūsu krātuve ir pilna. Lai atbrīvotu vietu, dzēsiet ierakstus, attēlus vai failus.",
     "captcha_failed": "Izpildiet captcha pārbaudi.",
     "captcha_unavailable": "Neizdevās sazināties ar captcha pakalpojumu. Mēģiniet vēlreiz.",
     "captcha_secret_invalid": "Captcha nodrošinātājs nepieņem šo slepeno atslēgu.",
@@ -258,7 +212,7 @@
     "error": "Sinhronizācijas kļūda",
     "unauthorized": "Izrakstīts",
     "unsent": "{count} nenosūtītas izmaiņas | {count} nenosūtīta izmaiņa | {count} nenosūtītas izmaiņas",
-    "signInAgain": "Jūsu sesija ir beigusies. Piezīmes paliek šajā ierīcē; pierakstieties vēlreiz, lai tās sinhronizētu.",
+    "signInAgain": "Jūsu sesija ir beigusies. Dati paliek šajā ierīcē; pierakstieties vēlreiz, lai tos sinhronizētu.",
     "rejected": "Serveris noraidīja {count} izmaiņas. | Serveris noraidīja {count} izmaiņu. | Serveris noraidīja {count} izmaiņas.",
     "unsentLabel": "Nenosūtītās izmaiņas",
     "rejectedLabel": "Servera noraidītās",
@@ -266,9 +220,9 @@
     "never": "Nekad",
     "now": "Sinhronizēt tagad",
     "pullFailed": {
-      "offline": "Jūs esat bezsaistē. Piezīmes tiks sinhronizētas, kad atjaunosies savienojums.",
+      "offline": "Jūs esat bezsaistē. Izmaiņas tiks sinhronizētas, kad atjaunosies savienojums.",
       "error": "Sinhronizācija neizdevās. Tā tiks atkārtota automātiski.",
-      "unauthorized": "Jūsu sesija ir beigusies. Pierakstieties vēlreiz, lai sinhronizētu piezīmes."
+      "unauthorized": "Jūsu sesija ir beigusies. Pierakstieties vēlreiz, lai sinhronizētu izmaiņas."
     },
     "about": {
       "idle": "Notiek savienošanās ar serveri.",
@@ -276,7 +230,7 @@
       "synced": "Viss, kas ir šajā ierīcē, ir arī serverī.",
       "offline": "Izmaiņas tiek saglabātas šajā ierīcē un tiks sinhronizētas, kad atjaunosies savienojums.",
       "error": "Pēdējā sinhronizācija neizdevās. Tā tiks atkārtota automātiski.",
-      "unauthorized": "Piezīmes paliek šajā ierīcē. Pierakstieties vēlreiz, lai tās sinhronizētu."
+      "unauthorized": "Dati paliek šajā ierīcē. Pierakstieties vēlreiz, lai tos sinhronizētu."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Šajā ierīcē ir {count} izmaiņas, kas nav nonākušas serverī. Tās tiks zaudētas. | Šajā ierīcē ir {count} izmaiņa, kas nav nonākusi serverī. Tā tiks zaudēta. | Šajā ierīcē ir {count} izmaiņas, kas nav nonākušas serverī. Tās tiks zaudētas.",
     "discard": "Atmest un turpināt"
   },
-  "note": {
-    "title": "Virsraksts",
-    "body": "Pierakstiet piezīmi…",
-    "untitled": "Piezīme bez virsraksta",
-    "emptyCard": "Tukša piezīme",
-    "editor": "Rediģēt piezīmi",
-    "color": "Fona krāsa",
-    "pin": "Piespraust piezīmi",
-    "unpin": "Atspraust piezīmi",
-    "archive": "Arhivēt",
-    "unarchive": "Izņemt no arhīva",
-    "more": "Vairāk",
-    "delete": "Dzēst piezīmi",
-    "copy": "Izveidot kopiju",
-    "restore": "Atjaunot",
-    "deleteForever": "Dzēst neatgriezeniski",
-    "deleteForeverTitle": "Vai neatgriezeniski dzēst šo piezīmi?",
-    "deleteForeverMessage": "Tā tiks noņemta no visām jūsu ierīcēm. Šo darbību nevar atsaukt.",
-    "archived": "Piezīme arhivēta",
-    "unarchived": "Piezīme izņemta no arhīva",
-    "trashed": "Piezīme pārvietota uz miskasti",
-    "discarded": "Tukšā piezīme izmesta",
-    "restored": "Piezīme atjaunota",
-    "copied": "Kopija izveidota",
-    "edited": "Rediģēta {time}",
-    "conflictCopy": "Konflikta kopija",
-    "openOriginal": "Atvērt oriģinālu",
-    "dismissConflict": "Nerādīt",
-    "showCheckboxes": "Rādīt izvēles rūtiņas",
-    "hideCheckboxes": "Paslēpt izvēles rūtiņas"
-  },
-  "checklist": {
-    "item": "Saraksta vienums",
-    "add": "Saraksta vienums",
-    "remove": "Noņemt vienumu",
-    "checked": "{count} atzīmēti vienumi | {count} atzīmēts vienums | {count} atzīmēti vienumi"
-  },
-  "colors": {
-    "default": "Noklusējums",
-    "coral": "Korallis",
-    "peach": "Persiks",
-    "sand": "Smiltis",
-    "mint": "Piparmētra",
-    "sage": "Salvija",
-    "fog": "Migla",
-    "storm": "Vētra",
-    "dusk": "Krēsla",
-    "blossom": "Zieds",
-    "clay": "Māls",
-    "chalk": "Krīts"
-  },
-  "format": {
-    "title": "Formatējums",
-    "h1": "Virsraksts 1",
-    "h2": "Virsraksts 2",
-    "normal": "Parasts teksts",
-    "bold": "Treknraksts",
-    "italic": "Slīpraksts",
-    "underline": "Pasvītrojums",
-    "clear": "Notīrīt formatējumu"
-  },
-  "composer": {
-    "placeholder": "Pierakstiet piezīmi…",
-    "new": "Jauna piezīme",
-    "newList": "Jauns saraksts"
-  },
-  "notes": {
-    "pinned": "Piespraustās",
-    "others": "Citas",
-    "active": "Piezīmes",
-    "archived": "Arhīvs"
-  },
-  "empty": {
-    "notes": "Šeit tiek rādītas jūsu pievienotās piezīmes",
-    "archive": "Šeit tiek rādītas jūsu arhivētās piezīmes",
-    "trash": "Miskastē nav piezīmju",
-    "label": "Ar šo iezīmi vēl nav piezīmju",
-    "search": "Nav atbilstošu piezīmju",
-    "searchPrompt": "Meklējiet savās piezīmēs"
-  },
-  "trash": {
-    "notice": "Piezīmes miskastē tiek dzēstas pēc {days} dienām. | Piezīmes miskastē tiek dzēstas pēc {days} dienas. | Piezīmes miskastē tiek dzēstas pēc {days} dienām.",
-    "empty": "Iztukšot miskasti",
-    "emptyTitle": "Vai iztukšot miskasti?",
-    "emptyMessage": "Visas miskastē esošās piezīmes tiks neatgriezeniski dzēstas visās jūsu ierīcēs."
-  },
   "nav": {
     "label": "Galvenā navigācija",
-    "notes": "Piezīmes",
     "archive": "Arhīvs",
-    "trash": "Miskaste"
+    "trash": "Miskaste",
+    "today": "Šodien",
+    "upcoming": "Gaidāmie",
+    "starred": "Ar zvaigznīti",
+    "pages": "Lapas",
+    "datasets": "Datu kopas"
   },
   "topbar": {
     "menu": "Galvenā izvēlne",
-    "settings": "Attēlojuma opcijas",
-    "gridView": "Režģa skats",
-    "listView": "Saraksta skats"
-  },
-  "labels": {
-    "edit": "Rediģēt iezīmes",
-    "new": "Izveidot jaunu iezīmi",
-    "add": "Pievienot iezīmi",
-    "pickerTitle": "Iezīmēt piezīmi",
-    "filter": "Ievadiet iezīmes nosaukumu",
-    "create": "Izveidot „{name}”",
-    "exists": "Iezīme ar šādu nosaukumu jau pastāv.",
-    "deleted": "Iezīme dzēsta",
-    "delete": "Dzēst iezīmi {name}",
-    "rename": "Pārdēvēt iezīmi {name}",
-    "remove": "Noņemt iezīmi {name}",
-    "removed": "Iezīme noņemta no piezīmes"
+    "settings": "Attēlojuma opcijas"
   },
   "pwa": {
     "updateReady": "Pieejams atjauninājums",
     "reload": "Pārlādēt",
-    "installHint": "Pievienojiet šo lietotni sākuma ekrānam: atveriet Safari izvēlni Kopīgot (jaunākos iPhone tā ir zem ⋯) un izvēlieties „Pievienot sākuma ekrānam” (zem „Skatīt vairāk”, ja tā nav redzama). Citādi Safari var izdzēst jūsu piezīmes no šīs ierīces, ja lietotne nedēļu netiek izmantota.",
+    "installHint": "Pievienojiet šo lietotni sākuma ekrānam: atveriet Safari izvēlni Kopīgot (jaunākos iPhone tā ir zem ⋯) un izvēlieties „Pievienot sākuma ekrānam” (zem „Skatīt vairāk”, ja tā nav redzama). Citādi Safari var izdzēst jūsu datus no šīs ierīces, ja lietotne nedēļu netiek izmantota.",
     "installFirst": "Vispirms pievienojiet lietotni sākuma ekrānam, lai pierakstītos tikai vienreiz: atveriet Safari izvēlni Kopīgot (jaunākos iPhone tā ir zem ⋯) un izvēlieties „Pievienot sākuma ekrānam” (zem „Skatīt vairāk”, ja tā nav redzama).",
     "dismiss": "Skaidrs"
-  },
-  "selection": {
-    "select": "Atlasīt piezīmi",
-    "count": "Atlasītas: {count}",
-    "clear": "Notīrīt atlasi",
-    "labels": "Mainīt iezīmes",
-    "archived": "{count} piezīmes arhivētas | {count} piezīme arhivēta | {count} piezīmes arhivētas",
-    "unarchived": "{count} piezīmes izņemtas no arhīva | {count} piezīme izņemta no arhīva | {count} piezīmes izņemtas no arhīva",
-    "trashed": "{count} piezīmes pārvietotas uz miskasti | {count} piezīme pārvietota uz miskasti | {count} piezīmes pārvietotas uz miskasti",
-    "restored": "{count} piezīmes atjaunotas | {count} piezīme atjaunota | {count} piezīmes atjaunotas",
-    "deleteForeverTitle": "Vai neatgriezeniski dzēst {count} piezīmes? | Vai neatgriezeniski dzēst {count} piezīmi? | Vai neatgriezeniski dzēst {count} piezīmes?"
   },
   "settings": {
     "downloadOnDemand": "Lejupielādēt attēlus pēc pieprasījuma",
@@ -421,16 +266,13 @@
       "title": "Profils",
       "language": "Valoda",
       "languageSystem": "Tāda pati kā ierīcē",
-      "view": "Piezīmju izkārtojums",
-      "grid": "Režģis",
-      "list": "Saraksts",
       "timeFormat": "Laika formāts",
       "hours24": "24 stundu",
       "hours12": "12 stundu"
     },
     "storage": {
       "title": "Krātuve",
-      "intro": "Jūsu piezīmju teksts un attēli, ieskaitot piezīmes miskastē."
+      "intro": "Jūsu datu kopu un lapu teksts, attēli un faili, ieskaitot miskastē esošos."
     },
     "device": {
       "title": "Šī ierīce",
@@ -438,7 +280,7 @@
       "textSize": "Teksta lielums",
       "textSizeHint": "iPhone vai iPad ierīcē teksts ievēro arī sistēmā iestatīto teksta lielumu.",
       "onDemandHint": "Attēli paliek serverī, līdz tiem pieskaraties. Taupa datus un vietu ierīcē.",
-      "usage": "{size} šajā ierīcē: pati lietotne un tajā lejupielādētās piezīmes un attēli",
+      "usage": "{size} šajā ierīcē: pati lietotne un tajā lejupielādētie dati, attēli un faili",
       "textSizes": {
         "s": "Mazs",
         "m": "Noklusējums",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Konta dzēšana",
-      "intro": "Dzēš jūsu kontu ar visām piezīmēm, iezīmēm un attēliem gan serverī, gan šajā ierīcē. Šo darbību nevar atsaukt.",
+      "intro": "Dzēš jūsu kontu ar visām datu kopām, lapām, attēliem un failiem gan serverī, gan šajā ierīcē. Šo darbību nevar atsaukt.",
       "email": "Jūsu e-pasta adrese",
       "submit": "Dzēst kontu",
       "confirmTitle": "Vai dzēst savu kontu?",
-      "confirmMessage": "Visas jūsu piezīmes, iezīmes un attēli tiks neatgriezeniski dzēsti.",
+      "confirmMessage": "Visas jūsu datu kopas, lapas, attēli un faili tiks neatgriezeniski dzēsti.",
       "lastAdmin": "Jūs esat vienīgais administrators. Vispirms padariet par administratoru kādu citu."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "API marķieri",
-      "intro": "Marķieri ļauj skriptiem lasīt vai mainīt jūsu piezīmes, izmantojot REST API. Tiem nav piekļuves jūsu kontam, drošības iestatījumiem un administrēšanai.",
+      "intro": "Marķieri ļauj skriptiem lasīt vai mainīt jūsu datu kopas un ierakstus, izmantojot REST API. Tiem nav piekļuves jūsu kontam, drošības iestatījumiem un administrēšanai.",
       "docs": "Lasīt API dokumentāciju.",
       "name": "Nosaukums",
       "scope": "Piekļuve",
@@ -519,21 +361,10 @@
       "title": "Drošība"
     }
   },
-  "images": {
-    "add": "Pievienot attēlu",
-    "newNote": "Jauna piezīme ar attēlu",
-    "remove": "Noņemt attēlu",
-    "download": "Lejupielādēt attēlu",
-    "viewer": "Attēls",
-    "previous": "Iepriekšējais attēls",
-    "next": "Nākamais attēls",
-    "unsupported": "Var pievienot tikai JPEG, PNG, WebP un GIF attēlus.",
-    "unreadable": "Šo attēlu neizdevās nolasīt.",
-    "too_large": "Attēla izmērs nedrīkst pārsniegt {mb} MB."
-  },
   "search": {
     "placeholder": "Meklēt",
-    "close": "Aizvērt meklēšanu"
+    "close": "Aizvērt meklēšanu",
+    "title": "Meklēt"
   },
   "oidc": {
     "signIn": "Pierakstīties ar {provider}",
@@ -543,13 +374,16 @@
     "title": "Krātuve",
     "used": "Izmantoti {used} no {limit}",
     "usedUnlimited": "Izmantoti {used}",
-    "full": "Jūsu krātuve ir pilna. Lai atbrīvotu vietu, dzēsiet piezīmes vai attēlus.",
-    "fullNotice": "Jūsu krātuve ir pilna: varat rediģēt un dzēst piezīmes, bet nevarat izveidot jaunas piezīmes vai pievienot attēlus, līdz atbrīvosiet vietu.",
+    "full": "Jūsu krātuve ir pilna. Lai atbrīvotu vietu, dzēsiet ierakstus, attēlus vai failus.",
+    "fullNotice": "Jūsu krātuve ir pilna: varat rediģēt un dzēst, bet nevarat pievienot ierakstus, attēlus vai failus, līdz atbrīvosiet vietu.",
     "details": "Sīkāka informācija"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Neizdevās ielādēt captcha.",
     "retry": "Mēģināt vēlreiz"
+  },
+  "empty": {
+    "soon": "Šī lietotnes daļa vēl tiek izstrādāta."
   }
 }

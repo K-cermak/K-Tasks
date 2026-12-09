@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Muistiinpanot, jotka toimivat ilman verkkoa ja synkronoituvat laitteidesi välillä.",
     "version": "Versio {version}",
-    "loading": "Yhdistetään palvelimeen…",
-    "error": "Palvelimeen ei saatu yhteyttä.",
-    "showcase": "Designesittely",
-    "signedInAs": "Kirjautuneena: {name} ({email}).",
     "signOut": "Kirjaudu ulos"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Järjestelmä",
     "light": "Vaalea",
     "dark": "Tumma"
-  },
-  "showcase": {
-    "title": "Designesittely",
-    "intro": "Peruskomponentit ja tokenit. Sivu on tehty designin tarkistusta varten, ja se poistetaan.",
-    "typography": "Typografia",
-    "headingSample": "Viikonlopun ostokset",
-    "bodySample": "Leipäteksti on 14 px Geist. Nimiöt ovat 13 px himmeällä värillä ja metatiedot 12 px mono.",
-    "metaSample": "Muokattu 14.32",
-    "buttons": "Painikkeet",
-    "primary": "Tallenna muutokset",
-    "secondary": "Peruuta",
-    "ghost": "Lisää vaihtoehtoja",
-    "danger": "Poista pysyvästi",
-    "disabled": "Ei käytössä",
-    "loading": "Lähetetään",
-    "iconButton": "Arkistoi",
-    "pin": "Kiinnitä",
-    "colour": "Väri",
-    "inputs": "Kentät",
-    "email": "Sähköposti",
-    "emailPlaceholder": "nimi{'@'}example.com",
-    "password": "Salasana",
-    "passwordError": "Käytä vähintään 10 merkkiä.",
-    "displayName": "Näyttönimi",
-    "disabledInput": "Ei muokattavissa",
-    "message": "Viesti",
-    "messagePlaceholder": "Kirjoita jotain…",
-    "checkboxes": "Valintaruudut",
-    "checkboxMilk": "Maito",
-    "checkboxBread": "Leipä",
-    "checkboxDisabled": "Ei käytössä",
-    "notices": "Ilmoitukset",
-    "noticeNeutral": "Roskakorissa olevat muistiinpanot poistetaan 7 päivän kuluttua.",
-    "noticeInfo": "Päivitys on saatavilla.",
-    "noticeWarning": "3 muutosta on vielä lähettämättä.",
-    "noticeError": "Salasana on väärä.",
-    "noticeSuccess": "Salasana vaihdettu.",
-    "tokens": "Tokenit",
-    "palette": "Muistiinpanojen värit",
-    "noteTitle": "Muistiinpanon otsikko",
-    "noteBody": "Mustetekstiä muistiinpanon värillä."
   },
   "notFound": "Sivua ei ole olemassa.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Ota uudelleen käyttöön",
       "delete": "Poista tili",
       "deleteTitle": "Poistetaanko {name}?",
-      "deleteMessage": "Käyttäjän tili, muistiinpanot ja kuvat poistetaan pysyvästi."
+      "deleteMessage": "Käyttäjän tili, tiedot, kuvat ja tiedostot poistetaan pysyvästi."
     },
     "registration": {
       "title": "Rekisteröityminen",
@@ -176,8 +130,8 @@
       "title": "Rajat",
       "range": "Anna kokonaisluku väliltä {min}–{max}.",
       "trash_retention_days": {
-        "label": "Roskakorin säilytysaika (päivää)",
-        "hint": "Lasketaan siitä, kun muistiinpano siirretään roskakoriin. 0 säilyttää muistiinpanot, kunnes roskakori tyhjennetään käsin."
+        "label": "Poista roskakorista, kun on kulunut (päivää)",
+        "hint": "Lasketaan siitä, kun jokin siirretään roskakoriin. 0 säilyttää kohteet, tietojoukot ja sivut, kunnes roskakori tyhjennetään käsin."
       },
       "max_image_mb": {
         "label": "Kuvan enimmäiskoko (MB)",
@@ -187,9 +141,9 @@
         "label": "Uloskirjaus käyttämättömyyden jälkeen (päivää)",
         "hint": "Kuinka kauan käyttäjät pysyvät kirjautuneina avaamatta sovellusta. Jokainen käynti nollaa ajan."
       },
-      "shortenTitle": "Poistetaanko vanhemmat muistiinpanot roskakorista?",
+      "shortenTitle": "Poistetaanko vanhemmat roskakorin sisällöt?",
       "shortenConfirm": "Tallenna ja poista",
-      "shortenMessage": "Muistiinpanot, jotka ovat olleet roskakorissa yli {days} päivän, poistetaan pysyvästi tunnin kuluessa. | Muistiinpanot, jotka ovat olleet roskakorissa yli {days} päivää, poistetaan pysyvästi tunnin kuluessa."
+      "shortenMessage": "Kaikki, mikä on ollut roskakorissa yli {days} päivän, poistetaan pysyvästi tunnin kuluessa. | Kaikki, mikä on ollut roskakorissa yli {days} päivää, poistetaan pysyvästi tunnin kuluessa."
     },
     "status": {
       "title": "Instanssi",
@@ -243,7 +197,7 @@
     "totp_enabled": "Kaksivaiheinen vahvistus on jo käytössä.",
     "no_password": "Kertakirjautumista käyttävät tilit saavat kaksivaiheisen vahvistuksen sen kautta.",
     "insufficient_scope": "Tällä tunnuksella on vain lukuoikeus.",
-    "storage_full": "Tallennustilasi on täynnä. Vapauta tilaa poistamalla muistiinpanoja tai kuvia.",
+    "storage_full": "Tallennustilasi on täynnä. Vapauta tilaa poistamalla kohteita, kuvia tai tiedostoja.",
     "captcha_failed": "Suorita captcha-tarkistus.",
     "captcha_unavailable": "Captcha-palveluun ei saatu yhteyttä. Yritä uudelleen.",
     "captcha_secret_invalid": "Captcha-palvelu ei hyväksy tätä salaista avainta.",
@@ -258,7 +212,7 @@
     "error": "Synkronointivirhe",
     "unauthorized": "Kirjautunut ulos",
     "unsent": "{count} lähettämätön muutos | {count} lähettämätöntä muutosta",
-    "signInAgain": "Istuntosi on päättynyt. Muistiinpanot säilyvät tällä laitteella. Kirjaudu uudelleen sisään, niin ne synkronoidaan.",
+    "signInAgain": "Istuntosi on päättynyt. Tietosi säilyvät tällä laitteella. Kirjaudu uudelleen sisään, niin ne synkronoidaan.",
     "rejected": "Palvelin hylkäsi {count} muutoksen. | Palvelin hylkäsi {count} muutosta.",
     "unsentLabel": "Lähettämättömät muutokset",
     "rejectedLabel": "Palvelimen hylkäämät",
@@ -266,9 +220,9 @@
     "never": "Ei koskaan",
     "now": "Synkronoi nyt",
     "pullFailed": {
-      "offline": "Olet offline-tilassa. Muistiinpanot synkronoidaan, kun olet taas verkossa.",
+      "offline": "Olet offline-tilassa. Muutokset synkronoidaan, kun olet taas verkossa.",
       "error": "Synkronointi epäonnistui. Sitä yritetään automaattisesti uudelleen.",
-      "unauthorized": "Istuntosi on päättynyt. Kirjaudu uudelleen sisään, niin muistiinpanot synkronoidaan."
+      "unauthorized": "Istuntosi on päättynyt. Kirjaudu uudelleen sisään, niin muutokset synkronoidaan."
     },
     "about": {
       "idle": "Yhdistetään palvelimeen.",
@@ -276,7 +230,7 @@
       "synced": "Kaikki tämän laitteen tiedot ovat palvelimella.",
       "offline": "Muutokset tallennetaan tälle laitteelle ja synkronoidaan, kun olet taas verkossa.",
       "error": "Edellinen synkronointi epäonnistui. Sitä yritetään automaattisesti uudelleen.",
-      "unauthorized": "Muistiinpanot säilyvät tällä laitteella. Kirjaudu uudelleen sisään, niin ne synkronoidaan."
+      "unauthorized": "Tietosi säilyvät tällä laitteella. Kirjaudu uudelleen sisään, niin ne synkronoidaan."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Tällä laitteella on {count} muutos, joka ei ole vielä päässyt palvelimelle. Se menetetään. | Tällä laitteella on {count} muutosta, jotka eivät ole vielä päässeet palvelimelle. Ne menetetään.",
     "discard": "Hylkää ja jatka"
   },
-  "note": {
-    "title": "Otsikko",
-    "body": "Kirjoita muistiinpano…",
-    "untitled": "Nimetön muistiinpano",
-    "emptyCard": "Tyhjä muistiinpano",
-    "editor": "Muokkaa muistiinpanoa",
-    "color": "Taustaväri",
-    "pin": "Kiinnitä muistiinpano",
-    "unpin": "Irrota muistiinpano",
-    "archive": "Arkistoi",
-    "unarchive": "Palauta arkistosta",
-    "more": "Lisää",
-    "delete": "Poista muistiinpano",
-    "copy": "Tee kopio",
-    "restore": "Palauta",
-    "deleteForever": "Poista pysyvästi",
-    "deleteForeverTitle": "Poistetaanko muistiinpano pysyvästi?",
-    "deleteForeverMessage": "Se poistetaan kaikilta laitteiltasi. Tätä ei voi kumota.",
-    "archived": "Muistiinpano arkistoitu",
-    "unarchived": "Muistiinpano palautettu arkistosta",
-    "trashed": "Muistiinpano siirretty roskakoriin",
-    "discarded": "Tyhjä muistiinpano hylättiin",
-    "restored": "Muistiinpano palautettu",
-    "copied": "Kopio luotu",
-    "edited": "Muokattu {time}",
-    "conflictCopy": "Ristiriitainen kopio",
-    "openOriginal": "Avaa alkuperäinen",
-    "dismissConflict": "Ohita",
-    "showCheckboxes": "Näytä valintaruudut",
-    "hideCheckboxes": "Piilota valintaruudut"
-  },
-  "checklist": {
-    "item": "Luettelon kohde",
-    "add": "Luettelon kohde",
-    "remove": "Poista kohde",
-    "checked": "{count} merkitty kohde | {count} merkittyä kohdetta"
-  },
-  "colors": {
-    "default": "Oletus",
-    "coral": "Koralli",
-    "peach": "Persikka",
-    "sand": "Hiekka",
-    "mint": "Minttu",
-    "sage": "Salvia",
-    "fog": "Usva",
-    "storm": "Myrsky",
-    "dusk": "Hämärä",
-    "blossom": "Kukka",
-    "clay": "Savi",
-    "chalk": "Liitu"
-  },
-  "format": {
-    "title": "Muotoilu",
-    "h1": "Otsikko 1",
-    "h2": "Otsikko 2",
-    "normal": "Normaali teksti",
-    "bold": "Lihavointi",
-    "italic": "Kursivointi",
-    "underline": "Alleviivaus",
-    "clear": "Tyhjennä muotoilu"
-  },
-  "composer": {
-    "placeholder": "Kirjoita muistiinpano…",
-    "new": "Uusi muistiinpano",
-    "newList": "Uusi luettelo"
-  },
-  "notes": {
-    "pinned": "Kiinnitetyt",
-    "others": "Muut",
-    "active": "Muistiinpanot",
-    "archived": "Arkisto"
-  },
-  "empty": {
-    "notes": "Lisäämäsi muistiinpanot näkyvät tässä",
-    "archive": "Arkistoidut muistiinpanot näkyvät tässä",
-    "trash": "Roskakorissa ei ole muistiinpanoja",
-    "label": "Tällä tunnisteella ei ole vielä muistiinpanoja",
-    "search": "Ei vastaavia muistiinpanoja",
-    "searchPrompt": "Hae muistiinpanoista"
-  },
-  "trash": {
-    "notice": "Roskakorissa olevat muistiinpanot poistetaan {days} päivän kuluttua. | Roskakorissa olevat muistiinpanot poistetaan {days} päivän kuluttua.",
-    "empty": "Tyhjennä roskakori",
-    "emptyTitle": "Tyhjennetäänkö roskakori?",
-    "emptyMessage": "Kaikki roskakorin muistiinpanot poistetaan pysyvästi kaikilta laitteiltasi."
-  },
   "nav": {
     "label": "Päänavigointi",
-    "notes": "Muistiinpanot",
     "archive": "Arkisto",
-    "trash": "Roskakori"
+    "trash": "Roskakori",
+    "today": "Tänään",
+    "upcoming": "Tulossa",
+    "starred": "Tähdellä merkityt",
+    "pages": "Sivut",
+    "datasets": "Tietojoukot"
   },
   "topbar": {
     "menu": "Päävalikko",
-    "settings": "Näyttöasetukset",
-    "gridView": "Ruudukkonäkymä",
-    "listView": "Luettelonäkymä"
-  },
-  "labels": {
-    "edit": "Muokkaa tunnisteita",
-    "new": "Luo uusi tunniste",
-    "add": "Lisää tunniste",
-    "pickerTitle": "Muistiinpanon tunnisteet",
-    "filter": "Kirjoita tunnisteen nimi",
-    "create": "Luo ”{name}”",
-    "exists": "Samanniminen tunniste on jo olemassa.",
-    "deleted": "Tunniste poistettu",
-    "delete": "Poista tunniste {name}",
-    "rename": "Nimeä tunniste {name} uudelleen",
-    "remove": "Poista tunniste {name} muistiinpanosta",
-    "removed": "Tunniste poistettu muistiinpanosta"
+    "settings": "Näyttöasetukset"
   },
   "pwa": {
     "updateReady": "Päivitys saatavilla",
     "reload": "Lataa uudelleen",
-    "installHint": "Lisää sovellus kotivalikkoon: avaa Safarin Jaa-valikko (uudemmissa iPhoneissa se on ⋯-kohdan alla) ja valitse ”Lisää Koti-valikkoon” (kohdasta ”Näytä lisää”, jos sitä ei näy). Muuten Safari voi poistaa muistiinpanosi tältä laitteelta, jos sovellusta ei käytetä viikkoon.",
+    "installHint": "Lisää sovellus kotivalikkoon: avaa Safarin Jaa-valikko (uudemmissa iPhoneissa se on ⋯-kohdan alla) ja valitse ”Lisää Koti-valikkoon” (kohdasta ”Näytä lisää”, jos sitä ei näy). Muuten Safari voi poistaa tietosi tältä laitteelta, jos sovellusta ei käytetä viikkoon.",
     "installFirst": "Lisää sovellus ensin kotivalikkoon, niin kirjaudut sisään vain kerran: avaa Safarin Jaa-valikko (uudemmissa iPhoneissa se on ⋯-kohdan alla) ja valitse ”Lisää Koti-valikkoon” (kohdasta ”Näytä lisää”, jos sitä ei näy).",
     "dismiss": "Selvä"
-  },
-  "selection": {
-    "select": "Valitse muistiinpano",
-    "count": "{count} valittuna",
-    "clear": "Tyhjennä valinta",
-    "labels": "Muuta tunnisteita",
-    "archived": "{count} muistiinpano arkistoitu | {count} muistiinpanoa arkistoitu",
-    "unarchived": "{count} muistiinpano palautettu arkistosta | {count} muistiinpanoa palautettu arkistosta",
-    "trashed": "{count} muistiinpano siirretty roskakoriin | {count} muistiinpanoa siirretty roskakoriin",
-    "restored": "{count} muistiinpano palautettu | {count} muistiinpanoa palautettu",
-    "deleteForeverTitle": "Poistetaanko muistiinpano pysyvästi? | Poistetaanko {count} muistiinpanoa pysyvästi?"
   },
   "settings": {
     "downloadOnDemand": "Lataa kuvat tarvittaessa",
@@ -421,16 +266,13 @@
       "title": "Profiili",
       "language": "Kieli",
       "languageSystem": "Sama kuin laitteessa",
-      "view": "Muistiinpanojen asettelu",
-      "grid": "Ruudukko",
-      "list": "Luettelo",
       "timeFormat": "Ajan muoto",
       "hours24": "24 tuntia",
       "hours12": "12 tuntia"
     },
     "storage": {
       "title": "Tallennustila",
-      "intro": "Muistiinpanojesi teksti ja kuvasi, myös roskakorissa olevat muistiinpanot."
+      "intro": "Tietojoukkojesi ja sivujesi teksti, kuvasi ja tiedostosi, myös roskakorissa olevat."
     },
     "device": {
       "title": "Tämä laite",
@@ -438,7 +280,7 @@
       "textSize": "Tekstin koko",
       "textSizeHint": "iPhonessa ja iPadissa teksti seuraa myös järjestelmän tekstin kokoa.",
       "onDemandHint": "Kuvat pysyvät palvelimella, kunnes napautat niitä. Säästää dataa ja tilaa laitteella.",
-      "usage": "{size} tällä laitteella: itse sovellus sekä siihen ladatut muistiinpanot ja kuvat",
+      "usage": "{size} tällä laitteella: itse sovellus sekä siihen ladatut tiedot, kuvat ja tiedostot",
       "textSizes": {
         "s": "Pieni",
         "m": "Oletus",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Poista tili",
-      "intro": "Poistaa tilisi ja kaikki muistiinpanosi, tunnisteesi ja kuvasi palvelimelta ja tältä laitteelta. Tätä ei voi kumota.",
+      "intro": "Poistaa tilisi ja kaikki tietojoukkosi, sivusi, kuvasi ja tiedostosi palvelimelta ja tältä laitteelta. Tätä ei voi kumota.",
       "email": "Sähköpostiosoitteesi",
       "submit": "Poista tili",
       "confirmTitle": "Poistetaanko tilisi?",
-      "confirmMessage": "Kaikki muistiinpanosi, tunnisteesi ja kuvasi poistetaan pysyvästi.",
+      "confirmMessage": "Kaikki tietojoukkosi, sivusi, kuvasi ja tiedostosi poistetaan pysyvästi.",
       "lastAdmin": "Olet ainoa ylläpitäjä. Tee ensin joku muu ylläpitäjäksi."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "API-tunnukset",
-      "intro": "Tunnusten avulla skriptit voivat lukea tai muuttaa muistiinpanojasi REST-rajapinnan kautta. Ne eivät pääse tiliisi, suojausasetuksiin tai ylläpitoon.",
+      "intro": "Tunnusten avulla skriptit voivat lukea tai muuttaa tietojoukkojasi ja niiden kohteita REST-rajapinnan kautta. Ne eivät pääse tiliisi, suojausasetuksiin tai ylläpitoon.",
       "docs": "Lue API-dokumentaatio.",
       "name": "Nimi",
       "scope": "Käyttöoikeus",
@@ -519,21 +361,10 @@
       "title": "Suojaus"
     }
   },
-  "images": {
-    "add": "Lisää kuva",
-    "newNote": "Uusi muistiinpano kuvalla",
-    "remove": "Poista kuva",
-    "download": "Lataa kuva",
-    "viewer": "Kuva",
-    "previous": "Edellinen kuva",
-    "next": "Seuraava kuva",
-    "unsupported": "Vain JPEG-, PNG-, WebP- ja GIF-kuvia voi lisätä.",
-    "unreadable": "Kuvaa ei voitu lukea.",
-    "too_large": "Kuvan koko voi olla enintään {mb} MB."
-  },
   "search": {
     "placeholder": "Hae",
-    "close": "Sulje haku"
+    "close": "Sulje haku",
+    "title": "Haku"
   },
   "oidc": {
     "signIn": "Kirjaudu {provider}-tilillä",
@@ -543,13 +374,16 @@
     "title": "Tallennustila",
     "used": "Käytetty {used} / {limit}",
     "usedUnlimited": "Käytetty {used}",
-    "full": "Tallennustilasi on täynnä. Vapauta tilaa poistamalla muistiinpanoja tai kuvia.",
-    "fullNotice": "Tallennustilasi on täynnä: voit muokata ja poistaa muistiinpanoja, mutta et luoda uusia tai lisätä kuvia ennen kuin vapautat tilaa.",
+    "full": "Tallennustilasi on täynnä. Vapauta tilaa poistamalla kohteita, kuvia tai tiedostoja.",
+    "fullNotice": "Tallennustilasi on täynnä: voit muokata ja poistaa, mutta et lisätä kohteita, kuvia tai tiedostoja ennen kuin vapautat tilaa.",
     "details": "Tiedot"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Captchaa ei voitu ladata.",
     "retry": "Yritä uudelleen"
+  },
+  "empty": {
+    "soon": "Tätä osaa sovelluksesta rakennetaan vielä."
   }
 }

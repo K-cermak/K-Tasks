@@ -67,7 +67,7 @@ export default defineConfig({
         // the server rather than from a cached copy.
         globIgnores: ['captcha.html'],
         navigateFallback: '/index.html',
-        // The API is never cached: notes live in IndexedDB, and responses are per user.
+        // The API is never cached: the data lives in IndexedDB, and responses are per user.
         navigateFallbackDenylist: [/^\/api\//, /^\/captcha\.html/],
         cleanupOutdatedCaches: true,
         // The first visit, such as the first launch from the iOS Home Screen, is protected offline

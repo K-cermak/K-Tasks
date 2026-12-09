@@ -6,7 +6,7 @@ import { db } from '@/db/schema'
 import { useInstanceStore } from './instance'
 
 const config: PublicConfig = {
-  app_name: 'Notes',
+  app_name: 'Tasks',
   version: '1.0.0',
   setup_required: false,
   registration_open: false,

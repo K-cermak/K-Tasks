@@ -1,11 +1,6 @@
 {
   "home": {
-    "tagline": "Notas que funcionam sem ligação e se sincronizam entre os seus dispositivos.",
     "version": "Versão {version}",
-    "loading": "A ligar ao servidor…",
-    "error": "Não foi possível contactar o servidor.",
-    "showcase": "Mostruário de design",
-    "signedInAs": "Sessão iniciada como {name} ({email}).",
     "signOut": "Terminar sessão"
   },
   "theme": {
@@ -13,47 +8,6 @@
     "system": "Sistema",
     "light": "Claro",
     "dark": "Escuro"
-  },
-  "showcase": {
-    "title": "Mostruário de design",
-    "intro": "Controlos básicos e tokens. Esta página serve para rever o design e será removida.",
-    "typography": "Tipografia",
-    "headingSample": "Compras para o fim de semana",
-    "bodySample": "O texto do corpo usa Geist a 14 px. As etiquetas usam 13 px na cor atenuada e os metadados 12 px em letra monoespaçada.",
-    "metaSample": "Editada: 14:32",
-    "buttons": "Botões",
-    "primary": "Guardar alterações",
-    "secondary": "Cancelar",
-    "ghost": "Mais opções",
-    "danger": "Eliminar definitivamente",
-    "disabled": "Desativado",
-    "loading": "A enviar",
-    "iconButton": "Arquivar",
-    "pin": "Fixar",
-    "colour": "Cor",
-    "inputs": "Campos",
-    "email": "Email",
-    "emailPlaceholder": "nome{'@'}exemplo.com",
-    "password": "Palavra-passe",
-    "passwordError": "Utilize pelo menos 10 carateres.",
-    "displayName": "Nome a apresentar",
-    "disabledInput": "Não editável",
-    "message": "Mensagem",
-    "messagePlaceholder": "Escreva algo…",
-    "checkboxes": "Caixas de verificação",
-    "checkboxMilk": "Leite",
-    "checkboxBread": "Pão",
-    "checkboxDisabled": "Desativada",
-    "notices": "Avisos",
-    "noticeNeutral": "As notas no lixo são eliminadas ao fim de 7 dias.",
-    "noticeInfo": "Está disponível uma atualização.",
-    "noticeWarning": "Ainda não foram enviadas 3 alterações.",
-    "noticeError": "A palavra-passe não está correta.",
-    "noticeSuccess": "Palavra-passe alterada.",
-    "tokens": "Tokens",
-    "palette": "Cores das notas",
-    "noteTitle": "Título da nota",
-    "noteBody": "Texto a tinta sobre a cor da nota."
   },
   "notFound": "Esta página não existe.",
   "common": {
@@ -136,7 +90,7 @@
       "reactivate": "Reativar",
       "delete": "Eliminar conta",
       "deleteTitle": "Eliminar {name}?",
-      "deleteMessage": "A conta, as notas e as imagens desta pessoa são eliminadas definitivamente."
+      "deleteMessage": "A conta, os dados, as imagens e os ficheiros desta pessoa são eliminados definitivamente."
     },
     "registration": {
       "title": "Registo",
@@ -176,8 +130,8 @@
       "title": "Limites",
       "range": "Introduza um número inteiro entre {min} e {max}.",
       "trash_retention_days": {
-        "label": "Eliminar notas do lixo ao fim de (dias)",
-        "hint": "Contado a partir do momento em que a nota é movida para o lixo. Com 0, as notas ficam até o lixo ser esvaziado manualmente."
+        "label": "Eliminar do lixo ao fim de (dias)",
+        "hint": "Contado a partir do momento em que algo é movido para o lixo. Com 0, os itens, os conjuntos de dados e as páginas ficam até o lixo ser esvaziado manualmente."
       },
       "max_image_mb": {
         "label": "Tamanho máximo da imagem (MB)",
@@ -187,9 +141,9 @@
         "label": "Terminar sessão após inatividade (dias)",
         "hint": "Durante quanto tempo a sessão se mantém iniciada sem abrir a aplicação. Cada visita reinicia a contagem."
       },
-      "shortenTitle": "Eliminar as notas mais antigas do lixo?",
+      "shortenTitle": "Eliminar os itens mais antigos do lixo?",
       "shortenConfirm": "Guardar e eliminar",
-      "shortenMessage": "As notas que estão no lixo há mais de {days} dia serão eliminadas definitivamente dentro de uma hora. | As notas que estão no lixo há mais de {days} dias serão eliminadas definitivamente dentro de uma hora."
+      "shortenMessage": "Tudo o que está no lixo há mais de {days} dia será eliminado definitivamente dentro de uma hora. | Tudo o que está no lixo há mais de {days} dias será eliminado definitivamente dentro de uma hora."
     },
     "status": {
       "title": "Instância",
@@ -243,7 +197,7 @@
     "totp_enabled": "A validação em dois passos já está ativada.",
     "no_password": "As contas que utilizam o início de sessão único recebem dele a validação em dois passos.",
     "insufficient_scope": "Este token só permite leitura.",
-    "storage_full": "O seu armazenamento está cheio. Elimine notas ou imagens para libertar espaço.",
+    "storage_full": "O seu armazenamento está cheio. Elimine itens, imagens ou ficheiros para libertar espaço.",
     "captcha_failed": "Conclua a verificação do captcha.",
     "captcha_unavailable": "Não foi possível contactar o serviço de captcha. Tente novamente.",
     "captcha_secret_invalid": "O fornecedor do captcha não aceita esta chave secreta.",
@@ -258,7 +212,7 @@
     "error": "Erro de sincronização",
     "unauthorized": "Sessão terminada",
     "unsent": "{count} alteração por enviar | {count} alterações por enviar",
-    "signInAgain": "A sua sessão terminou. As suas notas continuam neste dispositivo; inicie sessão novamente para as sincronizar.",
+    "signInAgain": "A sua sessão terminou. Os seus dados continuam neste dispositivo; inicie sessão novamente para os sincronizar.",
     "rejected": "O servidor recusou {count} alteração. | O servidor recusou {count} alterações.",
     "unsentLabel": "Alterações por enviar",
     "rejectedLabel": "Recusadas pelo servidor",
@@ -266,9 +220,9 @@
     "never": "Nunca",
     "now": "Sincronizar agora",
     "pullFailed": {
-      "offline": "Está sem ligação. As suas notas serão sincronizadas quando voltar a ter ligação.",
+      "offline": "Está sem ligação. As suas alterações serão sincronizadas quando voltar a ter ligação.",
       "error": "A sincronização falhou. Será repetida automaticamente.",
-      "unauthorized": "A sua sessão terminou. Inicie sessão novamente para sincronizar as suas notas."
+      "unauthorized": "A sua sessão terminou. Inicie sessão novamente para sincronizar as suas alterações."
     },
     "about": {
       "idle": "A ligar ao servidor.",
@@ -276,7 +230,7 @@
       "synced": "Tudo o que está neste dispositivo está no servidor.",
       "offline": "As alterações são guardadas neste dispositivo e sincronizadas quando voltar a ter ligação.",
       "error": "A última sincronização falhou. Será repetida automaticamente.",
-      "unauthorized": "As suas notas continuam neste dispositivo. Inicie sessão novamente para as sincronizar."
+      "unauthorized": "Os seus dados continuam neste dispositivo. Inicie sessão novamente para os sincronizar."
     }
   },
   "session": {
@@ -284,135 +238,26 @@
     "unsentMessage": "Este dispositivo tem {count} alteração que não chegou ao servidor. Será perdida. | Este dispositivo tem {count} alterações que não chegaram ao servidor. Serão perdidas.",
     "discard": "Rejeitar e continuar"
   },
-  "note": {
-    "title": "Título",
-    "body": "Tome nota…",
-    "untitled": "Nota sem título",
-    "emptyCard": "Nota vazia",
-    "editor": "Editar nota",
-    "color": "Cor de fundo",
-    "pin": "Fixar nota",
-    "unpin": "Desafixar nota",
-    "archive": "Arquivar",
-    "unarchive": "Desarquivar",
-    "more": "Mais",
-    "delete": "Eliminar nota",
-    "copy": "Fazer uma cópia",
-    "restore": "Restaurar",
-    "deleteForever": "Eliminar definitivamente",
-    "deleteForeverTitle": "Eliminar esta nota definitivamente?",
-    "deleteForeverMessage": "Será removida de todos os seus dispositivos. Esta ação não pode ser anulada.",
-    "archived": "Nota arquivada",
-    "unarchived": "Nota desarquivada",
-    "trashed": "Nota movida para o lixo",
-    "discarded": "Nota vazia descartada",
-    "restored": "Nota restaurada",
-    "copied": "Cópia criada",
-    "edited": "Editada: {time}",
-    "conflictCopy": "Cópia em conflito",
-    "openOriginal": "Abrir original",
-    "dismissConflict": "Ignorar",
-    "showCheckboxes": "Mostrar caixas de verificação",
-    "hideCheckboxes": "Ocultar caixas de verificação"
-  },
-  "checklist": {
-    "item": "Item da lista",
-    "add": "Item da lista",
-    "remove": "Remover item",
-    "checked": "{count} item marcado | {count} itens marcados"
-  },
-  "colors": {
-    "default": "Predefinição",
-    "coral": "Coral",
-    "peach": "Pêssego",
-    "sand": "Areia",
-    "mint": "Menta",
-    "sage": "Salva",
-    "fog": "Nevoeiro",
-    "storm": "Tempestade",
-    "dusk": "Crepúsculo",
-    "blossom": "Flor",
-    "clay": "Argila",
-    "chalk": "Giz"
-  },
-  "format": {
-    "title": "Formatação",
-    "h1": "Título 1",
-    "h2": "Título 2",
-    "normal": "Texto normal",
-    "bold": "Negrito",
-    "italic": "Itálico",
-    "underline": "Sublinhado",
-    "clear": "Limpar formatação"
-  },
-  "composer": {
-    "placeholder": "Tome nota…",
-    "new": "Nova nota",
-    "newList": "Nova lista"
-  },
-  "notes": {
-    "pinned": "Fixadas",
-    "others": "Outras",
-    "active": "Notas",
-    "archived": "Arquivo"
-  },
-  "empty": {
-    "notes": "As notas que adicionar aparecem aqui",
-    "archive": "As suas notas arquivadas aparecem aqui",
-    "trash": "Não há notas no lixo",
-    "label": "Ainda não há notas com esta etiqueta",
-    "search": "Nenhuma nota corresponde à pesquisa",
-    "searchPrompt": "Pesquise as suas notas"
-  },
-  "trash": {
-    "notice": "As notas no lixo são eliminadas ao fim de {days} dia. | As notas no lixo são eliminadas ao fim de {days} dias.",
-    "empty": "Esvaziar lixo",
-    "emptyTitle": "Esvaziar o lixo?",
-    "emptyMessage": "Todas as notas no lixo serão eliminadas definitivamente em todos os seus dispositivos."
-  },
   "nav": {
     "label": "Principal",
-    "notes": "Notas",
     "archive": "Arquivo",
-    "trash": "Lixo"
+    "trash": "Lixo",
+    "today": "Hoje",
+    "upcoming": "Próximos",
+    "starred": "Favoritos",
+    "pages": "Páginas",
+    "datasets": "Conjuntos de dados"
   },
   "topbar": {
     "menu": "Menu principal",
-    "settings": "Opções de apresentação",
-    "gridView": "Vista em grelha",
-    "listView": "Vista em lista"
-  },
-  "labels": {
-    "edit": "Editar etiquetas",
-    "new": "Criar nova etiqueta",
-    "add": "Adicionar etiqueta",
-    "pickerTitle": "Etiquetar nota",
-    "filter": "Introduza o nome da etiqueta",
-    "create": "Criar «{name}»",
-    "exists": "Já existe uma etiqueta com este nome.",
-    "deleted": "Etiqueta eliminada",
-    "delete": "Eliminar a etiqueta {name}",
-    "rename": "Mudar o nome da etiqueta {name}",
-    "remove": "Remover a etiqueta {name}",
-    "removed": "Etiqueta removida da nota"
+    "settings": "Opções de apresentação"
   },
   "pwa": {
     "updateReady": "Atualização disponível",
     "reload": "Recarregar",
-    "installHint": "Adicione esta aplicação ao ecrã principal: abra o menu Partilhar do Safari (nos iPhone mais recentes está em ⋯) e escolha «Adicionar ao ecrã principal» (em «Ver mais», se não aparecer). Caso contrário, o Safari pode remover as suas notas deste dispositivo após uma semana sem utilização.",
+    "installHint": "Adicione esta aplicação ao ecrã principal: abra o menu Partilhar do Safari (nos iPhone mais recentes está em ⋯) e escolha «Adicionar ao ecrã principal» (em «Ver mais», se não aparecer). Caso contrário, o Safari pode remover os seus dados deste dispositivo após uma semana sem utilização.",
     "installFirst": "Adicione primeiro a aplicação ao ecrã principal, para iniciar sessão só uma vez: abra o menu Partilhar do Safari (nos iPhone mais recentes está em ⋯) e escolha «Adicionar ao ecrã principal» (em «Ver mais», se não aparecer).",
     "dismiss": "Entendi"
-  },
-  "selection": {
-    "select": "Selecionar nota",
-    "count": "Selecionadas: {count}",
-    "clear": "Limpar seleção",
-    "labels": "Alterar etiquetas",
-    "archived": "{count} nota arquivada | {count} notas arquivadas",
-    "unarchived": "{count} nota desarquivada | {count} notas desarquivadas",
-    "trashed": "{count} nota movida para o lixo | {count} notas movidas para o lixo",
-    "restored": "{count} nota restaurada | {count} notas restauradas",
-    "deleteForeverTitle": "Eliminar esta nota definitivamente? | Eliminar {count} notas definitivamente?"
   },
   "settings": {
     "downloadOnDemand": "Transferir imagens a pedido",
@@ -421,16 +266,13 @@
       "title": "Perfil",
       "language": "Idioma",
       "languageSystem": "Igual ao do dispositivo",
-      "view": "Esquema das notas",
-      "grid": "Grelha",
-      "list": "Lista",
       "timeFormat": "Formato da hora",
       "hours24": "24 horas",
       "hours12": "12 horas"
     },
     "storage": {
       "title": "Armazenamento",
-      "intro": "O texto das suas notas e as suas imagens, incluindo as notas no lixo."
+      "intro": "O texto dos seus conjuntos de dados e páginas, as suas imagens e os seus ficheiros, incluindo o que está no lixo."
     },
     "device": {
       "title": "Este dispositivo",
@@ -438,7 +280,7 @@
       "textSize": "Tamanho do texto",
       "textSizeHint": "No iPhone ou iPad, o texto também segue o tamanho do texto definido no sistema.",
       "onDemandHint": "As imagens ficam no servidor até lhes tocar. Poupa dados e espaço no dispositivo.",
-      "usage": "{size} neste dispositivo: a própria aplicação e as notas e imagens transferidas para ele",
+      "usage": "{size} neste dispositivo: a própria aplicação e os dados, imagens e ficheiros transferidos para ele",
       "textSizes": {
         "s": "Pequeno",
         "m": "Predefinido",
@@ -479,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Eliminar conta",
-      "intro": "Elimina a sua conta com todas as suas notas, etiquetas e imagens, no servidor e neste dispositivo. Esta ação não pode ser anulada.",
+      "intro": "Elimina a sua conta com todos os seus conjuntos de dados, páginas, imagens e ficheiros, no servidor e neste dispositivo. Esta ação não pode ser anulada.",
       "email": "O seu endereço de email",
       "submit": "Eliminar conta",
       "confirmTitle": "Eliminar a sua conta?",
-      "confirmMessage": "Todas as suas notas, etiquetas e imagens serão eliminadas definitivamente.",
+      "confirmMessage": "Todos os seus conjuntos de dados, páginas, imagens e ficheiros serão eliminados definitivamente.",
       "lastAdmin": "É o único administrador. Torne primeiro outra pessoa administrador."
     },
     "sessions": {
@@ -496,7 +338,7 @@
     },
     "tokens": {
       "title": "Tokens de API",
-      "intro": "Os tokens permitem que scripts leiam ou alterem as suas notas através da API REST. Não têm acesso à sua conta, às definições de segurança nem à administração.",
+      "intro": "Os tokens permitem que scripts leiam ou alterem os seus conjuntos de dados e itens através da API REST. Não têm acesso à sua conta, às definições de segurança nem à administração.",
       "docs": "Consulte a documentação da API.",
       "name": "Nome",
       "scope": "Acesso",
@@ -519,21 +361,10 @@
       "title": "Segurança"
     }
   },
-  "images": {
-    "add": "Adicionar imagem",
-    "newNote": "Nova nota com imagem",
-    "remove": "Remover imagem",
-    "download": "Transferir imagem",
-    "viewer": "Imagem",
-    "previous": "Imagem anterior",
-    "next": "Imagem seguinte",
-    "unsupported": "Só é possível adicionar imagens JPEG, PNG, WebP e GIF.",
-    "unreadable": "Não foi possível ler esta imagem.",
-    "too_large": "As imagens podem ter, no máximo, {mb} MB."
-  },
   "search": {
     "placeholder": "Pesquisar",
-    "close": "Fechar pesquisa"
+    "close": "Fechar pesquisa",
+    "title": "Pesquisar"
   },
   "oidc": {
     "signIn": "Iniciar sessão com {provider}",
@@ -543,13 +374,16 @@
     "title": "Armazenamento",
     "used": "{used} de {limit} utilizados",
     "usedUnlimited": "{used} utilizados",
-    "full": "O seu armazenamento está cheio. Elimine notas ou imagens para libertar espaço.",
-    "fullNotice": "O seu armazenamento está cheio: pode editar e eliminar notas, mas não pode criar notas nem adicionar imagens até libertar espaço.",
+    "full": "O seu armazenamento está cheio. Elimine itens, imagens ou ficheiros para libertar espaço.",
+    "fullNotice": "O seu armazenamento está cheio: pode editar e eliminar, mas não pode adicionar itens, imagens nem ficheiros até libertar espaço.",
     "details": "Detalhes"
   },
   "captcha": {
     "title": "Captcha",
     "failed": "Não foi possível carregar o captcha.",
     "retry": "Tentar novamente"
+  },
+  "empty": {
+    "soon": "Esta parte da aplicação ainda está em construção."
   }
 }

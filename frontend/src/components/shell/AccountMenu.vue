@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from 'reka-ui'
 import { ref } from 'vue'
-import { Check, LayoutGrid, LogOut, Rows3, Settings, Shield } from '@lucide/vue'
+import { Check, LogOut, Settings, Shield } from '@lucide/vue'
 import { themes } from '@/theme'
 import { useSubmit } from '@/composables/useSubmit'
 import { useSessionStore } from '@/stores/session'
@@ -65,18 +65,6 @@ async function logout(): Promise<void> {
         </DropdownMenuLabel>
         <DropdownMenuSeparator class="ui-menu-separator" />
         <template v-if="compact">
-          <DropdownMenuItem
-            :class="menuItem"
-            @select="
-              session.updateProfile({
-                default_view: session.user?.default_view === 'list' ? 'grid' : 'list',
-              })
-            "
-          >
-            <LayoutGrid v-if="session.user?.default_view === 'list'" :size="16" />
-            <Rows3 v-else :size="16" />
-            {{ $t(session.user?.default_view === 'list' ? 'topbar.gridView' : 'topbar.listView') }}
-          </DropdownMenuItem>
           <DropdownMenuLabel class="ui-menu-label">{{ $t('theme.label') }}</DropdownMenuLabel>
           <DropdownMenuRadioGroup
             :model-value="session.user?.theme"
