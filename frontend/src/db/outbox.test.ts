@@ -47,6 +47,21 @@ describe('outbox coalescing', () => {
     ])
   })
 
+  it('does not merge into an op older than another row\'s op', async () => {
+    const db = testDatabase()
+    await upsert(db, { name: 'Books' })
+    await db.transaction('rw', db.outbox, () =>
+      enqueueUpsert(db, 'property', 'p', { dataset_id: 'one' }, 0),
+    )
+    await upsert(db, { done_property_id: 'p' })
+    const entries = await db.outbox.orderBy('seq').toArray()
+    expect(entries.map((e) => [e.entityId, e.fields])).toEqual([
+      ['one', { name: 'Books' }],
+      ['p', { dataset_id: 'one' }],
+      ['one', { done_property_id: 'p' }],
+    ])
+  })
+
   it('forgets a row that never reached the server', async () => {
     const db = testDatabase()
     await upsert(db, { title: 'Oops' })

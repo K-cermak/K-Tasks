@@ -96,7 +96,7 @@ describe('repositories', () => {
     })
     const values = await Promise.all(ids.map(async (id) => (await db.items.get(id))!.values[genre]))
     expect(values).toEqual([drama!.id, drama!.id, undefined])
-    const [op] = await db.outbox.filter((o) => o.entityId === genre).toArray()
+    const op = (await db.outbox.filter((o) => o.entityId === genre).toArray()).at(-1)
     expect(op).toMatchObject({ fields: { type: 'select' }, derived: 1 })
     // Away from options and the options go; a role the new type cannot hold is cleared.
     await update('dataset', ds, { due_property_id: await prop(db, ds, 'date', 'Due') }, db)
