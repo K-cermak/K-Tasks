@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Ovaj dio aplikacije još se izrađuje."
+  },
+  "conversion": {
+    "yes": "Da"
   }
 }

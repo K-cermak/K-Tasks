@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Tätä osaa sovelluksesta rakennetaan vielä."
+  },
+  "conversion": {
+    "yes": "Kyllä"
   }
 }

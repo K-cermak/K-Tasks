@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Den här delen av appen är fortfarande under uppbyggnad."
+  },
+  "conversion": {
+    "yes": "Ja"
   }
 }

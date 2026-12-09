@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Phần này của ứng dụng vẫn đang được xây dựng."
+  },
+  "conversion": {
+    "yes": "Có"
   }
 }

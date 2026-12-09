@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Esta parte de la app aún está en construcción."
+  },
+  "conversion": {
+    "yes": "Sí"
   }
 }

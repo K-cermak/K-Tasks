@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Uygulamanın bu bölümü hâlâ yapım aşamasında."
+  },
+  "conversion": {
+    "yes": "Evet"
   }
 }

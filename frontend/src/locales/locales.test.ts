@@ -75,3 +75,21 @@ describe('locales', () => {
     })
   }
 })
+
+// The server names the option a checked checkbox becomes (SPEC 5.5); both sides must agree.
+const server = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<string>('../../../backend/app/locales/*.json', {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    }),
+  ).map(([path, text]) => [path.split('/').pop()!.replace('.json', ''), JSON.parse(text)]),
+)
+
+describe('texts shared with the server', () => {
+  it.each(locales.map((l) => l.code))('%s says Yes like the server', (code) => {
+    expect(server[code]?.conversion.yes).toBeTruthy()
+    expect(flatten(files[code]!)['conversion.yes']).toBe(server[code].conversion.yes)
+  })
+})

@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Ta del aplikacije je še v izdelavi."
+  },
+  "conversion": {
+    "yes": "Da"
   }
 }

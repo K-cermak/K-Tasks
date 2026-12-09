@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Aquesta part de l’aplicació encara s’està construint."
+  },
+  "conversion": {
+    "yes": "Sí"
   }
 }

@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "See osa rakendusest on alles tegemisel."
+  },
+  "conversion": {
+    "yes": "Jah"
   }
 }

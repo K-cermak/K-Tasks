@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Az alkalmazásnak ez a része még készül."
+  },
+  "conversion": {
+    "yes": "Igen"
   }
 }

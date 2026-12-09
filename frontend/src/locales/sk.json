@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Táto časť aplikácie sa ešte vyvíja."
+  },
+  "conversion": {
+    "yes": "Áno"
   }
 }

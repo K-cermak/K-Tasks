@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Ši programos dalis dar kuriama."
+  },
+  "conversion": {
+    "yes": "Taip"
   }
 }

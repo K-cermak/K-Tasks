@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Bagian aplikasi ini masih dalam pengembangan."
+  },
+  "conversion": {
+    "yes": "Ya"
   }
 }

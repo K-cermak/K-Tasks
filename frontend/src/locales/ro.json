@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Această parte a aplicației este încă în lucru."
+  },
+  "conversion": {
+    "yes": "Da"
   }
 }

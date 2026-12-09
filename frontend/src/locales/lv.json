@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Šī lietotnes daļa vēl tiek izstrādāta."
+  },
+  "conversion": {
+    "yes": "Jā"
   }
 }

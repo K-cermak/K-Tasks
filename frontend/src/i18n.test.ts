@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { applyLocale, applyTimeFormat, i18n, matchLocale, pluralIndex } from './i18n'
+import { applyLocale, applyTimeFormat, i18n, matchLocale, pluralIndex, textIn } from './i18n'
 import { locales } from './locales'
 
 const afternoon = new Date(2026, 0, 5, 13, 5)
@@ -99,5 +99,14 @@ describe('applyLocale', () => {
       Object.defineProperty(Navigator.prototype, 'languages', languages)
       delete (navigator as unknown as Record<string, unknown>).languages
     }
+  })
+})
+
+describe('textIn', () => {
+  it('gives a text in another language without switching the interface', async () => {
+    await applyLocale('en')
+    expect(await textIn('cs', 'conversion.yes')).toBe('Ano')
+    expect(i18n.global.locale.value).toBe('en')
+    expect(await textIn('xx', 'conversion.yes')).toBe('Yes')
   })
 })

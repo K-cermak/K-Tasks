@@ -5,7 +5,8 @@ import { useRoute, useRouter } from 'vue-router'
 import { setLucideProps } from '@lucide/vue'
 import AppSnackbar from '@/components/AppSnackbar.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
-import { applyLocale, applyTimeFormat, deviceLocale } from '@/i18n'
+import { applyLocale, applyTimeFormat, deviceLocale, textIn } from '@/i18n'
+import { setYesWord } from '@/db/repo'
 import { registerServiceWorker, trackVisualViewport } from '@/pwa'
 import { applyTheme, rememberTheme } from '@/theme'
 import { startTextSize } from '@/textSize'
@@ -79,6 +80,18 @@ watch(
   { immediate: true },
 )
 watch(() => session.user?.time_format, applyTimeFormat, { immediate: true })
+
+// A checked checkbox converted to options becomes "Yes" in the account's language, the same word
+// the server uses (SPEC 5.5), whatever language this device shows.
+watch(
+  () => {
+    const user = session.user
+    if (!user) return 'en'
+    return user.locale !== 'system' ? user.locale : (user.device_locale ?? 'en')
+  },
+  async (language) => setYesWord(await textIn(language, 'conversion.yes')),
+  { immediate: true },
+)
 
 // A profile change made offline goes out once sync works again.
 watch(

@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Esta parte do app ainda está em construção."
+  },
+  "conversion": {
+    "yes": "Sim"
   }
 }

@@ -107,6 +107,25 @@ export function deviceLocale(): string {
 
 let requested = 'en'
 
+async function loadMessages(locale: string): Promise<boolean> {
+  if (i18n.global.availableLocales.includes(locale)) return true
+  const load = loaders[`./locales/${locale}.json`]
+  if (!load) return false
+  try {
+    i18n.global.setLocaleMessage(locale, await load())
+    return true
+  } catch {
+    // Not cached yet and offline.
+    return false
+  }
+}
+
+/** A text in a given language without switching the interface to it; English if not at hand. */
+export async function textIn(code: string, key: string): Promise<string> {
+  const locale = byCode.has(code) && (await loadMessages(code)) ? code : 'en'
+  return i18n.global.t(key, {}, { locale })
+}
+
 /**
  * Switches the interface language. "system", no choice or a language the app does not have
  * follow the device.
@@ -114,16 +133,8 @@ let requested = 'en'
 export async function applyLocale(code: string | undefined): Promise<void> {
   const locale = code && byCode.has(code) ? code : matchLocale(navigator.languages)
   requested = locale
-  if (!i18n.global.availableLocales.includes(locale)) {
-    const load = loaders[`./locales/${locale}.json`]
-    if (!load) return
-    try {
-      i18n.global.setLocaleMessage(locale, await load())
-    } catch {
-      // Not cached yet and offline: the current language stays until the next start.
-      return
-    }
-  }
+  // Not cached yet and offline: the current language stays until the next start.
+  if (!(await loadMessages(locale))) return
   // A quicker later switch has already won.
   if (requested !== locale) return
   i18n.global.locale.value = locale

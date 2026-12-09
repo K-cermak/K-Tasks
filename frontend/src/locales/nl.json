@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Dit onderdeel van de app is nog in aanbouw."
+  },
+  "conversion": {
+    "yes": "Ja"
   }
 }

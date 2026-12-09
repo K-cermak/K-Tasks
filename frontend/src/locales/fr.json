@@ -385,5 +385,8 @@
   },
   "empty": {
     "soon": "Cette partie de l’application est encore en cours de développement."
+  },
+  "conversion": {
+    "yes": "Oui"
   }
 }
