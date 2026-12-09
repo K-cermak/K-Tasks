@@ -6,6 +6,28 @@ export interface RichNode {
   content?: RichNode[]
 }
 
+/** How deep lists may nest (SPEC 4.5), as the server checks. */
+export const MAX_LIST_DEPTH = 3
+
+const isList = (node: RichNode) => node.type === 'bulletList' || node.type === 'orderedList'
+
+/**
+ * Lists nested deeper than the server accepts, as from a paste, with the items below the limit
+ * moved up to the deepest level allowed.
+ */
+export function limitLists(doc: RichNode, max = MAX_LIST_DEPTH): RichNode {
+  const fix = (list: RichNode, depth: number): RichNode => ({
+    ...list,
+    content: (list.content ?? []).flatMap((item) => {
+      const [paragraph, nested] = item.content ?? []
+      if (!paragraph || !nested) return [item]
+      if (depth < max) return [{ ...item, content: [paragraph, fix(nested, depth + 1)] }]
+      return [{ ...item, content: [paragraph] }, ...(fix(nested, depth).content ?? [])]
+    }),
+  })
+  return { ...doc, content: (doc.content ?? []).map((b) => (isList(b) ? fix(b, 1) : b)) }
+}
+
 export function emptyDoc(): RichNode {
   return { type: 'doc', content: [] }
 }

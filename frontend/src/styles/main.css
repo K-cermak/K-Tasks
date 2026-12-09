@@ -93,6 +93,103 @@
   }
 }
 
+/* Item notes in the editor and where they are shown (from K-Notes): headings stay modest. */
+@layer components {
+  .rich-text h3,
+  .ProseMirror h1 {
+    font-size: calc(var(--type) * 1.125);
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .rich-text h4,
+  .ProseMirror h2 {
+    font-size: calc(var(--type) * 0.9375);
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .rich-text > * + *,
+  .ProseMirror > * + * {
+    margin-top: 2px;
+  }
+
+  .ProseMirror {
+    position: relative;
+    /* The whole empty body is the tap target, not just its first line (WCAG target size). */
+    min-height: calc(var(--type) * 3);
+    outline: none;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    word-break: break-word;
+    font-variant-ligatures: none;
+    font-feature-settings: 'liga' 0;
+    -webkit-touch-callout: none;
+  }
+
+  /* iOS zooms into a focused field whose text is under 16 px, and the zoom pushes the editor's
+     toolbar off screen; on touch screens the note text is never smaller, whatever the text size. */
+  @media (pointer: coarse) {
+    .ProseMirror {
+      --editor-type: max(16px, var(--type));
+      font-size: var(--editor-type);
+    }
+
+    .ProseMirror h1 {
+      font-size: calc(var(--editor-type) * 1.25);
+    }
+
+    .ProseMirror h2 {
+      font-size: calc(var(--editor-type) * 1.0625);
+    }
+  }
+
+  .ProseMirror [contenteditable='false'] {
+    white-space: normal;
+  }
+
+  .ProseMirror-hideselection *::selection {
+    background: transparent;
+  }
+
+  .ProseMirror-separator {
+    display: inline !important;
+    border: none !important;
+    margin: 0 !important;
+  }
+
+  /* Lists of SPEC 4.5: bullets, numbers, nested up to three levels. */
+  .rich-text :is(ul, ol),
+  .ProseMirror :is(ul, ol) {
+    padding-inline-start: 22px;
+  }
+
+  .rich-text ul,
+  .ProseMirror ul {
+    list-style: disc;
+  }
+
+  .rich-text ol,
+  .ProseMirror ol {
+    list-style: decimal;
+  }
+
+  .rich-text ul ul,
+  .ProseMirror ul ul {
+    list-style: circle;
+  }
+
+  .ProseMirror p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    color: var(--faint);
+    pointer-events: none;
+  }
+}
+
 /* Reka places popovers and menus beside their trigger with a transform on a wrapper; as a bottom
    sheet on a phone (.ui-sheet) the panel places itself, which it can only do against the viewport
    while no transform (or the promise of one) makes the wrapper its frame. */
