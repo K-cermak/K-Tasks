@@ -250,6 +250,19 @@ describe('sync cycle', () => {
     expect(titles()).toEqual(['Before', 'Held', 'After'])
   })
 
+  it('does not pull while an op that changed other rows here waits to be sent', async () => {
+    const db = testDatabase()
+    const server = new FakeServer()
+    await queue(db, { dataset_id: 'other' })
+    await db.outbox.update(1, { derived: 1, heldUntil: Date.now() + 60_000 })
+    const { engine } = makeEngine(db, server)
+    await engine.start()
+    expect(server.log).toEqual([])
+    await db.outbox.update(1, { heldUntil: 0 })
+    await engine.sync()
+    expect(server.log).toEqual(['push:1', 'pull:0'])
+  })
+
   it('pulls until has_more is false', async () => {
     const db = testDatabase()
     const server = new FakeServer()

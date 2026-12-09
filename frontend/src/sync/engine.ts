@@ -276,6 +276,9 @@ export class SyncEngine {
   }
 
   private async pull(): Promise<void> {
+    // Pulled rows would undo what an op still waiting here derived on this device (a move's
+    // mapped values, its subtasks), since the server has not seen it yet. It waits for the push.
+    if (await this.db.outbox.filter((e) => e.derived === 1).count()) return
     let since = (await getMeta<number>(this.db, 'cursor')) ?? 0
     for (;;) {
       const response = await this.transport.pull(since)
