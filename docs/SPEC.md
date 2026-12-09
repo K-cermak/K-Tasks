@@ -224,7 +224,7 @@ As in K-Calendar, first-run setup, registration and accepting an invite send the
 | `phone` | string, at most 64 characters | | |
 | `created`, `edited`, `completed` | none | | Read-only, from `created_at`, `updated_at`, `completed_at` |
 
-A new status property gets the options "Not started", "In progress" and "Done", one in each group. A status property may have several options in a group.
+A new status property gets the options "Not started", "In progress" and "Done", one in each group. A status property may have several options in a group. A new item, made in the interface or through the REST API, gets the first option of the `todo` group of each status property of its dataset unless it is made with a value for it.
 
 A valid value also meets these rules; anything else is not a value of the type (coercion, section 5.2):
 
