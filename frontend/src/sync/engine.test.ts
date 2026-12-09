@@ -232,6 +232,24 @@ describe('sync cycle', () => {
     expect(await db.outbox.count()).toBe(1)
   })
 
+  it('waits with ops held for Undo, and with the ops after them, until the hold ends', async () => {
+    const db = testDatabase()
+    const server = new FakeServer()
+    await queue(db, { title: 'Before' })
+    await queue(db, { title: 'Held' })
+    await db.outbox.update(2, { heldUntil: Date.now() + 150 })
+    await queue(db, { title: 'After' })
+    const { engine } = makeEngine(db, server)
+    const request = vi.spyOn(engine, 'request')
+    await engine.start()
+    const titles = () => server.pushes.flatMap((p) => p.ops.map((o) => o.fields.title))
+    expect(titles()).toEqual(['Before'])
+    expect(request.mock.lastCall?.[0]).toBeGreaterThan(0)
+    await new Promise((resolve) => setTimeout(resolve, 200))
+    await engine.sync()
+    expect(titles()).toEqual(['Before', 'Held', 'After'])
+  })
+
   it('pulls until has_more is false', async () => {
     const db = testDatabase()
     const server = new FakeServer()

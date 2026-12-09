@@ -71,6 +71,8 @@ export class SyncEngine {
   private events: EventSource | null = null
   private eventsClosed = false
   private detach: (() => void)[] = []
+  /** When the first op held for Undo may go, or 0. */
+  private heldUntil = 0
   state: SyncState = 'idle'
 
   constructor(options: EngineOptions) {
@@ -166,6 +168,7 @@ export class SyncEngine {
       return
     }
     this.failures = 0
+    if (this.heldUntil) this.request(Math.max(0, this.heldUntil - Date.now()))
     // The connection may have dropped while the last request was answered; the offline event that
     // reported it must not be overwritten.
     this.setState(typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'synced')
@@ -177,7 +180,14 @@ export class SyncEngine {
     const maxBytes = this.options.maxBatchBytes ?? MAX_BATCH_BYTES
     const batch: OutboxEntry[] = []
     let bytes = 0
+    const now = Date.now()
+    this.heldUntil = 0
     for (const entry of await this.db.outbox.orderBy('seq').toArray()) {
+      // Later ops wait too: they may build on what the held one does.
+      if (entry.heldUntil && entry.heldUntil > now) {
+        this.heldUntil = entry.heldUntil
+        break
+      }
       if (entry.inFlight || skip.has(entry.opId) || (await this.blobs.holdsBack(entry))) continue
       const size = JSON.stringify(entry.fields).length + 200
       // A single op larger than the limit still goes, on its own.

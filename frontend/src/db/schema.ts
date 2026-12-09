@@ -58,6 +58,8 @@ export interface OutboxEntry {
   inFlight: 0 | 1
   /** 1 when the op changed other rows here too; if the server refuses it, everything is pulled again. */
   derived: 0 | 1
+  /** Until when the op waits on this device, so the action it belongs to can be undone (undo.ts). */
+  heldUntil?: number
 }
 
 export interface MetaEntry {
