@@ -1,0 +1,20 @@
+/*
+ * The palette of the user's data: dataset and option colours (SPEC 12). The server stores the
+ * key (for example "teal"), so each theme can use its own value of a hue. Light values are dark
+ * enough to read as a small square or an icon on white; dark values are lifted so they do not sink into the page.
+ */
+:root {
+  --hue-red: light-dark(#dc3e42, #ff6166);
+  --hue-orange: light-dark(#e5600e, #ff8b3e);
+  --hue-amber: light-dark(#c98a00, #ffc53d);
+  --hue-lime: light-dark(#5e9b1e, #a6d65a);
+  --hue-green: light-dark(#2b9a66, #3dd68c);
+  --hue-teal: light-dark(#0d9b8a, #0bd8b6);
+  --hue-cyan: light-dark(#0797b9, #4ccce6);
+  --hue-blue: light-dark(#0d74ce, #70b8ff);
+  --hue-indigo: light-dark(#3a5bc7, #9eb1ff);
+  --hue-violet: light-dark(#8347b9, #d19dff);
+  --hue-pink: light-dark(#cf3897, #ff8dcc);
+  --hue-brown: light-dark(#a07553, #dbb594);
+  --hue-graphite: light-dark(#646464, #b4b4b4);
+}

@@ -52,7 +52,7 @@ export function useSheetDrag(handle: Ref<HTMLElement | null>, close: () => void)
   }
 
   function onStart(event: TouchEvent): void {
-    // The drawer's swipe and pulling to sync listen on the window; a touch on a sheet is not theirs.
+    // The drawer's swipe and pulling to refresh listen on the window; a touch on a sheet is not theirs.
     event.stopPropagation()
     if (start) {
       // A second finger: a pinch, not a drag.
@@ -109,15 +109,23 @@ export function useSheetDrag(handle: Ref<HTMLElement | null>, close: () => void)
       fadeBackdrop('0')
       // The closing animation has no start of its own, so the sheet sinks on from where it is.
       close()
+      // A sheet that asks first, such as an editor with changes, stays open and settles back.
+      setTimeout(() => {
+        if (sheet?.isConnected && sheet.dataset.state !== 'closed') settle()
+      }, 50)
       return
     }
     onCancel()
   }
 
   function onCancel(): void {
-    const settle = claimed
+    const wasClaimed = claimed
     reset()
-    if (!settle || !sheet) return
+    if (wasClaimed) settle()
+  }
+
+  function settle(): void {
+    if (!sheet) return
     sheet.style.transition = 'transform var(--motion-fast) var(--motion-ease)'
     sheet.style.transform = ''
     fadeBackdrop('')

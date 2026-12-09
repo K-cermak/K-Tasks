@@ -3,6 +3,7 @@
  *   tokens.css  colours, type and motion as custom properties
  *   base.css    element defaults and keyframes
  *   ui.css      shared interface elements as .ui-* classes
+ *   palette.css the hues of the user's data (from K-Calendar)
  * Below: the tokens exposed to Tailwind, and the styles only this app needs.
  */
 @import 'tailwindcss';
@@ -11,6 +12,7 @@
 @import './tokens.css';
 @import './base.css';
 @import './ui.css';
+@import './palette.css';
 
 /* Resetting the default palette, radii and shadows means a raw colour or a rounded corner cannot slip in through a utility class. */
 @theme {
@@ -97,4 +99,46 @@
 [data-reka-popper-content-wrapper]:has(> .ui-sheet) {
   transform: none !important;
   will-change: auto !important;
+}
+
+/*
+ * A sheet (.ui-sheet) that holds a form rather than a menu: taller on a phone, with its own
+ * scrolling area, and a dialog in the middle of a wider screen (UiSheet, as in K-Calendar).
+ */
+.ui-sheet.app-sheet {
+  /* Above the on-screen keyboard (--viewport-bottom, from pwa.ts), and no taller than the part of
+     the screen it leaves, so the end of a form can be scrolled into view while typing. */
+  max-height: calc(var(--viewport-height, 100dvh) - 48px);
+  overflow: hidden;
+
+  @media (min-width: 640px) {
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    left: 50%;
+    width: min(560px, calc(100% - 32px));
+    max-height: calc(100dvh - 64px);
+    padding: 0;
+    border: 1px solid var(--line);
+    translate: -50% -50%;
+    animation-name: ui-rise;
+
+    &[data-state='closed'] {
+      animation-name: ui-sink;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: ui-fade;
+
+    &[data-state='closed'] {
+      animation-name: ui-fade-out;
+    }
+  }
+}
+
+/* The dimmed page behind a sheet fades out with it, as the overlay of a dialog does. */
+.ui-sheet-backdrop[data-state='closed'] {
+  pointer-events: none;
+  animation: ui-fade-out var(--motion-fast) var(--motion-ease) both;
 }
