@@ -2,6 +2,8 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { api, call } from '@/api/client'
+import { deviceTimeZone } from '@/device'
+import { deviceLocale } from '@/i18n'
 import { useCaptcha } from '@/composables/useCaptcha'
 import { useSubmit } from '@/composables/useSubmit'
 import { useSessionStore } from '@/stores/session'
@@ -27,6 +29,8 @@ async function submit(): Promise<void> {
           display_name: displayName.value,
           password: password.value,
           captcha_token: captchaToken.value,
+          timezone: deviceTimeZone(),
+          device_locale: deviceLocale(),
         },
       }),
     ),

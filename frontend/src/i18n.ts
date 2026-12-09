@@ -100,6 +100,11 @@ export function matchLocale(preferred: readonly string[]): string {
   return 'en'
 }
 
+/** The language "system" stands for on this device. */
+export function deviceLocale(): string {
+  return matchLocale(navigator.languages)
+}
+
 let requested = 'en'
 
 /**

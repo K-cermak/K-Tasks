@@ -3,6 +3,8 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import branding from '@branding'
 import { api, call } from '@/api/client'
+import { deviceTimeZone } from '@/device'
+import { deviceLocale } from '@/i18n'
 import { useSubmit } from '@/composables/useSubmit'
 import { useInstanceStore } from '@/stores/instance'
 import { useSessionStore } from '@/stores/session'
@@ -23,7 +25,13 @@ async function submit(): Promise<void> {
   const me = await attempt(() =>
     call(() =>
       api.POST('/api/v1/auth/setup', {
-        body: { email: email.value, display_name: displayName.value, password: password.value },
+        body: {
+          email: email.value,
+          display_name: displayName.value,
+          password: password.value,
+          timezone: deviceTimeZone(),
+          device_locale: deviceLocale(),
+        },
       }),
     ),
   )

@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { setLucideProps } from '@lucide/vue'
 import AppSnackbar from '@/components/AppSnackbar.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
-import { applyLocale, applyTimeFormat } from '@/i18n'
+import { applyLocale, applyTimeFormat, deviceLocale } from '@/i18n'
 import { registerServiceWorker, trackVisualViewport } from '@/pwa'
 import { applyTheme, rememberTheme } from '@/theme'
 import { startTextSize } from '@/textSize'
@@ -65,6 +65,19 @@ watch(
 )
 
 watch(() => session.user?.locale, applyLocale, { immediate: true })
+
+// The server writes texts, such as the first dataset's name, in the language "system" picks here,
+// which it cannot see itself (SPEC 10). Saved quietly: nothing on screen depends on it.
+watch(
+  () =>
+    session.user &&
+    session.user.locale === 'system' &&
+    session.user.device_locale !== deviceLocale(),
+  (stale) => {
+    if (stale) void session.updateProfile({ device_locale: deviceLocale() })
+  },
+  { immediate: true },
+)
 watch(() => session.user?.time_format, applyTimeFormat, { immediate: true })
 
 // A profile change made offline goes out once sync works again.
