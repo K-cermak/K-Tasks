@@ -47,7 +47,7 @@ describe('outbox coalescing', () => {
     ])
   })
 
-  it('does not merge into an op older than another row\'s op', async () => {
+  it("does not merge into an op older than another row's op", async () => {
     const db = testDatabase()
     await upsert(db, { name: 'Books' })
     await db.transaction('rw', db.outbox, () =>
