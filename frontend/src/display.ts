@@ -94,3 +94,30 @@ export function formatMoment(ms: number): string {
   const sameDay = localDate(ms) === localDate(Date.now())
   return d(new Date(ms), sameDay ? 'time' : 'dateTime')
 }
+
+/** A calculation's result as a footer or a group header shows it (SPEC 6.1). */
+export function formatCalc(
+  result: number | string | null | undefined,
+  calc: string,
+  property: { type: string; config: object } | undefined,
+): string {
+  if (result === null || result === undefined) return ''
+  const { t } = i18n.global
+  if (typeof result === 'string') return formatDate(result, undefined, false)
+  if (calc.startsWith('percent')) {
+    return new Intl.NumberFormat(locale(), { style: 'percent', maximumFractionDigits: 1 }).format(
+      result / 100,
+    )
+  }
+  if (calc === 'date_range') return t('views.calc.days', { count: result }, result)
+  if (calc.startsWith('count') || calc === 'checked' || calc === 'unchecked') {
+    return new Intl.NumberFormat(locale()).format(result)
+  }
+  if (property?.type === 'number') {
+    const config = property.config as NumberConfig
+    // An average of whole numbers still shows a fraction, unless the property fixes the decimals.
+    const decimals = config.decimals ?? (Number.isInteger(result) ? null : 2)
+    return formatNumber(result, { ...config, decimals })
+  }
+  return new Intl.NumberFormat(locale(), { maximumFractionDigits: 2 }).format(result)
+}

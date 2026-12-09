@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Hae",
     "close": "Sulje haku",
-    "title": "Haku"
+    "title": "Haku",
+    "prompt": "Kirjoita hakeaksesi otsikoista, muistiinpanoista, arvoista, tietojoukoista ja sivuilta.",
+    "nothing": "Mikään ei vastaa hakua ”{query}”.",
+    "places": "Tietojoukot ja sivut",
+    "more": "Ja {count} muuta"
   },
   "oidc": {
     "signIn": "Kirjaudu {provider}-tilillä",
@@ -601,6 +605,165 @@
       "todo": "Tekemättä",
       "progress": "Kesken",
       "done": "Valmis"
+    },
+    "settings": "Näkymän asetukset",
+    "weekOf": "Viikko {date} alkaen",
+    "due": {
+      "overdue": "Myöhässä",
+      "today": "Tänään",
+      "tomorrow": "Huomenna",
+      "this_week": "Tällä viikolla",
+      "later": "Myöhemmin"
+    },
+    "filter": {
+      "button": "Suodata",
+      "title": "Näytä kohteet, joissa",
+      "where": "Jossa",
+      "and": "ja",
+      "or": "tai",
+      "join": "Yhdistä ehdot sanalla",
+      "property": "Ominaisuus",
+      "condition": "Ehto",
+      "value": "Arvo",
+      "remove": "Poista ehto",
+      "addCondition": "Lisää ehto",
+      "addGroup": "Lisää ryhmä"
+    },
+    "conditions": {
+      "contains": "sisältää",
+      "not_contains": "ei sisällä",
+      "is": "on",
+      "is_not": "ei ole",
+      "starts_with": "alkaa",
+      "ends_with": "päättyy",
+      "empty": "on tyhjä",
+      "not_empty": "ei ole tyhjä",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "on valittu",
+      "unchecked": "ei ole valittu",
+      "before": "on ennen",
+      "after": "on jälkeen",
+      "on_or_before": "on viimeistään",
+      "on_or_after": "on aikaisintaan",
+      "within": "on aikavälillä",
+      "any_of": "on jokin näistä",
+      "none_of": "ei ole mikään näistä",
+      "all_of": "sisältää kaikki nämä",
+      "group_any_of": "on ryhmässä"
+    },
+    "relative": {
+      "date": "Tarkka päivämäärä",
+      "today": "tänään",
+      "tomorrow": "huomenna",
+      "yesterday": "eilen",
+      "this_week": "tällä viikolla",
+      "last_week": "viime viikolla",
+      "next_week": "ensi viikolla",
+      "this_month": "tässä kuussa",
+      "last_month": "viime kuussa",
+      "next_month": "ensi kuussa",
+      "this_year": "tänä vuonna",
+      "last_year": "viime vuonna",
+      "next_year": "ensi vuonna",
+      "past_days": "viime päivinä",
+      "next_days": "seuraavina päivinä",
+      "days": "Päiviä"
+    },
+    "sort": {
+      "button": "Lajittele",
+      "title": "Lajitteluperuste",
+      "property": "Ominaisuus",
+      "direction": "Suunta",
+      "asc": "Nouseva",
+      "desc": "Laskeva",
+      "remove": "Poista lajittelu",
+      "add": "Lisää lajittelu",
+      "doneLast": "Valmiit viimeisinä",
+      "hint": "Ilman lajittelua kohteet pysyvät siinä järjestyksessä, johon vedät ne."
+    },
+    "group": {
+      "button": "Ryhmittele",
+      "title": "Ryhmittelyperuste",
+      "columns": "Sarakkeiden peruste",
+      "property": "Ominaisuus",
+      "none": "Ei ryhmittelyä",
+      "by": "Ryhmittelyperuste",
+      "modes": {
+        "option": "Jokainen arvo",
+        "status_group": "Tilaryhmä",
+        "day": "Päivä",
+        "week": "Viikko",
+        "month": "Kuukausi",
+        "year": "Vuosi",
+        "due": "Määräaika (Myöhässä, Tänään, Huomenna…)"
+      },
+      "hideEmpty": "Piilota tyhjät ryhmät",
+      "shown": "Näytettävät ryhmät",
+      "hint": "Päivämäärät ryhmitellään päivän, viikon, kuukauden tai vuoden mukaan; määräaika myös ryhmiin Myöhässä, Tänään, Huomenna, Tällä viikolla ja Myöhemmin.",
+      "toggle": "Tiivistä tai laajenna ryhmä"
+    },
+    "props": {
+      "button": "Ominaisuudet",
+      "title": "Näytettävät ominaisuudet",
+      "hide": "Piilota {name}",
+      "show": "Näytä {name}",
+      "edit": "Muokkaa tietojoukon ominaisuuksia"
+    },
+    "options": {
+      "button": "Asetukset",
+      "showDone": "Näytä valmiit kohteet",
+      "cardSize": "Kortin koko",
+      "sizes": {
+        "small": "Pieni",
+        "medium": "Keskikokoinen",
+        "large": "Suuri"
+      },
+      "cover": "Näytä kansikuva"
+    },
+    "table": {
+      "new": "Uusi",
+      "resize": "Muuta leveyttä vetämällä",
+      "columnMenu": "Sarake {name}",
+      "editProperty": "Muokkaa ominaisuutta",
+      "sortAsc": "Lajittele nousevasti",
+      "sortDesc": "Lajittele laskevasti",
+      "hide": "Piilota sarake"
+    },
+    "calc": {
+      "add": "Laske",
+      "none": "Ei laskentaa",
+      "for": "Laskenta: {name}",
+      "days": "{count} päivä | {count} päivää"
+    },
+    "calcs": {
+      "count_all": "Määrä",
+      "count_values": "Arvoja",
+      "count_empty": "Tyhjiä",
+      "count_unique": "Yksilöllisiä",
+      "percent_empty": "Tyhjiä %",
+      "percent_not_empty": "Ei tyhjiä %",
+      "sum": "Summa",
+      "average": "Keskiarvo",
+      "median": "Mediaani",
+      "min": "Pienin",
+      "max": "Suurin",
+      "range": "Vaihteluväli",
+      "earliest": "Aikaisin",
+      "latest": "Viimeisin",
+      "date_range": "Aikaväli",
+      "checked": "Valittuja",
+      "unchecked": "Ei valittuja",
+      "percent_checked": "Valittuja %",
+      "percent_done": "Valmiita %"
+    },
+    "board": {
+      "needsProperty": "Taulu tarvitsee sarakkeitaan varten valinta-, tila- tai valintaruutuominaisuuden.",
+      "addTo": "Lisää sarakkeeseen {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Ei ole muuta tietojoukkoa, johon sen voisi siirtää.",
     "conflictCopy": "Tämä on kopio, joka syntyi, kun kohdetta muokattiin kahdessa paikassa yhtä aikaa.",
     "openOriginal": "Avaa alkuperäinen",
-    "dismissConflict": "Säilytä molemmat"
+    "dismissConflict": "Säilytä molemmat",
+    "notDone": "Ei valmis",
+    "moveManyTitle": "Siirretäänkö {count} kohde tietojoukkoon {name}? | Siirretäänkö {count} kohdetta tietojoukkoon {name}?"
   },
   "values": {
     "empty": "Tyhjä",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Se on jo lähetetty, eikä sitä voi enää kumota."
+  },
+  "cross": {
+    "overdue": "Myöhässä",
+    "todayEmpty": "Mikään ei eräänny tänään.",
+    "upcomingHint": "Kaikista tietojoukoista, joissa on määräaika",
+    "upcomingEmpty": "Mitään ei ole tulossa.",
+    "starredHint": "Tähdellä merkityt kohteet, jotka eivät ole vielä valmiita",
+    "starredEmpty": "Ei tähdellä merkittyjä kohteita."
+  },
+  "selection": {
+    "label": "Valitut kohteet",
+    "count": "{count} valittu | {count} valittu",
+    "clear": "Tyhjennä valinta",
+    "setProperty": "Aseta ominaisuus…",
+    "value": "Arvo",
+    "apply": "Aseta {count} kohteelle | Aseta {count} kohteelle"
   }
 }

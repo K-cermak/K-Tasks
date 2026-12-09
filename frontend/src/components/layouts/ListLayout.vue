@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
 import { VueDraggable } from 'vue-draggable-plus'
+import { useWindowVirtualizer } from '@tanstack/vue-virtual'
 import { ChevronDown, Plus } from '@lucide/vue'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import type { DatasetData } from '@/composables/useDataset'
@@ -11,10 +11,13 @@ import { insertKeys } from '@/db/positions'
 import { purge, update } from '@/db/repo'
 import type { LocalItem } from '@/db/schema'
 import { trashItems } from '@/actions'
-import { NO_VALUE } from '@/query/group'
+import { useSelectionStore } from '@/stores/selection'
 import { useSyncStore } from '@/stores/sync'
 import OptionChip from '@/components/items/OptionChip.vue'
+import { groupLabel, groupValues } from './groups'
 import ListRow from './ListRow.vue'
+import { clickSelects } from './shared'
+import { longPress } from '@/composables/useLongPress'
 
 /**
  * The list layout of SPEC 6.2: rows with subtasks under their parent, done items in a Done section
@@ -30,7 +33,6 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ open: [id: string] }>()
 
-const { t } = useI18n()
 const sync = useSyncStore()
 const fine = useMediaQuery('(pointer: fine)')
 const { evaluated, today } = useEvaluated(props.data, () => props.view)
@@ -77,32 +79,26 @@ interface Section {
 const sections = computed<Section[]>(() => {
   const result = evaluated.value
   if (!result) return []
-  const optionName = (key: string) => props.data.optionById.value.get(key)
   // A grouping by a property that is gone groups nothing (SPEC 4.8).
   if (!props.view.group || result.groups[0]?.key === '') {
     const items = result.items.filter((i) => !isDone(i))
     return [{ key: 'all', count: items.length, rows: rowsOf(items) }]
   }
+  const grouping = props.view.group
+  const property = props.data.properties.value.find((p) => p.id === grouping.prop)
   return result.groups.flatMap((group) => {
     const items = group.items.filter((i) => !isDone(i))
-    if (!items.length && props.view.group?.hide_empty) return []
-    const option = optionName(group.key)
-    const label =
-      group.key === NO_VALUE
-        ? { name: t('views.noValue') }
-        : option
-          ? { name: option.name, color: option.color }
-          : { name: groupLabel(group.key) }
+    if (!items.length && grouping.hide_empty) return []
+    const label = groupLabel(
+      group.key,
+      grouping,
+      property,
+      props.data.optionById.value,
+      today.value,
+    )
     return [{ key: group.key, label, count: items.length, rows: rowsOf(items) }]
   })
 })
-
-function groupLabel(key: string): string {
-  if (['todo', 'progress', 'done'].includes(key)) return t(`views.statusGroups.${key}`)
-  if (key === 'true') return t('views.checked')
-  if (key === 'false') return t('views.unchecked')
-  return key
-}
 
 const doneItems = computed(() => (evaluated.value?.items ?? []).filter(isDone))
 const doneRows = computed(() => rowsOf(doneItems.value))
@@ -188,15 +184,9 @@ const subtaskCounts = computed(() => {
 const subtaskCount = (item: LocalItem) => subtaskCounts.value.get(item.id)
 
 /** Values a new item in a group gets, so it lands in that group. */
-function groupValues(key: string): Record<string, unknown> {
-  const grouping = props.view.group
-  if (!grouping || key === NO_VALUE || key === 'all') return {}
-  const property = props.data.properties.value.find((p) => p.id === grouping.prop)
-  if (!property) return {}
-  if (property.type === 'select' || property.type === 'status') return { [property.id]: key }
-  if (property.type === 'multi') return { [property.id]: [key] }
-  if (property.type === 'checkbox') return { [property.id]: key === 'true' }
-  return {}
+function valuesFor(key: string): Record<string, unknown> {
+  const property = props.data.properties.value.find((p) => p.id === props.view.group?.prop)
+  return groupValues(key, props.view.group, property, props.data.options.value)
 }
 
 const adding = ref('')
@@ -219,7 +209,7 @@ async function onEnter(row: Row, section: string, caretAtStart: boolean): Promis
   const id = await addItem(dataset.value.id, {
     parentId: item.parent_id,
     after,
-    values: item.parent_id ? {} : groupValues(section),
+    values: item.parent_id ? {} : valuesFor(section),
   })
   focusNext.value = { id, caret: 'start' }
 }
@@ -316,6 +306,97 @@ function done(item: LocalItem, value: boolean): void {
   void setDone(item, value)
 }
 
+const selection = useSelectionStore()
+
+/** Everything a row needs, with its events, so the row is written once for all three places. */
+function bind(row: Row, section: string, canDrag: boolean) {
+  const item = row.item
+  return {
+    item,
+    sub: row.sub,
+    checkable: checkable.value,
+    visible: visible.value,
+    options: props.data.optionById.value,
+    dueId: dueId.value,
+    subtasks: row.sub ? undefined : subtaskCount(item),
+    draggable: canDrag,
+    current: props.openId === item.id,
+    selected: selection.has(item.id),
+    today: today.value,
+    onOpen: () => emit('open', item.id),
+    onDone: (value: boolean) => done(item, value),
+    onEnter: (start: boolean) => onEnter(row, section, start),
+    onIndent: () => onIndent(row),
+    onOutdent: () => onOutdent(row),
+    onRemoveEmpty: () => onRemoveEmpty(row),
+    onMove: (direction: -1 | 1) => onMove(row, direction),
+    onTrash: () => void trashItems([item.id]),
+    ...longPress(() => selection.toggle(item.id)),
+    // Ctrl, Cmd and Shift select rather than open or edit (SPEC 8.4).
+    onClickCapture: (event: MouseEvent) => {
+      if (
+        !clickSelects(
+          event,
+          item.id,
+          order.value.map((r) => r.item.id),
+          selection,
+        )
+      )
+        return
+      event.preventDefault()
+      event.stopPropagation()
+    },
+  }
+}
+
+const headClass =
+  'sticky top-[calc(64px+env(safe-area-inset-top))] z-[2] flex h-10 items-center gap-2 border-b border-line bg-bg px-2 text-meta font-medium tracking-[0.06em] text-muted uppercase'
+
+// Lists longer than this render only the rows near the screen (SPEC 14).
+const VIRTUAL_FROM = 200
+type Flat =
+  | { kind: 'head'; key: string; section: Section }
+  | { kind: 'row'; key: string; row: Row; sectionKey: string }
+  | { kind: 'done'; key: string }
+const flat = computed<Flat[]>(() => [
+  ...sections.value.flatMap((section) => [
+    ...(section.label ? [{ kind: 'head' as const, key: `head:${section.key}`, section }] : []),
+    ...section.rows.map((row) => ({
+      kind: 'row' as const,
+      key: `${section.key}:${row.item.id}`,
+      row,
+      sectionKey: section.key,
+    })),
+  ]),
+  ...(checkable.value && doneItems.value.length ? [{ kind: 'done' as const, key: 'done' }] : []),
+  ...(doneOpen.value
+    ? doneRows.value.map((row) => ({
+        kind: 'row' as const,
+        key: `done:${row.item.id}`,
+        row,
+        sectionKey: 'all',
+      }))
+    : []),
+])
+const virtual = computed(() => flat.value.length > VIRTUAL_FROM)
+const virtualBox = ref<HTMLElement | null>(null)
+const scrollMargin = ref(0)
+const virtualizer = useWindowVirtualizer(
+  computed(() => ({
+    count: virtual.value ? flat.value.length : 0,
+    estimateSize: () => 45,
+    overscan: 10,
+    scrollMargin: scrollMargin.value,
+    getItemKey: (index: number) => flat.value[index]?.key ?? index,
+  })),
+)
+watch(virtualBox, (el) => {
+  if (el) scrollMargin.value = el.getBoundingClientRect().top + window.scrollY
+})
+function measure(el: unknown): void {
+  if (el instanceof Element) virtualizer.value.measureElement(el)
+}
+
 defineExpose({
   /** Puts the cursor in the Add row (the n key). */
   focusAdd(): void {
@@ -340,97 +421,114 @@ defineExpose({
         @blur="lastAdded = null"
       />
     </label>
-    <section
-      v-for="(section, index) in sections"
-      :key="section.key"
-      :class="section.label && 'mb-[18px]'"
-      :data-testid="`group-${section.key}`"
-    >
-      <h3
-        v-if="section.label"
-        class="sticky top-[calc(64px+env(safe-area-inset-top))] z-[2] flex h-10 items-center gap-2 border-b border-line bg-bg px-2 text-meta font-medium tracking-[0.06em] text-muted uppercase"
+    <template v-if="!virtual">
+      <section
+        v-for="(section, index) in sections"
+        :key="section.key"
+        :class="section.label && 'mb-[18px]'"
+        :data-testid="`group-${section.key}`"
       >
-        <OptionChip
-          v-if="section.label.color"
-          :name="section.label.name"
-          :color="section.label.color"
-          class="tracking-normal normal-case"
-        />
-        <span v-else>{{ section.label.name }}</span>
-        <span class="tracking-normal tabular-nums">{{ section.count }}</span>
-      </h3>
-      <VueDraggable
-        v-if="lists[index]"
-        v-model="lists[index]"
-        handle=".drag-handle"
-        :animation="150"
-        :disabled="!draggable"
-        :force-fallback="true"
-        ghost-class="opacity-30"
-        @start="onDragStart"
-        @end="(event) => onDragEnd(lists[index]!, event)"
-      >
-        <ListRow
-          v-for="row in lists[index]"
-          :key="row.item.id"
-          :ref="(r) => track(row.item.id, r)"
-          :item="row.item"
-          :sub="row.sub"
-          :checkable="checkable"
-          :visible="visible"
-          :options="data.optionById.value"
-          :due-id="dueId"
-          :subtasks="row.sub ? undefined : subtaskCount(row.item)"
-          :draggable="draggable"
-          :current="openId === row.item.id"
-          :today="today"
-          @open="emit('open', row.item.id)"
-          @done="(value) => done(row.item, value)"
-          @enter="(start) => onEnter(row, section.key, start)"
-          @indent="onIndent(row)"
-          @outdent="onOutdent(row)"
-          @remove-empty="onRemoveEmpty(row)"
-          @move="(direction) => onMove(row, direction)"
-        />
-      </VueDraggable>
-    </section>
-    <template v-if="checkable && doneItems.length">
-      <div class="flex h-11 items-center px-2">
-        <button
-          type="button"
-          class="ui-disclosure ui-hit"
-          :aria-expanded="doneOpen"
-          data-testid="done-toggle"
-          @click="toggleDone"
+        <h3 v-if="section.label" :class="headClass">
+          <OptionChip
+            v-if="section.label.color"
+            :name="section.label.name"
+            :color="section.label.color"
+            class="tracking-normal normal-case"
+          />
+          <span v-else>{{ section.label.name }}</span>
+          <span class="tracking-normal tabular-nums">{{ section.count }}</span>
+        </h3>
+        <VueDraggable
+          v-if="lists[index]"
+          v-model="lists[index]"
+          handle=".drag-handle"
+          :animation="150"
+          :disabled="!draggable"
+          :force-fallback="true"
+          ghost-class="opacity-30"
+          @start="onDragStart"
+          @end="(event) => onDragEnd(lists[index]!, event)"
         >
-          <ChevronDown class="ui-disclosure__icon" />
-          {{ $t('items.doneSection', { count: doneItems.length }) }}
-        </button>
-      </div>
-      <template v-if="doneOpen">
-        <ListRow
-          v-for="row in doneRows"
-          :key="row.item.id"
-          :ref="(r) => track(row.item.id, r)"
-          :item="row.item"
-          :sub="row.sub"
-          :checkable="checkable"
-          :visible="visible"
-          :options="data.optionById.value"
-          :due-id="dueId"
-          :subtasks="row.sub ? undefined : subtaskCount(row.item)"
-          :draggable="false"
-          :current="openId === row.item.id"
-          :today="today"
-          @open="emit('open', row.item.id)"
-          @done="(value) => done(row.item, value)"
-          @enter="(start) => onEnter(row, 'all', start)"
-          @indent="onIndent(row)"
-          @outdent="onOutdent(row)"
-          @remove-empty="onRemoveEmpty(row)"
-          @move="(direction) => onMove(row, direction)"
-        />
+          <ListRow
+            v-for="row in lists[index]"
+            :key="row.item.id"
+            :ref="(r) => track(row.item.id, r)"
+            v-bind="bind(row, section.key, draggable)"
+          />
+        </VueDraggable>
+      </section>
+      <template v-if="checkable && doneItems.length">
+        <div class="flex h-11 items-center px-2">
+          <button
+            type="button"
+            class="ui-disclosure ui-hit"
+            :aria-expanded="doneOpen"
+            data-testid="done-toggle"
+            @click="toggleDone"
+          >
+            <ChevronDown class="ui-disclosure__icon" />
+            {{ $t('items.doneSection', { count: doneItems.length }) }}
+          </button>
+        </div>
+        <template v-if="doneOpen">
+          <ListRow
+            v-for="row in doneRows"
+            :key="row.item.id"
+            :ref="(r) => track(row.item.id, r)"
+            v-bind="bind(row, 'all', false)"
+          />
+        </template>
       </template>
     </template>
+    <!-- A long list: only the rows near the screen are in the page, and dragging is off. -->
+    <div
+      v-else
+      ref="virtualBox"
+      class="relative"
+      :style="{ height: `${virtualizer.getTotalSize()}px` }"
+    >
+      <div
+        v-for="v in virtualizer.getVirtualItems()"
+        :key="String(v.key)"
+        :ref="(el) => measure(el)"
+        :data-index="v.index"
+        class="absolute inset-x-0 top-0"
+        :style="{ transform: `translateY(${v.start - virtualizer.options.scrollMargin}px)` }"
+      >
+        <template v-for="entry in [flat[v.index]!]" :key="entry.key">
+          <h3
+            v-if="entry.kind === 'head'"
+            :class="headClass"
+            :data-testid="`group-${entry.section.key}`"
+          >
+            <OptionChip
+              v-if="entry.section.label!.color"
+              :name="entry.section.label!.name"
+              :color="entry.section.label!.color"
+              class="tracking-normal normal-case"
+            />
+            <span v-else>{{ entry.section.label!.name }}</span>
+            <span class="tracking-normal tabular-nums">{{ entry.section.count }}</span>
+          </h3>
+          <div v-else-if="entry.kind === 'done'" class="flex h-11 items-center px-2">
+            <button
+              type="button"
+              class="ui-disclosure ui-hit"
+              :aria-expanded="doneOpen"
+              data-testid="done-toggle"
+              @click="toggleDone"
+            >
+              <ChevronDown class="ui-disclosure__icon" />
+              {{ $t('items.doneSection', { count: doneItems.length }) }}
+            </button>
+          </div>
+          <ListRow
+            v-else
+            :ref="(r) => track(entry.row.item.id, r)"
+            v-bind="bind(entry.row, entry.sectionKey, false)"
+          />
+        </template>
+      </div>
+    </div>
   </div>
 </template>

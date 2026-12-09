@@ -23,6 +23,10 @@ const props = defineProps<{
   item: LocalItem
   options: LocalOption[]
   readonly?: boolean
+  /** Takes the value instead of writing it to the item, as Set property does for several items. */
+  take?: (value: unknown) => unknown
+  /** Nothing shown for no value, as in a table cell. */
+  bare?: boolean
 }>()
 
 const field = `value:${props.property.id}`
@@ -30,8 +34,9 @@ const value = computed(() => props.item.values[props.property.id])
 const type = computed(() => props.property.type)
 const config = computed(() => props.property.config as Record<string, unknown>)
 
-function write(next: unknown): Promise<void> {
-  return update('item', props.item.id, { [field]: next })
+async function write(next: unknown): Promise<void> {
+  if (props.take) props.take(next)
+  else await update('item', props.item.id, { [field]: next })
 }
 
 // Text-like values: saved as typed, an empty field clears the value.
@@ -315,7 +320,7 @@ const input =
         :name="option.name"
         :color="option.color"
       />
-      <span v-if="!chosenOptions.length" class="text-faint">{{ $t('values.empty') }}</span>
+      <span v-if="!chosenOptions.length && !bare" class="text-faint">{{ $t('values.empty') }}</span>
     </button>
   </OptionPicker>
 

@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Telusuri",
     "close": "Tutup penelusuran",
-    "title": "Cari"
+    "title": "Cari",
+    "prompt": "Ketik untuk mencari judul, catatan, nilai, dataset, dan halaman.",
+    "nothing": "Tidak ada yang cocok dengan “{query}”.",
+    "places": "Dataset dan halaman",
+    "more": "Dan {count} lainnya"
   },
   "oidc": {
     "signIn": "Login dengan {provider}",
@@ -601,6 +605,165 @@
       "todo": "Akan dikerjakan",
       "progress": "Sedang berjalan",
       "done": "Selesai"
+    },
+    "settings": "Pengaturan tampilan",
+    "weekOf": "Minggu mulai {date}",
+    "due": {
+      "overdue": "Terlambat",
+      "today": "Hari ini",
+      "tomorrow": "Besok",
+      "this_week": "Minggu ini",
+      "later": "Nanti"
+    },
+    "filter": {
+      "button": "Filter",
+      "title": "Tampilkan item yang",
+      "where": "Jika",
+      "and": "dan",
+      "or": "atau",
+      "join": "Gabungkan kondisi dengan",
+      "property": "Properti",
+      "condition": "Kondisi",
+      "value": "Nilai",
+      "remove": "Hapus kondisi",
+      "addCondition": "Tambah kondisi",
+      "addGroup": "Tambah grup"
+    },
+    "conditions": {
+      "contains": "berisi",
+      "not_contains": "tidak berisi",
+      "is": "adalah",
+      "is_not": "bukan",
+      "starts_with": "diawali",
+      "ends_with": "diakhiri",
+      "empty": "kosong",
+      "not_empty": "tidak kosong",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "dicentang",
+      "unchecked": "tidak dicentang",
+      "before": "sebelum",
+      "after": "setelah",
+      "on_or_before": "pada atau sebelum",
+      "on_or_after": "pada atau setelah",
+      "within": "dalam",
+      "any_of": "salah satu dari",
+      "none_of": "bukan salah satu dari",
+      "all_of": "berisi semua",
+      "group_any_of": "ada di grup"
+    },
+    "relative": {
+      "date": "Tanggal pasti",
+      "today": "hari ini",
+      "tomorrow": "besok",
+      "yesterday": "kemarin",
+      "this_week": "minggu ini",
+      "last_week": "minggu lalu",
+      "next_week": "minggu depan",
+      "this_month": "bulan ini",
+      "last_month": "bulan lalu",
+      "next_month": "bulan depan",
+      "this_year": "tahun ini",
+      "last_year": "tahun lalu",
+      "next_year": "tahun depan",
+      "past_days": "beberapa hari terakhir",
+      "next_days": "beberapa hari ke depan",
+      "days": "Hari"
+    },
+    "sort": {
+      "button": "Urutkan",
+      "title": "Urutkan menurut",
+      "property": "Properti",
+      "direction": "Arah",
+      "asc": "Naik",
+      "desc": "Turun",
+      "remove": "Hapus pengurutan",
+      "add": "Tambah pengurutan",
+      "doneLast": "Item selesai di akhir",
+      "hint": "Tanpa pengurutan, item tetap di urutan tempat Anda menyeretnya."
+    },
+    "group": {
+      "button": "Kelompokkan",
+      "title": "Kelompokkan menurut",
+      "columns": "Kolom menurut",
+      "property": "Properti",
+      "none": "Tanpa pengelompokan",
+      "by": "Kelompokkan menurut",
+      "modes": {
+        "option": "Setiap nilai",
+        "status_group": "Grup status",
+        "day": "Hari",
+        "week": "Minggu",
+        "month": "Bulan",
+        "year": "Tahun",
+        "due": "Tenggat (Terlambat, Hari ini, Besok…)"
+      },
+      "hideEmpty": "Sembunyikan grup kosong",
+      "shown": "Grup yang ditampilkan",
+      "hint": "Tanggal dikelompokkan per hari, minggu, bulan, atau tahun; tenggat juga ke Terlambat, Hari ini, Besok, Minggu ini, dan Nanti.",
+      "toggle": "Ciutkan atau bentangkan grup"
+    },
+    "props": {
+      "button": "Properti",
+      "title": "Properti yang ditampilkan",
+      "hide": "Sembunyikan {name}",
+      "show": "Tampilkan {name}",
+      "edit": "Edit properti dataset"
+    },
+    "options": {
+      "button": "Opsi",
+      "showDone": "Tampilkan item selesai",
+      "cardSize": "Ukuran kartu",
+      "sizes": {
+        "small": "Kecil",
+        "medium": "Sedang",
+        "large": "Besar"
+      },
+      "cover": "Tampilkan sampul"
+    },
+    "table": {
+      "new": "Baru",
+      "resize": "Seret untuk mengubah lebar",
+      "columnMenu": "Kolom {name}",
+      "editProperty": "Edit properti",
+      "sortAsc": "Urutkan naik",
+      "sortDesc": "Urutkan turun",
+      "hide": "Sembunyikan kolom"
+    },
+    "calc": {
+      "add": "Hitung",
+      "none": "Tanpa perhitungan",
+      "for": "Perhitungan untuk {name}",
+      "days": "{count} hari"
+    },
+    "calcs": {
+      "count_all": "Jumlah",
+      "count_values": "Nilai",
+      "count_empty": "Kosong",
+      "count_unique": "Unik",
+      "percent_empty": "Persen kosong",
+      "percent_not_empty": "Persen terisi",
+      "sum": "Total",
+      "average": "Rata-rata",
+      "median": "Median",
+      "min": "Min",
+      "max": "Maks",
+      "range": "Rentang",
+      "earliest": "Paling awal",
+      "latest": "Paling akhir",
+      "date_range": "Rentang tanggal",
+      "checked": "Dicentang",
+      "unchecked": "Tidak dicentang",
+      "percent_checked": "Persen dicentang",
+      "percent_done": "Persen selesai"
+    },
+    "board": {
+      "needsProperty": "Papan memerlukan properti pilihan, status, atau kotak centang untuk kolomnya.",
+      "addTo": "Tambah ke {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Tidak ada dataset lain sebagai tujuan pemindahan.",
     "conflictCopy": "Ini adalah salinan yang dibuat saat item diedit di dua tempat sekaligus.",
     "openOriginal": "Buka yang asli",
-    "dismissConflict": "Simpan keduanya"
+    "dismissConflict": "Simpan keduanya",
+    "notDone": "Belum selesai",
+    "moveManyTitle": "Pindahkan {count} item ke {name}?"
   },
   "values": {
     "empty": "Kosong",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Perubahan ini sudah terkirim dan tidak dapat diurungkan."
+  },
+  "cross": {
+    "overdue": "Terlambat",
+    "todayEmpty": "Tidak ada tenggat hari ini.",
+    "upcomingHint": "Dari setiap dataset yang memiliki tanggal tenggat",
+    "upcomingEmpty": "Tidak ada yang mendatang.",
+    "starredHint": "Item berbintang yang belum selesai",
+    "starredEmpty": "Tidak ada item berbintang."
+  },
+  "selection": {
+    "label": "Item terpilih",
+    "count": "{count} dipilih",
+    "clear": "Hapus pilihan",
+    "setProperty": "Atur properti…",
+    "value": "Nilai",
+    "apply": "Atur untuk {count} item"
   }
 }

@@ -95,6 +95,21 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await row.getByTestId('row-done').click()
     await page.getByTestId('done-toggle').click()
     await expectAccessible(page, 'done section')
+    for (const name of ['Table', 'Board', 'Gallery']) {
+      await page.getByRole('radiogroup', { name: 'Layout' }).getByRole('radio', { name }).click()
+      await expectAccessible(page, name)
+    }
+    await page.getByTestId('tool-filter').click()
+    await page.getByTestId('add-condition').click()
+    await expectAccessible(page, 'filter')
+    await page.keyboard.press('Escape')
+    await page
+      .getByRole('radiogroup', { name: 'Layout' })
+      .getByRole('radio', { name: 'List' })
+      .click()
+    await page.getByTestId('tool-filter').click()
+    await page.getByTestId('condition-remove').click()
+    await page.keyboard.press('Escape')
   })
 }
 

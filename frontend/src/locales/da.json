@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Søg",
     "close": "Luk søgning",
-    "title": "Søg"
+    "title": "Søg",
+    "prompt": "Skriv for at søge i titler, noter, værdier, datasæt og sider.",
+    "nothing": "Intet matcher »{query}«.",
+    "places": "Datasæt og sider",
+    "more": "Og {count} til"
   },
   "oidc": {
     "signIn": "Log ind med {provider}",
@@ -601,6 +605,165 @@
       "todo": "Skal gøres",
       "progress": "I gang",
       "done": "Færdig"
+    },
+    "settings": "Visningsindstillinger",
+    "weekOf": "Ugen fra {date}",
+    "due": {
+      "overdue": "Forfalden",
+      "today": "I dag",
+      "tomorrow": "I morgen",
+      "this_week": "Denne uge",
+      "later": "Senere"
+    },
+    "filter": {
+      "button": "Filter",
+      "title": "Vis elementer, hvor",
+      "where": "Hvor",
+      "and": "og",
+      "or": "eller",
+      "join": "Forbind betingelser med",
+      "property": "Egenskab",
+      "condition": "Betingelse",
+      "value": "Værdi",
+      "remove": "Fjern betingelse",
+      "addCondition": "Tilføj betingelse",
+      "addGroup": "Tilføj gruppe"
+    },
+    "conditions": {
+      "contains": "indeholder",
+      "not_contains": "indeholder ikke",
+      "is": "er",
+      "is_not": "er ikke",
+      "starts_with": "starter med",
+      "ends_with": "slutter med",
+      "empty": "er tom",
+      "not_empty": "er ikke tom",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "er afkrydset",
+      "unchecked": "er ikke afkrydset",
+      "before": "er før",
+      "after": "er efter",
+      "on_or_before": "er på eller før",
+      "on_or_after": "er på eller efter",
+      "within": "er inden for",
+      "any_of": "er en af",
+      "none_of": "er ingen af",
+      "all_of": "indeholder alle af",
+      "group_any_of": "er i gruppen"
+    },
+    "relative": {
+      "date": "Præcis dato",
+      "today": "i dag",
+      "tomorrow": "i morgen",
+      "yesterday": "i går",
+      "this_week": "denne uge",
+      "last_week": "sidste uge",
+      "next_week": "næste uge",
+      "this_month": "denne måned",
+      "last_month": "sidste måned",
+      "next_month": "næste måned",
+      "this_year": "i år",
+      "last_year": "sidste år",
+      "next_year": "næste år",
+      "past_days": "de seneste dage",
+      "next_days": "de næste dage",
+      "days": "Antal dage"
+    },
+    "sort": {
+      "button": "Sorter",
+      "title": "Sorter efter",
+      "property": "Egenskab",
+      "direction": "Retning",
+      "asc": "Stigende",
+      "desc": "Faldende",
+      "remove": "Fjern sortering",
+      "add": "Tilføj sortering",
+      "doneLast": "Færdige elementer sidst",
+      "hint": "Uden sortering bliver elementerne i den rækkefølge, du trækker dem i."
+    },
+    "group": {
+      "button": "Gruppér",
+      "title": "Gruppér efter",
+      "columns": "Kolonner efter",
+      "property": "Egenskab",
+      "none": "Ingen gruppering",
+      "by": "Gruppér efter",
+      "modes": {
+        "option": "Hver værdi",
+        "status_group": "Statusgruppe",
+        "day": "Dag",
+        "week": "Uge",
+        "month": "Måned",
+        "year": "År",
+        "due": "Forfald (Forfalden, I dag, I morgen…)"
+      },
+      "hideEmpty": "Skjul tomme grupper",
+      "shown": "Viste grupper",
+      "hint": "Datoer grupperes efter dag, uge, måned eller år, og forfaldsdatoen også i Forfalden, I dag, I morgen, Denne uge og Senere.",
+      "toggle": "Fold gruppen sammen eller ud"
+    },
+    "props": {
+      "button": "Egenskaber",
+      "title": "Viste egenskaber",
+      "hide": "Skjul {name}",
+      "show": "Vis {name}",
+      "edit": "Rediger datasættets egenskaber"
+    },
+    "options": {
+      "button": "Indstillinger",
+      "showDone": "Vis færdige elementer",
+      "cardSize": "Kortstørrelse",
+      "sizes": {
+        "small": "Lille",
+        "medium": "Mellem",
+        "large": "Stor"
+      },
+      "cover": "Vis forsidebillede"
+    },
+    "table": {
+      "new": "Ny",
+      "resize": "Træk for at ændre bredden",
+      "columnMenu": "Kolonne {name}",
+      "editProperty": "Rediger egenskab",
+      "sortAsc": "Sorter stigende",
+      "sortDesc": "Sorter faldende",
+      "hide": "Skjul kolonne"
+    },
+    "calc": {
+      "add": "Beregn",
+      "none": "Ingen beregning",
+      "for": "Beregning for {name}",
+      "days": "{count} dag | {count} dage"
+    },
+    "calcs": {
+      "count_all": "Antal",
+      "count_values": "Værdier",
+      "count_empty": "Tomme",
+      "count_unique": "Unikke",
+      "percent_empty": "Procent tomme",
+      "percent_not_empty": "Procent ikke tomme",
+      "sum": "Sum",
+      "average": "Gennemsnit",
+      "median": "Median",
+      "min": "Min",
+      "max": "Maks",
+      "range": "Spænd",
+      "earliest": "Tidligste",
+      "latest": "Seneste",
+      "date_range": "Datospænd",
+      "checked": "Afkrydset",
+      "unchecked": "Ikke afkrydset",
+      "percent_checked": "Procent afkrydset",
+      "percent_done": "Procent færdige"
+    },
+    "board": {
+      "needsProperty": "En tavle skal bruge en egenskab af typen valg, status eller afkrydsningsfelt til sine kolonner.",
+      "addTo": "Tilføj til {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Der er ikke noget andet datasæt at flytte det til.",
     "conflictCopy": "Dette er en kopi, der blev lavet, da elementet blev redigeret to steder på samme tid.",
     "openOriginal": "Åbn originalen",
-    "dismissConflict": "Behold begge"
+    "dismissConflict": "Behold begge",
+    "notDone": "Ikke færdig",
+    "moveManyTitle": "Vil du flytte {count} element til {name}? | Vil du flytte {count} elementer til {name}?"
   },
   "values": {
     "empty": "Tom",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Det er allerede sendt og kan ikke fortrydes."
+  },
+  "cross": {
+    "overdue": "Forfalden",
+    "todayEmpty": "Intet forfalder i dag.",
+    "upcomingHint": "Fra alle datasæt med en forfaldsdato",
+    "upcomingEmpty": "Der er intet på vej.",
+    "starredHint": "Elementer med stjerne, der ikke er færdige endnu",
+    "starredEmpty": "Ingen elementer med stjerne."
+  },
+  "selection": {
+    "label": "Valgte elementer",
+    "count": "{count} valgt | {count} valgt",
+    "clear": "Ryd valg",
+    "setProperty": "Angiv egenskab…",
+    "value": "Værdi",
+    "apply": "Angiv for {count} element | Angiv for {count} elementer"
   }
 }

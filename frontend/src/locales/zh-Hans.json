@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "搜索",
     "close": "关闭搜索",
-    "title": "搜索"
+    "title": "搜索",
+    "prompt": "输入以搜索标题、备注、值、数据集和页面。",
+    "nothing": "没有与“{query}”匹配的内容。",
+    "places": "数据集和页面",
+    "more": "还有 {count} 个"
   },
   "oidc": {
     "signIn": "使用 {provider} 登录",
@@ -601,6 +605,165 @@
       "todo": "待办",
       "progress": "进行中",
       "done": "已完成"
+    },
+    "settings": "视图设置",
+    "weekOf": "{date} 当周",
+    "due": {
+      "overdue": "已逾期",
+      "today": "今天",
+      "tomorrow": "明天",
+      "this_week": "本周",
+      "later": "以后"
+    },
+    "filter": {
+      "button": "筛选",
+      "title": "显示符合以下条件的条目",
+      "where": "当",
+      "and": "且",
+      "or": "或",
+      "join": "条件连接方式",
+      "property": "属性",
+      "condition": "条件",
+      "value": "值",
+      "remove": "移除条件",
+      "addCondition": "添加条件",
+      "addGroup": "添加条件组"
+    },
+    "conditions": {
+      "contains": "包含",
+      "not_contains": "不包含",
+      "is": "是",
+      "is_not": "不是",
+      "starts_with": "开头是",
+      "ends_with": "结尾是",
+      "empty": "为空",
+      "not_empty": "不为空",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "已勾选",
+      "unchecked": "未勾选",
+      "before": "早于",
+      "after": "晚于",
+      "on_or_before": "不晚于",
+      "on_or_after": "不早于",
+      "within": "在范围内",
+      "any_of": "是其中任一",
+      "none_of": "不是其中任一",
+      "all_of": "包含全部",
+      "group_any_of": "属于分组"
+    },
+    "relative": {
+      "date": "具体日期",
+      "today": "今天",
+      "tomorrow": "明天",
+      "yesterday": "昨天",
+      "this_week": "本周",
+      "last_week": "上周",
+      "next_week": "下周",
+      "this_month": "本月",
+      "last_month": "上月",
+      "next_month": "下月",
+      "this_year": "今年",
+      "last_year": "去年",
+      "next_year": "明年",
+      "past_days": "过去几天",
+      "next_days": "未来几天",
+      "days": "天数"
+    },
+    "sort": {
+      "button": "排序",
+      "title": "排序依据",
+      "property": "属性",
+      "direction": "方向",
+      "asc": "升序",
+      "desc": "降序",
+      "remove": "移除排序",
+      "add": "添加排序",
+      "doneLast": "已完成条目排在最后",
+      "hint": "不排序时，条目保持你拖动后的顺序。"
+    },
+    "group": {
+      "button": "分组",
+      "title": "分组依据",
+      "columns": "列依据",
+      "property": "属性",
+      "none": "不分组",
+      "by": "分组依据",
+      "modes": {
+        "option": "每个值",
+        "status_group": "状态组",
+        "day": "日",
+        "week": "周",
+        "month": "月",
+        "year": "年",
+        "due": "截止（已逾期、今天、明天…）"
+      },
+      "hideEmpty": "隐藏空分组",
+      "shown": "显示的分组",
+      "hint": "日期可按日、周、月或年分组；截止日期还可分为已逾期、今天、明天、本周和以后。",
+      "toggle": "折叠或展开分组"
+    },
+    "props": {
+      "button": "属性",
+      "title": "显示的属性",
+      "hide": "隐藏 {name}",
+      "show": "显示 {name}",
+      "edit": "编辑数据集的属性"
+    },
+    "options": {
+      "button": "选项",
+      "showDone": "显示已完成的条目",
+      "cardSize": "卡片大小",
+      "sizes": {
+        "small": "小",
+        "medium": "中",
+        "large": "大"
+      },
+      "cover": "显示封面"
+    },
+    "table": {
+      "new": "新建",
+      "resize": "拖动以更改宽度",
+      "columnMenu": "列 {name}",
+      "editProperty": "编辑属性",
+      "sortAsc": "升序排序",
+      "sortDesc": "降序排序",
+      "hide": "隐藏列"
+    },
+    "calc": {
+      "add": "计算",
+      "none": "不计算",
+      "for": "{name} 的计算",
+      "days": "{count} 天"
+    },
+    "calcs": {
+      "count_all": "计数",
+      "count_values": "有值",
+      "count_empty": "空值",
+      "count_unique": "唯一值",
+      "percent_empty": "空值百分比",
+      "percent_not_empty": "非空百分比",
+      "sum": "求和",
+      "average": "平均值",
+      "median": "中位数",
+      "min": "最小值",
+      "max": "最大值",
+      "range": "范围",
+      "earliest": "最早",
+      "latest": "最晚",
+      "date_range": "日期范围",
+      "checked": "已勾选",
+      "unchecked": "未勾选",
+      "percent_checked": "勾选百分比",
+      "percent_done": "完成百分比"
+    },
+    "board": {
+      "needsProperty": "看板需要一个单选、状态或复选框属性作为列。",
+      "addTo": "添加到 {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "没有其他数据集可以移动到。",
     "conflictCopy": "这是该条目在两处同时被编辑时生成的副本。",
     "openOriginal": "打开原条目",
-    "dismissConflict": "保留两者"
+    "dismissConflict": "保留两者",
+    "notDone": "未完成",
+    "moveManyTitle": "要将 {count} 个条目移动到 {name} 吗？"
   },
   "values": {
     "empty": "空",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "更改已发送，无法撤销。"
+  },
+  "cross": {
+    "overdue": "已逾期",
+    "todayEmpty": "今天没有到期的事项。",
+    "upcomingHint": "来自所有带截止日期的数据集",
+    "upcomingEmpty": "没有即将到来的事项。",
+    "starredHint": "已加星标但尚未完成的条目",
+    "starredEmpty": "没有已加星标的条目。"
+  },
+  "selection": {
+    "label": "已选条目",
+    "count": "已选择 {count} 个",
+    "clear": "取消选择",
+    "setProperty": "设置属性…",
+    "value": "值",
+    "apply": "为 {count} 个条目设置"
   }
 }

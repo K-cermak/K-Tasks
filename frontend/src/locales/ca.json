@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Cerca",
     "close": "Tanca la cerca",
-    "title": "Cerca"
+    "title": "Cerca",
+    "prompt": "Escriu per cercar títols, notes, valors, conjunts de dades i pàgines.",
+    "nothing": "Res no coincideix amb «{query}».",
+    "places": "Conjunts de dades i pàgines",
+    "more": "I {count} més"
   },
   "oidc": {
     "signIn": "Inicia la sessió amb {provider}",
@@ -601,6 +605,165 @@
       "todo": "Per fer",
       "progress": "En curs",
       "done": "Fet"
+    },
+    "settings": "Configuració de la vista",
+    "weekOf": "Setmana del {date}",
+    "due": {
+      "overdue": "Vençut",
+      "today": "Avui",
+      "tomorrow": "Demà",
+      "this_week": "Aquesta setmana",
+      "later": "Més endavant"
+    },
+    "filter": {
+      "button": "Filtre",
+      "title": "Mostra els elements on",
+      "where": "On",
+      "and": "i",
+      "or": "o",
+      "join": "Uneix les condicions amb",
+      "property": "Propietat",
+      "condition": "Condició",
+      "value": "Valor",
+      "remove": "Elimina la condició",
+      "addCondition": "Afegeix una condició",
+      "addGroup": "Afegeix un grup"
+    },
+    "conditions": {
+      "contains": "conté",
+      "not_contains": "no conté",
+      "is": "és",
+      "is_not": "no és",
+      "starts_with": "comença per",
+      "ends_with": "acaba en",
+      "empty": "és buit",
+      "not_empty": "no és buit",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "està marcat",
+      "unchecked": "no està marcat",
+      "before": "és abans de",
+      "after": "és després de",
+      "on_or_before": "és el mateix dia o abans de",
+      "on_or_after": "és el mateix dia o després de",
+      "within": "és dins de",
+      "any_of": "és algun de",
+      "none_of": "no és cap de",
+      "all_of": "conté tots",
+      "group_any_of": "és al grup"
+    },
+    "relative": {
+      "date": "Data exacta",
+      "today": "avui",
+      "tomorrow": "demà",
+      "yesterday": "ahir",
+      "this_week": "aquesta setmana",
+      "last_week": "la setmana passada",
+      "next_week": "la setmana vinent",
+      "this_month": "aquest mes",
+      "last_month": "el mes passat",
+      "next_month": "el mes vinent",
+      "this_year": "aquest any",
+      "last_year": "l’any passat",
+      "next_year": "l’any vinent",
+      "past_days": "els darrers dies",
+      "next_days": "els propers dies",
+      "days": "Nombre de dies"
+    },
+    "sort": {
+      "button": "Ordena",
+      "title": "Ordena per",
+      "property": "Propietat",
+      "direction": "Direcció",
+      "asc": "Ascendent",
+      "desc": "Descendent",
+      "remove": "Elimina l’ordenació",
+      "add": "Afegeix una ordenació",
+      "doneLast": "Elements fets al final",
+      "hint": "Sense ordenacions, els elements es queden en l’ordre en què els arrossegues."
+    },
+    "group": {
+      "button": "Agrupa",
+      "title": "Agrupa per",
+      "columns": "Columnes per",
+      "property": "Propietat",
+      "none": "Sense agrupació",
+      "by": "Agrupa per",
+      "modes": {
+        "option": "Cada valor",
+        "status_group": "Grup d’estat",
+        "day": "Dia",
+        "week": "Setmana",
+        "month": "Mes",
+        "year": "Any",
+        "due": "Venciment (Vençut, Avui, Demà…)"
+      },
+      "hideEmpty": "Amaga els grups buits",
+      "shown": "Grups mostrats",
+      "hint": "Les dates s’agrupen per dia, setmana, mes o any; la data de venciment, també en Vençut, Avui, Demà, Aquesta setmana i Més endavant.",
+      "toggle": "Replega o desplega el grup"
+    },
+    "props": {
+      "button": "Propietats",
+      "title": "Propietats mostrades",
+      "hide": "Amaga {name}",
+      "show": "Mostra {name}",
+      "edit": "Edita les propietats del conjunt de dades"
+    },
+    "options": {
+      "button": "Opcions",
+      "showDone": "Mostra els elements fets",
+      "cardSize": "Mida de les targetes",
+      "sizes": {
+        "small": "Petita",
+        "medium": "Mitjana",
+        "large": "Gran"
+      },
+      "cover": "Mostra la portada"
+    },
+    "table": {
+      "new": "Nou",
+      "resize": "Arrossega per canviar l’amplada",
+      "columnMenu": "Columna {name}",
+      "editProperty": "Edita la propietat",
+      "sortAsc": "Ordena de manera ascendent",
+      "sortDesc": "Ordena de manera descendent",
+      "hide": "Amaga la columna"
+    },
+    "calc": {
+      "add": "Calcula",
+      "none": "Sense càlcul",
+      "for": "Càlcul per a {name}",
+      "days": "{count} dia | {count} dies"
+    },
+    "calcs": {
+      "count_all": "Recompte",
+      "count_values": "Valors",
+      "count_empty": "Buits",
+      "count_unique": "Únics",
+      "percent_empty": "Percentatge buit",
+      "percent_not_empty": "Percentatge no buit",
+      "sum": "Suma",
+      "average": "Mitjana",
+      "median": "Mediana",
+      "min": "Mín.",
+      "max": "Màx.",
+      "range": "Interval",
+      "earliest": "Més antiga",
+      "latest": "Més recent",
+      "date_range": "Interval de dates",
+      "checked": "Marcats",
+      "unchecked": "Sense marcar",
+      "percent_checked": "Percentatge marcat",
+      "percent_done": "Percentatge fet"
+    },
+    "board": {
+      "needsProperty": "Un tauler necessita una propietat de selecció, d’estat o de casella per a les columnes.",
+      "addTo": "Afegeix a {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "No hi ha cap altre conjunt de dades on moure’l.",
     "conflictCopy": "Aquesta és una còpia creada quan l’element es va editar en dos llocs alhora.",
     "openOriginal": "Obre l’original",
-    "dismissConflict": "Conserva’ls tots dos"
+    "dismissConflict": "Conserva’ls tots dos",
+    "notDone": "No fet",
+    "moveManyTitle": "Vols moure {count} element a {name}? | Vols moure {count} elements a {name}?"
   },
   "values": {
     "empty": "Buit",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Ja s’ha enviat i no es pot desfer."
+  },
+  "cross": {
+    "overdue": "Vençut",
+    "todayEmpty": "Avui no venç res.",
+    "upcomingHint": "De tots els conjunts de dades amb data de venciment",
+    "upcomingEmpty": "No hi ha res properament.",
+    "starredHint": "Elements amb estrella que encara no estan fets",
+    "starredEmpty": "Cap element amb estrella."
+  },
+  "selection": {
+    "label": "Elements seleccionats",
+    "count": "{count} seleccionat | {count} seleccionats",
+    "clear": "Esborra la selecció",
+    "setProperty": "Defineix la propietat…",
+    "value": "Valor",
+    "apply": "Defineix per a {count} element | Defineix per a {count} elements"
   }
 }

@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { inlineEnd, reducedMotion, useSwipe } from '@/composables/useSwipe'
 import { Plus } from '@lucide/vue'
+import { useCross } from '@/composables/useCross'
 import { screens } from '@/screens'
 import { useLibraryStore } from '@/stores/library'
 import { useSyncStore } from '@/stores/sync'
@@ -25,6 +26,14 @@ const open = defineModel<boolean>('open', { required: true })
 const route = useRoute()
 const sync = useSyncStore()
 const library = useLibraryStore()
+// Today counts what is due today or earlier, in danger when any of it is overdue (SPEC 12).
+const due = useCross(() => 'today')
+const starred = useCross(() => 'starred')
+const overdue = computed(() => due.items.value.some((e) => e.item.dueDate < due.today.value))
+const counts = computed<Record<string, number>>(() => ({
+  today: due.items.value.length,
+  starred: starred.items.value.length,
+}))
 const expanded = computed(() => props.compact || open.value || hovered.value)
 
 const hovered = ref(false)
@@ -165,7 +174,18 @@ const followStyle = computed(() =>
           @click="navigated"
         >
           <component :is="screens[name]!.icon" :size="20" class="shrink-0" />
-          <span :class="label">{{ $t(screens[name]!.title) }}</span>
+          <span :class="[label, 'flex-1']">{{ $t(screens[name]!.title) }}</span>
+          <span
+            v-if="counts[name]"
+            :class="[
+              label,
+              'flex-none text-meta tabular-nums',
+              name === 'today' && overdue ? 'text-danger' : 'text-muted',
+            ]"
+            :data-testid="`count-${name}`"
+          >
+            {{ counts[name] }}
+          </span>
         </RouterLink>
       </div>
       <div v-if="index === 0" class="flex flex-col py-1.5">

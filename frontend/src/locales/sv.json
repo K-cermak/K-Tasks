@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Sök",
     "close": "Stäng sökningen",
-    "title": "Sök"
+    "title": "Sök",
+    "prompt": "Skriv för att söka i titlar, anteckningar, värden, datamängder och sidor.",
+    "nothing": "Inget matchar ”{query}”.",
+    "places": "Datamängder och sidor",
+    "more": "Och {count} till"
   },
   "oidc": {
     "signIn": "Logga in med {provider}",
@@ -601,6 +605,165 @@
       "todo": "Att göra",
       "progress": "Pågår",
       "done": "Klar"
+    },
+    "settings": "Vyinställningar",
+    "weekOf": "Veckan som börjar {date}",
+    "due": {
+      "overdue": "Försenade",
+      "today": "Idag",
+      "tomorrow": "Imorgon",
+      "this_week": "Den här veckan",
+      "later": "Senare"
+    },
+    "filter": {
+      "button": "Filter",
+      "title": "Visa poster där",
+      "where": "Där",
+      "and": "och",
+      "or": "eller",
+      "join": "Kombinera villkor med",
+      "property": "Egenskap",
+      "condition": "Villkor",
+      "value": "Värde",
+      "remove": "Ta bort villkor",
+      "addCondition": "Lägg till villkor",
+      "addGroup": "Lägg till grupp"
+    },
+    "conditions": {
+      "contains": "innehåller",
+      "not_contains": "innehåller inte",
+      "is": "är",
+      "is_not": "är inte",
+      "starts_with": "börjar med",
+      "ends_with": "slutar med",
+      "empty": "är tom",
+      "not_empty": "är inte tom",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "är ikryssad",
+      "unchecked": "är inte ikryssad",
+      "before": "är före",
+      "after": "är efter",
+      "on_or_before": "är på eller före",
+      "on_or_after": "är på eller efter",
+      "within": "är inom",
+      "any_of": "är någon av",
+      "none_of": "är ingen av",
+      "all_of": "innehåller alla av",
+      "group_any_of": "är i gruppen"
+    },
+    "relative": {
+      "date": "Exakt datum",
+      "today": "idag",
+      "tomorrow": "imorgon",
+      "yesterday": "igår",
+      "this_week": "den här veckan",
+      "last_week": "förra veckan",
+      "next_week": "nästa vecka",
+      "this_month": "den här månaden",
+      "last_month": "förra månaden",
+      "next_month": "nästa månad",
+      "this_year": "i år",
+      "last_year": "förra året",
+      "next_year": "nästa år",
+      "past_days": "de senaste dagarna",
+      "next_days": "de kommande dagarna",
+      "days": "Dagar"
+    },
+    "sort": {
+      "button": "Sortera",
+      "title": "Sortera efter",
+      "property": "Egenskap",
+      "direction": "Riktning",
+      "asc": "Stigande",
+      "desc": "Fallande",
+      "remove": "Ta bort sortering",
+      "add": "Lägg till sortering",
+      "doneLast": "Klara poster sist",
+      "hint": "Utan sortering ligger posterna i den ordning du drar dem till."
+    },
+    "group": {
+      "button": "Gruppera",
+      "title": "Gruppera efter",
+      "columns": "Kolumner efter",
+      "property": "Egenskap",
+      "none": "Ingen gruppering",
+      "by": "Gruppera efter",
+      "modes": {
+        "option": "Varje värde",
+        "status_group": "Statusgrupp",
+        "day": "Dag",
+        "week": "Vecka",
+        "month": "Månad",
+        "year": "År",
+        "due": "Förfaller (Försenade, Idag, Imorgon…)"
+      },
+      "hideEmpty": "Dölj tomma grupper",
+      "shown": "Visade grupper",
+      "hint": "Datum grupperas per dag, vecka, månad eller år; förfallodatumet även i Försenade, Idag, Imorgon, Den här veckan och Senare.",
+      "toggle": "Fäll ihop eller fäll ut gruppen"
+    },
+    "props": {
+      "button": "Egenskaper",
+      "title": "Visade egenskaper",
+      "hide": "Dölj {name}",
+      "show": "Visa {name}",
+      "edit": "Redigera datamängdens egenskaper"
+    },
+    "options": {
+      "button": "Alternativ",
+      "showDone": "Visa klara poster",
+      "cardSize": "Kortstorlek",
+      "sizes": {
+        "small": "Liten",
+        "medium": "Mellan",
+        "large": "Stor"
+      },
+      "cover": "Visa omslagsbilden"
+    },
+    "table": {
+      "new": "Ny",
+      "resize": "Dra för att ändra bredden",
+      "columnMenu": "Kolumnen {name}",
+      "editProperty": "Redigera egenskap",
+      "sortAsc": "Sortera stigande",
+      "sortDesc": "Sortera fallande",
+      "hide": "Dölj kolumn"
+    },
+    "calc": {
+      "add": "Beräkna",
+      "none": "Ingen beräkning",
+      "for": "Beräkning för {name}",
+      "days": "{count} dag | {count} dagar"
+    },
+    "calcs": {
+      "count_all": "Antal",
+      "count_values": "Värden",
+      "count_empty": "Tomma",
+      "count_unique": "Unika",
+      "percent_empty": "Procent tomma",
+      "percent_not_empty": "Procent ifyllda",
+      "sum": "Summa",
+      "average": "Medelvärde",
+      "median": "Median",
+      "min": "Min",
+      "max": "Max",
+      "range": "Intervall",
+      "earliest": "Tidigast",
+      "latest": "Senast",
+      "date_range": "Datumintervall",
+      "checked": "Ikryssade",
+      "unchecked": "Inte ikryssade",
+      "percent_checked": "Procent ikryssade",
+      "percent_done": "Procent klara"
+    },
+    "board": {
+      "needsProperty": "En tavla behöver en val-, status- eller kryssruteegenskap för sina kolumner.",
+      "addTo": "Lägg till i {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Det finns ingen annan datamängd att flytta den till.",
     "conflictCopy": "Det här är en kopia som skapades när posten redigerades på två ställen samtidigt.",
     "openOriginal": "Öppna originalet",
-    "dismissConflict": "Behåll båda"
+    "dismissConflict": "Behåll båda",
+    "notDone": "Inte klar",
+    "moveManyTitle": "Flytta {count} post till {name}? | Flytta {count} poster till {name}?"
   },
   "values": {
     "empty": "Tom",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Ändringen har redan skickats och kan inte ångras."
+  },
+  "cross": {
+    "overdue": "Försenade",
+    "todayEmpty": "Inget förfaller idag.",
+    "upcomingHint": "Från alla datamängder med förfallodatum",
+    "upcomingEmpty": "Inget är på gång.",
+    "starredHint": "Stjärnmärkta poster som inte är klara än",
+    "starredEmpty": "Inga stjärnmärkta poster."
+  },
+  "selection": {
+    "label": "Markerade poster",
+    "count": "{count} markerad | {count} markerade",
+    "clear": "Rensa markeringen",
+    "setProperty": "Ange egenskap…",
+    "value": "Värde",
+    "apply": "Ange för {count} post | Ange för {count} poster"
   }
 }

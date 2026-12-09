@@ -13,12 +13,14 @@ import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
  * Move to…: the datasets an item can go to, and before a move that would drop values, a
  * confirmation that names them (SPEC 5.5, 8.4).
  */
-const props = defineProps<{ item: LocalItem }>()
+const props = defineProps<{ items: LocalItem[] }>()
 const emit = defineEmits<{ moved: [] }>()
 const open = defineModel<boolean>('open', { required: true })
 const library = useLibraryStore()
 
-const targets = computed(() => library.active.filter((d) => d.id !== props.item.dataset_id))
+const targets = computed(() =>
+  library.active.filter((d) => props.items.some((i) => i.dataset_id !== d.id)),
+)
 const target = ref<LocalDataset | null>(null)
 const lost = ref<string[]>([])
 watch(open, (value) => {
@@ -26,7 +28,10 @@ watch(open, (value) => {
 })
 
 async function choose(dataset: LocalDataset): Promise<void> {
-  const loss = await moveLoss(props.item.id, dataset.id)
+  const moving = props.items.filter((i) => i.dataset_id !== dataset.id)
+  const loss = [
+    ...new Set((await Promise.all(moving.map((i) => moveLoss(i.id, dataset.id)))).flat()),
+  ]
   if (!loss.length) return move(dataset)
   lost.value = loss
   target.value = dataset
@@ -35,7 +40,10 @@ async function choose(dataset: LocalDataset): Promise<void> {
 async function move(dataset: LocalDataset): Promise<void> {
   open.value = false
   emit('moved')
-  await moveItems([props.item.id], dataset)
+  await moveItems(
+    props.items.filter((i) => i.dataset_id !== dataset.id).map((i) => i.id),
+    dataset,
+  )
 }
 </script>
 
@@ -44,7 +52,12 @@ async function move(dataset: LocalDataset): Promise<void> {
     v-model:open="open"
     :title="
       target
-        ? $t('items.moveTitle', { title: item.title || $t('items.untitled'), name: target.name })
+        ? items.length === 1
+          ? $t('items.moveTitle', {
+              title: items[0]!.title || $t('items.untitled'),
+              name: target.name,
+            })
+          : $t('items.moveManyTitle', { count: items.length, name: target.name }, items.length)
         : $t('items.moveTo')
     "
   >

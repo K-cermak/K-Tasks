@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "搜尋",
     "close": "關閉搜尋",
-    "title": "搜尋"
+    "title": "搜尋",
+    "prompt": "輸入以搜尋標題、備註、值、資料集和頁面。",
+    "nothing": "沒有符合「{query}」的內容。",
+    "places": "資料集和頁面",
+    "more": "還有 {count} 個"
   },
   "oidc": {
     "signIn": "使用 {provider} 登入",
@@ -601,6 +605,165 @@
       "todo": "待辦",
       "progress": "進行中",
       "done": "已完成"
+    },
+    "settings": "檢視設定",
+    "weekOf": "{date} 當週",
+    "due": {
+      "overdue": "已逾期",
+      "today": "今天",
+      "tomorrow": "明天",
+      "this_week": "本週",
+      "later": "稍後"
+    },
+    "filter": {
+      "button": "篩選",
+      "title": "顯示符合以下條件的項目",
+      "where": "當",
+      "and": "且",
+      "or": "或",
+      "join": "條件連接方式",
+      "property": "屬性",
+      "condition": "條件",
+      "value": "值",
+      "remove": "移除條件",
+      "addCondition": "新增條件",
+      "addGroup": "新增條件群組"
+    },
+    "conditions": {
+      "contains": "包含",
+      "not_contains": "不包含",
+      "is": "是",
+      "is_not": "不是",
+      "starts_with": "開頭是",
+      "ends_with": "結尾是",
+      "empty": "為空",
+      "not_empty": "不為空",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "已勾選",
+      "unchecked": "未勾選",
+      "before": "早於",
+      "after": "晚於",
+      "on_or_before": "不晚於",
+      "on_or_after": "不早於",
+      "within": "在範圍內",
+      "any_of": "是其中任一",
+      "none_of": "不是其中任一",
+      "all_of": "包含全部",
+      "group_any_of": "屬於群組"
+    },
+    "relative": {
+      "date": "特定日期",
+      "today": "今天",
+      "tomorrow": "明天",
+      "yesterday": "昨天",
+      "this_week": "本週",
+      "last_week": "上週",
+      "next_week": "下週",
+      "this_month": "本月",
+      "last_month": "上個月",
+      "next_month": "下個月",
+      "this_year": "今年",
+      "last_year": "去年",
+      "next_year": "明年",
+      "past_days": "過去幾天",
+      "next_days": "未來幾天",
+      "days": "天數"
+    },
+    "sort": {
+      "button": "排序",
+      "title": "排序依據",
+      "property": "屬性",
+      "direction": "方向",
+      "asc": "遞增",
+      "desc": "遞減",
+      "remove": "移除排序",
+      "add": "新增排序",
+      "doneLast": "已完成項目排在最後",
+      "hint": "不排序時，項目會維持你拖曳後的順序。"
+    },
+    "group": {
+      "button": "分組",
+      "title": "分組依據",
+      "columns": "欄依據",
+      "property": "屬性",
+      "none": "不分組",
+      "by": "分組依據",
+      "modes": {
+        "option": "每個值",
+        "status_group": "狀態群組",
+        "day": "日",
+        "week": "週",
+        "month": "月",
+        "year": "年",
+        "due": "到期（已逾期、今天、明天…）"
+      },
+      "hideEmpty": "隱藏空白群組",
+      "shown": "顯示的群組",
+      "hint": "日期可按日、週、月或年分組；到期日還可分為已逾期、今天、明天、本週和稍後。",
+      "toggle": "收合或展開群組"
+    },
+    "props": {
+      "button": "屬性",
+      "title": "顯示的屬性",
+      "hide": "隱藏 {name}",
+      "show": "顯示 {name}",
+      "edit": "編輯資料集的屬性"
+    },
+    "options": {
+      "button": "選項",
+      "showDone": "顯示已完成的項目",
+      "cardSize": "卡片大小",
+      "sizes": {
+        "small": "小",
+        "medium": "中",
+        "large": "大"
+      },
+      "cover": "顯示封面"
+    },
+    "table": {
+      "new": "新增",
+      "resize": "拖曳以變更寬度",
+      "columnMenu": "欄 {name}",
+      "editProperty": "編輯屬性",
+      "sortAsc": "遞增排序",
+      "sortDesc": "遞減排序",
+      "hide": "隱藏欄"
+    },
+    "calc": {
+      "add": "計算",
+      "none": "不計算",
+      "for": "{name} 的計算",
+      "days": "{count} 天"
+    },
+    "calcs": {
+      "count_all": "計數",
+      "count_values": "有值",
+      "count_empty": "空白",
+      "count_unique": "唯一值",
+      "percent_empty": "空白百分比",
+      "percent_not_empty": "非空白百分比",
+      "sum": "加總",
+      "average": "平均值",
+      "median": "中位數",
+      "min": "最小值",
+      "max": "最大值",
+      "range": "範圍",
+      "earliest": "最早",
+      "latest": "最晚",
+      "date_range": "日期範圍",
+      "checked": "已勾選",
+      "unchecked": "未勾選",
+      "percent_checked": "勾選百分比",
+      "percent_done": "完成百分比"
+    },
+    "board": {
+      "needsProperty": "看板需要一個單選、狀態或核取方塊屬性作為欄。",
+      "addTo": "新增至 {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "沒有其他資料集可以移入。",
     "conflictCopy": "這是此項目在兩處同時被編輯時產生的副本。",
     "openOriginal": "開啟原始項目",
-    "dismissConflict": "保留兩者"
+    "dismissConflict": "保留兩者",
+    "notDone": "未完成",
+    "moveManyTitle": "要將 {count} 個項目移到 {name} 嗎？"
   },
   "values": {
     "empty": "空白",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "變更已傳送，無法復原。"
+  },
+  "cross": {
+    "overdue": "已逾期",
+    "todayEmpty": "今天沒有到期的事項。",
+    "upcomingHint": "來自所有有到期日的資料集",
+    "upcomingEmpty": "沒有即將到來的事項。",
+    "starredHint": "已加星號但尚未完成的項目",
+    "starredEmpty": "沒有已加星號的項目。"
+  },
+  "selection": {
+    "label": "已選取的項目",
+    "count": "已選取 {count} 個",
+    "clear": "清除選取",
+    "setProperty": "設定屬性…",
+    "value": "值",
+    "apply": "為 {count} 個項目設定"
   }
 }

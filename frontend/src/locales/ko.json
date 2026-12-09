@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "검색",
     "close": "검색 닫기",
-    "title": "검색"
+    "title": "검색",
+    "prompt": "입력하여 제목, 메모, 값, 데이터셋, 페이지를 검색하세요.",
+    "nothing": "‘{query}’에 대한 결과가 없습니다.",
+    "places": "데이터셋 및 페이지",
+    "more": "외 {count}개"
   },
   "oidc": {
     "signIn": "{provider}(으)로 로그인",
@@ -601,6 +605,165 @@
       "todo": "할 일",
       "progress": "진행 중",
       "done": "완료"
+    },
+    "settings": "보기 설정",
+    "weekOf": "{date} 주",
+    "due": {
+      "overdue": "기한 지남",
+      "today": "오늘",
+      "tomorrow": "내일",
+      "this_week": "이번 주",
+      "later": "나중에"
+    },
+    "filter": {
+      "button": "필터",
+      "title": "다음 조건의 항목 표시",
+      "where": "기준",
+      "and": "그리고",
+      "or": "또는",
+      "join": "조건 결합 방식",
+      "property": "속성",
+      "condition": "조건",
+      "value": "값",
+      "remove": "조건 삭제",
+      "addCondition": "조건 추가",
+      "addGroup": "그룹 추가"
+    },
+    "conditions": {
+      "contains": "포함",
+      "not_contains": "포함하지 않음",
+      "is": "같음",
+      "is_not": "같지 않음",
+      "starts_with": "다음으로 시작",
+      "ends_with": "다음으로 끝남",
+      "empty": "비어 있음",
+      "not_empty": "비어 있지 않음",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "체크됨",
+      "unchecked": "체크 안 됨",
+      "before": "이전",
+      "after": "이후",
+      "on_or_before": "당일 또는 이전",
+      "on_or_after": "당일 또는 이후",
+      "within": "기간 내",
+      "any_of": "다음 중 하나",
+      "none_of": "다음 중 어느 것도 아님",
+      "all_of": "모두 포함",
+      "group_any_of": "그룹에 속함"
+    },
+    "relative": {
+      "date": "정확한 날짜",
+      "today": "오늘",
+      "tomorrow": "내일",
+      "yesterday": "어제",
+      "this_week": "이번 주",
+      "last_week": "지난주",
+      "next_week": "다음 주",
+      "this_month": "이번 달",
+      "last_month": "지난달",
+      "next_month": "다음 달",
+      "this_year": "올해",
+      "last_year": "작년",
+      "next_year": "내년",
+      "past_days": "지난 며칠",
+      "next_days": "앞으로 며칠",
+      "days": "일수"
+    },
+    "sort": {
+      "button": "정렬",
+      "title": "정렬 기준",
+      "property": "속성",
+      "direction": "방향",
+      "asc": "오름차순",
+      "desc": "내림차순",
+      "remove": "정렬 삭제",
+      "add": "정렬 추가",
+      "doneLast": "완료 항목을 마지막에",
+      "hint": "정렬이 없으면 항목은 드래그한 순서대로 유지됩니다."
+    },
+    "group": {
+      "button": "그룹",
+      "title": "그룹화 기준",
+      "columns": "열 기준",
+      "property": "속성",
+      "none": "그룹화 안 함",
+      "by": "그룹화 기준",
+      "modes": {
+        "option": "값별",
+        "status_group": "상태 그룹",
+        "day": "일",
+        "week": "주",
+        "month": "월",
+        "year": "연",
+        "due": "마감일(기한 지남, 오늘, 내일…)"
+      },
+      "hideEmpty": "빈 그룹 숨기기",
+      "shown": "표시할 그룹",
+      "hint": "날짜는 일, 주, 월, 연 단위로 그룹화되며, 마감일은 ‘기한 지남’, ‘오늘’, ‘내일’, ‘이번 주’, ‘나중에’로도 나뉩니다.",
+      "toggle": "그룹 접기 또는 펼치기"
+    },
+    "props": {
+      "button": "속성",
+      "title": "표시할 속성",
+      "hide": "{name} 숨기기",
+      "show": "{name} 표시",
+      "edit": "데이터셋 속성 편집"
+    },
+    "options": {
+      "button": "옵션",
+      "showDone": "완료 항목 표시",
+      "cardSize": "카드 크기",
+      "sizes": {
+        "small": "작게",
+        "medium": "보통",
+        "large": "크게"
+      },
+      "cover": "커버 표시"
+    },
+    "table": {
+      "new": "새로 만들기",
+      "resize": "드래그하여 너비 변경",
+      "columnMenu": "{name} 열",
+      "editProperty": "속성 편집",
+      "sortAsc": "오름차순 정렬",
+      "sortDesc": "내림차순 정렬",
+      "hide": "열 숨기기"
+    },
+    "calc": {
+      "add": "계산",
+      "none": "계산 안 함",
+      "for": "{name} 계산",
+      "days": "{count}일"
+    },
+    "calcs": {
+      "count_all": "개수",
+      "count_values": "값 있음",
+      "count_empty": "비어 있음",
+      "count_unique": "고유 값",
+      "percent_empty": "비어 있는 비율",
+      "percent_not_empty": "비어 있지 않은 비율",
+      "sum": "합계",
+      "average": "평균",
+      "median": "중앙값",
+      "min": "최솟값",
+      "max": "최댓값",
+      "range": "범위",
+      "earliest": "가장 이른 날짜",
+      "latest": "가장 늦은 날짜",
+      "date_range": "날짜 범위",
+      "checked": "체크됨",
+      "unchecked": "체크 안 됨",
+      "percent_checked": "체크 비율",
+      "percent_done": "완료 비율"
+    },
+    "board": {
+      "needsProperty": "보드의 열에는 선택, 상태 또는 체크박스 속성이 필요합니다.",
+      "addTo": "{name}에 추가"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "옮길 수 있는 다른 데이터셋이 없습니다.",
     "conflictCopy": "이 항목은 두 곳에서 동시에 수정되어 만들어진 사본입니다.",
     "openOriginal": "원본 열기",
-    "dismissConflict": "둘 다 유지"
+    "dismissConflict": "둘 다 유지",
+    "notDone": "미완료",
+    "moveManyTitle": "항목 {count}개를 {name} 데이터셋으로 이동하시겠습니까?"
   },
   "values": {
     "empty": "비어 있음",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "이미 전송되어 실행취소할 수 없습니다."
+  },
+  "cross": {
+    "overdue": "기한 지남",
+    "todayEmpty": "오늘 마감인 항목이 없습니다.",
+    "upcomingHint": "마감일이 있는 모든 데이터셋에서",
+    "upcomingEmpty": "예정된 항목이 없습니다.",
+    "starredHint": "아직 완료되지 않은 별표 항목",
+    "starredEmpty": "별표 표시된 항목이 없습니다."
+  },
+  "selection": {
+    "label": "선택한 항목",
+    "count": "{count}개 선택됨",
+    "clear": "선택 해제",
+    "setProperty": "속성 설정…",
+    "value": "값",
+    "apply": "항목 {count}개에 설정"
   }
 }

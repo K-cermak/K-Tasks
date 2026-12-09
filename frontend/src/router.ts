@@ -25,9 +25,9 @@ export const router = createRouter({
       children: [
         // The home page takes this place once pages exist (SPEC 7.8).
         { path: '', name: 'home', redirect: { name: 'today' } },
-        { path: 'today', name: 'today', component: Placeholder },
-        { path: 'upcoming', name: 'upcoming', component: Placeholder },
-        { path: 'starred', name: 'starred', component: Placeholder },
+        { path: 'today', name: 'today', component: () => import('@/views/CrossView.vue') },
+        { path: 'upcoming', name: 'upcoming', component: () => import('@/views/CrossView.vue') },
+        { path: 'starred', name: 'starred', component: () => import('@/views/CrossView.vue') },
         { path: 'archive', name: 'archive', component: () => import('@/views/ArchiveView.vue') },
         { path: 'trash', name: 'trash', component: () => import('@/views/TrashView.vue') },
         {
@@ -37,7 +37,7 @@ export const router = createRouter({
         },
         // Pages are built in milestone 5.
         { path: 'page/:id', name: 'page', component: Placeholder },
-        { path: 'search', name: 'search', component: Placeholder },
+        { path: 'search', name: 'search', component: () => import('@/views/SearchView.vue') },
       ],
     },
     {

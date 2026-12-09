@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Søk",
     "close": "Lukk søket",
-    "title": "Søk"
+    "title": "Søk",
+    "prompt": "Skriv for å søke i titler, notater, verdier, datasett og sider.",
+    "nothing": "Ingen treff for «{query}».",
+    "places": "Datasett og sider",
+    "more": "Og {count} til"
   },
   "oidc": {
     "signIn": "Logg inn med {provider}",
@@ -601,6 +605,165 @@
       "todo": "Å gjøre",
       "progress": "Pågår",
       "done": "Ferdig"
+    },
+    "settings": "Visningsinnstillinger",
+    "weekOf": "Uke fra {date}",
+    "due": {
+      "overdue": "Forfalt",
+      "today": "I dag",
+      "tomorrow": "I morgen",
+      "this_week": "Denne uken",
+      "later": "Senere"
+    },
+    "filter": {
+      "button": "Filter",
+      "title": "Vis elementer der",
+      "where": "Der",
+      "and": "og",
+      "or": "eller",
+      "join": "Koble betingelser med",
+      "property": "Egenskap",
+      "condition": "Betingelse",
+      "value": "Verdi",
+      "remove": "Fjern betingelse",
+      "addCondition": "Legg til betingelse",
+      "addGroup": "Legg til gruppe"
+    },
+    "conditions": {
+      "contains": "inneholder",
+      "not_contains": "inneholder ikke",
+      "is": "er",
+      "is_not": "er ikke",
+      "starts_with": "starter med",
+      "ends_with": "slutter med",
+      "empty": "er tom",
+      "not_empty": "er ikke tom",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "er avkrysset",
+      "unchecked": "er ikke avkrysset",
+      "before": "er før",
+      "after": "er etter",
+      "on_or_before": "er på eller før",
+      "on_or_after": "er på eller etter",
+      "within": "er innenfor",
+      "any_of": "er en av",
+      "none_of": "er ingen av",
+      "all_of": "inneholder alle av",
+      "group_any_of": "er i gruppen"
+    },
+    "relative": {
+      "date": "Eksakt dato",
+      "today": "i dag",
+      "tomorrow": "i morgen",
+      "yesterday": "i går",
+      "this_week": "denne uken",
+      "last_week": "forrige uke",
+      "next_week": "neste uke",
+      "this_month": "denne måneden",
+      "last_month": "forrige måned",
+      "next_month": "neste måned",
+      "this_year": "i år",
+      "last_year": "i fjor",
+      "next_year": "neste år",
+      "past_days": "de siste dagene",
+      "next_days": "de neste dagene",
+      "days": "Dager"
+    },
+    "sort": {
+      "button": "Sorter",
+      "title": "Sorter etter",
+      "property": "Egenskap",
+      "direction": "Retning",
+      "asc": "Stigende",
+      "desc": "Synkende",
+      "remove": "Fjern sortering",
+      "add": "Legg til sortering",
+      "doneLast": "Ferdige elementer sist",
+      "hint": "Uten sortering blir elementene liggende i den rekkefølgen du drar dem til."
+    },
+    "group": {
+      "button": "Grupper",
+      "title": "Grupper etter",
+      "columns": "Kolonner etter",
+      "property": "Egenskap",
+      "none": "Ingen gruppering",
+      "by": "Grupper etter",
+      "modes": {
+        "option": "Hver verdi",
+        "status_group": "Statusgruppe",
+        "day": "Dag",
+        "week": "Uke",
+        "month": "Måned",
+        "year": "År",
+        "due": "Frist (Forfalt, I dag, I morgen…)"
+      },
+      "hideEmpty": "Skjul tomme grupper",
+      "shown": "Viste grupper",
+      "hint": "Datoer grupperes etter dag, uke, måned eller år; fristen også i Forfalt, I dag, I morgen, Denne uken og Senere.",
+      "toggle": "Skjul eller vis gruppen"
+    },
+    "props": {
+      "button": "Egenskaper",
+      "title": "Viste egenskaper",
+      "hide": "Skjul {name}",
+      "show": "Vis {name}",
+      "edit": "Rediger egenskapene til datasettet"
+    },
+    "options": {
+      "button": "Alternativer",
+      "showDone": "Vis ferdige elementer",
+      "cardSize": "Kortstørrelse",
+      "sizes": {
+        "small": "Liten",
+        "medium": "Middels",
+        "large": "Stor"
+      },
+      "cover": "Vis omslagsbildet"
+    },
+    "table": {
+      "new": "Ny",
+      "resize": "Dra for å endre bredden",
+      "columnMenu": "Kolonne {name}",
+      "editProperty": "Rediger egenskap",
+      "sortAsc": "Sorter stigende",
+      "sortDesc": "Sorter synkende",
+      "hide": "Skjul kolonne"
+    },
+    "calc": {
+      "add": "Beregn",
+      "none": "Ingen beregning",
+      "for": "Beregning for {name}",
+      "days": "{count} dag | {count} dager"
+    },
+    "calcs": {
+      "count_all": "Antall",
+      "count_values": "Verdier",
+      "count_empty": "Tomme",
+      "count_unique": "Unike",
+      "percent_empty": "Prosent tomme",
+      "percent_not_empty": "Prosent ikke tomme",
+      "sum": "Sum",
+      "average": "Gjennomsnitt",
+      "median": "Median",
+      "min": "Min",
+      "max": "Maks",
+      "range": "Spenn",
+      "earliest": "Tidligste",
+      "latest": "Seneste",
+      "date_range": "Datospenn",
+      "checked": "Avkrysset",
+      "unchecked": "Ikke avkrysset",
+      "percent_checked": "Prosent avkrysset",
+      "percent_done": "Prosent ferdig"
+    },
+    "board": {
+      "needsProperty": "En tavle trenger en valg-, status- eller avmerkingsboksegenskap for kolonnene.",
+      "addTo": "Legg til i {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Det finnes ikke noe annet datasett å flytte det til.",
     "conflictCopy": "Dette er en kopi som ble laget da elementet ble redigert to steder samtidig.",
     "openOriginal": "Åpne originalen",
-    "dismissConflict": "Behold begge"
+    "dismissConflict": "Behold begge",
+    "notDone": "Ikke ferdig",
+    "moveManyTitle": "Vil du flytte {count} element til {name}? | Vil du flytte {count} elementer til {name}?"
   },
   "values": {
     "empty": "Tom",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Det er allerede sendt og kan ikke angres."
+  },
+  "cross": {
+    "overdue": "Forfalt",
+    "todayEmpty": "Ingenting har frist i dag.",
+    "upcomingHint": "Fra alle datasett med frist",
+    "upcomingEmpty": "Ingenting kommende.",
+    "starredHint": "Stjernemerkede elementer som ikke er ferdige ennå",
+    "starredEmpty": "Ingen stjernemerkede elementer."
+  },
+  "selection": {
+    "label": "Valgte elementer",
+    "count": "{count} valgt | {count} valgt",
+    "clear": "Fjern utvalget",
+    "setProperty": "Angi egenskap…",
+    "value": "Verdi",
+    "apply": "Angi for {count} element | Angi for {count} elementer"
   }
 }

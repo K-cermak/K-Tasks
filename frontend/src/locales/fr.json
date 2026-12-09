@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Rechercher",
     "close": "Fermer la recherche",
-    "title": "Recherche"
+    "title": "Recherche",
+    "prompt": "Tapez pour rechercher dans les titres, les notes, les valeurs, les jeux de données et les pages.",
+    "nothing": "Aucun résultat pour « {query} ».",
+    "places": "Jeux de données et pages",
+    "more": "Et {count} de plus"
   },
   "oidc": {
     "signIn": "Se connecter avec {provider}",
@@ -601,6 +605,165 @@
       "todo": "À faire",
       "progress": "En cours",
       "done": "Terminé"
+    },
+    "settings": "Paramètres de la vue",
+    "weekOf": "Semaine du {date}",
+    "due": {
+      "overdue": "En retard",
+      "today": "Aujourd’hui",
+      "tomorrow": "Demain",
+      "this_week": "Cette semaine",
+      "later": "Plus tard"
+    },
+    "filter": {
+      "button": "Filtrer",
+      "title": "Afficher les éléments où",
+      "where": "Où",
+      "and": "et",
+      "or": "ou",
+      "join": "Combiner les conditions avec",
+      "property": "Propriété",
+      "condition": "Condition",
+      "value": "Valeur",
+      "remove": "Supprimer la condition",
+      "addCondition": "Ajouter une condition",
+      "addGroup": "Ajouter un groupe"
+    },
+    "conditions": {
+      "contains": "contient",
+      "not_contains": "ne contient pas",
+      "is": "est",
+      "is_not": "n’est pas",
+      "starts_with": "commence par",
+      "ends_with": "se termine par",
+      "empty": "est vide",
+      "not_empty": "n’est pas vide",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "est coché",
+      "unchecked": "n’est pas coché",
+      "before": "est avant",
+      "after": "est après",
+      "on_or_before": "est le ou avant",
+      "on_or_after": "est le ou après",
+      "within": "est dans",
+      "any_of": "est l’un de",
+      "none_of": "n’est aucun de",
+      "all_of": "contient tous",
+      "group_any_of": "est dans le groupe"
+    },
+    "relative": {
+      "date": "Date exacte",
+      "today": "aujourd’hui",
+      "tomorrow": "demain",
+      "yesterday": "hier",
+      "this_week": "cette semaine",
+      "last_week": "la semaine dernière",
+      "next_week": "la semaine prochaine",
+      "this_month": "ce mois-ci",
+      "last_month": "le mois dernier",
+      "next_month": "le mois prochain",
+      "this_year": "cette année",
+      "last_year": "l’année dernière",
+      "next_year": "l’année prochaine",
+      "past_days": "les derniers jours",
+      "next_days": "les prochains jours",
+      "days": "Jours"
+    },
+    "sort": {
+      "button": "Trier",
+      "title": "Trier par",
+      "property": "Propriété",
+      "direction": "Ordre",
+      "asc": "Croissant",
+      "desc": "Décroissant",
+      "remove": "Supprimer le tri",
+      "add": "Ajouter un tri",
+      "doneLast": "Éléments terminés à la fin",
+      "hint": "Sans tri, les éléments restent dans l’ordre où vous les faites glisser."
+    },
+    "group": {
+      "button": "Grouper",
+      "title": "Grouper par",
+      "columns": "Colonnes par",
+      "property": "Propriété",
+      "none": "Aucun regroupement",
+      "by": "Grouper par",
+      "modes": {
+        "option": "Chaque valeur",
+        "status_group": "Groupe de statut",
+        "day": "Jour",
+        "week": "Semaine",
+        "month": "Mois",
+        "year": "Année",
+        "due": "Échéance (En retard, Aujourd’hui, Demain…)"
+      },
+      "hideEmpty": "Masquer les groupes vides",
+      "shown": "Groupes affichés",
+      "hint": "Les dates se groupent par jour, semaine, mois ou année ; l’échéance aussi en En retard, Aujourd’hui, Demain, Cette semaine et Plus tard.",
+      "toggle": "Réduire ou développer le groupe"
+    },
+    "props": {
+      "button": "Propriétés",
+      "title": "Propriétés affichées",
+      "hide": "Masquer {name}",
+      "show": "Afficher {name}",
+      "edit": "Modifier les propriétés du jeu de données"
+    },
+    "options": {
+      "button": "Options",
+      "showDone": "Afficher les éléments terminés",
+      "cardSize": "Taille des cartes",
+      "sizes": {
+        "small": "Petite",
+        "medium": "Moyenne",
+        "large": "Grande"
+      },
+      "cover": "Afficher l’image de couverture"
+    },
+    "table": {
+      "new": "Nouveau",
+      "resize": "Faire glisser pour changer la largeur",
+      "columnMenu": "Colonne {name}",
+      "editProperty": "Modifier la propriété",
+      "sortAsc": "Trier par ordre croissant",
+      "sortDesc": "Trier par ordre décroissant",
+      "hide": "Masquer la colonne"
+    },
+    "calc": {
+      "add": "Calculer",
+      "none": "Aucun calcul",
+      "for": "Calcul pour {name}",
+      "days": "{count} jour | {count} jours"
+    },
+    "calcs": {
+      "count_all": "Nombre",
+      "count_values": "Valeurs",
+      "count_empty": "Vides",
+      "count_unique": "Uniques",
+      "percent_empty": "Pourcentage de vides",
+      "percent_not_empty": "Pourcentage de non vides",
+      "sum": "Somme",
+      "average": "Moyenne",
+      "median": "Médiane",
+      "min": "Min",
+      "max": "Max",
+      "range": "Étendue",
+      "earliest": "Plus ancienne",
+      "latest": "Plus récente",
+      "date_range": "Plage de dates",
+      "checked": "Cochés",
+      "unchecked": "Non cochés",
+      "percent_checked": "Pourcentage de cochés",
+      "percent_done": "Pourcentage de terminés"
+    },
+    "board": {
+      "needsProperty": "Un tableau Kanban a besoin d’une propriété de sélection, de statut ou de case à cocher pour ses colonnes.",
+      "addTo": "Ajouter à {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Il n’y a aucun autre jeu de données vers lequel le déplacer.",
     "conflictCopy": "Ceci est une copie créée lorsque l’élément a été modifié à deux endroits en même temps.",
     "openOriginal": "Ouvrir l’original",
-    "dismissConflict": "Garder les deux"
+    "dismissConflict": "Garder les deux",
+    "notDone": "Non terminé",
+    "moveManyTitle": "Déplacer {count} élément vers {name} ? | Déplacer {count} éléments vers {name} ?"
   },
   "values": {
     "empty": "Vide",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Ce changement a déjà été envoyé et ne peut plus être annulé."
+  },
+  "cross": {
+    "overdue": "En retard",
+    "todayEmpty": "Aucune échéance aujourd’hui.",
+    "upcomingHint": "De tous les jeux de données avec une échéance",
+    "upcomingEmpty": "Rien à venir.",
+    "starredHint": "Favoris pas encore terminés",
+    "starredEmpty": "Aucun favori."
+  },
+  "selection": {
+    "label": "Éléments sélectionnés",
+    "count": "{count} sélectionné | {count} sélectionnés",
+    "clear": "Effacer la sélection",
+    "setProperty": "Définir une propriété…",
+    "value": "Valeur",
+    "apply": "Définir pour {count} élément | Définir pour {count} éléments"
   }
 }

@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Keresés",
     "close": "Keresés bezárása",
-    "title": "Keresés"
+    "title": "Keresés",
+    "prompt": "Gépelj a címek, jegyzetek, értékek, adatkészletek és oldalak kereséséhez.",
+    "nothing": "Nincs találat erre: „{query}”.",
+    "places": "Adatkészletek és oldalak",
+    "more": "És még {count}"
   },
   "oidc": {
     "signIn": "Bejelentkezés ezzel: {provider}",
@@ -601,6 +605,165 @@
       "todo": "Teendő",
       "progress": "Folyamatban",
       "done": "Kész"
+    },
+    "settings": "Nézet beállításai",
+    "weekOf": "Hét kezdete: {date}",
+    "due": {
+      "overdue": "Lejárt",
+      "today": "Ma",
+      "tomorrow": "Holnap",
+      "this_week": "Ezen a héten",
+      "later": "Később"
+    },
+    "filter": {
+      "button": "Szűrés",
+      "title": "Elemek megjelenítése, ahol",
+      "where": "Ahol",
+      "and": "és",
+      "or": "vagy",
+      "join": "Feltételek összekapcsolása",
+      "property": "Tulajdonság",
+      "condition": "Feltétel",
+      "value": "Érték",
+      "remove": "Feltétel eltávolítása",
+      "addCondition": "Feltétel hozzáadása",
+      "addGroup": "Csoport hozzáadása"
+    },
+    "conditions": {
+      "contains": "tartalmazza",
+      "not_contains": "nem tartalmazza",
+      "is": "egyenlő",
+      "is_not": "nem egyenlő",
+      "starts_with": "ezzel kezdődik",
+      "ends_with": "ezzel végződik",
+      "empty": "üres",
+      "not_empty": "nem üres",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "bejelölve",
+      "unchecked": "nincs bejelölve",
+      "before": "korábbi, mint",
+      "after": "későbbi, mint",
+      "on_or_before": "legkésőbb",
+      "on_or_after": "legkorábban",
+      "within": "időszakon belül",
+      "any_of": "bármelyik ezek közül",
+      "none_of": "egyik sem ezek közül",
+      "all_of": "mindegyiket tartalmazza",
+      "group_any_of": "a csoportban van"
+    },
+    "relative": {
+      "date": "Pontos dátum",
+      "today": "ma",
+      "tomorrow": "holnap",
+      "yesterday": "tegnap",
+      "this_week": "ez a hét",
+      "last_week": "múlt hét",
+      "next_week": "jövő hét",
+      "this_month": "ez a hónap",
+      "last_month": "múlt hónap",
+      "next_month": "jövő hónap",
+      "this_year": "ez az év",
+      "last_year": "múlt év",
+      "next_year": "jövő év",
+      "past_days": "az elmúlt napok",
+      "next_days": "a következő napok",
+      "days": "Napok"
+    },
+    "sort": {
+      "button": "Rendezés",
+      "title": "Rendezés eszerint",
+      "property": "Tulajdonság",
+      "direction": "Irány",
+      "asc": "Növekvő",
+      "desc": "Csökkenő",
+      "remove": "Rendezés eltávolítása",
+      "add": "Rendezés hozzáadása",
+      "doneLast": "Kész elemek a végén",
+      "hint": "Rendezés nélkül az elemek abban a sorrendben maradnak, ahová húzod őket."
+    },
+    "group": {
+      "button": "Csoportosítás",
+      "title": "Csoportosítás eszerint",
+      "columns": "Oszlopok eszerint",
+      "property": "Tulajdonság",
+      "none": "Nincs csoportosítás",
+      "by": "Csoportosítás eszerint",
+      "modes": {
+        "option": "Minden érték",
+        "status_group": "Állapotcsoport",
+        "day": "Nap",
+        "week": "Hét",
+        "month": "Hónap",
+        "year": "Év",
+        "due": "Határidő (Lejárt, Ma, Holnap…)"
+      },
+      "hideEmpty": "Üres csoportok elrejtése",
+      "shown": "Megjelenített csoportok",
+      "hint": "A dátumok nap, hét, hónap vagy év szerint csoportosíthatók; a határidő a Lejárt, Ma, Holnap, Ezen a héten és Később csoportokba is.",
+      "toggle": "Csoport összecsukása vagy kibontása"
+    },
+    "props": {
+      "button": "Tulajdonságok",
+      "title": "Megjelenített tulajdonságok",
+      "hide": "{name} elrejtése",
+      "show": "{name} megjelenítése",
+      "edit": "Az adatkészlet tulajdonságainak szerkesztése"
+    },
+    "options": {
+      "button": "Beállítások",
+      "showDone": "Kész elemek megjelenítése",
+      "cardSize": "Kártyaméret",
+      "sizes": {
+        "small": "Kicsi",
+        "medium": "Közepes",
+        "large": "Nagy"
+      },
+      "cover": "Borítókép megjelenítése"
+    },
+    "table": {
+      "new": "Új",
+      "resize": "Húzd a szélesség módosításához",
+      "columnMenu": "{name} oszlop",
+      "editProperty": "Tulajdonság szerkesztése",
+      "sortAsc": "Rendezés növekvő sorrendben",
+      "sortDesc": "Rendezés csökkenő sorrendben",
+      "hide": "Oszlop elrejtése"
+    },
+    "calc": {
+      "add": "Számítás",
+      "none": "Nincs számítás",
+      "for": "Számítás: {name}",
+      "days": "{count} nap | {count} nap"
+    },
+    "calcs": {
+      "count_all": "Darabszám",
+      "count_values": "Értékek",
+      "count_empty": "Üres",
+      "count_unique": "Egyedi",
+      "percent_empty": "Üresek aránya",
+      "percent_not_empty": "Nem üresek aránya",
+      "sum": "Összeg",
+      "average": "Átlag",
+      "median": "Medián",
+      "min": "Min.",
+      "max": "Max.",
+      "range": "Terjedelem",
+      "earliest": "Legkorábbi",
+      "latest": "Legkésőbbi",
+      "date_range": "Időtartam",
+      "checked": "Bejelölve",
+      "unchecked": "Nincs bejelölve",
+      "percent_checked": "Bejelöltek aránya",
+      "percent_done": "Készek aránya"
+    },
+    "board": {
+      "needsProperty": "A táblához választás, állapot vagy jelölőnégyzet típusú tulajdonság kell az oszlopokhoz.",
+      "addTo": "Hozzáadás ide: {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Nincs másik adatkészlet, ahová áthelyezhetnéd.",
     "conflictCopy": "Ez egy másolat, amely akkor jött létre, amikor az elemet egyszerre két helyen szerkesztették.",
     "openOriginal": "Eredeti megnyitása",
-    "dismissConflict": "Mindkettő megtartása"
+    "dismissConflict": "Mindkettő megtartása",
+    "notDone": "Nincs kész",
+    "moveManyTitle": "{count} elem áthelyezése ide: {name}? | {count} elem áthelyezése ide: {name}?"
   },
   "values": {
     "empty": "Üres",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Ez már el lett küldve, így nem vonható vissza."
+  },
+  "cross": {
+    "overdue": "Lejárt",
+    "todayEmpty": "Mára nincs esedékes elem.",
+    "upcomingHint": "Minden adatkészletből, amelyben van határidő",
+    "upcomingEmpty": "Nincs közelgő elem.",
+    "starredHint": "Csillagozott, még nem kész elemek",
+    "starredEmpty": "Nincsenek csillagozott elemek."
+  },
+  "selection": {
+    "label": "Kijelölt elemek",
+    "count": "{count} kijelölve | {count} kijelölve",
+    "clear": "Kijelölés megszüntetése",
+    "setProperty": "Tulajdonság beállítása…",
+    "value": "Érték",
+    "apply": "Beállítás {count} elemre | Beállítás {count} elemre"
   }
 }

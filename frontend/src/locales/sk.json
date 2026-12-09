@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Hľadať",
     "close": "Zavrieť vyhľadávanie",
-    "title": "Hľadať"
+    "title": "Hľadať",
+    "prompt": "Píšte a hľadajte v názvoch, poznámkach, hodnotách, množinách údajov a stránkach.",
+    "nothing": "Výrazu „{query}“ nič nezodpovedá.",
+    "places": "Množiny údajov a stránky",
+    "more": "A ďalšie: {count}"
   },
   "oidc": {
     "signIn": "Prihlásiť sa cez {provider}",
@@ -601,6 +605,165 @@
       "todo": "Na spracovanie",
       "progress": "Prebieha",
       "done": "Hotovo"
+    },
+    "settings": "Nastavenia zobrazenia",
+    "weekOf": "Týždeň od {date}",
+    "due": {
+      "overdue": "Po termíne",
+      "today": "Dnes",
+      "tomorrow": "Zajtra",
+      "this_week": "Tento týždeň",
+      "later": "Neskôr"
+    },
+    "filter": {
+      "button": "Filter",
+      "title": "Zobraziť položky, kde",
+      "where": "Kde",
+      "and": "a",
+      "or": "alebo",
+      "join": "Spájať podmienky pomocou",
+      "property": "Vlastnosť",
+      "condition": "Podmienka",
+      "value": "Hodnota",
+      "remove": "Odstrániť podmienku",
+      "addCondition": "Pridať podmienku",
+      "addGroup": "Pridať skupinu"
+    },
+    "conditions": {
+      "contains": "obsahuje",
+      "not_contains": "neobsahuje",
+      "is": "je",
+      "is_not": "nie je",
+      "starts_with": "začína na",
+      "ends_with": "končí na",
+      "empty": "je prázdne",
+      "not_empty": "nie je prázdne",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "je začiarknuté",
+      "unchecked": "nie je začiarknuté",
+      "before": "je pred",
+      "after": "je po",
+      "on_or_before": "je najneskôr",
+      "on_or_after": "je najskôr",
+      "within": "je v rozmedzí",
+      "any_of": "je niektoré z",
+      "none_of": "nie je žiadne z",
+      "all_of": "obsahuje všetky z",
+      "group_any_of": "je v skupine"
+    },
+    "relative": {
+      "date": "Presný dátum",
+      "today": "dnes",
+      "tomorrow": "zajtra",
+      "yesterday": "včera",
+      "this_week": "tento týždeň",
+      "last_week": "minulý týždeň",
+      "next_week": "budúci týždeň",
+      "this_month": "tento mesiac",
+      "last_month": "minulý mesiac",
+      "next_month": "budúci mesiac",
+      "this_year": "tento rok",
+      "last_year": "minulý rok",
+      "next_year": "budúci rok",
+      "past_days": "posledné dni",
+      "next_days": "nasledujúce dni",
+      "days": "Dni"
+    },
+    "sort": {
+      "button": "Zoradiť",
+      "title": "Zoradiť podľa",
+      "property": "Vlastnosť",
+      "direction": "Smer",
+      "asc": "Vzostupne",
+      "desc": "Zostupne",
+      "remove": "Odstrániť zoradenie",
+      "add": "Pridať zoradenie",
+      "doneLast": "Hotové položky na koniec",
+      "hint": "Bez zoradenia zostanú položky v poradí, do ktorého ich presuniete."
+    },
+    "group": {
+      "button": "Zoskupiť",
+      "title": "Zoskupiť podľa",
+      "columns": "Stĺpce podľa",
+      "property": "Vlastnosť",
+      "none": "Bez zoskupenia",
+      "by": "Zoskupiť podľa",
+      "modes": {
+        "option": "Každá hodnota",
+        "status_group": "Skupina stavu",
+        "day": "Deň",
+        "week": "Týždeň",
+        "month": "Mesiac",
+        "year": "Rok",
+        "due": "Termín (Po termíne, Dnes, Zajtra…)"
+      },
+      "hideEmpty": "Skryť prázdne skupiny",
+      "shown": "Zobrazené skupiny",
+      "hint": "Dátumy sa zoskupujú podľa dňa, týždňa, mesiaca alebo roka; termín aj na Po termíne, Dnes, Zajtra, Tento týždeň a Neskôr.",
+      "toggle": "Zbaliť alebo rozbaliť skupinu"
+    },
+    "props": {
+      "button": "Vlastnosti",
+      "title": "Zobrazené vlastnosti",
+      "hide": "Skryť {name}",
+      "show": "Zobraziť {name}",
+      "edit": "Upraviť vlastnosti množiny údajov"
+    },
+    "options": {
+      "button": "Možnosti",
+      "showDone": "Zobraziť hotové položky",
+      "cardSize": "Veľkosť kariet",
+      "sizes": {
+        "small": "Malé",
+        "medium": "Stredné",
+        "large": "Veľké"
+      },
+      "cover": "Zobraziť obálku"
+    },
+    "table": {
+      "new": "Nová",
+      "resize": "Potiahnutím zmeníte šírku",
+      "columnMenu": "Stĺpec {name}",
+      "editProperty": "Upraviť vlastnosť",
+      "sortAsc": "Zoradiť vzostupne",
+      "sortDesc": "Zoradiť zostupne",
+      "hide": "Skryť stĺpec"
+    },
+    "calc": {
+      "add": "Vypočítať",
+      "none": "Bez výpočtu",
+      "for": "Výpočet pre {name}",
+      "days": "{count} deň | {count} dni | {count} dní"
+    },
+    "calcs": {
+      "count_all": "Počet",
+      "count_values": "Hodnoty",
+      "count_empty": "Prázdne",
+      "count_unique": "Jedinečné",
+      "percent_empty": "Percento prázdnych",
+      "percent_not_empty": "Percento vyplnených",
+      "sum": "Súčet",
+      "average": "Priemer",
+      "median": "Medián",
+      "min": "Min.",
+      "max": "Max.",
+      "range": "Rozpätie",
+      "earliest": "Najskorší",
+      "latest": "Najneskorší",
+      "date_range": "Rozsah dátumov",
+      "checked": "Začiarknuté",
+      "unchecked": "Nezačiarknuté",
+      "percent_checked": "Percento začiarknutých",
+      "percent_done": "Percento hotových"
+    },
+    "board": {
+      "needsProperty": "Nástenka potrebuje pre stĺpce vlastnosť typu výber, stav alebo začiarkavacie políčko.",
+      "addTo": "Pridať do {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Neexistuje iná množina údajov, do ktorej by sa dala presunúť.",
     "conflictCopy": "Toto je kópia vytvorená, keď sa položka upravovala na dvoch miestach naraz.",
     "openOriginal": "Otvoriť originál",
-    "dismissConflict": "Ponechať obe"
+    "dismissConflict": "Ponechať obe",
+    "notDone": "Nehotové",
+    "moveManyTitle": "Presunúť {count} položku do {name}? | Presunúť {count} položky do {name}? | Presunúť {count} položiek do {name}?"
   },
   "values": {
     "empty": "Prázdne",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Už sa to odoslalo a nedá sa to vrátiť späť."
+  },
+  "cross": {
+    "overdue": "Po termíne",
+    "todayEmpty": "Dnes nemá nič termín.",
+    "upcomingHint": "Zo všetkých množín údajov s termínom",
+    "upcomingEmpty": "Nič nie je naplánované.",
+    "starredHint": "Položky s hviezdičkou, ktoré ešte nie sú hotové",
+    "starredEmpty": "Žiadne položky s hviezdičkou."
+  },
+  "selection": {
+    "label": "Vybrané položky",
+    "count": "Vybraná {count} | Vybrané {count} | Vybraných {count}",
+    "clear": "Zrušiť výber",
+    "setProperty": "Nastaviť vlastnosť…",
+    "value": "Hodnota",
+    "apply": "Nastaviť pre {count} položku | Nastaviť pre {count} položky | Nastaviť pre {count} položiek"
   }
 }

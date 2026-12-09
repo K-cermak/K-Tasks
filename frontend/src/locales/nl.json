@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Zoeken",
     "close": "Zoeken sluiten",
-    "title": "Zoeken"
+    "title": "Zoeken",
+    "prompt": "Typ om te zoeken in titels, notities, waarden, datasets en pagina’s.",
+    "nothing": "Niets komt overeen met ‘{query}’.",
+    "places": "Datasets en pagina’s",
+    "more": "En nog {count}"
   },
   "oidc": {
     "signIn": "Inloggen met {provider}",
@@ -601,6 +605,165 @@
       "todo": "Te doen",
       "progress": "Bezig",
       "done": "Klaar"
+    },
+    "settings": "Weergave-instellingen",
+    "weekOf": "Week van {date}",
+    "due": {
+      "overdue": "Te laat",
+      "today": "Vandaag",
+      "tomorrow": "Morgen",
+      "this_week": "Deze week",
+      "later": "Later"
+    },
+    "filter": {
+      "button": "Filter",
+      "title": "Items tonen waarbij",
+      "where": "Waarbij",
+      "and": "en",
+      "or": "of",
+      "join": "Voorwaarden combineren met",
+      "property": "Eigenschap",
+      "condition": "Voorwaarde",
+      "value": "Waarde",
+      "remove": "Voorwaarde verwijderen",
+      "addCondition": "Voorwaarde toevoegen",
+      "addGroup": "Groep toevoegen"
+    },
+    "conditions": {
+      "contains": "bevat",
+      "not_contains": "bevat niet",
+      "is": "is",
+      "is_not": "is niet",
+      "starts_with": "begint met",
+      "ends_with": "eindigt op",
+      "empty": "is leeg",
+      "not_empty": "is niet leeg",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "is aangevinkt",
+      "unchecked": "is niet aangevinkt",
+      "before": "is vóór",
+      "after": "is na",
+      "on_or_before": "is op of vóór",
+      "on_or_after": "is op of na",
+      "within": "valt binnen",
+      "any_of": "is een van",
+      "none_of": "is geen van",
+      "all_of": "bevat alle",
+      "group_any_of": "valt in de groep"
+    },
+    "relative": {
+      "date": "Exacte datum",
+      "today": "vandaag",
+      "tomorrow": "morgen",
+      "yesterday": "gisteren",
+      "this_week": "deze week",
+      "last_week": "vorige week",
+      "next_week": "volgende week",
+      "this_month": "deze maand",
+      "last_month": "vorige maand",
+      "next_month": "volgende maand",
+      "this_year": "dit jaar",
+      "last_year": "vorig jaar",
+      "next_year": "volgend jaar",
+      "past_days": "de afgelopen dagen",
+      "next_days": "de komende dagen",
+      "days": "Dagen"
+    },
+    "sort": {
+      "button": "Sorteren",
+      "title": "Sorteren op",
+      "property": "Eigenschap",
+      "direction": "Richting",
+      "asc": "Oplopend",
+      "desc": "Aflopend",
+      "remove": "Sortering verwijderen",
+      "add": "Sortering toevoegen",
+      "doneLast": "Afgeronde items onderaan",
+      "hint": "Zonder sortering blijven items in de volgorde waarin je ze sleept."
+    },
+    "group": {
+      "button": "Groeperen",
+      "title": "Groeperen op",
+      "columns": "Kolommen op",
+      "property": "Eigenschap",
+      "none": "Geen groepering",
+      "by": "Groeperen op",
+      "modes": {
+        "option": "Elke waarde",
+        "status_group": "Statusgroep",
+        "day": "Dag",
+        "week": "Week",
+        "month": "Maand",
+        "year": "Jaar",
+        "due": "Deadline (Te laat, Vandaag, Morgen…)"
+      },
+      "hideEmpty": "Lege groepen verbergen",
+      "shown": "Getoonde groepen",
+      "hint": "Datums worden gegroepeerd per dag, week, maand of jaar; de deadline ook in Te laat, Vandaag, Morgen, Deze week en Later.",
+      "toggle": "Groep in- of uitklappen"
+    },
+    "props": {
+      "button": "Eigenschappen",
+      "title": "Getoonde eigenschappen",
+      "hide": "{name} verbergen",
+      "show": "{name} tonen",
+      "edit": "Eigenschappen van de dataset bewerken"
+    },
+    "options": {
+      "button": "Opties",
+      "showDone": "Afgeronde items tonen",
+      "cardSize": "Kaartgrootte",
+      "sizes": {
+        "small": "Klein",
+        "medium": "Middel",
+        "large": "Groot"
+      },
+      "cover": "Omslag tonen"
+    },
+    "table": {
+      "new": "Nieuw",
+      "resize": "Sleep om de breedte te wijzigen",
+      "columnMenu": "Kolom {name}",
+      "editProperty": "Eigenschap bewerken",
+      "sortAsc": "Oplopend sorteren",
+      "sortDesc": "Aflopend sorteren",
+      "hide": "Kolom verbergen"
+    },
+    "calc": {
+      "add": "Berekenen",
+      "none": "Geen berekening",
+      "for": "Berekening voor {name}",
+      "days": "{count} dag | {count} dagen"
+    },
+    "calcs": {
+      "count_all": "Aantal",
+      "count_values": "Waarden",
+      "count_empty": "Leeg",
+      "count_unique": "Uniek",
+      "percent_empty": "Percentage leeg",
+      "percent_not_empty": "Percentage niet leeg",
+      "sum": "Som",
+      "average": "Gemiddelde",
+      "median": "Mediaan",
+      "min": "Min",
+      "max": "Max",
+      "range": "Bereik",
+      "earliest": "Vroegste",
+      "latest": "Laatste",
+      "date_range": "Datumbereik",
+      "checked": "Aangevinkt",
+      "unchecked": "Niet aangevinkt",
+      "percent_checked": "Percentage aangevinkt",
+      "percent_done": "Percentage klaar"
+    },
+    "board": {
+      "needsProperty": "Een bord heeft voor de kolommen een keuze-, status- of selectievakje-eigenschap nodig.",
+      "addTo": "Toevoegen aan {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Er is geen andere dataset om het naartoe te verplaatsen.",
     "conflictCopy": "Dit is een kopie die is gemaakt toen het item op twee plekken tegelijk werd bewerkt.",
     "openOriginal": "Origineel openen",
-    "dismissConflict": "Beide houden"
+    "dismissConflict": "Beide houden",
+    "notDone": "Niet klaar",
+    "moveManyTitle": "{count} item naar {name} verplaatsen? | {count} items naar {name} verplaatsen?"
   },
   "values": {
     "empty": "Leeg",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Het is al verzonden en kan niet ongedaan worden gemaakt."
+  },
+  "cross": {
+    "overdue": "Te laat",
+    "todayEmpty": "Vandaag verloopt er niets.",
+    "upcomingHint": "Uit elke dataset met een deadline",
+    "upcomingEmpty": "Er komt niets aan.",
+    "starredHint": "Items met ster die nog niet klaar zijn",
+    "starredEmpty": "Geen items met ster."
+  },
+  "selection": {
+    "label": "Geselecteerde items",
+    "count": "{count} geselecteerd | {count} geselecteerd",
+    "clear": "Selectie wissen",
+    "setProperty": "Eigenschap instellen…",
+    "value": "Waarde",
+    "apply": "Instellen voor {count} item | Instellen voor {count} items"
   }
 }

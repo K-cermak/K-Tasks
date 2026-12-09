@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Tìm kiếm",
     "close": "Đóng tìm kiếm",
-    "title": "Tìm kiếm"
+    "title": "Tìm kiếm",
+    "prompt": "Nhập để tìm trong tiêu đề, ghi chú, giá trị, bộ dữ liệu và trang.",
+    "nothing": "Không có gì khớp với “{query}”.",
+    "places": "Bộ dữ liệu và trang",
+    "more": "Và {count} mục khác"
   },
   "oidc": {
     "signIn": "Đăng nhập bằng {provider}",
@@ -601,6 +605,165 @@
       "todo": "Cần làm",
       "progress": "Đang thực hiện",
       "done": "Xong"
+    },
+    "settings": "Cài đặt chế độ xem",
+    "weekOf": "Tuần từ {date}",
+    "due": {
+      "overdue": "Quá hạn",
+      "today": "Hôm nay",
+      "tomorrow": "Ngày mai",
+      "this_week": "Tuần này",
+      "later": "Sau này"
+    },
+    "filter": {
+      "button": "Lọc",
+      "title": "Hiện các mục có",
+      "where": "Khi",
+      "and": "và",
+      "or": "hoặc",
+      "join": "Nối các điều kiện bằng",
+      "property": "Thuộc tính",
+      "condition": "Điều kiện",
+      "value": "Giá trị",
+      "remove": "Xóa điều kiện",
+      "addCondition": "Thêm điều kiện",
+      "addGroup": "Thêm nhóm"
+    },
+    "conditions": {
+      "contains": "chứa",
+      "not_contains": "không chứa",
+      "is": "là",
+      "is_not": "không phải là",
+      "starts_with": "bắt đầu bằng",
+      "ends_with": "kết thúc bằng",
+      "empty": "trống",
+      "not_empty": "không trống",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "đã đánh dấu",
+      "unchecked": "chưa đánh dấu",
+      "before": "trước",
+      "after": "sau",
+      "on_or_before": "vào hoặc trước",
+      "on_or_after": "vào hoặc sau",
+      "within": "trong khoảng",
+      "any_of": "là một trong",
+      "none_of": "không là bất kỳ",
+      "all_of": "chứa tất cả",
+      "group_any_of": "thuộc nhóm"
+    },
+    "relative": {
+      "date": "Ngày cụ thể",
+      "today": "hôm nay",
+      "tomorrow": "ngày mai",
+      "yesterday": "hôm qua",
+      "this_week": "tuần này",
+      "last_week": "tuần trước",
+      "next_week": "tuần sau",
+      "this_month": "tháng này",
+      "last_month": "tháng trước",
+      "next_month": "tháng sau",
+      "this_year": "năm nay",
+      "last_year": "năm ngoái",
+      "next_year": "năm sau",
+      "past_days": "số ngày qua",
+      "next_days": "số ngày tới",
+      "days": "Số ngày"
+    },
+    "sort": {
+      "button": "Sắp xếp",
+      "title": "Sắp xếp theo",
+      "property": "Thuộc tính",
+      "direction": "Hướng",
+      "asc": "Tăng dần",
+      "desc": "Giảm dần",
+      "remove": "Xóa sắp xếp",
+      "add": "Thêm sắp xếp",
+      "doneLast": "Mục đã xong ở cuối",
+      "hint": "Khi không sắp xếp, các mục giữ nguyên thứ tự bạn kéo thả."
+    },
+    "group": {
+      "button": "Nhóm",
+      "title": "Nhóm theo",
+      "columns": "Cột theo",
+      "property": "Thuộc tính",
+      "none": "Không nhóm",
+      "by": "Nhóm theo",
+      "modes": {
+        "option": "Từng giá trị",
+        "status_group": "Nhóm trạng thái",
+        "day": "Ngày",
+        "week": "Tuần",
+        "month": "Tháng",
+        "year": "Năm",
+        "due": "Hạn (Quá hạn, Hôm nay, Ngày mai…)"
+      },
+      "hideEmpty": "Ẩn nhóm trống",
+      "shown": "Nhóm hiển thị",
+      "hint": "Ngày được nhóm theo ngày, tuần, tháng hoặc năm; ngày hạn còn được nhóm thành Quá hạn, Hôm nay, Ngày mai, Tuần này và Sau này.",
+      "toggle": "Thu gọn hoặc mở rộng nhóm"
+    },
+    "props": {
+      "button": "Thuộc tính",
+      "title": "Thuộc tính hiển thị",
+      "hide": "Ẩn {name}",
+      "show": "Hiện {name}",
+      "edit": "Sửa thuộc tính của bộ dữ liệu"
+    },
+    "options": {
+      "button": "Tùy chọn",
+      "showDone": "Hiện mục đã xong",
+      "cardSize": "Kích thước thẻ",
+      "sizes": {
+        "small": "Nhỏ",
+        "medium": "Vừa",
+        "large": "Lớn"
+      },
+      "cover": "Hiện ảnh bìa"
+    },
+    "table": {
+      "new": "Mới",
+      "resize": "Kéo để thay đổi độ rộng",
+      "columnMenu": "Cột {name}",
+      "editProperty": "Sửa thuộc tính",
+      "sortAsc": "Sắp xếp tăng dần",
+      "sortDesc": "Sắp xếp giảm dần",
+      "hide": "Ẩn cột"
+    },
+    "calc": {
+      "add": "Tính toán",
+      "none": "Không tính toán",
+      "for": "Phép tính cho {name}",
+      "days": "{count} ngày"
+    },
+    "calcs": {
+      "count_all": "Đếm",
+      "count_values": "Có giá trị",
+      "count_empty": "Trống",
+      "count_unique": "Duy nhất",
+      "percent_empty": "Phần trăm trống",
+      "percent_not_empty": "Phần trăm có giá trị",
+      "sum": "Tổng",
+      "average": "Trung bình",
+      "median": "Trung vị",
+      "min": "Nhỏ nhất",
+      "max": "Lớn nhất",
+      "range": "Khoảng",
+      "earliest": "Sớm nhất",
+      "latest": "Muộn nhất",
+      "date_range": "Khoảng ngày",
+      "checked": "Đã đánh dấu",
+      "unchecked": "Chưa đánh dấu",
+      "percent_checked": "Phần trăm đã đánh dấu",
+      "percent_done": "Phần trăm đã xong"
+    },
+    "board": {
+      "needsProperty": "Bảng Kanban cần một thuộc tính lựa chọn, trạng thái hoặc hộp kiểm để làm cột.",
+      "addTo": "Thêm vào {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Không có bộ dữ liệu nào khác để chuyển đến.",
     "conflictCopy": "Đây là bản sao được tạo khi mục bị sửa ở hai nơi cùng lúc.",
     "openOriginal": "Mở bản gốc",
-    "dismissConflict": "Giữ cả hai"
+    "dismissConflict": "Giữ cả hai",
+    "notDone": "Chưa xong",
+    "moveManyTitle": "Chuyển {count} mục đến {name}?"
   },
   "values": {
     "empty": "Trống",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Thay đổi này đã được gửi và không thể hoàn tác."
+  },
+  "cross": {
+    "overdue": "Quá hạn",
+    "todayEmpty": "Không có gì đến hạn hôm nay.",
+    "upcomingHint": "Từ mọi bộ dữ liệu có ngày hạn",
+    "upcomingEmpty": "Không có gì sắp tới.",
+    "starredHint": "Các mục gắn sao chưa xong",
+    "starredEmpty": "Không có mục nào được gắn sao."
+  },
+  "selection": {
+    "label": "Mục đã chọn",
+    "count": "Đã chọn {count}",
+    "clear": "Bỏ chọn",
+    "setProperty": "Đặt thuộc tính…",
+    "value": "Giá trị",
+    "apply": "Đặt cho {count} mục"
   }
 }

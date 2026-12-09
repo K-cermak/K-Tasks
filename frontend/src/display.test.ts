@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dueState, formatDate, formatNumber } from './display'
+import { dueState, formatCalc, formatDate, formatNumber } from './display'
 
 describe('value display', () => {
   it('formats numbers by their property settings', () => {
@@ -30,5 +30,16 @@ describe('value display', () => {
     expect(dueState({ start: '2026-12-09T10:59' }, now)).toBe('past')
     expect(dueState({ start: '2026-12-09T11:30' }, now)).toBe('today')
     expect(dueState({ start: '2026-12-10' }, now)).toBeNull()
+  })
+
+  it('formats calculation results by kind', () => {
+    const pages = { type: 'number', config: {} }
+    expect(formatCalc(712, 'sum', pages)).toBe('712')
+    expect(formatCalc(2.5, 'average', { type: 'rating', config: {} })).toBe('2.5')
+    expect(formatCalc(1234.567, 'average', pages)).toBe('1,234.57')
+    expect(formatCalc(50, 'percent_done', undefined)).toBe('50%')
+    expect(formatCalc(3, 'date_range', undefined)).toBe('3 days')
+    expect(formatCalc('2026-12-24', 'earliest', undefined)).toContain('Dec 24')
+    expect(formatCalc(null, 'sum', pages)).toBe('')
   })
 })

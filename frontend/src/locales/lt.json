@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Ieškoti",
     "close": "Uždaryti paiešką",
-    "title": "Paieška"
+    "title": "Paieška",
+    "prompt": "Rašykite, kad ieškotumėte pavadinimuose, pastabose, reikšmėse, duomenų rinkiniuose ir puslapiuose.",
+    "nothing": "Pagal „{query}“ nieko nerasta.",
+    "places": "Duomenų rinkiniai ir puslapiai",
+    "more": "Ir dar {count}"
   },
   "oidc": {
     "signIn": "Prisijungti per {provider}",
@@ -601,6 +605,165 @@
       "todo": "Reikia atlikti",
       "progress": "Vykdoma",
       "done": "Atlikta"
+    },
+    "settings": "Rodinio nustatymai",
+    "weekOf": "Savaitė nuo {date}",
+    "due": {
+      "overdue": "Pavėluota",
+      "today": "Šiandien",
+      "tomorrow": "Rytoj",
+      "this_week": "Šią savaitę",
+      "later": "Vėliau"
+    },
+    "filter": {
+      "button": "Filtras",
+      "title": "Rodyti įrašus, kurių",
+      "where": "Kur",
+      "and": "ir",
+      "or": "arba",
+      "join": "Sąlygas jungti su",
+      "property": "Ypatybė",
+      "condition": "Sąlyga",
+      "value": "Reikšmė",
+      "remove": "Pašalinti sąlygą",
+      "addCondition": "Pridėti sąlygą",
+      "addGroup": "Pridėti grupę"
+    },
+    "conditions": {
+      "contains": "apima",
+      "not_contains": "neapima",
+      "is": "yra",
+      "is_not": "nėra",
+      "starts_with": "prasideda",
+      "ends_with": "baigiasi",
+      "empty": "tuščia",
+      "not_empty": "netuščia",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "pažymėta",
+      "unchecked": "nepažymėta",
+      "before": "yra prieš",
+      "after": "yra po",
+      "on_or_before": "yra tą dieną arba prieš",
+      "on_or_after": "yra tą dieną arba po",
+      "within": "patenka į",
+      "any_of": "yra bet kuris iš",
+      "none_of": "nėra nė vienas iš",
+      "all_of": "apima visus iš",
+      "group_any_of": "yra grupėje"
+    },
+    "relative": {
+      "date": "Tiksli data",
+      "today": "šiandien",
+      "tomorrow": "rytoj",
+      "yesterday": "vakar",
+      "this_week": "ši savaitė",
+      "last_week": "praėjusi savaitė",
+      "next_week": "kita savaitė",
+      "this_month": "šis mėnuo",
+      "last_month": "praėjęs mėnuo",
+      "next_month": "kitas mėnuo",
+      "this_year": "šie metai",
+      "last_year": "praėję metai",
+      "next_year": "kiti metai",
+      "past_days": "pastarosios dienos",
+      "next_days": "artimiausios dienos",
+      "days": "Dienos"
+    },
+    "sort": {
+      "button": "Rikiuoti",
+      "title": "Rikiuoti pagal",
+      "property": "Ypatybė",
+      "direction": "Kryptis",
+      "asc": "Didėjančiai",
+      "desc": "Mažėjančiai",
+      "remove": "Pašalinti rikiavimą",
+      "add": "Pridėti rikiavimą",
+      "doneLast": "Atlikti įrašai pabaigoje",
+      "hint": "Be rikiavimo įrašai lieka ta tvarka, kuria juos nutempiate."
+    },
+    "group": {
+      "button": "Grupuoti",
+      "title": "Grupuoti pagal",
+      "columns": "Stulpeliai pagal",
+      "property": "Ypatybė",
+      "none": "Be grupavimo",
+      "by": "Grupuoti pagal",
+      "modes": {
+        "option": "Kiekviena reikšmė",
+        "status_group": "Būsenos grupė",
+        "day": "Diena",
+        "week": "Savaitė",
+        "month": "Mėnuo",
+        "year": "Metai",
+        "due": "Terminas (Pavėluota, Šiandien, Rytoj…)"
+      },
+      "hideEmpty": "Slėpti tuščias grupes",
+      "shown": "Rodomos grupės",
+      "hint": "Datos grupuojamos pagal dieną, savaitę, mėnesį ar metus; terminas dar ir į „Pavėluota“, „Šiandien“, „Rytoj“, „Šią savaitę“ ir „Vėliau“.",
+      "toggle": "Suskleisti arba išskleisti grupę"
+    },
+    "props": {
+      "button": "Ypatybės",
+      "title": "Rodomos ypatybės",
+      "hide": "Slėpti {name}",
+      "show": "Rodyti {name}",
+      "edit": "Redaguoti duomenų rinkinio ypatybes"
+    },
+    "options": {
+      "button": "Parinktys",
+      "showDone": "Rodyti atliktus įrašus",
+      "cardSize": "Kortelių dydis",
+      "sizes": {
+        "small": "Mažas",
+        "medium": "Vidutinis",
+        "large": "Didelis"
+      },
+      "cover": "Rodyti viršelį"
+    },
+    "table": {
+      "new": "Naujas",
+      "resize": "Vilkite, kad pakeistumėte plotį",
+      "columnMenu": "Stulpelis {name}",
+      "editProperty": "Redaguoti ypatybę",
+      "sortAsc": "Rikiuoti didėjančiai",
+      "sortDesc": "Rikiuoti mažėjančiai",
+      "hide": "Slėpti stulpelį"
+    },
+    "calc": {
+      "add": "Skaičiuoti",
+      "none": "Be skaičiavimo",
+      "for": "Skaičiavimas: {name}",
+      "days": "{count} diena | {count} dienos | {count} dienų"
+    },
+    "calcs": {
+      "count_all": "Kiekis",
+      "count_values": "Reikšmės",
+      "count_empty": "Tuščios",
+      "count_unique": "Unikalios",
+      "percent_empty": "Tuščių procentas",
+      "percent_not_empty": "Netuščių procentas",
+      "sum": "Suma",
+      "average": "Vidurkis",
+      "median": "Mediana",
+      "min": "Min.",
+      "max": "Maks.",
+      "range": "Intervalas",
+      "earliest": "Anksčiausia",
+      "latest": "Vėliausia",
+      "date_range": "Datų intervalas",
+      "checked": "Pažymėta",
+      "unchecked": "Nepažymėta",
+      "percent_checked": "Pažymėtų procentas",
+      "percent_done": "Atliktų procentas"
+    },
+    "board": {
+      "needsProperty": "Lentos stulpeliams reikia pasirinkimo, būsenos arba žymimojo langelio ypatybės.",
+      "addTo": "Pridėti į {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Nėra kito duomenų rinkinio, į kurį būtų galima perkelti.",
     "conflictCopy": "Tai kopija, sukurta, kai įrašas buvo redaguojamas dviejose vietose vienu metu.",
     "openOriginal": "Atidaryti originalą",
-    "dismissConflict": "Palikti abu"
+    "dismissConflict": "Palikti abu",
+    "notDone": "Neatlikta",
+    "moveManyTitle": "Perkelti {count} įrašą į {name}? | Perkelti {count} įrašus į {name}? | Perkelti {count} įrašų į {name}?"
   },
   "values": {
     "empty": "Tuščia",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Tai jau išsiųsta, todėl anuliuoti nebegalima."
+  },
+  "cross": {
+    "overdue": "Pavėluota",
+    "todayEmpty": "Šiandien terminų nėra.",
+    "upcomingHint": "Iš visų duomenų rinkinių su terminu",
+    "upcomingEmpty": "Artėjančių įrašų nėra.",
+    "starredHint": "Žvaigždute pažymėti, dar neatlikti įrašai",
+    "starredEmpty": "Žvaigždute pažymėtų įrašų nėra."
+  },
+  "selection": {
+    "label": "Pasirinkti įrašai",
+    "count": "Pasirinktas {count} | Pasirinkti {count} | Pasirinkta {count}",
+    "clear": "Išvalyti pasirinkimą",
+    "setProperty": "Nustatyti ypatybę…",
+    "value": "Reikšmė",
+    "apply": "Nustatyti {count} įrašui | Nustatyti {count} įrašams | Nustatyti {count} įrašų"
   }
 }

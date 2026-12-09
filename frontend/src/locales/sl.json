@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Iskanje",
     "close": "Zapri iskanje",
-    "title": "Iskanje"
+    "title": "Iskanje",
+    "prompt": "Vnesite besedilo za iskanje po naslovih, opombah, vrednostih, zbirkah podatkov in straneh.",
+    "nothing": "Nič se ne ujema z „{query}“.",
+    "places": "Zbirke podatkov in strani",
+    "more": "In še {count}"
   },
   "oidc": {
     "signIn": "Prijava s ponudnikom {provider}",
@@ -601,6 +605,165 @@
       "todo": "Za opraviti",
       "progress": "V teku",
       "done": "Končano"
+    },
+    "settings": "Nastavitve pogleda",
+    "weekOf": "Teden od {date}",
+    "due": {
+      "overdue": "Zamujeno",
+      "today": "Danes",
+      "tomorrow": "Jutri",
+      "this_week": "Ta teden",
+      "later": "Pozneje"
+    },
+    "filter": {
+      "button": "Filter",
+      "title": "Prikaži elemente, kjer",
+      "where": "Kjer",
+      "and": "in",
+      "or": "ali",
+      "join": "Pogoje poveži z",
+      "property": "Lastnost",
+      "condition": "Pogoj",
+      "value": "Vrednost",
+      "remove": "Odstrani pogoj",
+      "addCondition": "Dodaj pogoj",
+      "addGroup": "Dodaj skupino"
+    },
+    "conditions": {
+      "contains": "vsebuje",
+      "not_contains": "ne vsebuje",
+      "is": "je",
+      "is_not": "ni",
+      "starts_with": "se začne z",
+      "ends_with": "se konča z",
+      "empty": "je prazno",
+      "not_empty": "ni prazno",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "je označeno",
+      "unchecked": "ni označeno",
+      "before": "je pred",
+      "after": "je po",
+      "on_or_before": "je do vključno",
+      "on_or_after": "je od vključno",
+      "within": "je v obdobju",
+      "any_of": "je kar koli od",
+      "none_of": "ni nič od",
+      "all_of": "vsebuje vse od",
+      "group_any_of": "je v skupini"
+    },
+    "relative": {
+      "date": "Točen datum",
+      "today": "danes",
+      "tomorrow": "jutri",
+      "yesterday": "včeraj",
+      "this_week": "ta teden",
+      "last_week": "prejšnji teden",
+      "next_week": "naslednji teden",
+      "this_month": "ta mesec",
+      "last_month": "prejšnji mesec",
+      "next_month": "naslednji mesec",
+      "this_year": "to leto",
+      "last_year": "prejšnje leto",
+      "next_year": "naslednje leto",
+      "past_days": "zadnji dnevi",
+      "next_days": "naslednji dnevi",
+      "days": "Dnevi"
+    },
+    "sort": {
+      "button": "Razvrsti",
+      "title": "Razvrsti po",
+      "property": "Lastnost",
+      "direction": "Smer",
+      "asc": "Naraščajoče",
+      "desc": "Padajoče",
+      "remove": "Odstrani razvrščanje",
+      "add": "Dodaj razvrščanje",
+      "doneLast": "Končani elementi na koncu",
+      "hint": "Brez razvrščanja elementi ostanejo v vrstnem redu, v katerega jih povlečete."
+    },
+    "group": {
+      "button": "Združi",
+      "title": "Združi po",
+      "columns": "Stolpci po",
+      "property": "Lastnost",
+      "none": "Brez združevanja",
+      "by": "Združi po",
+      "modes": {
+        "option": "Vsaka vrednost",
+        "status_group": "Skupina stanja",
+        "day": "Dan",
+        "week": "Teden",
+        "month": "Mesec",
+        "year": "Leto",
+        "due": "Rok (Zamujeno, Danes, Jutri …)"
+      },
+      "hideEmpty": "Skrij prazne skupine",
+      "shown": "Prikazane skupine",
+      "hint": "Datumi se združujejo po dnevih, tednih, mesecih ali letih; rok tudi v Zamujeno, Danes, Jutri, Ta teden in Pozneje.",
+      "toggle": "Strni ali razširi skupino"
+    },
+    "props": {
+      "button": "Lastnosti",
+      "title": "Prikazane lastnosti",
+      "hide": "Skrij {name}",
+      "show": "Prikaži {name}",
+      "edit": "Uredi lastnosti zbirke podatkov"
+    },
+    "options": {
+      "button": "Možnosti",
+      "showDone": "Prikaži končane elemente",
+      "cardSize": "Velikost kartic",
+      "sizes": {
+        "small": "Majhne",
+        "medium": "Srednje",
+        "large": "Velike"
+      },
+      "cover": "Prikaži naslovnico"
+    },
+    "table": {
+      "new": "Nov",
+      "resize": "Povlecite za spremembo širine",
+      "columnMenu": "Stolpec {name}",
+      "editProperty": "Uredi lastnost",
+      "sortAsc": "Razvrsti naraščajoče",
+      "sortDesc": "Razvrsti padajoče",
+      "hide": "Skrij stolpec"
+    },
+    "calc": {
+      "add": "Izračunaj",
+      "none": "Brez izračuna",
+      "for": "Izračun za {name}",
+      "days": "{count} dan | {count} dneva | {count} dnevi | {count} dni"
+    },
+    "calcs": {
+      "count_all": "Število",
+      "count_values": "Vrednosti",
+      "count_empty": "Prazne",
+      "count_unique": "Edinstvene",
+      "percent_empty": "Odstotek praznih",
+      "percent_not_empty": "Odstotek nepraznih",
+      "sum": "Vsota",
+      "average": "Povprečje",
+      "median": "Mediana",
+      "min": "Min.",
+      "max": "Maks.",
+      "range": "Razpon",
+      "earliest": "Najzgodnejši",
+      "latest": "Najpoznejši",
+      "date_range": "Časovni razpon",
+      "checked": "Označeno",
+      "unchecked": "Ni označeno",
+      "percent_checked": "Odstotek označenih",
+      "percent_done": "Odstotek končanih"
+    },
+    "board": {
+      "needsProperty": "Tabla za stolpce potrebuje lastnost vrste izbira, stanje ali potrditveno polje.",
+      "addTo": "Dodaj v {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Ni druge zbirke podatkov, v katero bi ga lahko premaknili.",
     "conflictCopy": "To je kopija, ustvarjena, ko je bil element hkrati urejen na dveh mestih.",
     "openOriginal": "Odpri izvirnik",
-    "dismissConflict": "Obdrži oba"
+    "dismissConflict": "Obdrži oba",
+    "notDone": "Ni končano",
+    "moveManyTitle": "Želite premakniti {count} element v {name}? | Želite premakniti {count} elementa v {name}? | Želite premakniti {count} elemente v {name}? | Želite premakniti {count} elementov v {name}?"
   },
   "values": {
     "empty": "Prazno",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Sprememba je že poslana in je ni mogoče razveljaviti."
+  },
+  "cross": {
+    "overdue": "Zamujeno",
+    "todayEmpty": "Za danes ni ničesar z rokom.",
+    "upcomingHint": "Iz vseh zbirk podatkov z rokom",
+    "upcomingEmpty": "Ni prihajajočih elementov.",
+    "starredHint": "Elementi z zvezdico, ki še niso končani",
+    "starredEmpty": "Ni elementov z zvezdico."
+  },
+  "selection": {
+    "label": "Izbrani elementi",
+    "count": "{count} izbran | {count} izbrana | {count} izbrani | {count} izbranih",
+    "clear": "Počisti izbor",
+    "setProperty": "Nastavi lastnost …",
+    "value": "Vrednost",
+    "apply": "Nastavi za {count} element | Nastavi za {count} elementa | Nastavi za {count} elemente | Nastavi za {count} elementov"
   }
 }

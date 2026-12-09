@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Otsi",
     "close": "Sulge otsing",
-    "title": "Otsing"
+    "title": "Otsing",
+    "prompt": "Kirjuta, et otsida pealkirjadest, märkmetest, väärtustest, andmekogumitest ja lehtedest.",
+    "nothing": "Päringule „{query}“ ei vasta midagi.",
+    "places": "Andmekogumid ja lehed",
+    "more": "Ja veel {count}"
   },
   "oidc": {
     "signIn": "Logi sisse teenusega {provider}",
@@ -601,6 +605,165 @@
       "todo": "Teha",
       "progress": "Pooleli",
       "done": "Tehtud"
+    },
+    "settings": "Vaate seaded",
+    "weekOf": "Nädal alates {date}",
+    "due": {
+      "overdue": "Üle tähtaja",
+      "today": "Täna",
+      "tomorrow": "Homme",
+      "this_week": "See nädal",
+      "later": "Hiljem"
+    },
+    "filter": {
+      "button": "Filter",
+      "title": "Näita kirjeid, kus",
+      "where": "Kus",
+      "and": "ja",
+      "or": "või",
+      "join": "Tingimuste ühendamine",
+      "property": "Omadus",
+      "condition": "Tingimus",
+      "value": "Väärtus",
+      "remove": "Eemalda tingimus",
+      "addCondition": "Lisa tingimus",
+      "addGroup": "Lisa grupp"
+    },
+    "conditions": {
+      "contains": "sisaldab",
+      "not_contains": "ei sisalda",
+      "is": "on",
+      "is_not": "ei ole",
+      "starts_with": "algab",
+      "ends_with": "lõpeb",
+      "empty": "on tühi",
+      "not_empty": "ei ole tühi",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "on märgitud",
+      "unchecked": "ei ole märgitud",
+      "before": "on enne",
+      "after": "on pärast",
+      "on_or_before": "on samal päeval või enne",
+      "on_or_after": "on samal päeval või pärast",
+      "within": "jääb vahemikku",
+      "any_of": "on üks järgmistest",
+      "none_of": "ei ole ükski järgmistest",
+      "all_of": "sisaldab kõiki",
+      "group_any_of": "on grupis"
+    },
+    "relative": {
+      "date": "Täpne kuupäev",
+      "today": "täna",
+      "tomorrow": "homme",
+      "yesterday": "eile",
+      "this_week": "see nädal",
+      "last_week": "eelmine nädal",
+      "next_week": "järgmine nädal",
+      "this_month": "see kuu",
+      "last_month": "eelmine kuu",
+      "next_month": "järgmine kuu",
+      "this_year": "see aasta",
+      "last_year": "eelmine aasta",
+      "next_year": "järgmine aasta",
+      "past_days": "viimased päevad",
+      "next_days": "järgmised päevad",
+      "days": "Päevade arv"
+    },
+    "sort": {
+      "button": "Sordi",
+      "title": "Sordi järgi",
+      "property": "Omadus",
+      "direction": "Suund",
+      "asc": "Kasvav",
+      "desc": "Kahanev",
+      "remove": "Eemalda sortimine",
+      "add": "Lisa sortimine",
+      "doneLast": "Tehtud kirjed lõppu",
+      "hint": "Ilma sortimiseta jäävad kirjed sellesse järjekorda, kuhu sa need lohistad."
+    },
+    "group": {
+      "button": "Grupeeri",
+      "title": "Grupeeri järgi",
+      "columns": "Veerud järgi",
+      "property": "Omadus",
+      "none": "Grupeerimiseta",
+      "by": "Grupeeri järgi",
+      "modes": {
+        "option": "Iga väärtus",
+        "status_group": "Oleku grupp",
+        "day": "Päev",
+        "week": "Nädal",
+        "month": "Kuu",
+        "year": "Aasta",
+        "due": "Tähtaeg (Üle tähtaja, Täna, Homme…)"
+      },
+      "hideEmpty": "Peida tühjad grupid",
+      "shown": "Näidatavad grupid",
+      "hint": "Kuupäevad grupeeritakse päeva, nädala, kuu või aasta järgi, tähtaeg ka gruppidesse Üle tähtaja, Täna, Homme, See nädal ja Hiljem.",
+      "toggle": "Ahenda või laienda gruppi"
+    },
+    "props": {
+      "button": "Omadused",
+      "title": "Näidatavad omadused",
+      "hide": "Peida {name}",
+      "show": "Näita {name}",
+      "edit": "Muuda andmekogumi omadusi"
+    },
+    "options": {
+      "button": "Valikud",
+      "showDone": "Näita tehtud kirjeid",
+      "cardSize": "Kaardi suurus",
+      "sizes": {
+        "small": "Väike",
+        "medium": "Keskmine",
+        "large": "Suur"
+      },
+      "cover": "Näita kaanepilti"
+    },
+    "table": {
+      "new": "Uus",
+      "resize": "Lohista laiuse muutmiseks",
+      "columnMenu": "Veerg {name}",
+      "editProperty": "Muuda omadust",
+      "sortAsc": "Sordi kasvavalt",
+      "sortDesc": "Sordi kahanevalt",
+      "hide": "Peida veerg"
+    },
+    "calc": {
+      "add": "Arvuta",
+      "none": "Arvutuseta",
+      "for": "Arvutus: {name}",
+      "days": "{count} päev | {count} päeva"
+    },
+    "calcs": {
+      "count_all": "Arv",
+      "count_values": "Väärtused",
+      "count_empty": "Tühjad",
+      "count_unique": "Unikaalsed",
+      "percent_empty": "Tühjade protsent",
+      "percent_not_empty": "Täidetute protsent",
+      "sum": "Summa",
+      "average": "Keskmine",
+      "median": "Mediaan",
+      "min": "Min",
+      "max": "Max",
+      "range": "Vahemik",
+      "earliest": "Varaseim",
+      "latest": "Hiliseim",
+      "date_range": "Kuupäevavahemik",
+      "checked": "Märgitud",
+      "unchecked": "Märkimata",
+      "percent_checked": "Märgitute protsent",
+      "percent_done": "Tehtute protsent"
+    },
+    "board": {
+      "needsProperty": "Tahvli veergude jaoks on vaja valiku-, oleku- või märkeruuduomadust.",
+      "addTo": "Lisa veergu {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Pole ühtegi teist andmekogumit, kuhu seda teisaldada.",
     "conflictCopy": "See on koopia, mis loodi, kui kirjet muudeti korraga kahes kohas.",
     "openOriginal": "Ava originaal",
-    "dismissConflict": "Säilita mõlemad"
+    "dismissConflict": "Säilita mõlemad",
+    "notDone": "Pole tehtud",
+    "moveManyTitle": "Kas teisaldada {count} kirje andmekogumisse {name}? | Kas teisaldada {count} kirjet andmekogumisse {name}?"
   },
   "values": {
     "empty": "Tühi",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "See on juba saadetud ja seda ei saa tagasi võtta."
+  },
+  "cross": {
+    "overdue": "Üle tähtaja",
+    "todayEmpty": "Tänaseks pole ühtegi tähtaega.",
+    "upcomingHint": "Kõigist tähtajaga andmekogumitest",
+    "upcomingEmpty": "Midagi pole tulemas.",
+    "starredHint": "Tärniga kirjed, mis pole veel tehtud",
+    "starredEmpty": "Tärniga kirjeid pole."
+  },
+  "selection": {
+    "label": "Valitud kirjed",
+    "count": "{count} valitud | {count} valitud",
+    "clear": "Tühista valik",
+    "setProperty": "Määra omadus…",
+    "value": "Väärtus",
+    "apply": "Määra {count} kirjele | Määra {count} kirjele"
   }
 }

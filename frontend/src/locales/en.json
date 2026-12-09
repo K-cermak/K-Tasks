@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Search",
     "close": "Close search",
-    "title": "Search"
+    "title": "Search",
+    "prompt": "Type to search titles, notes, values, datasets and pages.",
+    "nothing": "Nothing matches “{query}”.",
+    "places": "Datasets and pages",
+    "more": "And {count} more"
   },
   "oidc": {
     "signIn": "Sign in with {provider}",
@@ -601,6 +605,165 @@
       "todo": "To do",
       "progress": "In progress",
       "done": "Done"
+    },
+    "settings": "View settings",
+    "weekOf": "Week of {date}",
+    "due": {
+      "overdue": "Overdue",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "this_week": "This week",
+      "later": "Later"
+    },
+    "filter": {
+      "button": "Filter",
+      "title": "Show items where",
+      "where": "Where",
+      "and": "and",
+      "or": "or",
+      "join": "Join conditions with",
+      "property": "Property",
+      "condition": "Condition",
+      "value": "Value",
+      "remove": "Remove condition",
+      "addCondition": "Add condition",
+      "addGroup": "Add group"
+    },
+    "conditions": {
+      "contains": "contains",
+      "not_contains": "does not contain",
+      "is": "is",
+      "is_not": "is not",
+      "starts_with": "starts with",
+      "ends_with": "ends with",
+      "empty": "is empty",
+      "not_empty": "is not empty",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "is checked",
+      "unchecked": "is not checked",
+      "before": "is before",
+      "after": "is after",
+      "on_or_before": "is on or before",
+      "on_or_after": "is on or after",
+      "within": "is within",
+      "any_of": "is any of",
+      "none_of": "is none of",
+      "all_of": "contains all of",
+      "group_any_of": "is in the group"
+    },
+    "relative": {
+      "date": "Exact date",
+      "today": "today",
+      "tomorrow": "tomorrow",
+      "yesterday": "yesterday",
+      "this_week": "this week",
+      "last_week": "last week",
+      "next_week": "next week",
+      "this_month": "this month",
+      "last_month": "last month",
+      "next_month": "next month",
+      "this_year": "this year",
+      "last_year": "last year",
+      "next_year": "next year",
+      "past_days": "the past days",
+      "next_days": "the next days",
+      "days": "Days"
+    },
+    "sort": {
+      "button": "Sort",
+      "title": "Sort by",
+      "property": "Property",
+      "direction": "Direction",
+      "asc": "Ascending",
+      "desc": "Descending",
+      "remove": "Remove sort",
+      "add": "Add sort",
+      "doneLast": "Done items last",
+      "hint": "Without sorts, items stay in the order you drag them to."
+    },
+    "group": {
+      "button": "Group",
+      "title": "Group by",
+      "columns": "Columns by",
+      "property": "Property",
+      "none": "No grouping",
+      "by": "Group by",
+      "modes": {
+        "option": "Each value",
+        "status_group": "Status group",
+        "day": "Day",
+        "week": "Week",
+        "month": "Month",
+        "year": "Year",
+        "due": "Due (Overdue, Today, Tomorrow…)"
+      },
+      "hideEmpty": "Hide empty groups",
+      "shown": "Groups shown",
+      "hint": "Dates group by day, week, month or year; the due date also into Overdue, Today, Tomorrow, This week and Later.",
+      "toggle": "Collapse or expand the group"
+    },
+    "props": {
+      "button": "Properties",
+      "title": "Properties shown",
+      "hide": "Hide {name}",
+      "show": "Show {name}",
+      "edit": "Edit the dataset’s properties"
+    },
+    "options": {
+      "button": "Options",
+      "showDone": "Show done items",
+      "cardSize": "Card size",
+      "sizes": {
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large"
+      },
+      "cover": "Show the cover"
+    },
+    "table": {
+      "new": "New",
+      "resize": "Drag to change the width",
+      "columnMenu": "Column {name}",
+      "editProperty": "Edit property",
+      "sortAsc": "Sort ascending",
+      "sortDesc": "Sort descending",
+      "hide": "Hide column"
+    },
+    "calc": {
+      "add": "Calculate",
+      "none": "No calculation",
+      "for": "Calculation for {name}",
+      "days": "{count} day | {count} days"
+    },
+    "calcs": {
+      "count_all": "Count",
+      "count_values": "Values",
+      "count_empty": "Empty",
+      "count_unique": "Unique",
+      "percent_empty": "Percent empty",
+      "percent_not_empty": "Percent not empty",
+      "sum": "Sum",
+      "average": "Average",
+      "median": "Median",
+      "min": "Min",
+      "max": "Max",
+      "range": "Range",
+      "earliest": "Earliest",
+      "latest": "Latest",
+      "date_range": "Date range",
+      "checked": "Checked",
+      "unchecked": "Not checked",
+      "percent_checked": "Percent checked",
+      "percent_done": "Percent done"
+    },
+    "board": {
+      "needsProperty": "A board needs a select, status or checkbox property for its columns.",
+      "addTo": "Add to {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "There is no other dataset to move it to.",
     "conflictCopy": "This is a copy made when the item was edited in two places at once.",
     "openOriginal": "Open the original",
-    "dismissConflict": "Keep both"
+    "dismissConflict": "Keep both",
+    "notDone": "Not done",
+    "moveManyTitle": "Move {count} item to {name}? | Move {count} items to {name}?"
   },
   "values": {
     "empty": "Empty",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "It has already been sent and cannot be undone."
+  },
+  "cross": {
+    "overdue": "Overdue",
+    "todayEmpty": "Nothing is due today.",
+    "upcomingHint": "From every dataset with a due date",
+    "upcomingEmpty": "Nothing is coming up.",
+    "starredHint": "Starred items not done yet",
+    "starredEmpty": "No starred items."
+  },
+  "selection": {
+    "label": "Selected items",
+    "count": "{count} selected | {count} selected",
+    "clear": "Clear selection",
+    "setProperty": "Set property…",
+    "value": "Value",
+    "apply": "Set for {count} item | Set for {count} items"
   }
 }

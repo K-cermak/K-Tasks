@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Buscar",
     "close": "Cerrar búsqueda",
-    "title": "Buscar"
+    "title": "Buscar",
+    "prompt": "Escribe para buscar en títulos, notas, valores, conjuntos de datos y páginas.",
+    "nothing": "Nada coincide con «{query}».",
+    "places": "Conjuntos de datos y páginas",
+    "more": "Y {count} más"
   },
   "oidc": {
     "signIn": "Iniciar sesión con {provider}",
@@ -601,6 +605,165 @@
       "todo": "Pendiente",
       "progress": "En curso",
       "done": "Hecho"
+    },
+    "settings": "Ajustes de la vista",
+    "weekOf": "Semana del {date}",
+    "due": {
+      "overdue": "Vencido",
+      "today": "Hoy",
+      "tomorrow": "Mañana",
+      "this_week": "Esta semana",
+      "later": "Más adelante"
+    },
+    "filter": {
+      "button": "Filtrar",
+      "title": "Mostrar elementos donde",
+      "where": "Donde",
+      "and": "y",
+      "or": "o",
+      "join": "Unir condiciones con",
+      "property": "Propiedad",
+      "condition": "Condición",
+      "value": "Valor",
+      "remove": "Quitar condición",
+      "addCondition": "Añadir condición",
+      "addGroup": "Añadir grupo"
+    },
+    "conditions": {
+      "contains": "contiene",
+      "not_contains": "no contiene",
+      "is": "es",
+      "is_not": "no es",
+      "starts_with": "empieza por",
+      "ends_with": "termina en",
+      "empty": "está vacío",
+      "not_empty": "no está vacío",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "está marcado",
+      "unchecked": "no está marcado",
+      "before": "es anterior a",
+      "after": "es posterior a",
+      "on_or_before": "es igual o anterior a",
+      "on_or_after": "es igual o posterior a",
+      "within": "está dentro de",
+      "any_of": "es alguno de",
+      "none_of": "no es ninguno de",
+      "all_of": "contiene todos",
+      "group_any_of": "está en el grupo"
+    },
+    "relative": {
+      "date": "Fecha exacta",
+      "today": "hoy",
+      "tomorrow": "mañana",
+      "yesterday": "ayer",
+      "this_week": "esta semana",
+      "last_week": "la semana pasada",
+      "next_week": "la próxima semana",
+      "this_month": "este mes",
+      "last_month": "el mes pasado",
+      "next_month": "el próximo mes",
+      "this_year": "este año",
+      "last_year": "el año pasado",
+      "next_year": "el próximo año",
+      "past_days": "los últimos días",
+      "next_days": "los próximos días",
+      "days": "Número de días"
+    },
+    "sort": {
+      "button": "Ordenar",
+      "title": "Ordenar por",
+      "property": "Propiedad",
+      "direction": "Dirección",
+      "asc": "Ascendente",
+      "desc": "Descendente",
+      "remove": "Quitar orden",
+      "add": "Añadir orden",
+      "doneLast": "Elementos hechos al final",
+      "hint": "Sin ordenación, los elementos se quedan en el orden en que los arrastres."
+    },
+    "group": {
+      "button": "Agrupar",
+      "title": "Agrupar por",
+      "columns": "Columnas por",
+      "property": "Propiedad",
+      "none": "Sin agrupar",
+      "by": "Agrupar por",
+      "modes": {
+        "option": "Cada valor",
+        "status_group": "Grupo de estado",
+        "day": "Día",
+        "week": "Semana",
+        "month": "Mes",
+        "year": "Año",
+        "due": "Vencimiento (Vencido, Hoy, Mañana…)"
+      },
+      "hideEmpty": "Ocultar grupos vacíos",
+      "shown": "Grupos mostrados",
+      "hint": "Las fechas se agrupan por día, semana, mes o año; la fecha de vencimiento, también en Vencido, Hoy, Mañana, Esta semana y Más adelante.",
+      "toggle": "Contraer o expandir el grupo"
+    },
+    "props": {
+      "button": "Propiedades",
+      "title": "Propiedades mostradas",
+      "hide": "Ocultar {name}",
+      "show": "Mostrar {name}",
+      "edit": "Editar las propiedades del conjunto de datos"
+    },
+    "options": {
+      "button": "Opciones",
+      "showDone": "Mostrar elementos hechos",
+      "cardSize": "Tamaño de tarjeta",
+      "sizes": {
+        "small": "Pequeño",
+        "medium": "Mediano",
+        "large": "Grande"
+      },
+      "cover": "Mostrar la portada"
+    },
+    "table": {
+      "new": "Nuevo",
+      "resize": "Arrastra para cambiar el ancho",
+      "columnMenu": "Columna {name}",
+      "editProperty": "Editar propiedad",
+      "sortAsc": "Orden ascendente",
+      "sortDesc": "Orden descendente",
+      "hide": "Ocultar columna"
+    },
+    "calc": {
+      "add": "Calcular",
+      "none": "Sin cálculo",
+      "for": "Cálculo para {name}",
+      "days": "{count} día | {count} días"
+    },
+    "calcs": {
+      "count_all": "Recuento",
+      "count_values": "Valores",
+      "count_empty": "Vacíos",
+      "count_unique": "Únicos",
+      "percent_empty": "Porcentaje vacío",
+      "percent_not_empty": "Porcentaje no vacío",
+      "sum": "Suma",
+      "average": "Promedio",
+      "median": "Mediana",
+      "min": "Mín.",
+      "max": "Máx.",
+      "range": "Rango",
+      "earliest": "Más antigua",
+      "latest": "Más reciente",
+      "date_range": "Rango de fechas",
+      "checked": "Marcados",
+      "unchecked": "Sin marcar",
+      "percent_checked": "Porcentaje marcado",
+      "percent_done": "Porcentaje hecho"
+    },
+    "board": {
+      "needsProperty": "Un tablero necesita una propiedad de selección, estado o casilla para sus columnas.",
+      "addTo": "Añadir a {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "No hay ningún otro conjunto de datos al que moverlo.",
     "conflictCopy": "Esta es una copia creada cuando el elemento se editó en dos sitios a la vez.",
     "openOriginal": "Abrir el original",
-    "dismissConflict": "Conservar ambos"
+    "dismissConflict": "Conservar ambos",
+    "notDone": "No hecho",
+    "moveManyTitle": "¿Mover {count} elemento a {name}? | ¿Mover {count} elementos a {name}?"
   },
   "values": {
     "empty": "Vacío",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Ya se ha enviado y no se puede deshacer."
+  },
+  "cross": {
+    "overdue": "Vencido",
+    "todayEmpty": "Nada vence hoy.",
+    "upcomingHint": "De todos los conjuntos de datos con fecha de vencimiento",
+    "upcomingEmpty": "No hay nada próximo.",
+    "starredHint": "Elementos destacados que aún no están hechos",
+    "starredEmpty": "No hay elementos destacados."
+  },
+  "selection": {
+    "label": "Elementos seleccionados",
+    "count": "{count} seleccionado | {count} seleccionados",
+    "clear": "Borrar selección",
+    "setProperty": "Establecer propiedad…",
+    "value": "Valor",
+    "apply": "Establecer para {count} elemento | Establecer para {count} elementos"
   }
 }

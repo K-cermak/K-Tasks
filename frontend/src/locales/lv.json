@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Meklēt",
     "close": "Aizvērt meklēšanu",
-    "title": "Meklēt"
+    "title": "Meklēt",
+    "prompt": "Rakstiet, lai meklētu virsrakstos, piezīmēs, vērtībās, datu kopās un lapās.",
+    "nothing": "Nekas neatbilst „{query}”.",
+    "places": "Datu kopas un lapas",
+    "more": "Un vēl {count}"
   },
   "oidc": {
     "signIn": "Pierakstīties ar {provider}",
@@ -601,6 +605,165 @@
       "todo": "Jādara",
       "progress": "Procesā",
       "done": "Pabeigts"
+    },
+    "settings": "Skata iestatījumi",
+    "weekOf": "Nedēļa no {date}",
+    "due": {
+      "overdue": "Nokavēts",
+      "today": "Šodien",
+      "tomorrow": "Rīt",
+      "this_week": "Šonedēļ",
+      "later": "Vēlāk"
+    },
+    "filter": {
+      "button": "Filtrs",
+      "title": "Rādīt ierakstus, kur",
+      "where": "Kur",
+      "and": "un",
+      "or": "vai",
+      "join": "Apvienot nosacījumus ar",
+      "property": "Īpašība",
+      "condition": "Nosacījums",
+      "value": "Vērtība",
+      "remove": "Noņemt nosacījumu",
+      "addCondition": "Pievienot nosacījumu",
+      "addGroup": "Pievienot grupu"
+    },
+    "conditions": {
+      "contains": "satur",
+      "not_contains": "nesatur",
+      "is": "ir",
+      "is_not": "nav",
+      "starts_with": "sākas ar",
+      "ends_with": "beidzas ar",
+      "empty": "ir tukšs",
+      "not_empty": "nav tukšs",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "ir atzīmēts",
+      "unchecked": "nav atzīmēts",
+      "before": "ir pirms",
+      "after": "ir pēc",
+      "on_or_before": "ir līdz",
+      "on_or_after": "ir no",
+      "within": "ir robežās",
+      "any_of": "ir kāds no",
+      "none_of": "nav neviens no",
+      "all_of": "satur visus no",
+      "group_any_of": "ir grupā"
+    },
+    "relative": {
+      "date": "Precīzs datums",
+      "today": "šodien",
+      "tomorrow": "rīt",
+      "yesterday": "vakar",
+      "this_week": "šī nedēļa",
+      "last_week": "pagājusī nedēļa",
+      "next_week": "nākamā nedēļa",
+      "this_month": "šis mēnesis",
+      "last_month": "pagājušais mēnesis",
+      "next_month": "nākamais mēnesis",
+      "this_year": "šis gads",
+      "last_year": "pagājušais gads",
+      "next_year": "nākamais gads",
+      "past_days": "pēdējās dienas",
+      "next_days": "nākamās dienas",
+      "days": "Dienas"
+    },
+    "sort": {
+      "button": "Kārtot",
+      "title": "Kārtot pēc",
+      "property": "Īpašība",
+      "direction": "Virziens",
+      "asc": "Augošā secībā",
+      "desc": "Dilstošā secībā",
+      "remove": "Noņemt kārtošanu",
+      "add": "Pievienot kārtošanu",
+      "doneLast": "Pabeigtie ieraksti beigās",
+      "hint": "Bez kārtošanas ieraksti paliek tādā secībā, kādā tos ievelkat."
+    },
+    "group": {
+      "button": "Grupēt",
+      "title": "Grupēt pēc",
+      "columns": "Kolonnas pēc",
+      "property": "Īpašība",
+      "none": "Bez grupēšanas",
+      "by": "Grupēt pēc",
+      "modes": {
+        "option": "Katra vērtība",
+        "status_group": "Statusa grupa",
+        "day": "Diena",
+        "week": "Nedēļa",
+        "month": "Mēnesis",
+        "year": "Gads",
+        "due": "Termiņš (Nokavēts, Šodien, Rīt…)"
+      },
+      "hideEmpty": "Slēpt tukšās grupas",
+      "shown": "Rādītās grupas",
+      "hint": "Datumi tiek grupēti pa dienām, nedēļām, mēnešiem vai gadiem; termiņš arī pa „Nokavēts”, „Šodien”, „Rīt”, „Šonedēļ” un „Vēlāk”.",
+      "toggle": "Sakļaut vai izvērst grupu"
+    },
+    "props": {
+      "button": "Īpašības",
+      "title": "Rādītās īpašības",
+      "hide": "Slēpt {name}",
+      "show": "Rādīt {name}",
+      "edit": "Rediģēt datu kopas īpašības"
+    },
+    "options": {
+      "button": "Opcijas",
+      "showDone": "Rādīt pabeigtos ierakstus",
+      "cardSize": "Kartīšu izmērs",
+      "sizes": {
+        "small": "Mazs",
+        "medium": "Vidējs",
+        "large": "Liels"
+      },
+      "cover": "Rādīt vāka attēlu"
+    },
+    "table": {
+      "new": "Jauns",
+      "resize": "Velciet, lai mainītu platumu",
+      "columnMenu": "Kolonna {name}",
+      "editProperty": "Rediģēt īpašību",
+      "sortAsc": "Kārtot augošā secībā",
+      "sortDesc": "Kārtot dilstošā secībā",
+      "hide": "Slēpt kolonnu"
+    },
+    "calc": {
+      "add": "Aprēķināt",
+      "none": "Bez aprēķina",
+      "for": "Aprēķins: {name}",
+      "days": "{count} dienas | {count} diena | {count} dienas"
+    },
+    "calcs": {
+      "count_all": "Skaits",
+      "count_values": "Vērtības",
+      "count_empty": "Tukši",
+      "count_unique": "Unikāli",
+      "percent_empty": "Tukšo procents",
+      "percent_not_empty": "Aizpildīto procents",
+      "sum": "Summa",
+      "average": "Vidējais",
+      "median": "Mediāna",
+      "min": "Min.",
+      "max": "Maks.",
+      "range": "Diapazons",
+      "earliest": "Agrākais",
+      "latest": "Vēlākais",
+      "date_range": "Datumu diapazons",
+      "checked": "Atzīmēts",
+      "unchecked": "Nav atzīmēts",
+      "percent_checked": "Atzīmēto procents",
+      "percent_done": "Pabeigto procents"
+    },
+    "board": {
+      "needsProperty": "Dēļa kolonnām vajadzīga izvēles, statusa vai izvēles rūtiņas īpašība.",
+      "addTo": "Pievienot: {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Nav citas datu kopas, uz kuru to pārvietot.",
     "conflictCopy": "Šī ir kopija, kas izveidota, kad ieraksts vienlaikus tika rediģēts divās vietās.",
     "openOriginal": "Atvērt oriģinālu",
-    "dismissConflict": "Paturēt abus"
+    "dismissConflict": "Paturēt abus",
+    "notDone": "Nav pabeigts",
+    "moveManyTitle": "Vai pārvietot {count} ierakstus uz {name}? | Vai pārvietot {count} ierakstu uz {name}? | Vai pārvietot {count} ierakstus uz {name}?"
   },
   "values": {
     "empty": "Tukšs",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Tas jau ir nosūtīts, un to nevar atsaukt."
+  },
+  "cross": {
+    "overdue": "Nokavēts",
+    "todayEmpty": "Šodien nekam nav termiņa.",
+    "upcomingHint": "No visām datu kopām ar termiņu",
+    "upcomingEmpty": "Nekas nav gaidāms.",
+    "starredHint": "Ar zvaigznīti atzīmēti ieraksti, kas vēl nav pabeigti",
+    "starredEmpty": "Nav ierakstu ar zvaigznīti."
+  },
+  "selection": {
+    "label": "Atlasītie ieraksti",
+    "count": "Atlasīti {count} | Atlasīts {count} | Atlasīti {count}",
+    "clear": "Notīrīt atlasi",
+    "setProperty": "Iestatīt īpašību…",
+    "value": "Vērtība",
+    "apply": "Iestatīt {count} ierakstiem | Iestatīt {count} ierakstam | Iestatīt {count} ierakstiem"
   }
 }

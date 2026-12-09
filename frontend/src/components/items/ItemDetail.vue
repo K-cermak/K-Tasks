@@ -408,7 +408,7 @@ function onResizeMove(event: PointerEvent): void {
       {{ $t('items.edited', { time: formatMoment(item.updated_at) }) }}
     </p>
 
-    <MoveDialog v-model:open="moving" :item="item" @moved="emit('close')" />
+    <MoveDialog v-model:open="moving" :items="[item]" @moved="emit('close')" />
     <PropertiesDialog
       v-if="dataset"
       v-model:open="editingProperties"

@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Pretraži",
     "close": "Zatvori pretraživanje",
-    "title": "Pretraži"
+    "title": "Pretraži",
+    "prompt": "Upišite pojam za pretraživanje naslova, bilješki, vrijednosti, skupova podataka i stranica.",
+    "nothing": "Ništa ne odgovara upitu „{query}”.",
+    "places": "Skupovi podataka i stranice",
+    "more": "I još {count}"
   },
   "oidc": {
     "signIn": "Prijavi se putem usluge {provider}",
@@ -601,6 +605,165 @@
       "todo": "Za napraviti",
       "progress": "U tijeku",
       "done": "Gotovo"
+    },
+    "settings": "Postavke prikaza",
+    "weekOf": "Tjedan od {date}",
+    "due": {
+      "overdue": "Prekoračen rok",
+      "today": "Danas",
+      "tomorrow": "Sutra",
+      "this_week": "Ovaj tjedan",
+      "later": "Kasnije"
+    },
+    "filter": {
+      "button": "Filtriraj",
+      "title": "Prikaži stavke kod kojih",
+      "where": "Gdje",
+      "and": "i",
+      "or": "ili",
+      "join": "Poveži uvjete s",
+      "property": "Svojstvo",
+      "condition": "Uvjet",
+      "value": "Vrijednost",
+      "remove": "Ukloni uvjet",
+      "addCondition": "Dodaj uvjet",
+      "addGroup": "Dodaj grupu"
+    },
+    "conditions": {
+      "contains": "sadrži",
+      "not_contains": "ne sadrži",
+      "is": "je",
+      "is_not": "nije",
+      "starts_with": "počinje s",
+      "ends_with": "završava s",
+      "empty": "je prazno",
+      "not_empty": "nije prazno",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "je označeno",
+      "unchecked": "nije označeno",
+      "before": "je prije",
+      "after": "je poslije",
+      "on_or_before": "je na dan ili prije",
+      "on_or_after": "je na dan ili poslije",
+      "within": "je unutar",
+      "any_of": "je bilo što od",
+      "none_of": "nije ništa od",
+      "all_of": "sadrži sve od",
+      "group_any_of": "je u grupi"
+    },
+    "relative": {
+      "date": "Točan datum",
+      "today": "danas",
+      "tomorrow": "sutra",
+      "yesterday": "jučer",
+      "this_week": "ovog tjedna",
+      "last_week": "prošlog tjedna",
+      "next_week": "sljedećeg tjedna",
+      "this_month": "ovog mjeseca",
+      "last_month": "prošlog mjeseca",
+      "next_month": "sljedećeg mjeseca",
+      "this_year": "ove godine",
+      "last_year": "prošle godine",
+      "next_year": "sljedeće godine",
+      "past_days": "prošlih dana",
+      "next_days": "sljedećih dana",
+      "days": "Dani"
+    },
+    "sort": {
+      "button": "Sortiraj",
+      "title": "Sortiraj po",
+      "property": "Svojstvo",
+      "direction": "Smjer",
+      "asc": "Uzlazno",
+      "desc": "Silazno",
+      "remove": "Ukloni sortiranje",
+      "add": "Dodaj sortiranje",
+      "doneLast": "Gotove stavke na kraju",
+      "hint": "Bez sortiranja stavke ostaju redoslijedom u koji ih povučete."
+    },
+    "group": {
+      "button": "Grupiraj",
+      "title": "Grupiraj po",
+      "columns": "Stupci po",
+      "property": "Svojstvo",
+      "none": "Bez grupiranja",
+      "by": "Grupiraj po",
+      "modes": {
+        "option": "Svaka vrijednost",
+        "status_group": "Grupa statusa",
+        "day": "Dan",
+        "week": "Tjedan",
+        "month": "Mjesec",
+        "year": "Godina",
+        "due": "Rok (Prekoračen rok, Danas, Sutra…)"
+      },
+      "hideEmpty": "Sakrij prazne grupe",
+      "shown": "Prikazane grupe",
+      "hint": "Datumi se grupiraju po danu, tjednu, mjesecu ili godini; rok i u Prekoračen rok, Danas, Sutra, Ovaj tjedan i Kasnije.",
+      "toggle": "Sažmi ili proširi grupu"
+    },
+    "props": {
+      "button": "Svojstva",
+      "title": "Prikazana svojstva",
+      "hide": "Sakrij {name}",
+      "show": "Prikaži {name}",
+      "edit": "Uredi svojstva skupa podataka"
+    },
+    "options": {
+      "button": "Mogućnosti",
+      "showDone": "Prikaži gotove stavke",
+      "cardSize": "Veličina kartice",
+      "sizes": {
+        "small": "Mala",
+        "medium": "Srednja",
+        "large": "Velika"
+      },
+      "cover": "Prikaži naslovnu sliku"
+    },
+    "table": {
+      "new": "Novo",
+      "resize": "Povucite za promjenu širine",
+      "columnMenu": "Stupac {name}",
+      "editProperty": "Uredi svojstvo",
+      "sortAsc": "Sortiraj uzlazno",
+      "sortDesc": "Sortiraj silazno",
+      "hide": "Sakrij stupac"
+    },
+    "calc": {
+      "add": "Izračunaj",
+      "none": "Bez izračuna",
+      "for": "Izračun za {name}",
+      "days": "{count} dan | {count} dana | {count} dana"
+    },
+    "calcs": {
+      "count_all": "Broj",
+      "count_values": "Vrijednosti",
+      "count_empty": "Prazno",
+      "count_unique": "Jedinstveno",
+      "percent_empty": "Postotak praznih",
+      "percent_not_empty": "Postotak nepraznih",
+      "sum": "Zbroj",
+      "average": "Prosjek",
+      "median": "Medijan",
+      "min": "Min.",
+      "max": "Maks.",
+      "range": "Raspon",
+      "earliest": "Najraniji",
+      "latest": "Najkasniji",
+      "date_range": "Raspon datuma",
+      "checked": "Označeno",
+      "unchecked": "Nije označeno",
+      "percent_checked": "Postotak označenih",
+      "percent_done": "Postotak gotovih"
+    },
+    "board": {
+      "needsProperty": "Ploči je za stupce potrebno svojstvo odabira, statusa ili potvrdnog okvira.",
+      "addTo": "Dodaj u {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Ne postoji drugi skup podataka u koji je možete premjestiti.",
     "conflictCopy": "Ovo je kopija nastala kad je stavka istodobno uređena na dva mjesta.",
     "openOriginal": "Otvori izvornik",
-    "dismissConflict": "Zadrži obje"
+    "dismissConflict": "Zadrži obje",
+    "notDone": "Nije gotovo",
+    "moveManyTitle": "Premjestiti {count} stavku u {name}? | Premjestiti {count} stavke u {name}? | Premjestiti {count} stavki u {name}?"
   },
   "values": {
     "empty": "Prazno",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Već je poslano i više se ne može poništiti."
+  },
+  "cross": {
+    "overdue": "Prekoračen rok",
+    "todayEmpty": "Danas ništa ne dospijeva.",
+    "upcomingHint": "Iz svih skupova podataka s rokom",
+    "upcomingEmpty": "Ništa nije na redu.",
+    "starredHint": "Stavke označene zvjezdicom koje još nisu gotove",
+    "starredEmpty": "Nema stavki označenih zvjezdicom."
+  },
+  "selection": {
+    "label": "Odabrane stavke",
+    "count": "{count} odabrana | {count} odabrane | {count} odabranih",
+    "clear": "Poništi odabir",
+    "setProperty": "Postavi svojstvo…",
+    "value": "Vrijednost",
+    "apply": "Postavi za {count} stavku | Postavi za {count} stavke | Postavi za {count} stavki"
   }
 }

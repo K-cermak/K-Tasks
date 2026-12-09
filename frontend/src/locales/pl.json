@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Szukaj",
     "close": "Zamknij wyszukiwanie",
-    "title": "Szukaj"
+    "title": "Szukaj",
+    "prompt": "Wpisz, aby przeszukać tytuły, notatki, wartości, zbiory danych i strony.",
+    "nothing": "Nic nie pasuje do „{query}”.",
+    "places": "Zbiory danych i strony",
+    "more": "I jeszcze {count}"
   },
   "oidc": {
     "signIn": "Zaloguj się przez {provider}",
@@ -601,6 +605,165 @@
       "todo": "Do zrobienia",
       "progress": "W toku",
       "done": "Ukończone"
+    },
+    "settings": "Ustawienia widoku",
+    "weekOf": "Tydzień od {date}",
+    "due": {
+      "overdue": "Zaległe",
+      "today": "Dziś",
+      "tomorrow": "Jutro",
+      "this_week": "W tym tygodniu",
+      "later": "Później"
+    },
+    "filter": {
+      "button": "Filtruj",
+      "title": "Pokaż elementy, w których",
+      "where": "Gdzie",
+      "and": "i",
+      "or": "lub",
+      "join": "Łącz warunki przez",
+      "property": "Właściwość",
+      "condition": "Warunek",
+      "value": "Wartość",
+      "remove": "Usuń warunek",
+      "addCondition": "Dodaj warunek",
+      "addGroup": "Dodaj grupę"
+    },
+    "conditions": {
+      "contains": "zawiera",
+      "not_contains": "nie zawiera",
+      "is": "jest",
+      "is_not": "nie jest",
+      "starts_with": "zaczyna się od",
+      "ends_with": "kończy się na",
+      "empty": "jest puste",
+      "not_empty": "nie jest puste",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "jest zaznaczone",
+      "unchecked": "nie jest zaznaczone",
+      "before": "jest przed",
+      "after": "jest po",
+      "on_or_before": "jest w dniu lub przed",
+      "on_or_after": "jest w dniu lub po",
+      "within": "mieści się w",
+      "any_of": "jest jednym z",
+      "none_of": "nie jest żadnym z",
+      "all_of": "zawiera wszystkie z",
+      "group_any_of": "jest w grupie"
+    },
+    "relative": {
+      "date": "Dokładna data",
+      "today": "dziś",
+      "tomorrow": "jutro",
+      "yesterday": "wczoraj",
+      "this_week": "ten tydzień",
+      "last_week": "poprzedni tydzień",
+      "next_week": "następny tydzień",
+      "this_month": "ten miesiąc",
+      "last_month": "poprzedni miesiąc",
+      "next_month": "następny miesiąc",
+      "this_year": "ten rok",
+      "last_year": "poprzedni rok",
+      "next_year": "następny rok",
+      "past_days": "ostatnie dni",
+      "next_days": "najbliższe dni",
+      "days": "Dni"
+    },
+    "sort": {
+      "button": "Sortuj",
+      "title": "Sortuj według",
+      "property": "Właściwość",
+      "direction": "Kierunek",
+      "asc": "Rosnąco",
+      "desc": "Malejąco",
+      "remove": "Usuń sortowanie",
+      "add": "Dodaj sortowanie",
+      "doneLast": "Ukończone na końcu",
+      "hint": "Bez sortowania elementy zostają w kolejności, w jakiej je przeciągniesz."
+    },
+    "group": {
+      "button": "Grupuj",
+      "title": "Grupuj według",
+      "columns": "Kolumny według",
+      "property": "Właściwość",
+      "none": "Bez grupowania",
+      "by": "Grupuj według",
+      "modes": {
+        "option": "Każda wartość",
+        "status_group": "Grupa statusu",
+        "day": "Dzień",
+        "week": "Tydzień",
+        "month": "Miesiąc",
+        "year": "Rok",
+        "due": "Termin (Zaległe, Dziś, Jutro…)"
+      },
+      "hideEmpty": "Ukryj puste grupy",
+      "shown": "Widoczne grupy",
+      "hint": "Daty grupują się według dnia, tygodnia, miesiąca lub roku; termin także na Zaległe, Dziś, Jutro, W tym tygodniu i Później.",
+      "toggle": "Zwiń lub rozwiń grupę"
+    },
+    "props": {
+      "button": "Właściwości",
+      "title": "Widoczne właściwości",
+      "hide": "Ukryj {name}",
+      "show": "Pokaż {name}",
+      "edit": "Edytuj właściwości zbioru danych"
+    },
+    "options": {
+      "button": "Opcje",
+      "showDone": "Pokaż ukończone elementy",
+      "cardSize": "Rozmiar kart",
+      "sizes": {
+        "small": "Małe",
+        "medium": "Średnie",
+        "large": "Duże"
+      },
+      "cover": "Pokaż okładkę"
+    },
+    "table": {
+      "new": "Nowy",
+      "resize": "Przeciągnij, aby zmienić szerokość",
+      "columnMenu": "Kolumna {name}",
+      "editProperty": "Edytuj właściwość",
+      "sortAsc": "Sortuj rosnąco",
+      "sortDesc": "Sortuj malejąco",
+      "hide": "Ukryj kolumnę"
+    },
+    "calc": {
+      "add": "Oblicz",
+      "none": "Bez obliczeń",
+      "for": "Obliczenie dla {name}",
+      "days": "{count} dzień | {count} dni | {count} dni"
+    },
+    "calcs": {
+      "count_all": "Liczba",
+      "count_values": "Wartości",
+      "count_empty": "Puste",
+      "count_unique": "Unikalne",
+      "percent_empty": "Procent pustych",
+      "percent_not_empty": "Procent niepustych",
+      "sum": "Suma",
+      "average": "Średnia",
+      "median": "Mediana",
+      "min": "Min.",
+      "max": "Maks.",
+      "range": "Rozstęp",
+      "earliest": "Najwcześniejsza",
+      "latest": "Najpóźniejsza",
+      "date_range": "Zakres dat",
+      "checked": "Zaznaczone",
+      "unchecked": "Niezaznaczone",
+      "percent_checked": "Procent zaznaczonych",
+      "percent_done": "Procent ukończonych"
+    },
+    "board": {
+      "needsProperty": "Tablica potrzebuje do kolumn właściwości typu wybór, status lub pole wyboru.",
+      "addTo": "Dodaj do {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Nie ma innego zbioru danych, do którego można go przenieść.",
     "conflictCopy": "To kopia utworzona, gdy element był edytowany w dwóch miejscach jednocześnie.",
     "openOriginal": "Otwórz oryginał",
-    "dismissConflict": "Zachowaj oba"
+    "dismissConflict": "Zachowaj oba",
+    "notDone": "Nieukończone",
+    "moveManyTitle": "Przenieść {count} element do zbioru {name}? | Przenieść {count} elementy do zbioru {name}? | Przenieść {count} elementów do zbioru {name}?"
   },
   "values": {
     "empty": "Puste",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Zmiana została już wysłana i nie można jej cofnąć."
+  },
+  "cross": {
+    "overdue": "Zaległe",
+    "todayEmpty": "Nic nie ma terminu na dziś.",
+    "upcomingHint": "Ze wszystkich zbiorów danych z terminem",
+    "upcomingEmpty": "Nic nie nadchodzi.",
+    "starredHint": "Elementy z gwiazdką, jeszcze nieukończone",
+    "starredEmpty": "Brak elementów z gwiazdką."
+  },
+  "selection": {
+    "label": "Zaznaczone elementy",
+    "count": "Zaznaczono {count} | Zaznaczono {count} | Zaznaczono {count}",
+    "clear": "Wyczyść zaznaczenie",
+    "setProperty": "Ustaw właściwość…",
+    "value": "Wartość",
+    "apply": "Ustaw dla {count} elementu | Ustaw dla {count} elementów | Ustaw dla {count} elementów"
   }
 }

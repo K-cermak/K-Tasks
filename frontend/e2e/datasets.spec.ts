@@ -20,6 +20,11 @@ const row = (page: Page, title: string) => page.locator(`[data-item][data-title=
 
 /** Adds items through the Add row of the list, one after another. */
 async function addItems(page: Page, ...titles: string[]): Promise<void> {
+  // Templates open in their own layout; items are added in the list here.
+  await page
+    .getByRole('radiogroup', { name: 'Layout' })
+    .getByRole('radio', { name: 'List' })
+    .click()
   for (const title of titles) {
     await page.getByTestId('add-row').fill(title)
     await page.getByTestId('add-row').press('Enter')
@@ -124,6 +129,10 @@ test('tasks with subtasks and notes, moved into a project with the values it los
   await drawer(page)
   await page.getByRole('link', { name: 'House' }).click()
   // Priority kept its option by name; the subtasks came along.
+  await page
+    .getByRole('radiogroup', { name: 'Layout' })
+    .getByRole('radio', { name: 'List' })
+    .click()
   await expect(row(page, 'Paint the fence')).toContainText('High')
   await expect(row(page, 'Buy brushes')).toBeVisible()
 })

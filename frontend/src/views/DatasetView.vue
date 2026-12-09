@@ -31,14 +31,16 @@ import { useLiveQuery } from '@/composables/useLiveQuery'
 import { useLibraryStore } from '@/stores/library'
 import { usePromptStore } from '@/stores/prompt'
 import { useSnackbarStore } from '@/stores/snackbar'
-import EmptyState from '@/components/EmptyState.vue'
+import { useSyncStore } from '@/stores/sync'
 import UiMenu from '@/components/ui/UiMenu.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
 import { iconButton, menuItem } from '@/components/ui/menu'
 import IconColorPicker from '@/components/datasets/IconColorPicker.vue'
 import PropertiesDialog from '@/components/datasets/PropertiesDialog.vue'
 import AddItemSheet from '@/components/items/AddItemSheet.vue'
-import ListLayout from '@/components/layouts/ListLayout.vue'
+import ViewBody from '@/components/layouts/ViewBody.vue'
+import ViewTools from '@/components/views/ViewTools.vue'
+import { addItem } from '@/db/items'
 
 /** A dataset on its own screen, in its own view, which is saved on the dataset (SPEC 8.1). */
 const route = useRoute()
@@ -47,6 +49,7 @@ const { t } = useI18n()
 const library = useLibraryStore()
 const prompt = usePromptStore()
 const snackbar = useSnackbarStore()
+const sync = useSyncStore()
 const phone = useMediaQuery('(max-width: 639px)')
 
 const id = computed(() => String(route.params.id))
@@ -96,6 +99,26 @@ const color = computed({
 })
 const picking = ref(false)
 const editingProperties = ref(false)
+const editingProperty = ref<string | null>(null)
+function editProperty(id: string | null): void {
+  editingProperty.value = id
+  editingProperties.value = true
+}
+
+function updateView(fields: Record<string, unknown>): void {
+  if (dataset.value) void update('dataset', dataset.value.id, fields)
+}
+
+/** New: in the list the Add row takes the title; elsewhere the new item opens. */
+async function newItem(): Promise<void> {
+  if (!dataset.value) return
+  if (layout.value === 'list' && !phone.value) {
+    list.value?.focusAdd()
+    return
+  }
+  if (!sync.hasRoom()) return
+  openItem(await addItem(dataset.value.id))
+}
 const adding = ref(false)
 
 function openItem(itemId: string): void {
@@ -165,7 +188,7 @@ function onKeydown(event: KeyboardEvent): void {
   if (event.key !== 'n' || typing(event.target) || document.querySelector('[role="dialog"]')) return
   event.preventDefault()
   if (phone.value) adding.value = true
-  else list.value?.focusAdd()
+  else void newItem()
 }
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
@@ -265,22 +288,35 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     </header>
     <div class="mt-3.5 flex items-center gap-1 border-b border-line pb-1">
       <UiSegmented v-model="layout" :options="layouts" :label="$t('views.layout')" />
+      <div class="ms-auto flex items-center gap-1">
+        <ViewTools
+          :data="data"
+          :view="view"
+          labels
+          @update="updateView"
+          @edit-properties="editingProperties = true"
+        />
+        <button
+          v-if="!phone"
+          type="button"
+          class="ui-button ui-button--primary ui-button--sm ms-1.5"
+          data-testid="new-item"
+          @click="newItem"
+        >
+          <Plus :size="16" />{{ $t('views.table.new') }}
+        </button>
+      </div>
     </div>
     <div class="pt-4">
-      <EmptyState
-        v-if="layout !== 'list'"
-        :icon="layouts.find((l) => l.value === layout)!.icon"
-        :text="$t('empty.soon')"
-        class="pt-6! pb-6"
-      />
-      <ListLayout
-        :key="dataset.id"
-        ref="list"
+      <ViewBody
+        v-model:list="list"
         :data="data"
-        :view="{ ...view, layout: 'list' }"
+        :view="view"
         :view-key="`dataset:${dataset.id}`"
         :open-id="(route.query.item as string | undefined) ?? null"
         @open="openItem"
+        @update="updateView"
+        @edit-property="editProperty"
       />
     </div>
     <button
@@ -294,6 +330,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       <Plus :size="26" />
     </button>
     <AddItemSheet v-model:open="adding" :dataset-id="dataset.id" />
-    <PropertiesDialog v-model:open="editingProperties" :data="data" />
+    <PropertiesDialog
+      v-model:open="editingProperties"
+      v-model:editing="editingProperty"
+      :data="data"
+    />
   </div>
 </template>

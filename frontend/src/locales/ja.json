@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "検索",
     "close": "検索を閉じる",
-    "title": "検索"
+    "title": "検索",
+    "prompt": "入力すると、タイトル、メモ、値、データセット、ページを検索します。",
+    "nothing": "「{query}」に一致するものはありません。",
+    "places": "データセットとページ",
+    "more": "ほか {count}件"
   },
   "oidc": {
     "signIn": "{provider} でログイン",
@@ -601,6 +605,165 @@
       "todo": "未着手",
       "progress": "進行中",
       "done": "完了"
+    },
+    "settings": "ビューの設定",
+    "weekOf": "{date} の週",
+    "due": {
+      "overdue": "期限切れ",
+      "today": "今日",
+      "tomorrow": "明日",
+      "this_week": "今週",
+      "later": "それ以降"
+    },
+    "filter": {
+      "button": "フィルター",
+      "title": "次の条件に一致するアイテムを表示",
+      "where": "対象",
+      "and": "かつ",
+      "or": "または",
+      "join": "条件の結合方法",
+      "property": "プロパティ",
+      "condition": "条件",
+      "value": "値",
+      "remove": "条件を削除",
+      "addCondition": "条件を追加",
+      "addGroup": "グループを追加"
+    },
+    "conditions": {
+      "contains": "を含む",
+      "not_contains": "を含まない",
+      "is": "と等しい",
+      "is_not": "と等しくない",
+      "starts_with": "で始まる",
+      "ends_with": "で終わる",
+      "empty": "が空",
+      "not_empty": "が空ではない",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "チェックあり",
+      "unchecked": "チェックなし",
+      "before": "より前",
+      "after": "より後",
+      "on_or_before": "以前",
+      "on_or_after": "以降",
+      "within": "の範囲内",
+      "any_of": "のいずれか",
+      "none_of": "のいずれでもない",
+      "all_of": "をすべて含む",
+      "group_any_of": "のグループに属する"
+    },
+    "relative": {
+      "date": "特定の日付",
+      "today": "今日",
+      "tomorrow": "明日",
+      "yesterday": "昨日",
+      "this_week": "今週",
+      "last_week": "先週",
+      "next_week": "来週",
+      "this_month": "今月",
+      "last_month": "先月",
+      "next_month": "来月",
+      "this_year": "今年",
+      "last_year": "昨年",
+      "next_year": "来年",
+      "past_days": "過去の日数",
+      "next_days": "今後の日数",
+      "days": "日数"
+    },
+    "sort": {
+      "button": "並べ替え",
+      "title": "並べ替えの基準",
+      "property": "プロパティ",
+      "direction": "順序",
+      "asc": "昇順",
+      "desc": "降順",
+      "remove": "並べ替えを削除",
+      "add": "並べ替えを追加",
+      "doneLast": "完了したアイテムを最後に",
+      "hint": "並べ替えがない場合、アイテムはドラッグした順序のままになります。"
+    },
+    "group": {
+      "button": "グループ",
+      "title": "グループ化の基準",
+      "columns": "列の基準",
+      "property": "プロパティ",
+      "none": "グループ化なし",
+      "by": "グループ化の基準",
+      "modes": {
+        "option": "値ごと",
+        "status_group": "ステータスグループ",
+        "day": "日",
+        "week": "週",
+        "month": "月",
+        "year": "年",
+        "due": "期限（期限切れ、今日、明日…）"
+      },
+      "hideEmpty": "空のグループを非表示",
+      "shown": "表示するグループ",
+      "hint": "日付は日、週、月、年でグループ化できます。期限は「期限切れ」「今日」「明日」「今週」「それ以降」にも分けられます。",
+      "toggle": "グループを折りたたむ／展開する"
+    },
+    "props": {
+      "button": "プロパティ",
+      "title": "表示するプロパティ",
+      "hide": "{name} を非表示",
+      "show": "{name} を表示",
+      "edit": "データセットのプロパティを編集"
+    },
+    "options": {
+      "button": "オプション",
+      "showDone": "完了したアイテムを表示",
+      "cardSize": "カードのサイズ",
+      "sizes": {
+        "small": "小",
+        "medium": "中",
+        "large": "大"
+      },
+      "cover": "カバーを表示"
+    },
+    "table": {
+      "new": "新規",
+      "resize": "ドラッグして幅を変更",
+      "columnMenu": "列 {name}",
+      "editProperty": "プロパティを編集",
+      "sortAsc": "昇順で並べ替え",
+      "sortDesc": "降順で並べ替え",
+      "hide": "列を非表示"
+    },
+    "calc": {
+      "add": "計算",
+      "none": "計算なし",
+      "for": "{name} の計算",
+      "days": "{count}日"
+    },
+    "calcs": {
+      "count_all": "件数",
+      "count_values": "値あり",
+      "count_empty": "空",
+      "count_unique": "一意の値",
+      "percent_empty": "空の割合",
+      "percent_not_empty": "空でない割合",
+      "sum": "合計",
+      "average": "平均",
+      "median": "中央値",
+      "min": "最小",
+      "max": "最大",
+      "range": "範囲",
+      "earliest": "最も早い",
+      "latest": "最も遅い",
+      "date_range": "期間",
+      "checked": "チェックあり",
+      "unchecked": "チェックなし",
+      "percent_checked": "チェックありの割合",
+      "percent_done": "完了の割合"
+    },
+    "board": {
+      "needsProperty": "ボードの列には、セレクト、ステータス、チェックボックスのいずれかのプロパティが必要です。",
+      "addTo": "{name} に追加"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "移動先にできるデータセットがほかにありません。",
     "conflictCopy": "これは、アイテムが2か所で同時に編集されたときに作られたコピーです。",
     "openOriginal": "元のアイテムを開く",
-    "dismissConflict": "両方を残す"
+    "dismissConflict": "両方を残す",
+    "notDone": "未完了",
+    "moveManyTitle": "{count}件のアイテムを {name} に移動しますか？"
   },
   "values": {
     "empty": "空",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "すでに送信済みのため、元に戻せません。"
+  },
+  "cross": {
+    "overdue": "期限切れ",
+    "todayEmpty": "今日が期限のものはありません。",
+    "upcomingHint": "期限のあるすべてのデータセットから",
+    "upcomingEmpty": "今後の予定はありません。",
+    "starredHint": "まだ完了していないスター付きアイテム",
+    "starredEmpty": "スター付きのアイテムはありません。"
+  },
+  "selection": {
+    "label": "選択したアイテム",
+    "count": "{count}件選択中",
+    "clear": "選択を解除",
+    "setProperty": "プロパティを設定…",
+    "value": "値",
+    "apply": "{count}件に設定"
   }
 }

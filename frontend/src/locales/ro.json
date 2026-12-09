@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Căutați",
     "close": "Închideți căutarea",
-    "title": "Căutare"
+    "title": "Căutare",
+    "prompt": "Tastați pentru a căuta în titluri, note, valori, seturi de date și pagini.",
+    "nothing": "Nimic nu corespunde cu „{query}”.",
+    "places": "Seturi de date și pagini",
+    "more": "Și încă {count}"
   },
   "oidc": {
     "signIn": "Conectați-vă cu {provider}",
@@ -601,6 +605,165 @@
       "todo": "De făcut",
       "progress": "În desfășurare",
       "done": "Finalizat"
+    },
+    "settings": "Setările vizualizării",
+    "weekOf": "Săptămâna din {date}",
+    "due": {
+      "overdue": "Restante",
+      "today": "Astăzi",
+      "tomorrow": "Mâine",
+      "this_week": "Săptămâna aceasta",
+      "later": "Mai târziu"
+    },
+    "filter": {
+      "button": "Filtru",
+      "title": "Afișați elementele pentru care",
+      "where": "Unde",
+      "and": "și",
+      "or": "sau",
+      "join": "Combinați condițiile cu",
+      "property": "Proprietate",
+      "condition": "Condiție",
+      "value": "Valoare",
+      "remove": "Eliminați condiția",
+      "addCondition": "Adăugați o condiție",
+      "addGroup": "Adăugați un grup"
+    },
+    "conditions": {
+      "contains": "conține",
+      "not_contains": "nu conține",
+      "is": "este",
+      "is_not": "nu este",
+      "starts_with": "începe cu",
+      "ends_with": "se termină cu",
+      "empty": "este gol",
+      "not_empty": "nu este gol",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "este bifat",
+      "unchecked": "nu este bifat",
+      "before": "este înainte de",
+      "after": "este după",
+      "on_or_before": "este la sau înainte de",
+      "on_or_after": "este la sau după",
+      "within": "este în",
+      "any_of": "este oricare dintre",
+      "none_of": "nu este niciunul dintre",
+      "all_of": "conține toate dintre",
+      "group_any_of": "este în grupul"
+    },
+    "relative": {
+      "date": "Dată exactă",
+      "today": "astăzi",
+      "tomorrow": "mâine",
+      "yesterday": "ieri",
+      "this_week": "săptămâna aceasta",
+      "last_week": "săptămâna trecută",
+      "next_week": "săptămâna viitoare",
+      "this_month": "luna aceasta",
+      "last_month": "luna trecută",
+      "next_month": "luna viitoare",
+      "this_year": "anul acesta",
+      "last_year": "anul trecut",
+      "next_year": "anul viitor",
+      "past_days": "ultimele zile",
+      "next_days": "următoarele zile",
+      "days": "Zile"
+    },
+    "sort": {
+      "button": "Sortare",
+      "title": "Sortați după",
+      "property": "Proprietate",
+      "direction": "Direcție",
+      "asc": "Crescător",
+      "desc": "Descrescător",
+      "remove": "Eliminați sortarea",
+      "add": "Adăugați o sortare",
+      "doneLast": "Elementele finalizate la final",
+      "hint": "Fără sortări, elementele rămân în ordinea în care le trageți."
+    },
+    "group": {
+      "button": "Grupare",
+      "title": "Grupați după",
+      "columns": "Coloane după",
+      "property": "Proprietate",
+      "none": "Fără grupare",
+      "by": "Grupați după",
+      "modes": {
+        "option": "Fiecare valoare",
+        "status_group": "Grup de stare",
+        "day": "Zi",
+        "week": "Săptămână",
+        "month": "Lună",
+        "year": "An",
+        "due": "Termen (Restante, Astăzi, Mâine…)"
+      },
+      "hideEmpty": "Ascundeți grupurile goale",
+      "shown": "Grupuri afișate",
+      "hint": "Datele se grupează pe zi, săptămână, lună sau an; termenul și în Restante, Astăzi, Mâine, Săptămâna aceasta și Mai târziu.",
+      "toggle": "Restrângeți sau extindeți grupul"
+    },
+    "props": {
+      "button": "Proprietăți",
+      "title": "Proprietăți afișate",
+      "hide": "Ascundeți {name}",
+      "show": "Afișați {name}",
+      "edit": "Editați proprietățile setului de date"
+    },
+    "options": {
+      "button": "Opțiuni",
+      "showDone": "Afișați elementele finalizate",
+      "cardSize": "Dimensiunea cardurilor",
+      "sizes": {
+        "small": "Mică",
+        "medium": "Medie",
+        "large": "Mare"
+      },
+      "cover": "Afișați coperta"
+    },
+    "table": {
+      "new": "Nou",
+      "resize": "Trageți pentru a schimba lățimea",
+      "columnMenu": "Coloana {name}",
+      "editProperty": "Editați proprietatea",
+      "sortAsc": "Sortați crescător",
+      "sortDesc": "Sortați descrescător",
+      "hide": "Ascundeți coloana"
+    },
+    "calc": {
+      "add": "Calculați",
+      "none": "Fără calcul",
+      "for": "Calcul pentru {name}",
+      "days": "{count} zi | {count} zile | {count} de zile"
+    },
+    "calcs": {
+      "count_all": "Număr",
+      "count_values": "Valori",
+      "count_empty": "Goale",
+      "count_unique": "Unice",
+      "percent_empty": "Procent goale",
+      "percent_not_empty": "Procent completate",
+      "sum": "Sumă",
+      "average": "Medie",
+      "median": "Mediană",
+      "min": "Min.",
+      "max": "Max.",
+      "range": "Interval",
+      "earliest": "Cea mai veche",
+      "latest": "Cea mai recentă",
+      "date_range": "Interval de date",
+      "checked": "Bifat",
+      "unchecked": "Nebifat",
+      "percent_checked": "Procent bifate",
+      "percent_done": "Procent finalizate"
+    },
+    "board": {
+      "needsProperty": "Un panou are nevoie de o proprietate de tip selecție, stare sau casetă de selectare pentru coloane.",
+      "addTo": "Adăugați în {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Nu există alt set de date în care să fie mutat.",
     "conflictCopy": "Aceasta este o copie creată când elementul a fost editat în două locuri în același timp.",
     "openOriginal": "Deschideți originalul",
-    "dismissConflict": "Păstrați-le pe amândouă"
+    "dismissConflict": "Păstrați-le pe amândouă",
+    "notDone": "Nefinalizat",
+    "moveManyTitle": "Mutați {count} element în {name}? | Mutați {count} elemente în {name}? | Mutați {count} de elemente în {name}?"
   },
   "values": {
     "empty": "Gol",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "A fost deja trimis și nu mai poate fi anulat."
+  },
+  "cross": {
+    "overdue": "Restante",
+    "todayEmpty": "Nimic nu are termen astăzi.",
+    "upcomingHint": "Din toate seturile de date cu termen",
+    "upcomingEmpty": "Nu urmează nimic.",
+    "starredHint": "Elemente cu stea încă nefinalizate",
+    "starredEmpty": "Niciun element cu stea."
+  },
+  "selection": {
+    "label": "Elemente selectate",
+    "count": "{count} element selectat | {count} elemente selectate | {count} de elemente selectate",
+    "clear": "Anulați selecția",
+    "setProperty": "Setați proprietatea…",
+    "value": "Valoare",
+    "apply": "Setați pentru {count} element | Setați pentru {count} elemente | Setați pentru {count} de elemente"
   }
 }

@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Ara",
     "close": "Aramayı kapat",
-    "title": "Ara"
+    "title": "Ara",
+    "prompt": "Başlıklarda, notlarda, değerlerde, veri kümelerinde ve sayfalarda aramak için yazın.",
+    "nothing": "“{query}” ile eşleşen bir şey yok.",
+    "places": "Veri kümeleri ve sayfalar",
+    "more": "Ve {count} tane daha"
   },
   "oidc": {
     "signIn": "{provider} ile oturum aç",
@@ -601,6 +605,165 @@
       "todo": "Yapılacak",
       "progress": "Devam ediyor",
       "done": "Tamamlandı"
+    },
+    "settings": "Görünüm ayarları",
+    "weekOf": "{date} haftası",
+    "due": {
+      "overdue": "Gecikmiş",
+      "today": "Bugün",
+      "tomorrow": "Yarın",
+      "this_week": "Bu hafta",
+      "later": "Daha sonra"
+    },
+    "filter": {
+      "button": "Filtre",
+      "title": "Şu koşullara uyan öğeleri göster",
+      "where": "Koşul",
+      "and": "ve",
+      "or": "veya",
+      "join": "Koşulları birleştirme şekli",
+      "property": "Özellik",
+      "condition": "Koşul",
+      "value": "Değer",
+      "remove": "Koşulu kaldır",
+      "addCondition": "Koşul ekle",
+      "addGroup": "Grup ekle"
+    },
+    "conditions": {
+      "contains": "içerir",
+      "not_contains": "içermez",
+      "is": "eşittir",
+      "is_not": "eşit değildir",
+      "starts_with": "ile başlar",
+      "ends_with": "ile biter",
+      "empty": "boş",
+      "not_empty": "boş değil",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "işaretli",
+      "unchecked": "işaretli değil",
+      "before": "şundan önce",
+      "after": "şundan sonra",
+      "on_or_before": "şu tarihte veya önce",
+      "on_or_after": "şu tarihte veya sonra",
+      "within": "şu dönemde",
+      "any_of": "şunlardan biri",
+      "none_of": "şunlardan hiçbiri",
+      "all_of": "şunların tümünü içerir",
+      "group_any_of": "şu grupta"
+    },
+    "relative": {
+      "date": "Belirli tarih",
+      "today": "bugün",
+      "tomorrow": "yarın",
+      "yesterday": "dün",
+      "this_week": "bu hafta",
+      "last_week": "geçen hafta",
+      "next_week": "gelecek hafta",
+      "this_month": "bu ay",
+      "last_month": "geçen ay",
+      "next_month": "gelecek ay",
+      "this_year": "bu yıl",
+      "last_year": "geçen yıl",
+      "next_year": "gelecek yıl",
+      "past_days": "son günler",
+      "next_days": "önümüzdeki günler",
+      "days": "Gün"
+    },
+    "sort": {
+      "button": "Sırala",
+      "title": "Sıralama ölçütü",
+      "property": "Özellik",
+      "direction": "Yön",
+      "asc": "Artan",
+      "desc": "Azalan",
+      "remove": "Sıralamayı kaldır",
+      "add": "Sıralama ekle",
+      "doneLast": "Tamamlananlar en sonda",
+      "hint": "Sıralama olmadan öğeler, sürüklediğiniz sırada kalır."
+    },
+    "group": {
+      "button": "Grupla",
+      "title": "Gruplama ölçütü",
+      "columns": "Sütun ölçütü",
+      "property": "Özellik",
+      "none": "Gruplama yok",
+      "by": "Gruplama ölçütü",
+      "modes": {
+        "option": "Her değer",
+        "status_group": "Durum grubu",
+        "day": "Gün",
+        "week": "Hafta",
+        "month": "Ay",
+        "year": "Yıl",
+        "due": "Son tarih (Gecikmiş, Bugün, Yarın…)"
+      },
+      "hideEmpty": "Boş grupları gizle",
+      "shown": "Gösterilen gruplar",
+      "hint": "Tarihler güne, haftaya, aya veya yıla göre gruplanır; son tarih ayrıca Gecikmiş, Bugün, Yarın, Bu hafta ve Daha sonra olarak da gruplanabilir.",
+      "toggle": "Grubu daralt veya genişlet"
+    },
+    "props": {
+      "button": "Özellikler",
+      "title": "Gösterilen özellikler",
+      "hide": "{name} özelliğini gizle",
+      "show": "{name} özelliğini göster",
+      "edit": "Veri kümesinin özelliklerini düzenle"
+    },
+    "options": {
+      "button": "Seçenekler",
+      "showDone": "Tamamlanan öğeleri göster",
+      "cardSize": "Kart boyutu",
+      "sizes": {
+        "small": "Küçük",
+        "medium": "Orta",
+        "large": "Büyük"
+      },
+      "cover": "Kapağı göster"
+    },
+    "table": {
+      "new": "Yeni",
+      "resize": "Genişliği değiştirmek için sürükleyin",
+      "columnMenu": "{name} sütunu",
+      "editProperty": "Özelliği düzenle",
+      "sortAsc": "Artan sırala",
+      "sortDesc": "Azalan sırala",
+      "hide": "Sütunu gizle"
+    },
+    "calc": {
+      "add": "Hesapla",
+      "none": "Hesaplama yok",
+      "for": "{name} için hesaplama",
+      "days": "{count} gün | {count} gün"
+    },
+    "calcs": {
+      "count_all": "Adet",
+      "count_values": "Değerler",
+      "count_empty": "Boş",
+      "count_unique": "Benzersiz",
+      "percent_empty": "Boş yüzdesi",
+      "percent_not_empty": "Dolu yüzdesi",
+      "sum": "Toplam",
+      "average": "Ortalama",
+      "median": "Medyan",
+      "min": "En küçük",
+      "max": "En büyük",
+      "range": "Aralık",
+      "earliest": "En erken",
+      "latest": "En geç",
+      "date_range": "Tarih aralığı",
+      "checked": "İşaretli",
+      "unchecked": "İşaretsiz",
+      "percent_checked": "İşaretli yüzdesi",
+      "percent_done": "Tamamlanan yüzdesi"
+    },
+    "board": {
+      "needsProperty": "Panonun sütunları için seçim, durum veya onay kutusu türünde bir özellik gerekir.",
+      "addTo": "Şuraya ekle: {name}"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Taşınabilecek başka bir veri kümesi yok.",
     "conflictCopy": "Bu, öğe aynı anda iki yerde düzenlendiğinde oluşturulan bir kopyadır.",
     "openOriginal": "Orijinali aç",
-    "dismissConflict": "İkisini de tut"
+    "dismissConflict": "İkisini de tut",
+    "notDone": "Tamamlanmadı",
+    "moveManyTitle": "{count} öğe {name} veri kümesine taşınsın mı? | {count} öğe {name} veri kümesine taşınsın mı?"
   },
   "values": {
     "empty": "Boş",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Değişiklik zaten gönderildi ve geri alınamaz."
+  },
+  "cross": {
+    "overdue": "Gecikmiş",
+    "todayEmpty": "Bugün son tarihi olan bir şey yok.",
+    "upcomingHint": "Son tarihi olan tüm veri kümelerinden",
+    "upcomingEmpty": "Yaklaşan bir şey yok.",
+    "starredHint": "Henüz tamamlanmamış yıldızlı öğeler",
+    "starredEmpty": "Yıldızlı öğe yok."
+  },
+  "selection": {
+    "label": "Seçili öğeler",
+    "count": "{count} seçili | {count} seçili",
+    "clear": "Seçimi temizle",
+    "setProperty": "Özellik ayarla…",
+    "value": "Değer",
+    "apply": "{count} öğe için ayarla | {count} öğe için ayarla"
   }
 }

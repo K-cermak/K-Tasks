@@ -364,7 +364,11 @@
   "search": {
     "placeholder": "Suchen",
     "close": "Suche schließen",
-    "title": "Suche"
+    "title": "Suche",
+    "prompt": "Tippe, um Titel, Notizen, Werte, Datensammlungen und Seiten zu durchsuchen.",
+    "nothing": "Nichts passt zu „{query}“.",
+    "places": "Datensammlungen und Seiten",
+    "more": "Und {count} weitere"
   },
   "oidc": {
     "signIn": "Mit {provider} anmelden",
@@ -601,6 +605,165 @@
       "todo": "Zu erledigen",
       "progress": "In Arbeit",
       "done": "Erledigt"
+    },
+    "settings": "Ansichtseinstellungen",
+    "weekOf": "Woche ab {date}",
+    "due": {
+      "overdue": "Überfällig",
+      "today": "Heute",
+      "tomorrow": "Morgen",
+      "this_week": "Diese Woche",
+      "later": "Später"
+    },
+    "filter": {
+      "button": "Filter",
+      "title": "Einträge anzeigen, bei denen",
+      "where": "Wenn",
+      "and": "und",
+      "or": "oder",
+      "join": "Bedingungen verknüpfen mit",
+      "property": "Eigenschaft",
+      "condition": "Bedingung",
+      "value": "Wert",
+      "remove": "Bedingung entfernen",
+      "addCondition": "Bedingung hinzufügen",
+      "addGroup": "Gruppe hinzufügen"
+    },
+    "conditions": {
+      "contains": "enthält",
+      "not_contains": "enthält nicht",
+      "is": "ist",
+      "is_not": "ist nicht",
+      "starts_with": "beginnt mit",
+      "ends_with": "endet mit",
+      "empty": "ist leer",
+      "not_empty": "ist nicht leer",
+      "eq": "=",
+      "ne": "≠",
+      "lt": "<",
+      "le": "≤",
+      "gt": ">",
+      "ge": "≥",
+      "checked": "ist abgehakt",
+      "unchecked": "ist nicht abgehakt",
+      "before": "ist vor",
+      "after": "ist nach",
+      "on_or_before": "ist am oder vor",
+      "on_or_after": "ist am oder nach",
+      "within": "liegt innerhalb",
+      "any_of": "ist eines von",
+      "none_of": "ist keines von",
+      "all_of": "enthält alle von",
+      "group_any_of": "ist in der Gruppe"
+    },
+    "relative": {
+      "date": "Genaues Datum",
+      "today": "heute",
+      "tomorrow": "morgen",
+      "yesterday": "gestern",
+      "this_week": "diese Woche",
+      "last_week": "letzte Woche",
+      "next_week": "nächste Woche",
+      "this_month": "dieser Monat",
+      "last_month": "letzter Monat",
+      "next_month": "nächster Monat",
+      "this_year": "dieses Jahr",
+      "last_year": "letztes Jahr",
+      "next_year": "nächstes Jahr",
+      "past_days": "die letzten Tage",
+      "next_days": "die nächsten Tage",
+      "days": "Anzahl der Tage"
+    },
+    "sort": {
+      "button": "Sortieren",
+      "title": "Sortieren nach",
+      "property": "Eigenschaft",
+      "direction": "Richtung",
+      "asc": "Aufsteigend",
+      "desc": "Absteigend",
+      "remove": "Sortierung entfernen",
+      "add": "Sortierung hinzufügen",
+      "doneLast": "Erledigte Einträge zuletzt",
+      "hint": "Ohne Sortierung bleiben die Einträge in der Reihenfolge, in die du sie ziehst."
+    },
+    "group": {
+      "button": "Gruppieren",
+      "title": "Gruppieren nach",
+      "columns": "Spalten nach",
+      "property": "Eigenschaft",
+      "none": "Keine Gruppierung",
+      "by": "Gruppieren nach",
+      "modes": {
+        "option": "Jeder Wert",
+        "status_group": "Statusgruppe",
+        "day": "Tag",
+        "week": "Woche",
+        "month": "Monat",
+        "year": "Jahr",
+        "due": "Fälligkeit (Überfällig, Heute, Morgen…)"
+      },
+      "hideEmpty": "Leere Gruppen ausblenden",
+      "shown": "Angezeigte Gruppen",
+      "hint": "Datumswerte werden nach Tag, Woche, Monat oder Jahr gruppiert, das Fälligkeitsdatum außerdem nach Überfällig, Heute, Morgen, Diese Woche und Später.",
+      "toggle": "Gruppe ein- oder ausklappen"
+    },
+    "props": {
+      "button": "Eigenschaften",
+      "title": "Angezeigte Eigenschaften",
+      "hide": "{name} ausblenden",
+      "show": "{name} einblenden",
+      "edit": "Eigenschaften der Datensammlung bearbeiten"
+    },
+    "options": {
+      "button": "Optionen",
+      "showDone": "Erledigte Einträge anzeigen",
+      "cardSize": "Kartengröße",
+      "sizes": {
+        "small": "Klein",
+        "medium": "Mittel",
+        "large": "Groß"
+      },
+      "cover": "Titelbild anzeigen"
+    },
+    "table": {
+      "new": "Neu",
+      "resize": "Zum Ändern der Breite ziehen",
+      "columnMenu": "Spalte {name}",
+      "editProperty": "Eigenschaft bearbeiten",
+      "sortAsc": "Aufsteigend sortieren",
+      "sortDesc": "Absteigend sortieren",
+      "hide": "Spalte ausblenden"
+    },
+    "calc": {
+      "add": "Berechnen",
+      "none": "Keine Berechnung",
+      "for": "Berechnung für {name}",
+      "days": "{count} Tag | {count} Tage"
+    },
+    "calcs": {
+      "count_all": "Anzahl",
+      "count_values": "Werte",
+      "count_empty": "Leer",
+      "count_unique": "Eindeutig",
+      "percent_empty": "Prozent leer",
+      "percent_not_empty": "Prozent nicht leer",
+      "sum": "Summe",
+      "average": "Durchschnitt",
+      "median": "Median",
+      "min": "Min",
+      "max": "Max",
+      "range": "Spanne",
+      "earliest": "Frühestes",
+      "latest": "Spätestes",
+      "date_range": "Zeitraum",
+      "checked": "Abgehakt",
+      "unchecked": "Nicht abgehakt",
+      "percent_checked": "Prozent abgehakt",
+      "percent_done": "Prozent erledigt"
+    },
+    "board": {
+      "needsProperty": "Ein Board braucht für seine Spalten eine Eigenschaft vom Typ Auswahl, Status oder Kontrollkästchen.",
+      "addTo": "Zu {name} hinzufügen"
     }
   },
   "items": {
@@ -636,7 +799,9 @@
     "noOtherDataset": "Es gibt keine andere Datensammlung, in die er verschoben werden kann.",
     "conflictCopy": "Dies ist eine Kopie, die entstanden ist, als der Eintrag an zwei Stellen gleichzeitig bearbeitet wurde.",
     "openOriginal": "Original öffnen",
-    "dismissConflict": "Beide behalten"
+    "dismissConflict": "Beide behalten",
+    "notDone": "Nicht erledigt",
+    "moveManyTitle": "{count} Eintrag nach {name} verschieben? | {count} Einträge nach {name} verschieben?"
   },
   "values": {
     "empty": "Leer",
@@ -681,5 +846,21 @@
   },
   "undo": {
     "tooLate": "Das wurde bereits gesendet und lässt sich nicht mehr rückgängig machen."
+  },
+  "cross": {
+    "overdue": "Überfällig",
+    "todayEmpty": "Heute ist nichts fällig.",
+    "upcomingHint": "Aus allen Datensammlungen mit Fälligkeitsdatum",
+    "upcomingEmpty": "Es steht nichts an.",
+    "starredHint": "Mit Stern markierte Einträge, die noch nicht erledigt sind",
+    "starredEmpty": "Keine Einträge mit Stern."
+  },
+  "selection": {
+    "label": "Ausgewählte Einträge",
+    "count": "{count} ausgewählt | {count} ausgewählt",
+    "clear": "Auswahl aufheben",
+    "setProperty": "Eigenschaft festlegen…",
+    "value": "Wert",
+    "apply": "Für {count} Eintrag festlegen | Für {count} Einträge festlegen"
   }
 }
