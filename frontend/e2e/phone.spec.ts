@@ -284,6 +284,8 @@ test.describe('under a status bar that lies over the page', () => {
     await page.getByRole('button', { name: 'Main menu' }).click()
     await below(page.getByTestId('drawer').getByRole('link', { name: 'Today' }))
     await page.mouse.click(380, 400)
+    // Closing the drawer goes back in the history; a navigation started meanwhile is aborted.
+    await layers(page, 0)
     await page.goto('/settings/profile')
     await below(page.getByTestId('page-back'))
     const guest = await browser.newContext()
