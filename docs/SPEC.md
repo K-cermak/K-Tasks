@@ -471,7 +471,7 @@ A new account gets, from the server and in the language of its `device_locale` (
 
 ### 8.1 Library and dataset screen
 
-The drawer lists the datasets (icon in the dataset's colour, name, the count of items not done) in manual order. A dataset's screen shows: the dataset name and counts; "On pages: …" with links, and the template it came from; the actions Properties, Add to page and a menu (rename, icon and colour, save as template, archive, move to trash); a segmented layout switch; the tools of section 6; the dataset in its own view, which is saved on the dataset and so follows the user across devices.
+The drawer lists the datasets (icon in the dataset's colour, name, the count of items not done) in manual order. A dataset's screen shows: the dataset name and counts; "On pages: …" with links; the actions Properties, Add to page and a menu (rename, icon and colour, save as template, archive, move to trash); a segmented layout switch; the tools of section 6; the dataset in its own view, which is saved on the dataset and so follows the user across devices.
 
 ### 8.2 Templates
 
