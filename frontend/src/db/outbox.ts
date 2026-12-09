@@ -3,6 +3,44 @@ import type { Entity, AppDatabase, OutboxEntry } from './schema'
 /** Wakes the sync engine shortly after any local write. */
 export const localWrites = new EventTarget()
 
+/** A change to a multi-select value: option IDs to add and to remove (SPEC 5.2). */
+export interface MultiChange {
+  add: string[]
+  remove: string[]
+}
+
+export function isChange(value: unknown): value is MultiChange {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    !Array.isArray(value) &&
+    Object.keys(value).every((k) => k === 'add' || k === 'remove')
+  )
+}
+
+const without = (list: string[], drop: string[]) => list.filter((id) => !drop.includes(id))
+const union = (a: string[], b: string[]) => [...new Set([...a, ...b])]
+
+/** A set with a change applied, as the server applies it. */
+export function applyChange(current: string[], change: MultiChange): string[] {
+  const kept = without(current, change.remove ?? [])
+  return union(kept, change.add ?? [])
+}
+
+/** The value an unsent op ends up with when a newer write of the same field is merged into it. */
+export function mergeValue(older: unknown, newer: unknown): unknown {
+  if (isChange(newer) && isChange(older)) {
+    const add = newer.add ?? []
+    const remove = newer.remove ?? []
+    return {
+      add: union(add, without(older.add ?? [], remove)),
+      remove: union(remove, without(older.remove ?? [], add)),
+    }
+  }
+  if (isChange(newer) && Array.isArray(older)) return applyChange(older as string[], newer)
+  return newer
+}
+
 function entriesFor(db: AppDatabase, entity: Entity, entityId: string) {
   return db.outbox.where('[entity+entityId]').equals([entity, entityId])
 }
@@ -17,6 +55,7 @@ export async function enqueueUpsert(
   entityId: string,
   fields: Record<string, unknown>,
   baseSeq: number,
+  derived = false,
 ): Promise<void> {
   const now = Date.now()
   const unsent = (await entriesFor(db, entity, entityId).toArray()).filter((e) => !e.inFlight)
@@ -24,10 +63,14 @@ export async function enqueueUpsert(
   if (last?.kind === 'upsert') {
     // A new op_id: the old one may already have been applied, and a replay of it would be answered
     // from the server's record of that op without applying the fields merged in since.
+    const merged = { ...last.fields }
+    for (const [name, value] of Object.entries(fields))
+      merged[name] = mergeValue(merged[name], value)
     await db.outbox.update(last.seq, {
-      fields: { ...last.fields, ...fields },
+      fields: merged,
       editedAt: now,
       opId: crypto.randomUUID(),
+      derived: derived || last.derived ? 1 : 0,
     })
   } else {
     await db.outbox.add({
@@ -39,6 +82,7 @@ export async function enqueueUpsert(
       baseSeq,
       editedAt: now,
       inFlight: 0,
+      derived: derived ? 1 : 0,
     })
   }
   localWrites.dispatchEvent(new Event('write'))
@@ -53,6 +97,7 @@ export async function enqueuePurge(
   entity: Entity,
   entityId: string,
   serverSeq: number,
+  derived = false,
 ): Promise<void> {
   const entries = await entriesFor(db, entity, entityId).toArray()
   const unsent = entries.filter((e) => !e.inFlight)
@@ -68,12 +113,13 @@ export async function enqueuePurge(
       baseSeq: serverSeq,
       editedAt: Date.now(),
       inFlight: 0,
+      derived: derived ? 1 : 0,
     })
   }
   localWrites.dispatchEvent(new Event('write'))
 }
 
-/** Drops ops for a row that no longer exists, such as a child of a purged note. */
+/** Drops ops for a row that no longer exists, such as a child of a purged item. */
 export async function dropPending(
   db: AppDatabase,
   entity: Entity,

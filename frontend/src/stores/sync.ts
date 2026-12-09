@@ -3,10 +3,11 @@ import { liveQuery, type Subscription } from 'dexie'
 import { computed, ref } from 'vue'
 import { api, call, isFailure } from '@/api/client'
 import type { components } from '@/api/schema'
-import { deviceId, getMeta, setMeta } from '@/db/meta'
+import { deviceId, deviceSettings, getMeta, setMeta } from '@/db/meta'
 import { db } from '@/db/schema'
+import { BlobSync } from '@/sync/blobs'
 import { SyncEngine, type SyncState } from '@/sync/engine'
-import { apiTransport } from '@/sync/transport'
+import { apiTransport, blobApi } from '@/sync/transport'
 import { i18n } from '@/i18n'
 import { useSessionStore } from './session'
 import { useSnackbarStore } from './snackbar'
@@ -42,6 +43,12 @@ export const useSyncStore = defineStore('sync', () => {
     return false
   }
   let engine: SyncEngine | null = null
+  const blobs = new BlobSync(db, blobApi, {
+    onDemand: async () => (await deviceSettings(db)).downloadOnDemand,
+    onRefused: (count) => {
+      rejected.value += count
+    },
+  })
   let outboxCount: Subscription | null = null
 
   async function start(): Promise<void> {
@@ -50,6 +57,7 @@ export const useSyncStore = defineStore('sync', () => {
     engine = new SyncEngine({
       db,
       transport: apiTransport,
+      blobs,
       deviceId: await deviceId(db),
       onState: (value) => {
         state.value = value
@@ -96,7 +104,13 @@ export const useSyncStore = defineStore('sync', () => {
     return state.value
   }
 
+  /** Fetches one blob now, for an image on demand or a file being opened. */
+  async function downloadBlob(hash: string): Promise<void> {
+    await blobs.downloadOne(hash)
+  }
+
   return {
+    downloadBlob,
     state,
     unsent,
     rejected,

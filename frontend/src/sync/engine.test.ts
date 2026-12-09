@@ -35,6 +35,7 @@ async function queue(db: AppDatabase, fields: Record<string, unknown> = {}): Pro
     baseSeq: 0,
     editedAt: Date.now(),
     inFlight: 0,
+    derived: 0,
   })
 }
 
@@ -200,6 +201,18 @@ describe('sync cycle', () => {
     await engine.start()
     expect(server.log).toEqual(['upload', 'push:1', 'pull:0', 'upload', 'push:1', 'pull:1'])
     expect(await db.outbox.count()).toBe(0)
+  })
+
+  it('pulls everything again when the server refuses an op that changed other rows here', async () => {
+    const db = testDatabase()
+    const server = new FakeServer()
+    await db.meta.put({ key: 'cursor', value: 40 })
+    await queue(db, { type: 'select' })
+    await db.outbox.toCollection().modify({ entity: 'property', derived: 1 })
+    server.results = (op) => ({ op_id: op.op_id, status: 'rejected', error: 'invalid_type_change' })
+    const { engine } = makeEngine(db, server)
+    await engine.start()
+    expect(server.log).toEqual(['push:1', 'pull:0'])
   })
 
   it('holds back ops the blob transfer is not ready for', async () => {

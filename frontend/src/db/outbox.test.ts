@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { enqueuePurge, enqueueUpsert } from './outbox'
+import { applyChange, enqueuePurge, enqueueUpsert, mergeValue } from './outbox'
 import type { AppDatabase } from './schema'
 import { testDatabase } from './testing'
 
@@ -56,5 +56,25 @@ describe('outbox coalescing', () => {
     await db.outbox.toCollection().modify({ inFlight: 1 })
     await purge(db, 0)
     expect((await db.outbox.toArray()).map((e) => e.kind)).toEqual(['upsert', 'purge'])
+  })
+})
+
+describe('multi-select changes', () => {
+  it('combine as SPEC 5.2 says', () => {
+    expect(mergeValue({ add: ['a', 'b'], remove: ['c'] }, { add: ['c'], remove: ['a'] })).toEqual({
+      add: ['c', 'b'],
+      remove: ['a'],
+    })
+    expect(mergeValue(['x', 'y'], { add: ['z'], remove: ['x'] })).toEqual(['y', 'z'])
+    expect(mergeValue({ add: ['a'], remove: [] }, ['b'])).toEqual(['b'])
+    expect(applyChange(['a', 'b'], { add: ['b', 'c'], remove: ['a'] })).toEqual(['b', 'c'])
+  })
+
+  it('merge into the unsent op field by field', async () => {
+    const db = testDatabase()
+    await upsert(db, { 'value:t': { add: ['a'], remove: [] }, title: 'x' }, 2)
+    await upsert(db, { 'value:t': { add: ['b'], remove: ['a'] } }, 2)
+    const [entry] = await db.outbox.toArray()
+    expect(entry!.fields).toEqual({ 'value:t': { add: ['b'], remove: ['a'] }, title: 'x' })
   })
 })

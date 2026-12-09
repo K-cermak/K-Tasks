@@ -190,6 +190,7 @@ export class SyncEngine {
 
   private async push(): Promise<void> {
     const skip = new Set<string>()
+    let resync = false
     for (;;) {
       const batch = await this.nextBatch(skip)
       if (batch.length === 0) return
@@ -216,7 +217,7 @@ export class SyncEngine {
       const byOp = new Map(batch.map((e) => [e.opId, e]))
       const rejected: OpResult[] = []
       const missing: OutboxEntry[] = []
-      await this.db.transaction('rw', this.db.outbox, async () => {
+      await this.db.transaction('rw', [this.db.outbox, ...this.db.syncedTables], async () => {
         for (const result of response.results) {
           const entry = byOp.get(result.op_id)
           if (!entry) continue
@@ -228,10 +229,23 @@ export class SyncEngine {
             continue
           }
           if (result.status === 'rejected') rejected.push(result)
+          if (result.status !== 'applied' && entry.derived) {
+            // This device changed other rows for the op too; only the server knows them now.
+            resync = true
+          }
           if (result.status === 'gone' && entry.kind === 'upsert') {
             // The row, or the one it belongs to, is deleted on the server. A row made here would
             // otherwise stay for good: no tombstone ever comes for it.
             await removeLocal(this.db, entry.entity, entry.entityId)
+          }
+          if (result.status === 'applied' && entry.kind === 'upsert' && entry.baseSeq === 0) {
+            // The server has the new row now. Until the pull brings its real seq, a serverSeq of 0
+            // would make a delete look like one of a row the server never saw, and it would be
+            // dropped. No other device can have changed a row created up to response.seq.
+            const table = this.db.syncedTable(entry.entity)
+            const row = await table.get(entry.entityId)
+            if (row?.serverSeq === 0)
+              await table.update(entry.entityId, { serverSeq: response.seq })
           }
           await this.db.outbox.delete(entry.seq)
         }
@@ -242,6 +256,11 @@ export class SyncEngine {
       if (rejected.length > 0) {
         console.warn('Sync rejected ops', rejected)
         this.options.onRejected?.(rejected)
+      }
+      // A refused derived change: start over from the server's state (SPEC 5.5).
+      if (resync) {
+        resync = false
+        await resetSyncedData(this.db)
       }
     }
   }
