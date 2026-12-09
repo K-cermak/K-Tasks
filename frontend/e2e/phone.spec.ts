@@ -280,7 +280,7 @@ test.describe('under a status bar that lies over the page', () => {
       expect((await box(locator)).y).toBeGreaterThanOrEqual(59)
     await below(page.getByRole('button', { name: 'Main menu' }))
     // The bar keeps its full height below the inset.
-    expect((await box(page.locator('header'))).height).toBe(64 + 59)
+    expect((await box(page.getByRole('banner'))).height).toBe(64 + 59)
     await page.getByRole('button', { name: 'Main menu' }).click()
     await below(page.getByTestId('drawer').getByRole('link', { name: 'Today' }))
     await page.mouse.click(380, 400)
