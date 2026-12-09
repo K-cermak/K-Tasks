@@ -403,6 +403,19 @@ Columns by a select, status or checkbox property (status: one column per option)
 
 The masonry grid of K-Notes (`useMasonry`) with cards of the chosen size: the cover (first image attachment), the title and the visible properties. Two columns on phones.
 
+### 6.6 Evaluation rules
+
+The exact meaning of view settings, so that every view behaves the same on every device. Tested in depth in `src/query/`.
+
+- **What a view holds.** The top-level items of its dataset that are not in the trash. Filters, sorts, grouping and calculations apply to them. Subtasks are never filtered, sorted, grouped or counted on their own: they follow their parent in manual order (list and table) or show as a count on its card, and with `show_done` off, done subtasks are hidden too.
+- **`show_done` off** removes done items before anything else, calculations included. **`done_last`** puts done items after the others, with or without sorts. The list layout keeps done items in its Done section either way.
+- **Text conditions** (`title`, text, url, email, phone) compare folded text, ignoring case and diacritics as search does. `is` and `is_not` compare the whole folded text. An empty value is a missing value or one that is empty after trimming.
+- **Comparisons** (`eq` to `ge`, `before`, `after` and their `on_or_` forms) never match an empty value; `ne` and `is_not` match it. `none_of` matches an empty value; `any_of`, `all_of` and `group_any_of` do not. A missing checkbox, star or done counts as unchecked.
+- **Dates** compare by the date of `start`; a time does not count. `created`, `edited` and `completed` use the device's local date of their timestamp. A relative value stands for a range of days: `today`, `tomorrow`, `yesterday` one day; weeks start on the profile's `week_start`; `past_days` with `n` is today and the `n` days before it, `next_days` today and the `n` days after it. `is` and `within` match a date in the range, `before` a date before its first day, `after` after its last day, and the `on_or_` forms include the range.
+- **Sorts** compare text with `Intl.Collator` in the interface language with numeric ordering; options by their position (a multi-select by its first option, then by count); checkboxes and the star with unchecked first in ascending order; dates by `start`, a date before a date-time on the same day. Empty values come last in both directions. Ties go to the next sort, then to manual order (`position`, then `id`).
+- **Groups** come in this order: options in option order, status groups `todo`, `progress`, `done`; unchecked, checked; ratings 1 to 5; dates oldest first; the due buckets in their listed order ("This week" is the days after tomorrow up to the end of the current week, "Later" everything after). "No value" comes last. Option groups and status groups are shown even when empty unless `hide_empty` is on; date and rating groups appear only with items. Within a group items keep the view's order.
+- **Calculations** run over the items of the view or of the group. `count_values` counts items with a value and `count_unique` distinct values (distinct options for a multi-select); percentages are of `count_all` and 0 for no items; `range` is maximum minus minimum; `date_range` the days between the earliest and latest `start`; `percent_done` the share of done items. A calculation with nothing to work on shows nothing.
+
 ## 7. Pages
 
 ### 7.1 Layout
