@@ -131,7 +131,7 @@
       "range": "Gib eine ganze Zahl von {min} bis {max} ein.",
       "trash_retention_days": {
         "label": "Aus dem Papierkorb löschen nach (Tagen)",
-        "hint": "Gerechnet ab dem Verschieben in den Papierkorb. Bei 0 bleiben Einträge, Datensätze und Seiten erhalten, bis der Papierkorb manuell geleert wird."
+        "hint": "Gerechnet ab dem Verschieben in den Papierkorb. Bei 0 bleiben Einträge, Datensammlungen und Seiten erhalten, bis der Papierkorb manuell geleert wird."
       },
       "max_image_mb": {
         "label": "Maximale Bildgröße (MB)",
@@ -272,7 +272,7 @@
     },
     "storage": {
       "title": "Speicher",
-      "intro": "Der Text deiner Datensätze und Seiten, deine Bilder und deine Dateien, einschließlich des Papierkorbs."
+      "intro": "Der Text deiner Datensammlungen und Seiten, deine Bilder und deine Dateien, einschließlich des Papierkorbs."
     },
     "device": {
       "title": "Dieses Gerät",
@@ -321,11 +321,11 @@
     },
     "deleteAccount": {
       "title": "Konto löschen",
-      "intro": "Löscht dein Konto mit allen Datensätzen, Seiten, Bildern und Dateien auf dem Server und auf diesem Gerät. Das lässt sich nicht rückgängig machen.",
+      "intro": "Löscht dein Konto mit allen Datensammlungen, Seiten, Bildern und Dateien auf dem Server und auf diesem Gerät. Das lässt sich nicht rückgängig machen.",
       "email": "Deine E-Mail-Adresse",
       "submit": "Konto löschen",
       "confirmTitle": "Dein Konto löschen?",
-      "confirmMessage": "Alle deine Datensätze, Seiten, Bilder und Dateien werden endgültig gelöscht.",
+      "confirmMessage": "Alle deine Datensammlungen, Seiten, Bilder und Dateien werden endgültig gelöscht.",
       "lastAdmin": "Du bist der einzige Administrator. Mach zuerst jemand anderen zum Administrator."
     },
     "sessions": {
@@ -338,7 +338,7 @@
     },
     "tokens": {
       "title": "API-Tokens",
-      "intro": "Mit Tokens können Skripte deine Datensätze und Einträge über die REST-API lesen oder ändern. Auf dein Konto, deine Sicherheitseinstellungen und die Verwaltung haben sie keinen Zugriff.",
+      "intro": "Mit Tokens können Skripte deine Datensammlungen und Einträge über die REST-API lesen oder ändern. Auf dein Konto, deine Sicherheitseinstellungen und die Verwaltung haben sie keinen Zugriff.",
       "docs": "API-Dokumentation lesen.",
       "name": "Name",
       "scope": "Zugriff",
