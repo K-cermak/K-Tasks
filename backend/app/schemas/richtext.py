@@ -1,4 +1,4 @@
-"""The rich text document format of SPEC 4.1: a strict subset of Tiptap's JSON.
+"""The rich text document format of SPEC 4.5: a strict subset of Tiptap's JSON.
 
 Anything outside this schema is rejected, so the server never stores markup a client could be
 tricked into rendering.
@@ -6,7 +6,7 @@ tricked into rendering.
 
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class _Node(BaseModel):
@@ -50,12 +50,59 @@ class Heading(_Node):
     content: list[Inline] | None = _optional()
 
 
-Block = Annotated[Paragraph | Heading, Field(discriminator="type")]
+MAX_LIST_DEPTH = 3
+
+
+class ListItem(_Node):
+    """A paragraph, optionally followed by one nested list."""
+
+    type: Literal["listItem"]
+    content: list[ItemPart] = Field(min_length=1, max_length=2)
+
+    @model_validator(mode="after")
+    def _paragraph_then_list(self) -> ListItem:
+        first, *rest = self.content
+        if not isinstance(first, Paragraph) or any(isinstance(n, Paragraph) for n in rest):
+            raise ValueError("a list item is a paragraph and at most one nested list")
+        return self
+
+
+class BulletList(_Node):
+    type: Literal["bulletList"]
+    content: list[ListItem] = Field(min_length=1)
+
+
+class OrderedListAttrs(_Node):
+    start: int = Field(ge=0, le=1_000_000)
+
+
+class OrderedList(_Node):
+    type: Literal["orderedList"]
+    attrs: OrderedListAttrs
+    content: list[ListItem] = Field(min_length=1)
+
+
+ItemPart = Annotated[Paragraph | BulletList | OrderedList, Field(discriminator="type")]
+ListItem.model_rebuild()
+
+Block = Annotated[Paragraph | Heading | BulletList | OrderedList, Field(discriminator="type")]
+
+
+def _depth(node: BulletList | OrderedList) -> int:
+    nested = [n for item in node.content for n in item.content[1:] if not isinstance(n, Paragraph)]
+    return 1 + max((_depth(n) for n in nested), default=0)
 
 
 class RichDoc(_Node):
     type: Literal["doc"]
     content: list[Block] = []
+
+    @model_validator(mode="after")
+    def _shallow_lists(self) -> RichDoc:
+        for block in self.content:
+            if isinstance(block, BulletList | OrderedList) and _depth(block) > MAX_LIST_DEPTH:
+                raise ValueError(f"lists nest at most {MAX_LIST_DEPTH} levels")
+        return self
 
 
 MAX_CONTENT_CHARS = 100_000
@@ -65,14 +112,30 @@ def empty_doc() -> RichDoc:
     return RichDoc(type="doc", content=[])
 
 
+def _inline_text(content: list[Inline] | None) -> str:
+    return "".join(node.text if isinstance(node, Text) else "\n" for node in content or [])
+
+
+def _list_lines(node: BulletList | OrderedList, indent: str) -> list[str]:
+    lines: list[str] = []
+    for n, item in enumerate(node.content):
+        marker = "- " if isinstance(node, BulletList) else f"{node.attrs.start + n}. "
+        for part in item.content:
+            if isinstance(part, Paragraph):
+                lines.append(indent + marker + _inline_text(part.content))
+            else:
+                lines.extend(_list_lines(part, indent + "  "))
+    return lines
+
+
 def plain_text(doc: RichDoc) -> str:
-    """Blocks become lines, hard breaks become line breaks, marks disappear."""
+    """Blocks become lines, list items lines with a marker, hard breaks line breaks; marks go."""
     lines: list[str] = []
     for block in doc.content:
-        parts: list[str] = []
-        for node in block.content or []:
-            parts.append(node.text if isinstance(node, Text) else "\n")
-        lines.append("".join(parts))
+        if isinstance(block, BulletList | OrderedList):
+            lines.extend(_list_lines(block, ""))
+        else:
+            lines.append(_inline_text(block.content))
     return "\n".join(lines)
 
 
