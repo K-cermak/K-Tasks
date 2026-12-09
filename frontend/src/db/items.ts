@@ -45,6 +45,23 @@ async function positionAt(
   return insertKeys(positions, index)[0]!
 }
 
+/** Each status property's first option of the to-do group, which a new item starts in (4.3). */
+async function todoValues(datasetId: string, db: AppDatabase): Promise<Record<string, string>> {
+  const result: Record<string, string> = {}
+  const statuses = await db.properties
+    .where('dataset_id')
+    .equals(datasetId)
+    .filter((p) => p.type === 'status')
+    .toArray()
+  for (const status of statuses) {
+    const first = (await db.options.where('property_id').equals(status.id).toArray())
+      .filter((o) => o.group === 'todo')
+      .sort(byPosition)[0]
+    if (first) result[status.id] = first.id
+  }
+  return result
+}
+
 export interface NewItem {
   title?: string
   /** Property ID to value. */
@@ -67,7 +84,9 @@ export async function addItem(
     position: await positionAt(datasetId, parentId, after, db),
   }
   if (starred) fields.starred = true
-  for (const [id, value] of Object.entries(values)) fields[`value:${id}`] = value
+  for (const [id, value] of Object.entries({ ...(await todoValues(datasetId, db)), ...values })) {
+    fields[`value:${id}`] = value
+  }
   return create('item', fields, db)
 }
 

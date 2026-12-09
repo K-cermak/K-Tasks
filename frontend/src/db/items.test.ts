@@ -68,6 +68,16 @@ describe('item actions', () => {
     })
   })
 
+  it('starts a new item in the first to-do option of each status, unless given another', async () => {
+    const db = testDatabase()
+    const { ds, done } = await tasks(db, 'status')
+    const [todo, progress] = await db.options.where('property_id').equals(done).sortBy('position')
+    const plain = await addItem(ds, {}, db)
+    const given = await addItem(ds, { values: { [done]: progress!.id } }, db)
+    expect((await db.items.get(plain))!.values).toEqual({ [done]: todo!.id })
+    expect((await db.items.get(given))!.values).toEqual({ [done]: progress!.id })
+  })
+
   it('makes subtasks one level deep and lifts them back after their parent', async () => {
     const db = testDatabase()
     const { ds } = await tasks(db)
