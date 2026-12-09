@@ -119,4 +119,18 @@ describe('filter conditions', () => {
     expect(passes(it, { op: 'or', items: [] }, c)).toBe(true)
     expect(passes(it, null, c)).toBe(true)
   })
+
+  it('leaves out conditions still waiting for their value', () => {
+    const waitingFilter = {
+      op: 'and' as const,
+      items: [
+        { prop: 'title', cond: 'contains', value: '  ' },
+        { op: 'or' as const, items: [{ prop: 'title', cond: 'is', value: '' }] },
+      ],
+    }
+    const it = item({ title: 'Anything' })
+    expect(passes(it, waitingFilter, c)).toBe(true)
+    expect(one(it, { prop: 'sel', cond: 'any_of', value: [] })).toBe(true)
+    expect(one(it, { prop: 'num', cond: 'eq', value: null })).toBe(true)
+  })
 })

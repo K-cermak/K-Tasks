@@ -141,13 +141,36 @@ function isGroup(item: Condition | ConditionGroup): item is ConditionGroup {
   return 'op' in item
 }
 
-/** Whether an item passes a filter. An empty filter, or a group without conditions, is left out. */
+const NEEDS_NO_VALUE = new Set(['empty', 'not_empty', 'checked', 'unchecked'])
+
+/** A condition still waiting for its value, as while it is being written (SPEC 6.6). */
+function waiting(condition: Condition): boolean {
+  if (NEEDS_NO_VALUE.has(condition.cond)) return false
+  const v = condition.value as unknown
+  if (v === undefined || v === null) return true
+  if (typeof v === 'string') return v.trim() === ''
+  if (Array.isArray(v)) return v.length === 0
+  if (typeof v === 'object') {
+    const date = v as { date?: string; rel?: string }
+    return !date.date && !date.rel
+  }
+  return false
+}
+
+/**
+ * Whether an item passes a filter. An empty filter, a condition waiting for its value and a group
+ * left without conditions are left out.
+ */
 export function passes(
   item: QueryItem,
   filter: Filter | null | undefined,
   ctx: QueryContext,
 ): boolean {
-  const entries = (filter?.items ?? []).filter((e) => !isGroup(e) || e.items.length > 0)
+  const entries = (filter?.items ?? []).flatMap((e): (Condition | ConditionGroup)[] => {
+    if (!isGroup(e)) return waiting(e) ? [] : [e]
+    const items = e.items.filter((c) => !waiting(c))
+    return items.length ? [{ ...e, items }] : []
+  })
   if (!filter || entries.length === 0) return true
   const test = (entry: Condition | ConditionGroup): boolean => {
     if (!isGroup(entry)) return meets(item, entry, ctx)
