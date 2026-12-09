@@ -32,7 +32,11 @@ export default defineConfig({
     VueI18nPlugin({ include: [fileURLToPath(new URL('./src/locales/*.json', import.meta.url))] }),
     brandingHtml(),
     VitePWA({
-      // The app shows "Update available" and reloads only when asked (SPEC 10).
+      // injectManifest: the worker has code of its own, for push notifications (SPEC 15).
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
+      // The app shows "Update available" and reloads only when asked.
       registerType: 'prompt',
       injectRegister: false,
       manifest: {
@@ -61,18 +65,11 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
+      injectManifest: {
         globPatterns: ['**/*.{js,css,html,woff2,png,svg}'],
         // The captcha frame's Content-Security-Policy depends on its query, so it always comes from
         // the server rather than from a cached copy.
         globIgnores: ['captcha.html'],
-        navigateFallback: '/index.html',
-        // The API is never cached: the data lives in IndexedDB, and responses are per user.
-        navigateFallbackDenylist: [/^\/api\//, /^\/captcha\.html/],
-        cleanupOutdatedCaches: true,
-        // The first visit, such as the first launch from the iOS Home Screen, is protected offline
-        // at once rather than from the next start. An update still waits for "Reload".
-        clientsClaim: true,
       },
     }),
   ],
