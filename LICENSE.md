@@ -1,4 +1,4 @@
-## K-Notes is available under the MIT license
+## K-Tasks is available under the MIT license
 
 You can use, distribute and modify it for free. However, the author assumes no responsibility or warranty of any kind.
 

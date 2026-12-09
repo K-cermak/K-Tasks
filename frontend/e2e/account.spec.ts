@@ -62,7 +62,7 @@ test('a read token lists notes and is refused when it writes or touches tokens',
   await page.getByLabel('Name').fill('Reader')
   await page.getByRole('button', { name: 'Create token' }).click()
   const token = await page.getByTestId('new-token').getByRole('textbox').inputValue()
-  expect(token).toMatch(/^ntk_/)
+  expect(token).toMatch(/^tsk_/)
   await expect(page.getByTestId('tokens')).toContainText('Reader')
 
   // A bare client, as curl would be: no cookies, only the token.

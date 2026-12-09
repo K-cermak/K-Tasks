@@ -1,6 +1,6 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-image := env("IMAGE", "notes:dev")
+image := env("IMAGE", "tasks:dev")
 
 # List the recipes
 default:
@@ -48,8 +48,8 @@ icons:
 screenshots:
     #!/usr/bin/env bash
     set -euo pipefail
-    name="notes-screenshots-$$"
-    port=18200
+    name="tasks-screenshots-$$"
+    port=18450
     docker run -d --rm --name "$name" -p "127.0.0.1:$port:8000" \
         -e APP_BASE_URL="http://127.0.0.1:$port" --tmpfs /data:uid=1000 {{image}} > /dev/null
     trap 'docker stop "$name" > /dev/null' EXIT
@@ -83,8 +83,8 @@ test-e2e: docker e2e
 e2e:
     #!/usr/bin/env bash
     set -euo pipefail
-    name="notes-e2e-$$"
-    port="${E2E_PORT:-18000}"
+    name="tasks-e2e-$$"
+    port="${E2E_PORT:-18400}"
     # APP_BASE_URL must match the address the browser uses, because the server checks the Origin header.
     docker run -d --rm --name "$name" -p "127.0.0.1:$port:8000" \
         -e APP_BASE_URL="http://127.0.0.1:$port" --tmpfs /data:uid=1000 {{image}} > /dev/null

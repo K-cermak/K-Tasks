@@ -4,7 +4,7 @@ import { mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { chromium, type Page } from '@playwright/test'
 
-const base = process.argv[2] ?? 'http://127.0.0.1:18200'
+const base = process.argv[2] ?? 'http://127.0.0.1:18450'
 const outDir = fileURLToPath(new URL('../../Images/', import.meta.url))
 mkdirSync(outDir, { recursive: true })
 

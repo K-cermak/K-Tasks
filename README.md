@@ -1,45 +1,38 @@
 <p align="center">
   <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://cdn.karlosoft.com/cdn-data/ks/img/knotes/logo-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="https://cdn.karlosoft.com/cdn-data/ks/img/knotes/logo-light.svg">
-      <img alt="K-Notes" src="https://cdn.karlosoft.com/cdn-data/ks/img/knotes/logo-light.svg" width="500">
+      <source media="(prefers-color-scheme: dark)" srcset="https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/logo-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/logo-light.svg">
+      <img alt="K-Tasks" src="https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/logo-light.svg" width="500">
   </picture>
   <p align="center">
-    <a href="https://k-notes.karlosoft.com/"><strong>Website</strong></a>
+    <a href="https://k-tasks.karlosoft.com/"><strong>Website</strong></a>
     &nbsp;·&nbsp;
     <a href="#quick-start"><strong>Quick start</strong></a>
     &nbsp;·&nbsp;
-    <a href="https://github.com/K-cermak/K-Notes/issues"><strong>Report a problem</strong></a>
+    <a href="https://github.com/K-cermak/K-Tasks/issues"><strong>Report a problem</strong></a>
   </p>
 </p>
 
 <br>
 
-Self-hosted notes with the layout and habits of Google Keep: quick notes, checklists, labels, colours and images. It installs on phones as a web app (PWA), works fully offline and syncs between devices within moments when online. One small server keeps everything in one directory, so a backup is a copy of that directory.
+Self-hosted datasets and overview pages: small databases such as a to-do list, a shopping list, books, films, a wishlist, recipes or a project, shown as lists, tables, boards and galleries, and pages that lay them out in rows and columns of blocks. It installs on phones as a web app (PWA), works fully offline and syncs between devices within moments when online. One small server keeps everything in one directory, so a backup is a copy of that directory.
 
-> **Note:** K-Notes is heavily vibe-coded: most of its code was written with an AI assistant and only partly reviewed by a human. It is fine for everyday notes, but it is not recommended for critical systems or anywhere lost or wrong data could cause harm. Keep backups.
-
-![Notes in the light theme](https://cdn.karlosoft.com/cdn-data/ks/img/knotes/github-notes-light.png)
-
-| Dark theme | Editing a note | On a phone |
-| --- | --- | --- |
-| ![Notes in the dark theme](https://cdn.karlosoft.com/cdn-data/ks/img/knotes/github-notes-dark.png) | ![A note open in the editor](https://cdn.karlosoft.com/cdn-data/ks/img/knotes/github-editor.png) | ![The notes on a phone](https://cdn.karlosoft.com/cdn-data/ks/img/knotes/github-phone.png) |
+> **Note:** K-Tasks is under construction and has not been released yet. Much of this README describes where it is heading. It is heavily vibe-coded: most of its code is written with an AI assistant and only partly reviewed by a human. Do not rely on it for critical data. Keep backups.
 
 ## Features
 
-- Text notes with bold, italic, underline and two heading sizes; checklists with a section for checked items.
-- Images on notes, resized on the device before upload.
-- Labels, twelve note colours, pinning, archive, trash, and search that ignores case and accents.
-- Grid and list view, drag to reorder, select several notes for bulk actions.
-- Works offline: create, edit, reorder and delete without a connection; changes sync when it comes back. Edits of the same note on two offline devices never overwrite each other silently: the losing version is kept as a conflict copy.
-- Several accounts, each with private notes: invite people by link, or open registration.
+- Datasets with the properties you choose: text, number, checkbox, date, select, multi-select, status, rating, link, e-mail, phone, and the created, edited and completed times. Items have notes, subtasks, images and files.
+- Four layouts with filters, sorts, grouping and calculations: a list in the manner of Google Tasks, a table, a board and a gallery.
+- Pages of rows and columns of blocks: datasets, headings, text, links, images, dividers and embedded web pages.
+- Today, Upcoming and Starred across all datasets; reminders by Web Push and e-mail.
+- Works offline: everything you can do with your data online also works without a connection, and changes sync when it comes back. Edits of the same item on two offline devices never overwrite each other silently: the losing version is kept as a conflict copy.
+- Several accounts, each with private data: invite people by link, or open registration.
 - Password login with optional two-step verification (TOTP), optional single sign-on through any OIDC provider.
 - An optional captcha on sign-in, registration or both: Google reCAPTCHA v2, Cloudflare Turnstile, hCaptcha, or ALTCHA, which runs on your own server.
 - Personal API tokens and a small REST API for scripts.
-- Light and dark theme.
-- 40 languages. The app follows the device's language until you pick one. The translations other than English were machine-made; corrections from native speakers are welcome.
+- Light and dark theme, 40 languages. The app follows the device's language until you pick one. The translations other than English were machine-made; corrections from native speakers are welcome.
 
-Not included on purpose: sharing notes between users, reminders, drawings, e-mail of any kind, import and export.
+Not included on purpose: sharing between users, relations and formulas, repeating items, calendar and timeline layouts, import and export.
 
 ## Quick start
 
@@ -48,12 +41,12 @@ You need Docker with Compose, a domain name pointing at the machine, and a rever
 1. Get the example Compose file and create the data directory. The container runs as user 1000, so that user has to own it:
 
    ```sh
-   mkdir k-notes && cd k-notes
-   curl -fsSLO https://raw.githubusercontent.com/K-cermak/K-Notes/main/docker-compose.yml
+   mkdir k-tasks && cd k-tasks
+   curl -fsSLO https://raw.githubusercontent.com/K-cermak/K-Tasks/main/docker-compose.yml
    mkdir data && sudo chown 1000:1000 data
    ```
 
-2. In `docker-compose.yml`, set `APP_BASE_URL` to the address people will use, such as `https://notes.example.com`. It must match exactly: the server uses it for links and to refuse requests from other sites.
+2. In `docker-compose.yml`, set `APP_BASE_URL` to the address people will use, such as `https://tasks.example.com`. It must match exactly: the server uses it for links and to refuse requests from other sites.
 3. Start it:
 
    ```sh
@@ -81,8 +74,8 @@ All settings are environment variables. Only `APP_BASE_URL` is required. The ser
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `APP_BASE_URL` | (required) | Public address, such as `https://notes.example.com`, with no path |
-| `APP_DATA_DIR` | `/data` | Where the database, images and generated secret key live |
+| `APP_BASE_URL` | (required) | Public address, such as `https://tasks.example.com`, with no path |
+| `APP_DATA_DIR` | `/data` | Where the database, images, files and generated secret key live |
 | `APP_SECRET_KEY` | generated | At least 32 characters. If unset, one is generated on first start and kept in `APP_DATA_DIR/secret.key`. Changing it signs out OIDC logins in progress and makes two-step verification secrets unreadable |
 | `APP_PASSWORD_LOGIN_ENABLED` | `true` | `false` allows sign-in only through OIDC, which must then be configured |
 | `APP_OIDC_DISCOVERY_URL` | | The provider's `.well-known/openid-configuration` URL |
@@ -93,11 +86,11 @@ All settings are environment variables. Only `APP_BASE_URL` is required. The ser
 | `APP_TRUSTED_PROXIES` | | Comma-separated addresses or networks of reverse proxies whose `X-Forwarded-For` is believed, for the client address in logs and sign-in throttling |
 | `APP_LOG_LEVEL` | `info` | `debug`, `info`, `warning`, `error` or `critical` |
 
-Open registration, the captcha, storage limits per user, how long notes stay in the trash (7 days at first), the largest image (10 MB) and how long a sign-in lasts without use (180 days) are set by an administrator in the app, not here.
+Open registration, the captcha, storage limits per user, how long items stay in the trash (7 days at first), the largest image (10 MB) and how long a sign-in lasts without use (180 days) are set by an administrator in the app, not here.
 
 ### Single sign-on (OIDC)
 
-Register the app with your provider (Authentik, Keycloak, Authelia, Google, …) as a confidential client using the authorization code flow, with the redirect URI `https://notes.example.com/api/v1/auth/oidc/callback` (your `APP_BASE_URL` followed by `/api/v1/auth/oidc/callback`) and the scopes `openid email profile`. Then set the three OIDC variables.
+Register the app with your provider (Authentik, Keycloak, Authelia, Google, …) as a confidential client using the authorization code flow, with the redirect URI `https://tasks.example.com/api/v1/auth/oidc/callback` (your `APP_BASE_URL` followed by `/api/v1/auth/oidc/callback`) and the scopes `openid email profile`. Then set the three OIDC variables.
 
 Someone signing in through the provider is matched to an account in this order: an account already linked to them; an account with the same e-mail address, if the provider says the address is verified; a new account, if `APP_OIDC_AUTO_PROVISION` is on. Otherwise they are told to ask an administrator. Signed-in users can link and unlink the provider in their security settings.
 
@@ -121,7 +114,7 @@ The widget runs in a small page of its own, `/captcha.html`, embedded in the for
 The container speaks plain HTTP on port 8000. Put a reverse proxy in front of it that handles HTTPS. Two things matter for the proxy:
 
 - The live updates use Server-Sent Events on `/api/v1/sync/events`, a response that stays open. The proxy must not buffer it and must not close it early.
-- Request bodies up to the image limit (10 MB by default) must get through, and a sync request can carry up to about 1 MB of notes.
+- Request bodies up to the image limit (10 MB by default) must get through, and a sync request can carry up to about 1 MB of changes.
 
 Run exactly one container. Live updates are passed around inside the server process and SQLite has a single writer, so several copies behind a load balancer would not see each other's changes.
 
@@ -130,7 +123,7 @@ Run exactly one container. Live updates are passed around inside the server proc
 Caddy gets a certificate by itself and passes event streams through unbuffered:
 
 ```caddy
-notes.example.com {
+tasks.example.com {
 	reverse_proxy 127.0.0.1:8000
 }
 ```
@@ -141,10 +134,10 @@ notes.example.com {
 server {
     listen 443 ssl;
     http2 on;
-    server_name notes.example.com;
+    server_name tasks.example.com;
 
-    ssl_certificate     /etc/letsencrypt/live/notes.example.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/notes.example.com/privkey.pem;
+    ssl_certificate     /etc/letsencrypt/live/tasks.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/tasks.example.com/privkey.pem;
 
     # Above the largest image set in the administration; raise it if you allow larger images.
     client_max_body_size 20m;
@@ -188,7 +181,7 @@ Stop the container first, so the database is not copied halfway through a write.
 For a locked-out administrator, or when no one else can help. The commands run inside the container, where the `APP_*` variables are already set, and change the database directly; the running app picks the change up at once.
 
 ```sh
-docker compose exec k-notes python -m app.cli <command> [e-mail]
+docker compose exec k-tasks python -m app.cli <command> [e-mail]
 ```
 
 With plain Docker, use `docker exec <container> python -m app.cli …` instead.
@@ -211,16 +204,7 @@ APP_BASE_URL=http://localhost:5173 APP_DATA_DIR=.data uv run python -m app.cli m
 
 ## REST API
 
-Create a token under Settings → API tokens, choosing read or read and write access. The token works only for notes and labels, never for account, security or admin settings.
-
-```sh
-curl -H "Authorization: Bearer $TOKEN" https://notes.example.com/api/v1/notes
-curl -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-     -d '{"title": "Milk", "items": ["2 litres", "oat"], "labels": ["Shopping"]}' \
-     https://notes.example.com/api/v1/notes
-```
-
-The full reference is at `/api/v1/docs` on your instance.
+Create a token under Settings → API tokens, choosing read or read and write access. The token never reaches account, security or admin settings. The endpoints for datasets and items are still being built; the reference is at `/api/v1/docs` on your instance.
 
 ## Adding a translation
 
@@ -232,7 +216,7 @@ People can then pick it under Settings → Profile.
 
 ## Development
 
-You need Python 3.14 with [uv](https://docs.astral.sh/uv/), Node 26 with pnpm 12, [just](https://just.systems/) and Docker.
+You need Python 3.15 with [uv](https://docs.astral.sh/uv/), Node 26 with pnpm 12, [just](https://just.systems/) and Docker.
 
 ```sh
 just setup                                       # install dependencies of both sides

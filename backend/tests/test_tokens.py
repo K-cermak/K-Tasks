@@ -31,7 +31,7 @@ def bearer(app: FastAPI, admin: TestClient) -> Callable[[str], TestClient]:
 
 def test_a_token_is_shown_once_and_listed_by_its_prefix(admin: TestClient) -> None:
     created = create_token(admin, "write", expires_in_days=30)
-    assert created["token"].startswith("ntk_")
+    assert created["token"].startswith("tsk_")
     assert created["prefix"] == created["token"][:12]
     listed = admin.get("/api/v1/me/tokens").json()
     assert [t["id"] for t in listed] == [created["id"]]
@@ -94,7 +94,7 @@ def test_a_token_cannot_be_combined_with_a_session_cookie(admin: TestClient) -> 
 def test_invalid_expired_and_revoked_tokens_are_refused(
     admin: TestClient, bearer: Callable[[str], TestClient], fake_clock: FakeClock
 ) -> None:
-    assert bearer("ntk_not-a-real-token").get("/api/v1/notes").status_code == 401
+    assert bearer("tsk_not-a-real-token").get("/api/v1/notes").status_code == 401
     assert bearer("garbage").get("/api/v1/notes").status_code == 401
 
     expiring = create_token(admin, expires_in_days=1)

@@ -1,7 +1,7 @@
 [project]
-name = "notes-backend"
-version = "0.4.1"
-description = "Backend of the self-hosted notes app"
+name = "tasks-backend"
+version = "0.1.0"
+description = "Backend of the self-hosted datasets and pages app"
 license = "MIT"
 requires-python = ">=3.14,<3.15"
 dependencies = [

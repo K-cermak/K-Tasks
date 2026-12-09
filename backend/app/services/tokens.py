@@ -13,7 +13,7 @@ from app.services import clock, credentials
 from app.services.clock import DAY_MS
 
 # A fixed prefix makes a leaked token recognisable, for example to secret scanners.
-TOKEN_PREFIX = "ntk_"  # noqa: S105
+TOKEN_PREFIX = "tsk_"  # noqa: S105
 DISPLAYED_PREFIX_LENGTH = 12
 # As with sessions: recording every use would turn every read into a write.
 TOUCH_INTERVAL_MS = 60 * 60 * 1000

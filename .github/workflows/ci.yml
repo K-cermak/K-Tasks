@@ -52,7 +52,7 @@ jobs:
           context: .
           push: false
           load: true
-          tags: notes:dev
+          tags: tasks:dev
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - run: pnpm install --frozen-lockfile
