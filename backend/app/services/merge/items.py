@@ -193,7 +193,9 @@ class Items(Catalog):
                 direct[name] = value
                 continue
             else:
-                value = v.coerce(prop.type, prop.config, change[0] if change else raw, plan, yes)
+                value = v.coerce(
+                    prop.type, prop.config, change[0] if change else raw, plan, yes, self._retired(prop)
+                )
                 if value is v.DROP:
                     continue
             plan.create(at, self.device)
@@ -207,6 +209,15 @@ class Items(Catalog):
             self.snapshot(item)
         applied = self.merge(item, plain, op, content, conflicts)
         return applied | self.set_fields(item, direct, at, self.device)
+
+    def _retired(self, prop: Property) -> frozenset[str]:
+        """The IDs of every option the property has had, for values written to it as text."""
+        if prop.type not in v.TEXTUAL:
+            return frozenset()
+        rows = self.db.scalars(
+            select(Option.id).where(Option.user_id == self.user.id, Option.property_id == prop.id)
+        )
+        return frozenset(rows)
 
     def move_item(self, item: Item, old_dataset_id: str, at: int, *, keep_parent: bool) -> None:
         """Maps the values of an item and its subtasks into the new dataset (SPEC 5.5)."""

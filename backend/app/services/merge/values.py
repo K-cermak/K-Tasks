@@ -15,6 +15,7 @@ OPTION_TYPES = frozenset({"select", "multi", "status"})
 READ_ONLY = frozenset({"created", "edited", "completed"})
 MAX_TEXT = 10_000
 MAX_MULTI = 100
+MAX_SAFE_INTEGER = 2**53 - 1
 TRUTHY = frozenset({"true", "yes", "1", "x"})
 
 
@@ -54,6 +55,8 @@ _URL = re.compile(r"^https?://[^\s/?#]+\S*$")
 _EMAIL = re.compile(r"^[^\s@]+@[^\s@]+$")
 _PHONE = re.compile(r"^[0-9 +\-()./]+$")
 _NUMBER = re.compile(r"^[+-]?[0-9]+([.,][0-9]+)?$")
+_UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+TEXTUAL = frozenset({"text", "url", "email", "phone"})
 
 
 def _date_text(value: Any) -> bool:
@@ -90,7 +93,8 @@ def _number(value: Any) -> int | float | None:
     if isinstance(value, float):
         if not math.isfinite(value):
             return None
-        if value.is_integer():
+        # Only where JavaScript holds the integer exactly, so both sides store the same number.
+        if value.is_integer() and abs(value) <= MAX_SAFE_INTEGER:
             return int(value)
     return value
 
@@ -177,9 +181,7 @@ def number_text(value: int | float) -> str:
     """Plain decimal notation with the shortest digits that read back as the same number."""
     if isinstance(value, int):
         return str(value)
-    if value.is_integer():
-        return str(int(value))
-    return format(Decimal(repr(value)), "f")
+    return format(Decimal(repr(value)).normalize(), "f")
 
 
 def display_text(prop_type: str, value: Any, options: dict[str, OptionInfo]) -> str:
@@ -279,9 +281,26 @@ def convert(
     return DROP
 
 
-def coerce(prop_type: str, config: dict[str, Any], raw: Any, sink: OptionSink, yes: str) -> Any:
+def coerce(
+    prop_type: str,
+    config: dict[str, Any],
+    raw: Any,
+    sink: OptionSink,
+    yes: str,
+    retired: frozenset[str] = frozenset(),
+) -> Any:
     """A written value as stored for the property: checked, converted from the type its shape
-    suggests when it does not fit, or DROP (SPEC 5.2)."""
+    suggests when it does not fit, or DROP (SPEC 5.2).
+
+    `retired` holds the IDs of the property's options, live or tombstoned, which a text property
+    never stores as text.
+    """
+    if isinstance(raw, str):
+        if prop_type in {"select", "status"} and not _UUID.match(raw):
+            converted = convert(raw, "text", prop_type, sink.options, sink, yes)
+            return DROP if converted is DROP else normalize(prop_type, config, converted, sink.options)
+        if prop_type in TEXTUAL and raw in retired:
+            return DROP
     if fits(prop_type, raw):
         return normalize(prop_type, config, raw, sink.options)
     source = suggested_type(raw)

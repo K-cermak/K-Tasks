@@ -297,3 +297,18 @@ def test_purging_a_page_takes_its_layout_links_to_it_and_the_home_page(
     assert device.row("columns", other_columns[0])["deleted"] is True
     assert device.row("pages", other)["deleted"] is False
     assert admin.get("/api/v1/me").json()["home_page_id"] is None
+
+
+def test_text_written_offline_survives_a_conversion_to_options(device: Device, second_device: Device) -> None:
+    dataset = device.dataset()
+    genre = device.prop(dataset, "text", "Genre")
+    item = device.new_item(dataset, "Dune")
+    second_device.pull()
+    device.push(device.op("property", genre, {"type": "select"}))
+    # The other device still thinks Genre is text.
+    assert second_device.push(second_device.op("item", item, {f"value:{genre}": "Sci-fi"})) == ["applied"]
+    assert second_device.values_of(item) == {genre: option_id(genre, "Sci-fi")}
+    # And an option ID written to a property that is text again is not kept as text.
+    device.push(device.op("property", genre, {"type": "text"}))
+    device.push(device.op("item", item, {f"value:{genre}": option_id(genre, "Sci-fi")}))
+    assert device.values_of(item) == {genre: "Sci-fi"}

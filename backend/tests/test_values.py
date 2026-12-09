@@ -112,3 +112,20 @@ def test_deduplicated_names_stay_within_the_limit() -> None:
     assert deduplicated("status", taken, 100) == "status (3)"
     long = "x" * 100
     assert len(deduplicated(long, {fold(long)}, 100)) == 100
+
+
+@pytest.mark.parametrize("case", FIXTURES["coercions"], ids=lambda c: f"{c['type']}:{json.dumps(c['value'])}")
+def test_coercions(case: dict[str, Any]) -> None:
+    listed = {
+        f"listed-{o['name']}": v.OptionInfo(
+            f"listed-{o['name']}", o["name"], o["position"], o["group"], o["color"]
+        )
+        for o in case.get("options", [])
+    }
+    ids = {o.name: o.id for o in listed.values()}
+    sink = Sink(listed)
+    retired = frozenset(case.get("retired", []))
+    value = v.coerce(case["type"], {}, case["value"], sink, FIXTURES["yes"], retired)
+    assert (None if value is v.DROP else value) == _resolve(case["expect"], ids)
+    if "created" in case:
+        assert sink.created == case["created"]

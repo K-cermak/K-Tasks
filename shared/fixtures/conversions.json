@@ -1,5 +1,5 @@
 {
-  "about": "Test vectors for SPEC 4.9 and 5.5, read by backend/tests and frontend/src. '@Name' stands for the ID of the option named Name: a listed option of the property, or one created by the conversion with the deterministic ID of `names`.",
+  "about": "Test vectors for SPEC 4.9 and 5.5, read by backend/tests and frontend/src. `conversions` are type changes, `coercions` values written to a property of another type (SPEC 5.2). '@Name' stands for the ID of the option named Name: a listed option of the property, or one created by the conversion with the deterministic ID of `names`.",
   "property_id": "6f9619ff-8b86-4d11-b42d-00c04fc964ff",
   "yes": "Yes",
   "palette": [
@@ -115,6 +115,18 @@
       "to": "text",
       "value": -3,
       "expect": "-3"
+    },
+    {
+      "from": "number",
+      "to": "text",
+      "value": 1.25e+22,
+      "expect": "12500000000000000000000"
+    },
+    {
+      "from": "number",
+      "to": "text",
+      "value": -1.5e-10,
+      "expect": "-0.00000000015"
     },
     {
       "from": "date",
@@ -664,6 +676,107 @@
       "from": "text",
       "to": "rating",
       "value": "4",
+      "expect": null
+    }
+  ],
+  "coercions": [
+    {
+      "type": "select",
+      "value": " Fantasy ",
+      "expect": "@Fantasy",
+      "created": [
+        {
+          "name": "Fantasy",
+          "group": null
+        }
+      ]
+    },
+    {
+      "type": "status",
+      "value": "Reading",
+      "expect": "@Reading",
+      "created": [
+        {
+          "name": "Reading",
+          "group": "todo"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "value": "11111111-2222-4333-8444-555555555555",
+      "expect": null,
+      "created": []
+    },
+    {
+      "type": "select",
+      "options": [
+        {
+          "name": "Red",
+          "position": "a0",
+          "group": null,
+          "color": "red"
+        }
+      ],
+      "value": "red",
+      "expect": "@Red",
+      "created": []
+    },
+    {
+      "type": "text",
+      "retired": [
+        "11111111-2222-4333-8444-555555555555"
+      ],
+      "value": "11111111-2222-4333-8444-555555555555",
+      "expect": null
+    },
+    {
+      "type": "text",
+      "value": "11111111-2222-4333-8444-555555555555",
+      "expect": "11111111-2222-4333-8444-555555555555"
+    },
+    {
+      "type": "number",
+      "value": "1 234,5",
+      "expect": 1234.5
+    },
+    {
+      "type": "text",
+      "value": 12.5,
+      "expect": "12.5"
+    },
+    {
+      "type": "multi",
+      "value": "a, b",
+      "expect": [
+        "@a",
+        "@b"
+      ],
+      "created": [
+        {
+          "name": "a",
+          "group": null
+        },
+        {
+          "name": "b",
+          "group": null
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "value": true,
+      "expect": "@Yes",
+      "created": [
+        {
+          "name": "Yes",
+          "group": null
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "value": "many",
       "expect": null
     }
   ]
