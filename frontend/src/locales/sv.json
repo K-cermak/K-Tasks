@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Anteckningar som fungerar offline och synkroniseras mellan dina enheter.",
+    "version": "Version {version}",
+    "loading": "Ansluter till servern…",
+    "error": "Det gick inte att nå servern.",
+    "showcase": "Designöversikt",
+    "signedInAs": "Inloggad som {name} ({email}).",
+    "signOut": "Logga ut"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "System",
+    "light": "Ljust",
+    "dark": "Mörkt"
+  },
+  "showcase": {
+    "title": "Designöversikt",
+    "intro": "Grundläggande kontroller och tokens. Sidan finns för designgranskning och kommer att tas bort.",
+    "typography": "Typografi",
+    "headingSample": "Handla inför helgen",
+    "bodySample": "Brödtexten är 14 px Geist. Etiketter är 13 px i den dämpade färgen och metadata är 12 px mono.",
+    "metaSample": "Redigerad 14:32",
+    "buttons": "Knappar",
+    "primary": "Spara ändringar",
+    "secondary": "Avbryt",
+    "ghost": "Fler alternativ",
+    "danger": "Radera permanent",
+    "disabled": "Inaktiverad",
+    "loading": "Skickar",
+    "iconButton": "Arkivera",
+    "pin": "Fäst",
+    "colour": "Färg",
+    "inputs": "Inmatningsfält",
+    "email": "E-post",
+    "emailPlaceholder": "du{'@'}example.com",
+    "password": "Lösenord",
+    "passwordError": "Använd minst 10 tecken.",
+    "displayName": "Visningsnamn",
+    "disabledInput": "Kan inte redigeras",
+    "message": "Meddelande",
+    "messagePlaceholder": "Skriv något…",
+    "checkboxes": "Kryssrutor",
+    "checkboxMilk": "Mjölk",
+    "checkboxBread": "Bröd",
+    "checkboxDisabled": "Inaktiverad",
+    "notices": "Notiser",
+    "noticeNeutral": "Anteckningar i papperskorgen raderas efter 7 dagar.",
+    "noticeInfo": "En uppdatering är tillgänglig.",
+    "noticeWarning": "3 ändringar har inte skickats än.",
+    "noticeError": "Lösenordet är fel.",
+    "noticeSuccess": "Lösenordet har bytts.",
+    "tokens": "Tokens",
+    "palette": "Anteckningsfärger",
+    "noteTitle": "Anteckningens rubrik",
+    "noteBody": "Bläcktext på anteckningsfärgen."
+  },
+  "notFound": "Sidan finns inte.",
+  "common": {
+    "back": "Tillbaka",
+    "cancel": "Avbryt",
+    "close": "Stäng",
+    "undo": "Ångra",
+    "done": "Klar",
+    "save": "Spara",
+    "saved": "Ändringarna har sparats"
+  },
+  "account": {
+    "displayName": "Visningsnamn",
+    "email": "E-post",
+    "password": "Lösenord",
+    "passwordHint": "Minst 10 tecken.",
+    "menu": "Konto"
+  },
+  "setup": {
+    "title": "Konfigurera {name}",
+    "description": "Skapa administratörskontot. Du kan bjuda in andra efteråt.",
+    "submit": "Skapa konto",
+    "ssoDescription": "Logga in med enkel inloggning. Det första kontot blir administratör."
+  },
+  "login": {
+    "title": "Logga in",
+    "submit": "Logga in",
+    "invalid": "E-postadressen eller lösenordet är fel.",
+    "forgot": "Glömt lösenordet? Be administratören om en återställningslänk.",
+    "noAccount": "Inget konto än?",
+    "codeTitle": "Tvåstegsverifiering",
+    "codeHint": "Ange den 6-siffriga koden från din autentiseringsapp eller en av dina återställningskoder.",
+    "code": "Kod",
+    "verify": "Verifiera",
+    "invalidCode": "Koden är fel."
+  },
+  "register": {
+    "title": "Skapa ett konto",
+    "submit": "Skapa konto",
+    "haveAccount": "Har du redan ett konto?"
+  },
+  "invite": {
+    "title": "Du har blivit inbjuden",
+    "description": "Skapa ditt konto för att komma igång.",
+    "submit": "Skapa konto"
+  },
+  "reset": {
+    "title": "Välj ett nytt lösenord",
+    "description": "För {email}. Du loggas ut på dina andra enheter.",
+    "newPassword": "Nytt lösenord",
+    "submit": "Spara lösenord"
+  },
+  "admin": {
+    "title": "Administration",
+    "invite": {
+      "title": "Bjud in personer",
+      "description": "Appen skickar ingen e-post. Skapa en länk och skicka den vidare. Den fungerar en gång och upphör efter 7 dagar.",
+      "email": "E-postadress (valfritt)",
+      "create": "Skapa inbjudningslänk",
+      "copy": "Kopiera länk",
+      "once": "Fungerar en gång, till {date}.",
+      "anyone": "Alla med länken",
+      "expires": "till {date}",
+      "revoke": "Återkalla inbjudan"
+    },
+    "users": {
+      "title": "Användare",
+      "admin": "Admin",
+      "inactive": "Inaktiverad",
+      "actions": "Åtgärder för {name}",
+      "resetLink": "Skapa länk för lösenordsåterställning",
+      "resetLinkFor": "Länk för lösenordsåterställning för {name}. Skicka den vidare. Den fungerar en gång.",
+      "resetOnce": "Giltig till {date}.",
+      "resetTotp": "Stäng av tvåstegsverifiering",
+      "resetTotpTitle": "Stänga av tvåstegsverifiering för {name}?",
+      "resetTotpMessage": "Använd detta om användaren har tappat bort både telefonen och återställningskoderna. Användaren kan aktivera det igen.",
+      "makeAdmin": "Gör till admin",
+      "revokeAdmin": "Ta bort adminbehörighet",
+      "deactivate": "Inaktivera",
+      "reactivate": "Återaktivera",
+      "delete": "Radera konto",
+      "deleteTitle": "Radera {name}?",
+      "deleteMessage": "Användarens konto, anteckningar och bilder raderas permanent."
+    },
+    "registration": {
+      "title": "Registrering",
+      "label": "Tillåt alla att skapa ett konto",
+      "hint": "När detta är av kan man bara gå med via en inbjudningslänk."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Be den som loggar in eller skapar ett konto att bevisa att hen inte är en bot. Enkel inloggning påverkas inte.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Av",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (körs på den här servern)"
+      },
+      "hints": {
+        "none": "Vem som helst kan försöka logga in eller registrera sig utan kontroll.",
+        "recaptcha": "Använd en nyckel för v2-kryssrutan ”Jag är inte en robot”. Google ser adressen och webbläsaren för alla som öppnar formuläret.",
+        "turnstile": "Cloudflare ser adressen och webbläsaren för alla som öppnar formuläret.",
+        "hcaptcha": "hCaptcha ser adressen och webbläsaren för alla som öppnar formuläret.",
+        "altcha": "En kort beräkning i webbläsaren som kontrolleras av den här servern. Kräver inga nycklar och delar inget med tredje part."
+      },
+      "placement": "Fråga vid",
+      "placements": {
+        "login": "Inloggning",
+        "registration": "Registrering",
+        "both": "Båda"
+      },
+      "siteKey": "Webbplatsnyckel",
+      "secretKey": "Hemlig nyckel",
+      "secretKeyKept": "En hemlig nyckel är sparad. Lämna fältet tomt för att behålla den.",
+      "test": "Lös captchan för att bekräfta att nycklarna fungerar"
+    },
+    "limits": {
+      "title": "Gränser",
+      "range": "Ange ett heltal från {min} till {max}.",
+      "trash_retention_days": {
+        "label": "Radera anteckningar i papperskorgen efter (dagar)",
+        "hint": "Räknas från när en anteckning flyttas till papperskorgen. 0 behåller anteckningarna tills papperskorgen töms manuellt."
+      },
+      "max_image_mb": {
+        "label": "Största bildstorlek (MB)",
+        "hint": "Bilder skalas ned på enheten före uppladdning. Gränsen gäller resultatet."
+      },
+      "session_days": {
+        "label": "Logga ut efter inaktivitet (dagar)",
+        "hint": "Hur länge man förblir inloggad utan att öppna appen. Varje besök nollställer tiden."
+      },
+      "shortenTitle": "Radera äldre anteckningar i papperskorgen?",
+      "shortenConfirm": "Spara och radera",
+      "shortenMessage": "Anteckningar som har legat i papperskorgen längre än {days} dag raderas permanent inom en timme. | Anteckningar som har legat i papperskorgen längre än {days} dagar raderas permanent inom en timme."
+    },
+    "status": {
+      "title": "Instans",
+      "version": "Version",
+      "users": "Konton",
+      "oidc": "Enkel inloggning",
+      "passwordLogin": "Inloggning med lösenord",
+      "yes": "På",
+      "no": "Av"
+    },
+    "storage": {
+      "title": "Lagring",
+      "edit": "Lagringsgräns…",
+      "for": "Lagringsgräns för {name}",
+      "default": "Instansens standard",
+      "unlimited": "Obegränsat",
+      "custom": "Anpassad",
+      "mb": "Gräns i MB",
+      "defaultLabel": "Standardgräns per användare (MB)",
+      "defaultHint": "Lämna tomt för obegränsat. Administratörer begränsas aldrig."
+    }
+  },
+  "errors": {
+    "unknown": "Något gick fel. Försök igen.",
+    "network": "Det gick inte att nå servern. Kontrollera anslutningen.",
+    "unauthorized": "Din session har upphört. Logga in igen.",
+    "password_too_short": "Använd minst 10 tecken.",
+    "invalid_email": "Ange en giltig e-postadress.",
+    "display_name_required": "Ange ett visningsnamn.",
+    "email_taken": "Det finns redan ett konto med den här e-postadressen.",
+    "setup_done": "Instansen är redan konfigurerad.",
+    "registration_closed": "Registreringen är stängd. Be en administratör om en inbjudan.",
+    "invalid_link": "Länken är ogiltig, har gått ut eller har redan använts.",
+    "account_disabled": "Kontot har inaktiverats.",
+    "too_many_requests": "För många försök. Försök igen om {seconds} s.",
+    "wrong_password": "Det nuvarande lösenordet är fel.",
+    "wrong_email": "E-postadressen matchar inte det här kontot.",
+    "cross_origin": "Begäran nekades: appen är öppen på en annan adress än den den är konfigurerad för. Öppna den på den konfigurerade adressen.",
+    "not_admin": "Bara administratörer kan göra detta.",
+    "self_change": "Du kan inte göra detta med ditt eget konto.",
+    "last_admin": "Instansen måste ha minst en aktiv administratör.",
+    "login_expired": "Inloggningen tog för lång tid. Börja om.",
+    "invalid_code": "Koden är fel.",
+    "token_not_allowed": "API-tokens kan inte användas för detta.",
+    "password_login_disabled": "Logga in med enkel inloggning.",
+    "oidc_failed": "Enkel inloggning misslyckades. Försök igen.",
+    "oidc_no_account": "Det finns inget konto för dig än. Be en administratör att skapa ett.",
+    "oidc_taken": "Det kontot för enkel inloggning är redan kopplat till ett annat konto.",
+    "last_login_method": "Det här är ditt enda sätt att logga in.",
+    "setup_required": "Konfigurera instansen först.",
+    "totp_enabled": "Tvåstegsverifiering är redan på.",
+    "no_password": "Konton som använder enkel inloggning får tvåstegsverifiering därifrån.",
+    "insufficient_scope": "Den här token kan bara läsa.",
+    "storage_full": "Ditt lagringsutrymme är fullt. Radera anteckningar eller bilder för att frigöra utrymme.",
+    "captcha_failed": "Slutför captcha-kontrollen.",
+    "captcha_unavailable": "Det gick inte att nå captcha-tjänsten. Försök igen.",
+    "captcha_secret_invalid": "Captcha-leverantören godtar inte den här hemliga nyckeln.",
+    "captcha_site_key_required": "Ange webbplatsnyckeln.",
+    "captcha_secret_key_required": "Ange den hemliga nyckeln."
+  },
+  "sync": {
+    "idle": "Startar",
+    "syncing": "Synkroniserar",
+    "synced": "Synkroniserat",
+    "offline": "Offline",
+    "error": "Synkroniseringsfel",
+    "unauthorized": "Utloggad",
+    "unsent": "{count} ändring har inte skickats | {count} ändringar har inte skickats",
+    "signInAgain": "Din session har upphört. Anteckningarna finns kvar på den här enheten. Logga in igen för att synkronisera dem.",
+    "rejected": "Servern avvisade {count} ändring. | Servern avvisade {count} ändringar.",
+    "unsentLabel": "Ändringar som inte skickats",
+    "rejectedLabel": "Avvisade av servern",
+    "lastSynced": "Senast synkroniserat",
+    "never": "Aldrig",
+    "now": "Synkronisera nu",
+    "pullFailed": {
+      "offline": "Du är offline. Anteckningarna synkroniseras när du är online igen.",
+      "error": "Synkroniseringen misslyckades. Ett nytt försök görs automatiskt.",
+      "unauthorized": "Din session har upphört. Logga in igen för att synkronisera anteckningarna."
+    },
+    "about": {
+      "idle": "Ansluter till servern.",
+      "syncing": "Skickar och tar emot ändringar.",
+      "synced": "Allt på den här enheten finns på servern.",
+      "offline": "Ändringar sparas på den här enheten och synkroniseras när du är online igen.",
+      "error": "Den senaste synkroniseringen misslyckades. Ett nytt försök görs automatiskt.",
+      "unauthorized": "Anteckningarna finns kvar på den här enheten. Logga in igen för att synkronisera dem."
+    }
+  },
+  "session": {
+    "unsentTitle": "Förkasta ändringar som inte skickats?",
+    "unsentMessage": "Den här enheten har {count} ändring som inte har nått servern. Den går förlorad. | Den här enheten har {count} ändringar som inte har nått servern. De går förlorade.",
+    "discard": "Förkasta och fortsätt"
+  },
+  "note": {
+    "title": "Rubrik",
+    "body": "Skriv en anteckning…",
+    "untitled": "Namnlös anteckning",
+    "emptyCard": "Tom anteckning",
+    "editor": "Redigera anteckning",
+    "color": "Bakgrundsfärg",
+    "pin": "Fäst anteckning",
+    "unpin": "Lossa anteckning",
+    "archive": "Arkivera",
+    "unarchive": "Avarkivera",
+    "more": "Mer",
+    "delete": "Ta bort anteckning",
+    "copy": "Gör en kopia",
+    "restore": "Återställ",
+    "deleteForever": "Radera permanent",
+    "deleteForeverTitle": "Radera anteckningen permanent?",
+    "deleteForeverMessage": "Den tas bort från alla dina enheter. Det går inte att ångra.",
+    "archived": "Anteckningen har arkiverats",
+    "unarchived": "Anteckningen har avarkiverats",
+    "trashed": "Anteckningen har flyttats till papperskorgen",
+    "discarded": "Tom anteckning togs bort",
+    "restored": "Anteckningen har återställts",
+    "copied": "Kopian har skapats",
+    "edited": "Redigerad {time}",
+    "conflictCopy": "Konfliktkopia",
+    "openOriginal": "Öppna originalet",
+    "dismissConflict": "Ignorera",
+    "showCheckboxes": "Visa kryssrutor",
+    "hideCheckboxes": "Dölj kryssrutor"
+  },
+  "checklist": {
+    "item": "Listobjekt",
+    "add": "Listobjekt",
+    "remove": "Ta bort objekt",
+    "checked": "{count} markerat objekt | {count} markerade objekt"
+  },
+  "colors": {
+    "default": "Standard",
+    "coral": "Korall",
+    "peach": "Persika",
+    "sand": "Sand",
+    "mint": "Mint",
+    "sage": "Salvia",
+    "fog": "Dimma",
+    "storm": "Storm",
+    "dusk": "Skymning",
+    "blossom": "Blomning",
+    "clay": "Lera",
+    "chalk": "Krita"
+  },
+  "format": {
+    "title": "Formatering",
+    "h1": "Rubrik 1",
+    "h2": "Rubrik 2",
+    "normal": "Normal text",
+    "bold": "Fet",
+    "italic": "Kursiv",
+    "underline": "Understruken",
+    "clear": "Rensa formatering"
+  },
+  "composer": {
+    "placeholder": "Skriv en anteckning…",
+    "new": "Ny anteckning",
+    "newList": "Ny lista"
+  },
+  "notes": {
+    "pinned": "Fästa",
+    "others": "Övriga",
+    "active": "Anteckningar",
+    "archived": "Arkiv"
+  },
+  "empty": {
+    "notes": "Anteckningar du lägger till visas här",
+    "archive": "Dina arkiverade anteckningar visas här",
+    "trash": "Inga anteckningar i papperskorgen",
+    "label": "Inga anteckningar med den här etiketten än",
+    "search": "Inga matchande anteckningar",
+    "searchPrompt": "Sök i dina anteckningar"
+  },
+  "trash": {
+    "notice": "Anteckningar i papperskorgen raderas efter {days} dag. | Anteckningar i papperskorgen raderas efter {days} dagar.",
+    "empty": "Töm papperskorgen",
+    "emptyTitle": "Tömma papperskorgen?",
+    "emptyMessage": "Alla anteckningar i papperskorgen raderas permanent på alla dina enheter."
+  },
+  "nav": {
+    "label": "Huvudnavigering",
+    "notes": "Anteckningar",
+    "archive": "Arkiv",
+    "trash": "Papperskorg"
+  },
+  "topbar": {
+    "menu": "Huvudmeny",
+    "settings": "Visningsalternativ",
+    "gridView": "Rutnätsvy",
+    "listView": "Listvy"
+  },
+  "labels": {
+    "edit": "Redigera etiketter",
+    "new": "Skapa ny etikett",
+    "add": "Lägg till etikett",
+    "pickerTitle": "Etikettera anteckning",
+    "filter": "Ange etikettnamn",
+    "create": "Skapa ”{name}”",
+    "exists": "Det finns redan en etikett med det här namnet.",
+    "deleted": "Etiketten har raderats",
+    "delete": "Radera etiketten {name}",
+    "rename": "Byt namn på etiketten {name}",
+    "remove": "Ta bort etiketten {name}",
+    "removed": "Etiketten har tagits bort från anteckningen"
+  },
+  "pwa": {
+    "updateReady": "Uppdatering tillgänglig",
+    "reload": "Läs in igen",
+    "installHint": "Lägg till appen på hemskärmen: öppna Dela-menyn i Safari (på nyare iPhone finns den under ⋯) och välj ”Lägg till på hemskärmen” (under ”Visa fler” om den inte syns). Annars kan Safari ta bort dina anteckningar från enheten efter en vecka utan användning.",
+    "installFirst": "Lägg först till appen på hemskärmen, så behöver du bara logga in en gång: öppna Dela-menyn i Safari (på nyare iPhone finns den under ⋯) och välj ”Lägg till på hemskärmen” (under ”Visa fler” om den inte syns).",
+    "dismiss": "Uppfattat"
+  },
+  "selection": {
+    "select": "Markera anteckning",
+    "count": "Markerade: {count}",
+    "clear": "Rensa markering",
+    "labels": "Ändra etiketter",
+    "archived": "{count} anteckning har arkiverats | {count} anteckningar har arkiverats",
+    "unarchived": "{count} anteckning har avarkiverats | {count} anteckningar har avarkiverats",
+    "trashed": "{count} anteckning har flyttats till papperskorgen | {count} anteckningar har flyttats till papperskorgen",
+    "restored": "{count} anteckning har återställts | {count} anteckningar har återställts",
+    "deleteForeverTitle": "Radera anteckningen permanent? | Radera {count} anteckningar permanent?"
+  },
+  "settings": {
+    "downloadOnDemand": "Ladda ned bilder vid behov",
+    "title": "Inställningar",
+    "profile": {
+      "title": "Profil",
+      "language": "Språk",
+      "languageSystem": "Samma som enheten",
+      "view": "Layout för anteckningar",
+      "grid": "Rutnät",
+      "list": "Lista",
+      "timeFormat": "Tidsformat",
+      "hours24": "24-timmars",
+      "hours12": "12-timmars"
+    },
+    "storage": {
+      "title": "Lagring",
+      "intro": "Texten i dina anteckningar och dina bilder, inklusive anteckningar i papperskorgen."
+    },
+    "device": {
+      "title": "Den här enheten",
+      "intro": "De här inställningarna gäller bara på den här enheten.",
+      "textSize": "Textstorlek",
+      "textSizeHint": "På iPhone och iPad följer texten också systemets textstorlek.",
+      "onDemandHint": "Bilderna stannar på servern tills du trycker på dem. Sparar data och utrymme på enheten.",
+      "usage": "{size} på den här enheten: själva appen och de anteckningar och bilder som har laddats ned hit",
+      "textSizes": {
+        "s": "Liten",
+        "m": "Standard",
+        "l": "Stor",
+        "xl": "Extra stor"
+      }
+    },
+    "password": {
+      "title": "Lösenord",
+      "current": "Nuvarande lösenord",
+      "new": "Nytt lösenord",
+      "submit": "Byt lösenord",
+      "changed": "Lösenordet har bytts. Dina andra sessioner har loggats ut."
+    },
+    "totp": {
+      "title": "Tvåstegsverifiering",
+      "intro": "Ber om en kod från en autentiseringsapp efter lösenordet.",
+      "setUp": "Konfigurera",
+      "scan": "Skanna koden med din autentiseringsapp.",
+      "qr": "QR-kod för autentiseringsappen",
+      "manual": "Eller ange nyckeln manuellt:",
+      "enterCode": "Ange den 6-siffriga koden som visas",
+      "confirm": "Aktivera",
+      "saveCodes": "Spara återställningskoderna på ett säkert ställe. Varje kod loggar in dig en gång om du tappar bort telefonen. De visas bara nu.",
+      "on": "På",
+      "codesLeft": "{count} återställningskod kvar | {count} återställningskoder kvar",
+      "codeOrRecovery": "Kod från appen eller en återställningskod",
+      "renew": "Nya återställningskoder",
+      "turnOff": "Stäng av"
+    },
+    "sso": {
+      "title": "Enkel inloggning ({provider})",
+      "isLinked": "Ditt konto är kopplat till {provider}. Du kan logga in med det.",
+      "notLinked": "Koppla ditt {provider}-konto för att logga in med det.",
+      "unlink": "Koppla från",
+      "onlyWay": "Det här är ditt enda sätt att logga in, så det kan inte kopplas från.",
+      "linked": "Kopplat. Nu kan du logga in med enkel inloggning."
+    },
+    "deleteAccount": {
+      "title": "Radera konto",
+      "intro": "Raderar ditt konto med alla anteckningar, etiketter och bilder, både på servern och på den här enheten. Det går inte att ångra.",
+      "email": "Din e-postadress",
+      "submit": "Radera konto",
+      "confirmTitle": "Radera ditt konto?",
+      "confirmMessage": "Alla dina anteckningar, etiketter och bilder raderas permanent.",
+      "lastAdmin": "Du är den enda administratören. Gör någon annan till administratör först."
+    },
+    "sessions": {
+      "title": "Sessioner",
+      "current": "Den här enheten",
+      "lastUsed": "Senast använd {time}",
+      "signOut": "Logga ut",
+      "signOutOthers": "Logga ut på alla andra enheter",
+      "unknown": "Okänd enhet"
+    },
+    "tokens": {
+      "title": "API-tokens",
+      "intro": "Med tokens kan skript läsa eller ändra dina anteckningar via REST-API:t. De kommer inte åt ditt konto, säkerhetsinställningarna eller administrationen.",
+      "docs": "Läs API-dokumentationen.",
+      "name": "Namn",
+      "scope": "Åtkomst",
+      "read": "Läsa",
+      "write": "Läsa och skriva",
+      "expiry": "Upphör",
+      "days": "Om {count} dag | Om {count} dagar",
+      "never": "Aldrig",
+      "create": "Skapa token",
+      "once": "Kopiera token nu. Den visas inte igen.",
+      "expires": "upphör {date}",
+      "noExpiry": "upphör aldrig",
+      "used": "använd {date}",
+      "unused": "aldrig använd",
+      "revoke": "Återkalla",
+      "revokeTitle": "Återkalla ”{name}”?",
+      "revokeMessage": "Skript som använder den här token slutar fungera direkt."
+    },
+    "security": {
+      "title": "Säkerhet"
+    }
+  },
+  "images": {
+    "add": "Lägg till bild",
+    "newNote": "Ny anteckning med bild",
+    "remove": "Ta bort bild",
+    "download": "Ladda ned bild",
+    "viewer": "Bild",
+    "previous": "Föregående bild",
+    "next": "Nästa bild",
+    "unsupported": "Bara bilder i formaten JPEG, PNG, WebP och GIF kan läggas till.",
+    "unreadable": "Bilden kunde inte läsas.",
+    "too_large": "Bilder får vara högst {mb} MB."
+  },
+  "search": {
+    "placeholder": "Sök",
+    "close": "Stäng sökningen"
+  },
+  "oidc": {
+    "signIn": "Logga in med {provider}",
+    "link": "Koppla {provider}"
+  },
+  "storage": {
+    "title": "Lagring",
+    "used": "{used} av {limit} används",
+    "usedUnlimited": "{used} används",
+    "full": "Ditt lagringsutrymme är fullt. Radera anteckningar eller bilder för att frigöra utrymme.",
+    "fullNotice": "Ditt lagringsutrymme är fullt: du kan redigera och radera anteckningar, men inte skapa nya eller lägga till bilder förrän du har frigjort utrymme.",
+    "details": "Detaljer"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Det gick inte att läsa in captchan.",
+    "retry": "Försök igen"
+  }
+}

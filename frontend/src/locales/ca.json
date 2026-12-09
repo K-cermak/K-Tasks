@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Notes que funcionen sense connexió i se sincronitzen entre els teus dispositius.",
+    "version": "Versió {version}",
+    "loading": "S’està connectant al servidor…",
+    "error": "No s’ha pogut connectar amb el servidor.",
+    "showcase": "Mostrari de disseny",
+    "signedInAs": "Has iniciat la sessió com a {name} ({email}).",
+    "signOut": "Tanca la sessió"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistema",
+    "light": "Clar",
+    "dark": "Fosc"
+  },
+  "showcase": {
+    "title": "Mostrari de disseny",
+    "intro": "Controls i tokens de disseny bàsics. Aquesta pàgina serveix per revisar el disseny i se suprimirà.",
+    "typography": "Tipografia",
+    "headingSample": "Compra per al cap de setmana",
+    "bodySample": "El text del cos és Geist de 14 px. Les etiquetes són de 13 px en el color atenuat, i les metadades de 12 px en monoespai.",
+    "metaSample": "Modificada: 14:32",
+    "buttons": "Botons",
+    "primary": "Desa els canvis",
+    "secondary": "Cancel·la",
+    "ghost": "Més opcions",
+    "danger": "Suprimeix definitivament",
+    "disabled": "Desactivat",
+    "loading": "S’està enviant",
+    "iconButton": "Arxiva",
+    "pin": "Fixa",
+    "colour": "Color",
+    "inputs": "Camps d’entrada",
+    "email": "Correu electrònic",
+    "emailPlaceholder": "tu{'@'}exemple.com",
+    "password": "Contrasenya",
+    "passwordError": "Fes servir almenys 10 caràcters.",
+    "displayName": "Nom visible",
+    "disabledInput": "No editable",
+    "message": "Missatge",
+    "messagePlaceholder": "Escriu alguna cosa…",
+    "checkboxes": "Caselles de selecció",
+    "checkboxMilk": "Llet",
+    "checkboxBread": "Pa",
+    "checkboxDisabled": "Desactivada",
+    "notices": "Avisos",
+    "noticeNeutral": "Les notes de la paperera se suprimeixen al cap de 7 dies.",
+    "noticeInfo": "Hi ha una actualització disponible.",
+    "noticeWarning": "Encara no s’han enviat 3 canvis.",
+    "noticeError": "La contrasenya no és correcta.",
+    "noticeSuccess": "S’ha canviat la contrasenya.",
+    "tokens": "Tokens",
+    "palette": "Colors de les notes",
+    "noteTitle": "Títol de la nota",
+    "noteBody": "Text color tinta sobre el color de la nota."
+  },
+  "notFound": "Aquesta pàgina no existeix.",
+  "common": {
+    "back": "Enrere",
+    "cancel": "Cancel·la",
+    "close": "Tanca",
+    "undo": "Desfés",
+    "done": "Fet",
+    "save": "Desa",
+    "saved": "S’han desat els canvis"
+  },
+  "account": {
+    "displayName": "Nom visible",
+    "email": "Correu electrònic",
+    "password": "Contrasenya",
+    "passwordHint": "Almenys 10 caràcters.",
+    "menu": "Compte"
+  },
+  "setup": {
+    "title": "Configura {name}",
+    "description": "Crea el compte d’administrador. Després podràs convidar altres persones.",
+    "submit": "Crea el compte",
+    "ssoDescription": "Inicia la sessió amb l’inici de sessió únic. El primer compte serà l’administrador."
+  },
+  "login": {
+    "title": "Inicia la sessió",
+    "submit": "Inicia la sessió",
+    "invalid": "L’adreça electrònica o la contrasenya no són correctes.",
+    "forgot": "Has oblidat la contrasenya? Demana a l’administrador un enllaç per restablir-la.",
+    "noAccount": "Encara no tens compte?",
+    "codeTitle": "Verificació en dos passos",
+    "codeHint": "Introdueix el codi de 6 xifres de l’aplicació d’autenticació o un dels teus codis de recuperació.",
+    "code": "Codi",
+    "verify": "Verifica",
+    "invalidCode": "El codi no és correcte."
+  },
+  "register": {
+    "title": "Crea un compte",
+    "submit": "Crea el compte",
+    "haveAccount": "Ja tens un compte?"
+  },
+  "invite": {
+    "title": "Has rebut una invitació",
+    "description": "Crea el teu compte per començar.",
+    "submit": "Crea el compte"
+  },
+  "reset": {
+    "title": "Defineix una contrasenya nova",
+    "description": "Per a {email}. Es tancarà la sessió als altres dispositius.",
+    "newPassword": "Contrasenya nova",
+    "submit": "Defineix la contrasenya"
+  },
+  "admin": {
+    "title": "Administració",
+    "invite": {
+      "title": "Convida persones",
+      "description": "L’aplicació no envia cap correu. Crea un enllaç i passa’l; funciona una sola vegada i caduca al cap de 7 dies.",
+      "email": "Adreça electrònica (opcional)",
+      "create": "Crea un enllaç d’invitació",
+      "copy": "Copia l’enllaç",
+      "once": "Funciona una sola vegada, fins al {date}.",
+      "anyone": "Qualsevol persona amb l’enllaç",
+      "expires": "fins al {date}",
+      "revoke": "Revoca la invitació"
+    },
+    "users": {
+      "title": "Usuaris",
+      "admin": "Admin",
+      "inactive": "Desactivat",
+      "actions": "Accions per a {name}",
+      "resetLink": "Crea un enllaç per restablir la contrasenya",
+      "resetLinkFor": "Enllaç per restablir la contrasenya de {name}. Passa’l; funciona una sola vegada.",
+      "resetOnce": "Vàlid fins al {date}.",
+      "resetTotp": "Desactiva la verificació en dos passos",
+      "resetTotpTitle": "Vols desactivar la verificació en dos passos per a {name}?",
+      "resetTotpMessage": "Fes-ho servir si ha perdut el telèfon i els codis de recuperació. La podrà tornar a configurar.",
+      "makeAdmin": "Fes administrador",
+      "revokeAdmin": "Retira els drets d’administrador",
+      "deactivate": "Desactiva",
+      "reactivate": "Reactiva",
+      "delete": "Suprimeix el compte",
+      "deleteTitle": "Vols suprimir {name}?",
+      "deleteMessage": "El seu compte, les seves notes i les seves imatges se suprimiran definitivament."
+    },
+    "registration": {
+      "title": "Registre",
+      "label": "Permet que qualsevol persona creï un compte",
+      "hint": "Si està desactivat, només es pot crear un compte amb un enllaç d’invitació."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Demana a qui inicia la sessió o crea un compte que demostri que no és un bot. L’inici de sessió únic no es veu afectat.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Desactivat",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (s’executa en aquest servidor)"
+      },
+      "hints": {
+        "none": "Qualsevol persona pot intentar iniciar la sessió o registrar-se sense cap comprovació.",
+        "recaptcha": "Fes servir una clau de casella de selecció v2 «No soc un robot». Google veu l’adreça i el navegador de tothom que obre el formulari.",
+        "turnstile": "Cloudflare veu l’adreça i el navegador de tothom que obre el formulari.",
+        "hcaptcha": "hCaptcha veu l’adreça i el navegador de tothom que obre el formulari.",
+        "altcha": "Un càlcul breu al navegador, comprovat per aquest servidor. No necessita claus i no comunica res a tercers."
+      },
+      "placement": "Quan demanar-ho",
+      "placements": {
+        "login": "Inici de sessió",
+        "registration": "Registre",
+        "both": "Tots dos"
+      },
+      "siteKey": "Clau del lloc",
+      "secretKey": "Clau secreta",
+      "secretKeyKept": "Hi ha una clau secreta desada. Deixa-ho en blanc per mantenir-la.",
+      "test": "Resol el captcha per confirmar que les claus funcionen"
+    },
+    "limits": {
+      "title": "Límits",
+      "range": "Introdueix un nombre enter de {min} a {max}.",
+      "trash_retention_days": {
+        "label": "Suprimeix les notes de la paperera al cap de (dies)",
+        "hint": "Es compta des que una nota es mou a la paperera. Amb 0, les notes es conserven fins que es buida la paperera manualment."
+      },
+      "max_image_mb": {
+        "label": "Mida màxima de les imatges (MB)",
+        "hint": "Les imatges es redimensionen al dispositiu abans de pujar-les; el límit s’aplica al resultat."
+      },
+      "session_days": {
+        "label": "Tanca la sessió després d’un període d’inactivitat (dies)",
+        "hint": "Quant de temps es manté la sessió iniciada sense obrir l’aplicació. Cada visita torna a començar el recompte."
+      },
+      "shortenTitle": "Vols suprimir les notes més antigues de la paperera?",
+      "shortenConfirm": "Desa i suprimeix",
+      "shortenMessage": "Les notes que fa més de {days} dia que són a la paperera se suprimiran definitivament en menys d’una hora. | Les notes que fa més de {days} dies que són a la paperera se suprimiran definitivament en menys d’una hora."
+    },
+    "status": {
+      "title": "Instància",
+      "version": "Versió",
+      "users": "Comptes",
+      "oidc": "Inici de sessió únic",
+      "passwordLogin": "Inici de sessió amb contrasenya",
+      "yes": "Sí",
+      "no": "No"
+    },
+    "storage": {
+      "title": "Emmagatzematge",
+      "edit": "Límit d’emmagatzematge…",
+      "for": "Límit d’emmagatzematge per a {name}",
+      "default": "Valor per defecte de la instància",
+      "unlimited": "Il·limitat",
+      "custom": "Personalitzat",
+      "mb": "Límit en MB",
+      "defaultLabel": "Límit per defecte per usuari (MB)",
+      "defaultHint": "Deixa-ho en blanc per no posar cap límit. Els administradors no tenen mai límit."
+    }
+  },
+  "errors": {
+    "unknown": "Alguna cosa no ha funcionat. Torna-ho a provar.",
+    "network": "No s’ha pogut connectar amb el servidor. Comprova la connexió.",
+    "unauthorized": "La sessió ha caducat. Torna a iniciar la sessió.",
+    "password_too_short": "Fes servir almenys 10 caràcters.",
+    "invalid_email": "Introdueix una adreça electrònica vàlida.",
+    "display_name_required": "Introdueix un nom visible.",
+    "email_taken": "Ja existeix un compte amb aquesta adreça electrònica.",
+    "setup_done": "Aquesta instància ja està configurada.",
+    "registration_closed": "El registre està tancat. Demana una invitació a un administrador.",
+    "invalid_link": "Aquest enllaç no és vàlid, ha caducat o ja s’ha fet servir.",
+    "account_disabled": "Aquest compte s’ha desactivat.",
+    "too_many_requests": "Massa intents. Torna-ho a provar d’aquí a {seconds} s.",
+    "wrong_password": "La contrasenya actual no és correcta.",
+    "wrong_email": "L’adreça electrònica no coincideix amb aquest compte.",
+    "cross_origin": "S’ha rebutjat la sol·licitud: l’aplicació està oberta en una adreça diferent de la que té configurada. Obre-la a la seva adreça configurada.",
+    "not_admin": "Només els administradors poden fer això.",
+    "self_change": "No pots fer això al teu propi compte.",
+    "last_admin": "La instància ha de mantenir com a mínim un administrador actiu.",
+    "login_expired": "L’inici de sessió ha trigat massa. Torna a començar.",
+    "invalid_code": "El codi no és correcte.",
+    "token_not_allowed": "Els testimonis d’API no es poden fer servir per a això.",
+    "password_login_disabled": "Inicia la sessió amb l’inici de sessió únic.",
+    "oidc_failed": "L’inici de sessió únic no ha funcionat. Torna-ho a provar.",
+    "oidc_no_account": "Encara no tens cap compte. Demana a un administrador que te’n creï un.",
+    "oidc_taken": "Aquest compte d’inici de sessió únic ja està vinculat a un altre compte.",
+    "last_login_method": "És l’única manera que tens d’iniciar la sessió.",
+    "setup_required": "Primer configura la instància.",
+    "totp_enabled": "La verificació en dos passos ja està activada.",
+    "no_password": "Als comptes que fan servir l’inici de sessió únic, la verificació en dos passos la gestiona el mateix inici de sessió únic.",
+    "insufficient_scope": "Aquest testimoni només permet la lectura.",
+    "storage_full": "L’emmagatzematge és ple. Suprimeix notes o imatges per alliberar espai.",
+    "captcha_failed": "Completa la comprovació del captcha.",
+    "captcha_unavailable": "No s’ha pogut connectar amb el servei de captcha. Torna-ho a provar.",
+    "captcha_secret_invalid": "El proveïdor del captcha no accepta aquesta clau secreta.",
+    "captcha_site_key_required": "Introdueix la clau del lloc.",
+    "captcha_secret_key_required": "Introdueix la clau secreta."
+  },
+  "sync": {
+    "idle": "S’està iniciant",
+    "syncing": "S’està sincronitzant",
+    "synced": "Sincronitzat",
+    "offline": "Sense connexió",
+    "error": "Error de sincronització",
+    "unauthorized": "Sessió tancada",
+    "unsent": "{count} canvi no enviat | {count} canvis no enviats",
+    "signInAgain": "La sessió ha caducat. Les notes es queden en aquest dispositiu; torna a iniciar la sessió per sincronitzar-les.",
+    "rejected": "El servidor ha rebutjat {count} canvi. | El servidor ha rebutjat {count} canvis.",
+    "unsentLabel": "Canvis no enviats",
+    "rejectedLabel": "Rebutjats pel servidor",
+    "lastSynced": "Darrera sincronització",
+    "never": "Mai",
+    "now": "Sincronitza ara",
+    "pullFailed": {
+      "offline": "No tens connexió. Les notes se sincronitzaran quan tornis a estar en línia.",
+      "error": "La sincronització ha fallat. Es tornarà a provar automàticament.",
+      "unauthorized": "La sessió ha caducat. Torna a iniciar la sessió per sincronitzar les notes."
+    },
+    "about": {
+      "idle": "S’està connectant al servidor.",
+      "syncing": "S’estan enviant i rebent canvis.",
+      "synced": "Tot el que hi ha en aquest dispositiu és al servidor.",
+      "offline": "Els canvis es desen en aquest dispositiu i se sincronitzaran quan tornis a estar en línia.",
+      "error": "La darrera sincronització ha fallat. Es tornarà a provar automàticament.",
+      "unauthorized": "Les notes es queden en aquest dispositiu. Torna a iniciar la sessió per sincronitzar-les."
+    }
+  },
+  "session": {
+    "unsentTitle": "Vols descartar els canvis no enviats?",
+    "unsentMessage": "Aquest dispositiu té {count} canvi que no ha arribat al servidor. Es perdrà. | Aquest dispositiu té {count} canvis que no han arribat al servidor. Es perdran.",
+    "discard": "Descarta i continua"
+  },
+  "note": {
+    "title": "Títol",
+    "body": "Escriu una nota…",
+    "untitled": "Nota sense títol",
+    "emptyCard": "Nota buida",
+    "editor": "Edita la nota",
+    "color": "Color de fons",
+    "pin": "Fixa la nota",
+    "unpin": "Deixa de fixar la nota",
+    "archive": "Arxiva",
+    "unarchive": "Desarxiva",
+    "more": "Més",
+    "delete": "Suprimeix la nota",
+    "copy": "Fes una còpia",
+    "restore": "Restaura",
+    "deleteForever": "Suprimeix definitivament",
+    "deleteForeverTitle": "Vols suprimir aquesta nota definitivament?",
+    "deleteForeverMessage": "Se suprimirà de tots els teus dispositius. Aquesta acció no es pot desfer.",
+    "archived": "S’ha arxivat la nota",
+    "unarchived": "S’ha desarxivat la nota",
+    "trashed": "S’ha mogut la nota a la paperera",
+    "discarded": "S’ha descartat la nota buida",
+    "restored": "S’ha restaurat la nota",
+    "copied": "S’ha creat una còpia",
+    "edited": "Modificada: {time}",
+    "conflictCopy": "Còpia en conflicte",
+    "openOriginal": "Obre l’original",
+    "dismissConflict": "Ignora",
+    "showCheckboxes": "Mostra les caselles de selecció",
+    "hideCheckboxes": "Amaga les caselles de selecció"
+  },
+  "checklist": {
+    "item": "Element de la llista",
+    "add": "Element de la llista",
+    "remove": "Suprimeix l’element",
+    "checked": "{count} element marcat | {count} elements marcats"
+  },
+  "colors": {
+    "default": "Per defecte",
+    "coral": "Corall",
+    "peach": "Préssec",
+    "sand": "Sorra",
+    "mint": "Menta",
+    "sage": "Sàlvia",
+    "fog": "Boira",
+    "storm": "Tempesta",
+    "dusk": "Capvespre",
+    "blossom": "Flor",
+    "clay": "Argila",
+    "chalk": "Guix"
+  },
+  "format": {
+    "title": "Format",
+    "h1": "Títol 1",
+    "h2": "Títol 2",
+    "normal": "Text normal",
+    "bold": "Negreta",
+    "italic": "Cursiva",
+    "underline": "Subratllat",
+    "clear": "Esborra el format"
+  },
+  "composer": {
+    "placeholder": "Escriu una nota…",
+    "new": "Nota nova",
+    "newList": "Llista nova"
+  },
+  "notes": {
+    "pinned": "Fixades",
+    "others": "Altres",
+    "active": "Notes",
+    "archived": "Arxiu"
+  },
+  "empty": {
+    "notes": "Les notes que afegeixis apareixeran aquí",
+    "archive": "Les notes arxivades apareixeran aquí",
+    "trash": "No hi ha cap nota a la paperera",
+    "label": "Encara no hi ha cap nota amb aquesta etiqueta",
+    "search": "No hi ha cap nota que coincideixi",
+    "searchPrompt": "Cerca a les teves notes"
+  },
+  "trash": {
+    "notice": "Les notes de la paperera se suprimeixen al cap de {days} dia. | Les notes de la paperera se suprimeixen al cap de {days} dies.",
+    "empty": "Buida la paperera",
+    "emptyTitle": "Vols buidar la paperera?",
+    "emptyMessage": "Totes les notes de la paperera se suprimiran definitivament de tots els teus dispositius."
+  },
+  "nav": {
+    "label": "Navegació principal",
+    "notes": "Notes",
+    "archive": "Arxiu",
+    "trash": "Paperera"
+  },
+  "topbar": {
+    "menu": "Menú principal",
+    "settings": "Opcions de visualització",
+    "gridView": "Visualització en quadrícula",
+    "listView": "Visualització en llista"
+  },
+  "labels": {
+    "edit": "Edita les etiquetes",
+    "new": "Crea una etiqueta nova",
+    "add": "Afegeix una etiqueta",
+    "pickerTitle": "Etiqueta la nota",
+    "filter": "Introdueix el nom de l’etiqueta",
+    "create": "Crea «{name}»",
+    "exists": "Ja existeix una etiqueta amb aquest nom.",
+    "deleted": "S’ha suprimit l’etiqueta",
+    "delete": "Suprimeix l’etiqueta {name}",
+    "rename": "Canvia el nom de l’etiqueta {name}",
+    "remove": "Treu l’etiqueta {name}",
+    "removed": "S’ha tret l’etiqueta de la nota"
+  },
+  "pwa": {
+    "updateReady": "Hi ha una actualització disponible",
+    "reload": "Torna a carregar",
+    "installHint": "Afegeix aquesta aplicació a la pantalla d’inici: obre el menú Comparteix del Safari (als iPhone més nous és a ⋯) i tria «Afegeix a la pantalla d’inici» (a «Mostra’n més» si no hi surt). Si no ho fas, és possible que Safari suprimeixi les notes d’aquest dispositiu després d’una setmana sense fer-la servir.",
+    "installFirst": "Afegeix primer l’aplicació a la pantalla d’inici, així només iniciaràs la sessió una vegada: obre el menú Comparteix del Safari (als iPhone més nous és a ⋯) i tria «Afegeix a la pantalla d’inici» (a «Mostra’n més» si no hi surt).",
+    "dismiss": "Entesos"
+  },
+  "selection": {
+    "select": "Selecciona la nota",
+    "count": "Seleccionades: {count}",
+    "clear": "Esborra la selecció",
+    "labels": "Canvia les etiquetes",
+    "archived": "{count} nota arxivada | {count} notes arxivades",
+    "unarchived": "{count} nota desarxivada | {count} notes desarxivades",
+    "trashed": "{count} nota moguda a la paperera | {count} notes mogudes a la paperera",
+    "restored": "{count} nota restaurada | {count} notes restaurades",
+    "deleteForeverTitle": "Vols suprimir aquesta nota definitivament? | Vols suprimir {count} notes definitivament?"
+  },
+  "settings": {
+    "downloadOnDemand": "Baixa les imatges a demanda",
+    "title": "Configuració",
+    "profile": {
+      "title": "Perfil",
+      "language": "Llengua",
+      "languageSystem": "La mateixa que el dispositiu",
+      "view": "Disposició de les notes",
+      "grid": "Quadrícula",
+      "list": "Llista",
+      "timeFormat": "Format de l’hora",
+      "hours24": "24 hores",
+      "hours12": "12 hores"
+    },
+    "storage": {
+      "title": "Emmagatzematge",
+      "intro": "El text de les teves notes i les teves imatges, incloses les notes de la paperera."
+    },
+    "device": {
+      "title": "Aquest dispositiu",
+      "intro": "Aquesta configuració només s’aplica a aquest dispositiu.",
+      "textSize": "Mida del text",
+      "textSizeHint": "A l’iPhone o l’iPad, el text també segueix la mida del text del sistema.",
+      "onDemandHint": "Les imatges es queden al servidor fins que les toques. Estalvia dades i espai al dispositiu.",
+      "usage": "{size} en aquest dispositiu: l’aplicació i les notes i imatges que s’hi han baixat",
+      "textSizes": {
+        "s": "Petita",
+        "m": "Per defecte",
+        "l": "Gran",
+        "xl": "Molt gran"
+      }
+    },
+    "password": {
+      "title": "Contrasenya",
+      "current": "Contrasenya actual",
+      "new": "Contrasenya nova",
+      "submit": "Canvia la contrasenya",
+      "changed": "S’ha canviat la contrasenya. S’han tancat les altres sessions."
+    },
+    "totp": {
+      "title": "Verificació en dos passos",
+      "intro": "Després de la contrasenya, demana un codi d’una aplicació d’autenticació.",
+      "setUp": "Configura",
+      "scan": "Escaneja aquest codi amb l’aplicació d’autenticació.",
+      "qr": "Codi QR per a l’aplicació d’autenticació",
+      "manual": "O introdueix aquesta clau manualment:",
+      "enterCode": "Introdueix el codi de 6 xifres que mostra",
+      "confirm": "Activa",
+      "saveCodes": "Desa aquests codis de recuperació en un lloc segur. Cadascun et permet iniciar la sessió una vegada si perds el telèfon. Només es mostren ara.",
+      "on": "Activada",
+      "codesLeft": "Queda {count} codi de recuperació | Queden {count} codis de recuperació",
+      "codeOrRecovery": "Codi de l’aplicació o codi de recuperació",
+      "renew": "Codis de recuperació nous",
+      "turnOff": "Desactiva"
+    },
+    "sso": {
+      "title": "Inici de sessió únic ({provider})",
+      "isLinked": "El teu compte està vinculat a {provider}. Pots iniciar la sessió amb aquest servei.",
+      "notLinked": "Vincula el teu compte de {provider} per iniciar la sessió amb aquest servei.",
+      "unlink": "Desvincula",
+      "onlyWay": "És l’única manera que tens d’iniciar la sessió, així que no es pot desvincular.",
+      "linked": "S’ha vinculat. Ara pots iniciar la sessió amb l’inici de sessió únic."
+    },
+    "deleteAccount": {
+      "title": "Suprimeix el compte",
+      "intro": "Suprimeix el teu compte amb totes les notes, etiquetes i imatges, al servidor i en aquest dispositiu. Aquesta acció no es pot desfer.",
+      "email": "La teva adreça electrònica",
+      "submit": "Suprimeix el compte",
+      "confirmTitle": "Vols suprimir el teu compte?",
+      "confirmMessage": "Totes les teves notes, etiquetes i imatges se suprimiran definitivament.",
+      "lastAdmin": "Ets l’únic administrador. Primer fes administrador algú altre."
+    },
+    "sessions": {
+      "title": "Sessions",
+      "current": "Aquest dispositiu",
+      "lastUsed": "Darrer ús: {time}",
+      "signOut": "Tanca la sessió",
+      "signOutOthers": "Tanca la sessió a tots els altres dispositius",
+      "unknown": "Dispositiu desconegut"
+    },
+    "tokens": {
+      "title": "Testimonis d’API",
+      "intro": "Els testimonis permeten que els scripts llegeixin o modifiquin les teves notes a través de l’API REST. No poden accedir al teu compte, a la configuració de seguretat ni a l’administració.",
+      "docs": "Llegeix la documentació de l’API.",
+      "name": "Nom",
+      "scope": "Accés",
+      "read": "Lectura",
+      "write": "Lectura i escriptura",
+      "expiry": "Caducitat",
+      "days": "D’aquí a {count} dia | D’aquí a {count} dies",
+      "never": "Mai",
+      "create": "Crea un testimoni",
+      "once": "Copia el testimoni ara. No es tornarà a mostrar.",
+      "expires": "caducitat: {date}",
+      "noExpiry": "no caduca",
+      "used": "darrer ús: {date}",
+      "unused": "no s’ha fet servir mai",
+      "revoke": "Revoca",
+      "revokeTitle": "Vols revocar «{name}»?",
+      "revokeMessage": "Els scripts que fan servir aquest testimoni deixaran de funcionar immediatament."
+    },
+    "security": {
+      "title": "Seguretat"
+    }
+  },
+  "images": {
+    "add": "Afegeix una imatge",
+    "newNote": "Nota nova amb imatge",
+    "remove": "Suprimeix la imatge",
+    "download": "Baixa la imatge",
+    "viewer": "Imatge",
+    "previous": "Imatge anterior",
+    "next": "Imatge següent",
+    "unsupported": "Només es poden afegir imatges JPEG, PNG, WebP i GIF.",
+    "unreadable": "No s’ha pogut llegir aquesta imatge.",
+    "too_large": "Les imatges poden tenir com a màxim {mb} MB."
+  },
+  "search": {
+    "placeholder": "Cerca",
+    "close": "Tanca la cerca"
+  },
+  "oidc": {
+    "signIn": "Inicia la sessió amb {provider}",
+    "link": "Vincula {provider}"
+  },
+  "storage": {
+    "title": "Emmagatzematge",
+    "used": "{used} de {limit} utilitzats",
+    "usedUnlimited": "{used} utilitzats",
+    "full": "L’emmagatzematge és ple. Suprimeix notes o imatges per alliberar espai.",
+    "fullNotice": "L’emmagatzematge és ple: pots editar i suprimir notes, però no en pots crear de noves ni afegir imatges fins que alliberis espai.",
+    "details": "Detalls"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "No s’ha pogut carregar el captcha.",
+    "retry": "Torna-ho a provar"
+  }
+}

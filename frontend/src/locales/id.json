@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Catatan yang bisa digunakan secara offline dan disinkronkan di semua perangkat Anda.",
+    "version": "Versi {version}",
+    "loading": "Menghubungkan ke server…",
+    "error": "Tidak dapat menghubungi server.",
+    "showcase": "Etalase desain",
+    "signedInAs": "Login sebagai {name} ({email}).",
+    "signOut": "Logout"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Ikuti sistem",
+    "light": "Terang",
+    "dark": "Gelap"
+  },
+  "showcase": {
+    "title": "Etalase desain",
+    "intro": "Kontrol dasar dan token desain. Halaman ini dibuat untuk tinjauan desain dan akan dihapus.",
+    "typography": "Tipografi",
+    "headingSample": "Belanjaan untuk akhir pekan",
+    "bodySample": "Teks isi menggunakan Geist 14 px. Label berukuran 13 px dengan warna redup, dan meta 12 px mono.",
+    "metaSample": "Diedit 14:32",
+    "buttons": "Tombol",
+    "primary": "Simpan perubahan",
+    "secondary": "Batal",
+    "ghost": "Opsi lainnya",
+    "danger": "Hapus selamanya",
+    "disabled": "Nonaktif",
+    "loading": "Mengirim",
+    "iconButton": "Arsipkan",
+    "pin": "Sematkan",
+    "colour": "Warna",
+    "inputs": "Kolom input",
+    "email": "Email",
+    "emailPlaceholder": "anda{'@'}example.com",
+    "password": "Sandi",
+    "passwordError": "Gunakan minimal 10 karakter.",
+    "displayName": "Nama tampilan",
+    "disabledInput": "Tidak dapat diedit",
+    "message": "Pesan",
+    "messagePlaceholder": "Tulis sesuatu…",
+    "checkboxes": "Kotak centang",
+    "checkboxMilk": "Susu",
+    "checkboxBread": "Roti",
+    "checkboxDisabled": "Nonaktif",
+    "notices": "Pemberitahuan",
+    "noticeNeutral": "Catatan di sampah akan dihapus setelah 7 hari.",
+    "noticeInfo": "Pembaruan tersedia.",
+    "noticeWarning": "3 perubahan belum dikirim.",
+    "noticeError": "Sandi salah.",
+    "noticeSuccess": "Sandi diubah.",
+    "tokens": "Token",
+    "palette": "Warna catatan",
+    "noteTitle": "Judul catatan",
+    "noteBody": "Teks tinta di atas warna catatan."
+  },
+  "notFound": "Halaman ini tidak ada.",
+  "common": {
+    "back": "Kembali",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "undo": "Urungkan",
+    "done": "Selesai",
+    "save": "Simpan",
+    "saved": "Perubahan disimpan"
+  },
+  "account": {
+    "displayName": "Nama tampilan",
+    "email": "Email",
+    "password": "Sandi",
+    "passwordHint": "Minimal 10 karakter.",
+    "menu": "Akun"
+  },
+  "setup": {
+    "title": "Siapkan {name}",
+    "description": "Buat akun administrator. Setelah itu, Anda dapat mengundang orang lain.",
+    "submit": "Buat akun",
+    "ssoDescription": "Login dengan single sign-on. Akun pertama akan menjadi administrator."
+  },
+  "login": {
+    "title": "Login",
+    "submit": "Login",
+    "invalid": "Alamat email atau sandi salah.",
+    "forgot": "Lupa sandi? Minta link reset kepada administrator Anda.",
+    "noAccount": "Belum punya akun?",
+    "codeTitle": "Verifikasi 2 langkah",
+    "codeHint": "Masukkan kode 6 digit dari aplikasi autentikator, atau salah satu kode pemulihan Anda.",
+    "code": "Kode",
+    "verify": "Verifikasi",
+    "invalidCode": "Kode salah."
+  },
+  "register": {
+    "title": "Buat akun",
+    "submit": "Buat akun",
+    "haveAccount": "Sudah punya akun?"
+  },
+  "invite": {
+    "title": "Anda diundang",
+    "description": "Buat akun Anda untuk memulai.",
+    "submit": "Buat akun"
+  },
+  "reset": {
+    "title": "Setel sandi baru",
+    "description": "Untuk {email}. Anda akan logout dari perangkat lain.",
+    "newPassword": "Sandi baru",
+    "submit": "Setel sandi"
+  },
+  "admin": {
+    "title": "Administrasi",
+    "invite": {
+      "title": "Undang orang",
+      "description": "Aplikasi ini tidak mengirim email. Buat link lalu bagikan; link hanya berlaku sekali dan kedaluwarsa setelah 7 hari.",
+      "email": "Alamat email (opsional)",
+      "create": "Buat link undangan",
+      "copy": "Salin link",
+      "once": "Berlaku sekali, hingga {date}.",
+      "anyone": "Siapa saja yang memiliki link",
+      "expires": "hingga {date}",
+      "revoke": "Cabut undangan"
+    },
+    "users": {
+      "title": "Pengguna",
+      "admin": "Admin",
+      "inactive": "Dinonaktifkan",
+      "actions": "Tindakan untuk {name}",
+      "resetLink": "Buat link reset sandi",
+      "resetLinkFor": "Link reset sandi untuk {name}. Bagikan kepadanya; link hanya berlaku sekali.",
+      "resetOnce": "Berlaku hingga {date}.",
+      "resetTotp": "Nonaktifkan verifikasi 2 langkah",
+      "resetTotpTitle": "Nonaktifkan verifikasi 2 langkah untuk {name}?",
+      "resetTotpMessage": "Gunakan ini jika pengguna kehilangan ponsel sekaligus kode pemulihannya. Mereka dapat menyiapkannya lagi.",
+      "makeAdmin": "Jadikan admin",
+      "revokeAdmin": "Cabut hak admin",
+      "deactivate": "Nonaktifkan",
+      "reactivate": "Aktifkan kembali",
+      "delete": "Hapus akun",
+      "deleteTitle": "Hapus {name}?",
+      "deleteMessage": "Akun, catatan, dan gambar milik pengguna ini akan dihapus selamanya."
+    },
+    "registration": {
+      "title": "Pendaftaran",
+      "label": "Izinkan siapa saja membuat akun",
+      "hint": "Jika dinonaktifkan, orang hanya dapat bergabung melalui link undangan."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Minta orang yang login atau membuat akun untuk membuktikan bahwa mereka bukan bot. Single sign-on tidak terpengaruh.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Nonaktif",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (berjalan di server ini)"
+      },
+      "hints": {
+        "none": "Siapa saja dapat mencoba login atau mendaftar tanpa pemeriksaan.",
+        "recaptcha": "Gunakan kunci untuk kotak centang v2 “Saya bukan robot”. Google dapat melihat alamat IP dan browser setiap orang yang membuka formulir.",
+        "turnstile": "Cloudflare dapat melihat alamat IP dan browser setiap orang yang membuka formulir.",
+        "hcaptcha": "hCaptcha dapat melihat alamat IP dan browser setiap orang yang membuka formulir.",
+        "altcha": "Perhitungan singkat di browser yang diperiksa oleh server ini. Tidak memerlukan kunci dan tidak memberi tahu pihak ketiga mana pun."
+      },
+      "placement": "Terapkan pada",
+      "placements": {
+        "login": "Login",
+        "registration": "Pendaftaran",
+        "both": "Keduanya"
+      },
+      "siteKey": "Kunci situs",
+      "secretKey": "Kunci rahasia",
+      "secretKeyKept": "Kunci rahasia sudah disimpan. Biarkan kosong untuk mempertahankannya.",
+      "test": "Selesaikan captcha untuk memastikan kunci berfungsi"
+    },
+    "limits": {
+      "title": "Batas",
+      "range": "Masukkan bilangan bulat dari {min} hingga {max}.",
+      "trash_retention_days": {
+        "label": "Hapus catatan dari sampah setelah (hari)",
+        "hint": "Dihitung sejak catatan dipindahkan ke sampah. Nilai 0 menyimpan catatan hingga sampah dikosongkan secara manual."
+      },
+      "max_image_mb": {
+        "label": "Ukuran gambar maksimum (MB)",
+        "hint": "Gambar diperkecil di perangkat sebelum diupload; batas ini berlaku untuk hasilnya."
+      },
+      "session_days": {
+        "label": "Logout otomatis setelah tidak aktif (hari)",
+        "hint": "Berapa lama orang tetap login tanpa membuka aplikasi. Hitungan dimulai ulang setiap kali aplikasi dibuka."
+      },
+      "shortenTitle": "Hapus catatan lama di sampah?",
+      "shortenConfirm": "Simpan dan hapus",
+      "shortenMessage": "Catatan yang sudah berada di sampah lebih dari {days} hari akan dihapus selamanya dalam satu jam."
+    },
+    "status": {
+      "title": "Instans",
+      "version": "Versi",
+      "users": "Akun",
+      "oidc": "Single sign-on",
+      "passwordLogin": "Login dengan sandi",
+      "yes": "Aktif",
+      "no": "Nonaktif"
+    },
+    "storage": {
+      "title": "Penyimpanan",
+      "edit": "Batas penyimpanan…",
+      "for": "Batas penyimpanan untuk {name}",
+      "default": "Default instans",
+      "unlimited": "Tanpa batas",
+      "custom": "Kustom",
+      "mb": "Batas dalam MB",
+      "defaultLabel": "Batas default per pengguna (MB)",
+      "defaultHint": "Kosongkan untuk tanpa batas. Admin tidak pernah dibatasi."
+    }
+  },
+  "errors": {
+    "unknown": "Terjadi kesalahan. Coba lagi.",
+    "network": "Tidak dapat menghubungi server. Periksa koneksi Anda.",
+    "unauthorized": "Sesi Anda telah berakhir. Login lagi.",
+    "password_too_short": "Gunakan minimal 10 karakter.",
+    "invalid_email": "Masukkan alamat email yang valid.",
+    "display_name_required": "Masukkan nama tampilan.",
+    "email_taken": "Akun dengan alamat email ini sudah ada.",
+    "setup_done": "Instans ini sudah disiapkan.",
+    "registration_closed": "Pendaftaran ditutup. Minta undangan kepada administrator.",
+    "invalid_link": "Link ini tidak valid, sudah kedaluwarsa, atau sudah digunakan.",
+    "account_disabled": "Akun ini telah dinonaktifkan.",
+    "too_many_requests": "Terlalu banyak percobaan. Coba lagi dalam {seconds} detik.",
+    "wrong_password": "Sandi saat ini salah.",
+    "wrong_email": "Alamat email tidak cocok dengan akun ini.",
+    "cross_origin": "Permintaan ditolak: aplikasi dibuka di alamat yang berbeda dari alamat yang dikonfigurasi. Buka aplikasi di alamat yang dikonfigurasi.",
+    "not_admin": "Hanya administrator yang dapat melakukan ini.",
+    "self_change": "Anda tidak dapat melakukan ini pada akun Anda sendiri.",
+    "last_admin": "Instans ini harus memiliki minimal satu administrator aktif.",
+    "login_expired": "Proses login terlalu lama. Mulai lagi.",
+    "invalid_code": "Kode salah.",
+    "token_not_allowed": "Token API tidak dapat digunakan untuk ini.",
+    "password_login_disabled": "Login dengan single sign-on.",
+    "oidc_failed": "Single sign-on gagal. Coba lagi.",
+    "oidc_no_account": "Belum ada akun untuk Anda. Minta administrator untuk membuatnya.",
+    "oidc_taken": "Akun single sign-on tersebut sudah ditautkan ke akun lain.",
+    "last_login_method": "Ini satu-satunya cara Anda untuk login.",
+    "setup_required": "Siapkan instans terlebih dahulu.",
+    "totp_enabled": "Verifikasi 2 langkah sudah aktif.",
+    "no_password": "Akun yang menggunakan single sign-on mendapatkan verifikasi 2 langkah dari layanan tersebut.",
+    "insufficient_scope": "Token ini hanya dapat membaca.",
+    "storage_full": "Penyimpanan Anda penuh. Hapus catatan atau gambar untuk mengosongkan ruang.",
+    "captcha_failed": "Selesaikan pemeriksaan captcha.",
+    "captcha_unavailable": "Layanan captcha tidak dapat dihubungi. Coba lagi.",
+    "captcha_secret_invalid": "Penyedia captcha tidak menerima kunci rahasia ini.",
+    "captcha_site_key_required": "Masukkan kunci situs.",
+    "captcha_secret_key_required": "Masukkan kunci rahasia."
+  },
+  "sync": {
+    "idle": "Memulai",
+    "syncing": "Menyinkronkan",
+    "synced": "Tersinkron",
+    "offline": "Offline",
+    "error": "Kesalahan sinkronisasi",
+    "unauthorized": "Telah logout",
+    "unsent": "{count} perubahan belum terkirim",
+    "signInAgain": "Sesi Anda telah berakhir. Catatan Anda tetap ada di perangkat ini; login lagi untuk menyinkronkannya.",
+    "rejected": "Server menolak {count} perubahan.",
+    "unsentLabel": "Perubahan belum terkirim",
+    "rejectedLabel": "Ditolak oleh server",
+    "lastSynced": "Terakhir disinkronkan",
+    "never": "Belum pernah",
+    "now": "Sinkronkan sekarang",
+    "pullFailed": {
+      "offline": "Anda sedang offline. Catatan Anda akan disinkronkan saat Anda kembali online.",
+      "error": "Sinkronisasi gagal. Akan dicoba lagi secara otomatis.",
+      "unauthorized": "Sesi Anda telah berakhir. Login lagi untuk menyinkronkan catatan Anda."
+    },
+    "about": {
+      "idle": "Menghubungkan ke server.",
+      "syncing": "Mengirim dan menerima perubahan.",
+      "synced": "Semua yang ada di perangkat ini sudah ada di server.",
+      "offline": "Perubahan disimpan di perangkat ini dan akan disinkronkan saat Anda kembali online.",
+      "error": "Sinkronisasi terakhir gagal. Akan dicoba lagi secara otomatis.",
+      "unauthorized": "Catatan Anda tetap ada di perangkat ini. Login lagi untuk menyinkronkannya."
+    }
+  },
+  "session": {
+    "unsentTitle": "Buang perubahan yang belum terkirim?",
+    "unsentMessage": "Perangkat ini memiliki {count} perubahan yang belum sampai ke server. Perubahan tersebut akan hilang.",
+    "discard": "Buang dan lanjutkan"
+  },
+  "note": {
+    "title": "Judul",
+    "body": "Buat catatan…",
+    "untitled": "Catatan tanpa judul",
+    "emptyCard": "Catatan kosong",
+    "editor": "Edit catatan",
+    "color": "Warna latar belakang",
+    "pin": "Sematkan catatan",
+    "unpin": "Lepas sematan catatan",
+    "archive": "Arsipkan",
+    "unarchive": "Batalkan pengarsipan",
+    "more": "Lainnya",
+    "delete": "Hapus catatan",
+    "copy": "Buat salinan",
+    "restore": "Pulihkan",
+    "deleteForever": "Hapus selamanya",
+    "deleteForeverTitle": "Hapus catatan ini selamanya?",
+    "deleteForeverMessage": "Catatan akan dihapus dari semua perangkat Anda. Tindakan ini tidak dapat diurungkan.",
+    "archived": "Catatan diarsipkan",
+    "unarchived": "Pengarsipan catatan dibatalkan",
+    "trashed": "Catatan dipindahkan ke sampah",
+    "discarded": "Catatan kosong dibuang",
+    "restored": "Catatan dipulihkan",
+    "copied": "Salinan dibuat",
+    "edited": "Diedit {time}",
+    "conflictCopy": "Salinan konflik",
+    "openOriginal": "Buka yang asli",
+    "dismissConflict": "Tutup",
+    "showCheckboxes": "Tampilkan kotak centang",
+    "hideCheckboxes": "Sembunyikan kotak centang"
+  },
+  "checklist": {
+    "item": "Item daftar",
+    "add": "Item daftar",
+    "remove": "Hapus item",
+    "checked": "{count} item dicentang"
+  },
+  "colors": {
+    "default": "Default",
+    "coral": "Koral",
+    "peach": "Persik",
+    "sand": "Pasir",
+    "mint": "Mint",
+    "sage": "Sage",
+    "fog": "Kabut",
+    "storm": "Badai",
+    "dusk": "Senja",
+    "blossom": "Bunga",
+    "clay": "Tanah liat",
+    "chalk": "Kapur"
+  },
+  "format": {
+    "title": "Pemformatan",
+    "h1": "Judul 1",
+    "h2": "Judul 2",
+    "normal": "Teks normal",
+    "bold": "Tebal",
+    "italic": "Miring",
+    "underline": "Garis bawah",
+    "clear": "Hapus format"
+  },
+  "composer": {
+    "placeholder": "Buat catatan…",
+    "new": "Catatan baru",
+    "newList": "Daftar baru"
+  },
+  "notes": {
+    "pinned": "Disematkan",
+    "others": "Lainnya",
+    "active": "Catatan",
+    "archived": "Arsip"
+  },
+  "empty": {
+    "notes": "Catatan yang Anda tambahkan akan muncul di sini",
+    "archive": "Catatan yang Anda arsipkan akan muncul di sini",
+    "trash": "Tidak ada catatan di sampah",
+    "label": "Belum ada catatan dengan label ini",
+    "search": "Tidak ada catatan yang cocok",
+    "searchPrompt": "Telusuri catatan Anda"
+  },
+  "trash": {
+    "notice": "Catatan di sampah akan dihapus setelah {days} hari.",
+    "empty": "Kosongkan sampah",
+    "emptyTitle": "Kosongkan sampah?",
+    "emptyMessage": "Semua catatan di sampah akan dihapus selamanya, di semua perangkat Anda."
+  },
+  "nav": {
+    "label": "Utama",
+    "notes": "Catatan",
+    "archive": "Arsip",
+    "trash": "Sampah"
+  },
+  "topbar": {
+    "menu": "Menu utama",
+    "settings": "Opsi tampilan",
+    "gridView": "Tampilan petak",
+    "listView": "Tampilan daftar"
+  },
+  "labels": {
+    "edit": "Edit label",
+    "new": "Buat label baru",
+    "add": "Tambahkan label",
+    "pickerTitle": "Beri label catatan",
+    "filter": "Masukkan nama label",
+    "create": "Buat “{name}”",
+    "exists": "Label dengan nama ini sudah ada.",
+    "deleted": "Label dihapus",
+    "delete": "Hapus label {name}",
+    "rename": "Ganti nama label {name}",
+    "remove": "Lepas label {name}",
+    "removed": "Label dilepas dari catatan"
+  },
+  "pwa": {
+    "updateReady": "Pembaruan tersedia",
+    "reload": "Muat ulang",
+    "installHint": "Tambahkan aplikasi ini ke layar utama: buka menu Bagikan di Safari (di iPhone yang lebih baru ada di bawah ⋯), lalu pilih “Tambah ke Layar Utama” (di bawah “Lihat Lainnya” jika tidak tercantum). Jika tidak, Safari dapat menghapus catatan Anda dari perangkat ini setelah seminggu tidak digunakan.",
+    "installFirst": "Tambahkan dulu aplikasi ini ke layar utama agar Anda cukup login sekali: buka menu Bagikan di Safari (di iPhone yang lebih baru ada di bawah ⋯), lalu pilih “Tambah ke Layar Utama” (di bawah “Lihat Lainnya” jika tidak tercantum).",
+    "dismiss": "Oke"
+  },
+  "selection": {
+    "select": "Pilih catatan",
+    "count": "{count} dipilih",
+    "clear": "Hapus pilihan",
+    "labels": "Ubah label",
+    "archived": "{count} catatan diarsipkan",
+    "unarchived": "Pengarsipan {count} catatan dibatalkan",
+    "trashed": "{count} catatan dipindahkan ke sampah",
+    "restored": "{count} catatan dipulihkan",
+    "deleteForeverTitle": "Hapus {count} catatan selamanya?"
+  },
+  "settings": {
+    "downloadOnDemand": "Download gambar hanya saat diperlukan",
+    "title": "Setelan",
+    "profile": {
+      "title": "Profil",
+      "language": "Bahasa",
+      "languageSystem": "Sama dengan perangkat",
+      "view": "Tata letak catatan",
+      "grid": "Petak",
+      "list": "Daftar",
+      "timeFormat": "Format waktu",
+      "hours24": "24 jam",
+      "hours12": "12 jam"
+    },
+    "storage": {
+      "title": "Penyimpanan",
+      "intro": "Teks catatan dan gambar Anda, termasuk catatan di sampah."
+    },
+    "device": {
+      "title": "Perangkat ini",
+      "intro": "Setelan ini hanya berlaku untuk perangkat ini.",
+      "textSize": "Ukuran teks",
+      "textSizeHint": "Di iPhone atau iPad, teks juga mengikuti ukuran teks sistem.",
+      "onDemandHint": "Gambar tetap di server hingga Anda mengetuknya. Menghemat kuota data dan ruang penyimpanan di perangkat.",
+      "usage": "{size} di perangkat ini: aplikasi itu sendiri serta catatan dan gambar yang didownload ke perangkat",
+      "textSizes": {
+        "s": "Kecil",
+        "m": "Default",
+        "l": "Besar",
+        "xl": "Sangat besar"
+      }
+    },
+    "password": {
+      "title": "Sandi",
+      "current": "Sandi saat ini",
+      "new": "Sandi baru",
+      "submit": "Ubah sandi",
+      "changed": "Sandi diubah. Anda telah logout dari sesi lainnya."
+    },
+    "totp": {
+      "title": "Verifikasi 2 langkah",
+      "intro": "Meminta kode dari aplikasi autentikator setelah Anda memasukkan sandi.",
+      "setUp": "Siapkan",
+      "scan": "Pindai kode ini dengan aplikasi autentikator Anda.",
+      "qr": "Kode QR untuk aplikasi autentikator",
+      "manual": "Atau masukkan kunci ini secara manual:",
+      "enterCode": "Masukkan kode 6 digit yang ditampilkan",
+      "confirm": "Aktifkan",
+      "saveCodes": "Simpan kode pemulihan ini di tempat yang aman. Jika Anda kehilangan ponsel, setiap kode dapat digunakan sekali untuk login. Kode ini hanya ditampilkan sekarang.",
+      "on": "Aktif",
+      "codesLeft": "Tersisa {count} kode pemulihan",
+      "codeOrRecovery": "Kode dari aplikasi, atau kode pemulihan",
+      "renew": "Kode pemulihan baru",
+      "turnOff": "Nonaktifkan"
+    },
+    "sso": {
+      "title": "Single sign-on ({provider})",
+      "isLinked": "Akun Anda ditautkan ke {provider}. Anda dapat login dengannya.",
+      "notLinked": "Tautkan akun {provider} Anda untuk login dengannya.",
+      "unlink": "Putuskan tautan",
+      "onlyWay": "Ini satu-satunya cara Anda untuk login, sehingga tautannya tidak dapat diputuskan.",
+      "linked": "Tertaut. Sekarang Anda dapat login dengan single sign-on."
+    },
+    "deleteAccount": {
+      "title": "Hapus akun",
+      "intro": "Menghapus akun Anda beserta semua catatan, label, dan gambar, di server dan di perangkat ini. Tindakan ini tidak dapat diurungkan.",
+      "email": "Alamat email Anda",
+      "submit": "Hapus akun",
+      "confirmTitle": "Hapus akun Anda?",
+      "confirmMessage": "Semua catatan, label, dan gambar Anda akan dihapus selamanya.",
+      "lastAdmin": "Anda satu-satunya administrator. Jadikan orang lain administrator terlebih dahulu."
+    },
+    "sessions": {
+      "title": "Sesi",
+      "current": "Perangkat ini",
+      "lastUsed": "Terakhir digunakan {time}",
+      "signOut": "Logout",
+      "signOutOthers": "Logout dari semua perangkat lain",
+      "unknown": "Perangkat tidak dikenal"
+    },
+    "tokens": {
+      "title": "Token API",
+      "intro": "Token memungkinkan skrip membaca atau mengubah catatan Anda melalui REST API. Token tidak dapat mengakses akun, setelan keamanan, atau administrasi Anda.",
+      "docs": "Baca dokumentasi API.",
+      "name": "Nama",
+      "scope": "Akses",
+      "read": "Hanya baca",
+      "write": "Baca dan tulis",
+      "expiry": "Masa berlaku",
+      "days": "Dalam {count} hari",
+      "never": "Tidak pernah",
+      "create": "Buat token",
+      "once": "Salin token sekarang. Token tidak akan ditampilkan lagi.",
+      "expires": "kedaluwarsa {date}",
+      "noExpiry": "tidak pernah kedaluwarsa",
+      "used": "digunakan {date}",
+      "unused": "belum pernah digunakan",
+      "revoke": "Cabut",
+      "revokeTitle": "Cabut “{name}”?",
+      "revokeMessage": "Skrip yang menggunakan token ini akan langsung berhenti berfungsi."
+    },
+    "security": {
+      "title": "Keamanan"
+    }
+  },
+  "images": {
+    "add": "Tambahkan gambar",
+    "newNote": "Catatan baru dengan gambar",
+    "remove": "Hapus gambar",
+    "download": "Download gambar",
+    "viewer": "Gambar",
+    "previous": "Gambar sebelumnya",
+    "next": "Gambar berikutnya",
+    "unsupported": "Hanya gambar JPEG, PNG, WebP, dan GIF yang dapat ditambahkan.",
+    "unreadable": "Gambar ini tidak dapat dibaca.",
+    "too_large": "Ukuran gambar maksimal {mb} MB."
+  },
+  "search": {
+    "placeholder": "Telusuri",
+    "close": "Tutup penelusuran"
+  },
+  "oidc": {
+    "signIn": "Login dengan {provider}",
+    "link": "Tautkan {provider}"
+  },
+  "storage": {
+    "title": "Penyimpanan",
+    "used": "{used} dari {limit} digunakan",
+    "usedUnlimited": "{used} digunakan",
+    "full": "Penyimpanan Anda penuh. Hapus catatan atau gambar untuk mengosongkan ruang.",
+    "fullNotice": "Penyimpanan Anda penuh: Anda dapat mengedit dan menghapus catatan, tetapi tidak dapat membuat catatan atau menambahkan gambar hingga Anda mengosongkan ruang.",
+    "details": "Detail"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captcha tidak dapat dimuat.",
+    "retry": "Coba lagi"
+  }
+}

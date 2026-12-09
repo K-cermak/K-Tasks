@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Notes that work offline and sync across your devices.",
+    "version": "Version {version}",
+    "loading": "Connecting to the server…",
+    "error": "Could not reach the server.",
+    "showcase": "Design showcase",
+    "signedInAs": "Signed in as {name} ({email}).",
+    "signOut": "Sign out"
+  },
+  "theme": {
+    "label": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "showcase": {
+    "title": "Design showcase",
+    "intro": "Base controls and tokens. This page exists for design review and will be removed.",
+    "typography": "Typography",
+    "headingSample": "Groceries for the weekend",
+    "bodySample": "Body text is 14 px Geist. Labels are 13 px in the muted colour, and meta is 12 px mono.",
+    "metaSample": "Edited 14:32",
+    "buttons": "Buttons",
+    "primary": "Save changes",
+    "secondary": "Cancel",
+    "ghost": "More options",
+    "danger": "Delete forever",
+    "disabled": "Disabled",
+    "loading": "Sending",
+    "iconButton": "Archive",
+    "pin": "Pin",
+    "colour": "Colour",
+    "inputs": "Inputs",
+    "email": "E-mail",
+    "emailPlaceholder": "you{'@'}example.com",
+    "password": "Password",
+    "passwordError": "Use at least 10 characters.",
+    "displayName": "Display name",
+    "disabledInput": "Not editable",
+    "message": "Message",
+    "messagePlaceholder": "Write something…",
+    "checkboxes": "Checkboxes",
+    "checkboxMilk": "Milk",
+    "checkboxBread": "Bread",
+    "checkboxDisabled": "Disabled",
+    "notices": "Notices",
+    "noticeNeutral": "Notes in the trash are deleted after 7 days.",
+    "noticeInfo": "An update is available.",
+    "noticeWarning": "3 changes have not been sent yet.",
+    "noticeError": "The password is not correct.",
+    "noticeSuccess": "Password changed.",
+    "tokens": "Tokens",
+    "palette": "Note colours",
+    "noteTitle": "Note title",
+    "noteBody": "Ink text on the note colour."
+  },
+  "notFound": "This page does not exist.",
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "undo": "Undo",
+    "done": "Done",
+    "save": "Save",
+    "saved": "Changes saved"
+  },
+  "account": {
+    "displayName": "Display name",
+    "email": "E-mail",
+    "password": "Password",
+    "passwordHint": "At least 10 characters.",
+    "menu": "Account"
+  },
+  "setup": {
+    "title": "Set up {name}",
+    "description": "Create the administrator account. You can invite other people afterwards.",
+    "submit": "Create account",
+    "ssoDescription": "Sign in with single sign-on. The first account becomes the administrator."
+  },
+  "login": {
+    "title": "Sign in",
+    "submit": "Sign in",
+    "invalid": "The e-mail address or password is not correct.",
+    "forgot": "Forgot your password? Ask your administrator for a reset link.",
+    "noAccount": "No account yet?",
+    "codeTitle": "Two-step verification",
+    "codeHint": "Enter the 6-digit code from your authenticator app, or one of your recovery codes.",
+    "code": "Code",
+    "verify": "Verify",
+    "invalidCode": "The code is not correct."
+  },
+  "register": {
+    "title": "Create an account",
+    "submit": "Create account",
+    "haveAccount": "Already have an account?"
+  },
+  "invite": {
+    "title": "You are invited",
+    "description": "Create your account to get started.",
+    "submit": "Create account"
+  },
+  "reset": {
+    "title": "Set a new password",
+    "description": "For {email}. You will be signed out on your other devices.",
+    "newPassword": "New password",
+    "submit": "Set password"
+  },
+  "admin": {
+    "title": "Administration",
+    "invite": {
+      "title": "Invite people",
+      "description": "The app sends no e-mail. Create a link and pass it on; it works once and expires after 7 days.",
+      "email": "E-mail address (optional)",
+      "create": "Create invite link",
+      "copy": "Copy link",
+      "once": "Works once, until {date}.",
+      "anyone": "Anyone with the link",
+      "expires": "until {date}",
+      "revoke": "Revoke invite"
+    },
+    "users": {
+      "title": "Users",
+      "admin": "Admin",
+      "inactive": "Deactivated",
+      "actions": "Actions for {name}",
+      "resetLink": "Create password reset link",
+      "resetLinkFor": "Password reset link for {name}. Pass it on; it works once.",
+      "resetOnce": "Valid until {date}.",
+      "resetTotp": "Turn off two-step verification",
+      "resetTotpTitle": "Turn off two-step verification for {name}?",
+      "resetTotpMessage": "Use this when they lost their phone and their recovery codes. They can set it up again.",
+      "makeAdmin": "Make admin",
+      "revokeAdmin": "Remove admin rights",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "delete": "Delete account",
+      "deleteTitle": "Delete {name}?",
+      "deleteMessage": "Their account, notes and images are deleted forever."
+    },
+    "registration": {
+      "title": "Registration",
+      "label": "Allow anyone to create an account",
+      "hint": "When off, people can only join through an invite link."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Ask people who sign in or create an account to prove they are not a bot. Single sign-on is not affected.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Off",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (runs on this server)"
+      },
+      "hints": {
+        "none": "Anyone can try to sign in or register without a check.",
+        "recaptcha": "Use a v2 “I’m not a robot” checkbox key. Google sees the address and browser of everyone who opens the form.",
+        "turnstile": "Cloudflare sees the address and browser of everyone who opens the form.",
+        "hcaptcha": "hCaptcha sees the address and browser of everyone who opens the form.",
+        "altcha": "A short calculation in the browser, checked by this server. Needs no keys and tells no third party."
+      },
+      "placement": "Ask on",
+      "placements": {
+        "login": "Sign-in",
+        "registration": "Registration",
+        "both": "Both"
+      },
+      "siteKey": "Site key",
+      "secretKey": "Secret key",
+      "secretKeyKept": "A secret key is saved. Leave this empty to keep it.",
+      "test": "Solve the captcha to confirm the keys work"
+    },
+    "limits": {
+      "title": "Limits",
+      "range": "Enter a whole number from {min} to {max}.",
+      "trash_retention_days": {
+        "label": "Delete notes from the trash after (days)",
+        "hint": "Counted from when a note is moved to the trash. 0 keeps notes until the trash is emptied manually."
+      },
+      "max_image_mb": {
+        "label": "Maximum image size (MB)",
+        "hint": "Images are resized on the device before upload; this applies to the result."
+      },
+      "session_days": {
+        "label": "Sign people out after inactivity (days)",
+        "hint": "How long people stay signed in without opening the app. Each visit resets it."
+      },
+      "shortenTitle": "Delete older notes in the trash?",
+      "shortenConfirm": "Save and delete",
+      "shortenMessage": "Notes that have been in the trash longer than {days} day will be deleted forever within the hour. | Notes that have been in the trash longer than {days} days will be deleted forever within the hour."
+    },
+    "status": {
+      "title": "Instance",
+      "version": "Version",
+      "users": "Accounts",
+      "oidc": "Single sign-on",
+      "passwordLogin": "Password sign-in",
+      "yes": "On",
+      "no": "Off"
+    },
+    "storage": {
+      "title": "Storage",
+      "edit": "Storage limit…",
+      "for": "Storage limit for {name}",
+      "default": "Instance default",
+      "unlimited": "Unlimited",
+      "custom": "Custom",
+      "mb": "Limit in MB",
+      "defaultLabel": "Default limit per user (MB)",
+      "defaultHint": "Leave empty for unlimited. Admins are never limited."
+    }
+  },
+  "errors": {
+    "unknown": "Something went wrong. Please try again.",
+    "network": "Could not reach the server. Check your connection.",
+    "unauthorized": "Your session has ended. Sign in again.",
+    "password_too_short": "Use at least 10 characters.",
+    "invalid_email": "Enter a valid e-mail address.",
+    "display_name_required": "Enter a display name.",
+    "email_taken": "An account with this e-mail address already exists.",
+    "setup_done": "This instance is already set up.",
+    "registration_closed": "Registration is closed. Ask an administrator for an invite.",
+    "invalid_link": "This link is invalid, has expired or has already been used.",
+    "account_disabled": "This account has been deactivated.",
+    "too_many_requests": "Too many attempts. Try again in {seconds} s.",
+    "wrong_password": "The current password is not correct.",
+    "wrong_email": "The e-mail address does not match this account.",
+    "cross_origin": "The request was refused: the app is open at a different address than the one it is set up for. Open it at its configured address.",
+    "not_admin": "Only administrators can do this.",
+    "self_change": "You cannot do this to your own account.",
+    "last_admin": "The instance must keep at least one active administrator.",
+    "login_expired": "The sign-in took too long. Start again.",
+    "invalid_code": "The code is not correct.",
+    "token_not_allowed": "API tokens cannot be used for this.",
+    "password_login_disabled": "Sign in with single sign-on.",
+    "oidc_failed": "Single sign-on did not work. Try again.",
+    "oidc_no_account": "There is no account for you yet. Ask an administrator to create one.",
+    "oidc_taken": "That single sign-on account is already linked to another account.",
+    "last_login_method": "This is your only way to sign in.",
+    "setup_required": "Set up the instance first.",
+    "totp_enabled": "Two-step verification is already on.",
+    "no_password": "Accounts that use single sign-on get two-step verification from it.",
+    "insufficient_scope": "This token can only read.",
+    "storage_full": "Your storage is full. Delete notes or images to make room.",
+    "captcha_failed": "Complete the captcha check.",
+    "captcha_unavailable": "The captcha service could not be reached. Try again.",
+    "captcha_secret_invalid": "The captcha provider does not accept this secret key.",
+    "captcha_site_key_required": "Enter the site key.",
+    "captcha_secret_key_required": "Enter the secret key."
+  },
+  "sync": {
+    "idle": "Starting",
+    "syncing": "Syncing",
+    "synced": "Synced",
+    "offline": "Offline",
+    "error": "Sync error",
+    "unauthorized": "Signed out",
+    "unsent": "{count} unsent change | {count} unsent changes",
+    "signInAgain": "Your session has ended. Your notes stay on this device; sign in again to sync them.",
+    "rejected": "The server refused {count} change. | The server refused {count} changes.",
+    "unsentLabel": "Unsent changes",
+    "rejectedLabel": "Refused by the server",
+    "lastSynced": "Last synced",
+    "never": "Never",
+    "now": "Sync now",
+    "pullFailed": {
+      "offline": "You are offline. Your notes sync when you are back online.",
+      "error": "Sync failed. It is retried automatically.",
+      "unauthorized": "Your session has ended. Sign in again to sync your notes."
+    },
+    "about": {
+      "idle": "Connecting to the server.",
+      "syncing": "Sending and receiving changes.",
+      "synced": "Everything on this device is on the server.",
+      "offline": "Changes are saved on this device and sync when you are back online.",
+      "error": "The last sync failed. It is retried automatically.",
+      "unauthorized": "Your notes stay on this device. Sign in again to sync them."
+    }
+  },
+  "session": {
+    "unsentTitle": "Discard unsent changes?",
+    "unsentMessage": "This device has {count} change that has not reached the server. It will be lost. | This device has {count} changes that have not reached the server. They will be lost.",
+    "discard": "Discard and continue"
+  },
+  "note": {
+    "title": "Title",
+    "body": "Take a note…",
+    "untitled": "Untitled note",
+    "emptyCard": "Empty note",
+    "editor": "Edit note",
+    "color": "Background colour",
+    "pin": "Pin note",
+    "unpin": "Unpin note",
+    "archive": "Archive",
+    "unarchive": "Unarchive",
+    "more": "More",
+    "delete": "Delete note",
+    "copy": "Make a copy",
+    "restore": "Restore",
+    "deleteForever": "Delete forever",
+    "deleteForeverTitle": "Delete this note forever?",
+    "deleteForeverMessage": "It will be removed from all your devices. This cannot be undone.",
+    "archived": "Note archived",
+    "unarchived": "Note unarchived",
+    "trashed": "Note moved to trash",
+    "discarded": "Empty note discarded",
+    "restored": "Note restored",
+    "copied": "Copy created",
+    "edited": "Edited {time}",
+    "conflictCopy": "Conflicted copy",
+    "openOriginal": "Open original",
+    "dismissConflict": "Dismiss",
+    "showCheckboxes": "Show checkboxes",
+    "hideCheckboxes": "Hide checkboxes"
+  },
+  "checklist": {
+    "item": "List item",
+    "add": "List item",
+    "remove": "Remove item",
+    "checked": "{count} checked item | {count} checked items"
+  },
+  "colors": {
+    "default": "Default",
+    "coral": "Coral",
+    "peach": "Peach",
+    "sand": "Sand",
+    "mint": "Mint",
+    "sage": "Sage",
+    "fog": "Fog",
+    "storm": "Storm",
+    "dusk": "Dusk",
+    "blossom": "Blossom",
+    "clay": "Clay",
+    "chalk": "Chalk"
+  },
+  "format": {
+    "title": "Formatting",
+    "h1": "Heading 1",
+    "h2": "Heading 2",
+    "normal": "Normal text",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "clear": "Clear formatting"
+  },
+  "composer": {
+    "placeholder": "Take a note…",
+    "new": "New note",
+    "newList": "New list"
+  },
+  "notes": {
+    "pinned": "Pinned",
+    "others": "Others",
+    "active": "Notes",
+    "archived": "Archive"
+  },
+  "empty": {
+    "notes": "Notes you add appear here",
+    "archive": "Your archived notes appear here",
+    "trash": "No notes in the trash",
+    "label": "No notes with this label yet",
+    "search": "No matching notes",
+    "searchPrompt": "Search your notes"
+  },
+  "trash": {
+    "notice": "Notes in the trash are deleted after {days} day. | Notes in the trash are deleted after {days} days.",
+    "empty": "Empty trash",
+    "emptyTitle": "Empty the trash?",
+    "emptyMessage": "All notes in the trash will be deleted forever, on all your devices."
+  },
+  "nav": {
+    "label": "Main",
+    "notes": "Notes",
+    "archive": "Archive",
+    "trash": "Trash"
+  },
+  "topbar": {
+    "menu": "Main menu",
+    "settings": "Display options",
+    "gridView": "Grid view",
+    "listView": "List view"
+  },
+  "labels": {
+    "edit": "Edit labels",
+    "new": "Create new label",
+    "add": "Add label",
+    "pickerTitle": "Label note",
+    "filter": "Enter label name",
+    "create": "Create “{name}”",
+    "exists": "A label with this name already exists.",
+    "deleted": "Label deleted",
+    "delete": "Delete label {name}",
+    "rename": "Rename label {name}",
+    "remove": "Remove label {name}",
+    "removed": "Label removed from the note"
+  },
+  "pwa": {
+    "updateReady": "Update available",
+    "reload": "Reload",
+    "installHint": "Add this app to your Home Screen: open Safari’s Share menu (on newer iPhones it is under ⋯), then choose “Add to Home Screen” (under “View More” if it is not listed). Safari may otherwise remove your notes from this device after a week without use.",
+    "installFirst": "Add this app to your Home Screen first, so you only sign in once: open Safari’s Share menu (on newer iPhones it is under ⋯), then choose “Add to Home Screen” (under “View More” if it is not listed).",
+    "dismiss": "Got it"
+  },
+  "selection": {
+    "select": "Select note",
+    "count": "{count} selected",
+    "clear": "Clear selection",
+    "labels": "Change labels",
+    "archived": "{count} note archived | {count} notes archived",
+    "unarchived": "{count} note unarchived | {count} notes unarchived",
+    "trashed": "{count} note moved to trash | {count} notes moved to trash",
+    "restored": "{count} note restored | {count} notes restored",
+    "deleteForeverTitle": "Delete this note forever? | Delete {count} notes forever?"
+  },
+  "settings": {
+    "downloadOnDemand": "Download images on demand",
+    "title": "Settings",
+    "profile": {
+      "title": "Profile",
+      "language": "Language",
+      "languageSystem": "Same as the device",
+      "view": "Notes layout",
+      "grid": "Grid",
+      "list": "List",
+      "timeFormat": "Time format",
+      "hours24": "24-hour",
+      "hours12": "12-hour"
+    },
+    "storage": {
+      "title": "Storage",
+      "intro": "The text of your notes and your images, notes in the trash included."
+    },
+    "device": {
+      "title": "This device",
+      "intro": "These settings apply to this device only.",
+      "textSize": "Text size",
+      "textSizeHint": "On an iPhone or iPad, text also follows the system’s text size.",
+      "onDemandHint": "Images stay on the server until you tap them. Saves data and space on the device.",
+      "usage": "{size} on this device: the app itself and the notes and images downloaded to it",
+      "textSizes": {
+        "s": "Small",
+        "m": "Default",
+        "l": "Large",
+        "xl": "Extra large"
+      }
+    },
+    "password": {
+      "title": "Password",
+      "current": "Current password",
+      "new": "New password",
+      "submit": "Change password",
+      "changed": "Password changed. Your other sessions have been signed out."
+    },
+    "totp": {
+      "title": "Two-step verification",
+      "intro": "Asks for a code from an authenticator app after your password.",
+      "setUp": "Set up",
+      "scan": "Scan this code with your authenticator app.",
+      "qr": "QR code for the authenticator app",
+      "manual": "Or enter this key by hand:",
+      "enterCode": "Enter the 6-digit code it shows",
+      "confirm": "Turn on",
+      "saveCodes": "Save these recovery codes somewhere safe. Each one signs you in once if you lose your phone. They are shown only now.",
+      "on": "On",
+      "codesLeft": "{count} recovery code left | {count} recovery codes left",
+      "codeOrRecovery": "Code from the app, or a recovery code",
+      "renew": "New recovery codes",
+      "turnOff": "Turn off"
+    },
+    "sso": {
+      "title": "Single sign-on ({provider})",
+      "isLinked": "Your account is linked to {provider}. You can sign in with it.",
+      "notLinked": "Link your {provider} account to sign in with it.",
+      "unlink": "Unlink",
+      "onlyWay": "This is your only way to sign in, so it cannot be unlinked.",
+      "linked": "Linked. You can now sign in with single sign-on."
+    },
+    "deleteAccount": {
+      "title": "Delete account",
+      "intro": "Deletes your account with all your notes, labels and images, on the server and on this device. This cannot be undone.",
+      "email": "Your e-mail address",
+      "submit": "Delete account",
+      "confirmTitle": "Delete your account?",
+      "confirmMessage": "All your notes, labels and images will be deleted forever.",
+      "lastAdmin": "You are the only administrator. Make someone else an administrator first."
+    },
+    "sessions": {
+      "title": "Sessions",
+      "current": "This device",
+      "lastUsed": "Last used {time}",
+      "signOut": "Sign out",
+      "signOutOthers": "Sign out everywhere else",
+      "unknown": "Unknown device"
+    },
+    "tokens": {
+      "title": "API tokens",
+      "intro": "Tokens let scripts read or change your notes through the REST API. They cannot reach your account, security settings or administration.",
+      "docs": "Read the API documentation.",
+      "name": "Name",
+      "scope": "Access",
+      "read": "Read",
+      "write": "Read and write",
+      "expiry": "Expires",
+      "days": "In {count} day | In {count} days",
+      "never": "Never",
+      "create": "Create token",
+      "once": "Copy the token now. It is not shown again.",
+      "expires": "expires {date}",
+      "noExpiry": "never expires",
+      "used": "used {date}",
+      "unused": "never used",
+      "revoke": "Revoke",
+      "revokeTitle": "Revoke “{name}”?",
+      "revokeMessage": "Scripts using this token stop working at once."
+    },
+    "security": {
+      "title": "Security"
+    }
+  },
+  "images": {
+    "add": "Add image",
+    "newNote": "New note with image",
+    "remove": "Remove image",
+    "download": "Download image",
+    "viewer": "Image",
+    "previous": "Previous image",
+    "next": "Next image",
+    "unsupported": "Only JPEG, PNG, WebP and GIF images can be added.",
+    "unreadable": "This image could not be read.",
+    "too_large": "Images can be at most {mb} MB."
+  },
+  "search": {
+    "placeholder": "Search",
+    "close": "Close search"
+  },
+  "oidc": {
+    "signIn": "Sign in with {provider}",
+    "link": "Link {provider}"
+  },
+  "storage": {
+    "title": "Storage",
+    "used": "{used} of {limit} used",
+    "usedUnlimited": "{used} used",
+    "full": "Your storage is full. Delete notes or images to make room.",
+    "fullNotice": "Your storage is full: you can edit and delete notes, but not create notes or add images until you free up space.",
+    "details": "Details"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "The captcha could not be loaded.",
+    "retry": "Try again"
+  }
+}

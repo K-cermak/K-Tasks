@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "离线可用、多设备同步的笔记。",
+    "version": "版本 {version}",
+    "loading": "正在连接服务器…",
+    "error": "无法连接服务器。",
+    "showcase": "设计展示",
+    "signedInAs": "已以 {name}（{email}）的身份登录。",
+    "signOut": "退出登录"
+  },
+  "theme": {
+    "label": "主题",
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色"
+  },
+  "showcase": {
+    "title": "设计展示",
+    "intro": "基础控件和设计令牌。此页面仅用于设计评审，之后会被移除。",
+    "typography": "字体排印",
+    "headingSample": "周末采购清单",
+    "bodySample": "正文为 14 px Geist。标签为 13 px，使用弱化颜色；元信息为 12 px 等宽字体。",
+    "metaSample": "编辑于 14:32",
+    "buttons": "按钮",
+    "primary": "保存更改",
+    "secondary": "取消",
+    "ghost": "更多选项",
+    "danger": "永久删除",
+    "disabled": "已停用",
+    "loading": "正在发送",
+    "iconButton": "归档",
+    "pin": "置顶",
+    "colour": "颜色",
+    "inputs": "输入框",
+    "email": "电子邮件",
+    "emailPlaceholder": "you{'@'}example.com",
+    "password": "密码",
+    "passwordError": "请至少输入 10 个字符。",
+    "displayName": "显示名称",
+    "disabledInput": "不可编辑",
+    "message": "消息",
+    "messagePlaceholder": "写点什么…",
+    "checkboxes": "复选框",
+    "checkboxMilk": "牛奶",
+    "checkboxBread": "面包",
+    "checkboxDisabled": "已停用",
+    "notices": "提示",
+    "noticeNeutral": "回收站中的笔记会在 7 天后删除。",
+    "noticeInfo": "有可用更新。",
+    "noticeWarning": "有 3 项更改尚未发送。",
+    "noticeError": "密码不正确。",
+    "noticeSuccess": "密码已更改。",
+    "tokens": "设计令牌",
+    "palette": "笔记颜色",
+    "noteTitle": "笔记标题",
+    "noteBody": "笔记颜色上的墨色文字。"
+  },
+  "notFound": "此页面不存在。",
+  "common": {
+    "back": "返回",
+    "cancel": "取消",
+    "close": "关闭",
+    "undo": "撤销",
+    "done": "完成",
+    "save": "保存",
+    "saved": "更改已保存"
+  },
+  "account": {
+    "displayName": "显示名称",
+    "email": "电子邮件",
+    "password": "密码",
+    "passwordHint": "至少 10 个字符。",
+    "menu": "账号"
+  },
+  "setup": {
+    "title": "设置 {name}",
+    "description": "创建管理员账号。之后你可以邀请其他人。",
+    "submit": "创建账号",
+    "ssoDescription": "使用单点登录进行登录。第一个账号将成为管理员。"
+  },
+  "login": {
+    "title": "登录",
+    "submit": "登录",
+    "invalid": "电子邮件地址或密码不正确。",
+    "forgot": "忘记密码？请向管理员索取重置链接。",
+    "noAccount": "还没有账号？",
+    "codeTitle": "两步验证",
+    "codeHint": "请输入身份验证器应用中的 6 位验证码，或任意一个恢复码。",
+    "code": "验证码",
+    "verify": "验证",
+    "invalidCode": "验证码不正确。"
+  },
+  "register": {
+    "title": "创建账号",
+    "submit": "创建账号",
+    "haveAccount": "已有账号？"
+  },
+  "invite": {
+    "title": "你已受邀",
+    "description": "创建账号即可开始使用。",
+    "submit": "创建账号"
+  },
+  "reset": {
+    "title": "设置新密码",
+    "description": "账号：{email}。你在其他设备上将被退出登录。",
+    "newPassword": "新密码",
+    "submit": "设置密码"
+  },
+  "admin": {
+    "title": "管理",
+    "invite": {
+      "title": "邀请他人",
+      "description": "本应用不会发送电子邮件。请创建链接并转交给对方；链接仅可使用一次，7 天后失效。",
+      "email": "电子邮件地址（可选）",
+      "create": "创建邀请链接",
+      "copy": "复制链接",
+      "once": "仅可使用一次，有效期至 {date}。",
+      "anyone": "任何拥有链接的人",
+      "expires": "有效期至 {date}",
+      "revoke": "撤销邀请"
+    },
+    "users": {
+      "title": "用户",
+      "admin": "管理员",
+      "inactive": "已停用",
+      "actions": "{name} 的操作",
+      "resetLink": "创建密码重置链接",
+      "resetLinkFor": "{name} 的密码重置链接。请转交给对方；链接仅可使用一次。",
+      "resetOnce": "有效期至 {date}。",
+      "resetTotp": "关闭两步验证",
+      "resetTotpTitle": "要关闭 {name} 的两步验证吗？",
+      "resetTotpMessage": "适用于对方丢失了手机和恢复码的情况。对方之后可以重新设置。",
+      "makeAdmin": "设为管理员",
+      "revokeAdmin": "移除管理员权限",
+      "deactivate": "停用",
+      "reactivate": "重新启用",
+      "delete": "删除账号",
+      "deleteTitle": "要删除 {name} 吗？",
+      "deleteMessage": "该用户的账号、笔记和图片将被永久删除。"
+    },
+    "registration": {
+      "title": "注册",
+      "label": "允许任何人创建账号",
+      "hint": "关闭后，只能通过邀请链接加入。"
+    },
+    "captcha": {
+      "title": "人机验证",
+      "description": "要求登录或创建账号的用户证明自己不是机器人。不影响单点登录。",
+      "provider": "人机验证",
+      "providers": {
+        "none": "关闭",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA（在此服务器上运行）"
+      },
+      "hints": {
+        "none": "任何人都可以不经验证尝试登录或注册。",
+        "recaptcha": "请使用 v2“进行人机身份验证”复选框类型的密钥。Google 会获取每个打开表单的人的 IP 地址和浏览器信息。",
+        "turnstile": "Cloudflare 会获取每个打开表单的人的 IP 地址和浏览器信息。",
+        "hcaptcha": "hCaptcha 会获取每个打开表单的人的 IP 地址和浏览器信息。",
+        "altcha": "在浏览器中进行一次简短计算，由此服务器校验。无需密钥，也不会向第三方透露任何信息。"
+      },
+      "placement": "验证位置",
+      "placements": {
+        "login": "登录",
+        "registration": "注册",
+        "both": "两者"
+      },
+      "siteKey": "站点密钥",
+      "secretKey": "私密密钥",
+      "secretKeyKept": "已保存私密密钥。留空即可保留。",
+      "test": "完成人机验证以确认密钥有效"
+    },
+    "limits": {
+      "title": "限制",
+      "range": "请输入 {min} 到 {max} 之间的整数。",
+      "trash_retention_days": {
+        "label": "回收站中的笔记删除期限（天）",
+        "hint": "从笔记移入回收站时开始计算。设为 0 则保留笔记，直到手动清空回收站。"
+      },
+      "max_image_mb": {
+        "label": "图片大小上限（MB）",
+        "hint": "图片在上传前会在设备上缩小，此限制适用于缩小后的图片。"
+      },
+      "session_days": {
+        "label": "闲置多久后退出登录（天）",
+        "hint": "不打开应用时保持登录状态的时长。每次访问都会重新计时。"
+      },
+      "shortenTitle": "要删除回收站中较早的笔记吗？",
+      "shortenConfirm": "保存并删除",
+      "shortenMessage": "在回收站中超过 {days} 天的笔记将在一小时内被永久删除。"
+    },
+    "status": {
+      "title": "实例",
+      "version": "版本",
+      "users": "账号数",
+      "oidc": "单点登录",
+      "passwordLogin": "密码登录",
+      "yes": "开启",
+      "no": "关闭"
+    },
+    "storage": {
+      "title": "存储空间",
+      "edit": "存储空间上限…",
+      "for": "{name} 的存储空间上限",
+      "default": "实例默认值",
+      "unlimited": "无限制",
+      "custom": "自定义",
+      "mb": "上限（MB）",
+      "defaultLabel": "每位用户的默认上限（MB）",
+      "defaultHint": "留空表示无限制。管理员不受限制。"
+    }
+  },
+  "errors": {
+    "unknown": "出了点问题，请重试。",
+    "network": "无法连接服务器，请检查网络连接。",
+    "unauthorized": "你的会话已结束，请重新登录。",
+    "password_too_short": "请至少输入 10 个字符。",
+    "invalid_email": "请输入有效的电子邮件地址。",
+    "display_name_required": "请输入显示名称。",
+    "email_taken": "使用此电子邮件地址的账号已存在。",
+    "setup_done": "此实例已设置完毕。",
+    "registration_closed": "注册已关闭。请向管理员索取邀请。",
+    "invalid_link": "此链接无效、已过期或已被使用。",
+    "account_disabled": "此账号已被停用。",
+    "too_many_requests": "尝试次数过多，请在 {seconds} 秒后重试。",
+    "wrong_password": "当前密码不正确。",
+    "wrong_email": "电子邮件地址与此账号不符。",
+    "cross_origin": "请求被拒绝：当前打开应用的地址与配置的地址不同。请通过配置的地址打开应用。",
+    "not_admin": "只有管理员可以执行此操作。",
+    "self_change": "你不能对自己的账号执行此操作。",
+    "last_admin": "实例必须至少保留一位活跃的管理员。",
+    "login_expired": "登录耗时过长，请重新开始。",
+    "invalid_code": "验证码不正确。",
+    "token_not_allowed": "API 令牌不能用于此操作。",
+    "password_login_disabled": "请使用单点登录。",
+    "oidc_failed": "单点登录失败，请重试。",
+    "oidc_no_account": "你还没有账号。请让管理员为你创建一个。",
+    "oidc_taken": "该单点登录账号已关联到其他账号。",
+    "last_login_method": "这是你唯一的登录方式。",
+    "setup_required": "请先设置实例。",
+    "totp_enabled": "两步验证已开启。",
+    "no_password": "使用单点登录的账号由单点登录提供两步验证。",
+    "insufficient_scope": "此令牌只能读取。",
+    "storage_full": "你的存储空间已满。请删除笔记或图片以释放空间。",
+    "captcha_failed": "请完成人机验证。",
+    "captcha_unavailable": "无法连接人机验证服务，请重试。",
+    "captcha_secret_invalid": "人机验证服务提供方不接受此私密密钥。",
+    "captcha_site_key_required": "请输入站点密钥。",
+    "captcha_secret_key_required": "请输入私密密钥。"
+  },
+  "sync": {
+    "idle": "正在启动",
+    "syncing": "正在同步",
+    "synced": "已同步",
+    "offline": "离线",
+    "error": "同步出错",
+    "unauthorized": "已退出登录",
+    "unsent": "{count} 项更改未发送",
+    "signInAgain": "你的会话已结束。笔记仍保留在此设备上；重新登录即可同步。",
+    "rejected": "服务器拒绝了 {count} 项更改。",
+    "unsentLabel": "未发送的更改",
+    "rejectedLabel": "被服务器拒绝",
+    "lastSynced": "上次同步",
+    "never": "从未",
+    "now": "立即同步",
+    "pullFailed": {
+      "offline": "你处于离线状态。恢复联网后，笔记会自动同步。",
+      "error": "同步失败，将自动重试。",
+      "unauthorized": "你的会话已结束。请重新登录以同步笔记。"
+    },
+    "about": {
+      "idle": "正在连接服务器。",
+      "syncing": "正在发送和接收更改。",
+      "synced": "此设备上的所有内容都已保存到服务器。",
+      "offline": "更改会保存在此设备上，恢复联网后自动同步。",
+      "error": "上次同步失败，将自动重试。",
+      "unauthorized": "笔记仍保留在此设备上。请重新登录以同步。"
+    }
+  },
+  "session": {
+    "unsentTitle": "要舍弃未发送的更改吗？",
+    "unsentMessage": "此设备上有 {count} 项更改尚未送达服务器，这些更改将会丢失。",
+    "discard": "舍弃并继续"
+  },
+  "note": {
+    "title": "标题",
+    "body": "记笔记…",
+    "untitled": "无标题笔记",
+    "emptyCard": "空笔记",
+    "editor": "编辑笔记",
+    "color": "背景颜色",
+    "pin": "置顶笔记",
+    "unpin": "取消置顶",
+    "archive": "归档",
+    "unarchive": "取消归档",
+    "more": "更多",
+    "delete": "删除笔记",
+    "copy": "创建副本",
+    "restore": "恢复",
+    "deleteForever": "永久删除",
+    "deleteForeverTitle": "要永久删除这条笔记吗？",
+    "deleteForeverMessage": "它将从你的所有设备上移除。此操作无法撤销。",
+    "archived": "笔记已归档",
+    "unarchived": "笔记已取消归档",
+    "trashed": "笔记已移至回收站",
+    "discarded": "已舍弃空笔记",
+    "restored": "笔记已恢复",
+    "copied": "已创建副本",
+    "edited": "编辑于 {time}",
+    "conflictCopy": "冲突副本",
+    "openOriginal": "打开原笔记",
+    "dismissConflict": "忽略",
+    "showCheckboxes": "显示复选框",
+    "hideCheckboxes": "隐藏复选框"
+  },
+  "checklist": {
+    "item": "列表项",
+    "add": "列表项",
+    "remove": "移除列表项",
+    "checked": "{count} 个已勾选项"
+  },
+  "colors": {
+    "default": "默认",
+    "coral": "珊瑚",
+    "peach": "蜜桃",
+    "sand": "沙色",
+    "mint": "薄荷",
+    "sage": "鼠尾草",
+    "fog": "雾灰",
+    "storm": "风暴",
+    "dusk": "暮色",
+    "blossom": "花开",
+    "clay": "陶土",
+    "chalk": "粉笔"
+  },
+  "format": {
+    "title": "格式",
+    "h1": "标题 1",
+    "h2": "标题 2",
+    "normal": "正文",
+    "bold": "粗体",
+    "italic": "斜体",
+    "underline": "下划线",
+    "clear": "清除格式"
+  },
+  "composer": {
+    "placeholder": "记笔记…",
+    "new": "新建笔记",
+    "newList": "新建清单"
+  },
+  "notes": {
+    "pinned": "已置顶",
+    "others": "其他",
+    "active": "笔记",
+    "archived": "归档"
+  },
+  "empty": {
+    "notes": "你添加的笔记会显示在这里",
+    "archive": "你归档的笔记会显示在这里",
+    "trash": "回收站中没有笔记",
+    "label": "还没有带此标签的笔记",
+    "search": "没有匹配的笔记",
+    "searchPrompt": "搜索你的笔记"
+  },
+  "trash": {
+    "notice": "回收站中的笔记会在 {days} 天后删除。",
+    "empty": "清空回收站",
+    "emptyTitle": "要清空回收站吗？",
+    "emptyMessage": "回收站中的所有笔记都将从你的所有设备上永久删除。"
+  },
+  "nav": {
+    "label": "主导航",
+    "notes": "笔记",
+    "archive": "归档",
+    "trash": "回收站"
+  },
+  "topbar": {
+    "menu": "主菜单",
+    "settings": "显示选项",
+    "gridView": "网格视图",
+    "listView": "列表视图"
+  },
+  "labels": {
+    "edit": "修改标签",
+    "new": "创建新标签",
+    "add": "添加标签",
+    "pickerTitle": "为笔记添加标签",
+    "filter": "输入标签名称",
+    "create": "创建“{name}”",
+    "exists": "已存在同名标签。",
+    "deleted": "标签已删除",
+    "delete": "删除标签 {name}",
+    "rename": "重命名标签 {name}",
+    "remove": "移除标签 {name}",
+    "removed": "已从笔记中移除标签"
+  },
+  "pwa": {
+    "updateReady": "有可用更新",
+    "reload": "重新加载",
+    "installHint": "请将此应用添加到主屏幕：打开 Safari 的“共享”菜单（在较新的 iPhone 上位于 ⋯ 中），然后选择“添加到主屏幕”（如果没有列出，请在“查看更多”中查找）。否则，如果一周未使用，Safari 可能会从此设备上删除你的笔记。",
+    "installFirst": "请先将此应用添加到主屏幕，这样只需登录一次：打开 Safari 的“共享”菜单（在较新的 iPhone 上位于 ⋯ 中），然后选择“添加到主屏幕”（如果没有列出，请在“查看更多”中查找）。",
+    "dismiss": "知道了"
+  },
+  "selection": {
+    "select": "选择笔记",
+    "count": "已选择 {count} 项",
+    "clear": "取消选择",
+    "labels": "更改标签",
+    "archived": "已归档 {count} 条笔记",
+    "unarchived": "已取消归档 {count} 条笔记",
+    "trashed": "已将 {count} 条笔记移至回收站",
+    "restored": "已恢复 {count} 条笔记",
+    "deleteForeverTitle": "要永久删除 {count} 条笔记吗？"
+  },
+  "settings": {
+    "downloadOnDemand": "按需下载图片",
+    "title": "设置",
+    "profile": {
+      "title": "个人资料",
+      "language": "语言",
+      "languageSystem": "与设备相同",
+      "view": "笔记布局",
+      "grid": "网格",
+      "list": "列表",
+      "timeFormat": "时间格式",
+      "hours24": "24 小时制",
+      "hours12": "12 小时制"
+    },
+    "storage": {
+      "title": "存储空间",
+      "intro": "包括笔记文本和图片，回收站中的笔记也计算在内。"
+    },
+    "device": {
+      "title": "此设备",
+      "intro": "这些设置仅适用于此设备。",
+      "textSize": "文字大小",
+      "textSizeHint": "在 iPhone 或 iPad 上，文字还会跟随系统设置的文字大小。",
+      "onDemandHint": "图片会保留在服务器上，直到你轻点它们。可为设备节省流量和空间。",
+      "usage": "此设备上已用 {size}：包括应用本身以及下载到此设备的笔记和图片",
+      "textSizes": {
+        "s": "小",
+        "m": "默认",
+        "l": "大",
+        "xl": "特大"
+      }
+    },
+    "password": {
+      "title": "密码",
+      "current": "当前密码",
+      "new": "新密码",
+      "submit": "更改密码",
+      "changed": "密码已更改。你的其他会话已退出登录。"
+    },
+    "totp": {
+      "title": "两步验证",
+      "intro": "输入密码后，还需输入身份验证器应用中的验证码。",
+      "setUp": "设置",
+      "scan": "请用身份验证器应用扫描此二维码。",
+      "qr": "用于身份验证器应用的二维码",
+      "manual": "或手动输入此密钥：",
+      "enterCode": "输入应用显示的 6 位验证码",
+      "confirm": "开启",
+      "saveCodes": "请将这些恢复码保存在安全的地方。如果手机丢失，每个恢复码可用于登录一次。它们仅在此时显示。",
+      "on": "已开启",
+      "codesLeft": "剩余 {count} 个恢复码",
+      "codeOrRecovery": "应用中的验证码或恢复码",
+      "renew": "生成新的恢复码",
+      "turnOff": "关闭"
+    },
+    "sso": {
+      "title": "单点登录（{provider}）",
+      "isLinked": "你的账号已关联 {provider}，可以用它登录。",
+      "notLinked": "关联你的 {provider} 账号即可用它登录。",
+      "unlink": "取消关联",
+      "onlyWay": "这是你唯一的登录方式，因此无法取消关联。",
+      "linked": "已关联。你现在可以使用单点登录了。"
+    },
+    "deleteAccount": {
+      "title": "删除账号",
+      "intro": "删除你的账号及所有笔记、标签和图片，服务器和此设备上的数据都会删除。此操作无法撤销。",
+      "email": "你的电子邮件地址",
+      "submit": "删除账号",
+      "confirmTitle": "要删除你的账号吗？",
+      "confirmMessage": "你的所有笔记、标签和图片都将被永久删除。",
+      "lastAdmin": "你是唯一的管理员。请先将其他人设为管理员。"
+    },
+    "sessions": {
+      "title": "会话",
+      "current": "此设备",
+      "lastUsed": "上次使用：{time}",
+      "signOut": "退出登录",
+      "signOutOthers": "在所有其他设备上退出登录",
+      "unknown": "未知设备"
+    },
+    "tokens": {
+      "title": "API 令牌",
+      "intro": "令牌可让脚本通过 REST API 读取或更改你的笔记。令牌无法访问你的账号、安全设置或管理功能。",
+      "docs": "查看 API 文档。",
+      "name": "名称",
+      "scope": "权限",
+      "read": "只读",
+      "write": "读写",
+      "expiry": "有效期",
+      "days": "{count} 天后",
+      "never": "永不",
+      "create": "创建令牌",
+      "once": "请立即复制令牌，它不会再次显示。",
+      "expires": "到期：{date}",
+      "noExpiry": "永不到期",
+      "used": "上次使用：{date}",
+      "unused": "从未使用",
+      "revoke": "吊销",
+      "revokeTitle": "要吊销“{name}”吗？",
+      "revokeMessage": "使用此令牌的脚本将立即停止工作。"
+    },
+    "security": {
+      "title": "安全"
+    }
+  },
+  "images": {
+    "add": "添加图片",
+    "newNote": "新建带图片的笔记",
+    "remove": "移除图片",
+    "download": "下载图片",
+    "viewer": "图片",
+    "previous": "上一张图片",
+    "next": "下一张图片",
+    "unsupported": "只能添加 JPEG、PNG、WebP 和 GIF 图片。",
+    "unreadable": "无法读取此图片。",
+    "too_large": "图片不能超过 {mb} MB。"
+  },
+  "search": {
+    "placeholder": "搜索",
+    "close": "关闭搜索"
+  },
+  "oidc": {
+    "signIn": "使用 {provider} 登录",
+    "link": "关联 {provider}"
+  },
+  "storage": {
+    "title": "存储空间",
+    "used": "已用 {used}，共 {limit}",
+    "usedUnlimited": "已用 {used}",
+    "full": "你的存储空间已满。请删除笔记或图片以释放空间。",
+    "fullNotice": "你的存储空间已满：你可以编辑和删除笔记，但在释放空间之前无法新建笔记或添加图片。",
+    "details": "详细信息"
+  },
+  "captcha": {
+    "title": "人机验证",
+    "failed": "无法加载人机验证。",
+    "retry": "重试"
+  }
+}

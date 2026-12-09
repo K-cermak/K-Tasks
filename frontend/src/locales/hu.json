@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Jegyzetek, amelyek offline is működnek, és szinkronizálódnak az eszközeid között.",
+    "version": "Verzió: {version}",
+    "loading": "Csatlakozás a szerverhez…",
+    "error": "Nem sikerült elérni a szervert.",
+    "showcase": "Dizájnbemutató",
+    "signedInAs": "Bejelentkezve: {name} ({email}).",
+    "signOut": "Kijelentkezés"
+  },
+  "theme": {
+    "label": "Téma",
+    "system": "Rendszer",
+    "light": "Világos",
+    "dark": "Sötét"
+  },
+  "showcase": {
+    "title": "Dizájnbemutató",
+    "intro": "Alapvezérlők és tokenek. Ez az oldal a dizájn átnézésére szolgál, később eltávolítjuk.",
+    "typography": "Tipográfia",
+    "headingSample": "Bevásárlás a hétvégére",
+    "bodySample": "A szövegtörzs 14 px-es Geist. A címkék 13 px-esek, halványabb színnel, a metaadatok 12 px-es monospace betűvel.",
+    "metaSample": "Szerkesztve: 14:32",
+    "buttons": "Gombok",
+    "primary": "Módosítások mentése",
+    "secondary": "Mégse",
+    "ghost": "További lehetőségek",
+    "danger": "Végleges törlés",
+    "disabled": "Letiltva",
+    "loading": "Küldés",
+    "iconButton": "Archiválás",
+    "pin": "Kitűzés",
+    "colour": "Szín",
+    "inputs": "Beviteli mezők",
+    "email": "E-mail",
+    "emailPlaceholder": "nev{'@'}example.com",
+    "password": "Jelszó",
+    "passwordError": "Legalább 10 karaktert használj.",
+    "displayName": "Megjelenített név",
+    "disabledInput": "Nem szerkeszthető",
+    "message": "Üzenet",
+    "messagePlaceholder": "Írj valamit…",
+    "checkboxes": "Jelölőnégyzetek",
+    "checkboxMilk": "Tej",
+    "checkboxBread": "Kenyér",
+    "checkboxDisabled": "Letiltva",
+    "notices": "Értesítések",
+    "noticeNeutral": "A kukában lévő jegyzetek 7 nap után törlődnek.",
+    "noticeInfo": "Frissítés érhető el.",
+    "noticeWarning": "3 módosítás még nincs elküldve.",
+    "noticeError": "A jelszó nem megfelelő.",
+    "noticeSuccess": "Jelszó módosítva.",
+    "tokens": "Tokenek",
+    "palette": "Jegyzetszínek",
+    "noteTitle": "Jegyzet címe",
+    "noteBody": "Tintaszínű szöveg a jegyzet színén."
+  },
+  "notFound": "Ez az oldal nem létezik.",
+  "common": {
+    "back": "Vissza",
+    "cancel": "Mégse",
+    "close": "Bezárás",
+    "undo": "Visszavonás",
+    "done": "Kész",
+    "save": "Mentés",
+    "saved": "Módosítások mentve"
+  },
+  "account": {
+    "displayName": "Megjelenített név",
+    "email": "E-mail",
+    "password": "Jelszó",
+    "passwordHint": "Legalább 10 karakter.",
+    "menu": "Fiók"
+  },
+  "setup": {
+    "title": "{name} beállítása",
+    "description": "Hozd létre a rendszergazdai fiókot. Utána másokat is meghívhatsz.",
+    "submit": "Fiók létrehozása",
+    "ssoDescription": "Jelentkezz be egyszeri bejelentkezéssel. Az első fiók lesz a rendszergazda."
+  },
+  "login": {
+    "title": "Bejelentkezés",
+    "submit": "Bejelentkezés",
+    "invalid": "Az e-mail-cím vagy a jelszó nem megfelelő.",
+    "forgot": "Elfelejtetted a jelszavad? Kérj visszaállítási linket a rendszergazdától.",
+    "noAccount": "Még nincs fiókod?",
+    "codeTitle": "Kétlépcsős azonosítás",
+    "codeHint": "Add meg a hitelesítő alkalmazásod 6 jegyű kódját vagy valamelyik helyreállítási kódodat.",
+    "code": "Kód",
+    "verify": "Ellenőrzés",
+    "invalidCode": "A kód nem megfelelő."
+  },
+  "register": {
+    "title": "Fiók létrehozása",
+    "submit": "Fiók létrehozása",
+    "haveAccount": "Már van fiókod?"
+  },
+  "invite": {
+    "title": "Meghívást kaptál",
+    "description": "A kezdéshez hozd létre a fiókodat.",
+    "submit": "Fiók létrehozása"
+  },
+  "reset": {
+    "title": "Új jelszó beállítása",
+    "description": "Fiók: {email}. A többi eszközödön kijelentkeztetünk.",
+    "newPassword": "Új jelszó",
+    "submit": "Jelszó beállítása"
+  },
+  "admin": {
+    "title": "Adminisztráció",
+    "invite": {
+      "title": "Felhasználók meghívása",
+      "description": "Az alkalmazás nem küld e-mailt. Hozz létre egy linket, és add tovább; egyszer használható, és 7 nap múlva lejár.",
+      "email": "E-mail-cím (nem kötelező)",
+      "create": "Meghívólink létrehozása",
+      "copy": "Link másolása",
+      "once": "Egyszer használható, lejárat: {date}.",
+      "anyone": "Bárki, akinél a link van",
+      "expires": "lejárat: {date}",
+      "revoke": "Meghívó visszavonása"
+    },
+    "users": {
+      "title": "Felhasználók",
+      "admin": "Admin",
+      "inactive": "Inaktív",
+      "actions": "Műveletek: {name}",
+      "resetLink": "Jelszó-visszaállítási link létrehozása",
+      "resetLinkFor": "Jelszó-visszaállítási link ehhez a felhasználóhoz: {name}. Add tovább; egyszer használható.",
+      "resetOnce": "Érvényes eddig: {date}.",
+      "resetTotp": "Kétlépcsős azonosítás kikapcsolása",
+      "resetTotpTitle": "Kikapcsolod a kétlépcsős azonosítást ennél a felhasználónál: {name}?",
+      "resetTotpMessage": "Akkor használd, ha a felhasználó a telefonját és a helyreállítási kódjait is elvesztette. Később újra beállíthatja.",
+      "makeAdmin": "Admin jog megadása",
+      "revokeAdmin": "Admin jog elvétele",
+      "deactivate": "Inaktiválás",
+      "reactivate": "Újraaktiválás",
+      "delete": "Fiók törlése",
+      "deleteTitle": "Törlöd ezt a felhasználót: {name}?",
+      "deleteMessage": "A fiókja, a jegyzetei és a képei véglegesen törlődnek."
+    },
+    "registration": {
+      "title": "Regisztráció",
+      "label": "Bárki létrehozhat fiókot",
+      "hint": "Kikapcsolt állapotban csak meghívólinkkel lehet csatlakozni."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Arra kéri a bejelentkező és a fiókot létrehozó felhasználókat, hogy igazolják, nem robotok. Az egyszeri bejelentkezést ez nem érinti.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Kikapcsolva",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (ezen a szerveren fut)"
+      },
+      "hints": {
+        "none": "Bárki ellenőrzés nélkül próbálkozhat a bejelentkezéssel vagy a regisztrációval.",
+        "recaptcha": "Egy v2-es, „Nem vagyok robot” jelölőnégyzethez tartozó kulcsot használj. A Google látja mindenkinek a címét és a böngészőjét, aki megnyitja az űrlapot.",
+        "turnstile": "A Cloudflare látja mindenkinek a címét és a böngészőjét, aki megnyitja az űrlapot.",
+        "hcaptcha": "A hCaptcha látja mindenkinek a címét és a böngészőjét, aki megnyitja az űrlapot.",
+        "altcha": "Rövid számítás a böngészőben, amelyet ez a szerver ellenőriz. Nem kell hozzá kulcs, és semmilyen harmadik félnek nem ad át adatot."
+      },
+      "placement": "Hol jelenjen meg",
+      "placements": {
+        "login": "Bejelentkezés",
+        "registration": "Regisztráció",
+        "both": "Mindkettő"
+      },
+      "siteKey": "Webhelykulcs",
+      "secretKey": "Titkos kulcs",
+      "secretKeyKept": "Már van mentett titkos kulcs. Ha meg akarod tartani, hagyd üresen.",
+      "test": "A kulcsok ellenőrzéséhez oldd meg a captchát"
+    },
+    "limits": {
+      "title": "Korlátok",
+      "range": "Adj meg egy egész számot {min} és {max} között.",
+      "trash_retention_days": {
+        "label": "Jegyzetek törlése a kukából ennyi nap után",
+        "hint": "Attól számítva, hogy a jegyzet a kukába kerül. 0 esetén a jegyzetek a kuka kézi ürítéséig megmaradnak."
+      },
+      "max_image_mb": {
+        "label": "Maximális képméret (MB)",
+        "hint": "A képeket feltöltés előtt az eszköz átméretezi; a korlát az eredményre vonatkozik."
+      },
+      "session_days": {
+        "label": "Kijelentkeztetés inaktivitás után (nap)",
+        "hint": "Meddig maradnak bejelentkezve a felhasználók, ha nem nyitják meg az alkalmazást. Minden látogatás újraindítja."
+      },
+      "shortenTitle": "Törlöd a régebbi jegyzeteket a kukából?",
+      "shortenConfirm": "Mentés és törlés",
+      "shortenMessage": "Azok a jegyzetek, amelyek {days} napnál régebben vannak a kukában, egy órán belül véglegesen törlődnek. | Azok a jegyzetek, amelyek {days} napnál régebben vannak a kukában, egy órán belül véglegesen törlődnek."
+    },
+    "status": {
+      "title": "Példány",
+      "version": "Verzió",
+      "users": "Fiókok",
+      "oidc": "Egyszeri bejelentkezés",
+      "passwordLogin": "Jelszavas bejelentkezés",
+      "yes": "Bekapcsolva",
+      "no": "Kikapcsolva"
+    },
+    "storage": {
+      "title": "Tárhely",
+      "edit": "Tárhelykorlát…",
+      "for": "Tárhelykorlát: {name}",
+      "default": "A példány alapértéke",
+      "unlimited": "Korlátlan",
+      "custom": "Egyéni",
+      "mb": "Korlát (MB)",
+      "defaultLabel": "Alapértelmezett korlát felhasználónként (MB)",
+      "defaultHint": "Hagyd üresen a korlátlan tárhelyhez. Az adminokra soha nem vonatkozik korlát."
+    }
+  },
+  "errors": {
+    "unknown": "Hiba történt. Próbáld újra.",
+    "network": "Nem sikerült elérni a szervert. Ellenőrizd a kapcsolatot.",
+    "unauthorized": "A munkameneted lejárt. Jelentkezz be újra.",
+    "password_too_short": "Legalább 10 karaktert használj.",
+    "invalid_email": "Érvényes e-mail-címet adj meg.",
+    "display_name_required": "Add meg a megjelenített nevet.",
+    "email_taken": "Ezzel az e-mail-címmel már létezik fiók.",
+    "setup_done": "Ez a példány már be van állítva.",
+    "registration_closed": "A regisztráció le van zárva. Kérj meghívót egy rendszergazdától.",
+    "invalid_link": "Ez a link érvénytelen, lejárt vagy már felhasználták.",
+    "account_disabled": "Ezt a fiókot inaktiválták.",
+    "too_many_requests": "Túl sok próbálkozás. Próbáld újra {seconds} mp múlva.",
+    "wrong_password": "A jelenlegi jelszó nem megfelelő.",
+    "wrong_email": "Az e-mail-cím nem egyezik a fiókéval.",
+    "cross_origin": "A kérés elutasítva: az alkalmazás más címen van megnyitva, mint amelyre be van állítva. Nyisd meg a beállított címen.",
+    "not_admin": "Ezt csak rendszergazda teheti meg.",
+    "self_change": "Ezt a saját fiókodon nem teheted meg.",
+    "last_admin": "A példánynak legalább egy aktív rendszergazdával kell rendelkeznie.",
+    "login_expired": "A bejelentkezés túl sokáig tartott. Kezdd újra.",
+    "invalid_code": "A kód nem megfelelő.",
+    "token_not_allowed": "Ehhez nem használhatók API-tokenek.",
+    "password_login_disabled": "Jelentkezz be egyszeri bejelentkezéssel.",
+    "oidc_failed": "Az egyszeri bejelentkezés nem sikerült. Próbáld újra.",
+    "oidc_no_account": "Még nincs fiókod. Kérd meg egy rendszergazdát, hogy hozzon létre egyet.",
+    "oidc_taken": "Ez az egyszeri bejelentkezési fiók már egy másik fiókhoz van kapcsolva.",
+    "last_login_method": "Ez az egyetlen bejelentkezési módod.",
+    "setup_required": "Először állítsd be a példányt.",
+    "totp_enabled": "A kétlépcsős azonosítás már be van kapcsolva.",
+    "no_password": "Az egyszeri bejelentkezést használó fiókok a kétlépcsős azonosítást is onnan kapják.",
+    "insufficient_scope": "Ez a token csak olvasásra jogosít.",
+    "storage_full": "Megtelt a tárhelyed. Törölj jegyzeteket vagy képeket, hogy helyet szabadíts fel.",
+    "captcha_failed": "Teljesítsd a captcha-ellenőrzést.",
+    "captcha_unavailable": "A captchaszolgáltatás nem érhető el. Próbáld újra.",
+    "captcha_secret_invalid": "A captchaszolgáltató nem fogadja el ezt a titkos kulcsot.",
+    "captcha_site_key_required": "Add meg a webhelykulcsot.",
+    "captcha_secret_key_required": "Add meg a titkos kulcsot."
+  },
+  "sync": {
+    "idle": "Indítás",
+    "syncing": "Szinkronizálás",
+    "synced": "Szinkronizálva",
+    "offline": "Offline",
+    "error": "Szinkronizálási hiba",
+    "unauthorized": "Kijelentkezve",
+    "unsent": "{count} el nem küldött módosítás | {count} el nem küldött módosítás",
+    "signInAgain": "A munkameneted lejárt. A jegyzeteid ezen az eszközön maradnak; a szinkronizáláshoz jelentkezz be újra.",
+    "rejected": "A szerver elutasított {count} módosítást. | A szerver elutasított {count} módosítást.",
+    "unsentLabel": "El nem küldött módosítások",
+    "rejectedLabel": "A szerver elutasította",
+    "lastSynced": "Utolsó szinkronizálás",
+    "never": "Soha",
+    "now": "Szinkronizálás most",
+    "pullFailed": {
+      "offline": "Offline vagy. A jegyzeteid szinkronizálódnak, amint újra online leszel.",
+      "error": "A szinkronizálás nem sikerült. Automatikusan újrapróbáljuk.",
+      "unauthorized": "A munkameneted lejárt. A jegyzeteid szinkronizálásához jelentkezz be újra."
+    },
+    "about": {
+      "idle": "Csatlakozás a szerverhez.",
+      "syncing": "Módosítások küldése és fogadása.",
+      "synced": "Az eszközön lévő minden adat a szerveren is megvan.",
+      "offline": "A módosítások ezen az eszközön mentődnek, és szinkronizálódnak, amint újra online leszel.",
+      "error": "Az utolsó szinkronizálás nem sikerült. Automatikusan újrapróbáljuk.",
+      "unauthorized": "A jegyzeteid ezen az eszközön maradnak. A szinkronizálásukhoz jelentkezz be újra."
+    }
+  },
+  "session": {
+    "unsentTitle": "Elveted az el nem küldött módosításokat?",
+    "unsentMessage": "Ezen az eszközön {count} módosítás még nem jutott el a szerverre, és elvész. | Ezen az eszközön {count} módosítás még nem jutott el a szerverre, és elvész.",
+    "discard": "Elvetés és folytatás"
+  },
+  "note": {
+    "title": "Cím",
+    "body": "Jegyzet írása…",
+    "untitled": "Cím nélküli jegyzet",
+    "emptyCard": "Üres jegyzet",
+    "editor": "Jegyzet szerkesztése",
+    "color": "Háttérszín",
+    "pin": "Jegyzet kitűzése",
+    "unpin": "Kitűzés feloldása",
+    "archive": "Archiválás",
+    "unarchive": "Archiválás visszavonása",
+    "more": "Továbbiak",
+    "delete": "Jegyzet törlése",
+    "copy": "Másolat készítése",
+    "restore": "Visszaállítás",
+    "deleteForever": "Végleges törlés",
+    "deleteForeverTitle": "Véglegesen törlöd ezt a jegyzetet?",
+    "deleteForeverMessage": "Az összes eszközödről eltávolítjuk. Ez nem vonható vissza.",
+    "archived": "Jegyzet archiválva",
+    "unarchived": "Jegyzet archiválása visszavonva",
+    "trashed": "Jegyzet a kukába helyezve",
+    "discarded": "Üres jegyzet elvetve",
+    "restored": "Jegyzet visszaállítva",
+    "copied": "Másolat létrehozva",
+    "edited": "Szerkesztve: {time}",
+    "conflictCopy": "Ütköző másolat",
+    "openOriginal": "Eredeti megnyitása",
+    "dismissConflict": "Elvetés",
+    "showCheckboxes": "Jelölőnégyzetek megjelenítése",
+    "hideCheckboxes": "Jelölőnégyzetek elrejtése"
+  },
+  "checklist": {
+    "item": "Listaelem",
+    "add": "Listaelem",
+    "remove": "Elem eltávolítása",
+    "checked": "{count} bejelölt elem | {count} bejelölt elem"
+  },
+  "colors": {
+    "default": "Alapértelmezett",
+    "coral": "Korall",
+    "peach": "Barack",
+    "sand": "Homok",
+    "mint": "Menta",
+    "sage": "Zsálya",
+    "fog": "Köd",
+    "storm": "Vihar",
+    "dusk": "Alkony",
+    "blossom": "Virág",
+    "clay": "Agyag",
+    "chalk": "Kréta"
+  },
+  "format": {
+    "title": "Formázás",
+    "h1": "Címsor 1",
+    "h2": "Címsor 2",
+    "normal": "Normál szöveg",
+    "bold": "Félkövér",
+    "italic": "Dőlt",
+    "underline": "Aláhúzott",
+    "clear": "Formázás törlése"
+  },
+  "composer": {
+    "placeholder": "Jegyzet írása…",
+    "new": "Új jegyzet",
+    "newList": "Új lista"
+  },
+  "notes": {
+    "pinned": "Kitűzött",
+    "others": "Egyéb",
+    "active": "Jegyzetek",
+    "archived": "Archívum"
+  },
+  "empty": {
+    "notes": "A hozzáadott jegyzeteid itt jelennek meg",
+    "archive": "Az archivált jegyzeteid itt jelennek meg",
+    "trash": "Nincs jegyzet a kukában",
+    "label": "Még nincs jegyzet ezzel a címkével",
+    "search": "Nincs találat",
+    "searchPrompt": "Keresés a jegyzeteidben"
+  },
+  "trash": {
+    "notice": "A kukában lévő jegyzetek {days} nap után törlődnek. | A kukában lévő jegyzetek {days} nap után törlődnek.",
+    "empty": "Kuka ürítése",
+    "emptyTitle": "Kiüríted a kukát?",
+    "emptyMessage": "A kukában lévő összes jegyzet véglegesen törlődik, az összes eszközödön."
+  },
+  "nav": {
+    "label": "Fő navigáció",
+    "notes": "Jegyzetek",
+    "archive": "Archívum",
+    "trash": "Kuka"
+  },
+  "topbar": {
+    "menu": "Főmenü",
+    "settings": "Megjelenítési beállítások",
+    "gridView": "Rácsnézet",
+    "listView": "Listanézet"
+  },
+  "labels": {
+    "edit": "Címkék szerkesztése",
+    "new": "Új címke létrehozása",
+    "add": "Címke hozzáadása",
+    "pickerTitle": "Jegyzet címkézése",
+    "filter": "Add meg a címke nevét",
+    "create": "„{name}” létrehozása",
+    "exists": "Már van ilyen nevű címke.",
+    "deleted": "Címke törölve",
+    "delete": "Címke törlése: {name}",
+    "rename": "Címke átnevezése: {name}",
+    "remove": "Címke eltávolítása: {name}",
+    "removed": "Címke eltávolítva a jegyzetről"
+  },
+  "pwa": {
+    "updateReady": "Frissítés érhető el",
+    "reload": "Újratöltés",
+    "installHint": "Add hozzá az alkalmazást a kezdőképernyőhöz: nyisd meg a Safari Megosztás menüjét (újabb iPhone-okon a ⋯ alatt van), majd válaszd a „Főképernyőhöz adás” lehetőséget (a „Továbbiak megjelenítése” alatt, ha nem látod). Különben a Safari egy hét használaton kívüli idő után törölheti a jegyzeteidet erről az eszközről.",
+    "installFirst": "Először add hozzá az alkalmazást a kezdőképernyőhöz, így csak egyszer kell bejelentkezned: nyisd meg a Safari Megosztás menüjét (újabb iPhone-okon a ⋯ alatt van), majd válaszd a „Főképernyőhöz adás” lehetőséget (a „Továbbiak megjelenítése” alatt, ha nem látod).",
+    "dismiss": "Értem"
+  },
+  "selection": {
+    "select": "Jegyzet kijelölése",
+    "count": "{count} kijelölve",
+    "clear": "Kijelölés megszüntetése",
+    "labels": "Címkék módosítása",
+    "archived": "{count} jegyzet archiválva | {count} jegyzet archiválva",
+    "unarchived": "{count} jegyzet archiválása visszavonva | {count} jegyzet archiválása visszavonva",
+    "trashed": "{count} jegyzet a kukába helyezve | {count} jegyzet a kukába helyezve",
+    "restored": "{count} jegyzet visszaállítva | {count} jegyzet visszaállítva",
+    "deleteForeverTitle": "Véglegesen törlöd ezt a jegyzetet? | Véglegesen törölsz {count} jegyzetet?"
+  },
+  "settings": {
+    "downloadOnDemand": "Képek letöltése igény szerint",
+    "title": "Beállítások",
+    "profile": {
+      "title": "Profil",
+      "language": "Nyelv",
+      "languageSystem": "Az eszköz nyelve",
+      "view": "Jegyzetek elrendezése",
+      "grid": "Rács",
+      "list": "Lista",
+      "timeFormat": "Időformátum",
+      "hours24": "24 órás",
+      "hours12": "12 órás"
+    },
+    "storage": {
+      "title": "Tárhely",
+      "intro": "A jegyzeteid szövege és a képeid, a kukában lévő jegyzetekkel együtt."
+    },
+    "device": {
+      "title": "Ez az eszköz",
+      "intro": "Ezek a beállítások csak erre az eszközre vonatkoznak.",
+      "textSize": "Szövegméret",
+      "textSizeHint": "iPhone-on és iPaden a szöveg a rendszerben beállított szövegmérethez is igazodik.",
+      "onDemandHint": "A képek a szerveren maradnak, amíg rájuk nem koppintasz. Adatforgalmat és tárhelyet takarít meg az eszközön.",
+      "usage": "Ezen az eszközön foglalt hely: {size} – maga az alkalmazás és a rá letöltött jegyzetek és képek",
+      "textSizes": {
+        "s": "Kicsi",
+        "m": "Alapértelmezett",
+        "l": "Nagy",
+        "xl": "Nagyon nagy"
+      }
+    },
+    "password": {
+      "title": "Jelszó",
+      "current": "Jelenlegi jelszó",
+      "new": "Új jelszó",
+      "submit": "Jelszó módosítása",
+      "changed": "Jelszó módosítva. A többi munkamenetedből kijelentkeztettünk."
+    },
+    "totp": {
+      "title": "Kétlépcsős azonosítás",
+      "intro": "A jelszó után egy hitelesítő alkalmazás kódját is kéri.",
+      "setUp": "Beállítás",
+      "scan": "Olvasd be ezt a kódot a hitelesítő alkalmazással.",
+      "qr": "QR-kód a hitelesítő alkalmazáshoz",
+      "manual": "Vagy add meg kézzel ezt a kulcsot:",
+      "enterCode": "Írd be az alkalmazásban megjelenő 6 jegyű kódot",
+      "confirm": "Bekapcsolás",
+      "saveCodes": "Mentsd el ezeket a helyreállítási kódokat egy biztonságos helyre. Ha elveszíted a telefonodat, mindegyikkel egyszer bejelentkezhetsz. Csak most jelennek meg.",
+      "on": "Bekapcsolva",
+      "codesLeft": "{count} helyreállítási kód maradt | {count} helyreállítási kód maradt",
+      "codeOrRecovery": "Kód az alkalmazásból vagy helyreállítási kód",
+      "renew": "Új helyreállítási kódok",
+      "turnOff": "Kikapcsolás"
+    },
+    "sso": {
+      "title": "Egyszeri bejelentkezés ({provider})",
+      "isLinked": "A fiókod össze van kapcsolva a következővel: {provider}. Bejelentkezhetsz vele.",
+      "notLinked": "Kapcsold össze a fiókodat a következővel: {provider}. Utána bejelentkezhetsz vele.",
+      "unlink": "Leválasztás",
+      "onlyWay": "Ez az egyetlen bejelentkezési módod, ezért nem választható le.",
+      "linked": "Összekapcsolva. Mostantól egyszeri bejelentkezéssel is beléphetsz."
+    },
+    "deleteAccount": {
+      "title": "Fiók törlése",
+      "intro": "Törli a fiókodat az összes jegyzeteddel, címkéddel és képeddel együtt, a szerveren és ezen az eszközön is. Ez nem vonható vissza.",
+      "email": "Az e-mail-címed",
+      "submit": "Fiók törlése",
+      "confirmTitle": "Törlöd a fiókodat?",
+      "confirmMessage": "Az összes jegyzeted, címkéd és képed véglegesen törlődik.",
+      "lastAdmin": "Te vagy az egyetlen rendszergazda. Előbb tegyél meg rendszergazdának valaki mást."
+    },
+    "sessions": {
+      "title": "Munkamenetek",
+      "current": "Ez az eszköz",
+      "lastUsed": "Utoljára használva: {time}",
+      "signOut": "Kijelentkezés",
+      "signOutOthers": "Kijelentkezés minden más eszközön",
+      "unknown": "Ismeretlen eszköz"
+    },
+    "tokens": {
+      "title": "API-tokenek",
+      "intro": "A tokenekkel szkriptek olvashatják vagy módosíthatják a jegyzeteidet a REST API-n keresztül. A fiókodhoz, a biztonsági beállításokhoz és az adminisztrációhoz nem férnek hozzá.",
+      "docs": "Olvasd el az API dokumentációját.",
+      "name": "Név",
+      "scope": "Hozzáférés",
+      "read": "Olvasás",
+      "write": "Olvasás és írás",
+      "expiry": "Lejárat",
+      "days": "{count} nap múlva | {count} nap múlva",
+      "never": "Soha",
+      "create": "Token létrehozása",
+      "once": "Másold ki most a tokent. Később már nem jelenik meg.",
+      "expires": "lejár: {date}",
+      "noExpiry": "nem jár le",
+      "used": "használva: {date}",
+      "unused": "még nem használták",
+      "revoke": "Visszavonás",
+      "revokeTitle": "Visszavonod ezt a tokent: „{name}”?",
+      "revokeMessage": "Az ezt a tokent használó szkriptek azonnal leállnak."
+    },
+    "security": {
+      "title": "Biztonság"
+    }
+  },
+  "images": {
+    "add": "Kép hozzáadása",
+    "newNote": "Új jegyzet képpel",
+    "remove": "Kép eltávolítása",
+    "download": "Kép letöltése",
+    "viewer": "Kép",
+    "previous": "Előző kép",
+    "next": "Következő kép",
+    "unsupported": "Csak JPEG, PNG, WebP és GIF formátumú képek adhatók hozzá.",
+    "unreadable": "Ezt a képet nem sikerült beolvasni.",
+    "too_large": "Egy kép legfeljebb {mb} MB méretű lehet."
+  },
+  "search": {
+    "placeholder": "Keresés",
+    "close": "Keresés bezárása"
+  },
+  "oidc": {
+    "signIn": "Bejelentkezés ezzel: {provider}",
+    "link": "Összekapcsolás: {provider}"
+  },
+  "storage": {
+    "title": "Tárhely",
+    "used": "{used} / {limit} felhasználva",
+    "usedUnlimited": "{used} felhasználva",
+    "full": "Megtelt a tárhelyed. Törölj jegyzeteket vagy képeket, hogy helyet szabadíts fel.",
+    "fullNotice": "Megtelt a tárhelyed: a jegyzeteket szerkesztheted és törölheted, de új jegyzetet nem hozhatsz létre, és képet sem adhatsz hozzá, amíg nem szabadítasz fel helyet.",
+    "details": "Részletek"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "A captchát nem sikerült betölteni.",
+    "retry": "Újrapróbálás"
+  }
+}

@@ -1,0 +1,97 @@
+/*
+ * Design tokens: colours, type and motion. Plain CSS custom properties with no dependencies, so the
+ * file can be copied into any project; base.css and ui.css build on it.
+ *
+ * Colours use light-dark(), which follows color-scheme: switching the theme only flips that one
+ * property, through data-theme="light" or "dark" on the root element (no attribute: the system's).
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffffff, #0a0a0a);
+  --ink: light-dark(#171717, #ededed);
+  --muted: light-dark(#666666, #a1a1a1);
+  /* Below 4.5:1 on white: placeholders, disabled controls and decorative icons only. */
+  --faint: light-dark(#8f8f8f, #8f8f8f);
+  --line: light-dark(#eaeaea, #2e2e2e);
+  --line-hover: light-dark(#c9c9c9, #454545);
+  --ring: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.14));
+  --accent: #1f6fd6;
+  --accent-hover: #1a5fc8;
+  --on-accent: #ffffff;
+  --danger: light-dark(#d1242f, #ff6369);
+  --warning: light-dark(#b45309, #f5a524);
+  --success: light-dark(#18803a, #3fb950);
+  --hover-tint: color-mix(in srgb, var(--ink) 6%, transparent);
+  /* Behind dialogs and the phone drawer. Black in both themes: a mix of ink would lighten a dark page. */
+  --scrim: light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.6));
+  --float: light-dark(0 8px 24px -6px rgb(0 0 0 / 0.12), 0 8px 24px -6px rgb(0 0 0 / 0.6));
+
+  --font-text: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Only for codes that are read character by character: secrets, recovery codes, tokens. */
+  --font-code: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* The type unit, 16 px at the default text size. Every font size is a multiple of it, so a larger
+     text size (data-text-size on the root, or iOS's own below) enlarges the text without scaling
+     the layout around it, which stays in px. */
+  --text-scale: 1;
+  --type: calc(1rem * var(--text-scale));
+  --size-body: calc(var(--type) * 0.875); /* 14 px */
+  --size-label: calc(var(--type) * 0.8125); /* 13 px */
+  --size-meta: calc(var(--type) * 0.75); /* 12 px */
+
+  --motion-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-fast: 150ms;
+  --motion: 240ms;
+  /* A box travelling across the screen, such as a card growing into a dialog. The ease-out curve
+     above covers most of such a distance in the first frame or two, which reads as a jump, so this
+     one starts gently. */
+  --motion-travel-ease: cubic-bezier(0.2, 0, 0, 1);
+  --motion-travel-in: 210ms;
+  --motion-travel-out: 180ms;
+
+  --note-default: var(--bg);
+  --note-coral: light-dark(#faafa8, #77172e);
+  --note-peach: light-dark(#f39f76, #692b17);
+  --note-sand: light-dark(#fff8b8, #7c4a03);
+  --note-mint: light-dark(#e2f6d3, #264d3b);
+  --note-sage: light-dark(#b4ddd3, #0c625d);
+  --note-fog: light-dark(#d4e4ed, #256377);
+  --note-storm: light-dark(#aeccdc, #284255);
+  --note-dusk: light-dark(#d3bfdb, #472e5b);
+  --note-blossom: light-dark(#f6e2dd, #6c394f);
+  --note-clay: light-dark(#e9e3d4, #4b443a);
+  --note-chalk: light-dark(#efeff1, #232427);
+}
+
+:root[data-text-size='s'] {
+  --text-scale: 0.875;
+}
+
+:root[data-text-size='l'] {
+  --text-scale: 1.125;
+}
+
+:root[data-text-size='xl'] {
+  --text-scale: 1.25;
+}
+
+/*
+ * On iOS the root takes the system text size (Dynamic Type), 17 px by default, and the type unit is
+ * scaled back so that the default still gives 16 px. It stops at twice the default, past which
+ * notes would be a word or two per line. macOS Safari knows the keyword too but has no such setting,
+ * so -webkit-touch-callout, which only iOS supports, keeps it to iOS.
+ */
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+  :root {
+    font: -apple-system-body;
+    --type: min(calc(1rem * 16 / 17 * var(--text-scale)), 32px);
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

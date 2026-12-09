@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Notas que funcionan sin conexión y se sincronizan entre tus dispositivos.",
+    "version": "Versión {version}",
+    "loading": "Conectando con el servidor…",
+    "error": "No se ha podido conectar con el servidor.",
+    "showcase": "Muestra de diseño",
+    "signedInAs": "Has iniciado sesión como {name} ({email}).",
+    "signOut": "Cerrar sesión"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "showcase": {
+    "title": "Muestra de diseño",
+    "intro": "Controles básicos y tokens. Esta página sirve para revisar el diseño y se eliminará.",
+    "typography": "Tipografía",
+    "headingSample": "La compra del fin de semana",
+    "bodySample": "El texto del cuerpo es Geist a 14 px. Las etiquetas van a 13 px en el color atenuado y los metadatos, a 12 px en monoespaciada.",
+    "metaSample": "Editada: 14:32",
+    "buttons": "Botones",
+    "primary": "Guardar cambios",
+    "secondary": "Cancelar",
+    "ghost": "Más opciones",
+    "danger": "Eliminar definitivamente",
+    "disabled": "Desactivado",
+    "loading": "Enviando",
+    "iconButton": "Archivar",
+    "pin": "Fijar",
+    "colour": "Color",
+    "inputs": "Campos",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "tu{'@'}ejemplo.com",
+    "password": "Contraseña",
+    "passwordError": "Usa al menos 10 caracteres.",
+    "displayName": "Nombre visible",
+    "disabledInput": "No editable",
+    "message": "Mensaje",
+    "messagePlaceholder": "Escribe algo…",
+    "checkboxes": "Casillas",
+    "checkboxMilk": "Leche",
+    "checkboxBread": "Pan",
+    "checkboxDisabled": "Desactivada",
+    "notices": "Avisos",
+    "noticeNeutral": "Las notas de la papelera se eliminan a los 7 días.",
+    "noticeInfo": "Hay una actualización disponible.",
+    "noticeWarning": "Aún no se han enviado 3 cambios.",
+    "noticeError": "La contraseña no es correcta.",
+    "noticeSuccess": "Contraseña cambiada.",
+    "tokens": "Tokens",
+    "palette": "Colores de las notas",
+    "noteTitle": "Título de la nota",
+    "noteBody": "Texto en tinta sobre el color de la nota."
+  },
+  "notFound": "Esta página no existe.",
+  "common": {
+    "back": "Atrás",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "undo": "Deshacer",
+    "done": "Hecho",
+    "save": "Guardar",
+    "saved": "Cambios guardados"
+  },
+  "account": {
+    "displayName": "Nombre visible",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "passwordHint": "Al menos 10 caracteres.",
+    "menu": "Cuenta"
+  },
+  "setup": {
+    "title": "Configurar {name}",
+    "description": "Crea la cuenta de administrador. Después podrás invitar a otras personas.",
+    "submit": "Crear cuenta",
+    "ssoDescription": "Usa el inicio de sesión único para entrar. La primera cuenta será la de administrador."
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "submit": "Iniciar sesión",
+    "invalid": "El correo electrónico o la contraseña no son correctos.",
+    "forgot": "¿Has olvidado la contraseña? Pide a tu administrador un enlace para restablecerla.",
+    "noAccount": "¿Aún no tienes cuenta?",
+    "codeTitle": "Verificación en dos pasos",
+    "codeHint": "Introduce el código de 6 dígitos de tu app de autenticación o uno de tus códigos de recuperación.",
+    "code": "Código",
+    "verify": "Verificar",
+    "invalidCode": "El código no es correcto."
+  },
+  "register": {
+    "title": "Crear una cuenta",
+    "submit": "Crear cuenta",
+    "haveAccount": "¿Ya tienes una cuenta?"
+  },
+  "invite": {
+    "title": "Te han invitado",
+    "description": "Crea tu cuenta para empezar.",
+    "submit": "Crear cuenta"
+  },
+  "reset": {
+    "title": "Establecer una nueva contraseña",
+    "description": "Para {email}. Se cerrará la sesión en tus otros dispositivos.",
+    "newPassword": "Nueva contraseña",
+    "submit": "Establecer contraseña"
+  },
+  "admin": {
+    "title": "Administración",
+    "invite": {
+      "title": "Invitar a personas",
+      "description": "La app no envía correos. Crea un enlace y compártelo: funciona una sola vez y caduca a los 7 días.",
+      "email": "Correo electrónico (opcional)",
+      "create": "Crear enlace de invitación",
+      "copy": "Copiar enlace",
+      "once": "Funciona una sola vez, hasta el {date}.",
+      "anyone": "Cualquiera con el enlace",
+      "expires": "hasta el {date}",
+      "revoke": "Revocar invitación"
+    },
+    "users": {
+      "title": "Usuarios",
+      "admin": "Admin",
+      "inactive": "Desactivado",
+      "actions": "Acciones para {name}",
+      "resetLink": "Crear enlace para restablecer la contraseña",
+      "resetLinkFor": "Enlace para restablecer la contraseña de {name}. Compártelo: funciona una sola vez.",
+      "resetOnce": "Válido hasta el {date}.",
+      "resetTotp": "Desactivar la verificación en dos pasos",
+      "resetTotpTitle": "¿Desactivar la verificación en dos pasos de {name}?",
+      "resetTotpMessage": "Úsalo cuando haya perdido el teléfono y los códigos de recuperación. Podrá volver a configurarla.",
+      "makeAdmin": "Hacer administrador",
+      "revokeAdmin": "Quitar permisos de administrador",
+      "deactivate": "Desactivar",
+      "reactivate": "Reactivar",
+      "delete": "Eliminar cuenta",
+      "deleteTitle": "¿Eliminar a {name}?",
+      "deleteMessage": "Su cuenta, sus notas y sus imágenes se eliminarán definitivamente."
+    },
+    "registration": {
+      "title": "Registro",
+      "label": "Permitir que cualquiera cree una cuenta",
+      "hint": "Si está desactivado, solo es posible registrarse con un enlace de invitación."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Pide a quien inicie sesión o cree una cuenta que demuestre que no es un bot. No afecta al inicio de sesión único.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Desactivado",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (se ejecuta en este servidor)"
+      },
+      "hints": {
+        "none": "Cualquiera puede intentar iniciar sesión o registrarse sin comprobación.",
+        "recaptcha": "Usa una clave de la casilla «No soy un robot» de la v2. Google ve la dirección y el navegador de todos los que abren el formulario.",
+        "turnstile": "Cloudflare ve la dirección y el navegador de todos los que abren el formulario.",
+        "hcaptcha": "hCaptcha ve la dirección y el navegador de todos los que abren el formulario.",
+        "altcha": "Un breve cálculo en el navegador que comprueba este servidor. No necesita claves ni informa a terceros."
+      },
+      "placement": "Pedir en",
+      "placements": {
+        "login": "Inicio de sesión",
+        "registration": "Registro",
+        "both": "Ambos"
+      },
+      "siteKey": "Clave del sitio",
+      "secretKey": "Clave secreta",
+      "secretKeyKept": "Hay una clave secreta guardada. Deja este campo vacío para conservarla.",
+      "test": "Resuelve el captcha para confirmar que las claves funcionan"
+    },
+    "limits": {
+      "title": "Límites",
+      "range": "Introduce un número entero entre {min} y {max}.",
+      "trash_retention_days": {
+        "label": "Eliminar notas de la papelera después de (días)",
+        "hint": "Se cuenta desde que la nota se mueve a la papelera. Con 0, las notas se conservan hasta que se vacía la papelera manualmente."
+      },
+      "max_image_mb": {
+        "label": "Tamaño máximo de imagen (MB)",
+        "hint": "Las imágenes se reducen en el dispositivo antes de subirlas; el límite se aplica al resultado."
+      },
+      "session_days": {
+        "label": "Cerrar sesión tras inactividad (días)",
+        "hint": "Cuánto tiempo se mantiene la sesión iniciada sin abrir la app. Cada visita reinicia el plazo."
+      },
+      "shortenTitle": "¿Eliminar las notas más antiguas de la papelera?",
+      "shortenConfirm": "Guardar y eliminar",
+      "shortenMessage": "Las notas que lleven en la papelera más de {days} día se eliminarán definitivamente en la próxima hora. | Las notas que lleven en la papelera más de {days} días se eliminarán definitivamente en la próxima hora."
+    },
+    "status": {
+      "title": "Instancia",
+      "version": "Versión",
+      "users": "Cuentas",
+      "oidc": "Inicio de sesión único",
+      "passwordLogin": "Inicio de sesión con contraseña",
+      "yes": "Activado",
+      "no": "Desactivado"
+    },
+    "storage": {
+      "title": "Almacenamiento",
+      "edit": "Límite de almacenamiento…",
+      "for": "Límite de almacenamiento de {name}",
+      "default": "Valor predeterminado de la instancia",
+      "unlimited": "Ilimitado",
+      "custom": "Personalizado",
+      "mb": "Límite en MB",
+      "defaultLabel": "Límite predeterminado por usuario (MB)",
+      "defaultHint": "Déjalo vacío para que sea ilimitado. Los administradores nunca tienen límite."
+    }
+  },
+  "errors": {
+    "unknown": "Se ha producido un error. Inténtalo de nuevo.",
+    "network": "No se ha podido conectar con el servidor. Comprueba tu conexión.",
+    "unauthorized": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
+    "password_too_short": "Usa al menos 10 caracteres.",
+    "invalid_email": "Introduce un correo electrónico válido.",
+    "display_name_required": "Introduce un nombre visible.",
+    "email_taken": "Ya existe una cuenta con este correo electrónico.",
+    "setup_done": "Esta instancia ya está configurada.",
+    "registration_closed": "El registro está cerrado. Pide una invitación a un administrador.",
+    "invalid_link": "Este enlace no es válido, ha caducado o ya se ha usado.",
+    "account_disabled": "Esta cuenta se ha desactivado.",
+    "too_many_requests": "Demasiados intentos. Inténtalo de nuevo en {seconds} s.",
+    "wrong_password": "La contraseña actual no es correcta.",
+    "wrong_email": "El correo electrónico no coincide con esta cuenta.",
+    "cross_origin": "Se ha rechazado la solicitud: la app está abierta en una dirección distinta de la configurada. Ábrela en su dirección configurada.",
+    "not_admin": "Solo los administradores pueden hacer esto.",
+    "self_change": "No puedes hacer esto con tu propia cuenta.",
+    "last_admin": "La instancia debe tener al menos un administrador activo.",
+    "login_expired": "El inicio de sesión ha tardado demasiado. Vuelve a empezar.",
+    "invalid_code": "El código no es correcto.",
+    "token_not_allowed": "Los tokens de API no se pueden usar para esto.",
+    "password_login_disabled": "Usa el inicio de sesión único para entrar.",
+    "oidc_failed": "El inicio de sesión único no ha funcionado. Inténtalo de nuevo.",
+    "oidc_no_account": "Aún no tienes cuenta. Pide a un administrador que te cree una.",
+    "oidc_taken": "Esa cuenta de inicio de sesión único ya está vinculada a otra cuenta.",
+    "last_login_method": "Es tu única forma de iniciar sesión.",
+    "setup_required": "Primero configura la instancia.",
+    "totp_enabled": "La verificación en dos pasos ya está activada.",
+    "no_password": "Las cuentas que usan el inicio de sesión único obtienen de él la verificación en dos pasos.",
+    "insufficient_scope": "Este token solo permite leer.",
+    "storage_full": "Tu almacenamiento está lleno. Elimina notas o imágenes para liberar espacio.",
+    "captcha_failed": "Completa la comprobación del captcha.",
+    "captcha_unavailable": "No se ha podido conectar con el servicio de captcha. Inténtalo de nuevo.",
+    "captcha_secret_invalid": "El proveedor del captcha no acepta esta clave secreta.",
+    "captcha_site_key_required": "Introduce la clave del sitio.",
+    "captcha_secret_key_required": "Introduce la clave secreta."
+  },
+  "sync": {
+    "idle": "Iniciando",
+    "syncing": "Sincronizando",
+    "synced": "Sincronizado",
+    "offline": "Sin conexión",
+    "error": "Error de sincronización",
+    "unauthorized": "Sesión cerrada",
+    "unsent": "{count} cambio sin enviar | {count} cambios sin enviar",
+    "signInAgain": "Tu sesión ha caducado. Tus notas siguen en este dispositivo; vuelve a iniciar sesión para sincronizarlas.",
+    "rejected": "El servidor ha rechazado {count} cambio. | El servidor ha rechazado {count} cambios.",
+    "unsentLabel": "Cambios sin enviar",
+    "rejectedLabel": "Rechazados por el servidor",
+    "lastSynced": "Última sincronización",
+    "never": "Nunca",
+    "now": "Sincronizar ahora",
+    "pullFailed": {
+      "offline": "No tienes conexión. Tus notas se sincronizarán cuando vuelvas a estar en línea.",
+      "error": "No se ha podido sincronizar. Se reintentará automáticamente.",
+      "unauthorized": "Tu sesión ha caducado. Vuelve a iniciar sesión para sincronizar tus notas."
+    },
+    "about": {
+      "idle": "Conectando con el servidor.",
+      "syncing": "Enviando y recibiendo cambios.",
+      "synced": "Todo lo que hay en este dispositivo está en el servidor.",
+      "offline": "Los cambios se guardan en este dispositivo y se sincronizarán cuando vuelvas a estar en línea.",
+      "error": "La última sincronización ha fallado. Se reintentará automáticamente.",
+      "unauthorized": "Tus notas siguen en este dispositivo. Vuelve a iniciar sesión para sincronizarlas."
+    }
+  },
+  "session": {
+    "unsentTitle": "¿Descartar los cambios sin enviar?",
+    "unsentMessage": "Este dispositivo tiene {count} cambio que no ha llegado al servidor. Se perderá. | Este dispositivo tiene {count} cambios que no han llegado al servidor. Se perderán.",
+    "discard": "Descartar y continuar"
+  },
+  "note": {
+    "title": "Título",
+    "body": "Crea una nota…",
+    "untitled": "Nota sin título",
+    "emptyCard": "Nota vacía",
+    "editor": "Editar nota",
+    "color": "Color de fondo",
+    "pin": "Fijar nota",
+    "unpin": "Dejar de fijar nota",
+    "archive": "Archivar",
+    "unarchive": "Desarchivar",
+    "more": "Más",
+    "delete": "Eliminar nota",
+    "copy": "Hacer una copia",
+    "restore": "Restaurar",
+    "deleteForever": "Eliminar definitivamente",
+    "deleteForeverTitle": "¿Eliminar esta nota definitivamente?",
+    "deleteForeverMessage": "Se quitará de todos tus dispositivos. No se puede deshacer.",
+    "archived": "Nota archivada",
+    "unarchived": "Nota desarchivada",
+    "trashed": "Nota movida a la papelera",
+    "discarded": "Nota vacía descartada",
+    "restored": "Nota restaurada",
+    "copied": "Copia creada",
+    "edited": "Editada: {time}",
+    "conflictCopy": "Copia en conflicto",
+    "openOriginal": "Abrir original",
+    "dismissConflict": "Ignorar",
+    "showCheckboxes": "Mostrar casillas",
+    "hideCheckboxes": "Ocultar casillas"
+  },
+  "checklist": {
+    "item": "Elemento de lista",
+    "add": "Elemento de lista",
+    "remove": "Quitar elemento",
+    "checked": "{count} elemento marcado | {count} elementos marcados"
+  },
+  "colors": {
+    "default": "Predeterminado",
+    "coral": "Coral",
+    "peach": "Melocotón",
+    "sand": "Arena",
+    "mint": "Menta",
+    "sage": "Salvia",
+    "fog": "Niebla",
+    "storm": "Tormenta",
+    "dusk": "Crepúsculo",
+    "blossom": "Flor",
+    "clay": "Arcilla",
+    "chalk": "Tiza"
+  },
+  "format": {
+    "title": "Formato",
+    "h1": "Título 1",
+    "h2": "Título 2",
+    "normal": "Texto normal",
+    "bold": "Negrita",
+    "italic": "Cursiva",
+    "underline": "Subrayado",
+    "clear": "Borrar formato"
+  },
+  "composer": {
+    "placeholder": "Crea una nota…",
+    "new": "Nueva nota",
+    "newList": "Nueva lista"
+  },
+  "notes": {
+    "pinned": "Fijadas",
+    "others": "Otras",
+    "active": "Notas",
+    "archived": "Archivo"
+  },
+  "empty": {
+    "notes": "Las notas que añadas aparecerán aquí",
+    "archive": "Tus notas archivadas aparecerán aquí",
+    "trash": "No hay notas en la papelera",
+    "label": "Aún no hay notas con esta etiqueta",
+    "search": "No hay notas que coincidan",
+    "searchPrompt": "Busca en tus notas"
+  },
+  "trash": {
+    "notice": "Las notas de la papelera se eliminan al cabo de {days} día. | Las notas de la papelera se eliminan al cabo de {days} días.",
+    "empty": "Vaciar papelera",
+    "emptyTitle": "¿Vaciar la papelera?",
+    "emptyMessage": "Todas las notas de la papelera se eliminarán definitivamente en todos tus dispositivos."
+  },
+  "nav": {
+    "label": "Principal",
+    "notes": "Notas",
+    "archive": "Archivo",
+    "trash": "Papelera"
+  },
+  "topbar": {
+    "menu": "Menú principal",
+    "settings": "Opciones de visualización",
+    "gridView": "Vista de cuadrícula",
+    "listView": "Vista de lista"
+  },
+  "labels": {
+    "edit": "Editar etiquetas",
+    "new": "Crear etiqueta",
+    "add": "Añadir etiqueta",
+    "pickerTitle": "Etiquetar nota",
+    "filter": "Introduce el nombre de la etiqueta",
+    "create": "Crear «{name}»",
+    "exists": "Ya existe una etiqueta con este nombre.",
+    "deleted": "Etiqueta eliminada",
+    "delete": "Eliminar la etiqueta {name}",
+    "rename": "Cambiar el nombre de la etiqueta {name}",
+    "remove": "Quitar la etiqueta {name}",
+    "removed": "Etiqueta quitada de la nota"
+  },
+  "pwa": {
+    "updateReady": "Actualización disponible",
+    "reload": "Recargar",
+    "installHint": "Añade esta app a tu pantalla de inicio: abre el menú Compartir de Safari (en los iPhone más recientes está en ⋯) y elige «Añadir a pantalla de inicio» (en «Ver más» si no aparece). Si no, Safari podría borrar tus notas de este dispositivo tras una semana sin usarla.",
+    "installFirst": "Añade primero la app a tu pantalla de inicio para iniciar sesión solo una vez: abre el menú Compartir de Safari (en los iPhone más recientes está en ⋯) y elige «Añadir a pantalla de inicio» (en «Ver más» si no aparece).",
+    "dismiss": "Entendido"
+  },
+  "selection": {
+    "select": "Seleccionar nota",
+    "count": "Seleccionadas: {count}",
+    "clear": "Borrar selección",
+    "labels": "Cambiar etiquetas",
+    "archived": "{count} nota archivada | {count} notas archivadas",
+    "unarchived": "{count} nota desarchivada | {count} notas desarchivadas",
+    "trashed": "{count} nota movida a la papelera | {count} notas movidas a la papelera",
+    "restored": "{count} nota restaurada | {count} notas restauradas",
+    "deleteForeverTitle": "¿Eliminar esta nota definitivamente? | ¿Eliminar {count} notas definitivamente?"
+  },
+  "settings": {
+    "downloadOnDemand": "Descargar imágenes bajo demanda",
+    "title": "Ajustes",
+    "profile": {
+      "title": "Perfil",
+      "language": "Idioma",
+      "languageSystem": "El mismo que el dispositivo",
+      "view": "Diseño de las notas",
+      "grid": "Cuadrícula",
+      "list": "Lista",
+      "timeFormat": "Formato de hora",
+      "hours24": "24 horas",
+      "hours12": "12 horas"
+    },
+    "storage": {
+      "title": "Almacenamiento",
+      "intro": "El texto de tus notas y tus imágenes, incluidas las notas de la papelera."
+    },
+    "device": {
+      "title": "Este dispositivo",
+      "intro": "Estos ajustes solo se aplican a este dispositivo.",
+      "textSize": "Tamaño del texto",
+      "textSizeHint": "En un iPhone o iPad, el texto también sigue el tamaño de texto del sistema.",
+      "onDemandHint": "Las imágenes se quedan en el servidor hasta que las tocas. Ahorra datos y espacio en el dispositivo.",
+      "usage": "{size} en este dispositivo: la propia app y las notas e imágenes descargadas en él",
+      "textSizes": {
+        "s": "Pequeño",
+        "m": "Predeterminado",
+        "l": "Grande",
+        "xl": "Muy grande"
+      }
+    },
+    "password": {
+      "title": "Contraseña",
+      "current": "Contraseña actual",
+      "new": "Nueva contraseña",
+      "submit": "Cambiar contraseña",
+      "changed": "Contraseña cambiada. Se han cerrado tus otras sesiones."
+    },
+    "totp": {
+      "title": "Verificación en dos pasos",
+      "intro": "Después de la contraseña, pide un código de una app de autenticación.",
+      "setUp": "Configurar",
+      "scan": "Escanea este código con tu app de autenticación.",
+      "qr": "Código QR para la app de autenticación",
+      "manual": "O introduce esta clave manualmente:",
+      "enterCode": "Introduce el código de 6 dígitos que muestra",
+      "confirm": "Activar",
+      "saveCodes": "Guarda estos códigos de recuperación en un lugar seguro. Si pierdes el teléfono, cada uno te permite iniciar sesión una vez. Solo se muestran ahora.",
+      "on": "Activada",
+      "codesLeft": "Queda {count} código de recuperación | Quedan {count} códigos de recuperación",
+      "codeOrRecovery": "Código de la app o código de recuperación",
+      "renew": "Nuevos códigos de recuperación",
+      "turnOff": "Desactivar"
+    },
+    "sso": {
+      "title": "Inicio de sesión único ({provider})",
+      "isLinked": "Tu cuenta está vinculada a {provider}. Puedes iniciar sesión con ella.",
+      "notLinked": "Vincula tu cuenta de {provider} para iniciar sesión con ella.",
+      "unlink": "Desvincular",
+      "onlyWay": "Es tu única forma de iniciar sesión, así que no se puede desvincular.",
+      "linked": "Vinculada. Ya puedes usar el inicio de sesión único."
+    },
+    "deleteAccount": {
+      "title": "Eliminar cuenta",
+      "intro": "Elimina tu cuenta con todas tus notas, etiquetas e imágenes, en el servidor y en este dispositivo. No se puede deshacer.",
+      "email": "Tu correo electrónico",
+      "submit": "Eliminar cuenta",
+      "confirmTitle": "¿Eliminar tu cuenta?",
+      "confirmMessage": "Todas tus notas, etiquetas e imágenes se eliminarán definitivamente.",
+      "lastAdmin": "Eres el único administrador. Primero haz administrador a otra persona."
+    },
+    "sessions": {
+      "title": "Sesiones",
+      "current": "Este dispositivo",
+      "lastUsed": "Último uso: {time}",
+      "signOut": "Cerrar sesión",
+      "signOutOthers": "Cerrar sesión en los demás dispositivos",
+      "unknown": "Dispositivo desconocido"
+    },
+    "tokens": {
+      "title": "Tokens de API",
+      "intro": "Los tokens permiten que los scripts lean o cambien tus notas mediante la API REST. No tienen acceso a tu cuenta, a los ajustes de seguridad ni a la administración.",
+      "docs": "Consulta la documentación de la API.",
+      "name": "Nombre",
+      "scope": "Acceso",
+      "read": "Lectura",
+      "write": "Lectura y escritura",
+      "expiry": "Caducidad",
+      "days": "En {count} día | En {count} días",
+      "never": "Nunca",
+      "create": "Crear token",
+      "once": "Copia el token ahora. No se volverá a mostrar.",
+      "expires": "caduca el {date}",
+      "noExpiry": "no caduca",
+      "used": "usado el {date}",
+      "unused": "nunca usado",
+      "revoke": "Revocar",
+      "revokeTitle": "¿Revocar «{name}»?",
+      "revokeMessage": "Los scripts que usen este token dejarán de funcionar de inmediato."
+    },
+    "security": {
+      "title": "Seguridad"
+    }
+  },
+  "images": {
+    "add": "Añadir imagen",
+    "newNote": "Nueva nota con imagen",
+    "remove": "Quitar imagen",
+    "download": "Descargar imagen",
+    "viewer": "Imagen",
+    "previous": "Imagen anterior",
+    "next": "Imagen siguiente",
+    "unsupported": "Solo se pueden añadir imágenes JPEG, PNG, WebP y GIF.",
+    "unreadable": "No se ha podido leer esta imagen.",
+    "too_large": "Las imágenes pueden ocupar como máximo {mb} MB."
+  },
+  "search": {
+    "placeholder": "Buscar",
+    "close": "Cerrar búsqueda"
+  },
+  "oidc": {
+    "signIn": "Iniciar sesión con {provider}",
+    "link": "Vincular {provider}"
+  },
+  "storage": {
+    "title": "Almacenamiento",
+    "used": "{used} de {limit} usados",
+    "usedUnlimited": "{used} usados",
+    "full": "Tu almacenamiento está lleno. Elimina notas o imágenes para liberar espacio.",
+    "fullNotice": "Tu almacenamiento está lleno: puedes editar y eliminar notas, pero no crear notas ni añadir imágenes hasta que liberes espacio.",
+    "details": "Detalles"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "No se ha podido cargar el captcha.",
+    "retry": "Reintentar"
+  }
+}

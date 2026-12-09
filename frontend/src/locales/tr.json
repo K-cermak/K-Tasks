@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Çevrimdışı çalışan ve tüm cihazlarınızda senkronize olan notlar.",
+    "version": "Sürüm {version}",
+    "loading": "Sunucuya bağlanılıyor…",
+    "error": "Sunucuya ulaşılamadı.",
+    "showcase": "Tasarım vitrini",
+    "signedInAs": "{name} ({email}) olarak oturum açtınız.",
+    "signOut": "Oturumu kapat"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistem",
+    "light": "Açık",
+    "dark": "Koyu"
+  },
+  "showcase": {
+    "title": "Tasarım vitrini",
+    "intro": "Temel denetimler ve tasarım token'ları. Bu sayfa tasarım incelemesi için var ve kaldırılacak.",
+    "typography": "Tipografi",
+    "headingSample": "Hafta sonu alışverişi",
+    "bodySample": "Gövde metni 14 px Geist. Etiketler soluk renkte 13 px, meta bilgiler ise 12 px eş aralıklı yazı tipindedir.",
+    "metaSample": "Düzenlenme: 14:32",
+    "buttons": "Düğmeler",
+    "primary": "Değişiklikleri kaydet",
+    "secondary": "İptal",
+    "ghost": "Diğer seçenekler",
+    "danger": "Kalıcı olarak sil",
+    "disabled": "Devre dışı",
+    "loading": "Gönderiliyor",
+    "iconButton": "Arşivle",
+    "pin": "Sabitle",
+    "colour": "Renk",
+    "inputs": "Giriş alanları",
+    "email": "E-posta",
+    "emailPlaceholder": "adiniz{'@'}example.com",
+    "password": "Şifre",
+    "passwordError": "En az 10 karakter kullanın.",
+    "displayName": "Görünen ad",
+    "disabledInput": "Düzenlenemez",
+    "message": "Mesaj",
+    "messagePlaceholder": "Bir şeyler yazın…",
+    "checkboxes": "Onay kutuları",
+    "checkboxMilk": "Süt",
+    "checkboxBread": "Ekmek",
+    "checkboxDisabled": "Devre dışı",
+    "notices": "Bildirimler",
+    "noticeNeutral": "Çöp kutusundaki notlar 7 gün sonra silinir.",
+    "noticeInfo": "Bir güncelleme mevcut.",
+    "noticeWarning": "3 değişiklik henüz gönderilmedi.",
+    "noticeError": "Şifre yanlış.",
+    "noticeSuccess": "Şifre değiştirildi.",
+    "tokens": "Tasarım token'ları",
+    "palette": "Not renkleri",
+    "noteTitle": "Not başlığı",
+    "noteBody": "Not renginin üzerinde mürekkep rengi metin."
+  },
+  "notFound": "Bu sayfa mevcut değil.",
+  "common": {
+    "back": "Geri",
+    "cancel": "İptal",
+    "close": "Kapat",
+    "undo": "Geri al",
+    "done": "Bitti",
+    "save": "Kaydet",
+    "saved": "Değişiklikler kaydedildi"
+  },
+  "account": {
+    "displayName": "Görünen ad",
+    "email": "E-posta",
+    "password": "Şifre",
+    "passwordHint": "En az 10 karakter.",
+    "menu": "Hesap"
+  },
+  "setup": {
+    "title": "{name} kurulumu",
+    "description": "Yönetici hesabını oluşturun. Diğer kişileri daha sonra davet edebilirsiniz.",
+    "submit": "Hesap oluştur",
+    "ssoDescription": "SSO ile oturum açın. İlk hesap yönetici olur."
+  },
+  "login": {
+    "title": "Oturum açın",
+    "submit": "Oturum aç",
+    "invalid": "E-posta adresi veya şifre yanlış.",
+    "forgot": "Şifrenizi mi unuttunuz? Yöneticinizden bir sıfırlama bağlantısı isteyin.",
+    "noAccount": "Hesabınız yok mu?",
+    "codeTitle": "İki adımlı doğrulama",
+    "codeHint": "Kimlik doğrulama uygulamanızdaki 6 haneli kodu veya kurtarma kodlarınızdan birini girin.",
+    "code": "Kod",
+    "verify": "Doğrula",
+    "invalidCode": "Kod yanlış."
+  },
+  "register": {
+    "title": "Hesap oluşturun",
+    "submit": "Hesap oluştur",
+    "haveAccount": "Zaten hesabınız var mı?"
+  },
+  "invite": {
+    "title": "Davet edildiniz",
+    "description": "Başlamak için hesabınızı oluşturun.",
+    "submit": "Hesap oluştur"
+  },
+  "reset": {
+    "title": "Yeni şifre belirleyin",
+    "description": "Hesap: {email}. Diğer cihazlarınızdaki oturumlarınız kapatılacak.",
+    "newPassword": "Yeni şifre",
+    "submit": "Şifreyi belirle"
+  },
+  "admin": {
+    "title": "Yönetim",
+    "invite": {
+      "title": "Kişileri davet edin",
+      "description": "Uygulama e-posta göndermez. Bir bağlantı oluşturup iletin; bağlantı bir kez çalışır ve 7 gün sonra geçerliliğini yitirir.",
+      "email": "E-posta adresi (isteğe bağlı)",
+      "create": "Davet bağlantısı oluştur",
+      "copy": "Bağlantıyı kopyala",
+      "once": "Bir kez çalışır, son geçerlilik tarihi: {date}.",
+      "anyone": "Bağlantıya sahip herkes",
+      "expires": "son geçerlilik: {date}",
+      "revoke": "Daveti iptal et"
+    },
+    "users": {
+      "title": "Kullanıcılar",
+      "admin": "Yönetici",
+      "inactive": "Devre dışı",
+      "actions": "{name} için işlemler",
+      "resetLink": "Şifre sıfırlama bağlantısı oluştur",
+      "resetLinkFor": "{name} için şifre sıfırlama bağlantısı. Kişiye iletin; bağlantı bir kez çalışır.",
+      "resetOnce": "Son geçerlilik tarihi: {date}.",
+      "resetTotp": "İki adımlı doğrulamayı kapat",
+      "resetTotpTitle": "{name} için iki adımlı doğrulama kapatılsın mı?",
+      "resetTotpMessage": "Kullanıcı telefonunu ve kurtarma kodlarını kaybettiyse bunu kullanın. Doğrulamayı daha sonra yeniden kurabilir.",
+      "makeAdmin": "Yönetici yap",
+      "revokeAdmin": "Yönetici yetkilerini kaldır",
+      "deactivate": "Devre dışı bırak",
+      "reactivate": "Yeniden etkinleştir",
+      "delete": "Hesabı sil",
+      "deleteTitle": "{name} silinsin mi?",
+      "deleteMessage": "Kullanıcının hesabı, notları ve görselleri kalıcı olarak silinir."
+    },
+    "registration": {
+      "title": "Kayıt",
+      "label": "Herkesin hesap oluşturmasına izin ver",
+      "hint": "Kapalıyken kişiler yalnızca davet bağlantısıyla kaydolabilir."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Oturum açan veya hesap oluşturan kişilerden bot olmadıklarını kanıtlamalarını isteyin. SSO ile oturum açma bundan etkilenmez.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Kapalı",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (bu sunucuda çalışır)"
+      },
+      "hints": {
+        "none": "Herkes herhangi bir kontrol olmadan oturum açmayı veya kaydolmayı deneyebilir.",
+        "recaptcha": "v2 “Ben robot değilim” onay kutusu anahtarı kullanın. Google, formu açan herkesin IP adresini ve tarayıcısını görür.",
+        "turnstile": "Cloudflare, formu açan herkesin IP adresini ve tarayıcısını görür.",
+        "hcaptcha": "hCaptcha, formu açan herkesin IP adresini ve tarayıcısını görür.",
+        "altcha": "Tarayıcıda yapılan ve bu sunucu tarafından kontrol edilen kısa bir hesaplama. Anahtar gerektirmez ve üçüncü taraflara bilgi göndermez."
+      },
+      "placement": "Nerede sorulsun",
+      "placements": {
+        "login": "Oturum açma",
+        "registration": "Kayıt",
+        "both": "Her ikisi"
+      },
+      "siteKey": "Site anahtarı",
+      "secretKey": "Gizli anahtar",
+      "secretKeyKept": "Kayıtlı bir gizli anahtar var. Korumak için bu alanı boş bırakın.",
+      "test": "Anahtarların çalıştığını doğrulamak için captcha'yı çözün"
+    },
+    "limits": {
+      "title": "Sınırlar",
+      "range": "{min} ile {max} arasında bir tam sayı girin.",
+      "trash_retention_days": {
+        "label": "Notları çöp kutusundan silme süresi (gün)",
+        "hint": "Notun çöp kutusuna taşındığı andan itibaren sayılır. 0 girilirse notlar, çöp kutusu elle boşaltılana kadar kalır."
+      },
+      "max_image_mb": {
+        "label": "Maksimum görsel boyutu (MB)",
+        "hint": "Görseller yüklenmeden önce cihazda yeniden boyutlandırılır; sınır sonuca uygulanır."
+      },
+      "session_days": {
+        "label": "Hareketsizlik sonrası oturumu kapatma süresi (gün)",
+        "hint": "Kişilerin uygulamayı açmadan ne kadar süre oturumunun açık kalacağı. Her ziyaret bu süreyi sıfırlar."
+      },
+      "shortenTitle": "Çöp kutusundaki eski notlar silinsin mi?",
+      "shortenConfirm": "Kaydet ve sil",
+      "shortenMessage": "Çöp kutusunda {days} günden uzun süredir bulunan notlar bir saat içinde kalıcı olarak silinecek. | Çöp kutusunda {days} günden uzun süredir bulunan notlar bir saat içinde kalıcı olarak silinecek."
+    },
+    "status": {
+      "title": "Sunucu",
+      "version": "Sürüm",
+      "users": "Hesaplar",
+      "oidc": "Çoklu oturum açma (SSO)",
+      "passwordLogin": "Şifreyle oturum açma",
+      "yes": "Açık",
+      "no": "Kapalı"
+    },
+    "storage": {
+      "title": "Depolama alanı",
+      "edit": "Depolama sınırı…",
+      "for": "{name} için depolama sınırı",
+      "default": "Sunucu varsayılanı",
+      "unlimited": "Sınırsız",
+      "custom": "Özel",
+      "mb": "Sınır (MB)",
+      "defaultLabel": "Kullanıcı başına varsayılan sınır (MB)",
+      "defaultHint": "Sınırsız için boş bırakın. Yöneticiler hiçbir zaman sınırlanmaz."
+    }
+  },
+  "errors": {
+    "unknown": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+    "network": "Sunucuya ulaşılamadı. Bağlantınızı kontrol edin.",
+    "unauthorized": "Oturumunuz sona erdi. Tekrar oturum açın.",
+    "password_too_short": "En az 10 karakter kullanın.",
+    "invalid_email": "Geçerli bir e-posta adresi girin.",
+    "display_name_required": "Bir görünen ad girin.",
+    "email_taken": "Bu e-posta adresine sahip bir hesap zaten var.",
+    "setup_done": "Bu sunucunun kurulumu zaten yapılmış.",
+    "registration_closed": "Kayıtlar kapalı. Bir yöneticiden davet isteyin.",
+    "invalid_link": "Bu bağlantı geçersiz, süresi dolmuş veya daha önce kullanılmış.",
+    "account_disabled": "Bu hesap devre dışı bırakıldı.",
+    "too_many_requests": "Çok fazla deneme yapıldı. {seconds} sn sonra tekrar deneyin.",
+    "wrong_password": "Mevcut şifre yanlış.",
+    "wrong_email": "E-posta adresi bu hesapla eşleşmiyor.",
+    "cross_origin": "İstek reddedildi: uygulama, yapılandırıldığı adresten farklı bir adreste açık. Uygulamayı yapılandırılmış adresinde açın.",
+    "not_admin": "Bunu yalnızca yöneticiler yapabilir.",
+    "self_change": "Bunu kendi hesabınıza uygulayamazsınız.",
+    "last_admin": "Sunucuda en az bir etkin yönetici kalmalıdır.",
+    "login_expired": "Oturum açma çok uzun sürdü. Baştan başlayın.",
+    "invalid_code": "Kod yanlış.",
+    "token_not_allowed": "API token'ları bunun için kullanılamaz.",
+    "password_login_disabled": "SSO ile oturum açın.",
+    "oidc_failed": "SSO ile oturum açılamadı. Tekrar deneyin.",
+    "oidc_no_account": "Henüz sizin için bir hesap yok. Bir yöneticiden hesap oluşturmasını isteyin.",
+    "oidc_taken": "Bu SSO hesabı zaten başka bir hesaba bağlı.",
+    "last_login_method": "Bu, oturum açmanızın tek yolu.",
+    "setup_required": "Önce sunucunun kurulumunu yapın.",
+    "totp_enabled": "İki adımlı doğrulama zaten açık.",
+    "no_password": "SSO kullanan hesaplarda iki adımlı doğrulamayı SSO sağlayıcısı yönetir.",
+    "insufficient_scope": "Bu token yalnızca okuma yapabilir.",
+    "storage_full": "Depolama alanınız dolu. Yer açmak için not veya görsel silin.",
+    "captcha_failed": "Captcha doğrulamasını tamamlayın.",
+    "captcha_unavailable": "Captcha hizmetine ulaşılamadı. Tekrar deneyin.",
+    "captcha_secret_invalid": "Captcha sağlayıcısı bu gizli anahtarı kabul etmiyor.",
+    "captcha_site_key_required": "Site anahtarını girin.",
+    "captcha_secret_key_required": "Gizli anahtarı girin."
+  },
+  "sync": {
+    "idle": "Başlatılıyor",
+    "syncing": "Senkronize ediliyor",
+    "synced": "Senkronize edildi",
+    "offline": "Çevrimdışı",
+    "error": "Senkronizasyon hatası",
+    "unauthorized": "Oturum kapalı",
+    "unsent": "{count} gönderilmemiş değişiklik | {count} gönderilmemiş değişiklik",
+    "signInAgain": "Oturumunuz sona erdi. Notlarınız bu cihazda kalır; senkronize etmek için tekrar oturum açın.",
+    "rejected": "Sunucu {count} değişikliği reddetti. | Sunucu {count} değişikliği reddetti.",
+    "unsentLabel": "Gönderilmemiş değişiklikler",
+    "rejectedLabel": "Sunucu tarafından reddedildi",
+    "lastSynced": "Son senkronizasyon",
+    "never": "Hiçbir zaman",
+    "now": "Şimdi senkronize et",
+    "pullFailed": {
+      "offline": "Çevrimdışısınız. Notlarınız tekrar çevrimiçi olduğunuzda senkronize edilir.",
+      "error": "Senkronizasyon başarısız oldu. Otomatik olarak yeniden denenecek.",
+      "unauthorized": "Oturumunuz sona erdi. Notlarınızı senkronize etmek için tekrar oturum açın."
+    },
+    "about": {
+      "idle": "Sunucuya bağlanılıyor.",
+      "syncing": "Değişiklikler gönderiliyor ve alınıyor.",
+      "synced": "Bu cihazdaki her şey sunucuda.",
+      "offline": "Değişiklikler bu cihaza kaydedilir ve tekrar çevrimiçi olduğunuzda senkronize edilir.",
+      "error": "Son senkronizasyon başarısız oldu. Otomatik olarak yeniden denenecek.",
+      "unauthorized": "Notlarınız bu cihazda kalır. Senkronize etmek için tekrar oturum açın."
+    }
+  },
+  "session": {
+    "unsentTitle": "Gönderilmemiş değişiklikler silinsin mi?",
+    "unsentMessage": "Bu cihazda sunucuya ulaşmamış {count} değişiklik var. Bu değişiklik kaybolacak. | Bu cihazda sunucuya ulaşmamış {count} değişiklik var. Bu değişiklikler kaybolacak.",
+    "discard": "Sil ve devam et"
+  },
+  "note": {
+    "title": "Başlık",
+    "body": "Not alın…",
+    "untitled": "Başlıksız not",
+    "emptyCard": "Boş not",
+    "editor": "Notu düzenle",
+    "color": "Arka plan rengi",
+    "pin": "Notu sabitle",
+    "unpin": "Notun sabitlemesini kaldır",
+    "archive": "Arşivle",
+    "unarchive": "Arşivden çıkar",
+    "more": "Diğer",
+    "delete": "Notu sil",
+    "copy": "Kopya oluştur",
+    "restore": "Geri yükle",
+    "deleteForever": "Kalıcı olarak sil",
+    "deleteForeverTitle": "Bu not kalıcı olarak silinsin mi?",
+    "deleteForeverMessage": "Not tüm cihazlarınızdan kaldırılacak. Bu işlem geri alınamaz.",
+    "archived": "Not arşivlendi",
+    "unarchived": "Not arşivden çıkarıldı",
+    "trashed": "Not çöp kutusuna taşındı",
+    "discarded": "Boş not silindi",
+    "restored": "Not geri yüklendi",
+    "copied": "Kopya oluşturuldu",
+    "edited": "Düzenlenme: {time}",
+    "conflictCopy": "Çakışan kopya",
+    "openOriginal": "Orijinali aç",
+    "dismissConflict": "Kapat",
+    "showCheckboxes": "Onay kutularını göster",
+    "hideCheckboxes": "Onay kutularını gizle"
+  },
+  "checklist": {
+    "item": "Liste öğesi",
+    "add": "Liste öğesi",
+    "remove": "Öğeyi kaldır",
+    "checked": "{count} işaretli öğe | {count} işaretli öğe"
+  },
+  "colors": {
+    "default": "Varsayılan",
+    "coral": "Mercan",
+    "peach": "Şeftali",
+    "sand": "Kum",
+    "mint": "Nane",
+    "sage": "Adaçayı",
+    "fog": "Sis",
+    "storm": "Fırtına",
+    "dusk": "Alacakaranlık",
+    "blossom": "Çiçek",
+    "clay": "Kil",
+    "chalk": "Tebeşir"
+  },
+  "format": {
+    "title": "Biçimlendirme",
+    "h1": "Başlık 1",
+    "h2": "Başlık 2",
+    "normal": "Normal metin",
+    "bold": "Kalın",
+    "italic": "İtalik",
+    "underline": "Altı çizili",
+    "clear": "Biçimlendirmeyi temizle"
+  },
+  "composer": {
+    "placeholder": "Not alın…",
+    "new": "Yeni not",
+    "newList": "Yeni liste"
+  },
+  "notes": {
+    "pinned": "Sabitlenenler",
+    "others": "Diğerleri",
+    "active": "Notlar",
+    "archived": "Arşiv"
+  },
+  "empty": {
+    "notes": "Eklediğiniz notlar burada görünür",
+    "archive": "Arşivlenmiş notlarınız burada görünür",
+    "trash": "Çöp kutusunda not yok",
+    "label": "Bu etikete sahip not henüz yok",
+    "search": "Eşleşen not yok",
+    "searchPrompt": "Notlarınızda arayın"
+  },
+  "trash": {
+    "notice": "Çöp kutusundaki notlar {days} gün sonra silinir. | Çöp kutusundaki notlar {days} gün sonra silinir.",
+    "empty": "Çöp kutusunu boşalt",
+    "emptyTitle": "Çöp kutusu boşaltılsın mı?",
+    "emptyMessage": "Çöp kutusundaki tüm notlar, tüm cihazlarınızda kalıcı olarak silinecek."
+  },
+  "nav": {
+    "label": "Ana gezinme",
+    "notes": "Notlar",
+    "archive": "Arşiv",
+    "trash": "Çöp kutusu"
+  },
+  "topbar": {
+    "menu": "Ana menü",
+    "settings": "Görünüm seçenekleri",
+    "gridView": "Izgara görünümü",
+    "listView": "Liste görünümü"
+  },
+  "labels": {
+    "edit": "Etiketleri düzenle",
+    "new": "Yeni etiket oluştur",
+    "add": "Etiket ekle",
+    "pickerTitle": "Notu etiketle",
+    "filter": "Etiket adını girin",
+    "create": "“{name}” oluştur",
+    "exists": "Bu ada sahip bir etiket zaten var.",
+    "deleted": "Etiket silindi",
+    "delete": "{name} etiketini sil",
+    "rename": "{name} etiketini yeniden adlandır",
+    "remove": "{name} etiketini kaldır",
+    "removed": "Etiket nottan kaldırıldı"
+  },
+  "pwa": {
+    "updateReady": "Güncelleme mevcut",
+    "reload": "Yeniden yükle",
+    "installHint": "Bu uygulamayı ana ekranınıza ekleyin: Safari’de Paylaş menüsünü açın (yeni iPhone’larda ⋯ altındadır), ardından “Ana Ekrana Ekle” seçeneğini seçin (listede yoksa “Daha Fazla Göster” altındadır). Aksi takdirde Safari, bir hafta kullanılmadığında notlarınızı bu cihazdan kaldırabilir.",
+    "installFirst": "Yalnızca bir kez oturum açmak için önce bu uygulamayı ana ekranınıza ekleyin: Safari’de Paylaş menüsünü açın (yeni iPhone’larda ⋯ altındadır), ardından “Ana Ekrana Ekle” seçeneğini seçin (listede yoksa “Daha Fazla Göster” altındadır).",
+    "dismiss": "Anladım"
+  },
+  "selection": {
+    "select": "Notu seç",
+    "count": "{count} seçildi",
+    "clear": "Seçimi temizle",
+    "labels": "Etiketleri değiştir",
+    "archived": "{count} not arşivlendi | {count} not arşivlendi",
+    "unarchived": "{count} not arşivden çıkarıldı | {count} not arşivden çıkarıldı",
+    "trashed": "{count} not çöp kutusuna taşındı | {count} not çöp kutusuna taşındı",
+    "restored": "{count} not geri yüklendi | {count} not geri yüklendi",
+    "deleteForeverTitle": "Bu not kalıcı olarak silinsin mi? | {count} not kalıcı olarak silinsin mi?"
+  },
+  "settings": {
+    "downloadOnDemand": "Görselleri gerektiğinde indir",
+    "title": "Ayarlar",
+    "profile": {
+      "title": "Profil",
+      "language": "Dil",
+      "languageSystem": "Cihazla aynı",
+      "view": "Not düzeni",
+      "grid": "Izgara",
+      "list": "Liste",
+      "timeFormat": "Saat biçimi",
+      "hours24": "24 saat",
+      "hours12": "12 saat"
+    },
+    "storage": {
+      "title": "Depolama alanı",
+      "intro": "Çöp kutusundakiler dahil notlarınızın metni ve görselleriniz."
+    },
+    "device": {
+      "title": "Bu cihaz",
+      "intro": "Bu ayarlar yalnızca bu cihaz için geçerlidir.",
+      "textSize": "Metin boyutu",
+      "textSizeHint": "iPhone veya iPad’de metin, sistemde ayarlanan metin boyutunu da izler.",
+      "onDemandHint": "Görseller siz dokunana kadar sunucuda kalır. Cihazda veri ve alan tasarrufu sağlar.",
+      "usage": "Bu cihazda {size}: uygulamanın kendisi ile cihaza indirilen notlar ve görseller",
+      "textSizes": {
+        "s": "Küçük",
+        "m": "Varsayılan",
+        "l": "Büyük",
+        "xl": "Çok büyük"
+      }
+    },
+    "password": {
+      "title": "Şifre",
+      "current": "Mevcut şifre",
+      "new": "Yeni şifre",
+      "submit": "Şifreyi değiştir",
+      "changed": "Şifre değiştirildi. Diğer oturumlarınız kapatıldı."
+    },
+    "totp": {
+      "title": "İki adımlı doğrulama",
+      "intro": "Şifrenizden sonra kimlik doğrulama uygulamasından bir kod ister.",
+      "setUp": "Kur",
+      "scan": "Bu kodu kimlik doğrulama uygulamanızla tarayın.",
+      "qr": "Kimlik doğrulama uygulaması için QR kodu",
+      "manual": "Veya bu anahtarı elle girin:",
+      "enterCode": "Uygulamanın gösterdiği 6 haneli kodu girin",
+      "confirm": "Aç",
+      "saveCodes": "Bu kurtarma kodlarını güvenli bir yere kaydedin. Telefonunuzu kaybederseniz her biriyle bir kez oturum açabilirsiniz. Kodlar yalnızca şimdi gösterilir.",
+      "on": "Açık",
+      "codesLeft": "{count} kurtarma kodu kaldı | {count} kurtarma kodu kaldı",
+      "codeOrRecovery": "Uygulamadaki kod veya bir kurtarma kodu",
+      "renew": "Yeni kurtarma kodları",
+      "turnOff": "Kapat"
+    },
+    "sso": {
+      "title": "Çoklu oturum açma ({provider})",
+      "isLinked": "Hesabınız {provider} ile bağlantılı. Bu hesapla oturum açabilirsiniz.",
+      "notLinked": "Oturum açmak için {provider} hesabınızı bağlayın.",
+      "unlink": "Bağlantıyı kaldır",
+      "onlyWay": "Bu, oturum açmanızın tek yolu olduğundan bağlantısı kaldırılamaz.",
+      "linked": "Bağlandı. Artık SSO ile oturum açabilirsiniz."
+    },
+    "deleteAccount": {
+      "title": "Hesabı sil",
+      "intro": "Hesabınızı tüm notlarınız, etiketleriniz ve görsellerinizle birlikte hem sunucudan hem de bu cihazdan siler. Bu işlem geri alınamaz.",
+      "email": "E-posta adresiniz",
+      "submit": "Hesabı sil",
+      "confirmTitle": "Hesabınız silinsin mi?",
+      "confirmMessage": "Tüm notlarınız, etiketleriniz ve görselleriniz kalıcı olarak silinecek.",
+      "lastAdmin": "Tek yönetici sizsiniz. Önce başka birini yönetici yapın."
+    },
+    "sessions": {
+      "title": "Oturumlar",
+      "current": "Bu cihaz",
+      "lastUsed": "Son kullanım: {time}",
+      "signOut": "Oturumu kapat",
+      "signOutOthers": "Diğer tüm oturumları kapat",
+      "unknown": "Bilinmeyen cihaz"
+    },
+    "tokens": {
+      "title": "API token'ları",
+      "intro": "Token'lar, betiklerin REST API üzerinden notlarınızı okumasına veya değiştirmesine olanak tanır. Hesabınıza, güvenlik ayarlarınıza veya yönetim bölümüne erişemezler.",
+      "docs": "API belgelerini okuyun.",
+      "name": "Ad",
+      "scope": "Erişim",
+      "read": "Okuma",
+      "write": "Okuma ve yazma",
+      "expiry": "Sona erme",
+      "days": "{count} gün sonra | {count} gün sonra",
+      "never": "Hiçbir zaman",
+      "create": "Token oluştur",
+      "once": "Token'ı şimdi kopyalayın. Tekrar gösterilmeyecek.",
+      "expires": "son geçerlilik: {date}",
+      "noExpiry": "süresiz",
+      "used": "son kullanım: {date}",
+      "unused": "hiç kullanılmadı",
+      "revoke": "İptal et",
+      "revokeTitle": "“{name}” iptal edilsin mi?",
+      "revokeMessage": "Bu token'ı kullanan betikler hemen çalışmayı durdurur."
+    },
+    "security": {
+      "title": "Güvenlik"
+    }
+  },
+  "images": {
+    "add": "Görsel ekle",
+    "newNote": "Görselli yeni not",
+    "remove": "Görseli kaldır",
+    "download": "Görseli indir",
+    "viewer": "Görsel",
+    "previous": "Önceki görsel",
+    "next": "Sonraki görsel",
+    "unsupported": "Yalnızca JPEG, PNG, WebP ve GIF görselleri eklenebilir.",
+    "unreadable": "Bu görsel okunamadı.",
+    "too_large": "Görseller en fazla {mb} MB olabilir."
+  },
+  "search": {
+    "placeholder": "Ara",
+    "close": "Aramayı kapat"
+  },
+  "oidc": {
+    "signIn": "{provider} ile oturum aç",
+    "link": "{provider} hesabını bağla"
+  },
+  "storage": {
+    "title": "Depolama alanı",
+    "used": "{used} / {limit} kullanılıyor",
+    "usedUnlimited": "{used} kullanılıyor",
+    "full": "Depolama alanınız dolu. Yer açmak için not veya görsel silin.",
+    "fullNotice": "Depolama alanınız dolu: notları düzenleyip silebilirsiniz, ancak yer açana kadar not oluşturamaz veya görsel ekleyemezsiniz.",
+    "details": "Ayrıntılar"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captcha yüklenemedi.",
+    "retry": "Tekrar dene"
+  }
+}

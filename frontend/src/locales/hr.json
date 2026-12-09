@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Bilješke koje rade izvan mreže i sinkroniziraju se na svim vašim uređajima.",
+    "version": "Verzija {version}",
+    "loading": "Povezivanje s poslužiteljem…",
+    "error": "Poslužitelj nije dostupan.",
+    "showcase": "Pregled dizajna",
+    "signedInAs": "Prijavljeni ste kao {name} ({email}).",
+    "signOut": "Odjavi se"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sustavska",
+    "light": "Svijetla",
+    "dark": "Tamna"
+  },
+  "showcase": {
+    "title": "Pregled dizajna",
+    "intro": "Osnovne kontrole i tokeni dizajna. Ova stranica služi za pregled dizajna i bit će uklonjena.",
+    "typography": "Tipografija",
+    "headingSample": "Namirnice za vikend",
+    "bodySample": "Osnovni tekst je 14 px Geist. Natpisi su 13 px u prigušenoj boji, a metapodaci 12 px u fontu fiksne širine.",
+    "metaSample": "Uređeno 14:32",
+    "buttons": "Gumbi",
+    "primary": "Spremi promjene",
+    "secondary": "Odustani",
+    "ghost": "Više mogućnosti",
+    "danger": "Trajno izbriši",
+    "disabled": "Onemogućeno",
+    "loading": "Slanje",
+    "iconButton": "Arhiviraj",
+    "pin": "Prikvači",
+    "colour": "Boja",
+    "inputs": "Polja za unos",
+    "email": "E-pošta",
+    "emailPlaceholder": "ime{'@'}example.com",
+    "password": "Zaporka",
+    "passwordError": "Upotrijebite najmanje 10 znakova.",
+    "displayName": "Ime za prikaz",
+    "disabledInput": "Nije moguće uređivati",
+    "message": "Poruka",
+    "messagePlaceholder": "Napišite nešto…",
+    "checkboxes": "Potvrdni okviri",
+    "checkboxMilk": "Mlijeko",
+    "checkboxBread": "Kruh",
+    "checkboxDisabled": "Onemogućeno",
+    "notices": "Obavijesti",
+    "noticeNeutral": "Bilješke u otpadu brišu se nakon 7 dana.",
+    "noticeInfo": "Dostupno je ažuriranje.",
+    "noticeWarning": "3 promjene još nisu poslane.",
+    "noticeError": "Zaporka nije točna.",
+    "noticeSuccess": "Zaporka je promijenjena.",
+    "tokens": "Tokeni",
+    "palette": "Boje bilježaka",
+    "noteTitle": "Naslov bilješke",
+    "noteBody": "Tamni tekst na boji bilješke."
+  },
+  "notFound": "Ova stranica ne postoji.",
+  "common": {
+    "back": "Natrag",
+    "cancel": "Odustani",
+    "close": "Zatvori",
+    "undo": "Poništi",
+    "done": "Gotovo",
+    "save": "Spremi",
+    "saved": "Promjene su spremljene"
+  },
+  "account": {
+    "displayName": "Ime za prikaz",
+    "email": "E-pošta",
+    "password": "Zaporka",
+    "passwordHint": "Najmanje 10 znakova.",
+    "menu": "Račun"
+  },
+  "setup": {
+    "title": "Postavljanje aplikacije {name}",
+    "description": "Izradite administratorski račun. Druge osobe možete pozvati poslije.",
+    "submit": "Izradi račun",
+    "ssoDescription": "Prijavite se jedinstvenom prijavom. Prvi račun postaje administratorski."
+  },
+  "login": {
+    "title": "Prijava",
+    "submit": "Prijavi se",
+    "invalid": "Adresa e-pošte ili zaporka nije točna.",
+    "forgot": "Zaboravili ste zaporku? Zatražite od administratora poveznicu za ponovno postavljanje.",
+    "noAccount": "Još nemate račun?",
+    "codeTitle": "Potvrda u dva koraka",
+    "codeHint": "Unesite 6-znamenkasti kôd iz aplikacije za autentifikaciju ili jedan od svojih pričuvnih kodova.",
+    "code": "Kôd",
+    "verify": "Potvrdi",
+    "invalidCode": "Kôd nije točan."
+  },
+  "register": {
+    "title": "Izradite račun",
+    "submit": "Izradi račun",
+    "haveAccount": "Već imate račun?"
+  },
+  "invite": {
+    "title": "Pozvani ste",
+    "description": "Izradite račun da biste započeli.",
+    "submit": "Izradi račun"
+  },
+  "reset": {
+    "title": "Postavite novu zaporku",
+    "description": "Za {email}. Bit ćete odjavljeni na ostalim uređajima.",
+    "newPassword": "Nova zaporka",
+    "submit": "Postavi zaporku"
+  },
+  "admin": {
+    "title": "Administracija",
+    "invite": {
+      "title": "Pozovite osobe",
+      "description": "Aplikacija ne šalje e-poštu. Izradite poveznicu i proslijedite je; vrijedi jednom i istječe nakon 7 dana.",
+      "email": "Adresa e-pošte (nije obavezno)",
+      "create": "Izradi pozivnu poveznicu",
+      "copy": "Kopiraj poveznicu",
+      "once": "Vrijedi jednom, do {date}.",
+      "anyone": "Svatko s poveznicom",
+      "expires": "do {date}",
+      "revoke": "Opozovi pozivnicu"
+    },
+    "users": {
+      "title": "Korisnici",
+      "admin": "Administrator",
+      "inactive": "Deaktiviran",
+      "actions": "Radnje za korisnika {name}",
+      "resetLink": "Izradi poveznicu za ponovno postavljanje zaporke",
+      "resetLinkFor": "Poveznica za ponovno postavljanje zaporke za korisnika {name}. Proslijedite je; vrijedi jednom.",
+      "resetOnce": "Vrijedi do {date}.",
+      "resetTotp": "Isključi potvrdu u dva koraka",
+      "resetTotpTitle": "Isključiti potvrdu u dva koraka za korisnika {name}?",
+      "resetTotpMessage": "Upotrijebite ovo kada korisnik izgubi telefon i pričuvne kodove. Poslije je može ponovno postaviti.",
+      "makeAdmin": "Postavi za administratora",
+      "revokeAdmin": "Ukloni administratorska prava",
+      "deactivate": "Deaktiviraj",
+      "reactivate": "Ponovno aktiviraj",
+      "delete": "Izbriši račun",
+      "deleteTitle": "Izbrisati korisnika {name}?",
+      "deleteMessage": "Račun, bilješke i slike tog korisnika trajno će se izbrisati."
+    },
+    "registration": {
+      "title": "Registracija",
+      "label": "Dopusti svima izradu računa",
+      "hint": "Kada je isključeno, pridružiti se može samo putem pozivne poveznice."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Od osoba koje se prijavljuju ili izrađuju račun traži se da dokažu da nisu bot. Ne odnosi se na jedinstvenu prijavu.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Isključeno",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (radi na ovom poslužitelju)"
+      },
+      "hints": {
+        "none": "Svatko se može pokušati prijaviti ili registrirati bez provjere.",
+        "recaptcha": "Upotrijebite ključ za v2 potvrdni okvir „Nisam robot”. Google vidi adresu i preglednik svakoga tko otvori obrazac.",
+        "turnstile": "Cloudflare vidi adresu i preglednik svakoga tko otvori obrazac.",
+        "hcaptcha": "hCaptcha vidi adresu i preglednik svakoga tko otvori obrazac.",
+        "altcha": "Kratak izračun u pregledniku koji provjerava ovaj poslužitelj. Ne trebaju mu ključevi i ništa ne dijeli s trećim stranama."
+      },
+      "placement": "Kada tražiti",
+      "placements": {
+        "login": "Prijava",
+        "registration": "Registracija",
+        "both": "Oboje"
+      },
+      "siteKey": "Ključ web-mjesta",
+      "secretKey": "Tajni ključ",
+      "secretKeyKept": "Tajni ključ je spremljen. Ostavite ovo polje prazno da biste ga zadržali.",
+      "test": "Riješite captcha provjeru da biste potvrdili da ključevi rade"
+    },
+    "limits": {
+      "title": "Ograničenja",
+      "range": "Unesite cijeli broj od {min} do {max}.",
+      "trash_retention_days": {
+        "label": "Brisanje bilježaka iz otpada nakon (dana)",
+        "hint": "Računa se od trenutka kad je bilješka premještena u otpad. 0 čuva bilješke dok se otpad ručno ne isprazni."
+      },
+      "max_image_mb": {
+        "label": "Najveća veličina slike (MB)",
+        "hint": "Slike se smanjuju na uređaju prije prijenosa; ograničenje se odnosi na rezultat."
+      },
+      "session_days": {
+        "label": "Odjava nakon neaktivnosti (dana)",
+        "hint": "Koliko dugo osobe ostaju prijavljene bez otvaranja aplikacije. Svaki posjet ponovno pokreće odbrojavanje."
+      },
+      "shortenTitle": "Izbrisati starije bilješke u otpadu?",
+      "shortenConfirm": "Spremi i izbriši",
+      "shortenMessage": "Bilješke koje su u otpadu dulje od {days} dana trajno će se izbrisati u roku od sat vremena. | Bilješke koje su u otpadu dulje od {days} dana trajno će se izbrisati u roku od sat vremena. | Bilješke koje su u otpadu dulje od {days} dana trajno će se izbrisati u roku od sat vremena."
+    },
+    "status": {
+      "title": "Instanca",
+      "version": "Verzija",
+      "users": "Računi",
+      "oidc": "Jedinstvena prijava",
+      "passwordLogin": "Prijava zaporkom",
+      "yes": "Uključeno",
+      "no": "Isključeno"
+    },
+    "storage": {
+      "title": "Pohrana",
+      "edit": "Ograničenje pohrane…",
+      "for": "Ograničenje pohrane za korisnika {name}",
+      "default": "Zadano za instancu",
+      "unlimited": "Neograničeno",
+      "custom": "Prilagođeno",
+      "mb": "Ograničenje u MB",
+      "defaultLabel": "Zadano ograničenje po korisniku (MB)",
+      "defaultHint": "Ostavite prazno za neograničenu pohranu. Administratori nikad nisu ograničeni."
+    }
+  },
+  "errors": {
+    "unknown": "Nešto nije u redu. Pokušajte ponovno.",
+    "network": "Poslužitelj nije dostupan. Provjerite vezu.",
+    "unauthorized": "Sesija je istekla. Ponovno se prijavite.",
+    "password_too_short": "Upotrijebite najmanje 10 znakova.",
+    "invalid_email": "Unesite valjanu adresu e-pošte.",
+    "display_name_required": "Unesite ime za prikaz.",
+    "email_taken": "Račun s ovom adresom e-pošte već postoji.",
+    "setup_done": "Ova je instanca već postavljena.",
+    "registration_closed": "Registracija je zatvorena. Zatražite pozivnicu od administratora.",
+    "invalid_link": "Ova poveznica nije valjana, istekla je ili je već iskorištena.",
+    "account_disabled": "Ovaj je račun deaktiviran.",
+    "too_many_requests": "Previše pokušaja. Pokušajte ponovno za {seconds} s.",
+    "wrong_password": "Trenutačna zaporka nije točna.",
+    "wrong_email": "Adresa e-pošte ne odgovara ovom računu.",
+    "cross_origin": "Zahtjev je odbijen: aplikacija je otvorena na drugoj adresi od one za koju je postavljena. Otvorite je na konfiguriranoj adresi.",
+    "not_admin": "To mogu učiniti samo administratori.",
+    "self_change": "To ne možete učiniti vlastitom računu.",
+    "last_admin": "Instanca mora imati barem jednog aktivnog administratora.",
+    "login_expired": "Prijava je predugo trajala. Počnite ispočetka.",
+    "invalid_code": "Kôd nije točan.",
+    "token_not_allowed": "API tokeni ne mogu se upotrijebiti za ovo.",
+    "password_login_disabled": "Prijavite se jedinstvenom prijavom.",
+    "oidc_failed": "Jedinstvena prijava nije uspjela. Pokušajte ponovno.",
+    "oidc_no_account": "Još nemate račun. Zatražite od administratora da vam ga izradi.",
+    "oidc_taken": "Taj račun jedinstvene prijave već je povezan s drugim računom.",
+    "last_login_method": "Ovo je vaš jedini način prijave.",
+    "setup_required": "Najprije postavite instancu.",
+    "totp_enabled": "Potvrda u dva koraka već je uključena.",
+    "no_password": "Računi koji upotrebljavaju jedinstvenu prijavu dobivaju potvrdu u dva koraka putem nje.",
+    "insufficient_scope": "Ovaj token može samo čitati.",
+    "storage_full": "Pohrana je puna. Izbrišite bilješke ili slike da biste oslobodili prostor.",
+    "captcha_failed": "Dovršite captcha provjeru.",
+    "captcha_unavailable": "Usluga captcha nije dostupna. Pokušajte ponovno.",
+    "captcha_secret_invalid": "Pružatelj usluge captcha ne prihvaća ovaj tajni ključ.",
+    "captcha_site_key_required": "Unesite ključ web-mjesta.",
+    "captcha_secret_key_required": "Unesite tajni ključ."
+  },
+  "sync": {
+    "idle": "Pokretanje",
+    "syncing": "Sinkronizacija",
+    "synced": "Sinkronizirano",
+    "offline": "Izvan mreže",
+    "error": "Pogreška sinkronizacije",
+    "unauthorized": "Odjavljeno",
+    "unsent": "{count} neposlana promjena | {count} neposlane promjene | {count} neposlanih promjena",
+    "signInAgain": "Sesija je istekla. Bilješke ostaju na ovom uređaju; ponovno se prijavite da biste ih sinkronizirali.",
+    "rejected": "Poslužitelj je odbio {count} promjenu. | Poslužitelj je odbio {count} promjene. | Poslužitelj je odbio {count} promjena.",
+    "unsentLabel": "Neposlane promjene",
+    "rejectedLabel": "Odbio poslužitelj",
+    "lastSynced": "Zadnja sinkronizacija",
+    "never": "Nikad",
+    "now": "Sinkroniziraj sada",
+    "pullFailed": {
+      "offline": "Niste povezani s mrežom. Bilješke će se sinkronizirati kad se ponovno povežete.",
+      "error": "Sinkronizacija nije uspjela. Automatski će se pokušati ponovno.",
+      "unauthorized": "Sesija je istekla. Ponovno se prijavite da biste sinkronizirali bilješke."
+    },
+    "about": {
+      "idle": "Povezivanje s poslužiteljem.",
+      "syncing": "Slanje i primanje promjena.",
+      "synced": "Sve s ovog uređaja nalazi se na poslužitelju.",
+      "offline": "Promjene se spremaju na ovaj uređaj i sinkronizirat će se kad se ponovno povežete.",
+      "error": "Zadnja sinkronizacija nije uspjela. Automatski će se pokušati ponovno.",
+      "unauthorized": "Bilješke ostaju na ovom uređaju. Ponovno se prijavite da biste ih sinkronizirali."
+    }
+  },
+  "session": {
+    "unsentTitle": "Odbaciti neposlane promjene?",
+    "unsentMessage": "Na ovom uređaju postoji {count} promjena koja nije stigla do poslužitelja. Bit će izgubljena. | Na ovom uređaju postoje {count} promjene koje nisu stigle do poslužitelja. Bit će izgubljene. | Na ovom uređaju postoji {count} promjena koje nisu stigle do poslužitelja. Bit će izgubljene.",
+    "discard": "Odbaci i nastavi"
+  },
+  "note": {
+    "title": "Naslov",
+    "body": "Napišite bilješku…",
+    "untitled": "Bilješka bez naslova",
+    "emptyCard": "Prazna bilješka",
+    "editor": "Uredi bilješku",
+    "color": "Boja pozadine",
+    "pin": "Prikvači bilješku",
+    "unpin": "Otkvači bilješku",
+    "archive": "Arhiviraj",
+    "unarchive": "Vrati iz arhive",
+    "more": "Više",
+    "delete": "Izbriši bilješku",
+    "copy": "Napravi kopiju",
+    "restore": "Vrati",
+    "deleteForever": "Trajno izbriši",
+    "deleteForeverTitle": "Trajno izbrisati ovu bilješku?",
+    "deleteForeverMessage": "Uklonit će se sa svih vaših uređaja. To se ne može poništiti.",
+    "archived": "Bilješka je arhivirana",
+    "unarchived": "Bilješka je vraćena iz arhive",
+    "trashed": "Bilješka je premještena u otpad",
+    "discarded": "Prazna bilješka je odbačena",
+    "restored": "Bilješka je vraćena",
+    "copied": "Kopija je izrađena",
+    "edited": "Uređeno {time}",
+    "conflictCopy": "Kopija zbog sukoba",
+    "openOriginal": "Otvori izvornik",
+    "dismissConflict": "Odbaci",
+    "showCheckboxes": "Prikaži potvrdne okvire",
+    "hideCheckboxes": "Sakrij potvrdne okvire"
+  },
+  "checklist": {
+    "item": "Stavka popisa",
+    "add": "Stavka popisa",
+    "remove": "Ukloni stavku",
+    "checked": "{count} označena stavka | {count} označene stavke | {count} označenih stavki"
+  },
+  "colors": {
+    "default": "Zadano",
+    "coral": "Koralj",
+    "peach": "Breskva",
+    "sand": "Pijesak",
+    "mint": "Menta",
+    "sage": "Kadulja",
+    "fog": "Magla",
+    "storm": "Oluja",
+    "dusk": "Sumrak",
+    "blossom": "Cvat",
+    "clay": "Glina",
+    "chalk": "Kreda"
+  },
+  "format": {
+    "title": "Oblikovanje",
+    "h1": "Naslov 1",
+    "h2": "Naslov 2",
+    "normal": "Običan tekst",
+    "bold": "Podebljano",
+    "italic": "Kurziv",
+    "underline": "Podcrtano",
+    "clear": "Ukloni oblikovanje"
+  },
+  "composer": {
+    "placeholder": "Napišite bilješku…",
+    "new": "Nova bilješka",
+    "newList": "Novi popis"
+  },
+  "notes": {
+    "pinned": "Prikvačeno",
+    "others": "Ostalo",
+    "active": "Bilješke",
+    "archived": "Arhiva"
+  },
+  "empty": {
+    "notes": "Ovdje se prikazuju bilješke koje dodate",
+    "archive": "Ovdje se prikazuju vaše arhivirane bilješke",
+    "trash": "U otpadu nema bilježaka",
+    "label": "Još nema bilježaka s ovom oznakom",
+    "search": "Nema odgovarajućih bilježaka",
+    "searchPrompt": "Pretražite bilješke"
+  },
+  "trash": {
+    "notice": "Bilješke u otpadu brišu se nakon {days} dana. | Bilješke u otpadu brišu se nakon {days} dana. | Bilješke u otpadu brišu se nakon {days} dana.",
+    "empty": "Isprazni otpad",
+    "emptyTitle": "Isprazniti otpad?",
+    "emptyMessage": "Sve bilješke u otpadu trajno će se izbrisati na svim vašim uređajima."
+  },
+  "nav": {
+    "label": "Glavna navigacija",
+    "notes": "Bilješke",
+    "archive": "Arhiva",
+    "trash": "Otpad"
+  },
+  "topbar": {
+    "menu": "Glavni izbornik",
+    "settings": "Mogućnosti prikaza",
+    "gridView": "Prikaz rešetke",
+    "listView": "Prikaz popisa"
+  },
+  "labels": {
+    "edit": "Uredi oznake",
+    "new": "Izradi novu oznaku",
+    "add": "Dodaj oznaku",
+    "pickerTitle": "Označi bilješku",
+    "filter": "Unesite naziv oznake",
+    "create": "Izradi „{name}”",
+    "exists": "Oznaka s tim nazivom već postoji.",
+    "deleted": "Oznaka je izbrisana",
+    "delete": "Izbriši oznaku {name}",
+    "rename": "Preimenuj oznaku {name}",
+    "remove": "Ukloni oznaku {name}",
+    "removed": "Oznaka je uklonjena s bilješke"
+  },
+  "pwa": {
+    "updateReady": "Dostupno je ažuriranje",
+    "reload": "Ponovno učitaj",
+    "installHint": "Dodajte ovu aplikaciju na početni zaslon: u Safariju otvorite izbornik Dijeli (na novijim iPhone uređajima nalazi se pod ⋯), a zatim odaberite „Dodaj na početni zaslon” (pod „Prikaži više” ako se ne vidi). U suprotnom Safari nakon tjedan dana nekorištenja može izbrisati vaše bilješke s ovog uređaja.",
+    "installFirst": "Najprije dodajte aplikaciju na početni zaslon kako biste se prijavili samo jednom: u Safariju otvorite izbornik Dijeli (na novijim iPhone uređajima nalazi se pod ⋯), a zatim odaberite „Dodaj na početni zaslon” (pod „Prikaži više” ako se ne vidi).",
+    "dismiss": "U redu"
+  },
+  "selection": {
+    "select": "Odaberi bilješku",
+    "count": "Odabrano: {count}",
+    "clear": "Poništi odabir",
+    "labels": "Promijeni oznake",
+    "archived": "{count} bilješka arhivirana | {count} bilješke arhivirane | {count} bilježaka arhivirano",
+    "unarchived": "{count} bilješka vraćena iz arhive | {count} bilješke vraćene iz arhive | {count} bilježaka vraćeno iz arhive",
+    "trashed": "{count} bilješka premještena u otpad | {count} bilješke premještene u otpad | {count} bilježaka premješteno u otpad",
+    "restored": "{count} bilješka vraćena | {count} bilješke vraćene | {count} bilježaka vraćeno",
+    "deleteForeverTitle": "Trajno izbrisati {count} bilješku? | Trajno izbrisati {count} bilješke? | Trajno izbrisati {count} bilježaka?"
+  },
+  "settings": {
+    "downloadOnDemand": "Preuzimaj slike na zahtjev",
+    "title": "Postavke",
+    "profile": {
+      "title": "Profil",
+      "language": "Jezik",
+      "languageSystem": "Kao na uređaju",
+      "view": "Raspored bilježaka",
+      "grid": "Rešetka",
+      "list": "Popis",
+      "timeFormat": "Format vremena",
+      "hours24": "24-satni",
+      "hours12": "12-satni"
+    },
+    "storage": {
+      "title": "Pohrana",
+      "intro": "Tekst vaših bilježaka i slike, uključujući bilješke u otpadu."
+    },
+    "device": {
+      "title": "Ovaj uređaj",
+      "intro": "Ove postavke vrijede samo za ovaj uređaj.",
+      "textSize": "Veličina teksta",
+      "textSizeHint": "Na iPhone ili iPad uređaju tekst prati i veličinu teksta postavljenu u sustavu.",
+      "onDemandHint": "Slike ostaju na poslužitelju dok ih ne dodirnete. Štedi podatkovni promet i prostor na uređaju.",
+      "usage": "{size} na ovom uređaju: sama aplikacija te bilješke i slike preuzete na njega",
+      "textSizes": {
+        "s": "Mala",
+        "m": "Zadana",
+        "l": "Velika",
+        "xl": "Vrlo velika"
+      }
+    },
+    "password": {
+      "title": "Zaporka",
+      "current": "Trenutačna zaporka",
+      "new": "Nova zaporka",
+      "submit": "Promijeni zaporku",
+      "changed": "Zaporka je promijenjena. Ostale sesije su odjavljene."
+    },
+    "totp": {
+      "title": "Potvrda u dva koraka",
+      "intro": "Nakon zaporke traži kôd iz aplikacije za autentifikaciju.",
+      "setUp": "Postavi",
+      "scan": "Skenirajte ovaj kôd aplikacijom za autentifikaciju.",
+      "qr": "QR kôd za aplikaciju za autentifikaciju",
+      "manual": "Ili ručno unesite ovaj ključ:",
+      "enterCode": "Unesite 6-znamenkasti kôd koji prikazuje aplikacija",
+      "confirm": "Uključi",
+      "saveCodes": "Spremite ove pričuvne kodove na sigurno mjesto. Ako izgubite telefon, svakim se kodom možete jednom prijaviti. Prikazuju se samo sada.",
+      "on": "Uključeno",
+      "codesLeft": "Preostao je {count} pričuvni kôd | Preostala su {count} pričuvna koda | Preostalo je {count} pričuvnih kodova",
+      "codeOrRecovery": "Kôd iz aplikacije ili pričuvni kôd",
+      "renew": "Novi pričuvni kodovi",
+      "turnOff": "Isključi"
+    },
+    "sso": {
+      "title": "Jedinstvena prijava ({provider})",
+      "isLinked": "Vaš je račun povezan s uslugom {provider}. Putem nje se možete prijaviti.",
+      "notLinked": "Povežite svoj račun usluge {provider} da biste se mogli prijavljivati putem njega.",
+      "unlink": "Prekini vezu",
+      "onlyWay": "Ovo je vaš jedini način prijave pa se veza ne može prekinuti.",
+      "linked": "Povezano. Sada se možete prijaviti jedinstvenom prijavom."
+    },
+    "deleteAccount": {
+      "title": "Brisanje računa",
+      "intro": "Briše vaš račun sa svim bilješkama, oznakama i slikama, na poslužitelju i na ovom uređaju. To se ne može poništiti.",
+      "email": "Vaša adresa e-pošte",
+      "submit": "Izbriši račun",
+      "confirmTitle": "Izbrisati vaš račun?",
+      "confirmMessage": "Sve vaše bilješke, oznake i slike trajno će se izbrisati.",
+      "lastAdmin": "Vi ste jedini administrator. Najprije postavite nekog drugog za administratora."
+    },
+    "sessions": {
+      "title": "Sesije",
+      "current": "Ovaj uređaj",
+      "lastUsed": "Zadnja upotreba: {time}",
+      "signOut": "Odjavi",
+      "signOutOthers": "Odjavi se sa svih ostalih uređaja",
+      "unknown": "Nepoznat uređaj"
+    },
+    "tokens": {
+      "title": "API tokeni",
+      "intro": "Tokeni omogućuju skriptama da čitaju ili mijenjaju vaše bilješke putem REST API-ja. Ne mogu pristupiti vašem računu, sigurnosnim postavkama ni administraciji.",
+      "docs": "Pročitajte dokumentaciju API-ja.",
+      "name": "Naziv",
+      "scope": "Pristup",
+      "read": "Čitanje",
+      "write": "Čitanje i pisanje",
+      "expiry": "Istječe",
+      "days": "Za {count} dan | Za {count} dana | Za {count} dana",
+      "never": "Nikad",
+      "create": "Izradi token",
+      "once": "Kopirajte token sada. Više se neće prikazati.",
+      "expires": "istječe {date}",
+      "noExpiry": "nikad ne istječe",
+      "used": "korišten {date}",
+      "unused": "nikad korišten",
+      "revoke": "Opozovi",
+      "revokeTitle": "Opozvati „{name}”?",
+      "revokeMessage": "Skripte koje upotrebljavaju ovaj token odmah će prestati raditi."
+    },
+    "security": {
+      "title": "Sigurnost"
+    }
+  },
+  "images": {
+    "add": "Dodaj sliku",
+    "newNote": "Nova bilješka sa slikom",
+    "remove": "Ukloni sliku",
+    "download": "Preuzmi sliku",
+    "viewer": "Slika",
+    "previous": "Prethodna slika",
+    "next": "Sljedeća slika",
+    "unsupported": "Mogu se dodati samo slike u formatu JPEG, PNG, WebP i GIF.",
+    "unreadable": "Ova se slika ne može pročitati.",
+    "too_large": "Slike mogu imati najviše {mb} MB."
+  },
+  "search": {
+    "placeholder": "Pretraži",
+    "close": "Zatvori pretraživanje"
+  },
+  "oidc": {
+    "signIn": "Prijavi se putem usluge {provider}",
+    "link": "Poveži {provider}"
+  },
+  "storage": {
+    "title": "Pohrana",
+    "used": "Iskorišteno {used} od {limit}",
+    "usedUnlimited": "Iskorišteno {used}",
+    "full": "Pohrana je puna. Izbrišite bilješke ili slike da biste oslobodili prostor.",
+    "fullNotice": "Pohrana je puna: možete uređivati i brisati bilješke, ali ne možete izrađivati nove bilješke ni dodavati slike dok ne oslobodite prostor.",
+    "details": "Pojedinosti"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captcha se nije mogla učitati.",
+    "retry": "Pokušaj ponovno"
+  }
+}

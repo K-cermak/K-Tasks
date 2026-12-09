@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Notizen, die offline funktionieren und sich zwischen deinen Geräten synchronisieren.",
+    "version": "Version {version}",
+    "loading": "Verbindung zum Server wird hergestellt…",
+    "error": "Der Server ist nicht erreichbar.",
+    "showcase": "Design-Übersicht",
+    "signedInAs": "Angemeldet als {name} ({email}).",
+    "signOut": "Abmelden"
+  },
+  "theme": {
+    "label": "Design",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel"
+  },
+  "showcase": {
+    "title": "Design-Übersicht",
+    "intro": "Grundlegende Bedienelemente und Tokens. Diese Seite dient der Designprüfung und wird wieder entfernt.",
+    "typography": "Typografie",
+    "headingSample": "Einkäufe fürs Wochenende",
+    "bodySample": "Fließtext ist 14 px Geist. Beschriftungen sind 13 px in der gedämpften Farbe, Metadaten 12 px Mono.",
+    "metaSample": "Bearbeitet: 14:32",
+    "buttons": "Schaltflächen",
+    "primary": "Änderungen speichern",
+    "secondary": "Abbrechen",
+    "ghost": "Weitere Optionen",
+    "danger": "Endgültig löschen",
+    "disabled": "Deaktiviert",
+    "loading": "Wird gesendet",
+    "iconButton": "Archivieren",
+    "pin": "Anpinnen",
+    "colour": "Farbe",
+    "inputs": "Eingabefelder",
+    "email": "E-Mail",
+    "emailPlaceholder": "du{'@'}example.com",
+    "password": "Passwort",
+    "passwordError": "Verwende mindestens 10 Zeichen.",
+    "displayName": "Anzeigename",
+    "disabledInput": "Nicht bearbeitbar",
+    "message": "Nachricht",
+    "messagePlaceholder": "Schreib etwas…",
+    "checkboxes": "Kontrollkästchen",
+    "checkboxMilk": "Milch",
+    "checkboxBread": "Brot",
+    "checkboxDisabled": "Deaktiviert",
+    "notices": "Hinweise",
+    "noticeNeutral": "Notizen im Papierkorb werden nach 7 Tagen gelöscht.",
+    "noticeInfo": "Ein Update ist verfügbar.",
+    "noticeWarning": "3 Änderungen wurden noch nicht gesendet.",
+    "noticeError": "Das Passwort ist falsch.",
+    "noticeSuccess": "Passwort geändert.",
+    "tokens": "Tokens",
+    "palette": "Notizfarben",
+    "noteTitle": "Notiztitel",
+    "noteBody": "Text in Tintenfarbe auf der Notizfarbe."
+  },
+  "notFound": "Diese Seite existiert nicht.",
+  "common": {
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "undo": "Rückgängig",
+    "done": "Fertig",
+    "save": "Speichern",
+    "saved": "Änderungen gespeichert"
+  },
+  "account": {
+    "displayName": "Anzeigename",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "passwordHint": "Mindestens 10 Zeichen.",
+    "menu": "Konto"
+  },
+  "setup": {
+    "title": "{name} einrichten",
+    "description": "Erstelle das Administratorkonto. Danach kannst du weitere Personen einladen.",
+    "submit": "Konto erstellen",
+    "ssoDescription": "Melde dich per Single Sign-On an. Das erste Konto wird zum Administrator."
+  },
+  "login": {
+    "title": "Anmelden",
+    "submit": "Anmelden",
+    "invalid": "E-Mail-Adresse oder Passwort ist falsch.",
+    "forgot": "Passwort vergessen? Bitte deinen Administrator um einen Link zum Zurücksetzen.",
+    "noAccount": "Noch kein Konto?",
+    "codeTitle": "Bestätigung in zwei Schritten",
+    "codeHint": "Gib den 6-stelligen Code aus deiner Authenticator-App oder einen deiner Wiederherstellungscodes ein.",
+    "code": "Code",
+    "verify": "Bestätigen",
+    "invalidCode": "Der Code ist falsch."
+  },
+  "register": {
+    "title": "Konto erstellen",
+    "submit": "Konto erstellen",
+    "haveAccount": "Du hast schon ein Konto?"
+  },
+  "invite": {
+    "title": "Du wurdest eingeladen",
+    "description": "Erstelle dein Konto, um loszulegen.",
+    "submit": "Konto erstellen"
+  },
+  "reset": {
+    "title": "Neues Passwort festlegen",
+    "description": "Für {email}. Auf deinen anderen Geräten wirst du abgemeldet.",
+    "newPassword": "Neues Passwort",
+    "submit": "Passwort festlegen"
+  },
+  "admin": {
+    "title": "Verwaltung",
+    "invite": {
+      "title": "Personen einladen",
+      "description": "Die App versendet keine E-Mails. Erstelle einen Link und gib ihn weiter; er funktioniert einmal und läuft nach 7 Tagen ab.",
+      "email": "E-Mail-Adresse (optional)",
+      "create": "Einladungslink erstellen",
+      "copy": "Link kopieren",
+      "once": "Einmal gültig, bis {date}.",
+      "anyone": "Alle mit dem Link",
+      "expires": "bis {date}",
+      "revoke": "Einladung widerrufen"
+    },
+    "users": {
+      "title": "Nutzer",
+      "admin": "Admin",
+      "inactive": "Deaktiviert",
+      "actions": "Aktionen für {name}",
+      "resetLink": "Link für neues Passwort erstellen",
+      "resetLinkFor": "Link für ein neues Passwort von {name}. Gib ihn weiter; er funktioniert einmal.",
+      "resetOnce": "Gültig bis {date}.",
+      "resetTotp": "Bestätigung in zwei Schritten deaktivieren",
+      "resetTotpTitle": "Bestätigung in zwei Schritten für {name} deaktivieren?",
+      "resetTotpMessage": "Nutze das, wenn die Person ihr Smartphone und ihre Wiederherstellungscodes verloren hat. Sie kann die Bestätigung danach neu einrichten.",
+      "makeAdmin": "Zum Admin machen",
+      "revokeAdmin": "Adminrechte entziehen",
+      "deactivate": "Deaktivieren",
+      "reactivate": "Reaktivieren",
+      "delete": "Konto löschen",
+      "deleteTitle": "{name} löschen?",
+      "deleteMessage": "Das Konto, die Notizen und die Bilder dieser Person werden endgültig gelöscht."
+    },
+    "registration": {
+      "title": "Registrierung",
+      "label": "Allen erlauben, ein Konto zu erstellen",
+      "hint": "Wenn deaktiviert, ist ein Beitritt nur über einen Einladungslink möglich."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Wer sich anmeldet oder ein Konto erstellt, muss beweisen, kein Bot zu sein. Single Sign-On ist davon nicht betroffen.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Aus",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (läuft auf diesem Server)"
+      },
+      "hints": {
+        "none": "Jeder kann ohne Prüfung versuchen, sich anzumelden oder zu registrieren.",
+        "recaptcha": "Verwende einen Schlüssel für das v2-Kontrollkästchen „Ich bin kein Roboter“. Google sieht die IP-Adresse und den Browser aller, die das Formular öffnen.",
+        "turnstile": "Cloudflare sieht die IP-Adresse und den Browser aller, die das Formular öffnen.",
+        "hcaptcha": "hCaptcha sieht die IP-Adresse und den Browser aller, die das Formular öffnen.",
+        "altcha": "Eine kurze Berechnung im Browser, die dieser Server prüft. Braucht keine Schlüssel und gibt nichts an Dritte weiter."
+      },
+      "placement": "Abfragen für",
+      "placements": {
+        "login": "Anmeldung",
+        "registration": "Registrierung",
+        "both": "Beides"
+      },
+      "siteKey": "Websiteschlüssel",
+      "secretKey": "Geheimer Schlüssel",
+      "secretKeyKept": "Ein geheimer Schlüssel ist gespeichert. Lass das Feld leer, um ihn zu behalten.",
+      "test": "Löse das Captcha, um zu prüfen, ob die Schlüssel funktionieren"
+    },
+    "limits": {
+      "title": "Limits",
+      "range": "Gib eine ganze Zahl von {min} bis {max} ein.",
+      "trash_retention_days": {
+        "label": "Notizen im Papierkorb löschen nach (Tagen)",
+        "hint": "Gezählt ab dem Verschieben in den Papierkorb. Bei 0 bleiben Notizen, bis der Papierkorb manuell geleert wird."
+      },
+      "max_image_mb": {
+        "label": "Maximale Bildgröße (MB)",
+        "hint": "Bilder werden vor dem Hochladen auf dem Gerät verkleinert; das Limit gilt für das Ergebnis."
+      },
+      "session_days": {
+        "label": "Bei Inaktivität abmelden nach (Tagen)",
+        "hint": "So lange bleiben Personen angemeldet, ohne die App zu öffnen. Jeder Besuch setzt die Frist zurück."
+      },
+      "shortenTitle": "Ältere Notizen im Papierkorb löschen?",
+      "shortenConfirm": "Speichern und löschen",
+      "shortenMessage": "Notizen, die länger als {days} Tag im Papierkorb liegen, werden innerhalb einer Stunde endgültig gelöscht. | Notizen, die länger als {days} Tage im Papierkorb liegen, werden innerhalb einer Stunde endgültig gelöscht."
+    },
+    "status": {
+      "title": "Instanz",
+      "version": "Version",
+      "users": "Konten",
+      "oidc": "Single Sign-On",
+      "passwordLogin": "Anmeldung mit Passwort",
+      "yes": "An",
+      "no": "Aus"
+    },
+    "storage": {
+      "title": "Speicher",
+      "edit": "Speicherlimit…",
+      "for": "Speicherlimit für {name}",
+      "default": "Standard der Instanz",
+      "unlimited": "Unbegrenzt",
+      "custom": "Benutzerdefiniert",
+      "mb": "Limit in MB",
+      "defaultLabel": "Standardlimit pro Nutzer (MB)",
+      "defaultHint": "Leer lassen für unbegrenzt. Admins sind nie begrenzt."
+    }
+  },
+  "errors": {
+    "unknown": "Etwas ist schiefgelaufen. Bitte versuch es noch einmal.",
+    "network": "Der Server ist nicht erreichbar. Prüfe deine Verbindung.",
+    "unauthorized": "Deine Sitzung ist abgelaufen. Melde dich wieder an.",
+    "password_too_short": "Verwende mindestens 10 Zeichen.",
+    "invalid_email": "Gib eine gültige E-Mail-Adresse ein.",
+    "display_name_required": "Gib einen Anzeigenamen ein.",
+    "email_taken": "Es gibt bereits ein Konto mit dieser E-Mail-Adresse.",
+    "setup_done": "Diese Instanz ist bereits eingerichtet.",
+    "registration_closed": "Die Registrierung ist geschlossen. Bitte einen Administrator um eine Einladung.",
+    "invalid_link": "Dieser Link ist ungültig, abgelaufen oder wurde bereits verwendet.",
+    "account_disabled": "Dieses Konto wurde deaktiviert.",
+    "too_many_requests": "Zu viele Versuche. Versuch es in {seconds} s noch einmal.",
+    "wrong_password": "Das aktuelle Passwort ist falsch.",
+    "wrong_email": "Die E-Mail-Adresse passt nicht zu diesem Konto.",
+    "cross_origin": "Die Anfrage wurde abgelehnt: Die App ist unter einer anderen Adresse geöffnet als der, für die sie eingerichtet ist. Öffne sie unter ihrer konfigurierten Adresse.",
+    "not_admin": "Nur Administratoren können das tun.",
+    "self_change": "Das ist bei deinem eigenen Konto nicht möglich.",
+    "last_admin": "Die Instanz braucht mindestens einen aktiven Administrator.",
+    "login_expired": "Die Anmeldung hat zu lange gedauert. Fang noch einmal an.",
+    "invalid_code": "Der Code ist falsch.",
+    "token_not_allowed": "API-Tokens können hierfür nicht verwendet werden.",
+    "password_login_disabled": "Melde dich per Single Sign-On an.",
+    "oidc_failed": "Single Sign-On hat nicht funktioniert. Versuch es noch einmal.",
+    "oidc_no_account": "Für dich gibt es noch kein Konto. Bitte einen Administrator, eines zu erstellen.",
+    "oidc_taken": "Dieses Single-Sign-On-Konto ist bereits mit einem anderen Konto verknüpft.",
+    "last_login_method": "Das ist deine einzige Anmeldemethode.",
+    "setup_required": "Richte zuerst die Instanz ein.",
+    "totp_enabled": "Die Bestätigung in zwei Schritten ist bereits aktiviert.",
+    "no_password": "Konten mit Single Sign-On erhalten die Bestätigung in zwei Schritten von dort.",
+    "insufficient_scope": "Dieses Token darf nur lesen.",
+    "storage_full": "Dein Speicher ist voll. Lösche Notizen oder Bilder, um Platz zu schaffen.",
+    "captcha_failed": "Schließe die Captcha-Prüfung ab.",
+    "captcha_unavailable": "Der Captcha-Dienst ist nicht erreichbar. Versuch es noch einmal.",
+    "captcha_secret_invalid": "Der Captcha-Anbieter akzeptiert diesen geheimen Schlüssel nicht.",
+    "captcha_site_key_required": "Gib den Websiteschlüssel ein.",
+    "captcha_secret_key_required": "Gib den geheimen Schlüssel ein."
+  },
+  "sync": {
+    "idle": "Wird gestartet",
+    "syncing": "Wird synchronisiert",
+    "synced": "Synchronisiert",
+    "offline": "Offline",
+    "error": "Synchronisierungsfehler",
+    "unauthorized": "Abgemeldet",
+    "unsent": "{count} nicht gesendete Änderung | {count} nicht gesendete Änderungen",
+    "signInAgain": "Deine Sitzung ist abgelaufen. Deine Notizen bleiben auf diesem Gerät; melde dich wieder an, um sie zu synchronisieren.",
+    "rejected": "Der Server hat {count} Änderung abgelehnt. | Der Server hat {count} Änderungen abgelehnt.",
+    "unsentLabel": "Nicht gesendete Änderungen",
+    "rejectedLabel": "Vom Server abgelehnt",
+    "lastSynced": "Zuletzt synchronisiert",
+    "never": "Nie",
+    "now": "Jetzt synchronisieren",
+    "pullFailed": {
+      "offline": "Du bist offline. Deine Notizen werden synchronisiert, sobald du wieder online bist.",
+      "error": "Synchronisierung fehlgeschlagen. Sie wird automatisch wiederholt.",
+      "unauthorized": "Deine Sitzung ist abgelaufen. Melde dich wieder an, um deine Notizen zu synchronisieren."
+    },
+    "about": {
+      "idle": "Verbindung zum Server wird hergestellt.",
+      "syncing": "Änderungen werden gesendet und empfangen.",
+      "synced": "Alles auf diesem Gerät ist auf dem Server.",
+      "offline": "Änderungen werden auf diesem Gerät gespeichert und synchronisiert, sobald du wieder online bist.",
+      "error": "Die letzte Synchronisierung ist fehlgeschlagen. Sie wird automatisch wiederholt.",
+      "unauthorized": "Deine Notizen bleiben auf diesem Gerät. Melde dich wieder an, um sie zu synchronisieren."
+    }
+  },
+  "session": {
+    "unsentTitle": "Nicht gesendete Änderungen verwerfen?",
+    "unsentMessage": "Auf diesem Gerät gibt es {count} Änderung, die den Server noch nicht erreicht hat. Sie geht verloren. | Auf diesem Gerät gibt es {count} Änderungen, die den Server noch nicht erreicht haben. Sie gehen verloren.",
+    "discard": "Verwerfen und fortfahren"
+  },
+  "note": {
+    "title": "Titel",
+    "body": "Notiz schreiben…",
+    "untitled": "Unbenannte Notiz",
+    "emptyCard": "Leere Notiz",
+    "editor": "Notiz bearbeiten",
+    "color": "Hintergrundfarbe",
+    "pin": "Notiz anpinnen",
+    "unpin": "Notiz loslösen",
+    "archive": "Archivieren",
+    "unarchive": "Archivierung aufheben",
+    "more": "Mehr",
+    "delete": "Notiz löschen",
+    "copy": "Kopie erstellen",
+    "restore": "Wiederherstellen",
+    "deleteForever": "Endgültig löschen",
+    "deleteForeverTitle": "Diese Notiz endgültig löschen?",
+    "deleteForeverMessage": "Sie wird von allen deinen Geräten entfernt. Das lässt sich nicht rückgängig machen.",
+    "archived": "Notiz archiviert",
+    "unarchived": "Archivierung aufgehoben",
+    "trashed": "Notiz in den Papierkorb verschoben",
+    "discarded": "Leere Notiz verworfen",
+    "restored": "Notiz wiederhergestellt",
+    "copied": "Kopie erstellt",
+    "edited": "Bearbeitet: {time}",
+    "conflictCopy": "Konfliktkopie",
+    "openOriginal": "Original öffnen",
+    "dismissConflict": "Ausblenden",
+    "showCheckboxes": "Kontrollkästchen anzeigen",
+    "hideCheckboxes": "Kontrollkästchen ausblenden"
+  },
+  "checklist": {
+    "item": "Listenelement",
+    "add": "Listenelement",
+    "remove": "Element entfernen",
+    "checked": "{count} abgehaktes Element | {count} abgehakte Elemente"
+  },
+  "colors": {
+    "default": "Standard",
+    "coral": "Koralle",
+    "peach": "Pfirsich",
+    "sand": "Sand",
+    "mint": "Minze",
+    "sage": "Salbei",
+    "fog": "Nebel",
+    "storm": "Sturm",
+    "dusk": "Dämmerung",
+    "blossom": "Blüte",
+    "clay": "Ton",
+    "chalk": "Kreide"
+  },
+  "format": {
+    "title": "Formatierung",
+    "h1": "Überschrift 1",
+    "h2": "Überschrift 2",
+    "normal": "Normaler Text",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "underline": "Unterstrichen",
+    "clear": "Formatierung entfernen"
+  },
+  "composer": {
+    "placeholder": "Notiz schreiben…",
+    "new": "Neue Notiz",
+    "newList": "Neue Liste"
+  },
+  "notes": {
+    "pinned": "Angepinnt",
+    "others": "Andere",
+    "active": "Notizen",
+    "archived": "Archiv"
+  },
+  "empty": {
+    "notes": "Hier werden deine Notizen angezeigt",
+    "archive": "Hier werden deine archivierten Notizen angezeigt",
+    "trash": "Keine Notizen im Papierkorb",
+    "label": "Noch keine Notizen mit diesem Label",
+    "search": "Keine passenden Notizen",
+    "searchPrompt": "Deine Notizen durchsuchen"
+  },
+  "trash": {
+    "notice": "Notizen im Papierkorb werden nach {days} Tag gelöscht. | Notizen im Papierkorb werden nach {days} Tagen gelöscht.",
+    "empty": "Papierkorb leeren",
+    "emptyTitle": "Papierkorb leeren?",
+    "emptyMessage": "Alle Notizen im Papierkorb werden auf allen deinen Geräten endgültig gelöscht."
+  },
+  "nav": {
+    "label": "Hauptnavigation",
+    "notes": "Notizen",
+    "archive": "Archiv",
+    "trash": "Papierkorb"
+  },
+  "topbar": {
+    "menu": "Hauptmenü",
+    "settings": "Anzeigeoptionen",
+    "gridView": "Rasteransicht",
+    "listView": "Listenansicht"
+  },
+  "labels": {
+    "edit": "Labels bearbeiten",
+    "new": "Neues Label erstellen",
+    "add": "Label hinzufügen",
+    "pickerTitle": "Notiz labeln",
+    "filter": "Labelnamen eingeben",
+    "create": "„{name}“ erstellen",
+    "exists": "Ein Label mit diesem Namen gibt es bereits.",
+    "deleted": "Label gelöscht",
+    "delete": "Label {name} löschen",
+    "rename": "Label {name} umbenennen",
+    "remove": "Label {name} entfernen",
+    "removed": "Label von der Notiz entfernt"
+  },
+  "pwa": {
+    "updateReady": "Update verfügbar",
+    "reload": "Neu laden",
+    "installHint": "Füge diese App zu deinem Home-Bildschirm hinzu: Öffne in Safari das Menü „Teilen“ (auf neueren iPhones unter ⋯) und wähle „Zum Home-Bildschirm“ (unter „Mehr anzeigen“, falls es fehlt). Sonst entfernt Safari deine Notizen möglicherweise von diesem Gerät, wenn du die App eine Woche lang nicht nutzt.",
+    "installFirst": "Füge die App zuerst zu deinem Home-Bildschirm hinzu, damit du dich nur einmal anmelden musst: Öffne in Safari das Menü „Teilen“ (auf neueren iPhones unter ⋯) und wähle „Zum Home-Bildschirm“ (unter „Mehr anzeigen“, falls es fehlt).",
+    "dismiss": "OK"
+  },
+  "selection": {
+    "select": "Notiz auswählen",
+    "count": "{count} ausgewählt",
+    "clear": "Auswahl aufheben",
+    "labels": "Labels ändern",
+    "archived": "{count} Notiz archiviert | {count} Notizen archiviert",
+    "unarchived": "Archivierung von {count} Notiz aufgehoben | Archivierung von {count} Notizen aufgehoben",
+    "trashed": "{count} Notiz in den Papierkorb verschoben | {count} Notizen in den Papierkorb verschoben",
+    "restored": "{count} Notiz wiederhergestellt | {count} Notizen wiederhergestellt",
+    "deleteForeverTitle": "Diese Notiz endgültig löschen? | {count} Notizen endgültig löschen?"
+  },
+  "settings": {
+    "downloadOnDemand": "Bilder bei Bedarf herunterladen",
+    "title": "Einstellungen",
+    "profile": {
+      "title": "Profil",
+      "language": "Sprache",
+      "languageSystem": "Wie auf dem Gerät",
+      "view": "Notizlayout",
+      "grid": "Raster",
+      "list": "Liste",
+      "timeFormat": "Zeitformat",
+      "hours24": "24 Stunden",
+      "hours12": "12 Stunden"
+    },
+    "storage": {
+      "title": "Speicher",
+      "intro": "Der Text deiner Notizen und deine Bilder, einschließlich der Notizen im Papierkorb."
+    },
+    "device": {
+      "title": "Dieses Gerät",
+      "intro": "Diese Einstellungen gelten nur für dieses Gerät.",
+      "textSize": "Textgröße",
+      "textSizeHint": "Auf iPhone und iPad richtet sich der Text auch nach der Textgröße des Systems.",
+      "onDemandHint": "Bilder bleiben auf dem Server, bis du darauf tippst. Spart Daten und Speicherplatz auf dem Gerät.",
+      "usage": "{size} auf diesem Gerät: die App selbst sowie die heruntergeladenen Notizen und Bilder",
+      "textSizes": {
+        "s": "Klein",
+        "m": "Standard",
+        "l": "Groß",
+        "xl": "Sehr groß"
+      }
+    },
+    "password": {
+      "title": "Passwort",
+      "current": "Aktuelles Passwort",
+      "new": "Neues Passwort",
+      "submit": "Passwort ändern",
+      "changed": "Passwort geändert. Deine anderen Sitzungen wurden abgemeldet."
+    },
+    "totp": {
+      "title": "Bestätigung in zwei Schritten",
+      "intro": "Fragt nach dem Passwort einen Code aus einer Authenticator-App ab.",
+      "setUp": "Einrichten",
+      "scan": "Scanne diesen Code mit deiner Authenticator-App.",
+      "qr": "QR-Code für die Authenticator-App",
+      "manual": "Oder gib diesen Schlüssel manuell ein:",
+      "enterCode": "Gib den angezeigten 6-stelligen Code ein",
+      "confirm": "Aktivieren",
+      "saveCodes": "Bewahre diese Wiederherstellungscodes an einem sicheren Ort auf. Mit jedem kannst du dich einmal anmelden, falls du dein Smartphone verlierst. Sie werden nur jetzt angezeigt.",
+      "on": "Aktiviert",
+      "codesLeft": "{count} Wiederherstellungscode übrig | {count} Wiederherstellungscodes übrig",
+      "codeOrRecovery": "Code aus der App oder Wiederherstellungscode",
+      "renew": "Neue Wiederherstellungscodes",
+      "turnOff": "Deaktivieren"
+    },
+    "sso": {
+      "title": "Single Sign-On ({provider})",
+      "isLinked": "Dein Konto ist mit {provider} verknüpft. Du kannst dich darüber anmelden.",
+      "notLinked": "Verknüpfe dein {provider}-Konto, um dich darüber anzumelden.",
+      "unlink": "Verknüpfung aufheben",
+      "onlyWay": "Das ist deine einzige Anmeldemethode, daher kann die Verknüpfung nicht aufgehoben werden.",
+      "linked": "Verknüpft. Du kannst dich jetzt per Single Sign-On anmelden."
+    },
+    "deleteAccount": {
+      "title": "Konto löschen",
+      "intro": "Löscht dein Konto mit allen Notizen, Labels und Bildern auf dem Server und auf diesem Gerät. Das lässt sich nicht rückgängig machen.",
+      "email": "Deine E-Mail-Adresse",
+      "submit": "Konto löschen",
+      "confirmTitle": "Dein Konto löschen?",
+      "confirmMessage": "Alle deine Notizen, Labels und Bilder werden endgültig gelöscht.",
+      "lastAdmin": "Du bist der einzige Administrator. Mach zuerst jemand anderen zum Administrator."
+    },
+    "sessions": {
+      "title": "Sitzungen",
+      "current": "Dieses Gerät",
+      "lastUsed": "Zuletzt verwendet: {time}",
+      "signOut": "Abmelden",
+      "signOutOthers": "Überall sonst abmelden",
+      "unknown": "Unbekanntes Gerät"
+    },
+    "tokens": {
+      "title": "API-Tokens",
+      "intro": "Mit Tokens können Skripte deine Notizen über die REST-API lesen oder ändern. Auf dein Konto, deine Sicherheitseinstellungen und die Verwaltung haben sie keinen Zugriff.",
+      "docs": "API-Dokumentation lesen.",
+      "name": "Name",
+      "scope": "Zugriff",
+      "read": "Lesen",
+      "write": "Lesen und schreiben",
+      "expiry": "Läuft ab",
+      "days": "In {count} Tag | In {count} Tagen",
+      "never": "Nie",
+      "create": "Token erstellen",
+      "once": "Kopiere das Token jetzt. Es wird nicht noch einmal angezeigt.",
+      "expires": "läuft am {date} ab",
+      "noExpiry": "läuft nie ab",
+      "used": "zuletzt verwendet am {date}",
+      "unused": "nie verwendet",
+      "revoke": "Widerrufen",
+      "revokeTitle": "„{name}“ widerrufen?",
+      "revokeMessage": "Skripte, die dieses Token verwenden, funktionieren sofort nicht mehr."
+    },
+    "security": {
+      "title": "Sicherheit"
+    }
+  },
+  "images": {
+    "add": "Bild hinzufügen",
+    "newNote": "Neue Notiz mit Bild",
+    "remove": "Bild entfernen",
+    "download": "Bild herunterladen",
+    "viewer": "Bild",
+    "previous": "Vorheriges Bild",
+    "next": "Nächstes Bild",
+    "unsupported": "Nur JPEG-, PNG-, WebP- und GIF-Bilder können hinzugefügt werden.",
+    "unreadable": "Dieses Bild konnte nicht gelesen werden.",
+    "too_large": "Bilder dürfen höchstens {mb} MB groß sein."
+  },
+  "search": {
+    "placeholder": "Suchen",
+    "close": "Suche schließen"
+  },
+  "oidc": {
+    "signIn": "Mit {provider} anmelden",
+    "link": "{provider} verknüpfen"
+  },
+  "storage": {
+    "title": "Speicher",
+    "used": "{used} von {limit} belegt",
+    "usedUnlimited": "{used} belegt",
+    "full": "Dein Speicher ist voll. Lösche Notizen oder Bilder, um Platz zu schaffen.",
+    "fullNotice": "Dein Speicher ist voll: Du kannst Notizen bearbeiten und löschen, aber erst wieder Notizen erstellen oder Bilder hinzufügen, wenn du Platz freigibst.",
+    "details": "Details"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Das Captcha konnte nicht geladen werden.",
+    "retry": "Noch einmal versuchen"
+  }
+}

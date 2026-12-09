@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Ghi chú dùng được cả khi ngoại tuyến và đồng bộ hóa trên mọi thiết bị của bạn.",
+    "version": "Phiên bản {version}",
+    "loading": "Đang kết nối với máy chủ…",
+    "error": "Không thể kết nối với máy chủ.",
+    "showcase": "Trưng bày thiết kế",
+    "signedInAs": "Đã đăng nhập với tên {name} ({email}).",
+    "signOut": "Đăng xuất"
+  },
+  "theme": {
+    "label": "Giao diện",
+    "system": "Theo hệ thống",
+    "light": "Sáng",
+    "dark": "Tối"
+  },
+  "showcase": {
+    "title": "Trưng bày thiết kế",
+    "intro": "Các thành phần điều khiển và token cơ bản. Trang này dùng để duyệt thiết kế và sẽ bị gỡ bỏ.",
+    "typography": "Kiểu chữ",
+    "headingSample": "Đồ cần mua cho cuối tuần",
+    "bodySample": "Văn bản chính dùng phông Geist 14 px. Nhãn có cỡ 13 px với màu nhạt, còn thông tin phụ là phông đơn cách 12 px.",
+    "metaSample": "Đã chỉnh sửa 14:32",
+    "buttons": "Nút",
+    "primary": "Lưu thay đổi",
+    "secondary": "Hủy",
+    "ghost": "Tùy chọn khác",
+    "danger": "Xóa vĩnh viễn",
+    "disabled": "Đã tắt",
+    "loading": "Đang gửi",
+    "iconButton": "Lưu trữ",
+    "pin": "Ghim",
+    "colour": "Màu",
+    "inputs": "Trường nhập",
+    "email": "Email",
+    "emailPlaceholder": "ban{'@'}example.com",
+    "password": "Mật khẩu",
+    "passwordError": "Hãy dùng ít nhất 10 ký tự.",
+    "displayName": "Tên hiển thị",
+    "disabledInput": "Không thể chỉnh sửa",
+    "message": "Tin nhắn",
+    "messagePlaceholder": "Viết gì đó…",
+    "checkboxes": "Hộp kiểm",
+    "checkboxMilk": "Sữa",
+    "checkboxBread": "Bánh mì",
+    "checkboxDisabled": "Đã tắt",
+    "notices": "Thông báo",
+    "noticeNeutral": "Ghi chú trong thùng rác sẽ bị xóa sau 7 ngày.",
+    "noticeInfo": "Đã có bản cập nhật.",
+    "noticeWarning": "3 thay đổi chưa được gửi.",
+    "noticeError": "Mật khẩu không đúng.",
+    "noticeSuccess": "Đã đổi mật khẩu.",
+    "tokens": "Token",
+    "palette": "Màu ghi chú",
+    "noteTitle": "Tiêu đề ghi chú",
+    "noteBody": "Chữ màu mực trên nền màu ghi chú."
+  },
+  "notFound": "Trang này không tồn tại.",
+  "common": {
+    "back": "Quay lại",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "undo": "Hoàn tác",
+    "done": "Xong",
+    "save": "Lưu",
+    "saved": "Đã lưu thay đổi"
+  },
+  "account": {
+    "displayName": "Tên hiển thị",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "passwordHint": "Ít nhất 10 ký tự.",
+    "menu": "Tài khoản"
+  },
+  "setup": {
+    "title": "Thiết lập {name}",
+    "description": "Tạo tài khoản quản trị viên. Sau đó, bạn có thể mời người khác.",
+    "submit": "Tạo tài khoản",
+    "ssoDescription": "Đăng nhập bằng tính năng đăng nhập một lần. Tài khoản đầu tiên sẽ trở thành quản trị viên."
+  },
+  "login": {
+    "title": "Đăng nhập",
+    "submit": "Đăng nhập",
+    "invalid": "Địa chỉ email hoặc mật khẩu không đúng.",
+    "forgot": "Bạn quên mật khẩu? Hãy đề nghị quản trị viên cấp đường liên kết đặt lại.",
+    "noAccount": "Chưa có tài khoản?",
+    "codeTitle": "Xác minh 2 bước",
+    "codeHint": "Nhập mã 6 chữ số từ ứng dụng xác thực hoặc một trong các mã khôi phục của bạn.",
+    "code": "Mã",
+    "verify": "Xác minh",
+    "invalidCode": "Mã không đúng."
+  },
+  "register": {
+    "title": "Tạo tài khoản",
+    "submit": "Tạo tài khoản",
+    "haveAccount": "Bạn đã có tài khoản?"
+  },
+  "invite": {
+    "title": "Bạn được mời tham gia",
+    "description": "Hãy tạo tài khoản để bắt đầu.",
+    "submit": "Tạo tài khoản"
+  },
+  "reset": {
+    "title": "Đặt mật khẩu mới",
+    "description": "Cho {email}. Bạn sẽ bị đăng xuất trên các thiết bị khác.",
+    "newPassword": "Mật khẩu mới",
+    "submit": "Đặt mật khẩu"
+  },
+  "admin": {
+    "title": "Quản trị",
+    "invite": {
+      "title": "Mời người khác",
+      "description": "Ứng dụng không gửi email. Hãy tạo đường liên kết rồi chuyển cho người nhận; đường liên kết chỉ dùng được một lần và hết hạn sau 7 ngày.",
+      "email": "Địa chỉ email (không bắt buộc)",
+      "create": "Tạo đường liên kết mời",
+      "copy": "Sao chép đường liên kết",
+      "once": "Dùng được một lần, đến hết {date}.",
+      "anyone": "Bất kỳ ai có đường liên kết",
+      "expires": "đến hết {date}",
+      "revoke": "Thu hồi lời mời"
+    },
+    "users": {
+      "title": "Người dùng",
+      "admin": "Quản trị viên",
+      "inactive": "Đã vô hiệu hóa",
+      "actions": "Thao tác cho {name}",
+      "resetLink": "Tạo đường liên kết đặt lại mật khẩu",
+      "resetLinkFor": "Đường liên kết đặt lại mật khẩu cho {name}. Hãy chuyển cho người đó; đường liên kết chỉ dùng được một lần.",
+      "resetOnce": "Có hiệu lực đến hết {date}.",
+      "resetTotp": "Tắt xác minh 2 bước",
+      "resetTotpTitle": "Tắt xác minh 2 bước cho {name}?",
+      "resetTotpMessage": "Dùng khi người này bị mất cả điện thoại lẫn mã khôi phục. Họ có thể thiết lập lại sau.",
+      "makeAdmin": "Đặt làm quản trị viên",
+      "revokeAdmin": "Xóa quyền quản trị",
+      "deactivate": "Vô hiệu hóa",
+      "reactivate": "Kích hoạt lại",
+      "delete": "Xóa tài khoản",
+      "deleteTitle": "Xóa {name}?",
+      "deleteMessage": "Tài khoản, ghi chú và hình ảnh của người này sẽ bị xóa vĩnh viễn."
+    },
+    "registration": {
+      "title": "Đăng ký",
+      "label": "Cho phép bất kỳ ai tạo tài khoản",
+      "hint": "Khi tắt, mọi người chỉ có thể tham gia qua đường liên kết mời."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Yêu cầu người đăng nhập hoặc tạo tài khoản chứng minh họ không phải là bot. Không ảnh hưởng đến đăng nhập một lần.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Tắt",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (chạy trên máy chủ này)"
+      },
+      "hints": {
+        "none": "Bất kỳ ai cũng có thể thử đăng nhập hoặc đăng ký mà không bị kiểm tra.",
+        "recaptcha": "Dùng khóa cho hộp kiểm v2 “Tôi không phải là người máy”. Google sẽ thấy địa chỉ IP và trình duyệt của mọi người mở biểu mẫu.",
+        "turnstile": "Cloudflare sẽ thấy địa chỉ IP và trình duyệt của mọi người mở biểu mẫu.",
+        "hcaptcha": "hCaptcha sẽ thấy địa chỉ IP và trình duyệt của mọi người mở biểu mẫu.",
+        "altcha": "Một phép tính ngắn trong trình duyệt, được máy chủ này kiểm tra. Không cần khóa và không chia sẻ gì với bên thứ ba."
+      },
+      "placement": "Áp dụng khi",
+      "placements": {
+        "login": "Đăng nhập",
+        "registration": "Đăng ký",
+        "both": "Cả hai"
+      },
+      "siteKey": "Khóa trang web",
+      "secretKey": "Khóa bí mật",
+      "secretKeyKept": "Đã lưu khóa bí mật. Để trống ô này nếu muốn giữ nguyên.",
+      "test": "Giải captcha để xác nhận các khóa hoạt động"
+    },
+    "limits": {
+      "title": "Giới hạn",
+      "range": "Nhập một số nguyên từ {min} đến {max}.",
+      "trash_retention_days": {
+        "label": "Xóa ghi chú trong thùng rác sau (ngày)",
+        "hint": "Tính từ lúc ghi chú được chuyển vào thùng rác. Giá trị 0 sẽ giữ ghi chú cho đến khi thùng rác được dọn sạch thủ công."
+      },
+      "max_image_mb": {
+        "label": "Kích thước hình ảnh tối đa (MB)",
+        "hint": "Hình ảnh được thu nhỏ trên thiết bị trước khi tải lên; giới hạn này áp dụng cho kết quả sau khi thu nhỏ."
+      },
+      "session_days": {
+        "label": "Tự động đăng xuất sau thời gian không hoạt động (ngày)",
+        "hint": "Khoảng thời gian người dùng vẫn được đăng nhập mà không cần mở ứng dụng. Mỗi lần truy cập sẽ tính lại từ đầu."
+      },
+      "shortenTitle": "Xóa các ghi chú cũ hơn trong thùng rác?",
+      "shortenConfirm": "Lưu và xóa",
+      "shortenMessage": "Các ghi chú đã nằm trong thùng rác lâu hơn {days} ngày sẽ bị xóa vĩnh viễn trong vòng một giờ."
+    },
+    "status": {
+      "title": "Hệ thống",
+      "version": "Phiên bản",
+      "users": "Tài khoản",
+      "oidc": "Đăng nhập một lần",
+      "passwordLogin": "Đăng nhập bằng mật khẩu",
+      "yes": "Bật",
+      "no": "Tắt"
+    },
+    "storage": {
+      "title": "Bộ nhớ",
+      "edit": "Giới hạn bộ nhớ…",
+      "for": "Giới hạn bộ nhớ cho {name}",
+      "default": "Mặc định của hệ thống",
+      "unlimited": "Không giới hạn",
+      "custom": "Tùy chỉnh",
+      "mb": "Giới hạn (MB)",
+      "defaultLabel": "Giới hạn mặc định cho mỗi người dùng (MB)",
+      "defaultHint": "Để trống nếu không muốn giới hạn. Quản trị viên không bao giờ bị giới hạn."
+    }
+  },
+  "errors": {
+    "unknown": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "network": "Không thể kết nối với máy chủ. Hãy kiểm tra kết nối mạng.",
+    "unauthorized": "Phiên của bạn đã hết hạn. Hãy đăng nhập lại.",
+    "password_too_short": "Hãy dùng ít nhất 10 ký tự.",
+    "invalid_email": "Hãy nhập địa chỉ email hợp lệ.",
+    "display_name_required": "Hãy nhập tên hiển thị.",
+    "email_taken": "Đã có tài khoản dùng địa chỉ email này.",
+    "setup_done": "Hệ thống này đã được thiết lập.",
+    "registration_closed": "Tính năng đăng ký đã đóng. Hãy đề nghị quản trị viên gửi lời mời.",
+    "invalid_link": "Đường liên kết này không hợp lệ, đã hết hạn hoặc đã được sử dụng.",
+    "account_disabled": "Tài khoản này đã bị vô hiệu hóa.",
+    "too_many_requests": "Bạn đã thử quá nhiều lần. Hãy thử lại sau {seconds} giây.",
+    "wrong_password": "Mật khẩu hiện tại không đúng.",
+    "wrong_email": "Địa chỉ email không khớp với tài khoản này.",
+    "cross_origin": "Yêu cầu bị từ chối: ứng dụng đang được mở ở một địa chỉ khác với địa chỉ đã thiết lập. Hãy mở ứng dụng ở đúng địa chỉ đã định cấu hình.",
+    "not_admin": "Chỉ quản trị viên mới có thể thực hiện thao tác này.",
+    "self_change": "Bạn không thể thực hiện thao tác này với tài khoản của chính mình.",
+    "last_admin": "Hệ thống phải có ít nhất một quản trị viên đang hoạt động.",
+    "login_expired": "Quá trình đăng nhập mất quá nhiều thời gian. Hãy bắt đầu lại.",
+    "invalid_code": "Mã không đúng.",
+    "token_not_allowed": "Không thể dùng mã thông báo API cho thao tác này.",
+    "password_login_disabled": "Hãy đăng nhập bằng tính năng đăng nhập một lần.",
+    "oidc_failed": "Đăng nhập một lần không thành công. Hãy thử lại.",
+    "oidc_no_account": "Bạn chưa có tài khoản. Hãy đề nghị quản trị viên tạo tài khoản cho bạn.",
+    "oidc_taken": "Tài khoản đăng nhập một lần đó đã được liên kết với một tài khoản khác.",
+    "last_login_method": "Đây là cách đăng nhập duy nhất của bạn.",
+    "setup_required": "Hãy thiết lập hệ thống trước.",
+    "totp_enabled": "Xác minh 2 bước đã được bật.",
+    "no_password": "Tài khoản dùng đăng nhập một lần sẽ nhận xác minh 2 bước từ dịch vụ đăng nhập đó.",
+    "insufficient_scope": "Mã thông báo này chỉ có quyền đọc.",
+    "storage_full": "Bộ nhớ của bạn đã đầy. Hãy xóa ghi chú hoặc hình ảnh để giải phóng dung lượng.",
+    "captcha_failed": "Hãy hoàn tất bước kiểm tra captcha.",
+    "captcha_unavailable": "Không thể kết nối với dịch vụ captcha. Hãy thử lại.",
+    "captcha_secret_invalid": "Nhà cung cấp captcha không chấp nhận khóa bí mật này.",
+    "captcha_site_key_required": "Hãy nhập khóa trang web.",
+    "captcha_secret_key_required": "Hãy nhập khóa bí mật."
+  },
+  "sync": {
+    "idle": "Đang khởi động",
+    "syncing": "Đang đồng bộ hóa",
+    "synced": "Đã đồng bộ hóa",
+    "offline": "Ngoại tuyến",
+    "error": "Lỗi đồng bộ hóa",
+    "unauthorized": "Đã đăng xuất",
+    "unsent": "{count} thay đổi chưa gửi",
+    "signInAgain": "Phiên của bạn đã hết hạn. Ghi chú của bạn vẫn còn trên thiết bị này; hãy đăng nhập lại để đồng bộ hóa.",
+    "rejected": "Máy chủ đã từ chối {count} thay đổi.",
+    "unsentLabel": "Thay đổi chưa gửi",
+    "rejectedLabel": "Bị máy chủ từ chối",
+    "lastSynced": "Lần đồng bộ hóa gần nhất",
+    "never": "Chưa bao giờ",
+    "now": "Đồng bộ hóa ngay",
+    "pullFailed": {
+      "offline": "Bạn đang ngoại tuyến. Ghi chú sẽ được đồng bộ hóa khi bạn có kết nối trở lại.",
+      "error": "Đồng bộ hóa không thành công. Hệ thống sẽ tự động thử lại.",
+      "unauthorized": "Phiên của bạn đã hết hạn. Hãy đăng nhập lại để đồng bộ hóa ghi chú."
+    },
+    "about": {
+      "idle": "Đang kết nối với máy chủ.",
+      "syncing": "Đang gửi và nhận thay đổi.",
+      "synced": "Mọi dữ liệu trên thiết bị này đều đã có trên máy chủ.",
+      "offline": "Thay đổi được lưu trên thiết bị này và sẽ đồng bộ hóa khi bạn có kết nối trở lại.",
+      "error": "Lần đồng bộ hóa gần nhất không thành công. Hệ thống sẽ tự động thử lại.",
+      "unauthorized": "Ghi chú của bạn vẫn còn trên thiết bị này. Hãy đăng nhập lại để đồng bộ hóa."
+    }
+  },
+  "session": {
+    "unsentTitle": "Bỏ các thay đổi chưa gửi?",
+    "unsentMessage": "Thiết bị này có {count} thay đổi chưa được gửi đến máy chủ. Các thay đổi này sẽ bị mất.",
+    "discard": "Bỏ và tiếp tục"
+  },
+  "note": {
+    "title": "Tiêu đề",
+    "body": "Tạo ghi chú…",
+    "untitled": "Ghi chú không có tiêu đề",
+    "emptyCard": "Ghi chú trống",
+    "editor": "Chỉnh sửa ghi chú",
+    "color": "Màu nền",
+    "pin": "Ghim ghi chú",
+    "unpin": "Bỏ ghim ghi chú",
+    "archive": "Lưu trữ",
+    "unarchive": "Hủy lưu trữ",
+    "more": "Thêm",
+    "delete": "Xóa ghi chú",
+    "copy": "Tạo bản sao",
+    "restore": "Khôi phục",
+    "deleteForever": "Xóa vĩnh viễn",
+    "deleteForeverTitle": "Xóa vĩnh viễn ghi chú này?",
+    "deleteForeverMessage": "Ghi chú sẽ bị xóa khỏi tất cả thiết bị của bạn. Bạn không thể hoàn tác thao tác này.",
+    "archived": "Đã lưu trữ ghi chú",
+    "unarchived": "Đã hủy lưu trữ ghi chú",
+    "trashed": "Đã chuyển ghi chú vào thùng rác",
+    "discarded": "Đã bỏ ghi chú trống",
+    "restored": "Đã khôi phục ghi chú",
+    "copied": "Đã tạo bản sao",
+    "edited": "Đã chỉnh sửa {time}",
+    "conflictCopy": "Bản sao xung đột",
+    "openOriginal": "Mở bản gốc",
+    "dismissConflict": "Bỏ qua",
+    "showCheckboxes": "Hiện hộp kiểm",
+    "hideCheckboxes": "Ẩn hộp kiểm"
+  },
+  "checklist": {
+    "item": "Mục danh sách",
+    "add": "Mục danh sách",
+    "remove": "Xóa mục",
+    "checked": "{count} mục đã đánh dấu"
+  },
+  "colors": {
+    "default": "Mặc định",
+    "coral": "San hô",
+    "peach": "Đào",
+    "sand": "Cát",
+    "mint": "Bạc hà",
+    "sage": "Xô thơm",
+    "fog": "Sương mù",
+    "storm": "Bão",
+    "dusk": "Hoàng hôn",
+    "blossom": "Hoa",
+    "clay": "Đất sét",
+    "chalk": "Phấn"
+  },
+  "format": {
+    "title": "Định dạng",
+    "h1": "Tiêu đề 1",
+    "h2": "Tiêu đề 2",
+    "normal": "Văn bản thường",
+    "bold": "In đậm",
+    "italic": "In nghiêng",
+    "underline": "Gạch chân",
+    "clear": "Xóa định dạng"
+  },
+  "composer": {
+    "placeholder": "Tạo ghi chú…",
+    "new": "Ghi chú mới",
+    "newList": "Danh sách mới"
+  },
+  "notes": {
+    "pinned": "Đã ghim",
+    "others": "Khác",
+    "active": "Ghi chú",
+    "archived": "Lưu trữ"
+  },
+  "empty": {
+    "notes": "Ghi chú bạn thêm sẽ xuất hiện ở đây",
+    "archive": "Ghi chú bạn đã lưu trữ sẽ xuất hiện ở đây",
+    "trash": "Không có ghi chú nào trong thùng rác",
+    "label": "Chưa có ghi chú nào có nhãn này",
+    "search": "Không có ghi chú phù hợp",
+    "searchPrompt": "Tìm kiếm ghi chú của bạn"
+  },
+  "trash": {
+    "notice": "Ghi chú trong thùng rác sẽ bị xóa sau {days} ngày.",
+    "empty": "Dọn sạch thùng rác",
+    "emptyTitle": "Dọn sạch thùng rác?",
+    "emptyMessage": "Mọi ghi chú trong thùng rác sẽ bị xóa vĩnh viễn trên tất cả thiết bị của bạn."
+  },
+  "nav": {
+    "label": "Chính",
+    "notes": "Ghi chú",
+    "archive": "Lưu trữ",
+    "trash": "Thùng rác"
+  },
+  "topbar": {
+    "menu": "Trình đơn chính",
+    "settings": "Tùy chọn hiển thị",
+    "gridView": "Chế độ xem lưới",
+    "listView": "Chế độ xem danh sách"
+  },
+  "labels": {
+    "edit": "Chỉnh sửa nhãn",
+    "new": "Tạo nhãn mới",
+    "add": "Thêm nhãn",
+    "pickerTitle": "Gắn nhãn cho ghi chú",
+    "filter": "Nhập tên nhãn",
+    "create": "Tạo “{name}”",
+    "exists": "Đã có nhãn trùng tên.",
+    "deleted": "Đã xóa nhãn",
+    "delete": "Xóa nhãn {name}",
+    "rename": "Đổi tên nhãn {name}",
+    "remove": "Gỡ nhãn {name}",
+    "removed": "Đã gỡ nhãn khỏi ghi chú"
+  },
+  "pwa": {
+    "updateReady": "Đã có bản cập nhật",
+    "reload": "Tải lại",
+    "installHint": "Thêm ứng dụng này vào màn hình chính: mở menu Chia sẻ của Safari (trên iPhone mới hơn, menu này nằm trong ⋯), rồi chọn “Thêm vào MH chính” (trong “Xem thêm” nếu không thấy). Nếu không, Safari có thể xóa ghi chú của bạn khỏi thiết bị này sau một tuần không sử dụng.",
+    "installFirst": "Hãy thêm ứng dụng này vào màn hình chính trước để chỉ cần đăng nhập một lần: mở menu Chia sẻ của Safari (trên iPhone mới hơn, menu này nằm trong ⋯), rồi chọn “Thêm vào MH chính” (trong “Xem thêm” nếu không thấy).",
+    "dismiss": "Đã hiểu"
+  },
+  "selection": {
+    "select": "Chọn ghi chú",
+    "count": "Đã chọn {count}",
+    "clear": "Bỏ chọn",
+    "labels": "Thay đổi nhãn",
+    "archived": "Đã lưu trữ {count} ghi chú",
+    "unarchived": "Đã hủy lưu trữ {count} ghi chú",
+    "trashed": "Đã chuyển {count} ghi chú vào thùng rác",
+    "restored": "Đã khôi phục {count} ghi chú",
+    "deleteForeverTitle": "Xóa vĩnh viễn {count} ghi chú?"
+  },
+  "settings": {
+    "downloadOnDemand": "Chỉ tải hình ảnh xuống khi cần",
+    "title": "Cài đặt",
+    "profile": {
+      "title": "Hồ sơ",
+      "language": "Ngôn ngữ",
+      "languageSystem": "Giống với thiết bị",
+      "view": "Bố cục ghi chú",
+      "grid": "Lưới",
+      "list": "Danh sách",
+      "timeFormat": "Định dạng giờ",
+      "hours24": "24 giờ",
+      "hours12": "12 giờ"
+    },
+    "storage": {
+      "title": "Bộ nhớ",
+      "intro": "Văn bản trong ghi chú và hình ảnh của bạn, kể cả ghi chú trong thùng rác."
+    },
+    "device": {
+      "title": "Thiết bị này",
+      "intro": "Các cài đặt này chỉ áp dụng cho thiết bị này.",
+      "textSize": "Cỡ chữ",
+      "textSizeHint": "Trên iPhone hoặc iPad, chữ cũng theo cỡ chữ đặt trong hệ thống.",
+      "onDemandHint": "Hình ảnh nằm trên máy chủ cho đến khi bạn nhấn vào. Giúp tiết kiệm dữ liệu và dung lượng trên thiết bị.",
+      "usage": "{size} trên thiết bị này: gồm bản thân ứng dụng cùng các ghi chú và hình ảnh đã tải xuống",
+      "textSizes": {
+        "s": "Nhỏ",
+        "m": "Mặc định",
+        "l": "Lớn",
+        "xl": "Rất lớn"
+      }
+    },
+    "password": {
+      "title": "Mật khẩu",
+      "current": "Mật khẩu hiện tại",
+      "new": "Mật khẩu mới",
+      "submit": "Đổi mật khẩu",
+      "changed": "Đã đổi mật khẩu. Các phiên đăng nhập khác của bạn đã bị đăng xuất."
+    },
+    "totp": {
+      "title": "Xác minh 2 bước",
+      "intro": "Yêu cầu nhập mã từ ứng dụng xác thực sau khi nhập mật khẩu.",
+      "setUp": "Thiết lập",
+      "scan": "Quét mã này bằng ứng dụng xác thực của bạn.",
+      "qr": "Mã QR cho ứng dụng xác thực",
+      "manual": "Hoặc nhập khóa này theo cách thủ công:",
+      "enterCode": "Nhập mã 6 chữ số hiển thị trong ứng dụng",
+      "confirm": "Bật",
+      "saveCodes": "Hãy lưu các mã khôi phục này ở nơi an toàn. Nếu bạn mất điện thoại, mỗi mã giúp bạn đăng nhập được một lần. Các mã chỉ hiển thị lúc này.",
+      "on": "Đang bật",
+      "codesLeft": "Còn {count} mã khôi phục",
+      "codeOrRecovery": "Mã từ ứng dụng hoặc mã khôi phục",
+      "renew": "Tạo mã khôi phục mới",
+      "turnOff": "Tắt"
+    },
+    "sso": {
+      "title": "Đăng nhập một lần ({provider})",
+      "isLinked": "Tài khoản của bạn đã được liên kết với {provider}. Bạn có thể đăng nhập bằng tài khoản đó.",
+      "notLinked": "Liên kết tài khoản {provider} để đăng nhập bằng tài khoản đó.",
+      "unlink": "Hủy liên kết",
+      "onlyWay": "Đây là cách đăng nhập duy nhất của bạn nên không thể hủy liên kết.",
+      "linked": "Đã liên kết. Giờ bạn có thể đăng nhập bằng tính năng đăng nhập một lần."
+    },
+    "deleteAccount": {
+      "title": "Xóa tài khoản",
+      "intro": "Xóa tài khoản của bạn cùng mọi ghi chú, nhãn và hình ảnh, trên máy chủ lẫn trên thiết bị này. Bạn không thể hoàn tác thao tác này.",
+      "email": "Địa chỉ email của bạn",
+      "submit": "Xóa tài khoản",
+      "confirmTitle": "Xóa tài khoản của bạn?",
+      "confirmMessage": "Mọi ghi chú, nhãn và hình ảnh của bạn sẽ bị xóa vĩnh viễn.",
+      "lastAdmin": "Bạn là quản trị viên duy nhất. Hãy đặt người khác làm quản trị viên trước."
+    },
+    "sessions": {
+      "title": "Phiên đăng nhập",
+      "current": "Thiết bị này",
+      "lastUsed": "Sử dụng lần cuối {time}",
+      "signOut": "Đăng xuất",
+      "signOutOthers": "Đăng xuất khỏi mọi nơi khác",
+      "unknown": "Thiết bị không xác định"
+    },
+    "tokens": {
+      "title": "Mã thông báo API",
+      "intro": "Mã thông báo cho phép các tập lệnh đọc hoặc thay đổi ghi chú của bạn qua REST API. Mã thông báo không thể truy cập tài khoản, cài đặt bảo mật hoặc khu vực quản trị.",
+      "docs": "Đọc tài liệu API.",
+      "name": "Tên",
+      "scope": "Quyền truy cập",
+      "read": "Chỉ đọc",
+      "write": "Đọc và ghi",
+      "expiry": "Hết hạn",
+      "days": "Sau {count} ngày",
+      "never": "Không bao giờ",
+      "create": "Tạo mã thông báo",
+      "once": "Hãy sao chép mã thông báo ngay. Mã này sẽ không hiển thị lại.",
+      "expires": "hết hạn {date}",
+      "noExpiry": "không hết hạn",
+      "used": "đã dùng {date}",
+      "unused": "chưa từng dùng",
+      "revoke": "Thu hồi",
+      "revokeTitle": "Thu hồi “{name}”?",
+      "revokeMessage": "Các tập lệnh dùng mã thông báo này sẽ ngừng hoạt động ngay lập tức."
+    },
+    "security": {
+      "title": "Bảo mật"
+    }
+  },
+  "images": {
+    "add": "Thêm hình ảnh",
+    "newNote": "Ghi chú mới có hình ảnh",
+    "remove": "Xóa hình ảnh",
+    "download": "Tải hình ảnh xuống",
+    "viewer": "Hình ảnh",
+    "previous": "Hình ảnh trước",
+    "next": "Hình ảnh tiếp theo",
+    "unsupported": "Chỉ có thể thêm hình ảnh JPEG, PNG, WebP và GIF.",
+    "unreadable": "Không thể đọc hình ảnh này.",
+    "too_large": "Hình ảnh chỉ được có kích thước tối đa {mb} MB."
+  },
+  "search": {
+    "placeholder": "Tìm kiếm",
+    "close": "Đóng tìm kiếm"
+  },
+  "oidc": {
+    "signIn": "Đăng nhập bằng {provider}",
+    "link": "Liên kết {provider}"
+  },
+  "storage": {
+    "title": "Bộ nhớ",
+    "used": "Đã dùng {used} trong tổng số {limit}",
+    "usedUnlimited": "Đã dùng {used}",
+    "full": "Bộ nhớ của bạn đã đầy. Hãy xóa ghi chú hoặc hình ảnh để giải phóng dung lượng.",
+    "fullNotice": "Bộ nhớ của bạn đã đầy: bạn có thể chỉnh sửa và xóa ghi chú, nhưng không thể tạo ghi chú hoặc thêm hình ảnh cho đến khi giải phóng dung lượng.",
+    "details": "Chi tiết"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Không thể tải captcha.",
+    "retry": "Thử lại"
+  }
+}

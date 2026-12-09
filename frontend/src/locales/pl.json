@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Notatki, które działają offline i synchronizują się między twoimi urządzeniami.",
+    "version": "Wersja {version}",
+    "loading": "Łączenie z serwerem…",
+    "error": "Nie udało się połączyć z serwerem.",
+    "showcase": "Prezentacja wyglądu",
+    "signedInAs": "Zalogowano jako {name} ({email}).",
+    "signOut": "Wyloguj się"
+  },
+  "theme": {
+    "label": "Motyw",
+    "system": "Systemowy",
+    "light": "Jasny",
+    "dark": "Ciemny"
+  },
+  "showcase": {
+    "title": "Prezentacja wyglądu",
+    "intro": "Podstawowe kontrolki i tokeny. Ta strona służy do przeglądu wyglądu i zostanie usunięta.",
+    "typography": "Typografia",
+    "headingSample": "Zakupy na weekend",
+    "bodySample": "Tekst główny ma 14 px i krój Geist. Etykiety mają 13 px i stonowany kolor, a metadane 12 px i krój o stałej szerokości.",
+    "metaSample": "Edytowano 14:32",
+    "buttons": "Przyciski",
+    "primary": "Zapisz zmiany",
+    "secondary": "Anuluj",
+    "ghost": "Więcej opcji",
+    "danger": "Usuń na zawsze",
+    "disabled": "Wyłączony",
+    "loading": "Wysyłanie",
+    "iconButton": "Archiwizuj",
+    "pin": "Przypnij",
+    "colour": "Kolor",
+    "inputs": "Pola",
+    "email": "E-mail",
+    "emailPlaceholder": "jan.kowalski{'@'}example.com",
+    "password": "Hasło",
+    "passwordError": "Użyj co najmniej 10 znaków.",
+    "displayName": "Wyświetlana nazwa",
+    "disabledInput": "Nie do edycji",
+    "message": "Wiadomość",
+    "messagePlaceholder": "Napisz coś…",
+    "checkboxes": "Pola wyboru",
+    "checkboxMilk": "Mleko",
+    "checkboxBread": "Chleb",
+    "checkboxDisabled": "Wyłączone",
+    "notices": "Komunikaty",
+    "noticeNeutral": "Notatki w koszu są usuwane po 7 dniach.",
+    "noticeInfo": "Dostępna jest aktualizacja.",
+    "noticeWarning": "3 zmiany nie zostały jeszcze wysłane.",
+    "noticeError": "Hasło jest nieprawidłowe.",
+    "noticeSuccess": "Hasło zostało zmienione.",
+    "tokens": "Tokeny",
+    "palette": "Kolory notatek",
+    "noteTitle": "Tytuł notatki",
+    "noteBody": "Tekst w kolorze ink na kolorze notatki."
+  },
+  "notFound": "Ta strona nie istnieje.",
+  "common": {
+    "back": "Wstecz",
+    "cancel": "Anuluj",
+    "close": "Zamknij",
+    "undo": "Cofnij",
+    "done": "Gotowe",
+    "save": "Zapisz",
+    "saved": "Zapisano zmiany"
+  },
+  "account": {
+    "displayName": "Wyświetlana nazwa",
+    "email": "E-mail",
+    "password": "Hasło",
+    "passwordHint": "Co najmniej 10 znaków.",
+    "menu": "Konto"
+  },
+  "setup": {
+    "title": "Konfiguracja aplikacji {name}",
+    "description": "Utwórz konto administratora. Inne osoby możesz zaprosić później.",
+    "submit": "Utwórz konto",
+    "ssoDescription": "Zaloguj się przez logowanie jednokrotne. Pierwsze konto otrzyma uprawnienia administratora."
+  },
+  "login": {
+    "title": "Logowanie",
+    "submit": "Zaloguj się",
+    "invalid": "Nieprawidłowy adres e-mail lub hasło.",
+    "forgot": "Nie pamiętasz hasła? Poproś administratora o link do zresetowania hasła.",
+    "noAccount": "Nie masz jeszcze konta?",
+    "codeTitle": "Weryfikacja dwuetapowa",
+    "codeHint": "Wpisz 6-cyfrowy kod z aplikacji uwierzytelniającej albo jeden z kodów zapasowych.",
+    "code": "Kod",
+    "verify": "Zweryfikuj",
+    "invalidCode": "Kod jest nieprawidłowy."
+  },
+  "register": {
+    "title": "Utwórz konto",
+    "submit": "Utwórz konto",
+    "haveAccount": "Masz już konto?"
+  },
+  "invite": {
+    "title": "Masz zaproszenie",
+    "description": "Utwórz konto, aby zacząć.",
+    "submit": "Utwórz konto"
+  },
+  "reset": {
+    "title": "Ustaw nowe hasło",
+    "description": "Dla {email}. Pozostałe urządzenia zostaną wylogowane.",
+    "newPassword": "Nowe hasło",
+    "submit": "Ustaw hasło"
+  },
+  "admin": {
+    "title": "Administracja",
+    "invite": {
+      "title": "Zaproś osoby",
+      "description": "Aplikacja nie wysyła e-maili. Utwórz link i przekaż go dalej; działa jeden raz i wygasa po 7 dniach.",
+      "email": "Adres e-mail (opcjonalnie)",
+      "create": "Utwórz link z zaproszeniem",
+      "copy": "Kopiuj link",
+      "once": "Działa jeden raz, do {date}.",
+      "anyone": "Każdy, kto ma link",
+      "expires": "do {date}",
+      "revoke": "Unieważnij zaproszenie"
+    },
+    "users": {
+      "title": "Użytkownicy",
+      "admin": "Administrator",
+      "inactive": "Dezaktywowany",
+      "actions": "Działania dla użytkownika {name}",
+      "resetLink": "Utwórz link do resetowania hasła",
+      "resetLinkFor": "Link do resetowania hasła dla użytkownika {name}. Przekaż go dalej; działa jeden raz.",
+      "resetOnce": "Ważny do {date}.",
+      "resetTotp": "Wyłącz weryfikację dwuetapową",
+      "resetTotpTitle": "Wyłączyć weryfikację dwuetapową dla użytkownika {name}?",
+      "resetTotpMessage": "Użyj tej opcji, gdy użytkownik zgubił telefon i kody zapasowe. Może potem skonfigurować weryfikację ponownie.",
+      "makeAdmin": "Nadaj uprawnienia administratora",
+      "revokeAdmin": "Odbierz uprawnienia administratora",
+      "deactivate": "Dezaktywuj",
+      "reactivate": "Aktywuj ponownie",
+      "delete": "Usuń konto",
+      "deleteTitle": "Usunąć użytkownika {name}?",
+      "deleteMessage": "Konto, notatki i obrazy tego użytkownika zostaną usunięte na zawsze."
+    },
+    "registration": {
+      "title": "Rejestracja",
+      "label": "Pozwól każdemu utworzyć konto",
+      "hint": "Gdy ta opcja jest wyłączona, można dołączyć tylko przez link z zaproszeniem."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Przy logowaniu i tworzeniu konta sprawdzaj, czy użytkownik nie jest botem. Nie dotyczy logowania jednokrotnego.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Wyłączona",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (działa na tym serwerze)"
+      },
+      "hints": {
+        "none": "Każdy może próbować się zalogować lub zarejestrować bez sprawdzania.",
+        "recaptcha": "Użyj klucza do pola wyboru v2 „Nie jestem robotem”. Google widzi adres i przeglądarkę każdego, kto otworzy formularz.",
+        "turnstile": "Cloudflare widzi adres i przeglądarkę każdego, kto otworzy formularz.",
+        "hcaptcha": "hCaptcha widzi adres i przeglądarkę każdego, kto otworzy formularz.",
+        "altcha": "Krótkie obliczenie w przeglądarce, sprawdzane przez ten serwer. Nie wymaga kluczy i niczego nie przekazuje podmiotom trzecim."
+      },
+      "placement": "Kiedy sprawdzać",
+      "placements": {
+        "login": "Przy logowaniu",
+        "registration": "Przy rejestracji",
+        "both": "W obu przypadkach"
+      },
+      "siteKey": "Klucz witryny",
+      "secretKey": "Tajny klucz",
+      "secretKeyKept": "Tajny klucz jest zapisany. Zostaw to pole puste, aby go zachować.",
+      "test": "Rozwiąż captchę, aby sprawdzić, czy klucze działają"
+    },
+    "limits": {
+      "title": "Limity",
+      "range": "Wpisz liczbę całkowitą od {min} do {max}.",
+      "trash_retention_days": {
+        "label": "Usuwanie notatek z kosza po (liczba dni)",
+        "hint": "Liczone od przeniesienia notatki do kosza. Przy 0 notatki zostają w koszu, dopóki nie zostanie on ręcznie opróżniony."
+      },
+      "max_image_mb": {
+        "label": "Maksymalny rozmiar obrazu (MB)",
+        "hint": "Obrazy są zmniejszane na urządzeniu przed przesłaniem; limit dotyczy wyniku."
+      },
+      "session_days": {
+        "label": "Wylogowanie po bezczynności (liczba dni)",
+        "hint": "Jak długo użytkownicy pozostają zalogowani bez otwierania aplikacji. Każda wizyta liczy ten czas od nowa."
+      },
+      "shortenTitle": "Usunąć starsze notatki z kosza?",
+      "shortenConfirm": "Zapisz i usuń",
+      "shortenMessage": "Notatki, które są w koszu dłużej niż {days} dzień, zostaną usunięte na zawsze w ciągu godziny. | Notatki, które są w koszu dłużej niż {days} dni, zostaną usunięte na zawsze w ciągu godziny. | Notatki, które są w koszu dłużej niż {days} dni, zostaną usunięte na zawsze w ciągu godziny."
+    },
+    "status": {
+      "title": "Instancja",
+      "version": "Wersja",
+      "users": "Konta",
+      "oidc": "Logowanie jednokrotne",
+      "passwordLogin": "Logowanie hasłem",
+      "yes": "Włączone",
+      "no": "Wyłączone"
+    },
+    "storage": {
+      "title": "Miejsce na dane",
+      "edit": "Limit miejsca…",
+      "for": "Limit miejsca dla użytkownika {name}",
+      "default": "Domyślny dla instancji",
+      "unlimited": "Bez limitu",
+      "custom": "Własny",
+      "mb": "Limit w MB",
+      "defaultLabel": "Domyślny limit na użytkownika (MB)",
+      "defaultHint": "Zostaw puste, aby nie ustawiać limitu. Administratorzy nigdy nie mają limitu."
+    }
+  },
+  "errors": {
+    "unknown": "Coś poszło nie tak. Spróbuj ponownie.",
+    "network": "Nie udało się połączyć z serwerem. Sprawdź połączenie.",
+    "unauthorized": "Sesja wygasła. Zaloguj się ponownie.",
+    "password_too_short": "Użyj co najmniej 10 znaków.",
+    "invalid_email": "Wpisz prawidłowy adres e-mail.",
+    "display_name_required": "Wpisz wyświetlaną nazwę.",
+    "email_taken": "Konto z tym adresem e-mail już istnieje.",
+    "setup_done": "Ta instancja jest już skonfigurowana.",
+    "registration_closed": "Rejestracja jest zamknięta. Poproś administratora o zaproszenie.",
+    "invalid_link": "Ten link jest nieprawidłowy, wygasł lub został już użyty.",
+    "account_disabled": "To konto zostało dezaktywowane.",
+    "too_many_requests": "Zbyt wiele prób. Spróbuj ponownie za {seconds} s.",
+    "wrong_password": "Obecne hasło jest nieprawidłowe.",
+    "wrong_email": "Adres e-mail nie pasuje do tego konta.",
+    "cross_origin": "Żądanie zostało odrzucone: aplikacja jest otwarta pod innym adresem niż ten, dla którego ją skonfigurowano. Otwórz ją pod skonfigurowanym adresem.",
+    "not_admin": "Tylko administratorzy mogą to zrobić.",
+    "self_change": "Nie możesz tego zrobić z własnym kontem.",
+    "last_admin": "Instancja musi mieć co najmniej jednego aktywnego administratora.",
+    "login_expired": "Logowanie trwało zbyt długo. Zacznij od nowa.",
+    "invalid_code": "Kod jest nieprawidłowy.",
+    "token_not_allowed": "Do tego nie można używać tokenów API.",
+    "password_login_disabled": "Zaloguj się przez logowanie jednokrotne.",
+    "oidc_failed": "Logowanie jednokrotne nie powiodło się. Spróbuj ponownie.",
+    "oidc_no_account": "Nie masz jeszcze konta. Poproś administratora o jego utworzenie.",
+    "oidc_taken": "To konto logowania jednokrotnego jest już połączone z innym kontem.",
+    "last_login_method": "To jedyny sposób, w jaki możesz się zalogować.",
+    "setup_required": "Najpierw skonfiguruj instancję.",
+    "totp_enabled": "Weryfikacja dwuetapowa jest już włączona.",
+    "no_password": "Konta korzystające z logowania jednokrotnego mają weryfikację dwuetapową od jego dostawcy.",
+    "insufficient_scope": "Ten token ma tylko uprawnienia do odczytu.",
+    "storage_full": "Brak miejsca na dane. Usuń notatki lub obrazy, aby zwolnić miejsce.",
+    "captcha_failed": "Ukończ weryfikację captcha.",
+    "captcha_unavailable": "Nie udało się połączyć z usługą captcha. Spróbuj ponownie.",
+    "captcha_secret_invalid": "Dostawca captchy nie akceptuje tego tajnego klucza.",
+    "captcha_site_key_required": "Wpisz klucz witryny.",
+    "captcha_secret_key_required": "Wpisz tajny klucz."
+  },
+  "sync": {
+    "idle": "Uruchamianie",
+    "syncing": "Synchronizowanie",
+    "synced": "Zsynchronizowano",
+    "offline": "Offline",
+    "error": "Błąd synchronizacji",
+    "unauthorized": "Wylogowano",
+    "unsent": "{count} niewysłana zmiana | {count} niewysłane zmiany | {count} niewysłanych zmian",
+    "signInAgain": "Sesja wygasła. Notatki zostają na tym urządzeniu; zaloguj się ponownie, aby je zsynchronizować.",
+    "rejected": "Serwer odrzucił {count} zmianę. | Serwer odrzucił {count} zmiany. | Serwer odrzucił {count} zmian.",
+    "unsentLabel": "Niewysłane zmiany",
+    "rejectedLabel": "Odrzucone przez serwer",
+    "lastSynced": "Ostatnia synchronizacja",
+    "never": "Nigdy",
+    "now": "Synchronizuj teraz",
+    "pullFailed": {
+      "offline": "Jesteś offline. Notatki zsynchronizują się, gdy wrócisz do sieci.",
+      "error": "Synchronizacja nie powiodła się. Zostanie automatycznie ponowiona.",
+      "unauthorized": "Sesja wygasła. Zaloguj się ponownie, aby zsynchronizować notatki."
+    },
+    "about": {
+      "idle": "Łączenie z serwerem.",
+      "syncing": "Wysyłanie i odbieranie zmian.",
+      "synced": "Wszystko z tego urządzenia jest na serwerze.",
+      "offline": "Zmiany są zapisywane na tym urządzeniu i zsynchronizują się, gdy wrócisz do sieci.",
+      "error": "Ostatnia synchronizacja nie powiodła się. Zostanie automatycznie ponowiona.",
+      "unauthorized": "Notatki zostają na tym urządzeniu. Zaloguj się ponownie, aby je zsynchronizować."
+    }
+  },
+  "session": {
+    "unsentTitle": "Odrzucić niewysłane zmiany?",
+    "unsentMessage": "To urządzenie ma {count} zmianę, która nie dotarła na serwer. Zostanie utracona. | To urządzenie ma {count} zmiany, które nie dotarły na serwer. Zostaną utracone. | To urządzenie ma {count} zmian, które nie dotarły na serwer. Zostaną utracone.",
+    "discard": "Odrzuć i kontynuuj"
+  },
+  "note": {
+    "title": "Tytuł",
+    "body": "Napisz notatkę…",
+    "untitled": "Notatka bez tytułu",
+    "emptyCard": "Pusta notatka",
+    "editor": "Edytuj notatkę",
+    "color": "Kolor tła",
+    "pin": "Przypnij notatkę",
+    "unpin": "Odepnij notatkę",
+    "archive": "Archiwizuj",
+    "unarchive": "Cofnij archiwizację",
+    "more": "Więcej",
+    "delete": "Usuń notatkę",
+    "copy": "Utwórz kopię",
+    "restore": "Przywróć",
+    "deleteForever": "Usuń na zawsze",
+    "deleteForeverTitle": "Usunąć tę notatkę na zawsze?",
+    "deleteForeverMessage": "Zostanie usunięta ze wszystkich twoich urządzeń. Tego nie można cofnąć.",
+    "archived": "Notatka zarchiwizowana",
+    "unarchived": "Cofnięto archiwizację notatki",
+    "trashed": "Notatka przeniesiona do kosza",
+    "discarded": "Pusta notatka odrzucona",
+    "restored": "Notatka przywrócona",
+    "copied": "Utworzono kopię",
+    "edited": "Edytowano {time}",
+    "conflictCopy": "Kopia konfliktowa",
+    "openOriginal": "Otwórz oryginał",
+    "dismissConflict": "Zamknij",
+    "showCheckboxes": "Pokaż pola wyboru",
+    "hideCheckboxes": "Ukryj pola wyboru"
+  },
+  "checklist": {
+    "item": "Element listy",
+    "add": "Element listy",
+    "remove": "Usuń element",
+    "checked": "{count} zaznaczony element | {count} zaznaczone elementy | {count} zaznaczonych elementów"
+  },
+  "colors": {
+    "default": "Domyślny",
+    "coral": "Koralowy",
+    "peach": "Brzoskwiniowy",
+    "sand": "Piaskowy",
+    "mint": "Miętowy",
+    "sage": "Szałwiowy",
+    "fog": "Mgła",
+    "storm": "Burza",
+    "dusk": "Zmierzch",
+    "blossom": "Kwiat",
+    "clay": "Glina",
+    "chalk": "Kreda"
+  },
+  "format": {
+    "title": "Formatowanie",
+    "h1": "Nagłówek 1",
+    "h2": "Nagłówek 2",
+    "normal": "Zwykły tekst",
+    "bold": "Pogrubienie",
+    "italic": "Kursywa",
+    "underline": "Podkreślenie",
+    "clear": "Wyczyść formatowanie"
+  },
+  "composer": {
+    "placeholder": "Napisz notatkę…",
+    "new": "Nowa notatka",
+    "newList": "Nowa lista"
+  },
+  "notes": {
+    "pinned": "Przypięte",
+    "others": "Inne",
+    "active": "Notatki",
+    "archived": "Archiwum"
+  },
+  "empty": {
+    "notes": "Tutaj pojawią się dodane notatki",
+    "archive": "Tutaj pojawią się zarchiwizowane notatki",
+    "trash": "Brak notatek w koszu",
+    "label": "Brak notatek z tą etykietą",
+    "search": "Brak pasujących notatek",
+    "searchPrompt": "Przeszukaj swoje notatki"
+  },
+  "trash": {
+    "notice": "Notatki w koszu są usuwane po {days} dniu. | Notatki w koszu są usuwane po {days} dniach. | Notatki w koszu są usuwane po {days} dniach.",
+    "empty": "Opróżnij kosz",
+    "emptyTitle": "Opróżnić kosz?",
+    "emptyMessage": "Wszystkie notatki w koszu zostaną usunięte na zawsze na wszystkich twoich urządzeniach."
+  },
+  "nav": {
+    "label": "Główna",
+    "notes": "Notatki",
+    "archive": "Archiwum",
+    "trash": "Kosz"
+  },
+  "topbar": {
+    "menu": "Menu główne",
+    "settings": "Opcje wyświetlania",
+    "gridView": "Widok siatki",
+    "listView": "Widok listy"
+  },
+  "labels": {
+    "edit": "Edytuj etykiety",
+    "new": "Utwórz nową etykietę",
+    "add": "Dodaj etykietę",
+    "pickerTitle": "Oznacz notatkę etykietą",
+    "filter": "Wpisz nazwę etykiety",
+    "create": "Utwórz „{name}”",
+    "exists": "Etykieta o tej nazwie już istnieje.",
+    "deleted": "Usunięto etykietę",
+    "delete": "Usuń etykietę {name}",
+    "rename": "Zmień nazwę etykiety {name}",
+    "remove": "Usuń etykietę {name} z notatki",
+    "removed": "Usunięto etykietę z notatki"
+  },
+  "pwa": {
+    "updateReady": "Dostępna jest aktualizacja",
+    "reload": "Odśwież",
+    "installHint": "Dodaj tę aplikację do ekranu początkowego: otwórz w Safari menu Udostępnij (w nowszych iPhone’ach jest pod ⋯), a potem wybierz „Do ekranu początkowego” (pod „Pokaż więcej”, jeśli go nie widać). W przeciwnym razie Safari może usunąć twoje notatki z tego urządzenia po tygodniu nieużywania.",
+    "installFirst": "Najpierw dodaj aplikację do ekranu początkowego, aby zalogować się tylko raz: otwórz w Safari menu Udostępnij (w nowszych iPhone’ach jest pod ⋯), a potem wybierz „Do ekranu początkowego” (pod „Pokaż więcej”, jeśli go nie widać).",
+    "dismiss": "Rozumiem"
+  },
+  "selection": {
+    "select": "Zaznacz notatkę",
+    "count": "Zaznaczono: {count}",
+    "clear": "Wyczyść zaznaczenie",
+    "labels": "Zmień etykiety",
+    "archived": "Zarchiwizowano {count} notatkę | Zarchiwizowano {count} notatki | Zarchiwizowano {count} notatek",
+    "unarchived": "Cofnięto archiwizację {count} notatki | Cofnięto archiwizację {count} notatek | Cofnięto archiwizację {count} notatek",
+    "trashed": "Przeniesiono {count} notatkę do kosza | Przeniesiono {count} notatki do kosza | Przeniesiono {count} notatek do kosza",
+    "restored": "Przywrócono {count} notatkę | Przywrócono {count} notatki | Przywrócono {count} notatek",
+    "deleteForeverTitle": "Usunąć tę notatkę na zawsze? | Usunąć {count} notatki na zawsze? | Usunąć {count} notatek na zawsze?"
+  },
+  "settings": {
+    "downloadOnDemand": "Pobieraj obrazy na żądanie",
+    "title": "Ustawienia",
+    "profile": {
+      "title": "Profil",
+      "language": "Język",
+      "languageSystem": "Jak na urządzeniu",
+      "view": "Układ notatek",
+      "grid": "Siatka",
+      "list": "Lista",
+      "timeFormat": "Format godziny",
+      "hours24": "24-godzinny",
+      "hours12": "12-godzinny"
+    },
+    "storage": {
+      "title": "Miejsce na dane",
+      "intro": "Tekst twoich notatek i twoje obrazy, łącznie z notatkami w koszu."
+    },
+    "device": {
+      "title": "To urządzenie",
+      "intro": "Te ustawienia dotyczą tylko tego urządzenia.",
+      "textSize": "Rozmiar tekstu",
+      "textSizeHint": "Na iPhonie lub iPadzie tekst dostosowuje się też do rozmiaru tekstu ustawionego w systemie.",
+      "onDemandHint": "Obrazy zostają na serwerze, dopóki ich nie stukniesz. Oszczędza to transfer danych i miejsce na urządzeniu.",
+      "usage": "{size} na tym urządzeniu: sama aplikacja oraz pobrane na nie notatki i obrazy",
+      "textSizes": {
+        "s": "Mały",
+        "m": "Domyślny",
+        "l": "Duży",
+        "xl": "Bardzo duży"
+      }
+    },
+    "password": {
+      "title": "Hasło",
+      "current": "Obecne hasło",
+      "new": "Nowe hasło",
+      "submit": "Zmień hasło",
+      "changed": "Hasło zostało zmienione. Pozostałe sesje zostały wylogowane."
+    },
+    "totp": {
+      "title": "Weryfikacja dwuetapowa",
+      "intro": "Po wpisaniu hasła wymaga jeszcze kodu z aplikacji uwierzytelniającej.",
+      "setUp": "Skonfiguruj",
+      "scan": "Zeskanuj ten kod aplikacją uwierzytelniającą.",
+      "qr": "Kod QR dla aplikacji uwierzytelniającej",
+      "manual": "Albo wpisz ten klucz ręcznie:",
+      "enterCode": "Wpisz 6-cyfrowy kod wyświetlony w aplikacji",
+      "confirm": "Włącz",
+      "saveCodes": "Zapisz te kody zapasowe w bezpiecznym miejscu. Jeśli zgubisz telefon, każdy z nich pozwoli ci zalogować się jeden raz. Są wyświetlane tylko teraz.",
+      "on": "Włączona",
+      "codesLeft": "Został {count} kod zapasowy | Zostały {count} kody zapasowe | Zostało {count} kodów zapasowych",
+      "codeOrRecovery": "Kod z aplikacji lub kod zapasowy",
+      "renew": "Nowe kody zapasowe",
+      "turnOff": "Wyłącz"
+    },
+    "sso": {
+      "title": "Logowanie jednokrotne ({provider})",
+      "isLinked": "Twoje konto jest połączone z usługą {provider}. Możesz logować się za jej pomocą.",
+      "notLinked": "Połącz swoje konto {provider}, aby logować się za jego pomocą.",
+      "unlink": "Odłącz",
+      "onlyWay": "To jedyny sposób, w jaki możesz się zalogować, więc nie można go odłączyć.",
+      "linked": "Połączono. Teraz możesz logować się przez logowanie jednokrotne."
+    },
+    "deleteAccount": {
+      "title": "Usuń konto",
+      "intro": "Usuwa twoje konto ze wszystkimi notatkami, etykietami i obrazami, na serwerze i na tym urządzeniu. Tego nie można cofnąć.",
+      "email": "Twój adres e-mail",
+      "submit": "Usuń konto",
+      "confirmTitle": "Usunąć twoje konto?",
+      "confirmMessage": "Wszystkie twoje notatki, etykiety i obrazy zostaną usunięte na zawsze.",
+      "lastAdmin": "Jesteś jedynym administratorem. Najpierw nadaj uprawnienia administratora komuś innemu."
+    },
+    "sessions": {
+      "title": "Sesje",
+      "current": "To urządzenie",
+      "lastUsed": "Ostatnio używane {time}",
+      "signOut": "Wyloguj",
+      "signOutOthers": "Wyloguj ze wszystkich innych urządzeń",
+      "unknown": "Nieznane urządzenie"
+    },
+    "tokens": {
+      "title": "Tokeny API",
+      "intro": "Tokeny pozwalają skryptom odczytywać lub zmieniać twoje notatki przez REST API. Nie mają dostępu do twojego konta, ustawień zabezpieczeń ani administracji.",
+      "docs": "Przeczytaj dokumentację API.",
+      "name": "Nazwa",
+      "scope": "Dostęp",
+      "read": "Odczyt",
+      "write": "Odczyt i zapis",
+      "expiry": "Wygasa",
+      "days": "Za {count} dzień | Za {count} dni | Za {count} dni",
+      "never": "Nigdy",
+      "create": "Utwórz token",
+      "once": "Skopiuj token teraz. Nie zostanie pokazany ponownie.",
+      "expires": "wygasa {date}",
+      "noExpiry": "nie wygasa",
+      "used": "użyty {date}",
+      "unused": "nigdy nieużyty",
+      "revoke": "Unieważnij",
+      "revokeTitle": "Unieważnić token „{name}”?",
+      "revokeMessage": "Skrypty używające tego tokena natychmiast przestaną działać."
+    },
+    "security": {
+      "title": "Zabezpieczenia"
+    }
+  },
+  "images": {
+    "add": "Dodaj obraz",
+    "newNote": "Nowa notatka z obrazem",
+    "remove": "Usuń obraz",
+    "download": "Pobierz obraz",
+    "viewer": "Obraz",
+    "previous": "Poprzedni obraz",
+    "next": "Następny obraz",
+    "unsupported": "Można dodawać tylko obrazy JPEG, PNG, WebP i GIF.",
+    "unreadable": "Nie udało się odczytać tego obrazu.",
+    "too_large": "Obrazy mogą mieć maksymalnie {mb} MB."
+  },
+  "search": {
+    "placeholder": "Szukaj",
+    "close": "Zamknij wyszukiwanie"
+  },
+  "oidc": {
+    "signIn": "Zaloguj się przez {provider}",
+    "link": "Połącz konto {provider}"
+  },
+  "storage": {
+    "title": "Miejsce na dane",
+    "used": "Wykorzystano {used} z {limit}",
+    "usedUnlimited": "Wykorzystano {used}",
+    "full": "Brak miejsca na dane. Usuń notatki lub obrazy, aby zwolnić miejsce.",
+    "fullNotice": "Brak miejsca na dane: możesz edytować i usuwać notatki, ale nie możesz tworzyć nowych ani dodawać obrazów, dopóki nie zwolnisz miejsca.",
+    "details": "Szczegóły"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Nie udało się wczytać captchy.",
+    "retry": "Spróbuj ponownie"
+  }
+}

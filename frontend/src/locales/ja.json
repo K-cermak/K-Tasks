@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "オフラインでも使えて、すべてのデバイスで同期されるメモ。",
+    "version": "バージョン {version}",
+    "loading": "サーバーに接続しています…",
+    "error": "サーバーに接続できませんでした。",
+    "showcase": "デザインショーケース",
+    "signedInAs": "{name}（{email}）としてログインしています。",
+    "signOut": "ログアウト"
+  },
+  "theme": {
+    "label": "テーマ",
+    "system": "システム",
+    "light": "ライト",
+    "dark": "ダーク"
+  },
+  "showcase": {
+    "title": "デザインショーケース",
+    "intro": "基本的なコントロールとトークンです。このページはデザインレビュー用で、今後削除されます。",
+    "typography": "タイポグラフィ",
+    "headingSample": "週末の買い物リスト",
+    "bodySample": "本文は 14px の Geist です。ラベルは 13px で控えめな色、メタ情報は 12px の等幅フォントです。",
+    "metaSample": "14:32 に編集",
+    "buttons": "ボタン",
+    "primary": "変更を保存",
+    "secondary": "キャンセル",
+    "ghost": "その他のオプション",
+    "danger": "完全に削除",
+    "disabled": "無効",
+    "loading": "送信中",
+    "iconButton": "アーカイブ",
+    "pin": "固定",
+    "colour": "色",
+    "inputs": "入力欄",
+    "email": "メールアドレス",
+    "emailPlaceholder": "you{'@'}example.com",
+    "password": "パスワード",
+    "passwordError": "10文字以上で入力してください。",
+    "displayName": "表示名",
+    "disabledInput": "編集できません",
+    "message": "メッセージ",
+    "messagePlaceholder": "何か書いてください…",
+    "checkboxes": "チェックボックス",
+    "checkboxMilk": "牛乳",
+    "checkboxBread": "パン",
+    "checkboxDisabled": "無効",
+    "notices": "お知らせ",
+    "noticeNeutral": "ゴミ箱のメモは7日後に削除されます。",
+    "noticeInfo": "アップデートがあります。",
+    "noticeWarning": "3件の変更がまだ送信されていません。",
+    "noticeError": "パスワードが正しくありません。",
+    "noticeSuccess": "パスワードを変更しました。",
+    "tokens": "トークン",
+    "palette": "メモの色",
+    "noteTitle": "メモのタイトル",
+    "noteBody": "メモの色の上に表示されるインク色のテキスト。"
+  },
+  "notFound": "このページは存在しません。",
+  "common": {
+    "back": "戻る",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "undo": "元に戻す",
+    "done": "完了",
+    "save": "保存",
+    "saved": "変更を保存しました"
+  },
+  "account": {
+    "displayName": "表示名",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "passwordHint": "10文字以上。",
+    "menu": "アカウント"
+  },
+  "setup": {
+    "title": "{name} のセットアップ",
+    "description": "管理者アカウントを作成します。ほかのユーザーはあとから招待できます。",
+    "submit": "アカウントを作成",
+    "ssoDescription": "シングルサインオンでログインします。最初のアカウントが管理者になります。"
+  },
+  "login": {
+    "title": "ログイン",
+    "submit": "ログイン",
+    "invalid": "メールアドレスまたはパスワードが正しくありません。",
+    "forgot": "パスワードを忘れた場合は、管理者にリセット用リンクを依頼してください。",
+    "noAccount": "アカウントをお持ちでないですか？",
+    "codeTitle": "2段階認証",
+    "codeHint": "認証アプリに表示される6桁のコード、またはリカバリーコードのいずれかを入力してください。",
+    "code": "コード",
+    "verify": "確認",
+    "invalidCode": "コードが正しくありません。"
+  },
+  "register": {
+    "title": "アカウントを作成",
+    "submit": "アカウントを作成",
+    "haveAccount": "すでにアカウントをお持ちですか？"
+  },
+  "invite": {
+    "title": "招待が届いています",
+    "description": "アカウントを作成して始めましょう。",
+    "submit": "アカウントを作成"
+  },
+  "reset": {
+    "title": "新しいパスワードを設定",
+    "description": "{email} のパスワードを設定します。ほかのデバイスではログアウトされます。",
+    "newPassword": "新しいパスワード",
+    "submit": "パスワードを設定"
+  },
+  "admin": {
+    "title": "管理",
+    "invite": {
+      "title": "ユーザーを招待",
+      "description": "このアプリはメールを送信しません。リンクを作成して相手に渡してください。リンクは1回だけ使え、7日後に期限切れになります。",
+      "email": "メールアドレス（任意）",
+      "create": "招待リンクを作成",
+      "copy": "リンクをコピー",
+      "once": "1回のみ有効です（{date}まで）。",
+      "anyone": "リンクを知っている全員",
+      "expires": "{date}まで",
+      "revoke": "招待を取り消す"
+    },
+    "users": {
+      "title": "ユーザー",
+      "admin": "管理者",
+      "inactive": "無効",
+      "actions": "{name} の操作",
+      "resetLink": "パスワードリセット用リンクを作成",
+      "resetLinkFor": "{name} のパスワードリセット用リンクです。相手に渡してください。リンクは1回だけ使えます。",
+      "resetOnce": "{date}まで有効です。",
+      "resetTotp": "2段階認証をオフにする",
+      "resetTotpTitle": "{name} の2段階認証をオフにしますか？",
+      "resetTotpMessage": "スマートフォンとリカバリーコードの両方をなくした場合に使用します。本人があとで再設定できます。",
+      "makeAdmin": "管理者にする",
+      "revokeAdmin": "管理者権限を削除",
+      "deactivate": "無効にする",
+      "reactivate": "再度有効にする",
+      "delete": "アカウントを削除",
+      "deleteTitle": "{name} を削除しますか？",
+      "deleteMessage": "このユーザーのアカウント、メモ、画像が完全に削除されます。"
+    },
+    "registration": {
+      "title": "登録",
+      "label": "誰でもアカウントを作成できるようにする",
+      "hint": "オフの場合、招待リンクからのみ参加できます。"
+    },
+    "captcha": {
+      "title": "CAPTCHA",
+      "description": "ログインやアカウント作成の際に、ボットでないことの確認を求めます。シングルサインオンには影響しません。",
+      "provider": "CAPTCHA",
+      "providers": {
+        "none": "オフ",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA（このサーバーで動作）"
+      },
+      "hints": {
+        "none": "誰でも確認なしでログインや登録を試せます。",
+        "recaptcha": "v2 の「私はロボットではありません」チェックボックス用のキーを使用してください。フォームを開いたすべての人の IP アドレスとブラウザ情報が Google に送信されます。",
+        "turnstile": "フォームを開いたすべての人の IP アドレスとブラウザ情報が Cloudflare に送信されます。",
+        "hcaptcha": "フォームを開いたすべての人の IP アドレスとブラウザ情報が hCaptcha に送信されます。",
+        "altcha": "ブラウザで短い計算を行い、このサーバーで検証します。キーは不要で、第三者に情報は送信されません。"
+      },
+      "placement": "表示する画面",
+      "placements": {
+        "login": "ログイン",
+        "registration": "登録",
+        "both": "両方"
+      },
+      "siteKey": "サイトキー",
+      "secretKey": "シークレットキー",
+      "secretKeyKept": "シークレットキーは保存済みです。変更しない場合は空欄のままにしてください。",
+      "test": "CAPTCHA を解いて、キーが機能することを確認してください"
+    },
+    "limits": {
+      "title": "制限",
+      "range": "{min}～{max}の整数を入力してください。",
+      "trash_retention_days": {
+        "label": "ゴミ箱のメモを削除するまでの日数",
+        "hint": "メモがゴミ箱に移動された時点から数えます。0 にすると、ゴミ箱を手動で空にするまでメモが保持されます。"
+      },
+      "max_image_mb": {
+        "label": "画像の最大サイズ（MB）",
+        "hint": "画像はアップロード前にデバイス上で縮小されます。この上限は縮小後の画像に適用されます。"
+      },
+      "session_days": {
+        "label": "操作がない場合にログアウトするまでの日数",
+        "hint": "アプリを開かなくてもログイン状態が保たれる期間です。アクセスするたびにリセットされます。"
+      },
+      "shortenTitle": "ゴミ箱の古いメモを削除しますか？",
+      "shortenConfirm": "保存して削除",
+      "shortenMessage": "ゴミ箱に入ってから{days}日を超えたメモは、1時間以内に完全に削除されます。"
+    },
+    "status": {
+      "title": "インスタンス",
+      "version": "バージョン",
+      "users": "アカウント数",
+      "oidc": "シングルサインオン",
+      "passwordLogin": "パスワードでのログイン",
+      "yes": "オン",
+      "no": "オフ"
+    },
+    "storage": {
+      "title": "ストレージ",
+      "edit": "ストレージの上限…",
+      "for": "{name} のストレージの上限",
+      "default": "インスタンスのデフォルト",
+      "unlimited": "無制限",
+      "custom": "カスタム",
+      "mb": "上限（MB）",
+      "defaultLabel": "ユーザーごとのデフォルトの上限（MB）",
+      "defaultHint": "空欄にすると無制限になります。管理者には上限はありません。"
+    }
+  },
+  "errors": {
+    "unknown": "問題が発生しました。もう一度お試しください。",
+    "network": "サーバーに接続できませんでした。接続を確認してください。",
+    "unauthorized": "セッションの有効期限が切れました。もう一度ログインしてください。",
+    "password_too_short": "10文字以上で入力してください。",
+    "invalid_email": "有効なメールアドレスを入力してください。",
+    "display_name_required": "表示名を入力してください。",
+    "email_taken": "このメールアドレスのアカウントはすでに存在します。",
+    "setup_done": "このインスタンスはすでにセットアップされています。",
+    "registration_closed": "登録は受け付けていません。管理者に招待を依頼してください。",
+    "invalid_link": "このリンクは無効か、期限切れか、すでに使用されています。",
+    "account_disabled": "このアカウントは無効になっています。",
+    "too_many_requests": "試行回数が多すぎます。{seconds}秒後にもう一度お試しください。",
+    "wrong_password": "現在のパスワードが正しくありません。",
+    "wrong_email": "メールアドレスがこのアカウントと一致しません。",
+    "cross_origin": "リクエストが拒否されました。アプリが設定とは異なるアドレスで開かれています。設定されたアドレスで開いてください。",
+    "not_admin": "この操作は管理者のみが行えます。",
+    "self_change": "自分のアカウントに対してこの操作は行えません。",
+    "last_admin": "インスタンスには有効な管理者が1人以上必要です。",
+    "login_expired": "ログインに時間がかかりすぎました。最初からやり直してください。",
+    "invalid_code": "コードが正しくありません。",
+    "token_not_allowed": "この操作に API トークンは使用できません。",
+    "password_login_disabled": "シングルサインオンでログインしてください。",
+    "oidc_failed": "シングルサインオンに失敗しました。もう一度お試しください。",
+    "oidc_no_account": "まだアカウントがありません。管理者にアカウントの作成を依頼してください。",
+    "oidc_taken": "そのシングルサインオンのアカウントは、すでに別のアカウントにリンクされています。",
+    "last_login_method": "これが唯一のログイン方法です。",
+    "setup_required": "先にインスタンスをセットアップしてください。",
+    "totp_enabled": "2段階認証はすでにオンになっています。",
+    "no_password": "シングルサインオンを使用するアカウントでは、2段階認証はシングルサインオン側で行われます。",
+    "insufficient_scope": "このトークンは読み取り専用です。",
+    "storage_full": "ストレージがいっぱいです。メモや画像を削除して空き容量を確保してください。",
+    "captcha_failed": "CAPTCHA の確認を完了してください。",
+    "captcha_unavailable": "CAPTCHA サービスに接続できませんでした。もう一度お試しください。",
+    "captcha_secret_invalid": "CAPTCHA プロバイダがこのシークレットキーを受け付けません。",
+    "captcha_site_key_required": "サイトキーを入力してください。",
+    "captcha_secret_key_required": "シークレットキーを入力してください。"
+  },
+  "sync": {
+    "idle": "開始中",
+    "syncing": "同期中",
+    "synced": "同期済み",
+    "offline": "オフライン",
+    "error": "同期エラー",
+    "unauthorized": "ログアウト済み",
+    "unsent": "未送信の変更 {count}件",
+    "signInAgain": "セッションの有効期限が切れました。メモはこのデバイスに残っています。同期するにはもう一度ログインしてください。",
+    "rejected": "サーバーが{count}件の変更を拒否しました。",
+    "unsentLabel": "未送信の変更",
+    "rejectedLabel": "サーバーが拒否した変更",
+    "lastSynced": "最終同期",
+    "never": "なし",
+    "now": "今すぐ同期",
+    "pullFailed": {
+      "offline": "オフラインです。オンラインに戻るとメモが同期されます。",
+      "error": "同期に失敗しました。自動的に再試行されます。",
+      "unauthorized": "セッションの有効期限が切れました。メモを同期するには、もう一度ログインしてください。"
+    },
+    "about": {
+      "idle": "サーバーに接続しています。",
+      "syncing": "変更を送受信しています。",
+      "synced": "このデバイスのデータはすべてサーバーに保存されています。",
+      "offline": "変更はこのデバイスに保存され、オンラインに戻ると同期されます。",
+      "error": "前回の同期に失敗しました。自動的に再試行されます。",
+      "unauthorized": "メモはこのデバイスに残っています。同期するにはもう一度ログインしてください。"
+    }
+  },
+  "session": {
+    "unsentTitle": "未送信の変更を破棄しますか？",
+    "unsentMessage": "このデバイスには、サーバーに届いていない変更が{count}件あります。これらの変更は失われます。",
+    "discard": "破棄して続行"
+  },
+  "note": {
+    "title": "タイトル",
+    "body": "メモを入力…",
+    "untitled": "無題のメモ",
+    "emptyCard": "空のメモ",
+    "editor": "メモを編集",
+    "color": "背景色",
+    "pin": "メモを固定",
+    "unpin": "メモの固定を解除",
+    "archive": "アーカイブ",
+    "unarchive": "アーカイブを解除",
+    "more": "その他",
+    "delete": "メモを削除",
+    "copy": "コピーを作成",
+    "restore": "復元",
+    "deleteForever": "完全に削除",
+    "deleteForeverTitle": "このメモを完全に削除しますか？",
+    "deleteForeverMessage": "すべてのデバイスから削除されます。この操作は元に戻せません。",
+    "archived": "メモをアーカイブしました",
+    "unarchived": "メモのアーカイブを解除しました",
+    "trashed": "メモをゴミ箱に移動しました",
+    "discarded": "空のメモを破棄しました",
+    "restored": "メモを復元しました",
+    "copied": "コピーを作成しました",
+    "edited": "{time}に編集",
+    "conflictCopy": "競合したコピー",
+    "openOriginal": "元のメモを開く",
+    "dismissConflict": "閉じる",
+    "showCheckboxes": "チェックボックスを表示",
+    "hideCheckboxes": "チェックボックスを非表示"
+  },
+  "checklist": {
+    "item": "リストアイテム",
+    "add": "リストアイテム",
+    "remove": "アイテムを削除",
+    "checked": "チェック済みのアイテム {count}件"
+  },
+  "colors": {
+    "default": "デフォルト",
+    "coral": "コーラル",
+    "peach": "ピーチ",
+    "sand": "サンド",
+    "mint": "ミント",
+    "sage": "セージ",
+    "fog": "フォグ",
+    "storm": "ストーム",
+    "dusk": "ダスク",
+    "blossom": "ブロッサム",
+    "clay": "クレイ",
+    "chalk": "チョーク"
+  },
+  "format": {
+    "title": "書式",
+    "h1": "見出し 1",
+    "h2": "見出し 2",
+    "normal": "標準テキスト",
+    "bold": "太字",
+    "italic": "斜体",
+    "underline": "下線",
+    "clear": "書式をクリア"
+  },
+  "composer": {
+    "placeholder": "メモを入力…",
+    "new": "新しいメモ",
+    "newList": "新しいリスト"
+  },
+  "notes": {
+    "pinned": "固定済み",
+    "others": "その他",
+    "active": "メモ",
+    "archived": "アーカイブ"
+  },
+  "empty": {
+    "notes": "追加したメモがここに表示されます",
+    "archive": "アーカイブしたメモがここに表示されます",
+    "trash": "ゴミ箱にメモはありません",
+    "label": "このラベルが付いたメモはまだありません",
+    "search": "一致するメモはありません",
+    "searchPrompt": "メモを検索"
+  },
+  "trash": {
+    "notice": "ゴミ箱のメモは{days}日後に削除されます。",
+    "empty": "ゴミ箱を空にする",
+    "emptyTitle": "ゴミ箱を空にしますか？",
+    "emptyMessage": "ゴミ箱内のすべてのメモが、すべてのデバイスから完全に削除されます。"
+  },
+  "nav": {
+    "label": "メイン",
+    "notes": "メモ",
+    "archive": "アーカイブ",
+    "trash": "ゴミ箱"
+  },
+  "topbar": {
+    "menu": "メインメニュー",
+    "settings": "表示オプション",
+    "gridView": "グリッド表示",
+    "listView": "リスト表示"
+  },
+  "labels": {
+    "edit": "ラベルを編集",
+    "new": "新しいラベルを作成",
+    "add": "ラベルを追加",
+    "pickerTitle": "メモにラベルを付ける",
+    "filter": "ラベル名を入力",
+    "create": "「{name}」を作成",
+    "exists": "同じ名前のラベルがすでに存在します。",
+    "deleted": "ラベルを削除しました",
+    "delete": "ラベル「{name}」を削除",
+    "rename": "ラベル「{name}」の名前を変更",
+    "remove": "ラベル「{name}」を外す",
+    "removed": "メモからラベルを外しました"
+  },
+  "pwa": {
+    "updateReady": "アップデートがあります",
+    "reload": "再読み込み",
+    "installHint": "このアプリをホーム画面に追加してください。Safari の共有メニューを開き（新しい iPhone では ⋯ の中にあります）、「ホーム画面に追加」を選びます（見当たらない場合は「さらに表示」の中にあります）。追加しないと、1週間使わなかった場合に Safari がこのデバイスからメモを削除することがあります。",
+    "installFirst": "ログインが1回で済むように、先にこのアプリをホーム画面に追加してください。Safari の共有メニューを開き（新しい iPhone では ⋯ の中にあります）、「ホーム画面に追加」を選びます（見当たらない場合は「さらに表示」の中にあります）。",
+    "dismiss": "OK"
+  },
+  "selection": {
+    "select": "メモを選択",
+    "count": "{count}件選択中",
+    "clear": "選択を解除",
+    "labels": "ラベルを変更",
+    "archived": "{count}件のメモをアーカイブしました",
+    "unarchived": "{count}件のメモのアーカイブを解除しました",
+    "trashed": "{count}件のメモをゴミ箱に移動しました",
+    "restored": "{count}件のメモを復元しました",
+    "deleteForeverTitle": "{count}件のメモを完全に削除しますか？"
+  },
+  "settings": {
+    "downloadOnDemand": "画像を必要なときにダウンロード",
+    "title": "設定",
+    "profile": {
+      "title": "プロフィール",
+      "language": "言語",
+      "languageSystem": "デバイスの設定に合わせる",
+      "view": "メモのレイアウト",
+      "grid": "グリッド",
+      "list": "リスト",
+      "timeFormat": "時刻の形式",
+      "hours24": "24時間",
+      "hours12": "12時間"
+    },
+    "storage": {
+      "title": "ストレージ",
+      "intro": "メモのテキストと画像の合計です（ゴミ箱内のメモを含みます）。"
+    },
+    "device": {
+      "title": "このデバイス",
+      "intro": "これらの設定はこのデバイスにのみ適用されます。",
+      "textSize": "文字サイズ",
+      "textSizeHint": "iPhone や iPad では、システムで設定した文字サイズにも合わせて表示されます。",
+      "onDemandHint": "画像はタップするまでサーバーに置かれたままになります。デバイスのデータ通信量と容量を節約できます。",
+      "usage": "このデバイスで {size} を使用中（アプリ本体と、ダウンロード済みのメモと画像）",
+      "textSizes": {
+        "s": "小",
+        "m": "デフォルト",
+        "l": "大",
+        "xl": "特大"
+      }
+    },
+    "password": {
+      "title": "パスワード",
+      "current": "現在のパスワード",
+      "new": "新しいパスワード",
+      "submit": "パスワードを変更",
+      "changed": "パスワードを変更しました。ほかのセッションはログアウトされました。"
+    },
+    "totp": {
+      "title": "2段階認証",
+      "intro": "パスワードの入力後に、認証アプリのコードの入力を求めます。",
+      "setUp": "設定する",
+      "scan": "認証アプリでこのコードをスキャンしてください。",
+      "qr": "認証アプリ用の QR コード",
+      "manual": "または、このキーを手動で入力してください：",
+      "enterCode": "アプリに表示される6桁のコードを入力",
+      "confirm": "オンにする",
+      "saveCodes": "これらのリカバリーコードを安全な場所に保管してください。スマートフォンをなくした場合、各コードで1回ずつログインできます。コードが表示されるのは今回だけです。",
+      "on": "オン",
+      "codesLeft": "残りのリカバリーコード：{count}個",
+      "codeOrRecovery": "アプリのコードまたはリカバリーコード",
+      "renew": "リカバリーコードを再発行",
+      "turnOff": "オフにする"
+    },
+    "sso": {
+      "title": "シングルサインオン（{provider}）",
+      "isLinked": "アカウントは {provider} とリンクされています。{provider} でログインできます。",
+      "notLinked": "{provider} のアカウントをリンクすると、そのアカウントでログインできます。",
+      "unlink": "リンクを解除",
+      "onlyWay": "これが唯一のログイン方法のため、リンクを解除できません。",
+      "linked": "リンクしました。シングルサインオンでログインできるようになりました。"
+    },
+    "deleteAccount": {
+      "title": "アカウントを削除",
+      "intro": "アカウントと、すべてのメモ、ラベル、画像を、サーバーとこのデバイスから削除します。この操作は元に戻せません。",
+      "email": "ご自身のメールアドレス",
+      "submit": "アカウントを削除",
+      "confirmTitle": "アカウントを削除しますか？",
+      "confirmMessage": "すべてのメモ、ラベル、画像が完全に削除されます。",
+      "lastAdmin": "管理者はあなただけです。先にほかのユーザーを管理者にしてください。"
+    },
+    "sessions": {
+      "title": "セッション",
+      "current": "このデバイス",
+      "lastUsed": "最終使用：{time}",
+      "signOut": "ログアウト",
+      "signOutOthers": "ほかのすべてのデバイスからログアウト",
+      "unknown": "不明なデバイス"
+    },
+    "tokens": {
+      "title": "API トークン",
+      "intro": "トークンを使うと、スクリプトから REST API 経由でメモを読み取ったり変更したりできます。アカウント、セキュリティ設定、管理機能にはアクセスできません。",
+      "docs": "API ドキュメントを見る。",
+      "name": "名前",
+      "scope": "アクセス権",
+      "read": "読み取り",
+      "write": "読み取りと書き込み",
+      "expiry": "有効期限",
+      "days": "{count}日後",
+      "never": "なし",
+      "create": "トークンを作成",
+      "once": "今すぐトークンをコピーしてください。再表示はされません。",
+      "expires": "有効期限：{date}",
+      "noExpiry": "有効期限なし",
+      "used": "最終使用：{date}",
+      "unused": "未使用",
+      "revoke": "取り消す",
+      "revokeTitle": "「{name}」を取り消しますか？",
+      "revokeMessage": "このトークンを使用しているスクリプトは、すぐに動作しなくなります。"
+    },
+    "security": {
+      "title": "セキュリティ"
+    }
+  },
+  "images": {
+    "add": "画像を追加",
+    "newNote": "画像付きの新しいメモ",
+    "remove": "画像を削除",
+    "download": "画像をダウンロード",
+    "viewer": "画像",
+    "previous": "前の画像",
+    "next": "次の画像",
+    "unsupported": "追加できるのは JPEG、PNG、WebP、GIF の画像のみです。",
+    "unreadable": "この画像を読み込めませんでした。",
+    "too_large": "画像のサイズは {mb}MB までです。"
+  },
+  "search": {
+    "placeholder": "検索",
+    "close": "検索を閉じる"
+  },
+  "oidc": {
+    "signIn": "{provider} でログイン",
+    "link": "{provider} をリンク"
+  },
+  "storage": {
+    "title": "ストレージ",
+    "used": "{limit} 中 {used} を使用",
+    "usedUnlimited": "{used} を使用",
+    "full": "ストレージがいっぱいです。メモや画像を削除して空き容量を確保してください。",
+    "fullNotice": "ストレージがいっぱいです。メモの編集と削除はできますが、空き容量を確保するまでメモの作成や画像の追加はできません。",
+    "details": "詳細"
+  },
+  "captcha": {
+    "title": "CAPTCHA",
+    "failed": "CAPTCHA を読み込めませんでした。",
+    "retry": "再試行"
+  }
+}

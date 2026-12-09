@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Užrašai, kurie veikia neprisijungus prie interneto ir sinchronizuojami visuose jūsų įrenginiuose.",
+    "version": "Versija {version}",
+    "loading": "Jungiamasi prie serverio…",
+    "error": "Nepavyko pasiekti serverio.",
+    "showcase": "Dizaino demonstracija",
+    "signedInAs": "Prisijungėte kaip {name} ({email}).",
+    "signOut": "Atsijungti"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Pagal sistemą",
+    "light": "Šviesi",
+    "dark": "Tamsi"
+  },
+  "showcase": {
+    "title": "Dizaino demonstracija",
+    "intro": "Pagrindiniai valdikliai ir dizaino kintamieji. Šis puslapis skirtas dizaino peržiūrai ir bus pašalintas.",
+    "typography": "Tipografija",
+    "headingSample": "Pirkiniai savaitgaliui",
+    "bodySample": "Pagrindinis tekstas – 14 px Geist. Etiketės – 13 px blankesne spalva, o metaduomenys – 12 px lygiapločiu šriftu.",
+    "metaSample": "Redaguota 14:32",
+    "buttons": "Mygtukai",
+    "primary": "Išsaugoti pakeitimus",
+    "secondary": "Atšaukti",
+    "ghost": "Daugiau parinkčių",
+    "danger": "Ištrinti visam laikui",
+    "disabled": "Išjungta",
+    "loading": "Siunčiama",
+    "iconButton": "Archyvuoti",
+    "pin": "Prisegti",
+    "colour": "Spalva",
+    "inputs": "Įvesties laukai",
+    "email": "El. paštas",
+    "emailPlaceholder": "vardas{'@'}example.com",
+    "password": "Slaptažodis",
+    "passwordError": "Naudokite bent 10 simbolių.",
+    "displayName": "Rodomas vardas",
+    "disabledInput": "Neredaguojama",
+    "message": "Žinutė",
+    "messagePlaceholder": "Parašykite ką nors…",
+    "checkboxes": "Žymimieji langeliai",
+    "checkboxMilk": "Pienas",
+    "checkboxBread": "Duona",
+    "checkboxDisabled": "Išjungta",
+    "notices": "Pranešimai",
+    "noticeNeutral": "Šiukšliadėžėje esantys užrašai ištrinami po 7 dienų.",
+    "noticeInfo": "Yra naujinys.",
+    "noticeWarning": "3 pakeitimai dar neišsiųsti.",
+    "noticeError": "Slaptažodis neteisingas.",
+    "noticeSuccess": "Slaptažodis pakeistas.",
+    "tokens": "Dizaino kintamieji",
+    "palette": "Užrašų spalvos",
+    "noteTitle": "Užrašo pavadinimas",
+    "noteBody": "Rašalo spalvos tekstas ant užrašo spalvos."
+  },
+  "notFound": "Šis puslapis neegzistuoja.",
+  "common": {
+    "back": "Atgal",
+    "cancel": "Atšaukti",
+    "close": "Uždaryti",
+    "undo": "Anuliuoti",
+    "done": "Atlikta",
+    "save": "Išsaugoti",
+    "saved": "Pakeitimai išsaugoti"
+  },
+  "account": {
+    "displayName": "Rodomas vardas",
+    "email": "El. paštas",
+    "password": "Slaptažodis",
+    "passwordHint": "Bent 10 simbolių.",
+    "menu": "Paskyra"
+  },
+  "setup": {
+    "title": "{name} sąranka",
+    "description": "Sukurkite administratoriaus paskyrą. Kitus žmones galėsite pakviesti vėliau.",
+    "submit": "Sukurti paskyrą",
+    "ssoDescription": "Prisijunkite per SSO. Pirmoji paskyra tampa administratoriaus paskyra."
+  },
+  "login": {
+    "title": "Prisijungimas",
+    "submit": "Prisijungti",
+    "invalid": "El. pašto adresas arba slaptažodis neteisingas.",
+    "forgot": "Pamiršote slaptažodį? Paprašykite administratoriaus nuorodos slaptažodžiui nustatyti iš naujo.",
+    "noAccount": "Dar neturite paskyros?",
+    "codeTitle": "Patvirtinimas dviem veiksmais",
+    "codeHint": "Įveskite 6 skaitmenų kodą iš autentifikavimo programos arba vieną iš atkūrimo kodų.",
+    "code": "Kodas",
+    "verify": "Patvirtinti",
+    "invalidCode": "Kodas neteisingas."
+  },
+  "register": {
+    "title": "Paskyros kūrimas",
+    "submit": "Sukurti paskyrą",
+    "haveAccount": "Jau turite paskyrą?"
+  },
+  "invite": {
+    "title": "Esate pakviesti",
+    "description": "Sukurkite paskyrą ir pradėkite.",
+    "submit": "Sukurti paskyrą"
+  },
+  "reset": {
+    "title": "Naujo slaptažodžio nustatymas",
+    "description": "Paskyra {email}. Kituose įrenginiuose būsite atjungti.",
+    "newPassword": "Naujas slaptažodis",
+    "submit": "Nustatyti slaptažodį"
+  },
+  "admin": {
+    "title": "Administravimas",
+    "invite": {
+      "title": "Kviesti žmones",
+      "description": "Programa nesiunčia el. laiškų. Sukurkite nuorodą ir perduokite ją; ji veikia vieną kartą ir nustoja galioti po 7 dienų.",
+      "email": "El. pašto adresas (nebūtina)",
+      "create": "Sukurti pakvietimo nuorodą",
+      "copy": "Kopijuoti nuorodą",
+      "once": "Veikia vieną kartą, galioja iki {date}.",
+      "anyone": "Bet kas, turintis nuorodą",
+      "expires": "galioja iki {date}",
+      "revoke": "Atšaukti pakvietimą"
+    },
+    "users": {
+      "title": "Naudotojai",
+      "admin": "Administratorius",
+      "inactive": "Deaktyvuota",
+      "actions": "Veiksmai: {name}",
+      "resetLink": "Sukurti slaptažodžio nustatymo iš naujo nuorodą",
+      "resetLinkFor": "Slaptažodžio nustatymo iš naujo nuoroda naudotojui {name}. Perduokite ją; ji veikia vieną kartą.",
+      "resetOnce": "Galioja iki {date}.",
+      "resetTotp": "Išjungti patvirtinimą dviem veiksmais",
+      "resetTotpTitle": "Išjungti patvirtinimą dviem veiksmais naudotojui {name}?",
+      "resetTotpMessage": "Naudokite, kai naudotojas prarado telefoną ir atkūrimo kodus. Vėliau jis galės jį nustatyti iš naujo.",
+      "makeAdmin": "Paskirti administratoriumi",
+      "revokeAdmin": "Atimti administratoriaus teises",
+      "deactivate": "Deaktyvuoti",
+      "reactivate": "Vėl aktyvuoti",
+      "delete": "Ištrinti paskyrą",
+      "deleteTitle": "Ištrinti naudotoją {name}?",
+      "deleteMessage": "Naudotojo paskyra, užrašai ir vaizdai bus ištrinti visam laikui."
+    },
+    "registration": {
+      "title": "Registracija",
+      "label": "Leisti bet kam susikurti paskyrą",
+      "hint": "Kai išjungta, užsiregistruoti galima tik per pakvietimo nuorodą."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Prašykite prisijungiančių ar paskyrą kuriančių žmonių įrodyti, kad jie nėra robotai. Prisijungimui per SSO tai netaikoma.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Išjungta",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (veikia šiame serveryje)"
+      },
+      "hints": {
+        "none": "Bet kas gali bandyti prisijungti ar užsiregistruoti be patikros.",
+        "recaptcha": "Naudokite v2 žymimojo langelio „Nesu robotas“ raktą. „Google“ mato kiekvieno formą atidariusio žmogaus IP adresą ir naršyklę.",
+        "turnstile": "„Cloudflare“ mato kiekvieno formą atidariusio žmogaus IP adresą ir naršyklę.",
+        "hcaptcha": "„hCaptcha“ mato kiekvieno formą atidariusio žmogaus IP adresą ir naršyklę.",
+        "altcha": "Trumpas skaičiavimas naršyklėje, kurį patikrina šis serveris. Raktų nereikia, o trečiosioms šalims nieko neperduodama."
+      },
+      "placement": "Kada klausti",
+      "placements": {
+        "login": "Prisijungiant",
+        "registration": "Registruojantis",
+        "both": "Abiem atvejais"
+      },
+      "siteKey": "Svetainės raktas",
+      "secretKey": "Slaptasis raktas",
+      "secretKeyKept": "Slaptasis raktas išsaugotas. Jei norite jį palikti, šio lauko nepildykite.",
+      "test": "Išspręskite captcha ir patvirtinkite, kad raktai veikia"
+    },
+    "limits": {
+      "title": "Apribojimai",
+      "range": "Įveskite sveikąjį skaičių nuo {min} iki {max}.",
+      "trash_retention_days": {
+        "label": "Ištrinti užrašus iš šiukšliadėžės po (dienų)",
+        "hint": "Skaičiuojama nuo tada, kai užrašas perkeliamas į šiukšliadėžę. Nurodžius 0, užrašai lieka, kol šiukšliadėžė išvaloma rankiniu būdu."
+      },
+      "max_image_mb": {
+        "label": "Didžiausias vaizdo dydis (MB)",
+        "hint": "Prieš įkeliant vaizdai sumažinami įrenginyje; apribojimas taikomas rezultatui."
+      },
+      "session_days": {
+        "label": "Atjungti po neaktyvumo (dienų)",
+        "hint": "Kiek laiko žmonės lieka prisijungę neatidarę programos. Kiekvienas apsilankymas laiką skaičiuoja iš naujo."
+      },
+      "shortenTitle": "Ištrinti senesnius užrašus šiukšliadėžėje?",
+      "shortenConfirm": "Išsaugoti ir ištrinti",
+      "shortenMessage": "Užrašai, šiukšliadėžėje esantys ilgiau nei {days} dieną, per valandą bus ištrinti visam laikui. | Užrašai, šiukšliadėžėje esantys ilgiau nei {days} dienas, per valandą bus ištrinti visam laikui. | Užrašai, šiukšliadėžėje esantys ilgiau nei {days} dienų, per valandą bus ištrinti visam laikui."
+    },
+    "status": {
+      "title": "Serveris",
+      "version": "Versija",
+      "users": "Paskyros",
+      "oidc": "Vieningas prisijungimas (SSO)",
+      "passwordLogin": "Prisijungimas slaptažodžiu",
+      "yes": "Įjungta",
+      "no": "Išjungta"
+    },
+    "storage": {
+      "title": "Saugykla",
+      "edit": "Saugyklos limitas…",
+      "for": "Saugyklos limitas naudotojui {name}",
+      "default": "Serverio numatytasis",
+      "unlimited": "Neribota",
+      "custom": "Pasirinktinis",
+      "mb": "Limitas MB",
+      "defaultLabel": "Numatytasis limitas vienam naudotojui (MB)",
+      "defaultHint": "Palikite tuščią, jei limito nereikia. Administratoriams limitas niekada netaikomas."
+    }
+  },
+  "errors": {
+    "unknown": "Kažkas nepavyko. Bandykite dar kartą.",
+    "network": "Nepavyko pasiekti serverio. Patikrinkite ryšį.",
+    "unauthorized": "Jūsų seansas baigėsi. Prisijunkite iš naujo.",
+    "password_too_short": "Naudokite bent 10 simbolių.",
+    "invalid_email": "Įveskite tinkamą el. pašto adresą.",
+    "display_name_required": "Įveskite rodomą vardą.",
+    "email_taken": "Paskyra su šiuo el. pašto adresu jau yra.",
+    "setup_done": "Šis serveris jau sukonfigūruotas.",
+    "registration_closed": "Registracija uždaryta. Paprašykite administratoriaus pakvietimo.",
+    "invalid_link": "Ši nuoroda netinkama, nebegalioja arba jau buvo panaudota.",
+    "account_disabled": "Ši paskyra deaktyvuota.",
+    "too_many_requests": "Per daug bandymų. Bandykite dar kartą po {seconds} s.",
+    "wrong_password": "Dabartinis slaptažodis neteisingas.",
+    "wrong_email": "El. pašto adresas neatitinka šios paskyros.",
+    "cross_origin": "Užklausa atmesta: programa atidaryta kitu adresu, nei sukonfigūruota. Atidarykite ją sukonfigūruotu adresu.",
+    "not_admin": "Tai gali atlikti tik administratoriai.",
+    "self_change": "Negalite to atlikti su savo paskyra.",
+    "last_admin": "Serveryje turi likti bent vienas aktyvus administratorius.",
+    "login_expired": "Prisijungimas užtruko per ilgai. Pradėkite iš naujo.",
+    "invalid_code": "Kodas neteisingas.",
+    "token_not_allowed": "API prieigos raktų tam naudoti negalima.",
+    "password_login_disabled": "Prisijunkite per SSO.",
+    "oidc_failed": "Prisijungti per SSO nepavyko. Bandykite dar kartą.",
+    "oidc_no_account": "Jums dar nesukurta paskyra. Paprašykite administratoriaus ją sukurti.",
+    "oidc_taken": "Ši SSO paskyra jau susieta su kita paskyra.",
+    "last_login_method": "Tai vienintelis jūsų prisijungimo būdas.",
+    "setup_required": "Pirmiausia sukonfigūruokite serverį.",
+    "totp_enabled": "Patvirtinimas dviem veiksmais jau įjungtas.",
+    "no_password": "Paskyroms, kurios naudoja SSO, patvirtinimą dviem veiksmais užtikrina SSO teikėjas.",
+    "insufficient_scope": "Šis prieigos raktas leidžia tik skaityti.",
+    "storage_full": "Jūsų saugykla pilna. Ištrinkite užrašų ar vaizdų, kad atlaisvintumėte vietos.",
+    "captcha_failed": "Atlikite captcha patikrą.",
+    "captcha_unavailable": "Nepavyko pasiekti captcha paslaugos. Bandykite dar kartą.",
+    "captcha_secret_invalid": "Captcha teikėjas nepriima šio slaptojo rakto.",
+    "captcha_site_key_required": "Įveskite svetainės raktą.",
+    "captcha_secret_key_required": "Įveskite slaptąjį raktą."
+  },
+  "sync": {
+    "idle": "Paleidžiama",
+    "syncing": "Sinchronizuojama",
+    "synced": "Sinchronizuota",
+    "offline": "Neprisijungta",
+    "error": "Sinchronizavimo klaida",
+    "unauthorized": "Atsijungta",
+    "unsent": "{count} neišsiųstas pakeitimas | {count} neišsiųsti pakeitimai | {count} neišsiųstų pakeitimų",
+    "signInAgain": "Jūsų seansas baigėsi. Užrašai lieka šiame įrenginyje; prisijunkite iš naujo, kad juos sinchronizuotumėte.",
+    "rejected": "Serveris atmetė {count} pakeitimą. | Serveris atmetė {count} pakeitimus. | Serveris atmetė {count} pakeitimų.",
+    "unsentLabel": "Neišsiųsti pakeitimai",
+    "rejectedLabel": "Serverio atmesti",
+    "lastSynced": "Paskutinį kartą sinchronizuota",
+    "never": "Niekada",
+    "now": "Sinchronizuoti dabar",
+    "pullFailed": {
+      "offline": "Esate neprisijungę prie interneto. Užrašai bus sinchronizuoti, kai vėl prisijungsite.",
+      "error": "Sinchronizuoti nepavyko. Bus automatiškai bandoma dar kartą.",
+      "unauthorized": "Jūsų seansas baigėsi. Prisijunkite iš naujo, kad sinchronizuotumėte užrašus."
+    },
+    "about": {
+      "idle": "Jungiamasi prie serverio.",
+      "syncing": "Siunčiami ir gaunami pakeitimai.",
+      "synced": "Viskas, kas yra šiame įrenginyje, yra ir serveryje.",
+      "offline": "Pakeitimai išsaugomi šiame įrenginyje ir bus sinchronizuoti, kai vėl prisijungsite prie interneto.",
+      "error": "Paskutinis sinchronizavimas nepavyko. Bus automatiškai bandoma dar kartą.",
+      "unauthorized": "Užrašai lieka šiame įrenginyje. Prisijunkite iš naujo, kad juos sinchronizuotumėte."
+    }
+  },
+  "session": {
+    "unsentTitle": "Atmesti neišsiųstus pakeitimus?",
+    "unsentMessage": "Šiame įrenginyje yra {count} pakeitimas, kuris nepasiekė serverio. Jis bus prarastas. | Šiame įrenginyje yra {count} pakeitimai, kurie nepasiekė serverio. Jie bus prarasti. | Šiame įrenginyje yra {count} pakeitimų, kurie nepasiekė serverio. Jie bus prarasti.",
+    "discard": "Atmesti ir tęsti"
+  },
+  "note": {
+    "title": "Pavadinimas",
+    "body": "Kurti užrašą…",
+    "untitled": "Užrašas be pavadinimo",
+    "emptyCard": "Tuščias užrašas",
+    "editor": "Redaguoti užrašą",
+    "color": "Fono spalva",
+    "pin": "Prisegti užrašą",
+    "unpin": "Atsegti užrašą",
+    "archive": "Archyvuoti",
+    "unarchive": "Išarchyvuoti",
+    "more": "Daugiau",
+    "delete": "Ištrinti užrašą",
+    "copy": "Sukurti kopiją",
+    "restore": "Atkurti",
+    "deleteForever": "Ištrinti visam laikui",
+    "deleteForeverTitle": "Ištrinti šį užrašą visam laikui?",
+    "deleteForeverMessage": "Jis bus pašalintas iš visų jūsų įrenginių. Šio veiksmo anuliuoti negalima.",
+    "archived": "Užrašas suarchyvuotas",
+    "unarchived": "Užrašas išarchyvuotas",
+    "trashed": "Užrašas perkeltas į šiukšliadėžę",
+    "discarded": "Tuščias užrašas atmestas",
+    "restored": "Užrašas atkurtas",
+    "copied": "Kopija sukurta",
+    "edited": "Redaguota {time}",
+    "conflictCopy": "Konflikto kopija",
+    "openOriginal": "Atidaryti originalą",
+    "dismissConflict": "Uždaryti",
+    "showCheckboxes": "Rodyti žymimuosius langelius",
+    "hideCheckboxes": "Slėpti žymimuosius langelius"
+  },
+  "checklist": {
+    "item": "Sąrašo elementas",
+    "add": "Sąrašo elementas",
+    "remove": "Pašalinti elementą",
+    "checked": "{count} pažymėtas elementas | {count} pažymėti elementai | {count} pažymėtų elementų"
+  },
+  "colors": {
+    "default": "Numatytoji",
+    "coral": "Koralas",
+    "peach": "Persikas",
+    "sand": "Smėlis",
+    "mint": "Mėta",
+    "sage": "Šalavijas",
+    "fog": "Rūkas",
+    "storm": "Audra",
+    "dusk": "Sutemos",
+    "blossom": "Žiedas",
+    "clay": "Molis",
+    "chalk": "Kreida"
+  },
+  "format": {
+    "title": "Formatavimas",
+    "h1": "1 antraštė",
+    "h2": "2 antraštė",
+    "normal": "Įprastas tekstas",
+    "bold": "Pusjuodis",
+    "italic": "Kursyvas",
+    "underline": "Pabraukimas",
+    "clear": "Išvalyti formatavimą"
+  },
+  "composer": {
+    "placeholder": "Kurti užrašą…",
+    "new": "Naujas užrašas",
+    "newList": "Naujas sąrašas"
+  },
+  "notes": {
+    "pinned": "Prisegti",
+    "others": "Kiti",
+    "active": "Užrašai",
+    "archived": "Archyvas"
+  },
+  "empty": {
+    "notes": "Čia bus rodomi jūsų pridėti užrašai",
+    "archive": "Čia bus rodomi archyvuoti užrašai",
+    "trash": "Šiukšliadėžėje užrašų nėra",
+    "label": "Su šia etikete užrašų dar nėra",
+    "search": "Atitinkančių užrašų nėra",
+    "searchPrompt": "Ieškokite užrašuose"
+  },
+  "trash": {
+    "notice": "Šiukšliadėžėje esantys užrašai ištrinami po {days} dienos. | Šiukšliadėžėje esantys užrašai ištrinami po {days} dienų. | Šiukšliadėžėje esantys užrašai ištrinami po {days} dienų.",
+    "empty": "Išvalyti šiukšliadėžę",
+    "emptyTitle": "Išvalyti šiukšliadėžę?",
+    "emptyMessage": "Visi šiukšliadėžėje esantys užrašai bus ištrinti visam laikui visuose jūsų įrenginiuose."
+  },
+  "nav": {
+    "label": "Pagrindinė navigacija",
+    "notes": "Užrašai",
+    "archive": "Archyvas",
+    "trash": "Šiukšliadėžė"
+  },
+  "topbar": {
+    "menu": "Pagrindinis meniu",
+    "settings": "Rodinio parinktys",
+    "gridView": "Tinklelio rodinys",
+    "listView": "Sąrašo rodinys"
+  },
+  "labels": {
+    "edit": "Redaguoti etiketes",
+    "new": "Kurti naują etiketę",
+    "add": "Pridėti etiketę",
+    "pickerTitle": "Užrašo etiketės",
+    "filter": "Įveskite etiketės pavadinimą",
+    "create": "Kurti „{name}“",
+    "exists": "Etiketė tokiu pavadinimu jau yra.",
+    "deleted": "Etiketė ištrinta",
+    "delete": "Ištrinti etiketę {name}",
+    "rename": "Pervadinti etiketę {name}",
+    "remove": "Pašalinti etiketę {name}",
+    "removed": "Etiketė pašalinta iš užrašo"
+  },
+  "pwa": {
+    "updateReady": "Yra naujinys",
+    "reload": "Įkelti iš naujo",
+    "installHint": "Pridėkite šią programą prie pagrindinio ekrano: „Safari“ atidarykite meniu „Bendrinti“ (naujesniuose „iPhone“ jis yra po ⋯) ir pasirinkite „Pridėti prie pagrindinio ekrano“ (po „Rodyti daugiau“, jei jo nematyti). Kitaip „Safari“ gali pašalinti jūsų užrašus iš šio įrenginio, jei programos nenaudosite savaitę.",
+    "installFirst": "Pirmiausia pridėkite programą prie pagrindinio ekrano, kad prisijungtumėte tik kartą: „Safari“ atidarykite meniu „Bendrinti“ (naujesniuose „iPhone“ jis yra po ⋯) ir pasirinkite „Pridėti prie pagrindinio ekrano“ (po „Rodyti daugiau“, jei jo nematyti).",
+    "dismiss": "Supratau"
+  },
+  "selection": {
+    "select": "Pasirinkti užrašą",
+    "count": "Pasirinkta: {count}",
+    "clear": "Išvalyti pasirinkimą",
+    "labels": "Keisti etiketes",
+    "archived": "{count} užrašas suarchyvuotas | {count} užrašai suarchyvuoti | {count} užrašų suarchyvuota",
+    "unarchived": "{count} užrašas išarchyvuotas | {count} užrašai išarchyvuoti | {count} užrašų išarchyvuota",
+    "trashed": "{count} užrašas perkeltas į šiukšliadėžę | {count} užrašai perkelti į šiukšliadėžę | {count} užrašų perkelta į šiukšliadėžę",
+    "restored": "{count} užrašas atkurtas | {count} užrašai atkurti | {count} užrašų atkurta",
+    "deleteForeverTitle": "Ištrinti {count} užrašą visam laikui? | Ištrinti {count} užrašus visam laikui? | Ištrinti {count} užrašų visam laikui?"
+  },
+  "settings": {
+    "downloadOnDemand": "Atsisiųsti vaizdus tik prireikus",
+    "title": "Nustatymai",
+    "profile": {
+      "title": "Profilis",
+      "language": "Kalba",
+      "languageSystem": "Kaip įrenginyje",
+      "view": "Užrašų išdėstymas",
+      "grid": "Tinklelis",
+      "list": "Sąrašas",
+      "timeFormat": "Laiko formatas",
+      "hours24": "24 valandų",
+      "hours12": "12 valandų"
+    },
+    "storage": {
+      "title": "Saugykla",
+      "intro": "Jūsų užrašų tekstas ir vaizdai, įskaitant užrašus šiukšliadėžėje."
+    },
+    "device": {
+      "title": "Šis įrenginys",
+      "intro": "Šie nustatymai taikomi tik šiam įrenginiui.",
+      "textSize": "Teksto dydis",
+      "textSizeHint": "„iPhone“ ar „iPad“ įrenginyje tekstas taip pat prisitaiko prie sistemos teksto dydžio.",
+      "onDemandHint": "Vaizdai lieka serveryje, kol jų nepaliesite. Taupomi įrenginio duomenys ir vieta.",
+      "usage": "Šiame įrenginyje užimta {size}: pati programa ir į jį atsisiųsti užrašai bei vaizdai",
+      "textSizes": {
+        "s": "Mažas",
+        "m": "Numatytasis",
+        "l": "Didelis",
+        "xl": "Labai didelis"
+      }
+    },
+    "password": {
+      "title": "Slaptažodis",
+      "current": "Dabartinis slaptažodis",
+      "new": "Naujas slaptažodis",
+      "submit": "Keisti slaptažodį",
+      "changed": "Slaptažodis pakeistas. Kiti jūsų seansai atjungti."
+    },
+    "totp": {
+      "title": "Patvirtinimas dviem veiksmais",
+      "intro": "Po slaptažodžio prašoma kodo iš autentifikavimo programos.",
+      "setUp": "Nustatyti",
+      "scan": "Nuskaitykite šį kodą autentifikavimo programa.",
+      "qr": "QR kodas autentifikavimo programai",
+      "manual": "Arba įveskite šį raktą rankiniu būdu:",
+      "enterCode": "Įveskite programoje rodomą 6 skaitmenų kodą",
+      "confirm": "Įjungti",
+      "saveCodes": "Išsaugokite šiuos atkūrimo kodus saugioje vietoje. Jei prarasite telefoną, kiekvienu kodu galėsite vieną kartą prisijungti. Jie rodomi tik dabar.",
+      "on": "Įjungta",
+      "codesLeft": "Liko {count} atkūrimo kodas | Liko {count} atkūrimo kodai | Liko {count} atkūrimo kodų",
+      "codeOrRecovery": "Kodas iš programos arba atkūrimo kodas",
+      "renew": "Nauji atkūrimo kodai",
+      "turnOff": "Išjungti"
+    },
+    "sso": {
+      "title": "Vieningas prisijungimas ({provider})",
+      "isLinked": "Jūsų paskyra susieta su teikėju {provider}. Galite prisijungti per jį.",
+      "notLinked": "Susiekite savo {provider} paskyrą, kad galėtumėte per ją prisijungti.",
+      "unlink": "Atsieti",
+      "onlyWay": "Tai vienintelis jūsų prisijungimo būdas, todėl jo atsieti negalima.",
+      "linked": "Susieta. Dabar galite prisijungti per SSO."
+    },
+    "deleteAccount": {
+      "title": "Paskyros ištrynimas",
+      "intro": "Ištrina jūsų paskyrą su visais užrašais, etiketėmis ir vaizdais serveryje ir šiame įrenginyje. Šio veiksmo anuliuoti negalima.",
+      "email": "Jūsų el. pašto adresas",
+      "submit": "Ištrinti paskyrą",
+      "confirmTitle": "Ištrinti jūsų paskyrą?",
+      "confirmMessage": "Visi jūsų užrašai, etiketės ir vaizdai bus ištrinti visam laikui.",
+      "lastAdmin": "Esate vienintelis administratorius. Pirmiausia paskirkite administratoriumi ką nors kitą."
+    },
+    "sessions": {
+      "title": "Seansai",
+      "current": "Šis įrenginys",
+      "lastUsed": "Paskutinį kartą naudota {time}",
+      "signOut": "Atsijungti",
+      "signOutOthers": "Atsijungti visur kitur",
+      "unknown": "Nežinomas įrenginys"
+    },
+    "tokens": {
+      "title": "API prieigos raktai",
+      "intro": "Prieigos raktai leidžia scenarijams skaityti ar keisti jūsų užrašus per REST API. Jais negalima pasiekti jūsų paskyros, saugos nustatymų ar administravimo.",
+      "docs": "Skaityti API dokumentaciją.",
+      "name": "Pavadinimas",
+      "scope": "Prieiga",
+      "read": "Skaitymas",
+      "write": "Skaitymas ir rašymas",
+      "expiry": "Galiojimo pabaiga",
+      "days": "Po {count} dienos | Po {count} dienų | Po {count} dienų",
+      "never": "Niekada",
+      "create": "Sukurti prieigos raktą",
+      "once": "Nukopijuokite prieigos raktą dabar. Jis daugiau nebus rodomas.",
+      "expires": "galioja iki {date}",
+      "noExpiry": "galioja neribotai",
+      "used": "naudotas {date}",
+      "unused": "niekada nenaudotas",
+      "revoke": "Atšaukti",
+      "revokeTitle": "Atšaukti „{name}“?",
+      "revokeMessage": "Šį prieigos raktą naudojantys scenarijai iškart nustos veikti."
+    },
+    "security": {
+      "title": "Sauga"
+    }
+  },
+  "images": {
+    "add": "Pridėti vaizdą",
+    "newNote": "Naujas užrašas su vaizdu",
+    "remove": "Pašalinti vaizdą",
+    "download": "Atsisiųsti vaizdą",
+    "viewer": "Vaizdas",
+    "previous": "Ankstesnis vaizdas",
+    "next": "Kitas vaizdas",
+    "unsupported": "Galima pridėti tik JPEG, PNG, WebP ir GIF vaizdus.",
+    "unreadable": "Šio vaizdo nepavyko perskaityti.",
+    "too_large": "Vaizdas negali būti didesnis nei {mb} MB."
+  },
+  "search": {
+    "placeholder": "Ieškoti",
+    "close": "Uždaryti paiešką"
+  },
+  "oidc": {
+    "signIn": "Prisijungti per {provider}",
+    "link": "Susieti {provider} paskyrą"
+  },
+  "storage": {
+    "title": "Saugykla",
+    "used": "Naudojama {used} iš {limit}",
+    "usedUnlimited": "Naudojama {used}",
+    "full": "Jūsų saugykla pilna. Ištrinkite užrašų ar vaizdų, kad atlaisvintumėte vietos.",
+    "fullNotice": "Jūsų saugykla pilna: galite redaguoti ir trinti užrašus, bet negalėsite kurti naujų užrašų ar pridėti vaizdų, kol neatlaisvinsite vietos.",
+    "details": "Išsami informacija"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Nepavyko įkelti captcha.",
+    "retry": "Bandyti dar kartą"
+  }
+}

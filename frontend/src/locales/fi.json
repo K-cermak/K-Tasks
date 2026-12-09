@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Muistiinpanot, jotka toimivat ilman verkkoa ja synkronoituvat laitteidesi välillä.",
+    "version": "Versio {version}",
+    "loading": "Yhdistetään palvelimeen…",
+    "error": "Palvelimeen ei saatu yhteyttä.",
+    "showcase": "Designesittely",
+    "signedInAs": "Kirjautuneena: {name} ({email}).",
+    "signOut": "Kirjaudu ulos"
+  },
+  "theme": {
+    "label": "Teema",
+    "system": "Järjestelmä",
+    "light": "Vaalea",
+    "dark": "Tumma"
+  },
+  "showcase": {
+    "title": "Designesittely",
+    "intro": "Peruskomponentit ja tokenit. Sivu on tehty designin tarkistusta varten, ja se poistetaan.",
+    "typography": "Typografia",
+    "headingSample": "Viikonlopun ostokset",
+    "bodySample": "Leipäteksti on 14 px Geist. Nimiöt ovat 13 px himmeällä värillä ja metatiedot 12 px mono.",
+    "metaSample": "Muokattu 14.32",
+    "buttons": "Painikkeet",
+    "primary": "Tallenna muutokset",
+    "secondary": "Peruuta",
+    "ghost": "Lisää vaihtoehtoja",
+    "danger": "Poista pysyvästi",
+    "disabled": "Ei käytössä",
+    "loading": "Lähetetään",
+    "iconButton": "Arkistoi",
+    "pin": "Kiinnitä",
+    "colour": "Väri",
+    "inputs": "Kentät",
+    "email": "Sähköposti",
+    "emailPlaceholder": "nimi{'@'}example.com",
+    "password": "Salasana",
+    "passwordError": "Käytä vähintään 10 merkkiä.",
+    "displayName": "Näyttönimi",
+    "disabledInput": "Ei muokattavissa",
+    "message": "Viesti",
+    "messagePlaceholder": "Kirjoita jotain…",
+    "checkboxes": "Valintaruudut",
+    "checkboxMilk": "Maito",
+    "checkboxBread": "Leipä",
+    "checkboxDisabled": "Ei käytössä",
+    "notices": "Ilmoitukset",
+    "noticeNeutral": "Roskakorissa olevat muistiinpanot poistetaan 7 päivän kuluttua.",
+    "noticeInfo": "Päivitys on saatavilla.",
+    "noticeWarning": "3 muutosta on vielä lähettämättä.",
+    "noticeError": "Salasana on väärä.",
+    "noticeSuccess": "Salasana vaihdettu.",
+    "tokens": "Tokenit",
+    "palette": "Muistiinpanojen värit",
+    "noteTitle": "Muistiinpanon otsikko",
+    "noteBody": "Mustetekstiä muistiinpanon värillä."
+  },
+  "notFound": "Sivua ei ole olemassa.",
+  "common": {
+    "back": "Takaisin",
+    "cancel": "Peruuta",
+    "close": "Sulje",
+    "undo": "Kumoa",
+    "done": "Valmis",
+    "save": "Tallenna",
+    "saved": "Muutokset tallennettu"
+  },
+  "account": {
+    "displayName": "Näyttönimi",
+    "email": "Sähköposti",
+    "password": "Salasana",
+    "passwordHint": "Vähintään 10 merkkiä.",
+    "menu": "Tili"
+  },
+  "setup": {
+    "title": "Ota {name} käyttöön",
+    "description": "Luo ylläpitäjän tili. Voit kutsua muita myöhemmin.",
+    "submit": "Luo tili",
+    "ssoDescription": "Kirjaudu kertakirjautumisella. Ensimmäisestä tilistä tulee ylläpitäjä."
+  },
+  "login": {
+    "title": "Kirjaudu sisään",
+    "submit": "Kirjaudu sisään",
+    "invalid": "Sähköpostiosoite tai salasana on väärä.",
+    "forgot": "Unohditko salasanan? Pyydä ylläpitäjältä palautuslinkki.",
+    "noAccount": "Eikö sinulla ole vielä tiliä?",
+    "codeTitle": "Kaksivaiheinen vahvistus",
+    "codeHint": "Anna todennussovelluksen 6-numeroinen koodi tai jokin palautuskoodeistasi.",
+    "code": "Koodi",
+    "verify": "Vahvista",
+    "invalidCode": "Koodi on väärä."
+  },
+  "register": {
+    "title": "Luo tili",
+    "submit": "Luo tili",
+    "haveAccount": "Onko sinulla jo tili?"
+  },
+  "invite": {
+    "title": "Sinut on kutsuttu",
+    "description": "Luo tili, niin pääset alkuun.",
+    "submit": "Luo tili"
+  },
+  "reset": {
+    "title": "Aseta uusi salasana",
+    "description": "Tilille {email}. Sinut kirjataan ulos muilla laitteillasi.",
+    "newPassword": "Uusi salasana",
+    "submit": "Aseta salasana"
+  },
+  "admin": {
+    "title": "Ylläpito",
+    "invite": {
+      "title": "Kutsu käyttäjiä",
+      "description": "Sovellus ei lähetä sähköpostia. Luo linkki ja välitä se eteenpäin. Se toimii kerran ja vanhenee 7 päivän kuluttua.",
+      "email": "Sähköpostiosoite (valinnainen)",
+      "create": "Luo kutsulinkki",
+      "copy": "Kopioi linkki",
+      "once": "Toimii kerran, {date} asti.",
+      "anyone": "Kuka tahansa linkin saanut",
+      "expires": "{date} asti",
+      "revoke": "Peru kutsu"
+    },
+    "users": {
+      "title": "Käyttäjät",
+      "admin": "Ylläpitäjä",
+      "inactive": "Poistettu käytöstä",
+      "actions": "Toiminnot: {name}",
+      "resetLink": "Luo salasanan palautuslinkki",
+      "resetLinkFor": "Salasanan palautuslinkki käyttäjälle {name}. Välitä se eteenpäin. Se toimii kerran.",
+      "resetOnce": "Voimassa {date} asti.",
+      "resetTotp": "Poista kaksivaiheinen vahvistus",
+      "resetTotpTitle": "Poistetaanko kaksivaiheinen vahvistus käyttäjältä {name}?",
+      "resetTotpMessage": "Käytä tätä, jos käyttäjä on kadottanut puhelimensa ja palautuskoodinsa. Hän voi ottaa vahvistuksen uudelleen käyttöön.",
+      "makeAdmin": "Tee ylläpitäjäksi",
+      "revokeAdmin": "Poista ylläpito-oikeudet",
+      "deactivate": "Poista käytöstä",
+      "reactivate": "Ota uudelleen käyttöön",
+      "delete": "Poista tili",
+      "deleteTitle": "Poistetaanko {name}?",
+      "deleteMessage": "Käyttäjän tili, muistiinpanot ja kuvat poistetaan pysyvästi."
+    },
+    "registration": {
+      "title": "Rekisteröityminen",
+      "label": "Salli kenen tahansa luoda tili",
+      "hint": "Kun tämä ei ole käytössä, käyttäjät voivat liittyä vain kutsulinkillä."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Pyydä sisäänkirjautujia ja tilin luojia todistamaan, etteivät he ole botteja. Kertakirjautumiseen tämä ei vaikuta.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Ei käytössä",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (toimii tällä palvelimella)"
+      },
+      "hints": {
+        "none": "Kuka tahansa voi yrittää kirjautua tai rekisteröityä ilman tarkistusta.",
+        "recaptcha": "Käytä v2:n ”En ole robotti” -valintaruudun avainta. Google näkee jokaisen lomakkeen avaajan osoitteen ja selaimen.",
+        "turnstile": "Cloudflare näkee jokaisen lomakkeen avaajan osoitteen ja selaimen.",
+        "hcaptcha": "hCaptcha näkee jokaisen lomakkeen avaajan osoitteen ja selaimen.",
+        "altcha": "Lyhyt laskutoimitus selaimessa, jonka tämä palvelin tarkistaa. Ei vaadi avaimia eikä kerro mitään kolmansille osapuolille."
+      },
+      "placement": "Kysy",
+      "placements": {
+        "login": "Kirjautuessa",
+        "registration": "Rekisteröityessä",
+        "both": "Molemmissa"
+      },
+      "siteKey": "Sivuston avain",
+      "secretKey": "Salainen avain",
+      "secretKeyKept": "Salainen avain on tallennettu. Jätä kenttä tyhjäksi, niin se säilyy.",
+      "test": "Ratkaise captcha varmistaaksesi, että avaimet toimivat"
+    },
+    "limits": {
+      "title": "Rajat",
+      "range": "Anna kokonaisluku väliltä {min}–{max}.",
+      "trash_retention_days": {
+        "label": "Roskakorin säilytysaika (päivää)",
+        "hint": "Lasketaan siitä, kun muistiinpano siirretään roskakoriin. 0 säilyttää muistiinpanot, kunnes roskakori tyhjennetään käsin."
+      },
+      "max_image_mb": {
+        "label": "Kuvan enimmäiskoko (MB)",
+        "hint": "Kuvat pienennetään laitteella ennen lähettämistä; raja koskee lopputulosta."
+      },
+      "session_days": {
+        "label": "Uloskirjaus käyttämättömyyden jälkeen (päivää)",
+        "hint": "Kuinka kauan käyttäjät pysyvät kirjautuneina avaamatta sovellusta. Jokainen käynti nollaa ajan."
+      },
+      "shortenTitle": "Poistetaanko vanhemmat muistiinpanot roskakorista?",
+      "shortenConfirm": "Tallenna ja poista",
+      "shortenMessage": "Muistiinpanot, jotka ovat olleet roskakorissa yli {days} päivän, poistetaan pysyvästi tunnin kuluessa. | Muistiinpanot, jotka ovat olleet roskakorissa yli {days} päivää, poistetaan pysyvästi tunnin kuluessa."
+    },
+    "status": {
+      "title": "Instanssi",
+      "version": "Versio",
+      "users": "Tilit",
+      "oidc": "Kertakirjautuminen",
+      "passwordLogin": "Salasanakirjautuminen",
+      "yes": "Käytössä",
+      "no": "Ei käytössä"
+    },
+    "storage": {
+      "title": "Tallennustila",
+      "edit": "Tallennusraja…",
+      "for": "Tallennusraja: {name}",
+      "default": "Instanssin oletus",
+      "unlimited": "Rajaton",
+      "custom": "Mukautettu",
+      "mb": "Raja (MB)",
+      "defaultLabel": "Oletusraja käyttäjää kohden (MB)",
+      "defaultHint": "Tyhjä tarkoittaa rajatonta. Ylläpitäjiä ei koskaan rajoiteta."
+    }
+  },
+  "errors": {
+    "unknown": "Jokin meni vikaan. Yritä uudelleen.",
+    "network": "Palvelimeen ei saatu yhteyttä. Tarkista verkkoyhteys.",
+    "unauthorized": "Istuntosi on päättynyt. Kirjaudu uudelleen sisään.",
+    "password_too_short": "Käytä vähintään 10 merkkiä.",
+    "invalid_email": "Anna kelvollinen sähköpostiosoite.",
+    "display_name_required": "Anna näyttönimi.",
+    "email_taken": "Tällä sähköpostiosoitteella on jo tili.",
+    "setup_done": "Tämä instanssi on jo otettu käyttöön.",
+    "registration_closed": "Rekisteröityminen on suljettu. Pyydä ylläpitäjältä kutsu.",
+    "invalid_link": "Linkki on virheellinen, vanhentunut tai jo käytetty.",
+    "account_disabled": "Tämä tili on poistettu käytöstä.",
+    "too_many_requests": "Liian monta yritystä. Yritä uudelleen {seconds} s kuluttua.",
+    "wrong_password": "Nykyinen salasana on väärä.",
+    "wrong_email": "Sähköpostiosoite ei vastaa tätä tiliä.",
+    "cross_origin": "Pyyntö hylättiin: sovellus on avattu eri osoitteessa kuin siinä, johon se on määritetty. Avaa se määritetyssä osoitteessa.",
+    "not_admin": "Vain ylläpitäjät voivat tehdä tämän.",
+    "self_change": "Et voi tehdä tätä omalle tilillesi.",
+    "last_admin": "Instanssissa on oltava vähintään yksi aktiivinen ylläpitäjä.",
+    "login_expired": "Kirjautuminen kesti liian kauan. Aloita alusta.",
+    "invalid_code": "Koodi on väärä.",
+    "token_not_allowed": "API-tunnuksia ei voi käyttää tähän.",
+    "password_login_disabled": "Kirjaudu kertakirjautumisella.",
+    "oidc_failed": "Kertakirjautuminen epäonnistui. Yritä uudelleen.",
+    "oidc_no_account": "Sinulle ei ole vielä tiliä. Pyydä ylläpitäjää luomaan se.",
+    "oidc_taken": "Tämä kertakirjautumistili on jo yhdistetty toiseen tiliin.",
+    "last_login_method": "Tämä on ainoa tapasi kirjautua sisään.",
+    "setup_required": "Ota instanssi ensin käyttöön.",
+    "totp_enabled": "Kaksivaiheinen vahvistus on jo käytössä.",
+    "no_password": "Kertakirjautumista käyttävät tilit saavat kaksivaiheisen vahvistuksen sen kautta.",
+    "insufficient_scope": "Tällä tunnuksella on vain lukuoikeus.",
+    "storage_full": "Tallennustilasi on täynnä. Vapauta tilaa poistamalla muistiinpanoja tai kuvia.",
+    "captcha_failed": "Suorita captcha-tarkistus.",
+    "captcha_unavailable": "Captcha-palveluun ei saatu yhteyttä. Yritä uudelleen.",
+    "captcha_secret_invalid": "Captcha-palvelu ei hyväksy tätä salaista avainta.",
+    "captcha_site_key_required": "Anna sivuston avain.",
+    "captcha_secret_key_required": "Anna salainen avain."
+  },
+  "sync": {
+    "idle": "Käynnistyy",
+    "syncing": "Synkronoidaan",
+    "synced": "Synkronoitu",
+    "offline": "Offline",
+    "error": "Synkronointivirhe",
+    "unauthorized": "Kirjautunut ulos",
+    "unsent": "{count} lähettämätön muutos | {count} lähettämätöntä muutosta",
+    "signInAgain": "Istuntosi on päättynyt. Muistiinpanot säilyvät tällä laitteella. Kirjaudu uudelleen sisään, niin ne synkronoidaan.",
+    "rejected": "Palvelin hylkäsi {count} muutoksen. | Palvelin hylkäsi {count} muutosta.",
+    "unsentLabel": "Lähettämättömät muutokset",
+    "rejectedLabel": "Palvelimen hylkäämät",
+    "lastSynced": "Viimeksi synkronoitu",
+    "never": "Ei koskaan",
+    "now": "Synkronoi nyt",
+    "pullFailed": {
+      "offline": "Olet offline-tilassa. Muistiinpanot synkronoidaan, kun olet taas verkossa.",
+      "error": "Synkronointi epäonnistui. Sitä yritetään automaattisesti uudelleen.",
+      "unauthorized": "Istuntosi on päättynyt. Kirjaudu uudelleen sisään, niin muistiinpanot synkronoidaan."
+    },
+    "about": {
+      "idle": "Yhdistetään palvelimeen.",
+      "syncing": "Lähetetään ja vastaanotetaan muutoksia.",
+      "synced": "Kaikki tämän laitteen tiedot ovat palvelimella.",
+      "offline": "Muutokset tallennetaan tälle laitteelle ja synkronoidaan, kun olet taas verkossa.",
+      "error": "Edellinen synkronointi epäonnistui. Sitä yritetään automaattisesti uudelleen.",
+      "unauthorized": "Muistiinpanot säilyvät tällä laitteella. Kirjaudu uudelleen sisään, niin ne synkronoidaan."
+    }
+  },
+  "session": {
+    "unsentTitle": "Hylätäänkö lähettämättömät muutokset?",
+    "unsentMessage": "Tällä laitteella on {count} muutos, joka ei ole vielä päässyt palvelimelle. Se menetetään. | Tällä laitteella on {count} muutosta, jotka eivät ole vielä päässeet palvelimelle. Ne menetetään.",
+    "discard": "Hylkää ja jatka"
+  },
+  "note": {
+    "title": "Otsikko",
+    "body": "Kirjoita muistiinpano…",
+    "untitled": "Nimetön muistiinpano",
+    "emptyCard": "Tyhjä muistiinpano",
+    "editor": "Muokkaa muistiinpanoa",
+    "color": "Taustaväri",
+    "pin": "Kiinnitä muistiinpano",
+    "unpin": "Irrota muistiinpano",
+    "archive": "Arkistoi",
+    "unarchive": "Palauta arkistosta",
+    "more": "Lisää",
+    "delete": "Poista muistiinpano",
+    "copy": "Tee kopio",
+    "restore": "Palauta",
+    "deleteForever": "Poista pysyvästi",
+    "deleteForeverTitle": "Poistetaanko muistiinpano pysyvästi?",
+    "deleteForeverMessage": "Se poistetaan kaikilta laitteiltasi. Tätä ei voi kumota.",
+    "archived": "Muistiinpano arkistoitu",
+    "unarchived": "Muistiinpano palautettu arkistosta",
+    "trashed": "Muistiinpano siirretty roskakoriin",
+    "discarded": "Tyhjä muistiinpano hylättiin",
+    "restored": "Muistiinpano palautettu",
+    "copied": "Kopio luotu",
+    "edited": "Muokattu {time}",
+    "conflictCopy": "Ristiriitainen kopio",
+    "openOriginal": "Avaa alkuperäinen",
+    "dismissConflict": "Ohita",
+    "showCheckboxes": "Näytä valintaruudut",
+    "hideCheckboxes": "Piilota valintaruudut"
+  },
+  "checklist": {
+    "item": "Luettelon kohde",
+    "add": "Luettelon kohde",
+    "remove": "Poista kohde",
+    "checked": "{count} merkitty kohde | {count} merkittyä kohdetta"
+  },
+  "colors": {
+    "default": "Oletus",
+    "coral": "Koralli",
+    "peach": "Persikka",
+    "sand": "Hiekka",
+    "mint": "Minttu",
+    "sage": "Salvia",
+    "fog": "Usva",
+    "storm": "Myrsky",
+    "dusk": "Hämärä",
+    "blossom": "Kukka",
+    "clay": "Savi",
+    "chalk": "Liitu"
+  },
+  "format": {
+    "title": "Muotoilu",
+    "h1": "Otsikko 1",
+    "h2": "Otsikko 2",
+    "normal": "Normaali teksti",
+    "bold": "Lihavointi",
+    "italic": "Kursivointi",
+    "underline": "Alleviivaus",
+    "clear": "Tyhjennä muotoilu"
+  },
+  "composer": {
+    "placeholder": "Kirjoita muistiinpano…",
+    "new": "Uusi muistiinpano",
+    "newList": "Uusi luettelo"
+  },
+  "notes": {
+    "pinned": "Kiinnitetyt",
+    "others": "Muut",
+    "active": "Muistiinpanot",
+    "archived": "Arkisto"
+  },
+  "empty": {
+    "notes": "Lisäämäsi muistiinpanot näkyvät tässä",
+    "archive": "Arkistoidut muistiinpanot näkyvät tässä",
+    "trash": "Roskakorissa ei ole muistiinpanoja",
+    "label": "Tällä tunnisteella ei ole vielä muistiinpanoja",
+    "search": "Ei vastaavia muistiinpanoja",
+    "searchPrompt": "Hae muistiinpanoista"
+  },
+  "trash": {
+    "notice": "Roskakorissa olevat muistiinpanot poistetaan {days} päivän kuluttua. | Roskakorissa olevat muistiinpanot poistetaan {days} päivän kuluttua.",
+    "empty": "Tyhjennä roskakori",
+    "emptyTitle": "Tyhjennetäänkö roskakori?",
+    "emptyMessage": "Kaikki roskakorin muistiinpanot poistetaan pysyvästi kaikilta laitteiltasi."
+  },
+  "nav": {
+    "label": "Päänavigointi",
+    "notes": "Muistiinpanot",
+    "archive": "Arkisto",
+    "trash": "Roskakori"
+  },
+  "topbar": {
+    "menu": "Päävalikko",
+    "settings": "Näyttöasetukset",
+    "gridView": "Ruudukkonäkymä",
+    "listView": "Luettelonäkymä"
+  },
+  "labels": {
+    "edit": "Muokkaa tunnisteita",
+    "new": "Luo uusi tunniste",
+    "add": "Lisää tunniste",
+    "pickerTitle": "Muistiinpanon tunnisteet",
+    "filter": "Kirjoita tunnisteen nimi",
+    "create": "Luo ”{name}”",
+    "exists": "Samanniminen tunniste on jo olemassa.",
+    "deleted": "Tunniste poistettu",
+    "delete": "Poista tunniste {name}",
+    "rename": "Nimeä tunniste {name} uudelleen",
+    "remove": "Poista tunniste {name} muistiinpanosta",
+    "removed": "Tunniste poistettu muistiinpanosta"
+  },
+  "pwa": {
+    "updateReady": "Päivitys saatavilla",
+    "reload": "Lataa uudelleen",
+    "installHint": "Lisää sovellus kotivalikkoon: avaa Safarin Jaa-valikko (uudemmissa iPhoneissa se on ⋯-kohdan alla) ja valitse ”Lisää Koti-valikkoon” (kohdasta ”Näytä lisää”, jos sitä ei näy). Muuten Safari voi poistaa muistiinpanosi tältä laitteelta, jos sovellusta ei käytetä viikkoon.",
+    "installFirst": "Lisää sovellus ensin kotivalikkoon, niin kirjaudut sisään vain kerran: avaa Safarin Jaa-valikko (uudemmissa iPhoneissa se on ⋯-kohdan alla) ja valitse ”Lisää Koti-valikkoon” (kohdasta ”Näytä lisää”, jos sitä ei näy).",
+    "dismiss": "Selvä"
+  },
+  "selection": {
+    "select": "Valitse muistiinpano",
+    "count": "{count} valittuna",
+    "clear": "Tyhjennä valinta",
+    "labels": "Muuta tunnisteita",
+    "archived": "{count} muistiinpano arkistoitu | {count} muistiinpanoa arkistoitu",
+    "unarchived": "{count} muistiinpano palautettu arkistosta | {count} muistiinpanoa palautettu arkistosta",
+    "trashed": "{count} muistiinpano siirretty roskakoriin | {count} muistiinpanoa siirretty roskakoriin",
+    "restored": "{count} muistiinpano palautettu | {count} muistiinpanoa palautettu",
+    "deleteForeverTitle": "Poistetaanko muistiinpano pysyvästi? | Poistetaanko {count} muistiinpanoa pysyvästi?"
+  },
+  "settings": {
+    "downloadOnDemand": "Lataa kuvat tarvittaessa",
+    "title": "Asetukset",
+    "profile": {
+      "title": "Profiili",
+      "language": "Kieli",
+      "languageSystem": "Sama kuin laitteessa",
+      "view": "Muistiinpanojen asettelu",
+      "grid": "Ruudukko",
+      "list": "Luettelo",
+      "timeFormat": "Ajan muoto",
+      "hours24": "24 tuntia",
+      "hours12": "12 tuntia"
+    },
+    "storage": {
+      "title": "Tallennustila",
+      "intro": "Muistiinpanojesi teksti ja kuvasi, myös roskakorissa olevat muistiinpanot."
+    },
+    "device": {
+      "title": "Tämä laite",
+      "intro": "Nämä asetukset koskevat vain tätä laitetta.",
+      "textSize": "Tekstin koko",
+      "textSizeHint": "iPhonessa ja iPadissa teksti seuraa myös järjestelmän tekstin kokoa.",
+      "onDemandHint": "Kuvat pysyvät palvelimella, kunnes napautat niitä. Säästää dataa ja tilaa laitteella.",
+      "usage": "{size} tällä laitteella: itse sovellus sekä siihen ladatut muistiinpanot ja kuvat",
+      "textSizes": {
+        "s": "Pieni",
+        "m": "Oletus",
+        "l": "Suuri",
+        "xl": "Erittäin suuri"
+      }
+    },
+    "password": {
+      "title": "Salasana",
+      "current": "Nykyinen salasana",
+      "new": "Uusi salasana",
+      "submit": "Vaihda salasana",
+      "changed": "Salasana vaihdettu. Muut istuntosi on kirjattu ulos."
+    },
+    "totp": {
+      "title": "Kaksivaiheinen vahvistus",
+      "intro": "Pyytää salasanan jälkeen koodin todennussovelluksesta.",
+      "setUp": "Määritä",
+      "scan": "Skannaa tämä koodi todennussovelluksella.",
+      "qr": "QR-koodi todennussovellukselle",
+      "manual": "Tai anna tämä avain käsin:",
+      "enterCode": "Anna sovelluksen näyttämä 6-numeroinen koodi",
+      "confirm": "Ota käyttöön",
+      "saveCodes": "Tallenna nämä palautuskoodit turvalliseen paikkaan. Kullakin niistä voit kirjautua kerran, jos kadotat puhelimesi. Ne näytetään vain nyt.",
+      "on": "Käytössä",
+      "codesLeft": "{count} palautuskoodi jäljellä | {count} palautuskoodia jäljellä",
+      "codeOrRecovery": "Sovelluksen koodi tai palautuskoodi",
+      "renew": "Uudet palautuskoodit",
+      "turnOff": "Poista käytöstä"
+    },
+    "sso": {
+      "title": "Kertakirjautuminen ({provider})",
+      "isLinked": "Tilisi on yhdistetty palveluun {provider}. Voit kirjautua sen kautta.",
+      "notLinked": "Yhdistä {provider}-tilisi, niin voit kirjautua sen kautta.",
+      "unlink": "Irrota",
+      "onlyWay": "Tämä on ainoa tapasi kirjautua sisään, joten sitä ei voi irrottaa.",
+      "linked": "Yhdistetty. Voit nyt kirjautua kertakirjautumisella."
+    },
+    "deleteAccount": {
+      "title": "Poista tili",
+      "intro": "Poistaa tilisi ja kaikki muistiinpanosi, tunnisteesi ja kuvasi palvelimelta ja tältä laitteelta. Tätä ei voi kumota.",
+      "email": "Sähköpostiosoitteesi",
+      "submit": "Poista tili",
+      "confirmTitle": "Poistetaanko tilisi?",
+      "confirmMessage": "Kaikki muistiinpanosi, tunnisteesi ja kuvasi poistetaan pysyvästi.",
+      "lastAdmin": "Olet ainoa ylläpitäjä. Tee ensin joku muu ylläpitäjäksi."
+    },
+    "sessions": {
+      "title": "Istunnot",
+      "current": "Tämä laite",
+      "lastUsed": "Viimeksi käytetty {time}",
+      "signOut": "Kirjaudu ulos",
+      "signOutOthers": "Kirjaudu ulos muilla laitteilla",
+      "unknown": "Tuntematon laite"
+    },
+    "tokens": {
+      "title": "API-tunnukset",
+      "intro": "Tunnusten avulla skriptit voivat lukea tai muuttaa muistiinpanojasi REST-rajapinnan kautta. Ne eivät pääse tiliisi, suojausasetuksiin tai ylläpitoon.",
+      "docs": "Lue API-dokumentaatio.",
+      "name": "Nimi",
+      "scope": "Käyttöoikeus",
+      "read": "Luku",
+      "write": "Luku ja kirjoitus",
+      "expiry": "Vanhenee",
+      "days": "{count} päivän päästä | {count} päivän päästä",
+      "never": "Ei koskaan",
+      "create": "Luo tunnus",
+      "once": "Kopioi tunnus nyt. Sitä ei näytetä uudelleen.",
+      "expires": "vanhenee {date}",
+      "noExpiry": "ei vanhene",
+      "used": "käytetty {date}",
+      "unused": "ei käytetty",
+      "revoke": "Peru",
+      "revokeTitle": "Perutaanko ”{name}”?",
+      "revokeMessage": "Tätä tunnusta käyttävät skriptit lakkaavat toimimasta heti."
+    },
+    "security": {
+      "title": "Suojaus"
+    }
+  },
+  "images": {
+    "add": "Lisää kuva",
+    "newNote": "Uusi muistiinpano kuvalla",
+    "remove": "Poista kuva",
+    "download": "Lataa kuva",
+    "viewer": "Kuva",
+    "previous": "Edellinen kuva",
+    "next": "Seuraava kuva",
+    "unsupported": "Vain JPEG-, PNG-, WebP- ja GIF-kuvia voi lisätä.",
+    "unreadable": "Kuvaa ei voitu lukea.",
+    "too_large": "Kuvan koko voi olla enintään {mb} MB."
+  },
+  "search": {
+    "placeholder": "Hae",
+    "close": "Sulje haku"
+  },
+  "oidc": {
+    "signIn": "Kirjaudu {provider}-tilillä",
+    "link": "Yhdistä {provider}-tili"
+  },
+  "storage": {
+    "title": "Tallennustila",
+    "used": "Käytetty {used} / {limit}",
+    "usedUnlimited": "Käytetty {used}",
+    "full": "Tallennustilasi on täynnä. Vapauta tilaa poistamalla muistiinpanoja tai kuvia.",
+    "fullNotice": "Tallennustilasi on täynnä: voit muokata ja poistaa muistiinpanoja, mutta et luoda uusia tai lisätä kuvia ennen kuin vapautat tilaa.",
+    "details": "Tiedot"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captchaa ei voitu ladata.",
+    "retry": "Yritä uudelleen"
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Noter, der virker offline og synkroniseres mellem dine enheder.",
+    "version": "Version {version}",
+    "loading": "Opretter forbindelse til serveren…",
+    "error": "Serveren kunne ikke nås.",
+    "showcase": "Designoversigt",
+    "signedInAs": "Logget ind som {name} ({email}).",
+    "signOut": "Log ud"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "System",
+    "light": "Lyst",
+    "dark": "Mørkt"
+  },
+  "showcase": {
+    "title": "Designoversigt",
+    "intro": "Grundlæggende kontroller og tokens. Siden findes til designgennemgang og bliver fjernet.",
+    "typography": "Typografi",
+    "headingSample": "Indkøb til weekenden",
+    "bodySample": "Brødtekst er 14 px Geist. Etiketter er 13 px i den dæmpede farve, og metadata er 12 px mono.",
+    "metaSample": "Redigeret 14.32",
+    "buttons": "Knapper",
+    "primary": "Gem ændringer",
+    "secondary": "Annuller",
+    "ghost": "Flere muligheder",
+    "danger": "Slet permanent",
+    "disabled": "Deaktiveret",
+    "loading": "Sender",
+    "iconButton": "Arkivér",
+    "pin": "Fastgør",
+    "colour": "Farve",
+    "inputs": "Inputfelter",
+    "email": "E-mail",
+    "emailPlaceholder": "dig{'@'}example.com",
+    "password": "Adgangskode",
+    "passwordError": "Brug mindst 10 tegn.",
+    "displayName": "Visningsnavn",
+    "disabledInput": "Kan ikke redigeres",
+    "message": "Besked",
+    "messagePlaceholder": "Skriv noget…",
+    "checkboxes": "Afkrydsningsfelter",
+    "checkboxMilk": "Mælk",
+    "checkboxBread": "Brød",
+    "checkboxDisabled": "Deaktiveret",
+    "notices": "Meddelelser",
+    "noticeNeutral": "Noter i papirkurven slettes efter 7 dage.",
+    "noticeInfo": "Der er en opdatering.",
+    "noticeWarning": "3 ændringer er ikke sendt endnu.",
+    "noticeError": "Adgangskoden er forkert.",
+    "noticeSuccess": "Adgangskoden er ændret.",
+    "tokens": "Tokens",
+    "palette": "Notefarver",
+    "noteTitle": "Notens titel",
+    "noteBody": "Blækfarvet tekst på notens farve."
+  },
+  "notFound": "Siden findes ikke.",
+  "common": {
+    "back": "Tilbage",
+    "cancel": "Annuller",
+    "close": "Luk",
+    "undo": "Fortryd",
+    "done": "Færdig",
+    "save": "Gem",
+    "saved": "Ændringerne er gemt"
+  },
+  "account": {
+    "displayName": "Visningsnavn",
+    "email": "E-mail",
+    "password": "Adgangskode",
+    "passwordHint": "Mindst 10 tegn.",
+    "menu": "Konto"
+  },
+  "setup": {
+    "title": "Konfigurer {name}",
+    "description": "Opret administratorkontoen. Bagefter kan du invitere andre.",
+    "submit": "Opret konto",
+    "ssoDescription": "Log ind med single sign-on. Den første konto bliver administrator."
+  },
+  "login": {
+    "title": "Log ind",
+    "submit": "Log ind",
+    "invalid": "E-mailadressen eller adgangskoden er forkert.",
+    "forgot": "Har du glemt din adgangskode? Bed din administrator om et link til nulstilling.",
+    "noAccount": "Har du ikke en konto?",
+    "codeTitle": "Totrinsbekræftelse",
+    "codeHint": "Indtast den 6-cifrede kode fra din godkendelsesapp eller en af dine gendannelseskoder.",
+    "code": "Kode",
+    "verify": "Bekræft",
+    "invalidCode": "Koden er forkert."
+  },
+  "register": {
+    "title": "Opret en konto",
+    "submit": "Opret konto",
+    "haveAccount": "Har du allerede en konto?"
+  },
+  "invite": {
+    "title": "Du er inviteret",
+    "description": "Opret din konto for at komme i gang.",
+    "submit": "Opret konto"
+  },
+  "reset": {
+    "title": "Vælg en ny adgangskode",
+    "description": "For {email}. Du bliver logget ud på dine andre enheder.",
+    "newPassword": "Ny adgangskode",
+    "submit": "Gem adgangskode"
+  },
+  "admin": {
+    "title": "Administration",
+    "invite": {
+      "title": "Inviter personer",
+      "description": "Appen sender ingen e-mails. Opret et link, og giv det videre; det virker én gang og udløber efter 7 dage.",
+      "email": "E-mailadresse (valgfri)",
+      "create": "Opret invitationslink",
+      "copy": "Kopiér link",
+      "once": "Virker én gang, indtil {date}.",
+      "anyone": "Alle med linket",
+      "expires": "indtil {date}",
+      "revoke": "Tilbagekald invitation"
+    },
+    "users": {
+      "title": "Brugere",
+      "admin": "Admin",
+      "inactive": "Deaktiveret",
+      "actions": "Handlinger for {name}",
+      "resetLink": "Opret link til ny adgangskode",
+      "resetLinkFor": "Link til ny adgangskode for {name}. Giv det videre; det virker én gang.",
+      "resetOnce": "Gyldigt indtil {date}.",
+      "resetTotp": "Slå totrinsbekræftelse fra",
+      "resetTotpTitle": "Slå totrinsbekræftelse fra for {name}?",
+      "resetTotpMessage": "Brug dette, når personen har mistet sin telefon og sine gendannelseskoder. Personen kan konfigurere det igen bagefter.",
+      "makeAdmin": "Gør til admin",
+      "revokeAdmin": "Fjern adminrettigheder",
+      "deactivate": "Deaktiver",
+      "reactivate": "Genaktiver",
+      "delete": "Slet konto",
+      "deleteTitle": "Vil du slette {name}?",
+      "deleteMessage": "Personens konto, noter og billeder slettes permanent."
+    },
+    "registration": {
+      "title": "Registrering",
+      "label": "Tillad alle at oprette en konto",
+      "hint": "Når det er slået fra, kan man kun blive medlem via et invitationslink."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Bed personer, der logger ind eller opretter en konto, om at bevise, at de ikke er en bot. Single sign-on påvirkes ikke.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Fra",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (kører på denne server)"
+      },
+      "hints": {
+        "none": "Alle kan forsøge at logge ind eller registrere sig uden kontrol.",
+        "recaptcha": "Brug en nøgle til v2-afkrydsningsfeltet »Jeg er ikke en robot«. Google ser IP-adressen og browseren for alle, der åbner formularen.",
+        "turnstile": "Cloudflare ser IP-adressen og browseren for alle, der åbner formularen.",
+        "hcaptcha": "hCaptcha ser IP-adressen og browseren for alle, der åbner formularen.",
+        "altcha": "En kort beregning i browseren, som denne server kontrollerer. Kræver ingen nøgler og deler intet med tredjeparter."
+      },
+      "placement": "Spørg ved",
+      "placements": {
+        "login": "Login",
+        "registration": "Registrering",
+        "both": "Begge"
+      },
+      "siteKey": "Webstedsnøgle",
+      "secretKey": "Hemmelig nøgle",
+      "secretKeyKept": "Der er gemt en hemmelig nøgle. Lad feltet være tomt for at beholde den.",
+      "test": "Løs captchaen for at bekræfte, at nøglerne virker"
+    },
+    "limits": {
+      "title": "Grænser",
+      "range": "Indtast et helt tal fra {min} til {max}.",
+      "trash_retention_days": {
+        "label": "Slet noter i papirkurven efter (dage)",
+        "hint": "Regnes fra det tidspunkt, hvor en note flyttes til papirkurven. 0 beholder noter, indtil papirkurven tømmes manuelt."
+      },
+      "max_image_mb": {
+        "label": "Maksimal billedstørrelse (MB)",
+        "hint": "Billeder gøres mindre på enheden før upload; grænsen gælder for resultatet."
+      },
+      "session_days": {
+        "label": "Log ud efter inaktivitet (dage)",
+        "hint": "Hvor længe man forbliver logget ind uden at åbne appen. Hvert besøg nulstiller tiden."
+      },
+      "shortenTitle": "Vil du slette ældre noter i papirkurven?",
+      "shortenConfirm": "Gem og slet",
+      "shortenMessage": "Noter, der har ligget i papirkurven i mere end {days} dag, slettes permanent inden for en time. | Noter, der har ligget i papirkurven i mere end {days} dage, slettes permanent inden for en time."
+    },
+    "status": {
+      "title": "Instans",
+      "version": "Version",
+      "users": "Konti",
+      "oidc": "Single sign-on",
+      "passwordLogin": "Login med adgangskode",
+      "yes": "Til",
+      "no": "Fra"
+    },
+    "storage": {
+      "title": "Lagerplads",
+      "edit": "Lagergrænse…",
+      "for": "Lagergrænse for {name}",
+      "default": "Instansens standard",
+      "unlimited": "Ubegrænset",
+      "custom": "Tilpasset",
+      "mb": "Grænse i MB",
+      "defaultLabel": "Standardgrænse pr. bruger (MB)",
+      "defaultHint": "Lad feltet være tomt for ubegrænset. Administratorer er aldrig begrænset."
+    }
+  },
+  "errors": {
+    "unknown": "Noget gik galt. Prøv igen.",
+    "network": "Serveren kunne ikke nås. Tjek din forbindelse.",
+    "unauthorized": "Din session er udløbet. Log ind igen.",
+    "password_too_short": "Brug mindst 10 tegn.",
+    "invalid_email": "Indtast en gyldig e-mailadresse.",
+    "display_name_required": "Indtast et visningsnavn.",
+    "email_taken": "Der findes allerede en konto med denne e-mailadresse.",
+    "setup_done": "Denne instans er allerede konfigureret.",
+    "registration_closed": "Registreringen er lukket. Bed en administrator om en invitation.",
+    "invalid_link": "Linket er ugyldigt, udløbet eller allerede brugt.",
+    "account_disabled": "Kontoen er deaktiveret.",
+    "too_many_requests": "For mange forsøg. Prøv igen om {seconds} sek.",
+    "wrong_password": "Den nuværende adgangskode er forkert.",
+    "wrong_email": "E-mailadressen passer ikke til denne konto.",
+    "cross_origin": "Anmodningen blev afvist: Appen er åbnet på en anden adresse end den, den er konfigureret til. Åbn den på den konfigurerede adresse.",
+    "not_admin": "Kun administratorer kan gøre dette.",
+    "self_change": "Det kan du ikke gøre med din egen konto.",
+    "last_admin": "Instansen skal have mindst én aktiv administrator.",
+    "login_expired": "Login tog for lang tid. Start forfra.",
+    "invalid_code": "Koden er forkert.",
+    "token_not_allowed": "API-tokens kan ikke bruges til dette.",
+    "password_login_disabled": "Log ind med single sign-on.",
+    "oidc_failed": "Single sign-on mislykkedes. Prøv igen.",
+    "oidc_no_account": "Der er endnu ingen konto til dig. Bed en administrator om at oprette en.",
+    "oidc_taken": "Den single sign-on-konto er allerede knyttet til en anden konto.",
+    "last_login_method": "Dette er din eneste måde at logge ind på.",
+    "setup_required": "Konfigurer instansen først.",
+    "totp_enabled": "Totrinsbekræftelse er allerede slået til.",
+    "no_password": "Konti, der bruger single sign-on, får totrinsbekræftelse derfra.",
+    "insufficient_scope": "Denne token kan kun læse.",
+    "storage_full": "Din lagerplads er fuld. Slet noter eller billeder for at frigøre plads.",
+    "captcha_failed": "Gennemfør captcha-kontrollen.",
+    "captcha_unavailable": "Captcha-tjenesten kunne ikke nås. Prøv igen.",
+    "captcha_secret_invalid": "Captcha-udbyderen godkender ikke denne hemmelige nøgle.",
+    "captcha_site_key_required": "Indtast webstedsnøglen.",
+    "captcha_secret_key_required": "Indtast den hemmelige nøgle."
+  },
+  "sync": {
+    "idle": "Starter",
+    "syncing": "Synkroniserer",
+    "synced": "Synkroniseret",
+    "offline": "Offline",
+    "error": "Synkroniseringsfejl",
+    "unauthorized": "Logget ud",
+    "unsent": "{count} ikke-sendt ændring | {count} ikke-sendte ændringer",
+    "signInAgain": "Din session er udløbet. Dine noter bliver på denne enhed; log ind igen for at synkronisere dem.",
+    "rejected": "Serveren afviste {count} ændring. | Serveren afviste {count} ændringer.",
+    "unsentLabel": "Ikke-sendte ændringer",
+    "rejectedLabel": "Afvist af serveren",
+    "lastSynced": "Sidst synkroniseret",
+    "never": "Aldrig",
+    "now": "Synkroniser nu",
+    "pullFailed": {
+      "offline": "Du er offline. Dine noter synkroniseres, når du er online igen.",
+      "error": "Synkroniseringen mislykkedes. Der prøves automatisk igen.",
+      "unauthorized": "Din session er udløbet. Log ind igen for at synkronisere dine noter."
+    },
+    "about": {
+      "idle": "Opretter forbindelse til serveren.",
+      "syncing": "Sender og modtager ændringer.",
+      "synced": "Alt på denne enhed er på serveren.",
+      "offline": "Ændringer gemmes på denne enhed og synkroniseres, når du er online igen.",
+      "error": "Den seneste synkronisering mislykkedes. Der prøves automatisk igen.",
+      "unauthorized": "Dine noter bliver på denne enhed. Log ind igen for at synkronisere dem."
+    }
+  },
+  "session": {
+    "unsentTitle": "Vil du kassere ikke-sendte ændringer?",
+    "unsentMessage": "Denne enhed har {count} ændring, der ikke er nået frem til serveren. Den går tabt. | Denne enhed har {count} ændringer, der ikke er nået frem til serveren. De går tabt.",
+    "discard": "Kassér og fortsæt"
+  },
+  "note": {
+    "title": "Titel",
+    "body": "Skriv en note…",
+    "untitled": "Note uden titel",
+    "emptyCard": "Tom note",
+    "editor": "Rediger note",
+    "color": "Baggrundsfarve",
+    "pin": "Fastgør note",
+    "unpin": "Frigør note",
+    "archive": "Arkivér",
+    "unarchive": "Fjern fra arkiv",
+    "more": "Mere",
+    "delete": "Slet note",
+    "copy": "Lav en kopi",
+    "restore": "Gendan",
+    "deleteForever": "Slet permanent",
+    "deleteForeverTitle": "Vil du slette denne note permanent?",
+    "deleteForeverMessage": "Den fjernes fra alle dine enheder. Det kan ikke fortrydes.",
+    "archived": "Noten er arkiveret",
+    "unarchived": "Noten er fjernet fra arkivet",
+    "trashed": "Noten er flyttet til papirkurven",
+    "discarded": "Den tomme note er kasseret",
+    "restored": "Noten er gendannet",
+    "copied": "Kopien er oprettet",
+    "edited": "Redigeret {time}",
+    "conflictCopy": "Konfliktkopi",
+    "openOriginal": "Åbn originalen",
+    "dismissConflict": "Skjul",
+    "showCheckboxes": "Vis afkrydsningsfelter",
+    "hideCheckboxes": "Skjul afkrydsningsfelter"
+  },
+  "checklist": {
+    "item": "Listeelement",
+    "add": "Listeelement",
+    "remove": "Fjern element",
+    "checked": "{count} afkrydset element | {count} afkrydsede elementer"
+  },
+  "colors": {
+    "default": "Standard",
+    "coral": "Koral",
+    "peach": "Fersken",
+    "sand": "Sand",
+    "mint": "Mynte",
+    "sage": "Salvie",
+    "fog": "Tåge",
+    "storm": "Storm",
+    "dusk": "Skumring",
+    "blossom": "Blomst",
+    "clay": "Ler",
+    "chalk": "Kridt"
+  },
+  "format": {
+    "title": "Formatering",
+    "h1": "Overskrift 1",
+    "h2": "Overskrift 2",
+    "normal": "Normal tekst",
+    "bold": "Fed",
+    "italic": "Kursiv",
+    "underline": "Understreget",
+    "clear": "Ryd formatering"
+  },
+  "composer": {
+    "placeholder": "Skriv en note…",
+    "new": "Ny note",
+    "newList": "Ny liste"
+  },
+  "notes": {
+    "pinned": "Fastgjort",
+    "others": "Andre",
+    "active": "Noter",
+    "archived": "Arkiv"
+  },
+  "empty": {
+    "notes": "Noter, du tilføjer, vises her",
+    "archive": "Dine arkiverede noter vises her",
+    "trash": "Ingen noter i papirkurven",
+    "label": "Ingen noter med denne etiket endnu",
+    "search": "Ingen matchende noter",
+    "searchPrompt": "Søg i dine noter"
+  },
+  "trash": {
+    "notice": "Noter i papirkurven slettes efter {days} dag. | Noter i papirkurven slettes efter {days} dage.",
+    "empty": "Tøm papirkurven",
+    "emptyTitle": "Vil du tømme papirkurven?",
+    "emptyMessage": "Alle noter i papirkurven slettes permanent på alle dine enheder."
+  },
+  "nav": {
+    "label": "Hovednavigation",
+    "notes": "Noter",
+    "archive": "Arkiv",
+    "trash": "Papirkurv"
+  },
+  "topbar": {
+    "menu": "Hovedmenu",
+    "settings": "Visningsindstillinger",
+    "gridView": "Gittervisning",
+    "listView": "Listevisning"
+  },
+  "labels": {
+    "edit": "Rediger etiketter",
+    "new": "Opret ny etiket",
+    "add": "Tilføj etiket",
+    "pickerTitle": "Tilføj etiket til note",
+    "filter": "Indtast etiketnavn",
+    "create": "Opret »{name}«",
+    "exists": "Der findes allerede en etiket med dette navn.",
+    "deleted": "Etiketten er slettet",
+    "delete": "Slet etiketten {name}",
+    "rename": "Omdøb etiketten {name}",
+    "remove": "Fjern etiketten {name}",
+    "removed": "Etiketten er fjernet fra noten"
+  },
+  "pwa": {
+    "updateReady": "Opdatering klar",
+    "reload": "Genindlæs",
+    "installHint": "Føj appen til din hjemmeskærm: Åbn Del-menuen i Safari (på nyere iPhones ligger den under ⋯), og vælg »Føj til hjemmeskærm« (under »Vis flere«, hvis den ikke står der). Ellers kan Safari fjerne dine noter fra denne enhed, hvis appen ikke bruges i en uge.",
+    "installFirst": "Føj først appen til din hjemmeskærm, så du kun skal logge ind én gang: Åbn Del-menuen i Safari (på nyere iPhones ligger den under ⋯), og vælg »Føj til hjemmeskærm« (under »Vis flere«, hvis den ikke står der).",
+    "dismiss": "OK"
+  },
+  "selection": {
+    "select": "Vælg note",
+    "count": "{count} valgt",
+    "clear": "Ryd valg",
+    "labels": "Skift etiketter",
+    "archived": "{count} note arkiveret | {count} noter arkiveret",
+    "unarchived": "{count} note fjernet fra arkivet | {count} noter fjernet fra arkivet",
+    "trashed": "{count} note flyttet til papirkurven | {count} noter flyttet til papirkurven",
+    "restored": "{count} note gendannet | {count} noter gendannet",
+    "deleteForeverTitle": "Vil du slette denne note permanent? | Vil du slette {count} noter permanent?"
+  },
+  "settings": {
+    "downloadOnDemand": "Download billeder efter behov",
+    "title": "Indstillinger",
+    "profile": {
+      "title": "Profil",
+      "language": "Sprog",
+      "languageSystem": "Samme som enheden",
+      "view": "Visning af noter",
+      "grid": "Gitter",
+      "list": "Liste",
+      "timeFormat": "Tidsformat",
+      "hours24": "24 timer",
+      "hours12": "12 timer"
+    },
+    "storage": {
+      "title": "Lagerplads",
+      "intro": "Teksten i dine noter og dine billeder, inklusive noter i papirkurven."
+    },
+    "device": {
+      "title": "Denne enhed",
+      "intro": "Disse indstillinger gælder kun for denne enhed.",
+      "textSize": "Tekststørrelse",
+      "textSizeHint": "På en iPhone eller iPad følger teksten også systemets tekststørrelse.",
+      "onDemandHint": "Billeder bliver på serveren, indtil du trykker på dem. Sparer data og plads på enheden.",
+      "usage": "{size} på denne enhed: selve appen og de noter og billeder, der er downloadet til den",
+      "textSizes": {
+        "s": "Lille",
+        "m": "Standard",
+        "l": "Stor",
+        "xl": "Ekstra stor"
+      }
+    },
+    "password": {
+      "title": "Adgangskode",
+      "current": "Nuværende adgangskode",
+      "new": "Ny adgangskode",
+      "submit": "Skift adgangskode",
+      "changed": "Adgangskoden er ændret. Dine andre sessioner er logget ud."
+    },
+    "totp": {
+      "title": "Totrinsbekræftelse",
+      "intro": "Beder om en kode fra en godkendelsesapp efter din adgangskode.",
+      "setUp": "Konfigurer",
+      "scan": "Scan denne kode med din godkendelsesapp.",
+      "qr": "QR-kode til godkendelsesappen",
+      "manual": "Eller indtast denne nøgle manuelt:",
+      "enterCode": "Indtast den 6-cifrede kode, appen viser",
+      "confirm": "Slå til",
+      "saveCodes": "Gem disse gendannelseskoder et sikkert sted. Hver kode logger dig ind én gang, hvis du mister din telefon. De vises kun nu.",
+      "on": "Til",
+      "codesLeft": "{count} gendannelseskode tilbage | {count} gendannelseskoder tilbage",
+      "codeOrRecovery": "Kode fra appen eller en gendannelseskode",
+      "renew": "Nye gendannelseskoder",
+      "turnOff": "Slå fra"
+    },
+    "sso": {
+      "title": "Single sign-on ({provider})",
+      "isLinked": "Din konto er knyttet til {provider}. Du kan logge ind med den.",
+      "notLinked": "Tilknyt din {provider}-konto for at logge ind med den.",
+      "unlink": "Fjern tilknytning",
+      "onlyWay": "Dette er din eneste måde at logge ind på, så tilknytningen kan ikke fjernes.",
+      "linked": "Tilknyttet. Du kan nu logge ind med single sign-on."
+    },
+    "deleteAccount": {
+      "title": "Slet konto",
+      "intro": "Sletter din konto med alle dine noter, etiketter og billeder, både på serveren og på denne enhed. Det kan ikke fortrydes.",
+      "email": "Din e-mailadresse",
+      "submit": "Slet konto",
+      "confirmTitle": "Vil du slette din konto?",
+      "confirmMessage": "Alle dine noter, etiketter og billeder slettes permanent.",
+      "lastAdmin": "Du er den eneste administrator. Gør først en anden til administrator."
+    },
+    "sessions": {
+      "title": "Sessioner",
+      "current": "Denne enhed",
+      "lastUsed": "Sidst brugt {time}",
+      "signOut": "Log ud",
+      "signOutOthers": "Log ud alle andre steder",
+      "unknown": "Ukendt enhed"
+    },
+    "tokens": {
+      "title": "API-tokens",
+      "intro": "Med tokens kan scripts læse eller ændre dine noter via REST API'en. De har ikke adgang til din konto, dine sikkerhedsindstillinger eller administrationen.",
+      "docs": "Læs API-dokumentationen.",
+      "name": "Navn",
+      "scope": "Adgang",
+      "read": "Læse",
+      "write": "Læse og skrive",
+      "expiry": "Udløber",
+      "days": "Om {count} dag | Om {count} dage",
+      "never": "Aldrig",
+      "create": "Opret token",
+      "once": "Kopiér din token nu. Den vises ikke igen.",
+      "expires": "udløber {date}",
+      "noExpiry": "udløber aldrig",
+      "used": "brugt {date}",
+      "unused": "aldrig brugt",
+      "revoke": "Tilbagekald",
+      "revokeTitle": "Vil du tilbagekalde »{name}«?",
+      "revokeMessage": "Scripts, der bruger denne token, holder straks op med at virke."
+    },
+    "security": {
+      "title": "Sikkerhed"
+    }
+  },
+  "images": {
+    "add": "Tilføj billede",
+    "newNote": "Ny note med billede",
+    "remove": "Fjern billede",
+    "download": "Download billede",
+    "viewer": "Billede",
+    "previous": "Forrige billede",
+    "next": "Næste billede",
+    "unsupported": "Du kan kun tilføje JPEG-, PNG-, WebP- og GIF-billeder.",
+    "unreadable": "Billedet kunne ikke læses.",
+    "too_large": "Billeder må højst være {mb} MB."
+  },
+  "search": {
+    "placeholder": "Søg",
+    "close": "Luk søgning"
+  },
+  "oidc": {
+    "signIn": "Log ind med {provider}",
+    "link": "Tilknyt {provider}"
+  },
+  "storage": {
+    "title": "Lagerplads",
+    "used": "{used} af {limit} brugt",
+    "usedUnlimited": "{used} brugt",
+    "full": "Din lagerplads er fuld. Slet noter eller billeder for at frigøre plads.",
+    "fullNotice": "Din lagerplads er fuld: Du kan redigere og slette noter, men ikke oprette noter eller tilføje billeder, før du frigør plads.",
+    "details": "Detaljer"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captchaen kunne ikke indlæses.",
+    "retry": "Prøv igen"
+  }
+}

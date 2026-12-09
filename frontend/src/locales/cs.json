@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Poznámky, které fungují offline a synchronizují se mezi vašimi zařízeními.",
+    "version": "Verze {version}",
+    "loading": "Připojování k serveru…",
+    "error": "Nepodařilo se spojit se serverem.",
+    "showcase": "Ukázka designu",
+    "signedInAs": "Jste přihlášeni jako {name} ({email}).",
+    "signOut": "Odhlásit se"
+  },
+  "theme": {
+    "label": "Motiv",
+    "system": "Podle systému",
+    "light": "Světlý",
+    "dark": "Tmavý"
+  },
+  "showcase": {
+    "title": "Ukázka designu",
+    "intro": "Základní ovládací prvky a tokeny. Tato stránka slouží ke kontrole designu a bude odstraněna.",
+    "typography": "Typografie",
+    "headingSample": "Nákup na víkend",
+    "bodySample": "Základní text má 14 px a písmo Geist. Popisky mají 13 px a tlumenou barvu, metadata 12 px a neproporcionální písmo.",
+    "metaSample": "Upraveno 14:32",
+    "buttons": "Tlačítka",
+    "primary": "Uložit změny",
+    "secondary": "Zrušit",
+    "ghost": "Další možnosti",
+    "danger": "Smazat navždy",
+    "disabled": "Neaktivní",
+    "loading": "Odesílání",
+    "iconButton": "Archivovat",
+    "pin": "Připnout",
+    "colour": "Barva",
+    "inputs": "Vstupní pole",
+    "email": "E-mail",
+    "emailPlaceholder": "jan.novak{'@'}example.com",
+    "password": "Heslo",
+    "passwordError": "Použijte alespoň 10 znaků.",
+    "displayName": "Zobrazované jméno",
+    "disabledInput": "Nelze upravit",
+    "message": "Zpráva",
+    "messagePlaceholder": "Napište něco…",
+    "checkboxes": "Zaškrtávací políčka",
+    "checkboxMilk": "Mléko",
+    "checkboxBread": "Chléb",
+    "checkboxDisabled": "Neaktivní",
+    "notices": "Oznámení",
+    "noticeNeutral": "Poznámky v koši se smažou po 7 dnech.",
+    "noticeInfo": "Je k dispozici aktualizace.",
+    "noticeWarning": "3 změny ještě nebyly odeslány.",
+    "noticeError": "Heslo není správné.",
+    "noticeSuccess": "Heslo bylo změněno.",
+    "tokens": "Tokeny",
+    "palette": "Barvy poznámek",
+    "noteTitle": "Název poznámky",
+    "noteBody": "Text v barvě ink na barvě poznámky."
+  },
+  "notFound": "Tato stránka neexistuje.",
+  "common": {
+    "back": "Zpět",
+    "cancel": "Zrušit",
+    "close": "Zavřít",
+    "undo": "Vrátit zpět",
+    "done": "Hotovo",
+    "save": "Uložit",
+    "saved": "Změny byly uloženy"
+  },
+  "account": {
+    "displayName": "Zobrazované jméno",
+    "email": "E-mail",
+    "password": "Heslo",
+    "passwordHint": "Alespoň 10 znaků.",
+    "menu": "Účet"
+  },
+  "setup": {
+    "title": "Nastavení aplikace {name}",
+    "description": "Vytvořte účet správce. Další lidi můžete pozvat později.",
+    "submit": "Vytvořit účet",
+    "ssoDescription": "Přihlaste se přes jednotné přihlášení. Z prvního účtu se stane správce."
+  },
+  "login": {
+    "title": "Přihlášení",
+    "submit": "Přihlásit se",
+    "invalid": "E-mailová adresa nebo heslo nejsou správné.",
+    "forgot": "Zapomněli jste heslo? Požádejte správce o odkaz pro obnovení.",
+    "noAccount": "Ještě nemáte účet?",
+    "codeTitle": "Dvoufázové ověření",
+    "codeHint": "Zadejte šestimístný kód z ověřovací aplikace nebo jeden ze záložních kódů.",
+    "code": "Kód",
+    "verify": "Ověřit",
+    "invalidCode": "Kód není správný."
+  },
+  "register": {
+    "title": "Vytvoření účtu",
+    "submit": "Vytvořit účet",
+    "haveAccount": "Už máte účet?"
+  },
+  "invite": {
+    "title": "Máte pozvánku",
+    "description": "Začněte tím, že si vytvoříte účet.",
+    "submit": "Vytvořit účet"
+  },
+  "reset": {
+    "title": "Nastavení nového hesla",
+    "description": "Pro {email}. Na ostatních zařízeních budete odhlášeni.",
+    "newPassword": "Nové heslo",
+    "submit": "Nastavit heslo"
+  },
+  "admin": {
+    "title": "Správa",
+    "invite": {
+      "title": "Pozvat lidi",
+      "description": "Aplikace neposílá e-maily. Vytvořte odkaz a předejte ho dál; dá se použít jednou a za 7 dní vyprší.",
+      "email": "E-mailová adresa (nepovinné)",
+      "create": "Vytvořit odkaz s pozvánkou",
+      "copy": "Kopírovat odkaz",
+      "once": "Lze použít jednou, do {date}.",
+      "anyone": "Kdokoli s odkazem",
+      "expires": "do {date}",
+      "revoke": "Odvolat pozvánku"
+    },
+    "users": {
+      "title": "Uživatelé",
+      "admin": "Správce",
+      "inactive": "Neaktivní",
+      "actions": "Akce pro uživatele {name}",
+      "resetLink": "Vytvořit odkaz pro obnovení hesla",
+      "resetLinkFor": "Odkaz pro obnovení hesla uživatele {name}. Předejte ho dál; dá se použít jednou.",
+      "resetOnce": "Platí do {date}.",
+      "resetTotp": "Vypnout dvoufázové ověření",
+      "resetTotpTitle": "Vypnout dvoufázové ověření uživateli {name}?",
+      "resetTotpMessage": "Použijte, když uživatel ztratil telefon i záložní kódy. Ověření si pak může nastavit znovu.",
+      "makeAdmin": "Nastavit jako správce",
+      "revokeAdmin": "Odebrat práva správce",
+      "deactivate": "Deaktivovat",
+      "reactivate": "Znovu aktivovat",
+      "delete": "Smazat účet",
+      "deleteTitle": "Smazat uživatele {name}?",
+      "deleteMessage": "Účet, poznámky a obrázky tohoto uživatele budou navždy smazány."
+    },
+    "registration": {
+      "title": "Registrace",
+      "label": "Povolit komukoli vytvořit si účet",
+      "hint": "Když je vypnuto, lze se připojit jen přes odkaz s pozvánkou."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Při přihlášení nebo vytvoření účtu ověřit, že nejde o robota. Jednotného přihlášení se to netýká.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Vypnuto",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (běží na tomto serveru)"
+      },
+      "hints": {
+        "none": "Kdokoli se může pokusit přihlásit nebo zaregistrovat bez kontroly.",
+        "recaptcha": "Použijte klíč pro zaškrtávací políčko v2 „Nejsem robot“. Google vidí adresu a prohlížeč každého, kdo formulář otevře.",
+        "turnstile": "Cloudflare vidí adresu a prohlížeč každého, kdo formulář otevře.",
+        "hcaptcha": "hCaptcha vidí adresu a prohlížeč každého, kdo formulář otevře.",
+        "altcha": "Krátký výpočet v prohlížeči, který ověří tento server. Nepotřebuje žádné klíče a nic neprozradí třetím stranám."
+      },
+      "placement": "Kdy ověřovat",
+      "placements": {
+        "login": "Při přihlášení",
+        "registration": "Při registraci",
+        "both": "V obou případech"
+      },
+      "siteKey": "Klíč webu",
+      "secretKey": "Tajný klíč",
+      "secretKeyKept": "Tajný klíč je uložený. Chcete-li ho zachovat, nechte pole prázdné.",
+      "test": "Vyřešte captchu a ověřte, že klíče fungují"
+    },
+    "limits": {
+      "title": "Limity",
+      "range": "Zadejte celé číslo od {min} do {max}.",
+      "trash_retention_days": {
+        "label": "Mazat poznámky z koše po (počet dní)",
+        "hint": "Počítá se od přesunutí poznámky do koše. Při 0 zůstanou poznámky v koši, dokud se koš ručně nevysype."
+      },
+      "max_image_mb": {
+        "label": "Maximální velikost obrázku (MB)",
+        "hint": "Obrázky se před nahráním zmenší přímo v zařízení; limit platí pro výsledek."
+      },
+      "session_days": {
+        "label": "Odhlásit po nečinnosti (počet dní)",
+        "hint": "Jak dlouho zůstanou lidé přihlášeni, aniž by aplikaci otevřeli. Každá návštěva tuto dobu obnoví."
+      },
+      "shortenTitle": "Smazat starší poznámky v koši?",
+      "shortenConfirm": "Uložit a smazat",
+      "shortenMessage": "Poznámky, které jsou v koši déle než {days} den, budou do hodiny navždy smazány. | Poznámky, které jsou v koši déle než {days} dny, budou do hodiny navždy smazány. | Poznámky, které jsou v koši déle než {days} dní, budou do hodiny navždy smazány."
+    },
+    "status": {
+      "title": "Instance",
+      "version": "Verze",
+      "users": "Účty",
+      "oidc": "Jednotné přihlášení",
+      "passwordLogin": "Přihlášení heslem",
+      "yes": "Zapnuto",
+      "no": "Vypnuto"
+    },
+    "storage": {
+      "title": "Úložiště",
+      "edit": "Limit úložiště…",
+      "for": "Limit úložiště pro uživatele {name}",
+      "default": "Výchozí pro instanci",
+      "unlimited": "Neomezeno",
+      "custom": "Vlastní",
+      "mb": "Limit v MB",
+      "defaultLabel": "Výchozí limit na uživatele (MB)",
+      "defaultHint": "Pro neomezené úložiště nechte prázdné. Správci nejsou nikdy omezeni."
+    }
+  },
+  "errors": {
+    "unknown": "Něco se pokazilo. Zkuste to prosím znovu.",
+    "network": "Nepodařilo se spojit se serverem. Zkontrolujte připojení.",
+    "unauthorized": "Vaše relace skončila. Přihlaste se znovu.",
+    "password_too_short": "Použijte alespoň 10 znaků.",
+    "invalid_email": "Zadejte platnou e-mailovou adresu.",
+    "display_name_required": "Zadejte zobrazované jméno.",
+    "email_taken": "Účet s touto e-mailovou adresou už existuje.",
+    "setup_done": "Tato instance už je nastavená.",
+    "registration_closed": "Registrace je uzavřená. Požádejte správce o pozvánku.",
+    "invalid_link": "Tento odkaz je neplatný, vypršel nebo už byl použit.",
+    "account_disabled": "Tento účet byl deaktivován.",
+    "too_many_requests": "Příliš mnoho pokusů. Zkuste to znovu za {seconds} s.",
+    "wrong_password": "Současné heslo není správné.",
+    "wrong_email": "E-mailová adresa nepatří k tomuto účtu.",
+    "cross_origin": "Požadavek byl odmítnut: aplikace je otevřená na jiné adrese, než pro jakou je nastavená. Otevřete ji na nastavené adrese.",
+    "not_admin": "Tohle mohou dělat jen správci.",
+    "self_change": "Tohle nemůžete udělat se svým vlastním účtem.",
+    "last_admin": "Instance musí mít alespoň jednoho aktivního správce.",
+    "login_expired": "Přihlašování trvalo příliš dlouho. Začněte znovu.",
+    "invalid_code": "Kód není správný.",
+    "token_not_allowed": "K tomuto nelze použít tokeny API.",
+    "password_login_disabled": "Přihlaste se přes jednotné přihlášení.",
+    "oidc_failed": "Jednotné přihlášení se nezdařilo. Zkuste to znovu.",
+    "oidc_no_account": "Zatím pro vás neexistuje žádný účet. Požádejte správce, aby vám ho vytvořil.",
+    "oidc_taken": "Tento účet jednotného přihlášení už je propojený s jiným účtem.",
+    "last_login_method": "Toto je váš jediný způsob přihlášení.",
+    "setup_required": "Nejdřív nastavte instanci.",
+    "totp_enabled": "Dvoufázové ověření už je zapnuté.",
+    "no_password": "Účty s jednotným přihlášením mají dvoufázové ověření od jeho poskytovatele.",
+    "insufficient_scope": "Tento token může jen číst.",
+    "storage_full": "Vaše úložiště je plné. Uvolněte místo smazáním poznámek nebo obrázků.",
+    "captcha_failed": "Dokončete ověření captchou.",
+    "captcha_unavailable": "Službu captcha se nepodařilo kontaktovat. Zkuste to znovu.",
+    "captcha_secret_invalid": "Poskytovatel captchy tento tajný klíč nepřijímá.",
+    "captcha_site_key_required": "Zadejte klíč webu.",
+    "captcha_secret_key_required": "Zadejte tajný klíč."
+  },
+  "sync": {
+    "idle": "Spouštění",
+    "syncing": "Synchronizace",
+    "synced": "Synchronizováno",
+    "offline": "Offline",
+    "error": "Chyba synchronizace",
+    "unauthorized": "Odhlášeno",
+    "unsent": "{count} neodeslaná změna | {count} neodeslané změny | {count} neodeslaných změn",
+    "signInAgain": "Vaše relace skončila. Poznámky zůstávají v tomto zařízení; pro jejich synchronizaci se znovu přihlaste.",
+    "rejected": "Server odmítl {count} změnu. | Server odmítl {count} změny. | Server odmítl {count} změn.",
+    "unsentLabel": "Neodeslané změny",
+    "rejectedLabel": "Odmítnuto serverem",
+    "lastSynced": "Poslední synchronizace",
+    "never": "Nikdy",
+    "now": "Synchronizovat",
+    "pullFailed": {
+      "offline": "Jste offline. Poznámky se synchronizují, až budete znovu online.",
+      "error": "Synchronizace selhala. Automaticky se zopakuje.",
+      "unauthorized": "Vaše relace skončila. Pro synchronizaci poznámek se znovu přihlaste."
+    },
+    "about": {
+      "idle": "Připojování k serveru.",
+      "syncing": "Odesílání a přijímání změn.",
+      "synced": "Vše z tohoto zařízení je na serveru.",
+      "offline": "Změny se ukládají v tomto zařízení a synchronizují se, až budete znovu online.",
+      "error": "Poslední synchronizace selhala. Automaticky se zopakuje.",
+      "unauthorized": "Poznámky zůstávají v tomto zařízení. Pro jejich synchronizaci se znovu přihlaste."
+    }
+  },
+  "session": {
+    "unsentTitle": "Zahodit neodeslané změny?",
+    "unsentMessage": "V tomto zařízení je {count} změna, která se nedostala na server. Bude ztracena. | V tomto zařízení jsou {count} změny, které se nedostaly na server. Budou ztraceny. | V tomto zařízení je {count} změn, které se nedostaly na server. Budou ztraceny.",
+    "discard": "Zahodit a pokračovat"
+  },
+  "note": {
+    "title": "Název",
+    "body": "Napište poznámku…",
+    "untitled": "Poznámka bez názvu",
+    "emptyCard": "Prázdná poznámka",
+    "editor": "Upravit poznámku",
+    "color": "Barva pozadí",
+    "pin": "Připnout poznámku",
+    "unpin": "Odepnout poznámku",
+    "archive": "Archivovat",
+    "unarchive": "Zrušit archivaci",
+    "more": "Další",
+    "delete": "Smazat poznámku",
+    "copy": "Vytvořit kopii",
+    "restore": "Obnovit",
+    "deleteForever": "Smazat navždy",
+    "deleteForeverTitle": "Smazat tuto poznámku navždy?",
+    "deleteForeverMessage": "Bude odstraněna ze všech vašich zařízení. Tuto akci nelze vrátit zpět.",
+    "archived": "Poznámka archivována",
+    "unarchived": "Archivace poznámky zrušena",
+    "trashed": "Poznámka přesunuta do koše",
+    "discarded": "Prázdná poznámka zahozena",
+    "restored": "Poznámka obnovena",
+    "copied": "Kopie vytvořena",
+    "edited": "Upraveno {time}",
+    "conflictCopy": "Kopie z konfliktu",
+    "openOriginal": "Otevřít originál",
+    "dismissConflict": "Zavřít",
+    "showCheckboxes": "Zobrazit zaškrtávací políčka",
+    "hideCheckboxes": "Skrýt zaškrtávací políčka"
+  },
+  "checklist": {
+    "item": "Položka seznamu",
+    "add": "Položka seznamu",
+    "remove": "Odstranit položku",
+    "checked": "{count} zaškrtnutá položka | {count} zaškrtnuté položky | {count} zaškrtnutých položek"
+  },
+  "colors": {
+    "default": "Výchozí",
+    "coral": "Korálová",
+    "peach": "Broskvová",
+    "sand": "Písková",
+    "mint": "Mátová",
+    "sage": "Šalvějová",
+    "fog": "Mlha",
+    "storm": "Bouřka",
+    "dusk": "Soumrak",
+    "blossom": "Květ",
+    "clay": "Hlína",
+    "chalk": "Křída"
+  },
+  "format": {
+    "title": "Formátování",
+    "h1": "Nadpis 1",
+    "h2": "Nadpis 2",
+    "normal": "Normální text",
+    "bold": "Tučné",
+    "italic": "Kurzíva",
+    "underline": "Podtržení",
+    "clear": "Vymazat formátování"
+  },
+  "composer": {
+    "placeholder": "Napište poznámku…",
+    "new": "Nová poznámka",
+    "newList": "Nový seznam"
+  },
+  "notes": {
+    "pinned": "Připnuté",
+    "others": "Ostatní",
+    "active": "Poznámky",
+    "archived": "Archiv"
+  },
+  "empty": {
+    "notes": "Zde se zobrazí poznámky, které přidáte",
+    "archive": "Zde se zobrazí archivované poznámky",
+    "trash": "V koši nejsou žádné poznámky",
+    "label": "S tímto štítkem zatím nejsou žádné poznámky",
+    "search": "Žádné odpovídající poznámky",
+    "searchPrompt": "Hledejte ve svých poznámkách"
+  },
+  "trash": {
+    "notice": "Poznámky v koši se smažou po {days} dni. | Poznámky v koši se smažou po {days} dnech. | Poznámky v koši se smažou po {days} dnech.",
+    "empty": "Vysypat koš",
+    "emptyTitle": "Vysypat koš?",
+    "emptyMessage": "Všechny poznámky v koši budou navždy smazány, a to na všech vašich zařízeních."
+  },
+  "nav": {
+    "label": "Hlavní",
+    "notes": "Poznámky",
+    "archive": "Archiv",
+    "trash": "Koš"
+  },
+  "topbar": {
+    "menu": "Hlavní nabídka",
+    "settings": "Možnosti zobrazení",
+    "gridView": "Zobrazení mřížky",
+    "listView": "Zobrazení seznamu"
+  },
+  "labels": {
+    "edit": "Upravit štítky",
+    "new": "Vytvořit nový štítek",
+    "add": "Přidat štítek",
+    "pickerTitle": "Označit poznámku štítkem",
+    "filter": "Zadejte název štítku",
+    "create": "Vytvořit „{name}“",
+    "exists": "Štítek s tímto názvem už existuje.",
+    "deleted": "Štítek smazán",
+    "delete": "Smazat štítek {name}",
+    "rename": "Přejmenovat štítek {name}",
+    "remove": "Odebrat štítek {name}",
+    "removed": "Štítek odebrán z poznámky"
+  },
+  "pwa": {
+    "updateReady": "K dispozici je aktualizace",
+    "reload": "Načíst znovu",
+    "installHint": "Přidejte si tuto aplikaci na plochu: v Safari otevřete nabídku Sdílet (na novějších iPhonech je pod ⋯) a zvolte „Přidat na plochu“ (pokud tam není, je pod „Zobrazit více“). Jinak může Safari po týdnu bez používání smazat vaše poznámky z tohoto zařízení.",
+    "installFirst": "Nejdřív si aplikaci přidejte na plochu, ať se přihlašujete jen jednou: v Safari otevřete nabídku Sdílet (na novějších iPhonech je pod ⋯) a zvolte „Přidat na plochu“ (pokud tam není, je pod „Zobrazit více“).",
+    "dismiss": "Rozumím"
+  },
+  "selection": {
+    "select": "Vybrat poznámku",
+    "count": "Vybráno: {count}",
+    "clear": "Zrušit výběr",
+    "labels": "Změnit štítky",
+    "archived": "{count} poznámka archivována | {count} poznámky archivovány | {count} poznámek archivováno",
+    "unarchived": "Archivace zrušena u {count} poznámky | Archivace zrušena u {count} poznámek | Archivace zrušena u {count} poznámek",
+    "trashed": "{count} poznámka přesunuta do koše | {count} poznámky přesunuty do koše | {count} poznámek přesunuto do koše",
+    "restored": "{count} poznámka obnovena | {count} poznámky obnoveny | {count} poznámek obnoveno",
+    "deleteForeverTitle": "Smazat tuto poznámku navždy? | Smazat {count} poznámky navždy? | Smazat {count} poznámek navždy?"
+  },
+  "settings": {
+    "downloadOnDemand": "Stahovat obrázky až na vyžádání",
+    "title": "Nastavení",
+    "profile": {
+      "title": "Profil",
+      "language": "Jazyk",
+      "languageSystem": "Podle zařízení",
+      "view": "Rozložení poznámek",
+      "grid": "Mřížka",
+      "list": "Seznam",
+      "timeFormat": "Formát času",
+      "hours24": "24hodinový",
+      "hours12": "12hodinový"
+    },
+    "storage": {
+      "title": "Úložiště",
+      "intro": "Text vašich poznámek a vaše obrázky, včetně poznámek v koši."
+    },
+    "device": {
+      "title": "Toto zařízení",
+      "intro": "Tato nastavení platí jen pro toto zařízení.",
+      "textSize": "Velikost textu",
+      "textSizeHint": "Na iPhonu nebo iPadu se text řídí i velikostí textu nastavenou v systému.",
+      "onDemandHint": "Obrázky zůstanou na serveru, dokud na ně neklepnete. Šetří to data i místo v zařízení.",
+      "usage": "{size} v tomto zařízení: samotná aplikace a poznámky a obrázky, které jsou do něj stažené",
+      "textSizes": {
+        "s": "Malá",
+        "m": "Výchozí",
+        "l": "Velká",
+        "xl": "Velmi velká"
+      }
+    },
+    "password": {
+      "title": "Heslo",
+      "current": "Současné heslo",
+      "new": "Nové heslo",
+      "submit": "Změnit heslo",
+      "changed": "Heslo bylo změněno. Vaše ostatní relace byly odhlášeny."
+    },
+    "totp": {
+      "title": "Dvoufázové ověření",
+      "intro": "Po zadání hesla vyžaduje ještě kód z ověřovací aplikace.",
+      "setUp": "Nastavit",
+      "scan": "Naskenujte tento kód ověřovací aplikací.",
+      "qr": "QR kód pro ověřovací aplikaci",
+      "manual": "Nebo zadejte tento klíč ručně:",
+      "enterCode": "Zadejte šestimístný kód, který aplikace zobrazí",
+      "confirm": "Zapnout",
+      "saveCodes": "Uložte si tyto záložní kódy na bezpečné místo. Pokud ztratíte telefon, každý z nich vás jednou přihlásí. Zobrazují se jen teď.",
+      "on": "Zapnuto",
+      "codesLeft": "Zbývá {count} záložní kód | Zbývají {count} záložní kódy | Zbývá {count} záložních kódů",
+      "codeOrRecovery": "Kód z aplikace nebo záložní kód",
+      "renew": "Nové záložní kódy",
+      "turnOff": "Vypnout"
+    },
+    "sso": {
+      "title": "Jednotné přihlášení ({provider})",
+      "isLinked": "Váš účet je propojený se službou {provider}. Můžete se přes ni přihlásit.",
+      "notLinked": "Propojte svůj účet {provider}, abyste se přes něj mohli přihlašovat.",
+      "unlink": "Odpojit",
+      "onlyWay": "Toto je váš jediný způsob přihlášení, proto ho nelze odpojit.",
+      "linked": "Propojeno. Nyní se můžete přihlásit přes jednotné přihlášení."
+    },
+    "deleteAccount": {
+      "title": "Smazat účet",
+      "intro": "Smaže váš účet se všemi poznámkami, štítky a obrázky, na serveru i v tomto zařízení. Tuto akci nelze vrátit zpět.",
+      "email": "Vaše e-mailová adresa",
+      "submit": "Smazat účet",
+      "confirmTitle": "Smazat váš účet?",
+      "confirmMessage": "Všechny vaše poznámky, štítky a obrázky budou navždy smazány.",
+      "lastAdmin": "Jste jediný správce. Nejdřív udělejte správcem někoho dalšího."
+    },
+    "sessions": {
+      "title": "Relace",
+      "current": "Toto zařízení",
+      "lastUsed": "Naposledy použito {time}",
+      "signOut": "Odhlásit",
+      "signOutOthers": "Odhlásit všude jinde",
+      "unknown": "Neznámé zařízení"
+    },
+    "tokens": {
+      "title": "Tokeny API",
+      "intro": "Tokeny umožňují skriptům číst nebo měnit vaše poznámky přes REST API. Nemají přístup k vašemu účtu, nastavení zabezpečení ani ke správě.",
+      "docs": "Přečtěte si dokumentaci API.",
+      "name": "Název",
+      "scope": "Přístup",
+      "read": "Čtení",
+      "write": "Čtení a zápis",
+      "expiry": "Vyprší",
+      "days": "Za {count} den | Za {count} dny | Za {count} dní",
+      "never": "Nikdy",
+      "create": "Vytvořit token",
+      "once": "Zkopírujte si token hned. Znovu se už nezobrazí.",
+      "expires": "vyprší {date}",
+      "noExpiry": "nikdy nevyprší",
+      "used": "použito {date}",
+      "unused": "nikdy nepoužito",
+      "revoke": "Odvolat",
+      "revokeTitle": "Odvolat token „{name}“?",
+      "revokeMessage": "Skripty, které tento token používají, okamžitě přestanou fungovat."
+    },
+    "security": {
+      "title": "Zabezpečení"
+    }
+  },
+  "images": {
+    "add": "Přidat obrázek",
+    "newNote": "Nová poznámka s obrázkem",
+    "remove": "Odstranit obrázek",
+    "download": "Stáhnout obrázek",
+    "viewer": "Obrázek",
+    "previous": "Předchozí obrázek",
+    "next": "Další obrázek",
+    "unsupported": "Přidat lze jen obrázky JPEG, PNG, WebP a GIF.",
+    "unreadable": "Tento obrázek se nepodařilo načíst.",
+    "too_large": "Obrázky mohou mít nejvýše {mb} MB."
+  },
+  "search": {
+    "placeholder": "Hledat",
+    "close": "Zavřít vyhledávání"
+  },
+  "oidc": {
+    "signIn": "Přihlásit se přes {provider}",
+    "link": "Propojit účet {provider}"
+  },
+  "storage": {
+    "title": "Úložiště",
+    "used": "Využito {used} z {limit}",
+    "usedUnlimited": "Využito {used}",
+    "full": "Vaše úložiště je plné. Uvolněte místo smazáním poznámek nebo obrázků.",
+    "fullNotice": "Vaše úložiště je plné: poznámky můžete upravovat a mazat, ale nové poznámky ani obrázky nepřidáte, dokud neuvolníte místo.",
+    "details": "Podrobnosti"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captchu se nepodařilo načíst.",
+    "retry": "Zkusit znovu"
+  }
+}

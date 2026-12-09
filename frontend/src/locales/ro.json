@@ -1,0 +1,555 @@
+{
+  "home": {
+    "tagline": "Note care funcționează offline și se sincronizează pe toate dispozitivele dvs.",
+    "version": "Versiunea {version}",
+    "loading": "Se conectează la server…",
+    "error": "Serverul nu a putut fi contactat.",
+    "showcase": "Prezentare design",
+    "signedInAs": "Cont conectat: {name} ({email}).",
+    "signOut": "Deconectați-vă"
+  },
+  "theme": {
+    "label": "Temă",
+    "system": "Sistem",
+    "light": "Luminoasă",
+    "dark": "Întunecată"
+  },
+  "showcase": {
+    "title": "Prezentare design",
+    "intro": "Controale și tokenuri de bază. Această pagină există pentru revizuirea designului și va fi eliminată.",
+    "typography": "Tipografie",
+    "headingSample": "Cumpărături pentru weekend",
+    "bodySample": "Textul principal este Geist de 14 px. Etichetele au 13 px, în culoarea estompată, iar metadatele au 12 px, cu font monospațiat.",
+    "metaSample": "Editată: 14:32",
+    "buttons": "Butoane",
+    "primary": "Salvați modificările",
+    "secondary": "Anulați",
+    "ghost": "Mai multe opțiuni",
+    "danger": "Ștergeți definitiv",
+    "disabled": "Dezactivat",
+    "loading": "Se trimite",
+    "iconButton": "Arhivați",
+    "pin": "Fixați",
+    "colour": "Culoare",
+    "inputs": "Câmpuri",
+    "email": "E-mail",
+    "emailPlaceholder": "nume{'@'}example.com",
+    "password": "Parolă",
+    "passwordError": "Folosiți cel puțin 10 caractere.",
+    "displayName": "Nume afișat",
+    "disabledInput": "Nu poate fi editat",
+    "message": "Mesaj",
+    "messagePlaceholder": "Scrieți ceva…",
+    "checkboxes": "Casete de selectare",
+    "checkboxMilk": "Lapte",
+    "checkboxBread": "Pâine",
+    "checkboxDisabled": "Dezactivat",
+    "notices": "Notificări",
+    "noticeNeutral": "Notele din coșul de gunoi sunt șterse după 7 zile.",
+    "noticeInfo": "Este disponibilă o actualizare.",
+    "noticeWarning": "3 modificări nu au fost trimise încă.",
+    "noticeError": "Parola nu este corectă.",
+    "noticeSuccess": "Parola a fost schimbată.",
+    "tokens": "Tokenuri",
+    "palette": "Culorile notelor",
+    "noteTitle": "Titlul notei",
+    "noteBody": "Text în culoarea cernelii pe culoarea notei."
+  },
+  "notFound": "Această pagină nu există.",
+  "common": {
+    "back": "Înapoi",
+    "cancel": "Anulați",
+    "close": "Închideți",
+    "undo": "Anulați",
+    "done": "Gata",
+    "save": "Salvați",
+    "saved": "Modificările au fost salvate"
+  },
+  "account": {
+    "displayName": "Nume afișat",
+    "email": "E-mail",
+    "password": "Parolă",
+    "passwordHint": "Cel puțin 10 caractere.",
+    "menu": "Cont"
+  },
+  "setup": {
+    "title": "Configurați {name}",
+    "description": "Creați contul de administrator. Ulterior puteți invita și alte persoane.",
+    "submit": "Creați contul",
+    "ssoDescription": "Conectați-vă prin autentificare unică. Primul cont devine administrator."
+  },
+  "login": {
+    "title": "Conectați-vă",
+    "submit": "Conectați-vă",
+    "invalid": "Adresa de e-mail sau parola nu este corectă.",
+    "forgot": "Ați uitat parola? Cereți administratorului un link de resetare.",
+    "noAccount": "Nu aveți încă un cont?",
+    "codeTitle": "Verificare în doi pași",
+    "codeHint": "Introduceți codul de 6 cifre din aplicația de autentificare sau unul dintre codurile de recuperare.",
+    "code": "Cod",
+    "verify": "Verificați",
+    "invalidCode": "Codul nu este corect."
+  },
+  "register": {
+    "title": "Creați un cont",
+    "submit": "Creați contul",
+    "haveAccount": "Aveți deja un cont?"
+  },
+  "invite": {
+    "title": "Aveți o invitație",
+    "description": "Creați-vă contul pentru a începe.",
+    "submit": "Creați contul"
+  },
+  "reset": {
+    "title": "Setați o parolă nouă",
+    "description": "Pentru {email}. Celelalte dispozitive vor fi deconectate.",
+    "newPassword": "Parola nouă",
+    "submit": "Setați parola"
+  },
+  "admin": {
+    "title": "Administrare",
+    "invite": {
+      "title": "Invitați persoane",
+      "description": "Aplicația nu trimite e-mailuri. Creați un link și transmiteți-l; funcționează o singură dată și expiră după 7 zile.",
+      "email": "Adresă de e-mail (opțional)",
+      "create": "Creați un link de invitație",
+      "copy": "Copiați linkul",
+      "once": "Funcționează o singură dată, până la {date}.",
+      "anyone": "Oricine are linkul",
+      "expires": "până la {date}",
+      "revoke": "Revocați invitația"
+    },
+    "users": {
+      "title": "Utilizatori",
+      "admin": "Admin",
+      "inactive": "Dezactivat",
+      "actions": "Acțiuni pentru {name}",
+      "resetLink": "Creați un link de resetare a parolei",
+      "resetLinkFor": "Link de resetare a parolei pentru {name}. Transmiteți-l; funcționează o singură dată.",
+      "resetOnce": "Valabil până la {date}.",
+      "resetTotp": "Dezactivați verificarea în doi pași",
+      "resetTotpTitle": "Dezactivați verificarea în doi pași pentru {name}?",
+      "resetTotpMessage": "Folosiți această opțiune când persoana și-a pierdut telefonul și codurile de recuperare. O poate configura din nou.",
+      "makeAdmin": "Faceți administrator",
+      "revokeAdmin": "Eliminați drepturile de administrator",
+      "deactivate": "Dezactivați",
+      "reactivate": "Reactivați",
+      "delete": "Ștergeți contul",
+      "deleteTitle": "Ștergeți utilizatorul {name}?",
+      "deleteMessage": "Contul, notele și imaginile acestuia vor fi șterse definitiv."
+    },
+    "registration": {
+      "title": "Înregistrare",
+      "label": "Permiteți oricui să creeze un cont",
+      "hint": "Când opțiunea este dezactivată, utilizatorii se pot alătura doar printr-un link de invitație."
+    },
+    "captcha": {
+      "title": "Captcha",
+      "description": "Cereți persoanelor care se conectează sau își creează un cont să dovedească faptul că nu sunt roboți. Autentificarea unică nu este afectată.",
+      "provider": "Captcha",
+      "providers": {
+        "none": "Dezactivat",
+        "recaptcha": "Google reCAPTCHA v2",
+        "turnstile": "Cloudflare Turnstile",
+        "hcaptcha": "hCaptcha",
+        "altcha": "ALTCHA (rulează pe acest server)"
+      },
+      "hints": {
+        "none": "Oricine poate încerca să se conecteze sau să se înregistreze fără verificare.",
+        "recaptcha": "Folosiți o cheie pentru caseta v2 „Nu sunt robot”. Google vede adresa și browserul tuturor celor care deschid formularul.",
+        "turnstile": "Cloudflare vede adresa și browserul tuturor celor care deschid formularul.",
+        "hcaptcha": "hCaptcha vede adresa și browserul tuturor celor care deschid formularul.",
+        "altcha": "Un calcul scurt în browser, verificat de acest server. Nu necesită chei și nu transmite nimic către terți."
+      },
+      "placement": "Solicitați la",
+      "placements": {
+        "login": "Conectare",
+        "registration": "Înregistrare",
+        "both": "Ambele"
+      },
+      "siteKey": "Cheia site-ului",
+      "secretKey": "Cheia secretă",
+      "secretKeyKept": "Există o cheie secretă salvată. Lăsați câmpul gol pentru a o păstra.",
+      "test": "Rezolvați captcha pentru a confirma că cheile funcționează"
+    },
+    "limits": {
+      "title": "Limite",
+      "range": "Introduceți un număr întreg între {min} și {max}.",
+      "trash_retention_days": {
+        "label": "Ștergeți notele din coșul de gunoi după (zile)",
+        "hint": "Se numără de la mutarea notei în coșul de gunoi. Cu 0, notele sunt păstrate până când coșul de gunoi este golit manual."
+      },
+      "max_image_mb": {
+        "label": "Dimensiunea maximă a imaginii (MB)",
+        "hint": "Imaginile sunt redimensionate pe dispozitiv înainte de încărcare; limita se aplică rezultatului."
+      },
+      "session_days": {
+        "label": "Deconectați utilizatorii după inactivitate (zile)",
+        "hint": "Cât timp rămân utilizatorii conectați fără să deschidă aplicația. Fiecare vizită resetează intervalul."
+      },
+      "shortenTitle": "Ștergeți notele mai vechi din coșul de gunoi?",
+      "shortenConfirm": "Salvați și ștergeți",
+      "shortenMessage": "Notele aflate în coșul de gunoi de mai mult de {days} zi vor fi șterse definitiv în decurs de o oră. | Notele aflate în coșul de gunoi de mai mult de {days} zile vor fi șterse definitiv în decurs de o oră. | Notele aflate în coșul de gunoi de mai mult de {days} de zile vor fi șterse definitiv în decurs de o oră."
+    },
+    "status": {
+      "title": "Instanță",
+      "version": "Versiune",
+      "users": "Conturi",
+      "oidc": "Autentificare unică",
+      "passwordLogin": "Conectare cu parolă",
+      "yes": "Activat",
+      "no": "Dezactivat"
+    },
+    "storage": {
+      "title": "Stocare",
+      "edit": "Limită de stocare…",
+      "for": "Limita de stocare pentru {name}",
+      "default": "Valoarea implicită a instanței",
+      "unlimited": "Nelimitat",
+      "custom": "Personalizat",
+      "mb": "Limită în MB",
+      "defaultLabel": "Limita implicită per utilizator (MB)",
+      "defaultHint": "Lăsați gol pentru stocare nelimitată. Administratorii nu sunt niciodată limitați."
+    }
+  },
+  "errors": {
+    "unknown": "A apărut o eroare. Încercați din nou.",
+    "network": "Serverul nu a putut fi contactat. Verificați conexiunea.",
+    "unauthorized": "Sesiunea a expirat. Conectați-vă din nou.",
+    "password_too_short": "Folosiți cel puțin 10 caractere.",
+    "invalid_email": "Introduceți o adresă de e-mail validă.",
+    "display_name_required": "Introduceți un nume afișat.",
+    "email_taken": "Există deja un cont cu această adresă de e-mail.",
+    "setup_done": "Această instanță este deja configurată.",
+    "registration_closed": "Înregistrarea este închisă. Cereți o invitație unui administrator.",
+    "invalid_link": "Acest link nu este valid, a expirat sau a fost deja folosit.",
+    "account_disabled": "Acest cont a fost dezactivat.",
+    "too_many_requests": "Prea multe încercări. Încercați din nou peste {seconds} s.",
+    "wrong_password": "Parola actuală nu este corectă.",
+    "wrong_email": "Adresa de e-mail nu corespunde acestui cont.",
+    "cross_origin": "Solicitarea a fost refuzată: aplicația este deschisă la o altă adresă decât cea pentru care este configurată. Deschideți-o la adresa configurată.",
+    "not_admin": "Doar administratorii pot face acest lucru.",
+    "self_change": "Nu puteți face acest lucru pentru propriul cont.",
+    "last_admin": "Instanța trebuie să aibă cel puțin un administrator activ.",
+    "login_expired": "Conectarea a durat prea mult. Începeți din nou.",
+    "invalid_code": "Codul nu este corect.",
+    "token_not_allowed": "Tokenurile API nu pot fi folosite pentru acest lucru.",
+    "password_login_disabled": "Conectați-vă prin autentificare unică.",
+    "oidc_failed": "Autentificarea unică nu a funcționat. Încercați din nou.",
+    "oidc_no_account": "Încă nu aveți un cont. Cereți unui administrator să vă creeze unul.",
+    "oidc_taken": "Acest cont de autentificare unică este deja asociat cu alt cont.",
+    "last_login_method": "Aceasta este singura modalitate prin care vă puteți conecta.",
+    "setup_required": "Configurați mai întâi instanța.",
+    "totp_enabled": "Verificarea în doi pași este deja activată.",
+    "no_password": "Conturile care folosesc autentificarea unică primesc verificarea în doi pași de la aceasta.",
+    "insufficient_scope": "Acest token permite doar citirea.",
+    "storage_full": "Spațiul de stocare este plin. Ștergeți note sau imagini pentru a face loc.",
+    "captcha_failed": "Completați verificarea captcha.",
+    "captcha_unavailable": "Serviciul captcha nu a putut fi contactat. Încercați din nou.",
+    "captcha_secret_invalid": "Furnizorul captcha nu acceptă această cheie secretă.",
+    "captcha_site_key_required": "Introduceți cheia site-ului.",
+    "captcha_secret_key_required": "Introduceți cheia secretă."
+  },
+  "sync": {
+    "idle": "Se pornește",
+    "syncing": "Se sincronizează",
+    "synced": "Sincronizat",
+    "offline": "Offline",
+    "error": "Eroare de sincronizare",
+    "unauthorized": "Deconectat",
+    "unsent": "{count} modificare netrimisă | {count} modificări netrimise | {count} de modificări netrimise",
+    "signInAgain": "Sesiunea a expirat. Notele rămân pe acest dispozitiv; conectați-vă din nou pentru a le sincroniza.",
+    "rejected": "Serverul a refuzat {count} modificare. | Serverul a refuzat {count} modificări. | Serverul a refuzat {count} de modificări.",
+    "unsentLabel": "Modificări netrimise",
+    "rejectedLabel": "Refuzate de server",
+    "lastSynced": "Ultima sincronizare",
+    "never": "Niciodată",
+    "now": "Sincronizați acum",
+    "pullFailed": {
+      "offline": "Sunteți offline. Notele se vor sincroniza când veți fi din nou online.",
+      "error": "Sincronizarea a eșuat. Se va reîncerca automat.",
+      "unauthorized": "Sesiunea a expirat. Conectați-vă din nou pentru a sincroniza notele."
+    },
+    "about": {
+      "idle": "Se conectează la server.",
+      "syncing": "Se trimit și se primesc modificări.",
+      "synced": "Tot ce se află pe acest dispozitiv este și pe server.",
+      "offline": "Modificările sunt salvate pe acest dispozitiv și se vor sincroniza când veți fi din nou online.",
+      "error": "Ultima sincronizare a eșuat. Se va reîncerca automat.",
+      "unauthorized": "Notele rămân pe acest dispozitiv. Conectați-vă din nou pentru a le sincroniza."
+    }
+  },
+  "session": {
+    "unsentTitle": "Renunțați la modificările netrimise?",
+    "unsentMessage": "Acest dispozitiv are {count} modificare care nu a ajuns pe server. Se va pierde. | Acest dispozitiv are {count} modificări care nu au ajuns pe server. Se vor pierde. | Acest dispozitiv are {count} de modificări care nu au ajuns pe server. Se vor pierde.",
+    "discard": "Renunțați și continuați"
+  },
+  "note": {
+    "title": "Titlu",
+    "body": "Creați o notă…",
+    "untitled": "Notă fără titlu",
+    "emptyCard": "Notă goală",
+    "editor": "Editați nota",
+    "color": "Culoare de fundal",
+    "pin": "Fixați nota",
+    "unpin": "Anulați fixarea notei",
+    "archive": "Arhivați",
+    "unarchive": "Dezarhivați",
+    "more": "Mai multe",
+    "delete": "Ștergeți nota",
+    "copy": "Faceți o copie",
+    "restore": "Restabiliți",
+    "deleteForever": "Ștergeți definitiv",
+    "deleteForeverTitle": "Ștergeți definitiv această notă?",
+    "deleteForeverMessage": "Va fi eliminată de pe toate dispozitivele. Acțiunea nu poate fi anulată.",
+    "archived": "Nota a fost arhivată",
+    "unarchived": "Nota a fost dezarhivată",
+    "trashed": "Nota a fost mutată în coșul de gunoi",
+    "discarded": "Nota goală a fost eliminată",
+    "restored": "Nota a fost restabilită",
+    "copied": "Copia a fost creată",
+    "edited": "Editată: {time}",
+    "conflictCopy": "Copie în conflict",
+    "openOriginal": "Deschideți originalul",
+    "dismissConflict": "Ignorați",
+    "showCheckboxes": "Afișați casetele de selectare",
+    "hideCheckboxes": "Ascundeți casetele de selectare"
+  },
+  "checklist": {
+    "item": "Element din listă",
+    "add": "Element din listă",
+    "remove": "Eliminați elementul",
+    "checked": "{count} element bifat | {count} elemente bifate | {count} de elemente bifate"
+  },
+  "colors": {
+    "default": "Implicit",
+    "coral": "Coral",
+    "peach": "Piersică",
+    "sand": "Nisip",
+    "mint": "Mentă",
+    "sage": "Salvie",
+    "fog": "Ceață",
+    "storm": "Furtună",
+    "dusk": "Amurg",
+    "blossom": "Floare",
+    "clay": "Lut",
+    "chalk": "Cretă"
+  },
+  "format": {
+    "title": "Formatare",
+    "h1": "Titlu 1",
+    "h2": "Titlu 2",
+    "normal": "Text normal",
+    "bold": "Aldin",
+    "italic": "Cursiv",
+    "underline": "Subliniat",
+    "clear": "Eliminați formatarea"
+  },
+  "composer": {
+    "placeholder": "Creați o notă…",
+    "new": "Notă nouă",
+    "newList": "Listă nouă"
+  },
+  "notes": {
+    "pinned": "Fixate",
+    "others": "Altele",
+    "active": "Note",
+    "archived": "Arhivă"
+  },
+  "empty": {
+    "notes": "Notele pe care le adăugați apar aici",
+    "archive": "Notele arhivate apar aici",
+    "trash": "Nicio notă în coșul de gunoi",
+    "label": "Încă nu există note cu această etichetă",
+    "search": "Nicio notă găsită",
+    "searchPrompt": "Căutați în note"
+  },
+  "trash": {
+    "notice": "Notele din coșul de gunoi sunt șterse după {days} zi. | Notele din coșul de gunoi sunt șterse după {days} zile. | Notele din coșul de gunoi sunt șterse după {days} de zile.",
+    "empty": "Goliți coșul de gunoi",
+    "emptyTitle": "Goliți coșul de gunoi?",
+    "emptyMessage": "Toate notele din coșul de gunoi vor fi șterse definitiv, de pe toate dispozitivele."
+  },
+  "nav": {
+    "label": "Navigare principală",
+    "notes": "Note",
+    "archive": "Arhivă",
+    "trash": "Coș de gunoi"
+  },
+  "topbar": {
+    "menu": "Meniu principal",
+    "settings": "Opțiuni de afișare",
+    "gridView": "Vizualizare grilă",
+    "listView": "Vizualizare listă"
+  },
+  "labels": {
+    "edit": "Editați etichetele",
+    "new": "Creați o etichetă nouă",
+    "add": "Adăugați o etichetă",
+    "pickerTitle": "Etichetați nota",
+    "filter": "Introduceți numele etichetei",
+    "create": "Creați „{name}”",
+    "exists": "Există deja o etichetă cu acest nume.",
+    "deleted": "Eticheta a fost ștearsă",
+    "delete": "Ștergeți eticheta {name}",
+    "rename": "Redenumiți eticheta {name}",
+    "remove": "Eliminați eticheta {name}",
+    "removed": "Eticheta a fost eliminată de pe notă"
+  },
+  "pwa": {
+    "updateReady": "Actualizare disponibilă",
+    "reload": "Reîncărcați",
+    "installHint": "Adăugați această aplicație pe ecranul principal: deschideți meniul Partajează din Safari (pe iPhone-urile mai noi se află sub ⋯), apoi alegeți „Adaugă pe ecranul principal” (sub „Afișează mai multe”, dacă nu apare). Altfel, Safari poate elimina notele de pe acest dispozitiv după o săptămână de neutilizare.",
+    "installFirst": "Adăugați mai întâi aplicația pe ecranul principal, ca să vă conectați o singură dată: deschideți meniul Partajează din Safari (pe iPhone-urile mai noi se află sub ⋯), apoi alegeți „Adaugă pe ecranul principal” (sub „Afișează mai multe”, dacă nu apare).",
+    "dismiss": "Am înțeles"
+  },
+  "selection": {
+    "select": "Selectați nota",
+    "count": "Selectate: {count}",
+    "clear": "Anulați selecția",
+    "labels": "Modificați etichetele",
+    "archived": "{count} notă arhivată | {count} note arhivate | {count} de note arhivate",
+    "unarchived": "{count} notă dezarhivată | {count} note dezarhivate | {count} de note dezarhivate",
+    "trashed": "{count} notă mutată în coșul de gunoi | {count} note mutate în coșul de gunoi | {count} de note mutate în coșul de gunoi",
+    "restored": "{count} notă restabilită | {count} note restabilite | {count} de note restabilite",
+    "deleteForeverTitle": "Ștergeți definitiv această notă? | Ștergeți definitiv {count} note? | Ștergeți definitiv {count} de note?"
+  },
+  "settings": {
+    "downloadOnDemand": "Descărcați imaginile la cerere",
+    "title": "Setări",
+    "profile": {
+      "title": "Profil",
+      "language": "Limbă",
+      "languageSystem": "La fel ca dispozitivul",
+      "view": "Aspectul notelor",
+      "grid": "Grilă",
+      "list": "Listă",
+      "timeFormat": "Formatul orei",
+      "hours24": "24 de ore",
+      "hours12": "12 ore"
+    },
+    "storage": {
+      "title": "Stocare",
+      "intro": "Textul notelor și imaginile, inclusiv notele din coșul de gunoi."
+    },
+    "device": {
+      "title": "Acest dispozitiv",
+      "intro": "Aceste setări se aplică doar acestui dispozitiv.",
+      "textSize": "Dimensiunea textului",
+      "textSizeHint": "Pe iPhone sau iPad, textul urmează și dimensiunea textului setată în sistem.",
+      "onDemandHint": "Imaginile rămân pe server până când le atingeți. Economisește date și spațiu pe dispozitiv.",
+      "usage": "{size} pe acest dispozitiv: aplicația propriu-zisă și notele și imaginile descărcate pe el",
+      "textSizes": {
+        "s": "Mică",
+        "m": "Implicită",
+        "l": "Mare",
+        "xl": "Foarte mare"
+      }
+    },
+    "password": {
+      "title": "Parolă",
+      "current": "Parola actuală",
+      "new": "Parola nouă",
+      "submit": "Schimbați parola",
+      "changed": "Parola a fost schimbată. Celelalte sesiuni au fost deconectate."
+    },
+    "totp": {
+      "title": "Verificare în doi pași",
+      "intro": "După parolă, solicită un cod dintr-o aplicație de autentificare.",
+      "setUp": "Configurați",
+      "scan": "Scanați acest cod cu aplicația de autentificare.",
+      "qr": "Cod QR pentru aplicația de autentificare",
+      "manual": "Sau introduceți manual această cheie:",
+      "enterCode": "Introduceți codul de 6 cifre afișat de aplicație",
+      "confirm": "Activați",
+      "saveCodes": "Salvați aceste coduri de recuperare într-un loc sigur. Dacă pierdeți telefonul, vă puteți conecta o dată cu fiecare dintre ele. Sunt afișate doar acum.",
+      "on": "Activată",
+      "codesLeft": "A rămas {count} cod de recuperare | Au rămas {count} coduri de recuperare | Au rămas {count} de coduri de recuperare",
+      "codeOrRecovery": "Cod din aplicație sau cod de recuperare",
+      "renew": "Coduri de recuperare noi",
+      "turnOff": "Dezactivați"
+    },
+    "sso": {
+      "title": "Autentificare unică ({provider})",
+      "isLinked": "Contul dvs. este asociat cu {provider}. Vă puteți conecta prin acesta.",
+      "notLinked": "Asociați contul {provider} pentru a vă conecta prin acesta.",
+      "unlink": "Anulați asocierea",
+      "onlyWay": "Aceasta este singura modalitate prin care vă puteți conecta, deci asocierea nu poate fi anulată.",
+      "linked": "Contul a fost asociat. Acum vă puteți conecta prin autentificare unică."
+    },
+    "deleteAccount": {
+      "title": "Ștergeți contul",
+      "intro": "Vă șterge contul cu toate notele, etichetele și imaginile, de pe server și de pe acest dispozitiv. Acțiunea nu poate fi anulată.",
+      "email": "Adresa dvs. de e-mail",
+      "submit": "Ștergeți contul",
+      "confirmTitle": "Vă ștergeți contul?",
+      "confirmMessage": "Toate notele, etichetele și imaginile vor fi șterse definitiv.",
+      "lastAdmin": "Sunteți singurul administrator. Mai întâi faceți pe altcineva administrator."
+    },
+    "sessions": {
+      "title": "Sesiuni",
+      "current": "Acest dispozitiv",
+      "lastUsed": "Ultima utilizare: {time}",
+      "signOut": "Deconectați",
+      "signOutOthers": "Deconectați-vă de pe celelalte dispozitive",
+      "unknown": "Dispozitiv necunoscut"
+    },
+    "tokens": {
+      "title": "Tokenuri API",
+      "intro": "Tokenurile permit scripturilor să citească sau să modifice notele prin API-ul REST. Nu au acces la cont, la setările de securitate sau la administrare.",
+      "docs": "Citiți documentația API.",
+      "name": "Nume",
+      "scope": "Acces",
+      "read": "Citire",
+      "write": "Citire și scriere",
+      "expiry": "Expiră",
+      "days": "Peste {count} zi | Peste {count} zile | Peste {count} de zile",
+      "never": "Niciodată",
+      "create": "Creați un token",
+      "once": "Copiați tokenul acum. Nu va mai fi afișat.",
+      "expires": "expiră pe {date}",
+      "noExpiry": "nu expiră",
+      "used": "folosit pe {date}",
+      "unused": "nefolosit niciodată",
+      "revoke": "Revocați",
+      "revokeTitle": "Revocați „{name}”?",
+      "revokeMessage": "Scripturile care folosesc acest token vor înceta imediat să funcționeze."
+    },
+    "security": {
+      "title": "Securitate"
+    }
+  },
+  "images": {
+    "add": "Adăugați o imagine",
+    "newNote": "Notă nouă cu imagine",
+    "remove": "Eliminați imaginea",
+    "download": "Descărcați imaginea",
+    "viewer": "Imagine",
+    "previous": "Imaginea anterioară",
+    "next": "Imaginea următoare",
+    "unsupported": "Se pot adăuga doar imagini JPEG, PNG, WebP și GIF.",
+    "unreadable": "Imaginea nu a putut fi citită.",
+    "too_large": "Imaginile pot avea cel mult {mb} MB."
+  },
+  "search": {
+    "placeholder": "Căutați",
+    "close": "Închideți căutarea"
+  },
+  "oidc": {
+    "signIn": "Conectați-vă cu {provider}",
+    "link": "Asociați {provider}"
+  },
+  "storage": {
+    "title": "Stocare",
+    "used": "Folosit: {used} din {limit}",
+    "usedUnlimited": "Folosit: {used}",
+    "full": "Spațiul de stocare este plin. Ștergeți note sau imagini pentru a face loc.",
+    "fullNotice": "Spațiul de stocare este plin: puteți edita și șterge note, dar nu puteți crea note noi sau adăuga imagini până când nu eliberați spațiu.",
+    "details": "Detalii"
+  },
+  "captcha": {
+    "title": "Captcha",
+    "failed": "Captcha nu a putut fi încărcat.",
+    "retry": "Încercați din nou"
+  }
+}
