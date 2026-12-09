@@ -39,7 +39,12 @@ def first_run(db: Session, user: User) -> None:
                 "position": key_between(first, None),
             },
         ),
-        ("dataset", dataset, {"done_property_id": done, "due_property_id": due}),
+        # The due date shows on each row, as the client's template shows it.
+        (
+            "dataset",
+            dataset,
+            {"done_property_id": done, "due_property_id": due, "props": [{"id": due, "width": None}]},
+        ),
         ("page", page, {"name": t(locale, "seed.overview"), "position": first}),
         ("row", row, {"page_id": page, "position": first}),
         ("column", column, {"row_id": row, "width": 12, "position": first}),
@@ -52,6 +57,7 @@ def first_run(db: Session, user: User) -> None:
                 "position": first,
                 "kind": "dataset",
                 "dataset_id": dataset,
+                "props": [{"id": due, "width": None}],
             },
         ),
     ]

@@ -38,6 +38,7 @@ def test_setup_seeds_my_tasks_on_the_overview_home_page_in_the_device_language(c
     [column] = device.live("columns").values()
     [row] = device.live("rows").values()
     assert (block["kind"], block["dataset_id"], block["layout"]) == ("dataset", dataset["id"], "list")
+    assert block["props"] == dataset["props"] == [{"id": dataset["due_property_id"], "width": None}]
     assert (block["column_id"], column["row_id"], row["page_id"], column["width"]) == (
         column["id"],
         row["id"],
