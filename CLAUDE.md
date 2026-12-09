@@ -99,6 +99,7 @@ just check            # everything CI runs: lint, types, unit tests for both sid
 just fmt              # format and autofix both sides
 just test-e2e         # build the image and run Playwright against it
 just e2e              # Playwright against an already built image (used by CI)
+just test-sync        # two sync engines with their own local databases against a fresh server
 just api-types        # regenerate frontend/src/api/schema.d.ts from the OpenAPI schema
 just api-types-check  # fail if the generated API types are out of date (runs in CI)
 just docker           # build the production image locally

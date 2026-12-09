@@ -59,6 +59,22 @@ screenshots:
     done
     cd frontend && node scripts/screenshots.ts "http://127.0.0.1:$port"
 
+# Two sync engines with their own local databases against a fresh server (SPEC 5)
+test-sync:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    data="$(mktemp -d)"
+    port=18322
+    (cd backend && APP_BASE_URL="http://127.0.0.1:$port" APP_DATA_DIR="$data" \
+        uv run python -m uvicorn app.main:create_app --factory --port "$port" > "$data/server.log" 2>&1) &
+    server=$!
+    trap 'kill $server 2> /dev/null; rm -rf "$data"' EXIT
+    for _ in $(seq 1 60); do
+        curl -fs "http://127.0.0.1:$port/api/v1/health" > /dev/null && break
+        sleep 0.5
+    done
+    cd frontend && SYNC_SERVER="http://127.0.0.1:$port" pnpm exec vitest run src/sync/twoDevices.test.ts
+
 # Regenerate frontend/src/api/schema.d.ts from the OpenAPI schema
 api-types:
     #!/usr/bin/env bash

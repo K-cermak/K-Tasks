@@ -31,6 +31,7 @@ jobs:
           cache-dependency-path: frontend/pnpm-lock.yaml
       - run: just setup
       - run: just check
+      - run: just test-sync
       - run: just api-types-check
 
   image:
