@@ -181,8 +181,8 @@ describe('repositories', () => {
           ]),
         )
       }
-      const [op] = await db.outbox.filter((o) => o.entityId === book).toArray()
-      expect(op!.derived).toBe(1)
+      const op = (await db.outbox.filter((o) => o.entityId === book).toArray()).at(-1)
+      expect(op).toMatchObject({ fields: { dataset_id: target }, derived: 1 })
     }
   })
 

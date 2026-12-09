@@ -35,6 +35,18 @@ describe('outbox coalescing', () => {
     ])
   })
 
+  it('keeps a move apart from values written before it, but merges values written after it', async () => {
+    const db = testDatabase()
+    await upsert(db, { 'value:a': 'old dataset' }, 3)
+    await upsert(db, { dataset_id: 'other' }, 3)
+    await upsert(db, { 'value:b': 'new dataset' }, 3)
+    const entries = await db.outbox.orderBy('seq').toArray()
+    expect(entries.map((e) => e.fields)).toEqual([
+      { 'value:a': 'old dataset' },
+      { dataset_id: 'other', 'value:b': 'new dataset' },
+    ])
+  })
+
   it('forgets a row that never reached the server', async () => {
     const db = testDatabase()
     await upsert(db, { title: 'Oops' })

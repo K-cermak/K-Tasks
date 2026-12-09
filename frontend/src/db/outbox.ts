@@ -60,7 +60,11 @@ export async function enqueueUpsert(
   const now = Date.now()
   const unsent = (await entriesFor(db, entity, entityId).toArray()).filter((e) => !e.inFlight)
   const last = unsent.at(-1)
-  if (last?.kind === 'upsert') {
+  // The server moves an item before it writes the values of the same op, so values written for
+  // the old dataset must reach it in an op of their own, ahead of the move.
+  const moveAfterValues =
+    'dataset_id' in fields && Object.keys(last?.fields ?? {}).some((k) => k.startsWith('value:'))
+  if (last?.kind === 'upsert' && !moveAfterValues) {
     // A new op_id: the old one may already have been applied, and a replay of it would be answered
     // from the server's record of that op without applying the fields merged in since.
     const merged = { ...last.fields }
