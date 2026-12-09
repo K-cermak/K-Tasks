@@ -138,7 +138,7 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | Field | Type | Notes |
 | --- | --- | --- |
 | `id` | uuid | |
-| `kind` | `dataset` or `template` | Immutable. A template is a user's saved template (section 8.2): properties, options, roles and view, never items, never shown in the library |
+| `kind` | `dataset` or `template` | Immutable. A template is a user's saved template (section 8.2): properties, options, roles and view, never items (an item for one is `rejected` with `invalid_parent`), never shown in the library |
 | `name` | string | At most 200 characters |
 | `icon` | string | Key of an icon from the curated Lucide set in `frontend/src/icons.ts` |
 | `color` | string | Palette key (section 12) |
@@ -162,7 +162,7 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | --- | --- | --- |
 | `id` | uuid | |
 | `dataset_id` | uuid | Mutable: moving an item to another dataset (section 5.5) |
-| `parent_id` | uuid or null | Set on subtasks: the parent is a top-level item of the same dataset. One level only |
+| `parent_id` | uuid or null | Set on subtasks: the parent is a live top-level item of the same dataset. One level only: an item with subtasks cannot get a parent. Otherwise `rejected` with `invalid_parent` |
 | `title` | string | Plain text, at most 1000 characters |
 | `body` | JSON | Rich text, section 4.5. At most 100 000 characters serialised |
 | `starred` | bool | |
@@ -205,6 +205,8 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 
 As in K-Notes: `users`, `sessions`, `api_tokens`, `invites` (with `purpose`), `recovery_codes`, `blobs` (now with `kind`), `applied_ops`, `settings`. Users gain the profile fields of K-Calendar that K-Tasks needs: `timezone` (IANA name), `week_start` (monday or sunday), `device_locale`, `email_reminders_enabled`, plus `home_page_id`; `default_view` of K-Notes goes. From K-Calendar: `push_subscriptions`, `notification_log`, and a reminder schedule table (section 10).
 
+As in K-Calendar, first-run setup, registration and accepting an invite send the device's time zone and interface language, which become `timezone` (UTC when missing or unknown) and `device_locale`; a profile update may send `device_locale` again. An account made by OIDC auto-provisioning starts with UTC and no `device_locale`. `home_page_id` is null or a live page of the user; purging that page clears it.
+
 ### 4.3 Property types and values
 
 | Type | Value | `config` | Notes |
@@ -224,12 +226,21 @@ As in K-Notes: `users`, `sessions`, `api_tokens`, `invites` (with `purpose`), `r
 
 A new status property gets the options "Not started", "In progress" and "Done", one in each group. A status property may have several options in a group.
 
+A valid value also meets these rules; anything else is not a value of the type (coercion, section 5.2):
+
+- `date`: `end` only when the property's `range` is on, in the same form as `start` (both dates or both date-times) and not before it.
+- `url`: `http://` or `https://` followed by a host.
+- `email`: one `@` with text on both sides and no spaces.
+- `phone`: at least one digit, and only digits, spaces and `+ - ( ) . /`.
+- `number`: integers are stored without a fraction (`5`, not `5.0`).
+- A property's `config` holds only the keys of its type; a type change resets it to the defaults of the new type unless the same op sets it.
+
 ### 4.4 Roles
 
 - **Done.** At most one property per dataset, a checkbox or a status. An item is done when its checkbox is checked, or when its status option is in the `done` group. Datasets without a done property have no checkbox in front of items and no Done section. Checking an item with a status sets the first option of the `done` group; unchecking sets the first of the `todo` group.
 - **Due.** At most one date property per dataset. Today, Upcoming and reminders use it; datasets without it do not appear there.
 
-A role pointing at a deleted property is treated as unset and cleared (section 5.5).
+A role pointing at a deleted property is treated as unset and cleared (section 5.5). A role set to a property of another dataset or of a type that cannot hold it is `rejected` with `invalid_role`; a type change that makes the property unable to hold its role clears the role.
 
 ### 4.5 Rich text
 
@@ -254,6 +265,24 @@ Datasets, pages, properties, options, top-level items, subtasks, attachments, ro
 
 Exceeding a limit in a push is `rejected` with `too_large`; the interface disables the action before that.
 
+### 4.8 JSON fields
+
+The server checks the shape and the size of these fields and rejects anything else with `invalid_field`; it does not check that the IDs in them exist (a view naming a deleted property ignores it, section 5.5).
+
+- **View fields** (datasets and dataset blocks; each is its own field for merging):
+  - `layout`: `list`, `table`, `board` or `gallery`.
+  - `filter`: `{"op": "and" | "or", "items": [...]}`, each item a condition or a group `{"op": ..., "items": [conditions]}`; at most 50 conditions. A condition is `{"prop": p, "cond": c, "value": v}`, where `p` is a property ID or `title`, `star` or `done`, `c` an operator of section 6.1 (`contains`, `not_contains`, `is`, `is_not`, `starts_with`, `ends_with`, `empty`, `not_empty`, `eq`, `ne`, `lt`, `le`, `gt`, `ge`, `checked`, `unchecked`, `before`, `after`, `on_or_before`, `on_or_after`, `within`, `any_of`, `none_of`, `all_of`, `group_any_of`), and `v` a string, number, list of option IDs or status groups, or a date: `{"date": "YYYY-MM-DD"}` or `{"rel": r, "n": N}` with `r` one of `today`, `tomorrow`, `yesterday`, `this_week`, `last_week`, `next_week`, `this_month`, `last_month`, `next_month`, `this_year`, `last_year`, `next_year`, `past_days`, `next_days` (`n` only for the last two).
+  - `sorts`: at most 10 of `{"prop": p, "dir": "asc" | "desc"}`, `p` a property ID, `title` or `star`.
+  - `group`: null or `{"prop": id, "by": b, "hide_empty": bool, "hidden": [keys]}`; `by` is `option`, `status_group`, `day`, `week`, `month`, `year` or `due` (Overdue, Today, Tomorrow, This week, Later, No date); `hidden` lists the groups (option IDs, `none`, …) left out, which the board uses for hidden columns. The board's columns are its grouping.
+  - `props`: the visible properties in order, `[{"id": id, "width": px | null}]`; `id` may be `title` to keep the width of the title column.
+  - `calcs`: `{id: calc}` for property IDs and `title`, `calc` one of `count_all`, `count_values`, `count_empty`, `count_unique`, `percent_empty`, `percent_not_empty`, `sum`, `average`, `median`, `min`, `max`, `range`, `earliest`, `latest`, `date_range`, `checked`, `unchecked`, `percent_checked`, `percent_done`.
+  - `show_done`, `done_last`: bool. `card`: `{"size": "small" | "medium" | "large", "cover": bool}`.
+- **`reminders`** (items) and **`default_reminders`** (datasets): at most 10 entries. `{"before": minutes}` (0 to 40 320) applies to a due value with a time; `{"days": n, "at": "HH:MM"}` (0 to 28 days before) to a date-only one. Entries of the other kind stay stored but do not fire, so switching a due value between the two forms and back keeps them.
+
+### 4.9 Comparing names
+
+Names are compared, and deterministic IDs and colours are derived (section 5.5), on the folded name: the trimmed name in Unicode NFC, lowercased with the default Unicode mapping (Python `str.lower()`, JavaScript `toLowerCase()`). Not full case folding, which JavaScript does not have, so both sides fold identically.
+
 ## 5. Sync protocol
 
 The protocol of K-Notes (its SPEC section 5) applies unchanged except where this section says otherwise: the per-user change counter, ops with `upsert` and `purge`, `base_seq` and `edited_at`, push in batches of at most 200 ops and about 1 MB, `applied` / `gone` / `rejected` results, idempotent replays through `applied_ops`, the pull window of 1000 changes, SSE `change` events with a 25-second heartbeat, and the client's outbox, coalescing, apply rules, triggers, status display and auth edge cases.
@@ -266,6 +295,8 @@ Op entities: `dataset`, `property`, `option`, `item`, `attachment`, `page`, `row
 
 - An op sets one property value with the field `value:<property id>`. The server keeps field metadata per value under the same name, so edits of different properties of one item merge without conflict. `null` clears a value.
 - A multi-select value is sent as a change, `{"add": [ids], "remove": [ids]}`, which the server applies to the stored set. Two devices adding different tags offline both keep their tag. When the outbox merges an unsent op for the same value, the changes combine: `add = new.add ∪ (old.add − new.remove)`, `remove = new.remove ∪ (old.remove − new.add)`.
+- A multi-select value may also be sent as a plain list, which replaces the set (a new item, a duplicate). A change sent for a property that is not a multi-select is read as the list in `add`, then coerced.
+- A value for a `created`, `edited` or `completed` property is dropped.
 - **Coercion on write.** A value whose shape does not fit the property's current type (written offline before a type change, for example) is converted as if it came from the type its shape suggests (a string from text, a number from number, a boolean from checkbox, an object with `start` from date, a list from multi-select), using the conversion rules of 5.5. If that fails, the value is dropped and the op is still `applied`.
 - A value for a property that does not belong to the item's dataset (any more) is dropped silently.
 - An option id that does not exist (any more) is dropped from the value.
@@ -283,12 +314,13 @@ As in K-Notes 5.5, per item: the copy starts from the item as it was before the 
 These ops change other rows as well. The server applies the consequences in the same transaction, stamped with the op's device and time. The client applies the same rules locally without recording extra outbox entries, so the interface is right offline; the next pull brings the server's identical result. When such an op is answered `gone` or `rejected`, the client throws its local copy away and pulls everything again (as after a restore in K-Notes). Both implementations are tested against the vectors in `shared/fixtures/`.
 
 - **A property's type changes.** Every item's value is converted by the table below. Converting into select, multi-select or status creates the missing options with deterministic IDs (UUIDv5 with the property id as namespace and the case-folded name as name) and colours (the palette entry at FNV-1a 32-bit of the case-folded name modulo the palette size), so the client and the server create the same rows. Converting away from those types tombstones the options. Changing to or from `created`, `edited` and `completed` is not offered.
+  - The new options are ordered by folded name (section 4.9) and placed after the property's last option. The deterministic ID is UUIDv5 of the UTF-8 folded name; the colour is the palette of section 12 in its listed order, indexed by FNV-1a 32-bit of those bytes. The name is the trimmed spelling found first when the items are taken in order of `id`. A client converting offline may lack items the server has, so the server's rows win on the next pull; the IDs are what must agree.
 - **A property is purged.** Its values are removed from the items and a role pointing at it is cleared. View settings that mention it ignore it from then on.
 - **An option is purged.** It is removed from every value that holds it.
-- **An item moves to another dataset** (`dataset_id` changes). Each value is kept when the target has a property with the same name (compared case-insensitively) and the same type, and dropped otherwise; select, multi-select and status values map to the target's options by name, creating missing options as in a type conversion. Its subtasks move with it. The client asks for confirmation when values would be dropped, naming them.
+- **An item moves to another dataset** (`dataset_id` changes). Each value is kept when the target has a property with the same name (compared case-insensitively) and the same type, and dropped otherwise; select, multi-select and status values map to the target's options by name, creating missing options as in a type conversion, except that a created status option keeps the group and colour of the source option, so a done item stays done. Its subtasks move with it; a subtask moved on its own becomes a top-level item. `completed_at` is kept when the item is done in the target dataset and cleared otherwise. The client asks for confirmation when values would be dropped, naming them.
 - **An item is purged.** Its subtasks and attachments are tombstoned.
-- **A dataset is purged.** Its properties, options, items and attachments are tombstoned, and so are the blocks that show it; columns and rows left empty by that are tombstoned too.
-- **A page is purged.** Its rows, columns and blocks are tombstoned.
+- **A dataset is purged.** Its properties, options, items and attachments are tombstoned, and so are the blocks that show it and the link blocks that point at it; columns and rows left empty by that are tombstoned too.
+- **A page is purged.** Its rows, columns and blocks are tombstoned, link blocks on other pages that point at it too (with the columns and rows that leaves empty), and the profile's `home_page_id` is cleared if it named the page.
 
 Conversion table (anything not listed drops the value, after the confirmation dialog has said how many values that is):
 
@@ -305,7 +337,14 @@ Conversion table (anything not listed drops the value, after the confirmation di
 | select, status → multi | A one-element list |
 | multi → select, status | The first option by position |
 | number ↔ rating | Rounded and clamped to 1–5; 0 or less is dropped |
-| checkbox → select, status, multi | Checked becomes an option named "Yes" |
+| checkbox → select, status, multi | Checked becomes an option named "Yes" in the account's language (`locale`, else `device_locale`, else English), which both sides know from the profile; the word comes from `backend/app/locales` and the same text in the client's locale files |
+
+Exact forms, so both sides produce the same text and numbers:
+
+- A number as text: plain decimal notation, never an exponent, with the shortest digits that read back as the same number (`5`, `0.1`, `10000000000000000`).
+- A date range as text: `start/end`, as in ISO 8601.
+- Text to number: after removing spaces, it must match an optional sign, digits, and optionally one `.` or `,` followed by digits.
+- Number to rating: rounded half up (`2.5` becomes 3), then clamped to 5; a result of 0 or less is dropped.
 
 ### 5.6 Layout rules
 
@@ -412,7 +451,7 @@ Limits accepted by the owner, and said in the dialog that adds the block: many s
 
 ### 7.8 First run
 
-A new account gets, from the server and in the language of its `device_locale`: a dataset "My tasks" made from the Tasks template, and a page "Overview", set as the home page, with that dataset in a list block. The app opens the place last opened on the device; the first time, the home page.
+A new account gets, from the server and in the language of its `device_locale` (English without one): a dataset "My tasks" made from the Tasks template, and a page "Overview", set as the home page, with that dataset in a list block. This happens for every way an account is made (setup, registration, invite, OIDC auto-provisioning), through the merge service as the device `server`. The server keeps its own copy of the Tasks template for this; the names come from `backend/app/locales`. The app opens the place last opened on the device; the first time, the home page.
 
 ## 8. Datasets
 
