@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "내 할 일",
+    "overview": "개요",
+    "done": "완료",
+    "due": "마감일"
+  },
+  "conversion": {
+    "yes": "예"
+  }
+}

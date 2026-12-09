@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Mani uzdevumi",
+    "overview": "Pārskats",
+    "done": "Izpildīts",
+    "due": "Termiņš"
+  },
+  "conversion": {
+    "yes": "Jā"
+  }
+}

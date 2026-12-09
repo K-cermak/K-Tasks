@@ -1,0 +1,185 @@
+{
+  "about": "Moving an item with a subtask to another dataset (SPEC 5.5). Properties and options are named by key; '@Name' is the ID of the option of that name in the target property, created if missing.",
+  "moves": [
+    {
+      "name": "values keep by name and type, options map by name",
+      "source": [
+        {
+          "key": "author",
+          "name": "Author",
+          "type": "text"
+        },
+        {
+          "key": "pages",
+          "name": "Pages",
+          "type": "number"
+        },
+        {
+          "key": "rating",
+          "name": "Rating",
+          "type": "rating"
+        },
+        {
+          "key": "finished",
+          "name": "Finished",
+          "type": "date"
+        },
+        {
+          "key": "genre",
+          "name": "Genre",
+          "type": "multi",
+          "options": [
+            {
+              "name": "Fantasy",
+              "color": "violet"
+            },
+            {
+              "name": "Classic",
+              "color": "brown"
+            }
+          ]
+        },
+        {
+          "key": "shelf",
+          "name": "Shelf",
+          "type": "select",
+          "options": [
+            {
+              "name": "Attic",
+              "color": "amber"
+            }
+          ]
+        },
+        {
+          "key": "status",
+          "name": "Status",
+          "type": "status",
+          "options": [
+            {
+              "name": "Want to read",
+              "group": "todo",
+              "color": "graphite"
+            },
+            {
+              "name": "Read",
+              "group": "done",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "key": "note",
+          "name": "Note",
+          "type": "text"
+        }
+      ],
+      "target": [
+        {
+          "key": "author",
+          "name": "author",
+          "type": "text"
+        },
+        {
+          "key": "pages",
+          "name": "Pages",
+          "type": "text"
+        },
+        {
+          "key": "rating",
+          "name": "Rating",
+          "type": "rating"
+        },
+        {
+          "key": "genre",
+          "name": "Genre",
+          "type": "multi",
+          "options": [
+            {
+              "name": "fantasy",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "key": "shelf",
+          "name": "Shelf",
+          "type": "select",
+          "options": []
+        },
+        {
+          "key": "status",
+          "name": "Status",
+          "type": "status",
+          "options": [
+            {
+              "name": "Want to read",
+              "group": "todo",
+              "color": "blue"
+            }
+          ]
+        }
+      ],
+      "done": {
+        "source": "status",
+        "target": "status"
+      },
+      "item": {
+        "author": "Tolkien",
+        "pages": 310,
+        "rating": 5,
+        "finished": {
+          "start": "2026-11-30"
+        },
+        "genre": [
+          "@Fantasy",
+          "@Classic"
+        ],
+        "shelf": "@Attic",
+        "status": "@Read",
+        "note": "Gift"
+      },
+      "subtask": {
+        "author": "Christopher",
+        "status": "@Want to read"
+      },
+      "expect_item": {
+        "author": "Tolkien",
+        "rating": 5,
+        "genre": [
+          "@fantasy",
+          "@Classic"
+        ],
+        "shelf": "@Attic",
+        "status": "@Read"
+      },
+      "expect_subtask": {
+        "author": "Christopher",
+        "status": "@Want to read"
+      },
+      "expect_created": {
+        "genre": [
+          {
+            "name": "Classic",
+            "group": null,
+            "color": "fnv"
+          }
+        ],
+        "shelf": [
+          {
+            "name": "Attic",
+            "group": null,
+            "color": "fnv"
+          }
+        ],
+        "status": [
+          {
+            "name": "Read",
+            "group": "done",
+            "color": "green"
+          }
+        ]
+      },
+      "expect_done": true
+    }
+  ]
+}

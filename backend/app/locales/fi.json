@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Omat tehtävät",
+    "overview": "Yleiskatsaus",
+    "done": "Valmis",
+    "due": "Määräaika"
+  },
+  "conversion": {
+    "yes": "Kyllä"
+  }
+}

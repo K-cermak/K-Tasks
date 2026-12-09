@@ -21,6 +21,7 @@ from app.main import create_app
 from app.services import clock
 from app.services.oidc import OidcClient
 from tests.conftest import ADMIN, FakeClock, setup_admin
+from tests.sync_helpers import Device
 
 ISSUER = "https://idp.test"
 CLIENT_ID = "tasks"
@@ -156,6 +157,12 @@ def test_auto_provisioning_creates_the_account(tmp_path: Path) -> None:
         assert (me["email"], me["display_name"], me["is_admin"]) == ("ola@example.com", "Ola Nordmann", False)
         assert (me["oidc_linked"], me["has_password"]) == (True, False)
         assert client.get("/api/v1/me/sessions").json()[0]["auth_method"] == "oidc"
+        # The first data of an account made this way is in English and the zone is UTC (SPEC 4.2).
+        assert (me["timezone"], me["device_locale"]) == ("UTC", None)
+        device = Device(client)
+        device.pull()
+        assert [d["name"] for d in device.live("datasets").values()] == ["My tasks"]
+        assert me["home_page_id"] in device.live("pages")
 
 
 def test_a_linked_user_is_found_by_subject_even_with_a_new_address(tmp_path: Path) -> None:

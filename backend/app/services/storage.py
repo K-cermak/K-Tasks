@@ -1,9 +1,9 @@
 """Storage quotas (SPEC 7, Storage quotas): what a user stores, and how much they may."""
 
-from sqlalchemy import func, select
+from sqlalchemy import Text, cast, func, select
 from sqlalchemy.orm import Session
 
-from app.models import Blob, Setting, User
+from app.models import Blob, Block, Dataset, Item, Option, Page, Property, Setting, User
 from app.schemas.account import StorageStatus
 
 DEFAULT_LIMIT_KEY = "default_storage_limit_bytes"
@@ -11,9 +11,30 @@ UNLIMITED = -1
 
 
 def used_bytes(db: Session, user: User) -> int:
-    """Each of the user's stored blobs once; the text of synced data joins it with its entities."""
+    """The text of the user's data, trash included, plus each stored blob once (SPEC 9)."""
+    texts = [
+        func.length(Item.title) + func.length(cast(Item.body, Text)) + func.length(cast(Item.values, Text)),
+        func.length(Dataset.name),
+        func.length(Property.name),
+        func.length(Option.name),
+        func.length(Page.name),
+        func.length(Block.text)
+        + func.length(Block.title)
+        + func.length(Block.caption)
+        + func.length(Block.url),
+    ]
+    total = 0
+    for model, expression in zip((Item, Dataset, Property, Option, Page, Block), texts, strict=True):
+        total += int(
+            db.scalar(
+                select(func.coalesce(func.sum(expression), 0)).where(
+                    model.user_id == user.id, model.deleted.is_(False)
+                )
+            )
+            or 0
+        )
     blobs = db.scalar(select(func.coalesce(func.sum(Blob.size), 0)).where(Blob.user_id == user.id))
-    return int(blobs or 0)
+    return total + int(blobs or 0)
 
 
 def default_limit(db: Session) -> int | None:

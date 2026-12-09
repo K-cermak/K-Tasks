@@ -11,9 +11,9 @@ from app.errors import (
     TooManyRequestsError,
     UnauthorizedError,
 )
-from app.models import User
-from app.schemas.account import Me, ProfileUpdate
-from app.services import admin, clock, credentials, sessions
+from app.models import Page, User
+from app.schemas.account import Me, NewAccountDevice, ProfileUpdate
+from app.services import admin, clock, credentials, seed, sessions, zones
 from app.services.throttle import LoginThrottle
 
 MIN_PASSWORD_LENGTH = 10
@@ -47,7 +47,27 @@ def get_by_email(db: Session, email: str) -> User | None:
     return db.scalar(select(User).where(User.email == email.strip().lower()))
 
 
-def create_user(db: Session, *, email: str, display_name: str, password: str, is_admin: bool = False) -> User:
+def add_user(db: Session, user: User, device: NewAccountDevice | None) -> User:
+    """Stores a new account with what its device told about it, and gives it its first data."""
+    device = device or NewAccountDevice()
+    user.timezone = device.timezone if device.timezone in zones.ZONES else "UTC"
+    user.device_locale = device.device_locale
+    user.seq = 0
+    db.add(user)
+    db.flush()
+    seed.first_run(db, user)
+    return user
+
+
+def create_user(
+    db: Session,
+    *,
+    email: str,
+    display_name: str,
+    password: str,
+    device: NewAccountDevice | None = None,
+    is_admin: bool = False,
+) -> User:
     email = normalize_email(email)
     display_name = check_display_name(display_name)
     check_password(password)
@@ -62,15 +82,17 @@ def create_user(db: Session, *, email: str, display_name: str, password: str, is
         is_active=True,
         created_at=clock.now_ms(),
     )
-    db.add(user)
-    db.flush()
-    return user
+    return add_user(db, user, device)
 
 
-def setup_admin(db: Session, *, email: str, display_name: str, password: str) -> User:
+def setup_admin(
+    db: Session, *, email: str, display_name: str, password: str, device: NewAccountDevice | None = None
+) -> User:
     if user_count(db) > 0:
         raise ConflictError("setup_done", "The instance is already set up")
-    return create_user(db, email=email, display_name=display_name, password=password, is_admin=True)
+    return create_user(
+        db, email=email, display_name=display_name, password=password, device=device, is_admin=True
+    )
 
 
 def authenticate(db: Session, throttle: LoginThrottle, *, email: str, password: str, ip: str) -> User:
@@ -101,10 +123,24 @@ def to_me(user: User) -> Me:
         locale=user.locale,
         theme=user.theme,  # pyright: ignore[reportArgumentType]
         time_format=user.time_format,  # pyright: ignore[reportArgumentType]
+        timezone=user.timezone,
+        week_start=user.week_start,  # pyright: ignore[reportArgumentType]
+        device_locale=user.device_locale,
+        email_reminders_enabled=user.email_reminders_enabled,
+        home_page_id=user.home_page_id,
         totp_enabled=user.totp_enabled,
         has_password=user.password_hash is not None,
         oidc_linked=user.oidc_subject is not None,
     )
+
+
+def _live_page(db: Session, user: User, page_id: str | None) -> str | None:
+    if page_id is None:
+        return None
+    page = db.get(Page, (user.id, page_id))
+    if page is None or page.deleted:
+        raise InvalidInputError("invalid_page", "There is no such page")
+    return page_id
 
 
 def update_profile(db: Session, user: User, update: ProfileUpdate) -> User:
@@ -116,6 +152,16 @@ def update_profile(db: Session, user: User, update: ProfileUpdate) -> User:
         user.theme = update.theme
     if update.time_format is not None:
         user.time_format = update.time_format
+    if update.timezone is not None:
+        user.timezone = zones.check_zone(update.timezone)
+    if update.week_start is not None:
+        user.week_start = update.week_start
+    if update.device_locale is not None:
+        user.device_locale = update.device_locale
+    if update.email_reminders_enabled is not None:
+        user.email_reminders_enabled = update.email_reminders_enabled
+    if "home_page_id" in update.model_fields_set:
+        user.home_page_id = _live_page(db, user, update.home_page_id)
     db.commit()
     return user
 

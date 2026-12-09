@@ -41,13 +41,16 @@ def run_maintenance(app: FastAPI, *, clean_up: bool) -> None:
     db: Database = app.state.db
     settings: Settings = app.state.settings
     with db.writer() as session:
+        changed = maintenance.purge_expired_trash(session)
         blob_store.clean_up(session, settings)
         if clean_up:
             maintenance.clean_up(session)
+    for user_id, seq in changed.items():
+        app.state.events.publish(user_id, seq)
 
 
 async def _maintenance_loop(app: FastAPI) -> None:
-    """Hourly blob clean-up, and the nightly cleanup once a day (SPEC 5.7 and 11)."""
+    """Hourly trash purge and blob clean-up, and the nightly cleanup once a day (SPEC 5.7, 11)."""
     last_cleanup = float("-inf")
     while True:
         due = time.monotonic() - last_cleanup >= DAY_MS / 1000

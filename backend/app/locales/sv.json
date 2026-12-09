@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Mina uppgifter",
+    "overview": "Översikt",
+    "done": "Klar",
+    "due": "Förfaller"
+  },
+  "conversion": {
+    "yes": "Ja"
+  }
+}

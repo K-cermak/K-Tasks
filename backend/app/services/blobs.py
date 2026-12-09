@@ -8,12 +8,12 @@ from collections.abc import AsyncIterator
 from pathlib import Path
 
 from PIL import Image, UnidentifiedImageError
-from sqlalchemy import delete, select
+from sqlalchemy import and_, delete, exists, select
 from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.errors import AppError
-from app.models import Blob
+from app.models import Attachment, Blob, Block
 from app.services import clock
 from app.services.clock import DAY_MS
 
@@ -109,14 +109,24 @@ def store(db: Session, settings: Settings, user_id: str, blob_hash: str, upload:
 
 
 def clean_up(db: Session, settings: Settings) -> int:
-    """Unlinks blobs nothing of their user references, and deletes files nobody has.
+    """Unlinks blobs no live attachment or image block of their user references, and deletes files
+    nobody has.
 
     Runs after the trash purge (SPEC 5.7), in one write transaction. Returns the number of files
     deleted.
     """
     cutoff = clock.now_ms() - UNREFERENCED_GRACE_MS
-    # Nothing synced refers to a blob yet, so every upload past its grace period is unreferenced.
-    db.execute(delete(Blob).where(Blob.created_at < cutoff))
+    attached = exists().where(
+        and_(
+            Attachment.user_id == Blob.user_id,
+            Attachment.blob_hash == Blob.hash,
+            Attachment.deleted.is_(False),
+        )
+    )
+    shown = exists().where(
+        and_(Block.user_id == Blob.user_id, Block.blob_hash == Blob.hash, Block.deleted.is_(False))
+    )
+    db.execute(delete(Blob).where(Blob.created_at < cutoff, ~attached, ~shown))
     kept = set(db.scalars(select(Blob.hash).distinct()))
     removed = 0
     root = blobs_dir(settings)

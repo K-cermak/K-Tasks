@@ -22,6 +22,12 @@ class User(Base):
     locale: Mapped[str] = mapped_column(String(16), default="system")
     theme: Mapped[str] = mapped_column(String(8), default="system")
     time_format: Mapped[str] = mapped_column(String(4), default="24h")
+    timezone: Mapped[str] = mapped_column(String(64), default="UTC")
+    week_start: Mapped[str] = mapped_column(String(8), default="monday")
+    # The language the app last picked on a device, for texts the server writes (SPEC 10).
+    device_locale: Mapped[str | None] = mapped_column(String(16))
+    email_reminders_enabled: Mapped[bool] = mapped_column(default=False)
+    home_page_id: Mapped[str | None] = mapped_column(String(36))
     seq: Mapped[int] = mapped_column(default=0)
     created_at: Mapped[int]
     # None follows the instance default, -1 is unlimited, anything else a limit in bytes.

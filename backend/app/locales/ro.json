@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Sarcinile mele",
+    "overview": "Prezentare generală",
+    "done": "Gata",
+    "due": "Termen"
+  },
+  "conversion": {
+    "yes": "Da"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Mano užduotys",
+    "overview": "Apžvalga",
+    "done": "Atlikta",
+    "due": "Terminas"
+  },
+  "conversion": {
+    "yes": "Taip"
+  }
+}

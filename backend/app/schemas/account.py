@@ -6,9 +6,25 @@ from app.schemas.admin import CAPTCHA_TOKEN_MAX
 
 Theme = Literal["system", "light", "dark"]
 TimeFormat = Literal["24h", "12h"]
+WeekStart = Literal["monday", "sunday"]
+LANGUAGE_TAG = r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+TIMEZONE = Field(default=None, max_length=64, description="IANA time zone name, such as Europe/Prague")
+DEVICE_LOCALE = Field(
+    default=None,
+    max_length=16,
+    pattern=LANGUAGE_TAG,
+    description="The language the app picked on this device",
+)
 
 
-class SetupRequest(BaseModel):
+class NewAccountDevice(BaseModel):
+    """What the device making a new account knows about its user (SPEC 4.2)."""
+
+    timezone: str | None = TIMEZONE
+    device_locale: str | None = DEVICE_LOCALE
+
+
+class SetupRequest(NewAccountDevice):
     email: str = Field(max_length=320)
     display_name: str = Field(max_length=100)
     password: str = Field(max_length=1024)
@@ -35,6 +51,11 @@ class Me(BaseModel):
     locale: str
     theme: Theme
     time_format: TimeFormat
+    timezone: str
+    week_start: WeekStart
+    device_locale: str | None
+    email_reminders_enabled: bool
+    home_page_id: str | None
     totp_enabled: bool
     has_password: bool
     oidc_linked: bool
@@ -46,6 +67,11 @@ class ProfileUpdate(BaseModel):
     locale: str | None = Field(default=None, pattern=r"^(system|[a-z]{2,3}(-[A-Za-z0-9]{2,8})*)$")
     theme: Theme | None = None
     time_format: TimeFormat | None = None
+    timezone: str | None = TIMEZONE
+    week_start: WeekStart | None = None
+    device_locale: str | None = DEVICE_LOCALE
+    email_reminders_enabled: bool | None = None
+    home_page_id: str | None = Field(default=None, max_length=36, description="Sent as null to clear it")
 
 
 class AccountDelete(BaseModel):
@@ -79,7 +105,7 @@ class LinkInfo(BaseModel):
     email: str | None
 
 
-class InviteAccept(TokenRequest):
+class InviteAccept(TokenRequest, NewAccountDevice):
     email: str | None = Field(default=None, max_length=320)
     display_name: str = Field(max_length=100)
     password: str = Field(max_length=1024)

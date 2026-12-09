@@ -12,7 +12,17 @@ import {
   type SyncState,
 } from './engine'
 
-const emptyChanges = () => ({})
+const emptyChanges = () => ({
+  datasets: [],
+  properties: [],
+  options: [],
+  items: [],
+  attachments: [],
+  pages: [],
+  rows: [],
+  columns: [],
+  blocks: [],
+})
 
 /** An op as a repository function would record it, for a row of its own. */
 async function queue(db: AppDatabase, fields: Record<string, unknown> = {}): Promise<void> {

@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "My tasks",
+    "overview": "Overview",
+    "done": "Done",
+    "due": "Due"
+  },
+  "conversion": {
+    "yes": "Yes"
+  }
+}

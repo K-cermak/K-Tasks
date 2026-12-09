@@ -68,7 +68,9 @@ def setup(
     body: SetupRequest, request: Request, response: Response, db: DbSession, settings: AppSettings
 ) -> Me:
     _require_password_login(settings)
-    user = accounts.setup_admin(db, email=body.email, display_name=body.display_name, password=body.password)
+    user = accounts.setup_admin(
+        db, email=body.email, display_name=body.display_name, password=body.password, device=body
+    )
     return _sign_in(db, settings, request, response, user)
 
 
@@ -137,7 +139,9 @@ def register(
 ) -> Me:
     _require_password_login(settings)
     captcha.require(db, verifier, "registration", body.captcha_token, client_ip(request))
-    user = invites.register(db, email=body.email, display_name=body.display_name, password=body.password)
+    user = invites.register(
+        db, email=body.email, display_name=body.display_name, password=body.password, device=body
+    )
     return _sign_in(db, settings, request, response, user)
 
 
@@ -158,7 +162,12 @@ def accept_invite(
 ) -> Me:
     captcha.require(db, verifier, "registration", body.captcha_token, client_ip(request))
     user = invites.accept_invite(
-        db, body.token, email=body.email, display_name=body.display_name, password=body.password
+        db,
+        body.token,
+        email=body.email,
+        display_name=body.display_name,
+        password=body.password,
+        device=body,
     )
     return _sign_in(db, settings, request, response, user)
 

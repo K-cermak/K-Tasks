@@ -845,6 +845,100 @@ export interface components {
             /** Expires At */
             expires_at: number | null;
         };
+        /** AttachmentRow */
+        AttachmentRow: {
+            /** Id */
+            id: string;
+            /** Seq */
+            seq: number;
+            /** Deleted */
+            deleted: boolean;
+            /** Item Id */
+            item_id: string;
+            /** Blob Hash */
+            blob_hash: string;
+            /** Kind */
+            kind: string;
+            /** Mime */
+            mime: string;
+            /** Name */
+            name: string;
+            /** Size */
+            size: number;
+            /** Width */
+            width: number | null;
+            /** Height */
+            height: number | null;
+            /** Position */
+            position: string;
+        };
+        /** BlockRow */
+        BlockRow: {
+            /** Layout */
+            layout: string;
+            /** Filter */
+            filter: {
+                [key: string]: unknown;
+            } | null;
+            /** Sorts */
+            sorts: unknown[];
+            /** Group */
+            group: {
+                [key: string]: unknown;
+            } | null;
+            /** Props */
+            props: unknown[];
+            /** Calcs */
+            calcs: {
+                [key: string]: unknown;
+            };
+            /** Show Done */
+            show_done: boolean;
+            /** Done Last */
+            done_last: boolean;
+            /** Card */
+            card: {
+                [key: string]: unknown;
+            };
+            /** Id */
+            id: string;
+            /** Seq */
+            seq: number;
+            /** Deleted */
+            deleted: boolean;
+            /** Page Id */
+            page_id: string;
+            /** Column Id */
+            column_id: string;
+            /** Position */
+            position: string;
+            /** Kind */
+            kind: string;
+            /** Height */
+            height: number | null;
+            /** Dataset Id */
+            dataset_id: string | null;
+            /** Text */
+            text: string;
+            /** Title */
+            title: string;
+            /** Target */
+            target: {
+                [key: string]: unknown;
+            } | null;
+            /** Url */
+            url: string;
+            /** Blob Hash */
+            blob_hash: string | null;
+            /** Mime */
+            mime: string | null;
+            /** Image Width */
+            image_width: number | null;
+            /** Image Height */
+            image_height: number | null;
+            /** Caption */
+            caption: string;
+        };
         /** CaptchaSettings */
         CaptchaSettings: {
             /**
@@ -898,7 +992,68 @@ export interface components {
          * Changes
          * @description The rows changed in a pull window, one list per entity (SPEC 5.1).
          */
-        Changes: Record<string, never>;
+        Changes: {
+            /**
+             * Datasets
+             * @default []
+             */
+            datasets: components["schemas"]["DatasetRow"][];
+            /**
+             * Properties
+             * @default []
+             */
+            properties: components["schemas"]["PropertyRow"][];
+            /**
+             * Options
+             * @default []
+             */
+            options: components["schemas"]["OptionRow"][];
+            /**
+             * Items
+             * @default []
+             */
+            items: components["schemas"]["ItemRow"][];
+            /**
+             * Attachments
+             * @default []
+             */
+            attachments: components["schemas"]["AttachmentRow"][];
+            /**
+             * Pages
+             * @default []
+             */
+            pages: components["schemas"]["PageRow"][];
+            /**
+             * Rows
+             * @default []
+             */
+            rows: components["schemas"]["RowRow"][];
+            /**
+             * Columns
+             * @default []
+             */
+            columns: components["schemas"]["ColumnRow"][];
+            /**
+             * Blocks
+             * @default []
+             */
+            blocks: components["schemas"]["BlockRow"][];
+        };
+        /** ColumnRow */
+        ColumnRow: {
+            /** Id */
+            id: string;
+            /** Seq */
+            seq: number;
+            /** Deleted */
+            deleted: boolean;
+            /** Row Id */
+            row_id: string;
+            /** Width */
+            width: number;
+            /** Position */
+            position: string;
+        };
         /**
          * CreatedApiToken
          * @description Includes the token itself, which is never shown again.
@@ -935,6 +1090,67 @@ export interface components {
             url: string;
             /** Expires At */
             expires_at: number;
+        };
+        /** DatasetRow */
+        DatasetRow: {
+            /** Layout */
+            layout: string;
+            /** Filter */
+            filter: {
+                [key: string]: unknown;
+            } | null;
+            /** Sorts */
+            sorts: unknown[];
+            /** Group */
+            group: {
+                [key: string]: unknown;
+            } | null;
+            /** Props */
+            props: unknown[];
+            /** Calcs */
+            calcs: {
+                [key: string]: unknown;
+            };
+            /** Show Done */
+            show_done: boolean;
+            /** Done Last */
+            done_last: boolean;
+            /** Card */
+            card: {
+                [key: string]: unknown;
+            };
+            /** Id */
+            id: string;
+            /** Seq */
+            seq: number;
+            /** Deleted */
+            deleted: boolean;
+            /** Kind */
+            kind: string;
+            /** Name */
+            name: string;
+            /** Icon */
+            icon: string;
+            /** Color */
+            color: string;
+            /** Title Name */
+            title_name: string;
+            /** Done Property Id */
+            done_property_id: string | null;
+            /** Due Property Id */
+            due_property_id: string | null;
+            /** Default Reminders */
+            default_reminders: unknown[];
+            /** Position */
+            position: string;
+            /** Archived */
+            archived: boolean;
+            /** Trashed At */
+            trashed_at: number | null;
+            /** Created At */
+            created_at: number;
+            /** Updated At */
+            updated_at: number;
         };
         /** ErrorResponse */
         ErrorResponse: {
@@ -996,6 +1212,16 @@ export interface components {
         };
         /** InviteAccept */
         InviteAccept: {
+            /**
+             * Timezone
+             * @description IANA time zone name, such as Europe/Prague
+             */
+            timezone?: string | null;
+            /**
+             * Device Locale
+             * @description The language the app picked on this device
+             */
+            device_locale?: string | null;
             /** Token */
             token: string;
             /** Email */
@@ -1011,6 +1237,45 @@ export interface components {
         InviteCreate: {
             /** Email */
             email?: string | null;
+        };
+        /** ItemRow */
+        ItemRow: {
+            /** Id */
+            id: string;
+            /** Seq */
+            seq: number;
+            /** Deleted */
+            deleted: boolean;
+            /** Dataset Id */
+            dataset_id: string;
+            /** Parent Id */
+            parent_id: string | null;
+            /** Title */
+            title: string;
+            /** Body */
+            body: {
+                [key: string]: unknown;
+            };
+            /** Starred */
+            starred: boolean;
+            /** Values */
+            values: {
+                [key: string]: unknown;
+            };
+            /** Completed At */
+            completed_at: number | null;
+            /** Reminders */
+            reminders: unknown[];
+            /** Position */
+            position: string;
+            /** Trashed At */
+            trashed_at: number | null;
+            /** Conflict Of */
+            conflict_of: string | null;
+            /** Created At */
+            created_at: number;
+            /** Updated At */
+            updated_at: number;
         };
         /** LinkInfo */
         LinkInfo: {
@@ -1048,6 +1313,19 @@ export interface components {
              * @enum {string}
              */
             time_format: "24h" | "12h";
+            /** Timezone */
+            timezone: string;
+            /**
+             * Week Start
+             * @enum {string}
+             */
+            week_start: "monday" | "sunday";
+            /** Device Locale */
+            device_locale: string | null;
+            /** Email Reminders Enabled */
+            email_reminders_enabled: boolean;
+            /** Home Page Id */
+            home_page_id: string | null;
             /** Totp Enabled */
             totp_enabled: boolean;
             /** Has Password */
@@ -1092,6 +1370,46 @@ export interface components {
             /** Error */
             error?: string | null;
         };
+        /** OptionRow */
+        OptionRow: {
+            /** Id */
+            id: string;
+            /** Seq */
+            seq: number;
+            /** Deleted */
+            deleted: boolean;
+            /** Property Id */
+            property_id: string;
+            /** Name */
+            name: string;
+            /** Color */
+            color: string;
+            /** Group */
+            group: string | null;
+            /** Position */
+            position: string;
+        };
+        /** PageRow */
+        PageRow: {
+            /** Id */
+            id: string;
+            /** Seq */
+            seq: number;
+            /** Deleted */
+            deleted: boolean;
+            /** Name */
+            name: string;
+            /** Icon */
+            icon: string;
+            /** Position */
+            position: string;
+            /** Archived */
+            archived: boolean;
+            /** Trashed At */
+            trashed_at: number | null;
+            /** Created At */
+            created_at: number;
+        };
         /** PasswordChange */
         PasswordChange: {
             /** Current Password */
@@ -1129,6 +1447,46 @@ export interface components {
             theme?: ("system" | "light" | "dark") | null;
             /** Time Format */
             time_format?: ("24h" | "12h") | null;
+            /**
+             * Timezone
+             * @description IANA time zone name, such as Europe/Prague
+             */
+            timezone?: string | null;
+            /** Week Start */
+            week_start?: ("monday" | "sunday") | null;
+            /**
+             * Device Locale
+             * @description The language the app picked on this device
+             */
+            device_locale?: string | null;
+            /** Email Reminders Enabled */
+            email_reminders_enabled?: boolean | null;
+            /**
+             * Home Page Id
+             * @description Sent as null to clear it
+             */
+            home_page_id?: string | null;
+        };
+        /** PropertyRow */
+        PropertyRow: {
+            /** Id */
+            id: string;
+            /** Seq */
+            seq: number;
+            /** Deleted */
+            deleted: boolean;
+            /** Dataset Id */
+            dataset_id: string;
+            /** Name */
+            name: string;
+            /** Type */
+            type: string;
+            /** Config */
+            config: {
+                [key: string]: unknown;
+            };
+            /** Position */
+            position: string;
         };
         /** PublicCaptcha */
         PublicCaptcha: {
@@ -1199,6 +1557,16 @@ export interface components {
         };
         /** RegisterRequest */
         RegisterRequest: {
+            /**
+             * Timezone
+             * @description IANA time zone name, such as Europe/Prague
+             */
+            timezone?: string | null;
+            /**
+             * Device Locale
+             * @description The language the app picked on this device
+             */
+            device_locale?: string | null;
             /** Email */
             email: string;
             /** Display Name */
@@ -1207,6 +1575,19 @@ export interface components {
             password: string;
             /** Captcha Token */
             captcha_token?: string | null;
+        };
+        /** RowRow */
+        RowRow: {
+            /** Id */
+            id: string;
+            /** Seq */
+            seq: number;
+            /** Deleted */
+            deleted: boolean;
+            /** Page Id */
+            page_id: string;
+            /** Position */
+            position: string;
         };
         /** SessionInfo */
         SessionInfo: {
@@ -1229,6 +1610,16 @@ export interface components {
         };
         /** SetupRequest */
         SetupRequest: {
+            /**
+             * Timezone
+             * @description IANA time zone name, such as Europe/Prague
+             */
+            timezone?: string | null;
+            /**
+             * Device Locale
+             * @description The language the app picked on this device
+             */
+            device_locale?: string | null;
             /** Email */
             email: string;
             /** Display Name */

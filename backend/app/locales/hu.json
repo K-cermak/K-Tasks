@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Feladataim",
+    "overview": "Áttekintés",
+    "done": "Kész",
+    "due": "Határidő"
+  },
+  "conversion": {
+    "yes": "Igen"
+  }
+}

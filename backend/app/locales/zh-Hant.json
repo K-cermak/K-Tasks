@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "我的任務",
+    "overview": "概覽",
+    "done": "已完成",
+    "due": "截止日期"
+  },
+  "conversion": {
+    "yes": "是"
+  }
+}

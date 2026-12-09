@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Công việc của tôi",
+    "overview": "Tổng quan",
+    "done": "Xong",
+    "due": "Hạn"
+  },
+  "conversion": {
+    "yes": "Có"
+  }
+}

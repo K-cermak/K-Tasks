@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Moji zadaci",
+    "overview": "Pregled",
+    "done": "Gotovo",
+    "due": "Rok"
+  },
+  "conversion": {
+    "yes": "Da"
+  }
+}

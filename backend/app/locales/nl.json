@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Mijn taken",
+    "overview": "Overzicht",
+    "done": "Klaar",
+    "due": "Deadline"
+  },
+  "conversion": {
+    "yes": "Ja"
+  }
+}

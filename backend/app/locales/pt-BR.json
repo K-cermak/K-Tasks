@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Minhas tarefas",
+    "overview": "Visão geral",
+    "done": "Concluído",
+    "due": "Prazo"
+  },
+  "conversion": {
+    "yes": "Sim"
+  }
+}

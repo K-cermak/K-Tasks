@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.config import Settings
 from app.errors import AppError, ConflictError, ForbiddenError, InvalidInputError, NotFoundError
 from app.models import Invite, User
+from app.schemas.account import NewAccountDevice
 from app.schemas.admin import CreatedLink, PendingInvite
 from app.services import accounts, clock, credentials, instance
 from app.services.clock import DAY_MS
@@ -83,20 +84,30 @@ def invite_email(db: Session, token: str) -> str | None:
     return _find(db, token, "invite").email
 
 
-def accept_invite(db: Session, token: str, *, email: str | None, display_name: str, password: str) -> User:
+def accept_invite(
+    db: Session,
+    token: str,
+    *,
+    email: str | None,
+    display_name: str,
+    password: str,
+    device: NewAccountDevice | None = None,
+) -> User:
     invite = _find(db, token, "invite")
     chosen = invite.email or email
     if not chosen:
         raise InvalidInputError("invalid_email", "Enter a valid e-mail address")
-    user = accounts.create_user(db, email=chosen, display_name=display_name, password=password)
+    user = accounts.create_user(db, email=chosen, display_name=display_name, password=password, device=device)
     invite.used_at = clock.now_ms()
     return user
 
 
-def register(db: Session, *, email: str, display_name: str, password: str) -> User:
+def register(
+    db: Session, *, email: str, display_name: str, password: str, device: NewAccountDevice | None = None
+) -> User:
     if not instance.registration_enabled(db):
         raise ForbiddenError("registration_closed", "Registration is closed")
-    return accounts.create_user(db, email=email, display_name=display_name, password=password)
+    return accounts.create_user(db, email=email, display_name=display_name, password=password, device=device)
 
 
 def reset_email(db: Session, token: str) -> str | None:

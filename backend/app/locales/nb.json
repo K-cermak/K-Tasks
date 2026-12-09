@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Mine oppgaver",
+    "overview": "Oversikt",
+    "done": "Ferdig",
+    "due": "Frist"
+  },
+  "conversion": {
+    "yes": "Ja"
+  }
+}

@@ -253,7 +253,7 @@ def resolve_user(db: Session, settings: Settings, identity: Identity) -> User:
             oidc_subject=identity.subject,
             created_at=clock.now_ms(),
         )
-        db.add(user)
+        accounts.add_user(db, user, None)
     if not user.is_active:
         raise OidcError("account_disabled", "This account has been deactivated")
     db.commit()

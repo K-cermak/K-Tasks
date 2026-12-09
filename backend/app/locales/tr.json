@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Görevlerim",
+    "overview": "Genel bakış",
+    "done": "Bitti",
+    "due": "Son tarih"
+  },
+  "conversion": {
+    "yes": "Evet"
+  }
+}

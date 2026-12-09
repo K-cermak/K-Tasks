@@ -7,8 +7,18 @@ from fastapi.testclient import TestClient
 
 from app.services import clock
 
-# The pull lists of SPEC 5.1; none is synced yet.
-TABLES: tuple[str, ...] = ()
+TABLES = ("datasets", "properties", "options", "items", "attachments", "pages", "rows", "columns", "blocks")
+TABLE_OF = {
+    "dataset": "datasets",
+    "property": "properties",
+    "option": "options",
+    "item": "items",
+    "attachment": "attachments",
+    "page": "pages",
+    "row": "rows",
+    "column": "columns",
+    "block": "blocks",
+}
 
 
 def new_id() -> str:
@@ -42,7 +52,7 @@ class Device:
             "id": row_id,
             "kind": kind,
             "fields": fields or {},
-            "base_seq": self.seq_of(entity, row_id) if base_seq is None else base_seq,
+            "base_seq": self.seq_of(TABLE_OF.get(entity, entity), row_id) if base_seq is None else base_seq,
             "edited_at": clock.now_ms() if edited_at is None else edited_at,
         }
 
@@ -75,3 +85,41 @@ class Device:
 
     def live(self, table: str) -> dict[str, dict[str, Any]]:
         return {k: v for k, v in self.rows[table].items() if not v["deleted"]}
+
+    def row(self, table: str, row_id: str) -> dict[str, Any]:
+        return self.rows[table][row_id]
+
+    def item(self, item_id: str) -> dict[str, Any]:
+        return self.rows["items"][item_id]
+
+    # Builders: each pushes one create op, checks it applied and returns the new ID.
+
+    def create(self, entity: str, fields: dict[str, Any]) -> str:
+        row_id = new_id()
+        assert self.push(self.op(entity, row_id, fields, base_seq=0)) == ["applied"]
+        return row_id
+
+    def dataset(self, name: str = "Things", **fields: Any) -> str:
+        return self.create("dataset", {"name": name, "position": "a0", **fields})
+
+    def prop(self, dataset_id: str, type_: str, name: str, **fields: Any) -> str:
+        return self.create(
+            "property", {"dataset_id": dataset_id, "type": type_, "name": name, "position": "a0", **fields}
+        )
+
+    def option(self, property_id: str, name: str, position: str = "a0", **fields: Any) -> str:
+        return self.create(
+            "option", {"property_id": property_id, "name": name, "position": position, **fields}
+        )
+
+    def new_item(
+        self, dataset_id: str, title: str = "", values: dict[str, Any] | None = None, **fields: Any
+    ) -> str:
+        extra = {f"value:{k}": val for k, val in (values or {}).items()}
+        return self.create(
+            "item", {"dataset_id": dataset_id, "title": title, "position": "a0", **fields, **extra}
+        )
+
+    def values_of(self, item_id: str) -> dict[str, Any]:
+        self.pull()
+        return self.item(item_id)["values"]

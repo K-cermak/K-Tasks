@@ -1,0 +1,116 @@
+"""Pages, rows, columns and blocks: the layout rules of SPEC 5.6 and the block kinds of SPEC 7."""
+
+import pytest
+
+from app.services.merge import layout
+from tests.sync_helpers import Device, new_id
+
+
+def _layout(device: Device) -> tuple[str, str, str]:
+    page = device.create("page", {"name": "Page", "position": "a0"})
+    row = device.create("row", {"page_id": page, "position": "a0"})
+    column = device.create("column", {"row_id": row, "width": 12, "position": "a0"})
+    return page, row, column
+
+
+def _block(device: Device, page: str, column: str, **fields: object) -> list[str]:
+    op = device.op(
+        "block", new_id(), {"page_id": page, "column_id": column, "position": "a0", **fields}, base_seq=0
+    )
+    return device.push(op)
+
+
+def test_rows_and_columns_are_purged_only_when_empty(device: Device) -> None:
+    page, row, column = _layout(device)
+    block = device.create(
+        "block", {"page_id": page, "column_id": column, "position": "a0", "kind": "divider"}
+    )
+    assert device.push(device.op("column", column, kind="purge")) == ["rejected:not_empty"]
+    assert device.push(device.op("row", row, kind="purge")) == ["rejected:not_empty"]
+    # The client empties them first; purging what is already gone is answered gone.
+    assert (
+        device.push(
+            device.op("block", block, kind="purge"),
+            device.op("column", column, kind="purge"),
+            device.op("row", row, kind="purge"),
+        )
+        == ["applied"] * 3
+    )
+    assert device.push(device.op("column", column, kind="purge")) == ["gone"]
+
+
+def test_blocks_and_columns_never_land_on_a_tombstoned_parent(device: Device, second_device: Device) -> None:
+    page, row, column = _layout(device)
+    block = device.create(
+        "block", {"page_id": page, "column_id": column, "position": "a0", "kind": "divider"}
+    )
+    other = device.create("column", {"row_id": row, "width": 6, "position": "a1"})
+    second_device.pull()
+    # One device empties and removes a column while the other moves a block into it.
+    device.push(device.op("column", other, kind="purge"))
+    assert second_device.push(second_device.op("block", block, {"column_id": other})) == [
+        "rejected:parent_gone"
+    ]
+    second_device.pull()
+    assert second_device.row("blocks", block)["column_id"] == column
+    device.push(device.op("block", block, kind="purge"), device.op("column", column, kind="purge"))
+    device.push(device.op("row", row, kind="purge"))
+    assert second_device.push(
+        second_device.op("column", new_id(), {"row_id": row, "width": 6, "position": "a2"}, base_seq=0)
+    ) == ["rejected:parent_gone"]
+    assert _block(second_device, page, column, kind="divider") == ["rejected:parent_gone"]
+
+
+def test_a_block_stays_on_its_page(device: Device) -> None:
+    page, _, column = _layout(device)
+    other_page, _, other_column = _layout(device)
+    block = device.create("block", {"page_id": page, "column_id": column, "position": "a0", "kind": "text"})
+    assert device.push(device.op("block", block, {"column_id": other_column})) == ["rejected:invalid_parent"]
+    assert device.push(device.op("block", block, {"page_id": other_page})) == ["rejected:immutable_field"]
+    assert device.push(device.op("block", block, {"kind": "heading"})) == ["rejected:immutable_field"]
+
+
+def test_block_kinds_check_their_fields(device: Device) -> None:
+    from tests.test_blobs import image_bytes, sha, upload
+
+    page, _, column = _layout(device)
+    dataset = device.dataset()
+    template = device.dataset("Template", kind="template")
+    assert _block(device, page, column, kind="dataset", dataset_id=dataset, layout="board") == ["applied"]
+    assert _block(device, page, column, kind="dataset", dataset_id=template) == ["rejected:invalid_parent"]
+    assert _block(device, page, column, kind="heading", text="x" * 201) == ["rejected:too_large"]
+    assert _block(device, page, column, kind="text", text="x" * 5000) == ["applied"]
+    assert _block(device, page, column, kind="link", target={"url": "https://example.com"}) == ["applied"]
+    assert _block(device, page, column, kind="link", target={"url": "javascript:alert(1)"}) == [
+        "rejected:invalid_field"
+    ]
+    assert _block(device, page, column, kind="web", url="http://example.com") == ["rejected:invalid_field"]
+    assert _block(device, page, column, kind="web", url="https://ha.example.com/lovelace") == ["applied"]
+    assert _block(device, page, column, kind="divider", height=170) == ["rejected:invalid_field"]
+    data = image_bytes()
+    assert _block(device, page, column, kind="image", blob_hash=sha(data), mime="image/png") == [
+        "rejected:blob_missing"
+    ]
+    upload(device.client, data)
+    assert _block(device, page, column, kind="image", blob_hash=sha(data), mime="image/png", height=224) == [
+        "applied"
+    ]
+
+
+def test_layout_limits(device: Device, monkeypatch: pytest.MonkeyPatch) -> None:
+    page, row, column = _layout(device)
+    monkeypatch.setattr(layout, "MAX_BLOCKS_PER_PAGE", 1)
+    monkeypatch.setattr(layout, "MAX_COLUMNS_PER_ROW", 1)
+    assert _block(device, page, column, kind="divider") == ["applied"]
+    assert _block(device, page, column, kind="divider") == ["rejected:too_large"]
+    assert device.push(
+        device.op("column", new_id(), {"row_id": row, "width": 6, "position": "a1"}, base_seq=0)
+    ) == ["rejected:too_large"]
+
+
+def test_column_widths_are_twelfths_of_at_least_two(device: Device) -> None:
+    _, row, column = _layout(device)
+    assert device.push(device.op("column", column, {"width": 1})) == ["rejected:invalid_field"]
+    assert device.push(device.op("column", column, {"width": 13})) == ["rejected:invalid_field"]
+    assert device.push(device.op("column", column, {"width": 4})) == ["applied"]
+    del row

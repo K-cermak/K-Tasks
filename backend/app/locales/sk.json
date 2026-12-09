@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Moje úlohy",
+    "overview": "Prehľad",
+    "done": "Hotovo",
+    "due": "Termín"
+  },
+  "conversion": {
+    "yes": "Áno"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Tugas saya",
+    "overview": "Ringkasan",
+    "done": "Selesai",
+    "due": "Tenggat"
+  },
+  "conversion": {
+    "yes": "Ya"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "Minu ülesanded",
+    "overview": "Ülevaade",
+    "done": "Tehtud",
+    "due": "Tähtaeg"
+  },
+  "conversion": {
+    "yes": "Jah"
+  }
+}

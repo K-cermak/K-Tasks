@@ -1,0 +1,11 @@
+{
+  "seed": {
+    "my_tasks": "マイタスク",
+    "overview": "概要",
+    "done": "完了",
+    "due": "期限"
+  },
+  "conversion": {
+    "yes": "はい"
+  }
+}
