@@ -184,8 +184,8 @@ export async function create(
   entity: Entity,
   fields: Record<string, unknown>,
   db: AppDatabase = defaultDb,
+  id: string = crypto.randomUUID(),
 ): Promise<string> {
-  const id = crypto.randomUUID()
   await db.transaction('rw', writeTables(db), async () => {
     const now = Date.now()
     const { own, values } = split(fields)
