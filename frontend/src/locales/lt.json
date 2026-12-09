@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Taip"
+  },
+  "dates": {
+    "today": "Šiandien",
+    "tomorrow": "Rytoj",
+    "yesterday": "Vakar"
+  },
+  "colors": {
+    "red": "Raudona",
+    "orange": "Oranžinė",
+    "amber": "Gintarinė",
+    "lime": "Salotinė",
+    "green": "Žalia",
+    "teal": "Melsvai žalia",
+    "cyan": "Žydra",
+    "blue": "Mėlyna",
+    "indigo": "Indigo",
+    "violet": "Violetinė",
+    "pink": "Rožinė",
+    "brown": "Ruda",
+    "graphite": "Grafito"
+  },
+  "datasets": {
+    "new": "Naujas duomenų rinkinys",
+    "name": "Pavadinimas",
+    "namePlaceholder": "Duomenų rinkinio pavadinimas",
+    "create": "Sukurti",
+    "icon": "Piktograma",
+    "color": "Spalva",
+    "iconAndColor": "Piktograma ir spalva",
+    "template": "Šablonas",
+    "templateHint": "Šablonas tik nustato ypatybes. Vėliau viską galėsite pakeisti.",
+    "myTemplates": "Mano šablonai",
+    "templateMenu": "Veiksmai: {name}",
+    "renameTemplate": "Pervardyti šabloną",
+    "deleteTemplate": "Ištrinti šabloną",
+    "deleteTemplateTitle": "Ištrinti šabloną „{name}“?",
+    "deleteTemplateMessage": "Pagal jį sukurti duomenų rinkiniai liks nepakitę.",
+    "menu": "Duomenų rinkinio veiksmai",
+    "rename": "Pervardyti",
+    "renameTitle": "Pervardyti duomenų rinkinį",
+    "saveAsTemplate": "Išsaugoti kaip šabloną",
+    "saveAsTemplateTitle": "Išsaugoti kaip šabloną",
+    "templateSaved": "Išsaugota kaip šablonas „{name}“",
+    "archive": "Archyvuoti",
+    "unarchive": "Išarchyvuoti",
+    "archived": "„{name}“ suarchyvuotas",
+    "unarchived": "„{name}“ grąžintas į biblioteką",
+    "archivedBadge": "Suarchyvuota",
+    "moveToTrash": "Perkelti į šiukšliadėžę",
+    "trashed": "„{name}“ perkeltas į šiukšliadėžę",
+    "addToPage": "Pridėti į puslapį",
+    "addedToPage": "Pridėta į {name}",
+    "onPages": "Puslapiuose:",
+    "onNoPage": "Dar nėra jokiame puslapyje",
+    "itemCount": "{count} įrašas | {count} įrašai | {count} įrašų",
+    "doneCount": "atlikta: {count}"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Užduotys"
+    },
+    "tasksPriority": {
+      "name": "Užduotys su prioritetu"
+    },
+    "shopping": {
+      "name": "Pirkiniai"
+    },
+    "books": {
+      "name": "Knygos"
+    },
+    "films": {
+      "name": "Filmai ir serialai"
+    },
+    "wishlist": {
+      "name": "Norų sąrašas"
+    },
+    "recipes": {
+      "name": "Receptai"
+    },
+    "project": {
+      "name": "Projektas"
+    },
+    "blank": {
+      "name": "Tuščias",
+      "description": "Tik pavadinimas; ypatybes pridėkite patys."
+    },
+    "minutes": "min.",
+    "props": {
+      "done": "Atlikta",
+      "due": "Terminas",
+      "priority": "Prioritetas",
+      "tags": "Žymos",
+      "bought": "Nupirkta",
+      "quantity": "Kiekis",
+      "shop": "Parduotuvė",
+      "status": "Būsena",
+      "author": "Autorius",
+      "rating": "Įvertinimas",
+      "finished": "Baigta",
+      "genre": "Žanras",
+      "pages": "Puslapiai",
+      "type": "Tipas",
+      "year": "Metai",
+      "price": "Kaina",
+      "link": "Nuoroda",
+      "for": "Kam",
+      "category": "Kategorija",
+      "time": "Laikas",
+      "source": "Šaltinis"
+    },
+    "options": {
+      "high": "Aukštas",
+      "medium": "Vidutinis",
+      "low": "Žemas",
+      "wantToRead": "Noriu perskaityti",
+      "reading": "Skaitau",
+      "read": "Perskaityta",
+      "wantToWatch": "Noriu pažiūrėti",
+      "watching": "Žiūriu",
+      "watched": "Pažiūrėta",
+      "film": "Filmas",
+      "series": "Serialas",
+      "notStarted": "Nepradėta",
+      "inProgress": "Vykdoma",
+      "done": "Atlikta"
+    }
+  },
+  "properties": {
+    "title": "Ypatybės",
+    "listTitle": "Ypatybės: {name}",
+    "editTitle": "Ypatybė: {name}",
+    "all": "Visos ypatybės",
+    "add": "Pridėti ypatybę",
+    "newProperty": "Ypatybė",
+    "titleName": "Pavadinimas",
+    "titleLabel": "Pavadinimo etiketė",
+    "always": "visada",
+    "name": "Pavadinimas",
+    "type": "Tipas",
+    "types": {
+      "text": "Tekstas",
+      "number": "Skaičius",
+      "checkbox": "Žymimasis langelis",
+      "date": "Data",
+      "select": "Pasirinkimas",
+      "multi": "Keli pasirinkimai",
+      "status": "Būsena",
+      "rating": "Įvertinimas",
+      "url": "Nuoroda (URL)",
+      "email": "El. paštas",
+      "phone": "Telefonas",
+      "created": "Sukurta",
+      "edited": "Redaguota",
+      "completed": "Užbaigta"
+    },
+    "convertCount": "Pakeitus tipą bus konvertuota {count} reikšmė. | Pakeitus tipą bus konvertuotos {count} reikšmės. | Pakeitus tipą bus konvertuota {count} reikšmių.",
+    "dropCount": "{count} reikšmės konvertuoti negalima, ji bus ištrinta. | {count} reikšmių konvertuoti negalima, jos bus ištrintos. | {count} reikšmių konvertuoti negalima, jos bus ištrintos.",
+    "changeType": "Keisti tipą",
+    "role": "Vaidmuo duomenų rinkinyje",
+    "roles": {
+      "none": "Nėra",
+      "done": "Atlikta",
+      "due": "Terminas"
+    },
+    "doneHint": "Pažymėti įrašai arba įrašai, kurių būsena yra grupėje „Atlikta“, laikomi atliktais: jie patenka į skiltį „Atlikta“ ir dingsta iš skilties „Šiandien“.",
+    "dueHint": "Pagal terminą įrašai rodomi skiltyse „Šiandien“ ir „Artėjantys“, pagal jį siunčiami ir priminimai.",
+    "number": {
+      "format": "Formatas",
+      "number": "Skaičius",
+      "percent": "Procentai",
+      "currency": "Valiuta",
+      "decimals": "Dešimtainės vietos",
+      "asEntered": "Kaip įvesta",
+      "currencyCode": "Valiutos kodas",
+      "unit": "Vienetas",
+      "grouping": "Grupuoti tūkstančius"
+    },
+    "range": "Su pabaigos data",
+    "options": "Parinktys",
+    "addOption": "Pridėti parinktį",
+    "newOption": "Parinktis",
+    "optionName": "Parinkties pavadinimas",
+    "optionColor": "Spalva: {name}",
+    "deleteOption": "Ištrinti {name}",
+    "deleteOptionTitle": "Ištrinti parinktį „{name}“?",
+    "deleteOptionMessage": "Įrašai, kurie ją turi, jos neteks.",
+    "optionDeleted": "Parinktis „{name}“ ištrinta",
+    "deleteProperty": "Ištrinti ypatybę",
+    "deleteTitle": "Ištrinti ypatybę „{name}“?",
+    "deleteMessage": "Jos reikšmės bus ištrintos iš visų įrašų.",
+    "delete": "Ištrinti",
+    "deleted": "Ypatybė „{name}“ ištrinta",
+    "status": {
+      "notStarted": "Nepradėta",
+      "inProgress": "Vykdoma",
+      "done": "Atlikta"
+    }
+  },
+  "views": {
+    "layout": "Išdėstymas",
+    "layouts": {
+      "list": "Sąrašas",
+      "table": "Lentelė",
+      "board": "Lenta",
+      "gallery": "Galerija"
+    },
+    "noValue": "Be reikšmės",
+    "checked": "Pažymėta",
+    "unchecked": "Nepažymėta",
+    "statusGroups": {
+      "todo": "Reikia atlikti",
+      "progress": "Vykdoma",
+      "done": "Atlikta"
+    }
+  },
+  "items": {
+    "new": "Naujas įrašas",
+    "add": "Pridėti",
+    "addButton": "Pridėti",
+    "title": "Pavadinimas",
+    "untitled": "Be pavadinimo",
+    "open": "Atidaryti",
+    "detail": "Įrašo informacija",
+    "menu": "Įrašo veiksmai",
+    "done": "Atlikta",
+    "star": "Pažymėti žvaigždute",
+    "resize": "Vilkite, kad pakeistumėte plotį",
+    "doneSection": "Atlikta ({count})",
+    "subtasks": "Použduotys",
+    "subtaskCount": "Atlikta použduočių: {done} iš {all}",
+    "addSubtask": "Pridėti použduotį",
+    "notes": "Pastabos",
+    "notesPlaceholder": "Pridėkite pastabų…",
+    "noReminders": "Priminimų nėra",
+    "created": "Sukurta {time}",
+    "edited": "Redaguota {time}",
+    "duplicate": "Dubliuoti",
+    "moveToTrash": "Perkelti į šiukšliadėžę",
+    "trashed": "{count} įrašas perkeltas į šiukšliadėžę | {count} įrašai perkelti į šiukšliadėžę | {count} įrašų perkelta į šiukšliadėžę",
+    "moveTo": "Perkelti į…",
+    "moveTitle": "Perkelti „{title}“ į {name}?",
+    "moveKeeps": "Kartu perkeliamas pavadinimas, pastabos, použduotys ir priedai, taip pat kiekviena reikšmė, kuriai ten yra tokio paties pavadinimo ir tipo ypatybė.",
+    "moveDrops": "{name} neturi tokio paties pavadinimo ir tipo ypatybės šioms reikšmėms:",
+    "move": "Perkelti",
+    "moved": "{count} įrašas perkeltas į {name} | {count} įrašai perkelti į {name} | {count} įrašų perkelta į {name}",
+    "noOtherDataset": "Nėra kito duomenų rinkinio, į kurį būtų galima perkelti.",
+    "conflictCopy": "Tai kopija, sukurta, kai įrašas buvo redaguojamas dviejose vietose vienu metu.",
+    "openOriginal": "Atidaryti originalą",
+    "dismissConflict": "Palikti abu"
+  },
+  "values": {
+    "empty": "Tuščia",
+    "checked": "Taip",
+    "clear": "Išvalyti",
+    "searchOrCreate": "Ieškokite arba pridėkite parinktį",
+    "createOption": "Pridėti „{name}“",
+    "rating": "{n} iš 5",
+    "time": "Laikas",
+    "end": "Pabaiga",
+    "endTime": "Pabaigos laikas",
+    "withTime": "Laikas",
+    "openLink": "Atidaryti"
+  },
+  "format": {
+    "title": "Formatas",
+    "h1": "Antraštė",
+    "h2": "Paantraštė",
+    "normal": "Tekstas",
+    "bullets": "Sąrašas su ženkleliais",
+    "numbers": "Numeruotas sąrašas",
+    "bold": "Pusjuodis",
+    "italic": "Kursyvas",
+    "underline": "Pabraukimas",
+    "clear": "Išvalyti formatavimą"
+  },
+  "trash": {
+    "restore": "Atkurti",
+    "delete": "Ištrinti visam laikui",
+    "deleteTitle": "Ištrinti „{name}“ visam laikui?",
+    "deleteMessage": "Šio veiksmo anuliuoti negalima.",
+    "empty": "Išvalyti šiukšliadėžę",
+    "emptyTitle": "Išvalyti šiukšliadėžę?",
+    "emptyMessage": "Viskas, kas yra šiukšliadėžėje, bus ištrinta visam laikui. Šio veiksmo anuliuoti negalima.",
+    "period": "Šiukšliadėžėje esantys elementai ištrinami visam laikui po {count} dienos. | Šiukšliadėžėje esantys elementai ištrinami visam laikui po {count} dienų. | Šiukšliadėžėje esantys elementai ištrinami visam laikui po {count} dienų.",
+    "kept": "Šiukšliadėžėje esantys elementai lieka, kol juos ištrinsite.",
+    "nothing": "Šiukšliadėžė tuščia.",
+    "dataset": "Duomenų rinkinys"
+  },
+  "archive": {
+    "nothing": "Niekas nesuarchyvuota."
+  },
+  "undo": {
+    "tooLate": "Tai jau išsiųsta, todėl anuliuoti nebegalima."
   }
 }

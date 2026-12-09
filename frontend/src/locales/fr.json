@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Oui"
+  },
+  "dates": {
+    "today": "Aujourd’hui",
+    "tomorrow": "Demain",
+    "yesterday": "Hier"
+  },
+  "colors": {
+    "red": "Rouge",
+    "orange": "Orange",
+    "amber": "Ambre",
+    "lime": "Citron vert",
+    "green": "Vert",
+    "teal": "Bleu canard",
+    "cyan": "Cyan",
+    "blue": "Bleu",
+    "indigo": "Indigo",
+    "violet": "Violet",
+    "pink": "Rose",
+    "brown": "Marron",
+    "graphite": "Graphite"
+  },
+  "datasets": {
+    "new": "Nouveau jeu de données",
+    "name": "Nom",
+    "namePlaceholder": "Nom du jeu de données",
+    "create": "Créer",
+    "icon": "Icône",
+    "color": "Couleur",
+    "iconAndColor": "Icône et couleur",
+    "template": "Modèle",
+    "templateHint": "Un modèle ne fait que créer les propriétés. Vous pourrez tout modifier ensuite.",
+    "myTemplates": "Mes modèles",
+    "templateMenu": "Actions pour {name}",
+    "renameTemplate": "Renommer le modèle",
+    "deleteTemplate": "Supprimer le modèle",
+    "deleteTemplateTitle": "Supprimer le modèle « {name} » ?",
+    "deleteTemplateMessage": "Les jeux de données créés à partir de ce modèle restent tels quels.",
+    "menu": "Actions du jeu de données",
+    "rename": "Renommer",
+    "renameTitle": "Renommer le jeu de données",
+    "saveAsTemplate": "Enregistrer comme modèle",
+    "saveAsTemplateTitle": "Enregistrer comme modèle",
+    "templateSaved": "Enregistré comme modèle « {name} »",
+    "archive": "Archiver",
+    "unarchive": "Désarchiver",
+    "archived": "« {name} » archivé",
+    "unarchived": "« {name} » est de retour dans la bibliothèque",
+    "archivedBadge": "Archivé",
+    "moveToTrash": "Mettre à la corbeille",
+    "trashed": "« {name} » mis à la corbeille",
+    "addToPage": "Ajouter à une page",
+    "addedToPage": "Ajouté à {name}",
+    "onPages": "Sur les pages :",
+    "onNoPage": "Sur aucune page pour l’instant",
+    "itemCount": "{count} élément | {count} éléments",
+    "doneCount": "Terminés : {count}"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Tâches"
+    },
+    "tasksPriority": {
+      "name": "Tâches avec priorité"
+    },
+    "shopping": {
+      "name": "Courses"
+    },
+    "books": {
+      "name": "Livres"
+    },
+    "films": {
+      "name": "Films et séries"
+    },
+    "wishlist": {
+      "name": "Liste d’envies"
+    },
+    "recipes": {
+      "name": "Recettes"
+    },
+    "project": {
+      "name": "Projet"
+    },
+    "blank": {
+      "name": "Vide",
+      "description": "Seulement un titre ; ajoutez vos propres propriétés."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Terminé",
+      "due": "Échéance",
+      "priority": "Priorité",
+      "tags": "Étiquettes",
+      "bought": "Acheté",
+      "quantity": "Quantité",
+      "shop": "Magasin",
+      "status": "Statut",
+      "author": "Auteur",
+      "rating": "Note",
+      "finished": "Fini le",
+      "genre": "Genre",
+      "pages": "Pages",
+      "type": "Type",
+      "year": "Année",
+      "price": "Prix",
+      "link": "Lien",
+      "for": "Pour",
+      "category": "Catégorie",
+      "time": "Durée",
+      "source": "Source"
+    },
+    "options": {
+      "high": "Haute",
+      "medium": "Moyenne",
+      "low": "Basse",
+      "wantToRead": "À lire",
+      "reading": "En cours",
+      "read": "Lu",
+      "wantToWatch": "À voir",
+      "watching": "En cours",
+      "watched": "Vu",
+      "film": "Film",
+      "series": "Série",
+      "notStarted": "Pas commencé",
+      "inProgress": "En cours",
+      "done": "Terminé"
+    }
+  },
+  "properties": {
+    "title": "Propriétés",
+    "listTitle": "Propriétés de {name}",
+    "editTitle": "Propriété de {name}",
+    "all": "Toutes les propriétés",
+    "add": "Ajouter une propriété",
+    "newProperty": "Propriété",
+    "titleName": "Nom",
+    "titleLabel": "Libellé du titre",
+    "always": "toujours",
+    "name": "Nom",
+    "type": "Type",
+    "types": {
+      "text": "Texte",
+      "number": "Nombre",
+      "checkbox": "Case à cocher",
+      "date": "Date",
+      "select": "Sélection",
+      "multi": "Sélection multiple",
+      "status": "Statut",
+      "rating": "Note",
+      "url": "Lien (URL)",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "created": "Création",
+      "edited": "Modification",
+      "completed": "Achèvement"
+    },
+    "convertCount": "Changer le type convertit {count} valeur. | Changer le type convertit {count} valeurs.",
+    "dropCount": "{count} valeur ne peut pas être convertie et sera supprimée. | {count} valeurs ne peuvent pas être converties et seront supprimées.",
+    "changeType": "Changer le type",
+    "role": "Rôle dans le jeu de données",
+    "roles": {
+      "none": "Aucun",
+      "done": "Terminé",
+      "due": "Échéance"
+    },
+    "doneHint": "Les éléments cochés, ou dont le statut fait partie du groupe Terminé, sont considérés comme terminés : ils passent dans la section Terminé et quittent Aujourd’hui.",
+    "dueHint": "L’échéance place les éléments dans Aujourd’hui et À venir, et les rappels s’y réfèrent.",
+    "number": {
+      "format": "Format",
+      "number": "Nombre",
+      "percent": "Pourcentage",
+      "currency": "Devise",
+      "decimals": "Décimales",
+      "asEntered": "Comme saisi",
+      "currencyCode": "Code de devise",
+      "unit": "Unité",
+      "grouping": "Séparer les milliers"
+    },
+    "range": "Avec une date de fin",
+    "options": "Options",
+    "addOption": "Ajouter une option",
+    "newOption": "Option",
+    "optionName": "Nom de l’option",
+    "optionColor": "Couleur de {name}",
+    "deleteOption": "Supprimer {name}",
+    "deleteOptionTitle": "Supprimer l’option « {name} » ?",
+    "deleteOptionMessage": "Les éléments qui l’ont la perdent.",
+    "optionDeleted": "Option « {name} » supprimée",
+    "deleteProperty": "Supprimer la propriété",
+    "deleteTitle": "Supprimer la propriété « {name} » ?",
+    "deleteMessage": "Ses valeurs sont supprimées de tous les éléments.",
+    "delete": "Supprimer",
+    "deleted": "Propriété « {name} » supprimée",
+    "status": {
+      "notStarted": "Pas commencé",
+      "inProgress": "En cours",
+      "done": "Terminé"
+    }
+  },
+  "views": {
+    "layout": "Disposition",
+    "layouts": {
+      "list": "Liste",
+      "table": "Tableau",
+      "board": "Kanban",
+      "gallery": "Galerie"
+    },
+    "noValue": "Aucune valeur",
+    "checked": "Coché",
+    "unchecked": "Non coché",
+    "statusGroups": {
+      "todo": "À faire",
+      "progress": "En cours",
+      "done": "Terminé"
+    }
+  },
+  "items": {
+    "new": "Nouvel élément",
+    "add": "Ajouter",
+    "addButton": "Ajouter",
+    "title": "Titre",
+    "untitled": "Sans titre",
+    "open": "Ouvrir",
+    "detail": "Détail de l’élément",
+    "menu": "Actions de l’élément",
+    "done": "Terminé",
+    "star": "Ajouter aux favoris",
+    "resize": "Faire glisser pour changer la largeur",
+    "doneSection": "Terminés ({count})",
+    "subtasks": "Sous-tâches",
+    "subtaskCount": "{done} sous-tâches terminées sur {all}",
+    "addSubtask": "Ajouter une sous-tâche",
+    "notes": "Notes",
+    "notesPlaceholder": "Ajouter des notes…",
+    "noReminders": "Aucun rappel",
+    "created": "Créé {time}",
+    "edited": "Modifié {time}",
+    "duplicate": "Dupliquer",
+    "moveToTrash": "Mettre à la corbeille",
+    "trashed": "Élément mis à la corbeille | {count} éléments mis à la corbeille",
+    "moveTo": "Déplacer vers…",
+    "moveTitle": "Déplacer « {title} » vers {name} ?",
+    "moveKeeps": "Le titre, les notes, les sous-tâches et les pièces jointes sont déplacés avec l’élément, ainsi que chaque valeur pour laquelle il existe là-bas une propriété de même nom et de même type.",
+    "moveDrops": "{name} n’a pas de propriété de même nom et de même type pour :",
+    "move": "Déplacer",
+    "moved": "Déplacé vers {name} | {count} éléments déplacés vers {name}",
+    "noOtherDataset": "Il n’y a aucun autre jeu de données vers lequel le déplacer.",
+    "conflictCopy": "Ceci est une copie créée lorsque l’élément a été modifié à deux endroits en même temps.",
+    "openOriginal": "Ouvrir l’original",
+    "dismissConflict": "Garder les deux"
+  },
+  "values": {
+    "empty": "Vide",
+    "checked": "Oui",
+    "clear": "Effacer",
+    "searchOrCreate": "Rechercher ou ajouter une option",
+    "createOption": "Ajouter « {name} »",
+    "rating": "{n} sur 5",
+    "time": "Heure",
+    "end": "Fin",
+    "endTime": "Heure de fin",
+    "withTime": "Heure",
+    "openLink": "Ouvrir"
+  },
+  "format": {
+    "title": "Format",
+    "h1": "Titre",
+    "h2": "Sous-titre",
+    "normal": "Texte",
+    "bullets": "Liste à puces",
+    "numbers": "Liste numérotée",
+    "bold": "Gras",
+    "italic": "Italique",
+    "underline": "Souligné",
+    "clear": "Effacer la mise en forme"
+  },
+  "trash": {
+    "restore": "Restaurer",
+    "delete": "Supprimer définitivement",
+    "deleteTitle": "Supprimer définitivement « {name} » ?",
+    "deleteMessage": "Cette action est irréversible.",
+    "empty": "Vider la corbeille",
+    "emptyTitle": "Vider la corbeille ?",
+    "emptyMessage": "Tout ce qui se trouve dans la corbeille sera supprimé définitivement. Cette action est irréversible.",
+    "period": "Le contenu de la corbeille est supprimé définitivement au bout de {count} jour. | Le contenu de la corbeille est supprimé définitivement au bout de {count} jours.",
+    "kept": "Le contenu de la corbeille est conservé jusqu’à ce que vous le supprimiez.",
+    "nothing": "La corbeille est vide.",
+    "dataset": "Jeu de données"
+  },
+  "archive": {
+    "nothing": "Rien n’est archivé."
+  },
+  "undo": {
+    "tooLate": "Ce changement a déjà été envoyé et ne peut plus être annulé."
   }
 }

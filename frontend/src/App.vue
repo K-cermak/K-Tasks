@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { setLucideProps } from '@lucide/vue'
 import AppSnackbar from '@/components/AppSnackbar.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
+import PromptDialog from '@/components/PromptDialog.vue'
 import { applyLocale, applyTimeFormat, deviceLocale, textIn } from '@/i18n'
 import { setYesWord } from '@/db/repo'
 import { registerServiceWorker, trackVisualViewport } from '@/pwa'
@@ -105,5 +106,6 @@ watch(
 <template>
   <RouterView />
   <ConfirmDialog />
+  <PromptDialog />
   <AppSnackbar />
 </template>

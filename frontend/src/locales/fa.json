@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "بله"
+  },
+  "dates": {
+    "today": "امروز",
+    "tomorrow": "فردا",
+    "yesterday": "دیروز"
+  },
+  "colors": {
+    "red": "قرمز",
+    "orange": "نارنجی",
+    "amber": "کهربایی",
+    "lime": "لیمویی",
+    "green": "سبز",
+    "teal": "سبزآبی",
+    "cyan": "فیروزه‌ای",
+    "blue": "آبی",
+    "indigo": "نیلی",
+    "violet": "بنفش",
+    "pink": "صورتی",
+    "brown": "قهوه‌ای",
+    "graphite": "گرافیتی"
+  },
+  "datasets": {
+    "new": "مجموعه‌داده جدید",
+    "name": "نام",
+    "namePlaceholder": "نام مجموعه‌داده",
+    "create": "ایجاد",
+    "icon": "نماد",
+    "color": "رنگ",
+    "iconAndColor": "نماد و رنگ",
+    "template": "الگو",
+    "templateHint": "الگو فقط ویژگی‌ها را می‌سازد. بعداً می‌توانید همه چیز را تغییر دهید.",
+    "myTemplates": "الگوهای من",
+    "templateMenu": "کارهای مربوط به {name}",
+    "renameTemplate": "تغییر نام الگو",
+    "deleteTemplate": "حذف الگو",
+    "deleteTemplateTitle": "الگوی «{name}» حذف شود؟",
+    "deleteTemplateMessage": "مجموعه‌داده‌هایی که از آن ساخته شده‌اند تغییری نمی‌کنند.",
+    "menu": "کارهای مجموعه‌داده",
+    "rename": "تغییر نام",
+    "renameTitle": "تغییر نام مجموعه‌داده",
+    "saveAsTemplate": "ذخیره به‌عنوان الگو",
+    "saveAsTemplateTitle": "ذخیره به‌عنوان الگو",
+    "templateSaved": "به‌عنوان الگوی «{name}» ذخیره شد",
+    "archive": "بایگانی",
+    "unarchive": "خروج از بایگانی",
+    "archived": "«{name}» بایگانی شد",
+    "unarchived": "«{name}» به کتابخانه برگشت",
+    "archivedBadge": "بایگانی‌شده",
+    "moveToTrash": "انتقال به سطل زباله",
+    "trashed": "«{name}» به سطل زباله منتقل شد",
+    "addToPage": "افزودن به صفحه",
+    "addedToPage": "به {name} اضافه شد",
+    "onPages": "در صفحه‌ها:",
+    "onNoPage": "هنوز در هیچ صفحه‌ای نیست",
+    "itemCount": "{count} مورد | {count} مورد",
+    "doneCount": "{count} انجام‌شده"
+  },
+  "templates": {
+    "tasks": {
+      "name": "کارها"
+    },
+    "tasksPriority": {
+      "name": "کارها با اولویت"
+    },
+    "shopping": {
+      "name": "خرید"
+    },
+    "books": {
+      "name": "کتاب‌ها"
+    },
+    "films": {
+      "name": "فیلم‌ها و سریال‌ها"
+    },
+    "wishlist": {
+      "name": "فهرست آرزوها"
+    },
+    "recipes": {
+      "name": "دستور پخت‌ها"
+    },
+    "project": {
+      "name": "پروژه"
+    },
+    "blank": {
+      "name": "خالی",
+      "description": "فقط یک عنوان؛ ویژگی‌های خودتان را اضافه کنید."
+    },
+    "minutes": "دقیقه",
+    "props": {
+      "done": "انجام‌شده",
+      "due": "موعد",
+      "priority": "اولویت",
+      "tags": "برچسب‌ها",
+      "bought": "خریده‌شده",
+      "quantity": "مقدار",
+      "shop": "فروشگاه",
+      "status": "وضعیت",
+      "author": "نویسنده",
+      "rating": "امتیاز",
+      "finished": "تمام‌شده",
+      "genre": "ژانر",
+      "pages": "صفحه‌ها",
+      "type": "نوع",
+      "year": "سال",
+      "price": "قیمت",
+      "link": "پیوند",
+      "for": "برای",
+      "category": "دسته",
+      "time": "زمان",
+      "source": "منبع"
+    },
+    "options": {
+      "high": "زیاد",
+      "medium": "متوسط",
+      "low": "کم",
+      "wantToRead": "برای خواندن",
+      "reading": "در حال خواندن",
+      "read": "خوانده‌شده",
+      "wantToWatch": "برای تماشا",
+      "watching": "در حال تماشا",
+      "watched": "تماشاشده",
+      "film": "فیلم",
+      "series": "سریال",
+      "notStarted": "شروع‌نشده",
+      "inProgress": "در حال انجام",
+      "done": "انجام‌شده"
+    }
+  },
+  "properties": {
+    "title": "ویژگی‌ها",
+    "listTitle": "ویژگی‌های {name}",
+    "editTitle": "ویژگی {name}",
+    "all": "همه ویژگی‌ها",
+    "add": "افزودن ویژگی",
+    "newProperty": "ویژگی",
+    "titleName": "نام",
+    "titleLabel": "برچسب عنوان",
+    "always": "همیشه",
+    "name": "نام",
+    "type": "نوع",
+    "types": {
+      "text": "متن",
+      "number": "عدد",
+      "checkbox": "کادر انتخاب",
+      "date": "تاریخ",
+      "select": "انتخاب",
+      "multi": "انتخاب چندگانه",
+      "status": "وضعیت",
+      "rating": "امتیاز",
+      "url": "پیوند (URL)",
+      "email": "ایمیل",
+      "phone": "تلفن",
+      "created": "زمان ایجاد",
+      "edited": "زمان ویرایش",
+      "completed": "زمان انجام"
+    },
+    "convertCount": "با تغییر نوع، {count} مقدار تبدیل می‌شود. | با تغییر نوع، {count} مقدار تبدیل می‌شود.",
+    "dropCount": "{count} مقدار قابل تبدیل نیست و حذف می‌شود. | {count} مقدار قابل تبدیل نیست و حذف می‌شود.",
+    "changeType": "تغییر نوع",
+    "role": "نقش در مجموعه‌داده",
+    "roles": {
+      "none": "هیچ",
+      "done": "انجام‌شده",
+      "due": "موعد"
+    },
+    "doneHint": "مورد‌هایی که تیک خورده‌اند یا وضعیتشان در گروه انجام‌شده است، انجام‌شده به حساب می‌آیند: به بخش انجام‌شده می‌روند و از امروز خارج می‌شوند.",
+    "dueHint": "موعد، مورد‌ها را در امروز و پیش‌رو نشان می‌دهد و یادآوری‌ها بر اساس آن انجام می‌شوند.",
+    "number": {
+      "format": "قالب",
+      "number": "عدد",
+      "percent": "درصد",
+      "currency": "واحد پول",
+      "decimals": "رقم‌های اعشار",
+      "asEntered": "همان‌طور که وارد شده",
+      "currencyCode": "کد واحد پول",
+      "unit": "واحد",
+      "grouping": "جداکردن هزارگان"
+    },
+    "range": "با تاریخ پایان",
+    "options": "گزینه‌ها",
+    "addOption": "افزودن گزینه",
+    "newOption": "گزینه",
+    "optionName": "نام گزینه",
+    "optionColor": "رنگ {name}",
+    "deleteOption": "حذف {name}",
+    "deleteOptionTitle": "گزینه «{name}» حذف شود؟",
+    "deleteOptionMessage": "مورد‌هایی که این گزینه را دارند، آن را از دست می‌دهند.",
+    "optionDeleted": "گزینه «{name}» حذف شد",
+    "deleteProperty": "حذف ویژگی",
+    "deleteTitle": "ویژگی «{name}» حذف شود؟",
+    "deleteMessage": "مقدارهای آن از همه مورد‌ها حذف می‌شوند.",
+    "delete": "حذف",
+    "deleted": "ویژگی «{name}» حذف شد",
+    "status": {
+      "notStarted": "شروع‌نشده",
+      "inProgress": "در حال انجام",
+      "done": "انجام‌شده"
+    }
+  },
+  "views": {
+    "layout": "چیدمان",
+    "layouts": {
+      "list": "فهرست",
+      "table": "جدول",
+      "board": "تخته",
+      "gallery": "گالری"
+    },
+    "noValue": "بدون مقدار",
+    "checked": "تیک‌خورده",
+    "unchecked": "بدون تیک",
+    "statusGroups": {
+      "todo": "برای انجام",
+      "progress": "در حال انجام",
+      "done": "انجام‌شده"
+    }
+  },
+  "items": {
+    "new": "مورد جدید",
+    "add": "افزودن",
+    "addButton": "افزودن",
+    "title": "عنوان",
+    "untitled": "بدون عنوان",
+    "open": "باز کردن",
+    "detail": "جزئیات مورد",
+    "menu": "کارهای مورد",
+    "done": "انجام‌شده",
+    "star": "ستاره‌دار کردن",
+    "resize": "برای تغییر پهنا بکشید",
+    "doneSection": "انجام‌شده ({count})",
+    "subtasks": "زیرکارها",
+    "subtaskCount": "{done} از {all} زیرکار انجام شده",
+    "addSubtask": "افزودن زیرکار",
+    "notes": "یادداشت‌ها",
+    "notesPlaceholder": "افزودن یادداشت…",
+    "noReminders": "بدون یادآوری",
+    "created": "ایجاد: {time}",
+    "edited": "ویرایش: {time}",
+    "duplicate": "تکثیر",
+    "moveToTrash": "انتقال به سطل زباله",
+    "trashed": "مورد به سطل زباله منتقل شد | {count} مورد به سطل زباله منتقل شد",
+    "moveTo": "انتقال به…",
+    "moveTitle": "«{title}» به {name} منتقل شود؟",
+    "moveKeeps": "عنوان، یادداشت‌ها، زیرکارها و پیوست‌ها همراه آن منتقل می‌شوند، و همچنین هر مقداری که در آنجا ویژگی‌ای با همان نام و نوع داشته باشد.",
+    "moveDrops": "{name} ویژگی‌ای با همان نام و نوع برای این موارد ندارد:",
+    "move": "انتقال",
+    "moved": "به {name} منتقل شد | {count} مورد به {name} منتقل شد",
+    "noOtherDataset": "مجموعه‌داده دیگری برای انتقال وجود ندارد.",
+    "conflictCopy": "این یک رونوشت است که وقتی مورد هم‌زمان در دو جا ویرایش شد، ساخته شد.",
+    "openOriginal": "باز کردن نسخه اصلی",
+    "dismissConflict": "نگه‌داشتن هر دو"
+  },
+  "values": {
+    "empty": "خالی",
+    "checked": "بله",
+    "clear": "پاک کردن",
+    "searchOrCreate": "جستجو یا افزودن گزینه",
+    "createOption": "افزودن «{name}»",
+    "rating": "{n} از 5",
+    "time": "ساعت",
+    "end": "پایان",
+    "endTime": "ساعت پایان",
+    "withTime": "ساعت",
+    "openLink": "باز کردن"
+  },
+  "format": {
+    "title": "قالب‌بندی",
+    "h1": "سرعنوان",
+    "h2": "زیرعنوان",
+    "normal": "متن",
+    "bullets": "فهرست نشانه‌دار",
+    "numbers": "فهرست شماره‌دار",
+    "bold": "پررنگ",
+    "italic": "کج",
+    "underline": "زیرخط",
+    "clear": "پاک کردن قالب‌بندی"
+  },
+  "trash": {
+    "restore": "بازگردانی",
+    "delete": "حذف برای همیشه",
+    "deleteTitle": "«{name}» برای همیشه حذف شود؟",
+    "deleteMessage": "این کار برگشت‌پذیر نیست.",
+    "empty": "خالی کردن سطل زباله",
+    "emptyTitle": "سطل زباله خالی شود؟",
+    "emptyMessage": "همه چیزهای داخل سطل زباله برای همیشه حذف می‌شوند. این کار برگشت‌پذیر نیست.",
+    "period": "چیزهای داخل سطل زباله پس از {count} روز برای همیشه حذف می‌شوند. | چیزهای داخل سطل زباله پس از {count} روز برای همیشه حذف می‌شوند.",
+    "kept": "چیزهای داخل سطل زباله تا وقتی آن‌ها را حذف نکنید، همان‌جا می‌مانند.",
+    "nothing": "سطل زباله خالی است.",
+    "dataset": "مجموعه‌داده"
+  },
+  "archive": {
+    "nothing": "هیچ چیزی بایگانی نشده است."
+  },
+  "undo": {
+    "tooLate": "این تغییر قبلاً ارسال شده و دیگر قابل واگرد نیست."
   }
 }

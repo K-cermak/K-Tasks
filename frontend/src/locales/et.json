@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Jah"
+  },
+  "dates": {
+    "today": "Täna",
+    "tomorrow": "Homme",
+    "yesterday": "Eile"
+  },
+  "colors": {
+    "red": "Punane",
+    "orange": "Oranž",
+    "amber": "Merevaik",
+    "lime": "Laimiroheline",
+    "green": "Roheline",
+    "teal": "Sinakasroheline",
+    "cyan": "Tsüaan",
+    "blue": "Sinine",
+    "indigo": "Indigo",
+    "violet": "Violetne",
+    "pink": "Roosa",
+    "brown": "Pruun",
+    "graphite": "Grafiit"
+  },
+  "datasets": {
+    "new": "Uus andmekogum",
+    "name": "Nimi",
+    "namePlaceholder": "Andmekogumi nimi",
+    "create": "Loo",
+    "icon": "Ikoon",
+    "color": "Värv",
+    "iconAndColor": "Ikoon ja värv",
+    "template": "Mall",
+    "templateHint": "Mall loob ainult omadused. Hiljem saad kõike muuta.",
+    "myTemplates": "Minu mallid",
+    "templateMenu": "Toimingud: {name}",
+    "renameTemplate": "Nimeta mall ümber",
+    "deleteTemplate": "Kustuta mall",
+    "deleteTemplateTitle": "Kas kustutada mall „{name}“?",
+    "deleteTemplateMessage": "Selle põhjal loodud andmekogumid jäävad muutmata.",
+    "menu": "Andmekogumi toimingud",
+    "rename": "Nimeta ümber",
+    "renameTitle": "Nimeta andmekogum ümber",
+    "saveAsTemplate": "Salvesta mallina",
+    "saveAsTemplateTitle": "Salvesta mallina",
+    "templateSaved": "Salvestatud mallina „{name}“",
+    "archive": "Arhiveeri",
+    "unarchive": "Taasta arhiivist",
+    "archived": "„{name}“ on arhiveeritud",
+    "unarchived": "„{name}“ on taas teegis",
+    "archivedBadge": "Arhiveeritud",
+    "moveToTrash": "Tõsta prügikasti",
+    "trashed": "„{name}“ tõsteti prügikasti",
+    "addToPage": "Lisa lehele",
+    "addedToPage": "Lisatud lehele {name}",
+    "onPages": "Lehtedel:",
+    "onNoPage": "Pole veel ühelgi lehel",
+    "itemCount": "{count} kirje | {count} kirjet",
+    "doneCount": "{count} tehtud"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Ülesanded"
+    },
+    "tasksPriority": {
+      "name": "Ülesanded prioriteediga"
+    },
+    "shopping": {
+      "name": "Ostud"
+    },
+    "books": {
+      "name": "Raamatud"
+    },
+    "films": {
+      "name": "Filmid ja sarjad"
+    },
+    "wishlist": {
+      "name": "Soovinimekiri"
+    },
+    "recipes": {
+      "name": "Retseptid"
+    },
+    "project": {
+      "name": "Projekt"
+    },
+    "blank": {
+      "name": "Tühi",
+      "description": "Ainult pealkiri; lisa omadused ise."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Tehtud",
+      "due": "Tähtaeg",
+      "priority": "Prioriteet",
+      "tags": "Sildid",
+      "bought": "Ostetud",
+      "quantity": "Kogus",
+      "shop": "Pood",
+      "status": "Olek",
+      "author": "Autor",
+      "rating": "Hinnang",
+      "finished": "Läbi loetud",
+      "genre": "Žanr",
+      "pages": "Lehekülgi",
+      "type": "Tüüp",
+      "year": "Aasta",
+      "price": "Hind",
+      "link": "Link",
+      "for": "Kellele",
+      "category": "Kategooria",
+      "time": "Aeg",
+      "source": "Allikas"
+    },
+    "options": {
+      "high": "Kõrge",
+      "medium": "Keskmine",
+      "low": "Madal",
+      "wantToRead": "Tahan lugeda",
+      "reading": "Loen",
+      "read": "Loetud",
+      "wantToWatch": "Tahan vaadata",
+      "watching": "Vaatan",
+      "watched": "Vaadatud",
+      "film": "Film",
+      "series": "Sari",
+      "notStarted": "Alustamata",
+      "inProgress": "Pooleli",
+      "done": "Tehtud"
+    }
+  },
+  "properties": {
+    "title": "Omadused",
+    "listTitle": "Omadused: {name}",
+    "editTitle": "Omadus: {name}",
+    "all": "Kõik omadused",
+    "add": "Lisa omadus",
+    "newProperty": "Omadus",
+    "titleName": "Nimi",
+    "titleLabel": "Pealkirja silt",
+    "always": "alati",
+    "name": "Nimi",
+    "type": "Tüüp",
+    "types": {
+      "text": "Tekst",
+      "number": "Arv",
+      "checkbox": "Märkeruut",
+      "date": "Kuupäev",
+      "select": "Valik",
+      "multi": "Mitmikvalik",
+      "status": "Olek",
+      "rating": "Hinnang",
+      "url": "Link (URL)",
+      "email": "E-post",
+      "phone": "Telefon",
+      "created": "Loodud",
+      "edited": "Muudetud",
+      "completed": "Lõpetatud"
+    },
+    "convertCount": "Tüübi muutmine teisendab {count} väärtuse. | Tüübi muutmine teisendab {count} väärtust.",
+    "dropCount": "{count} väärtust ei saa teisendada ja see kustutatakse. | {count} väärtust ei saa teisendada ja need kustutatakse.",
+    "changeType": "Muuda tüüpi",
+    "role": "Roll andmekogumis",
+    "roles": {
+      "none": "Puudub",
+      "done": "Tehtud",
+      "due": "Tähtaeg"
+    },
+    "doneHint": "Kirjed, mis on märgitud või mille olek on grupis Tehtud, loetakse tehtuks: need liiguvad jaotisse Tehtud ja kaovad vaatest Täna.",
+    "dueHint": "Tähtaja järgi jõuavad kirjed vaadetesse Täna ja Tulemas ning selle järgi tulevad ka meeldetuletused.",
+    "number": {
+      "format": "Vorming",
+      "number": "Arv",
+      "percent": "Protsent",
+      "currency": "Valuuta",
+      "decimals": "Komakohad",
+      "asEntered": "Nagu sisestatud",
+      "currencyCode": "Valuutakood",
+      "unit": "Ühik",
+      "grouping": "Rühmita tuhanded"
+    },
+    "range": "Lõppkuupäevaga",
+    "options": "Valikud",
+    "addOption": "Lisa valik",
+    "newOption": "Valik",
+    "optionName": "Valiku nimi",
+    "optionColor": "Valiku {name} värv",
+    "deleteOption": "Kustuta {name}",
+    "deleteOptionTitle": "Kas kustutada valik „{name}“?",
+    "deleteOptionMessage": "Kirjed, millel see on, kaotavad selle.",
+    "optionDeleted": "Valik „{name}“ kustutati",
+    "deleteProperty": "Kustuta omadus",
+    "deleteTitle": "Kas kustutada omadus „{name}“?",
+    "deleteMessage": "Selle väärtused kustutatakse kõigist kirjetest.",
+    "delete": "Kustuta",
+    "deleted": "Omadus „{name}“ kustutati",
+    "status": {
+      "notStarted": "Alustamata",
+      "inProgress": "Pooleli",
+      "done": "Tehtud"
+    }
+  },
+  "views": {
+    "layout": "Paigutus",
+    "layouts": {
+      "list": "Loend",
+      "table": "Tabel",
+      "board": "Tahvel",
+      "gallery": "Galerii"
+    },
+    "noValue": "Väärtuseta",
+    "checked": "Märgitud",
+    "unchecked": "Märkimata",
+    "statusGroups": {
+      "todo": "Teha",
+      "progress": "Pooleli",
+      "done": "Tehtud"
+    }
+  },
+  "items": {
+    "new": "Uus kirje",
+    "add": "Lisa",
+    "addButton": "Lisa",
+    "title": "Pealkiri",
+    "untitled": "Pealkirjata",
+    "open": "Ava",
+    "detail": "Kirje üksikasjad",
+    "menu": "Kirje toimingud",
+    "done": "Tehtud",
+    "star": "Lisa tärn",
+    "resize": "Lohista laiuse muutmiseks",
+    "doneSection": "Tehtud ({count})",
+    "subtasks": "Alamülesanded",
+    "subtaskCount": "{all} alamülesandest {done} tehtud",
+    "addSubtask": "Lisa alamülesanne",
+    "notes": "Märkmed",
+    "notesPlaceholder": "Lisa märkmeid…",
+    "noReminders": "Meeldetuletusi pole",
+    "created": "Loodud {time}",
+    "edited": "Muudetud {time}",
+    "duplicate": "Tee koopia",
+    "moveToTrash": "Tõsta prügikasti",
+    "trashed": "Kirje tõsteti prügikasti | {count} kirjet tõsteti prügikasti",
+    "moveTo": "Teisalda…",
+    "moveTitle": "Kas teisaldada „{title}“ andmekogumisse {name}?",
+    "moveKeeps": "Pealkiri, märkmed, alamülesanded ja manused liiguvad kaasa, samuti iga väärtus, millele on seal sama nime ja tüübiga omadus.",
+    "moveDrops": "Andmekogumis {name} pole sama nime ja tüübiga omadust järgmistele:",
+    "move": "Teisalda",
+    "moved": "Teisaldati andmekogumisse {name} | {count} kirjet teisaldati andmekogumisse {name}",
+    "noOtherDataset": "Pole ühtegi teist andmekogumit, kuhu seda teisaldada.",
+    "conflictCopy": "See on koopia, mis loodi, kui kirjet muudeti korraga kahes kohas.",
+    "openOriginal": "Ava originaal",
+    "dismissConflict": "Säilita mõlemad"
+  },
+  "values": {
+    "empty": "Tühi",
+    "checked": "Jah",
+    "clear": "Tühjenda",
+    "searchOrCreate": "Otsi või lisa valik",
+    "createOption": "Lisa „{name}“",
+    "rating": "{n} / 5",
+    "time": "Kellaaeg",
+    "end": "Lõpp",
+    "endTime": "Lõpuaeg",
+    "withTime": "Kellaaeg",
+    "openLink": "Ava"
+  },
+  "format": {
+    "title": "Vorming",
+    "h1": "Pealkiri",
+    "h2": "Alapealkiri",
+    "normal": "Tekst",
+    "bullets": "Täpploend",
+    "numbers": "Nummerdatud loend",
+    "bold": "Paks",
+    "italic": "Kaldkiri",
+    "underline": "Allakriipsutus",
+    "clear": "Eemalda vorming"
+  },
+  "trash": {
+    "restore": "Taasta",
+    "delete": "Kustuta jäädavalt",
+    "deleteTitle": "Kas kustutada „{name}“ jäädavalt?",
+    "deleteMessage": "Seda ei saa tagasi võtta.",
+    "empty": "Tühjenda prügikast",
+    "emptyTitle": "Kas tühjendada prügikast?",
+    "emptyMessage": "Kõik prügikastis olev kustutatakse jäädavalt. Seda ei saa tagasi võtta.",
+    "period": "Prügikastis olev kustutatakse lõplikult {count} päeva pärast. | Prügikastis olev kustutatakse lõplikult {count} päeva pärast.",
+    "kept": "Prügikastis olev jääb sinna, kuni sa selle kustutad.",
+    "nothing": "Prügikast on tühi.",
+    "dataset": "Andmekogum"
+  },
+  "archive": {
+    "nothing": "Midagi pole arhiveeritud."
+  },
+  "undo": {
+    "tooLate": "See on juba saadetud ja seda ei saa tagasi võtta."
   }
 }

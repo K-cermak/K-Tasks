@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Da"
+  },
+  "dates": {
+    "today": "Astăzi",
+    "tomorrow": "Mâine",
+    "yesterday": "Ieri"
+  },
+  "colors": {
+    "red": "Roșu",
+    "orange": "Portocaliu",
+    "amber": "Chihlimbar",
+    "lime": "Verde-lime",
+    "green": "Verde",
+    "teal": "Verde-albăstrui",
+    "cyan": "Cyan",
+    "blue": "Albastru",
+    "indigo": "Indigo",
+    "violet": "Violet",
+    "pink": "Roz",
+    "brown": "Maro",
+    "graphite": "Grafit"
+  },
+  "datasets": {
+    "new": "Set de date nou",
+    "name": "Nume",
+    "namePlaceholder": "Numele setului de date",
+    "create": "Creați",
+    "icon": "Pictogramă",
+    "color": "Culoare",
+    "iconAndColor": "Pictogramă și culoare",
+    "template": "Șablon",
+    "templateHint": "Un șablon configurează doar proprietățile. Puteți schimba totul mai târziu.",
+    "myTemplates": "Șabloanele mele",
+    "templateMenu": "Acțiuni pentru {name}",
+    "renameTemplate": "Redenumiți șablonul",
+    "deleteTemplate": "Ștergeți șablonul",
+    "deleteTemplateTitle": "Ștergeți șablonul „{name}”?",
+    "deleteTemplateMessage": "Seturile de date create din el rămân neschimbate.",
+    "menu": "Acțiuni pentru setul de date",
+    "rename": "Redenumiți",
+    "renameTitle": "Redenumiți setul de date",
+    "saveAsTemplate": "Salvați ca șablon",
+    "saveAsTemplateTitle": "Salvați ca șablon",
+    "templateSaved": "Salvat ca șablonul „{name}”",
+    "archive": "Arhivați",
+    "unarchive": "Dezarhivați",
+    "archived": "„{name}” a fost arhivat",
+    "unarchived": "„{name}” a revenit în bibliotecă",
+    "archivedBadge": "Arhivat",
+    "moveToTrash": "Mutați în coșul de gunoi",
+    "trashed": "„{name}” a fost mutat în coșul de gunoi",
+    "addToPage": "Adăugați pe pagină",
+    "addedToPage": "Adăugat pe {name}",
+    "onPages": "Pe paginile:",
+    "onNoPage": "Nu este încă pe nicio pagină",
+    "itemCount": "{count} element | {count} elemente | {count} de elemente",
+    "doneCount": "finalizate: {count}"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Sarcini"
+    },
+    "tasksPriority": {
+      "name": "Sarcini cu prioritate"
+    },
+    "shopping": {
+      "name": "Cumpărături"
+    },
+    "books": {
+      "name": "Cărți"
+    },
+    "films": {
+      "name": "Filme și seriale"
+    },
+    "wishlist": {
+      "name": "Listă de dorințe"
+    },
+    "recipes": {
+      "name": "Rețete"
+    },
+    "project": {
+      "name": "Proiect"
+    },
+    "blank": {
+      "name": "Gol",
+      "description": "Doar un titlu; adăugați propriile proprietăți."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Finalizat",
+      "due": "Termen",
+      "priority": "Prioritate",
+      "tags": "Etichete",
+      "bought": "Cumpărat",
+      "quantity": "Cantitate",
+      "shop": "Magazin",
+      "status": "Stare",
+      "author": "Autor",
+      "rating": "Evaluare",
+      "finished": "Terminat",
+      "genre": "Gen",
+      "pages": "Pagini",
+      "type": "Tip",
+      "year": "An",
+      "price": "Preț",
+      "link": "Link",
+      "for": "Pentru",
+      "category": "Categorie",
+      "time": "Durată",
+      "source": "Sursă"
+    },
+    "options": {
+      "high": "Ridicată",
+      "medium": "Medie",
+      "low": "Scăzută",
+      "wantToRead": "De citit",
+      "reading": "În curs de citire",
+      "read": "Citit",
+      "wantToWatch": "De văzut",
+      "watching": "În curs de vizionare",
+      "watched": "Văzut",
+      "film": "Film",
+      "series": "Serial",
+      "notStarted": "Neînceput",
+      "inProgress": "În desfășurare",
+      "done": "Finalizat"
+    }
+  },
+  "properties": {
+    "title": "Proprietăți",
+    "listTitle": "Proprietățile pentru {name}",
+    "editTitle": "Proprietate pentru {name}",
+    "all": "Toate proprietățile",
+    "add": "Adăugați o proprietate",
+    "newProperty": "Proprietate",
+    "titleName": "Nume",
+    "titleLabel": "Eticheta titlului",
+    "always": "întotdeauna",
+    "name": "Nume",
+    "type": "Tip",
+    "types": {
+      "text": "Text",
+      "number": "Număr",
+      "checkbox": "Casetă de selectare",
+      "date": "Dată",
+      "select": "Selecție",
+      "multi": "Selecție multiplă",
+      "status": "Stare",
+      "rating": "Evaluare",
+      "url": "Link (URL)",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "created": "Creat",
+      "edited": "Editat",
+      "completed": "Finalizat"
+    },
+    "convertCount": "Schimbarea tipului convertește {count} valoare. | Schimbarea tipului convertește {count} valori. | Schimbarea tipului convertește {count} de valori.",
+    "dropCount": "{count} valoare nu poate fi convertită și va fi ștearsă. | {count} valori nu pot fi convertite și vor fi șterse. | {count} de valori nu pot fi convertite și vor fi șterse.",
+    "changeType": "Schimbați tipul",
+    "role": "Rol în setul de date",
+    "roles": {
+      "none": "Niciunul",
+      "done": "Finalizat",
+      "due": "Termen"
+    },
+    "doneHint": "Elementele bifate sau a căror stare este în grupul Finalizat sunt considerate finalizate: ajung în secțiunea Finalizat și dispar din Astăzi.",
+    "dueHint": "Termenul pune elementele în Astăzi și Următoarele, iar mementourile se trimit după el.",
+    "number": {
+      "format": "Format",
+      "number": "Număr",
+      "percent": "Procent",
+      "currency": "Monedă",
+      "decimals": "Zecimale",
+      "asEntered": "Ca la introducere",
+      "currencyCode": "Codul monedei",
+      "unit": "Unitate",
+      "grouping": "Separați miile"
+    },
+    "range": "Cu dată de sfârșit",
+    "options": "Opțiuni",
+    "addOption": "Adăugați o opțiune",
+    "newOption": "Opțiune",
+    "optionName": "Numele opțiunii",
+    "optionColor": "Culoarea pentru {name}",
+    "deleteOption": "Ștergeți {name}",
+    "deleteOptionTitle": "Ștergeți opțiunea „{name}”?",
+    "deleteOptionMessage": "Elementele care o au o vor pierde.",
+    "optionDeleted": "Opțiunea „{name}” a fost ștearsă",
+    "deleteProperty": "Ștergeți proprietatea",
+    "deleteTitle": "Ștergeți proprietatea „{name}”?",
+    "deleteMessage": "Valorile ei sunt șterse din toate elementele.",
+    "delete": "Ștergeți",
+    "deleted": "Proprietatea „{name}” a fost ștearsă",
+    "status": {
+      "notStarted": "Neînceput",
+      "inProgress": "În desfășurare",
+      "done": "Finalizat"
+    }
+  },
+  "views": {
+    "layout": "Aspect",
+    "layouts": {
+      "list": "Listă",
+      "table": "Tabel",
+      "board": "Panou",
+      "gallery": "Galerie"
+    },
+    "noValue": "Fără valoare",
+    "checked": "Bifat",
+    "unchecked": "Nebifat",
+    "statusGroups": {
+      "todo": "De făcut",
+      "progress": "În desfășurare",
+      "done": "Finalizat"
+    }
+  },
+  "items": {
+    "new": "Element nou",
+    "add": "Adăugați",
+    "addButton": "Adăugați",
+    "title": "Titlu",
+    "untitled": "Fără titlu",
+    "open": "Deschideți",
+    "detail": "Detaliile elementului",
+    "menu": "Acțiuni pentru element",
+    "done": "Finalizat",
+    "star": "Marcați cu stea",
+    "resize": "Trageți pentru a schimba lățimea",
+    "doneSection": "Finalizat ({count})",
+    "subtasks": "Subsarcini",
+    "subtaskCount": "Subsarcini finalizate: {done} din {all}",
+    "addSubtask": "Adăugați o subsarcină",
+    "notes": "Note",
+    "notesPlaceholder": "Adăugați note…",
+    "noReminders": "Fără mementouri",
+    "created": "Creat {time}",
+    "edited": "Editat {time}",
+    "duplicate": "Duplicați",
+    "moveToTrash": "Mutați în coșul de gunoi",
+    "trashed": "Element mutat în coșul de gunoi | {count} elemente mutate în coșul de gunoi | {count} de elemente mutate în coșul de gunoi",
+    "moveTo": "Mutați în…",
+    "moveTitle": "Mutați „{title}” în {name}?",
+    "moveKeeps": "Titlul, notele, subsarcinile și atașamentele se mută odată cu el, la fel și fiecare valoare pentru care există acolo o proprietate cu același nume și tip.",
+    "moveDrops": "{name} nu are nicio proprietate cu același nume și tip pentru:",
+    "move": "Mutați",
+    "moved": "Mutat în {name} | {count} elemente mutate în {name} | {count} de elemente mutate în {name}",
+    "noOtherDataset": "Nu există alt set de date în care să fie mutat.",
+    "conflictCopy": "Aceasta este o copie creată când elementul a fost editat în două locuri în același timp.",
+    "openOriginal": "Deschideți originalul",
+    "dismissConflict": "Păstrați-le pe amândouă"
+  },
+  "values": {
+    "empty": "Gol",
+    "checked": "Da",
+    "clear": "Goliți",
+    "searchOrCreate": "Căutați sau adăugați o opțiune",
+    "createOption": "Adăugați „{name}”",
+    "rating": "{n} din 5",
+    "time": "Oră",
+    "end": "Sfârșit",
+    "endTime": "Ora de sfârșit",
+    "withTime": "Oră",
+    "openLink": "Deschideți"
+  },
+  "format": {
+    "title": "Formatare",
+    "h1": "Titlu",
+    "h2": "Subtitlu",
+    "normal": "Text",
+    "bullets": "Listă cu marcatori",
+    "numbers": "Listă numerotată",
+    "bold": "Aldin",
+    "italic": "Cursiv",
+    "underline": "Subliniat",
+    "clear": "Ștergeți formatarea"
+  },
+  "trash": {
+    "restore": "Restaurați",
+    "delete": "Ștergeți definitiv",
+    "deleteTitle": "Ștergeți definitiv „{name}”?",
+    "deleteMessage": "Acțiunea nu poate fi anulată.",
+    "empty": "Goliți coșul de gunoi",
+    "emptyTitle": "Goliți coșul de gunoi?",
+    "emptyMessage": "Tot ce se află în coșul de gunoi va fi șters definitiv. Acțiunea nu poate fi anulată.",
+    "period": "Ce se află în coșul de gunoi este șters definitiv după {count} zi. | Ce se află în coșul de gunoi este șters definitiv după {count} zile. | Ce se află în coșul de gunoi este șters definitiv după {count} de zile.",
+    "kept": "Ce se află în coșul de gunoi rămâne acolo până îl ștergeți.",
+    "nothing": "Coșul de gunoi este gol.",
+    "dataset": "Set de date"
+  },
+  "archive": {
+    "nothing": "Nu este nimic arhivat."
+  },
+  "undo": {
+    "tooLate": "A fost deja trimis și nu mai poate fi anulat."
   }
 }

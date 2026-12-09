@@ -75,6 +75,26 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await expect(page.locator('main, [role=main]').first()).toBeVisible()
       await expectAccessible(page, path)
     }
+
+    // A dataset with an item, its open detail, the property editor and the New dataset dialog.
+    await page.goto('/today')
+    await page.getByTestId('drawer').getByRole('link', { name: 'My tasks' }).click()
+    const title = `Checked in ${colorScheme}`
+    await page.getByTestId('add-row').fill(title)
+    await page.getByTestId('add-row').press('Enter')
+    const row = page.locator(`[data-item][data-title="${title}"]`)
+    await row.getByTestId('row-open').click()
+    await expect(page.getByTestId('item-detail')).toBeVisible()
+    await expectAccessible(page, 'dataset and item detail')
+    await page.getByTestId('properties-button').click()
+    await expectAccessible(page, 'properties')
+    await page.getByTestId('properties-list').getByRole('button').first().click()
+    await expectAccessible(page, 'property editor')
+    await page.keyboard.press('Escape')
+    await page.getByTestId('detail-close').click()
+    await row.getByTestId('row-done').click()
+    await page.getByTestId('done-toggle').click()
+    await expectAccessible(page, 'done section')
   })
 }
 

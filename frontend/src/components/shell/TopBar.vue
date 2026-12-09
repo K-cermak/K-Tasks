@@ -4,7 +4,9 @@ import { useRoute, useRouter } from 'vue-router'
 import { Menu, Search } from '@lucide/vue'
 import AppLogo from '@/components/AppLogo.vue'
 import branding from '@branding'
+import { useI18n } from 'vue-i18n'
 import { screens } from '@/screens'
+import { useLibraryStore } from '@/stores/library'
 import { iconButton } from '@/components/ui/menu'
 import SyncStatus from '@/components/SyncStatus.vue'
 import AccountMenu from './AccountMenu.vue'
@@ -15,10 +17,16 @@ import SettingsMenu from './SettingsMenu.vue'
 const props = defineProps<{ compact: boolean; phone: boolean; drawerOpen: boolean }>()
 const emit = defineEmits<{ menu: [] }>()
 const route = useRoute()
+const { t } = useI18n()
 const router = useRouter()
 const search = ref<{ focus: () => void } | null>(null)
 const searching = computed(() => !props.phone || route.name === 'search')
-const title = computed(() => screens[String(route.name)]?.title)
+const library = useLibraryStore()
+const title = computed(() => {
+  if (route.name === 'dataset') return library.all.find((d) => d.id === route.params.id)?.name
+  const key = screens[String(route.name)]?.title
+  return key ? t(key) : undefined
+})
 
 async function focusSearch(): Promise<void> {
   if (!searching.value) await router.push({ name: 'search' })
@@ -54,7 +62,7 @@ defineExpose({ focusSearch })
       <span
         class="min-w-0 flex-1 truncate ps-1.5 text-[calc(var(--type)*1.125)] font-semibold tracking-[-0.02em]"
         data-testid="screen-title"
-        >{{ title ? $t(title) : '' }}</span
+        >{{ title ?? '' }}</span
       >
       <button
         type="button"

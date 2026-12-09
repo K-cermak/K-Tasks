@@ -1,0 +1,96 @@
+/**
+ * How values read in the interface (SPEC 4.3, 6.2): numbers in their format, dates relative to
+ * today, and whether a due date is past. In the interface language through Intl.
+ */
+import { i18n } from '@/i18n'
+import { addDays, localDate } from '@/query/dates'
+import type { DateValue } from '@/db/values'
+
+export interface NumberConfig {
+  format?: 'number' | 'percent' | 'currency'
+  decimals?: number | null
+  currency?: string
+  unit?: string
+  grouping?: boolean
+}
+
+const locale = () => i18n.global.locale.value
+
+/** A number as its property shows it: "1 250 Kč", "50 %", "12 min", "1999". */
+export function formatNumber(value: number, config: NumberConfig, lang = locale()): string {
+  const digits =
+    typeof config.decimals === 'number'
+      ? { minimumFractionDigits: config.decimals, maximumFractionDigits: config.decimals }
+      : { maximumFractionDigits: 20 }
+  const options: Intl.NumberFormatOptions = { ...digits, useGrouping: config.grouping !== false }
+  let shown = value
+  if (config.format === 'percent') {
+    options.style = 'percent'
+    shown = value / 100
+  } else if (config.format === 'currency') {
+    options.style = 'currency'
+    options.currency = config.currency || 'EUR'
+    if (typeof config.decimals !== 'number') delete options.maximumFractionDigits
+  }
+  let text: string
+  try {
+    text = new Intl.NumberFormat(lang, options).format(shown)
+  } catch {
+    // An unknown currency code from another device.
+    text = new Intl.NumberFormat(lang, digits).format(value)
+  }
+  return config.unit ? `${text} ${config.unit}` : text
+}
+
+function utc(date: string): Date {
+  const [y, m, d] = date.split('-').map(Number) as [number, number, number]
+  return new Date(Date.UTC(y, m - 1, d))
+}
+
+/** A date as "Today", "Tomorrow", "Yesterday" or short, with its time; `relative` off for plain. */
+export function formatDate(text: string, today = localDate(Date.now()), relative = true): string {
+  const { t, d } = i18n.global
+  const date = text.slice(0, 10)
+  let label: string
+  if (relative && date === today) label = t('dates.today')
+  else if (relative && date === addDays(today, 1)) label = t('dates.tomorrow')
+  else if (relative && date === addDays(today, -1)) label = t('dates.yesterday')
+  else {
+    const sameYear = date.slice(0, 4) === today.slice(0, 4)
+    label = new Intl.DateTimeFormat(locale(), {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      ...(sameYear ? {} : { year: 'numeric' }),
+      timeZone: 'UTC',
+    }).format(utc(date))
+  }
+  if (text.length <= 10) return label
+  const [hours, minutes] = text.slice(11, 16).split(':').map(Number) as [number, number]
+  return `${label} ${d(new Date(2000, 0, 1, hours, minutes), 'time')}`
+}
+
+export function formatDateValue(value: DateValue, today?: string, relative = true): string {
+  const start = formatDate(value.start, today, relative)
+  return value.end ? `${start} – ${formatDate(value.end, today, relative)}` : start
+}
+
+/** Whether a due value is past (for a date-time, once its time has passed) or today (6.2). */
+export function dueState(value: DateValue, now = new Date()): 'past' | 'today' | null {
+  const today = localDate(now.getTime())
+  const date = value.start.slice(0, 10)
+  if (date < today) return 'past'
+  if (date > today) return null
+  if (value.start.length > 10) {
+    const pad = (n: number) => String(n).padStart(2, '0')
+    if (value.start.slice(11, 16) < `${pad(now.getHours())}:${pad(now.getMinutes())}`) return 'past'
+  }
+  return 'today'
+}
+
+/** A timestamp as a date with its time, or only its time when it is today. */
+export function formatMoment(ms: number): string {
+  const { d } = i18n.global
+  const sameDay = localDate(ms) === localDate(Date.now())
+  return d(new Date(ms), sameDay ? 'time' : 'dateTime')
+}

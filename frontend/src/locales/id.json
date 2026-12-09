@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Ya"
+  },
+  "dates": {
+    "today": "Hari ini",
+    "tomorrow": "Besok",
+    "yesterday": "Kemarin"
+  },
+  "colors": {
+    "red": "Merah",
+    "orange": "Oranye",
+    "amber": "Amber",
+    "lime": "Limau",
+    "green": "Hijau",
+    "teal": "Toska",
+    "cyan": "Sian",
+    "blue": "Biru",
+    "indigo": "Nila",
+    "violet": "Ungu",
+    "pink": "Merah muda",
+    "brown": "Cokelat",
+    "graphite": "Grafit"
+  },
+  "datasets": {
+    "new": "Dataset baru",
+    "name": "Nama",
+    "namePlaceholder": "Nama dataset",
+    "create": "Buat",
+    "icon": "Ikon",
+    "color": "Warna",
+    "iconAndColor": "Ikon dan warna",
+    "template": "Templat",
+    "templateHint": "Templat hanya menyiapkan properti. Anda dapat mengubah semuanya nanti.",
+    "myTemplates": "Templat saya",
+    "templateMenu": "Tindakan untuk {name}",
+    "renameTemplate": "Ganti nama templat",
+    "deleteTemplate": "Hapus templat",
+    "deleteTemplateTitle": "Hapus templat “{name}”?",
+    "deleteTemplateMessage": "Dataset yang dibuat dari templat ini tetap seperti semula.",
+    "menu": "Tindakan dataset",
+    "rename": "Ganti nama",
+    "renameTitle": "Ganti nama dataset",
+    "saveAsTemplate": "Simpan sebagai templat",
+    "saveAsTemplateTitle": "Simpan sebagai templat",
+    "templateSaved": "Disimpan sebagai templat “{name}”",
+    "archive": "Arsipkan",
+    "unarchive": "Keluarkan dari arsip",
+    "archived": "“{name}” diarsipkan",
+    "unarchived": "“{name}” kembali ke pustaka",
+    "archivedBadge": "Diarsipkan",
+    "moveToTrash": "Pindahkan ke sampah",
+    "trashed": "“{name}” dipindahkan ke sampah",
+    "addToPage": "Tambahkan ke halaman",
+    "addedToPage": "Ditambahkan ke {name}",
+    "onPages": "Di halaman:",
+    "onNoPage": "Belum ada di halaman mana pun",
+    "itemCount": "{count} item",
+    "doneCount": "{count} selesai"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Tugas"
+    },
+    "tasksPriority": {
+      "name": "Tugas dengan prioritas"
+    },
+    "shopping": {
+      "name": "Belanja"
+    },
+    "books": {
+      "name": "Buku"
+    },
+    "films": {
+      "name": "Film dan serial"
+    },
+    "wishlist": {
+      "name": "Daftar keinginan"
+    },
+    "recipes": {
+      "name": "Resep"
+    },
+    "project": {
+      "name": "Proyek"
+    },
+    "blank": {
+      "name": "Kosong",
+      "description": "Hanya judul; tambahkan properti Anda sendiri."
+    },
+    "minutes": "mnt",
+    "props": {
+      "done": "Selesai",
+      "due": "Tenggat",
+      "priority": "Prioritas",
+      "tags": "Tag",
+      "bought": "Dibeli",
+      "quantity": "Jumlah",
+      "shop": "Toko",
+      "status": "Status",
+      "author": "Penulis",
+      "rating": "Rating",
+      "finished": "Selesai dibaca",
+      "genre": "Genre",
+      "pages": "Halaman",
+      "type": "Jenis",
+      "year": "Tahun",
+      "price": "Harga",
+      "link": "Tautan",
+      "for": "Untuk",
+      "category": "Kategori",
+      "time": "Waktu",
+      "source": "Sumber"
+    },
+    "options": {
+      "high": "Tinggi",
+      "medium": "Sedang",
+      "low": "Rendah",
+      "wantToRead": "Ingin dibaca",
+      "reading": "Sedang dibaca",
+      "read": "Sudah dibaca",
+      "wantToWatch": "Ingin ditonton",
+      "watching": "Sedang ditonton",
+      "watched": "Sudah ditonton",
+      "film": "Film",
+      "series": "Serial",
+      "notStarted": "Belum dimulai",
+      "inProgress": "Sedang berjalan",
+      "done": "Selesai"
+    }
+  },
+  "properties": {
+    "title": "Properti",
+    "listTitle": "Properti {name}",
+    "editTitle": "Properti di {name}",
+    "all": "Semua properti",
+    "add": "Tambah properti",
+    "newProperty": "Properti",
+    "titleName": "Nama",
+    "titleLabel": "Label judul",
+    "always": "selalu",
+    "name": "Nama",
+    "type": "Jenis",
+    "types": {
+      "text": "Teks",
+      "number": "Angka",
+      "checkbox": "Kotak centang",
+      "date": "Tanggal",
+      "select": "Pilihan",
+      "multi": "Pilihan ganda",
+      "status": "Status",
+      "rating": "Rating",
+      "url": "Tautan (URL)",
+      "email": "Email",
+      "phone": "Telepon",
+      "created": "Dibuat",
+      "edited": "Diedit",
+      "completed": "Diselesaikan"
+    },
+    "convertCount": "Mengubah jenis akan mengonversi {count} nilai.",
+    "dropCount": "{count} nilai tidak dapat dikonversi dan akan dihapus.",
+    "changeType": "Ubah jenis",
+    "role": "Peran dalam dataset",
+    "roles": {
+      "none": "Tidak ada",
+      "done": "Selesai",
+      "due": "Tenggat"
+    },
+    "doneHint": "Item yang dicentang, atau yang statusnya ada di grup Selesai, dianggap selesai: item tersebut pindah ke bagian Selesai dan keluar dari Hari ini.",
+    "dueHint": "Tanggal tenggat menampilkan item di Hari ini dan Mendatang, dan pengingat mengikuti tanggal ini.",
+    "number": {
+      "format": "Format",
+      "number": "Angka",
+      "percent": "Persen",
+      "currency": "Mata uang",
+      "decimals": "Tempat desimal",
+      "asEntered": "Sesuai yang dimasukkan",
+      "currencyCode": "Kode mata uang",
+      "unit": "Satuan",
+      "grouping": "Pisahkan ribuan"
+    },
+    "range": "Dengan tanggal akhir",
+    "options": "Opsi",
+    "addOption": "Tambah opsi",
+    "newOption": "Opsi",
+    "optionName": "Nama opsi",
+    "optionColor": "Warna {name}",
+    "deleteOption": "Hapus {name}",
+    "deleteOptionTitle": "Hapus opsi “{name}”?",
+    "deleteOptionMessage": "Item yang memilikinya akan kehilangan opsi ini.",
+    "optionDeleted": "Opsi “{name}” dihapus",
+    "deleteProperty": "Hapus properti",
+    "deleteTitle": "Hapus properti “{name}”?",
+    "deleteMessage": "Nilainya dihapus dari setiap item.",
+    "delete": "Hapus",
+    "deleted": "Properti “{name}” dihapus",
+    "status": {
+      "notStarted": "Belum dimulai",
+      "inProgress": "Sedang berjalan",
+      "done": "Selesai"
+    }
+  },
+  "views": {
+    "layout": "Tata letak",
+    "layouts": {
+      "list": "Daftar",
+      "table": "Tabel",
+      "board": "Papan",
+      "gallery": "Galeri"
+    },
+    "noValue": "Tanpa nilai",
+    "checked": "Dicentang",
+    "unchecked": "Tidak dicentang",
+    "statusGroups": {
+      "todo": "Akan dikerjakan",
+      "progress": "Sedang berjalan",
+      "done": "Selesai"
+    }
+  },
+  "items": {
+    "new": "Item baru",
+    "add": "Tambah",
+    "addButton": "Tambah",
+    "title": "Judul",
+    "untitled": "Tanpa judul",
+    "open": "Buka",
+    "detail": "Detail item",
+    "menu": "Tindakan item",
+    "done": "Selesai",
+    "star": "Beri bintang",
+    "resize": "Seret untuk mengubah lebar",
+    "doneSection": "Selesai ({count})",
+    "subtasks": "Subtugas",
+    "subtaskCount": "{done} dari {all} subtugas selesai",
+    "addSubtask": "Tambah subtugas",
+    "notes": "Catatan",
+    "notesPlaceholder": "Tambahkan catatan…",
+    "noReminders": "Tidak ada pengingat",
+    "created": "Dibuat {time}",
+    "edited": "Diedit {time}",
+    "duplicate": "Duplikasi",
+    "moveToTrash": "Pindahkan ke sampah",
+    "trashed": "{count} item dipindahkan ke sampah",
+    "moveTo": "Pindahkan ke…",
+    "moveTitle": "Pindahkan “{title}” ke {name}?",
+    "moveKeeps": "Judul, catatan, subtugas, dan lampiran ikut dipindahkan, begitu pula setiap nilai yang memiliki properti dengan nama dan jenis yang sama di sana.",
+    "moveDrops": "{name} tidak memiliki properti dengan nama dan jenis yang sama untuk:",
+    "move": "Pindahkan",
+    "moved": "{count} item dipindahkan ke {name}",
+    "noOtherDataset": "Tidak ada dataset lain sebagai tujuan pemindahan.",
+    "conflictCopy": "Ini adalah salinan yang dibuat saat item diedit di dua tempat sekaligus.",
+    "openOriginal": "Buka yang asli",
+    "dismissConflict": "Simpan keduanya"
+  },
+  "values": {
+    "empty": "Kosong",
+    "checked": "Ya",
+    "clear": "Kosongkan",
+    "searchOrCreate": "Cari atau tambahkan opsi",
+    "createOption": "Tambahkan “{name}”",
+    "rating": "{n} dari 5",
+    "time": "Waktu",
+    "end": "Akhir",
+    "endTime": "Waktu berakhir",
+    "withTime": "Waktu",
+    "openLink": "Buka"
+  },
+  "format": {
+    "title": "Format",
+    "h1": "Judul",
+    "h2": "Subjudul",
+    "normal": "Teks",
+    "bullets": "Daftar berpoin",
+    "numbers": "Daftar bernomor",
+    "bold": "Tebal",
+    "italic": "Miring",
+    "underline": "Garis bawah",
+    "clear": "Hapus format"
+  },
+  "trash": {
+    "restore": "Pulihkan",
+    "delete": "Hapus selamanya",
+    "deleteTitle": "Hapus “{name}” selamanya?",
+    "deleteMessage": "Tindakan ini tidak dapat diurungkan.",
+    "empty": "Kosongkan sampah",
+    "emptyTitle": "Kosongkan sampah?",
+    "emptyMessage": "Semua yang ada di sampah akan dihapus selamanya. Tindakan ini tidak dapat diurungkan.",
+    "period": "Isi sampah dihapus selamanya setelah {count} hari.",
+    "kept": "Isi sampah tetap ada sampai Anda menghapusnya.",
+    "nothing": "Sampah kosong.",
+    "dataset": "Dataset"
+  },
+  "archive": {
+    "nothing": "Tidak ada yang diarsipkan."
+  },
+  "undo": {
+    "tooLate": "Perubahan ini sudah terkirim dan tidak dapat diurungkan."
   }
 }

@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Sim"
+  },
+  "dates": {
+    "today": "Hoje",
+    "tomorrow": "Amanhã",
+    "yesterday": "Ontem"
+  },
+  "colors": {
+    "red": "Vermelho",
+    "orange": "Laranja",
+    "amber": "Âmbar",
+    "lime": "Lima",
+    "green": "Verde",
+    "teal": "Verde-azulado",
+    "cyan": "Ciano",
+    "blue": "Azul",
+    "indigo": "Índigo",
+    "violet": "Violeta",
+    "pink": "Rosa",
+    "brown": "Castanho",
+    "graphite": "Grafite"
+  },
+  "datasets": {
+    "new": "Novo conjunto de dados",
+    "name": "Nome",
+    "namePlaceholder": "Nome do conjunto de dados",
+    "create": "Criar",
+    "icon": "Ícone",
+    "color": "Cor",
+    "iconAndColor": "Ícone e cor",
+    "template": "Modelo",
+    "templateHint": "Um modelo apenas configura as propriedades. Pode alterar tudo mais tarde.",
+    "myTemplates": "Os meus modelos",
+    "templateMenu": "Ações para {name}",
+    "renameTemplate": "Mudar o nome do modelo",
+    "deleteTemplate": "Eliminar modelo",
+    "deleteTemplateTitle": "Eliminar o modelo «{name}»?",
+    "deleteTemplateMessage": "Os conjuntos de dados criados a partir dele ficam como estão.",
+    "menu": "Ações do conjunto de dados",
+    "rename": "Mudar o nome",
+    "renameTitle": "Mudar o nome do conjunto de dados",
+    "saveAsTemplate": "Guardar como modelo",
+    "saveAsTemplateTitle": "Guardar como modelo",
+    "templateSaved": "Guardado como o modelo «{name}»",
+    "archive": "Arquivar",
+    "unarchive": "Desarquivar",
+    "archived": "«{name}» arquivado",
+    "unarchived": "«{name}» está de volta à biblioteca",
+    "archivedBadge": "Arquivado",
+    "moveToTrash": "Mover para o lixo",
+    "trashed": "«{name}» movido para o lixo",
+    "addToPage": "Adicionar à página",
+    "addedToPage": "Adicionado a {name}",
+    "onPages": "Nas páginas:",
+    "onNoPage": "Ainda não está em nenhuma página",
+    "itemCount": "{count} item | {count} itens",
+    "doneCount": "concluídos: {count}"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Tarefas"
+    },
+    "tasksPriority": {
+      "name": "Tarefas com prioridade"
+    },
+    "shopping": {
+      "name": "Compras"
+    },
+    "books": {
+      "name": "Livros"
+    },
+    "films": {
+      "name": "Filmes e séries"
+    },
+    "wishlist": {
+      "name": "Lista de desejos"
+    },
+    "recipes": {
+      "name": "Receitas"
+    },
+    "project": {
+      "name": "Projeto"
+    },
+    "blank": {
+      "name": "Em branco",
+      "description": "Apenas um título; adicione as suas próprias propriedades."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Concluído",
+      "due": "Prazo",
+      "priority": "Prioridade",
+      "tags": "Etiquetas",
+      "bought": "Comprado",
+      "quantity": "Quantidade",
+      "shop": "Loja",
+      "status": "Estado",
+      "author": "Autor",
+      "rating": "Classificação",
+      "finished": "Terminado em",
+      "genre": "Género",
+      "pages": "Páginas",
+      "type": "Tipo",
+      "year": "Ano",
+      "price": "Preço",
+      "link": "Link",
+      "for": "Para",
+      "category": "Categoria",
+      "time": "Tempo",
+      "source": "Fonte"
+    },
+    "options": {
+      "high": "Alta",
+      "medium": "Média",
+      "low": "Baixa",
+      "wantToRead": "Quero ler",
+      "reading": "A ler",
+      "read": "Lido",
+      "wantToWatch": "Quero ver",
+      "watching": "A ver",
+      "watched": "Visto",
+      "film": "Filme",
+      "series": "Série",
+      "notStarted": "Não iniciado",
+      "inProgress": "Em curso",
+      "done": "Concluído"
+    }
+  },
+  "properties": {
+    "title": "Propriedades",
+    "listTitle": "Propriedades de {name}",
+    "editTitle": "Propriedade de {name}",
+    "all": "Todas as propriedades",
+    "add": "Adicionar propriedade",
+    "newProperty": "Propriedade",
+    "titleName": "Nome",
+    "titleLabel": "Etiqueta do título",
+    "always": "sempre",
+    "name": "Nome",
+    "type": "Tipo",
+    "types": {
+      "text": "Texto",
+      "number": "Número",
+      "checkbox": "Caixa de verificação",
+      "date": "Data",
+      "select": "Seleção",
+      "multi": "Seleção múltipla",
+      "status": "Estado",
+      "rating": "Classificação",
+      "url": "Link (URL)",
+      "email": "Email",
+      "phone": "Telefone",
+      "created": "Criado em",
+      "edited": "Editado em",
+      "completed": "Concluído em"
+    },
+    "convertCount": "Alterar o tipo converte {count} valor. | Alterar o tipo converte {count} valores.",
+    "dropCount": "{count} não pode ser convertido e será eliminado. | {count} não podem ser convertidos e serão eliminados.",
+    "changeType": "Alterar tipo",
+    "role": "Função no conjunto de dados",
+    "roles": {
+      "none": "Nenhuma",
+      "done": "Concluído",
+      "due": "Prazo"
+    },
+    "doneHint": "Os itens assinalados, ou cujo estado está no grupo Concluído, contam como concluídos: passam para a secção Concluído e saem de Hoje.",
+    "dueHint": "O prazo coloca os itens em Hoje e Próximos, e os lembretes baseiam-se nele.",
+    "number": {
+      "format": "Formato",
+      "number": "Número",
+      "percent": "Percentagem",
+      "currency": "Moeda",
+      "decimals": "Casas decimais",
+      "asEntered": "Como introduzido",
+      "currencyCode": "Código da moeda",
+      "unit": "Unidade",
+      "grouping": "Separar milhares"
+    },
+    "range": "Com data de fim",
+    "options": "Opções",
+    "addOption": "Adicionar opção",
+    "newOption": "Opção",
+    "optionName": "Nome da opção",
+    "optionColor": "Cor de {name}",
+    "deleteOption": "Eliminar {name}",
+    "deleteOptionTitle": "Eliminar a opção «{name}»?",
+    "deleteOptionMessage": "Os itens que a têm deixam de a ter.",
+    "optionDeleted": "Opção «{name}» eliminada",
+    "deleteProperty": "Eliminar propriedade",
+    "deleteTitle": "Eliminar a propriedade «{name}»?",
+    "deleteMessage": "Os seus valores são eliminados de todos os itens.",
+    "delete": "Eliminar",
+    "deleted": "Propriedade «{name}» eliminada",
+    "status": {
+      "notStarted": "Não iniciado",
+      "inProgress": "Em curso",
+      "done": "Concluído"
+    }
+  },
+  "views": {
+    "layout": "Esquema",
+    "layouts": {
+      "list": "Lista",
+      "table": "Tabela",
+      "board": "Quadro",
+      "gallery": "Galeria"
+    },
+    "noValue": "Sem valor",
+    "checked": "Assinalado",
+    "unchecked": "Não assinalado",
+    "statusGroups": {
+      "todo": "Por fazer",
+      "progress": "Em curso",
+      "done": "Concluído"
+    }
+  },
+  "items": {
+    "new": "Novo item",
+    "add": "Adicionar",
+    "addButton": "Adicionar",
+    "title": "Título",
+    "untitled": "Sem título",
+    "open": "Abrir",
+    "detail": "Detalhes do item",
+    "menu": "Ações do item",
+    "done": "Concluído",
+    "star": "Marcar como favorito",
+    "resize": "Arraste para alterar a largura",
+    "doneSection": "Concluído ({count})",
+    "subtasks": "Subtarefas",
+    "subtaskCount": "{done} de {all} subtarefas concluídas",
+    "addSubtask": "Adicionar subtarefa",
+    "notes": "Notas",
+    "notesPlaceholder": "Adicionar notas…",
+    "noReminders": "Sem lembretes",
+    "created": "Criado {time}",
+    "edited": "Editado {time}",
+    "duplicate": "Duplicar",
+    "moveToTrash": "Mover para o lixo",
+    "trashed": "Item movido para o lixo | {count} itens movidos para o lixo",
+    "moveTo": "Mover para…",
+    "moveTitle": "Mover «{title}» para {name}?",
+    "moveKeeps": "O título, as notas, as subtarefas e os anexos vão com ele, tal como cada valor que tenha lá uma propriedade com o mesmo nome e tipo.",
+    "moveDrops": "{name} não tem nenhuma propriedade com o mesmo nome e tipo para:",
+    "move": "Mover",
+    "moved": "Movido para {name} | {count} itens movidos para {name}",
+    "noOtherDataset": "Não existe outro conjunto de dados para onde o mover.",
+    "conflictCopy": "Esta é uma cópia criada quando o item foi editado em dois locais ao mesmo tempo.",
+    "openOriginal": "Abrir o original",
+    "dismissConflict": "Manter ambos"
+  },
+  "values": {
+    "empty": "Vazio",
+    "checked": "Sim",
+    "clear": "Limpar",
+    "searchOrCreate": "Pesquise ou adicione uma opção",
+    "createOption": "Adicionar «{name}»",
+    "rating": "{n} de 5",
+    "time": "Hora",
+    "end": "Fim",
+    "endTime": "Hora de fim",
+    "withTime": "Hora",
+    "openLink": "Abrir"
+  },
+  "format": {
+    "title": "Formatação",
+    "h1": "Título",
+    "h2": "Subtítulo",
+    "normal": "Texto",
+    "bullets": "Lista com marcas",
+    "numbers": "Lista numerada",
+    "bold": "Negrito",
+    "italic": "Itálico",
+    "underline": "Sublinhado",
+    "clear": "Limpar formatação"
+  },
+  "trash": {
+    "restore": "Restaurar",
+    "delete": "Eliminar definitivamente",
+    "deleteTitle": "Eliminar «{name}» definitivamente?",
+    "deleteMessage": "Esta ação não pode ser anulada.",
+    "empty": "Esvaziar o lixo",
+    "emptyTitle": "Esvaziar o lixo?",
+    "emptyMessage": "Tudo o que está no lixo será eliminado definitivamente. Esta ação não pode ser anulada.",
+    "period": "O que está no lixo é eliminado definitivamente ao fim de {count} dia. | O que está no lixo é eliminado definitivamente ao fim de {count} dias.",
+    "kept": "O que está no lixo fica lá até o eliminar.",
+    "nothing": "O lixo está vazio.",
+    "dataset": "Conjunto de dados"
+  },
+  "archive": {
+    "nothing": "Não há nada arquivado."
+  },
+  "undo": {
+    "tooLate": "Já foi enviado e não pode ser anulado."
   }
 }

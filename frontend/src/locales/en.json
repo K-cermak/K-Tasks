@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Yes"
+  },
+  "dates": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "yesterday": "Yesterday"
+  },
+  "colors": {
+    "red": "Red",
+    "orange": "Orange",
+    "amber": "Amber",
+    "lime": "Lime",
+    "green": "Green",
+    "teal": "Teal",
+    "cyan": "Cyan",
+    "blue": "Blue",
+    "indigo": "Indigo",
+    "violet": "Violet",
+    "pink": "Pink",
+    "brown": "Brown",
+    "graphite": "Graphite"
+  },
+  "datasets": {
+    "new": "New dataset",
+    "name": "Name",
+    "namePlaceholder": "Dataset name",
+    "create": "Create",
+    "icon": "Icon",
+    "color": "Colour",
+    "iconAndColor": "Icon and colour",
+    "template": "Template",
+    "templateHint": "A template only sets up the properties. You can change everything later.",
+    "myTemplates": "My templates",
+    "templateMenu": "Actions for {name}",
+    "renameTemplate": "Rename template",
+    "deleteTemplate": "Delete template",
+    "deleteTemplateTitle": "Delete the template “{name}”?",
+    "deleteTemplateMessage": "Datasets made from it stay as they are.",
+    "menu": "Dataset actions",
+    "rename": "Rename",
+    "renameTitle": "Rename dataset",
+    "saveAsTemplate": "Save as template",
+    "saveAsTemplateTitle": "Save as template",
+    "templateSaved": "Saved as the template “{name}”",
+    "archive": "Archive",
+    "unarchive": "Unarchive",
+    "archived": "“{name}” archived",
+    "unarchived": "“{name}” is back in the library",
+    "archivedBadge": "Archived",
+    "moveToTrash": "Move to trash",
+    "trashed": "“{name}” moved to the trash",
+    "addToPage": "Add to page",
+    "addedToPage": "Added to {name}",
+    "onPages": "On pages:",
+    "onNoPage": "Not on any page yet",
+    "itemCount": "{count} item | {count} items",
+    "doneCount": "{count} done"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Tasks"
+    },
+    "tasksPriority": {
+      "name": "Tasks with priority"
+    },
+    "shopping": {
+      "name": "Shopping"
+    },
+    "books": {
+      "name": "Books"
+    },
+    "films": {
+      "name": "Films and series"
+    },
+    "wishlist": {
+      "name": "Wishlist"
+    },
+    "recipes": {
+      "name": "Recipes"
+    },
+    "project": {
+      "name": "Project"
+    },
+    "blank": {
+      "name": "Blank",
+      "description": "Only a title; add your own properties."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Done",
+      "due": "Due",
+      "priority": "Priority",
+      "tags": "Tags",
+      "bought": "Bought",
+      "quantity": "Quantity",
+      "shop": "Shop",
+      "status": "Status",
+      "author": "Author",
+      "rating": "Rating",
+      "finished": "Finished",
+      "genre": "Genre",
+      "pages": "Pages",
+      "type": "Type",
+      "year": "Year",
+      "price": "Price",
+      "link": "Link",
+      "for": "For",
+      "category": "Category",
+      "time": "Time",
+      "source": "Source"
+    },
+    "options": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low",
+      "wantToRead": "Want to read",
+      "reading": "Reading",
+      "read": "Read",
+      "wantToWatch": "Want to watch",
+      "watching": "Watching",
+      "watched": "Watched",
+      "film": "Film",
+      "series": "Series",
+      "notStarted": "Not started",
+      "inProgress": "In progress",
+      "done": "Done"
+    }
+  },
+  "properties": {
+    "title": "Properties",
+    "listTitle": "Properties of {name}",
+    "editTitle": "Property of {name}",
+    "all": "All properties",
+    "add": "Add property",
+    "newProperty": "Property",
+    "titleName": "Name",
+    "titleLabel": "Label of the title",
+    "always": "always",
+    "name": "Name",
+    "type": "Type",
+    "types": {
+      "text": "Text",
+      "number": "Number",
+      "checkbox": "Checkbox",
+      "date": "Date",
+      "select": "Select",
+      "multi": "Multi-select",
+      "status": "Status",
+      "rating": "Rating",
+      "url": "Link (URL)",
+      "email": "E-mail",
+      "phone": "Phone",
+      "created": "Created",
+      "edited": "Edited",
+      "completed": "Completed"
+    },
+    "convertCount": "Changing the type converts {count} value. | Changing the type converts {count} values.",
+    "dropCount": "{count} cannot be converted and will be deleted. | {count} cannot be converted and will be deleted.",
+    "changeType": "Change type",
+    "role": "Role in the dataset",
+    "roles": {
+      "none": "None",
+      "done": "Done",
+      "due": "Due"
+    },
+    "doneHint": "Items that are checked, or whose status is in the Done group, count as done: they go to the Done section and leave Today.",
+    "dueHint": "The due date puts items on Today and Upcoming, and reminders go by it.",
+    "number": {
+      "format": "Format",
+      "number": "Number",
+      "percent": "Percent",
+      "currency": "Currency",
+      "decimals": "Decimal places",
+      "asEntered": "As entered",
+      "currencyCode": "Currency code",
+      "unit": "Unit",
+      "grouping": "Group thousands"
+    },
+    "range": "With an end date",
+    "options": "Options",
+    "addOption": "Add option",
+    "newOption": "Option",
+    "optionName": "Option name",
+    "optionColor": "Colour of {name}",
+    "deleteOption": "Delete {name}",
+    "deleteOptionTitle": "Delete the option “{name}”?",
+    "deleteOptionMessage": "Items that have it lose it.",
+    "optionDeleted": "Option “{name}” deleted",
+    "deleteProperty": "Delete property",
+    "deleteTitle": "Delete the property “{name}”?",
+    "deleteMessage": "Its values are deleted from every item.",
+    "delete": "Delete",
+    "deleted": "Property “{name}” deleted",
+    "status": {
+      "notStarted": "Not started",
+      "inProgress": "In progress",
+      "done": "Done"
+    }
+  },
+  "views": {
+    "layout": "Layout",
+    "layouts": {
+      "list": "List",
+      "table": "Table",
+      "board": "Board",
+      "gallery": "Gallery"
+    },
+    "noValue": "No value",
+    "checked": "Checked",
+    "unchecked": "Not checked",
+    "statusGroups": {
+      "todo": "To do",
+      "progress": "In progress",
+      "done": "Done"
+    }
+  },
+  "items": {
+    "new": "New item",
+    "add": "Add",
+    "addButton": "Add",
+    "title": "Title",
+    "untitled": "Untitled",
+    "open": "Open",
+    "detail": "Item detail",
+    "menu": "Item actions",
+    "done": "Done",
+    "star": "Star",
+    "resize": "Drag to change the width",
+    "doneSection": "Done ({count})",
+    "subtasks": "Subtasks",
+    "subtaskCount": "{done} of {all} subtasks done",
+    "addSubtask": "Add subtask",
+    "notes": "Notes",
+    "notesPlaceholder": "Add notes…",
+    "noReminders": "No reminders",
+    "created": "Created {time}",
+    "edited": "Edited {time}",
+    "duplicate": "Duplicate",
+    "moveToTrash": "Move to trash",
+    "trashed": "Item moved to the trash | {count} items moved to the trash",
+    "moveTo": "Move to…",
+    "moveTitle": "Move “{title}” to {name}?",
+    "moveKeeps": "The title, notes, subtasks and attachments move with it, and every value that has a property of the same name and type there.",
+    "moveDrops": "{name} has no property of the same name and type for:",
+    "move": "Move",
+    "moved": "Moved to {name} | {count} items moved to {name}",
+    "noOtherDataset": "There is no other dataset to move it to.",
+    "conflictCopy": "This is a copy made when the item was edited in two places at once.",
+    "openOriginal": "Open the original",
+    "dismissConflict": "Keep both"
+  },
+  "values": {
+    "empty": "Empty",
+    "checked": "Yes",
+    "clear": "Clear",
+    "searchOrCreate": "Search or add an option",
+    "createOption": "Add “{name}”",
+    "rating": "{n} of 5",
+    "time": "Time",
+    "end": "End",
+    "endTime": "End time",
+    "withTime": "Time",
+    "openLink": "Open"
+  },
+  "format": {
+    "title": "Format",
+    "h1": "Heading",
+    "h2": "Subheading",
+    "normal": "Text",
+    "bullets": "Bulleted list",
+    "numbers": "Numbered list",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "clear": "Clear formatting"
+  },
+  "trash": {
+    "restore": "Restore",
+    "delete": "Delete forever",
+    "deleteTitle": "Delete “{name}” forever?",
+    "deleteMessage": "This cannot be undone.",
+    "empty": "Empty trash",
+    "emptyTitle": "Empty the trash?",
+    "emptyMessage": "Everything in the trash is deleted forever. This cannot be undone.",
+    "period": "Things in the trash are deleted for good after {count} day. | Things in the trash are deleted for good after {count} days.",
+    "kept": "Things in the trash stay until you delete them.",
+    "nothing": "The trash is empty.",
+    "dataset": "Dataset"
+  },
+  "archive": {
+    "nothing": "Nothing is archived."
+  },
+  "undo": {
+    "tooLate": "It has already been sent and cannot be undone."
   }
 }

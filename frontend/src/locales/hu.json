@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Igen"
+  },
+  "dates": {
+    "today": "Ma",
+    "tomorrow": "Holnap",
+    "yesterday": "Tegnap"
+  },
+  "colors": {
+    "red": "Piros",
+    "orange": "Narancs",
+    "amber": "Borostyán",
+    "lime": "Lime",
+    "green": "Zöld",
+    "teal": "Kékeszöld",
+    "cyan": "Cián",
+    "blue": "Kék",
+    "indigo": "Indigó",
+    "violet": "Ibolya",
+    "pink": "Rózsaszín",
+    "brown": "Barna",
+    "graphite": "Grafit"
+  },
+  "datasets": {
+    "new": "Új adatkészlet",
+    "name": "Név",
+    "namePlaceholder": "Adatkészlet neve",
+    "create": "Létrehozás",
+    "icon": "Ikon",
+    "color": "Szín",
+    "iconAndColor": "Ikon és szín",
+    "template": "Sablon",
+    "templateHint": "A sablon csak a tulajdonságokat hozza létre. Később bármit módosíthatsz.",
+    "myTemplates": "Saját sablonok",
+    "templateMenu": "Műveletek: {name}",
+    "renameTemplate": "Sablon átnevezése",
+    "deleteTemplate": "Sablon törlése",
+    "deleteTemplateTitle": "Törlöd ezt a sablont: „{name}”?",
+    "deleteTemplateMessage": "A belőle létrehozott adatkészletek változatlanok maradnak.",
+    "menu": "Adatkészlet-műveletek",
+    "rename": "Átnevezés",
+    "renameTitle": "Adatkészlet átnevezése",
+    "saveAsTemplate": "Mentés sablonként",
+    "saveAsTemplateTitle": "Mentés sablonként",
+    "templateSaved": "Mentve sablonként: „{name}”",
+    "archive": "Archiválás",
+    "unarchive": "Visszaállítás az archívumból",
+    "archived": "„{name}” archiválva",
+    "unarchived": "„{name}” újra a könyvtárban van",
+    "archivedBadge": "Archivált",
+    "moveToTrash": "Áthelyezés a kukába",
+    "trashed": "„{name}” a kukába került",
+    "addToPage": "Hozzáadás oldalhoz",
+    "addedToPage": "Hozzáadva ide: {name}",
+    "onPages": "Oldalakon:",
+    "onNoPage": "Még egyik oldalon sem szerepel",
+    "itemCount": "{count} elem | {count} elem",
+    "doneCount": "{count} kész"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Feladatok"
+    },
+    "tasksPriority": {
+      "name": "Feladatok prioritással"
+    },
+    "shopping": {
+      "name": "Bevásárlás"
+    },
+    "books": {
+      "name": "Könyvek"
+    },
+    "films": {
+      "name": "Filmek és sorozatok"
+    },
+    "wishlist": {
+      "name": "Kívánságlista"
+    },
+    "recipes": {
+      "name": "Receptek"
+    },
+    "project": {
+      "name": "Projekt"
+    },
+    "blank": {
+      "name": "Üres",
+      "description": "Csak egy cím; add hozzá a saját tulajdonságaidat."
+    },
+    "minutes": "perc",
+    "props": {
+      "done": "Kész",
+      "due": "Határidő",
+      "priority": "Prioritás",
+      "tags": "Címkék",
+      "bought": "Megvéve",
+      "quantity": "Mennyiség",
+      "shop": "Bolt",
+      "status": "Állapot",
+      "author": "Szerző",
+      "rating": "Értékelés",
+      "finished": "Befejezve",
+      "genre": "Műfaj",
+      "pages": "Oldalszám",
+      "type": "Típus",
+      "year": "Év",
+      "price": "Ár",
+      "link": "Link",
+      "for": "Kinek",
+      "category": "Kategória",
+      "time": "Idő",
+      "source": "Forrás"
+    },
+    "options": {
+      "high": "Magas",
+      "medium": "Közepes",
+      "low": "Alacsony",
+      "wantToRead": "Elolvasandó",
+      "reading": "Olvasom",
+      "read": "Elolvasva",
+      "wantToWatch": "Megnézendő",
+      "watching": "Nézem",
+      "watched": "Megnézve",
+      "film": "Film",
+      "series": "Sorozat",
+      "notStarted": "Nincs elkezdve",
+      "inProgress": "Folyamatban",
+      "done": "Kész"
+    }
+  },
+  "properties": {
+    "title": "Tulajdonságok",
+    "listTitle": "Tulajdonságok: {name}",
+    "editTitle": "Tulajdonság: {name}",
+    "all": "Összes tulajdonság",
+    "add": "Tulajdonság hozzáadása",
+    "newProperty": "Tulajdonság",
+    "titleName": "Név",
+    "titleLabel": "A cím felirata",
+    "always": "mindig",
+    "name": "Név",
+    "type": "Típus",
+    "types": {
+      "text": "Szöveg",
+      "number": "Szám",
+      "checkbox": "Jelölőnégyzet",
+      "date": "Dátum",
+      "select": "Választás",
+      "multi": "Többszörös választás",
+      "status": "Állapot",
+      "rating": "Értékelés",
+      "url": "Link (URL)",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "created": "Létrehozva",
+      "edited": "Szerkesztve",
+      "completed": "Befejezve"
+    },
+    "convertCount": "A típus módosítása {count} értéket alakít át. | A típus módosítása {count} értéket alakít át.",
+    "dropCount": "{count} érték nem alakítható át, ezért törlődik. | {count} érték nem alakítható át, ezért törlődik.",
+    "changeType": "Típus módosítása",
+    "role": "Szerep az adatkészletben",
+    "roles": {
+      "none": "Nincs",
+      "done": "Kész",
+      "due": "Határidő"
+    },
+    "doneHint": "A bejelölt elemek, illetve azok, amelyek állapota a Kész csoportba tartozik, késznek számítanak: a Kész szakaszba kerülnek, és eltűnnek a Ma nézetből.",
+    "dueHint": "A határidő alapján kerülnek az elemek a Ma és a Közelgő nézetbe, és az emlékeztetők is ehhez igazodnak.",
+    "number": {
+      "format": "Formátum",
+      "number": "Szám",
+      "percent": "Százalék",
+      "currency": "Pénznem",
+      "decimals": "Tizedesjegyek",
+      "asEntered": "Ahogy beírtad",
+      "currencyCode": "Pénznemkód",
+      "unit": "Mértékegység",
+      "grouping": "Ezres tagolás"
+    },
+    "range": "Záró dátummal",
+    "options": "Opciók",
+    "addOption": "Opció hozzáadása",
+    "newOption": "Opció",
+    "optionName": "Opció neve",
+    "optionColor": "Szín: {name}",
+    "deleteOption": "Törlés: {name}",
+    "deleteOptionTitle": "Törlöd ezt az opciót: „{name}”?",
+    "deleteOptionMessage": "Azokról az elemekről, amelyeken szerepel, lekerül.",
+    "optionDeleted": "„{name}” opció törölve",
+    "deleteProperty": "Tulajdonság törlése",
+    "deleteTitle": "Törlöd ezt a tulajdonságot: „{name}”?",
+    "deleteMessage": "Az értékei minden elemből törlődnek.",
+    "delete": "Törlés",
+    "deleted": "„{name}” tulajdonság törölve",
+    "status": {
+      "notStarted": "Nincs elkezdve",
+      "inProgress": "Folyamatban",
+      "done": "Kész"
+    }
+  },
+  "views": {
+    "layout": "Elrendezés",
+    "layouts": {
+      "list": "Lista",
+      "table": "Táblázat",
+      "board": "Tábla",
+      "gallery": "Galéria"
+    },
+    "noValue": "Nincs érték",
+    "checked": "Bejelölve",
+    "unchecked": "Nincs bejelölve",
+    "statusGroups": {
+      "todo": "Teendő",
+      "progress": "Folyamatban",
+      "done": "Kész"
+    }
+  },
+  "items": {
+    "new": "Új elem",
+    "add": "Hozzáadás",
+    "addButton": "Hozzáadás",
+    "title": "Cím",
+    "untitled": "Névtelen",
+    "open": "Megnyitás",
+    "detail": "Elem részletei",
+    "menu": "Elem műveletei",
+    "done": "Kész",
+    "star": "Csillagozás",
+    "resize": "Húzd a szélesség módosításához",
+    "doneSection": "Kész ({count})",
+    "subtasks": "Részfeladatok",
+    "subtaskCount": "{all} részfeladatból {done} kész",
+    "addSubtask": "Részfeladat hozzáadása",
+    "notes": "Jegyzetek",
+    "notesPlaceholder": "Jegyzetek hozzáadása…",
+    "noReminders": "Nincs emlékeztető",
+    "created": "Létrehozva: {time}",
+    "edited": "Szerkesztve: {time}",
+    "duplicate": "Duplikálás",
+    "moveToTrash": "Áthelyezés a kukába",
+    "trashed": "Az elem a kukába került | {count} elem a kukába került",
+    "moveTo": "Áthelyezés ide…",
+    "moveTitle": "„{title}” áthelyezése ide: {name}?",
+    "moveKeeps": "A cím, a jegyzetek, a részfeladatok és a mellékletek vele együtt kerülnek át, valamint minden olyan érték, amelyhez ott van azonos nevű és típusú tulajdonság.",
+    "moveDrops": "{name}: nincs azonos nevű és típusú tulajdonság ezekhez:",
+    "move": "Áthelyezés",
+    "moved": "Áthelyezve ide: {name} | {count} elem áthelyezve ide: {name}",
+    "noOtherDataset": "Nincs másik adatkészlet, ahová áthelyezhetnéd.",
+    "conflictCopy": "Ez egy másolat, amely akkor jött létre, amikor az elemet egyszerre két helyen szerkesztették.",
+    "openOriginal": "Eredeti megnyitása",
+    "dismissConflict": "Mindkettő megtartása"
+  },
+  "values": {
+    "empty": "Üres",
+    "checked": "Igen",
+    "clear": "Kiürítés",
+    "searchOrCreate": "Keress, vagy adj hozzá opciót",
+    "createOption": "„{name}” hozzáadása",
+    "rating": "{n}/5",
+    "time": "Idő",
+    "end": "Vége",
+    "endTime": "Befejezés ideje",
+    "withTime": "Idő",
+    "openLink": "Megnyitás"
+  },
+  "format": {
+    "title": "Formázás",
+    "h1": "Címsor",
+    "h2": "Alcím",
+    "normal": "Szöveg",
+    "bullets": "Felsorolás",
+    "numbers": "Számozott lista",
+    "bold": "Félkövér",
+    "italic": "Dőlt",
+    "underline": "Aláhúzott",
+    "clear": "Formázás törlése"
+  },
+  "trash": {
+    "restore": "Visszaállítás",
+    "delete": "Végleges törlés",
+    "deleteTitle": "Véglegesen törlöd ezt: „{name}”?",
+    "deleteMessage": "Ez nem vonható vissza.",
+    "empty": "Kuka ürítése",
+    "emptyTitle": "Kiüríted a kukát?",
+    "emptyMessage": "A kukában lévő minden dolog véglegesen törlődik. Ez nem vonható vissza.",
+    "period": "A kukában lévő dolgok {count} nap után véglegesen törlődnek. | A kukában lévő dolgok {count} nap után véglegesen törlődnek.",
+    "kept": "A kukában lévő dolgok addig maradnak, amíg nem törlöd őket.",
+    "nothing": "A kuka üres.",
+    "dataset": "Adatkészlet"
+  },
+  "archive": {
+    "nothing": "Nincs semmi archiválva."
+  },
+  "undo": {
+    "tooLate": "Ez már el lett küldve, így nem vonható vissza."
   }
 }

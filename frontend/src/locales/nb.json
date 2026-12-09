@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Ja"
+  },
+  "dates": {
+    "today": "I dag",
+    "tomorrow": "I morgen",
+    "yesterday": "I går"
+  },
+  "colors": {
+    "red": "Rød",
+    "orange": "Oransje",
+    "amber": "Ravgul",
+    "lime": "Lime",
+    "green": "Grønn",
+    "teal": "Blågrønn",
+    "cyan": "Cyan",
+    "blue": "Blå",
+    "indigo": "Indigo",
+    "violet": "Fiolett",
+    "pink": "Rosa",
+    "brown": "Brun",
+    "graphite": "Grafitt"
+  },
+  "datasets": {
+    "new": "Nytt datasett",
+    "name": "Navn",
+    "namePlaceholder": "Navn på datasettet",
+    "create": "Opprett",
+    "icon": "Ikon",
+    "color": "Farge",
+    "iconAndColor": "Ikon og farge",
+    "template": "Mal",
+    "templateHint": "En mal setter bare opp egenskapene. Du kan endre alt senere.",
+    "myTemplates": "Mine maler",
+    "templateMenu": "Handlinger for {name}",
+    "renameTemplate": "Gi malen nytt navn",
+    "deleteTemplate": "Slett malen",
+    "deleteTemplateTitle": "Vil du slette malen «{name}»?",
+    "deleteTemplateMessage": "Datasett som er laget fra den, forblir som de er.",
+    "menu": "Handlinger for datasettet",
+    "rename": "Gi nytt navn",
+    "renameTitle": "Gi datasettet nytt navn",
+    "saveAsTemplate": "Lagre som mal",
+    "saveAsTemplateTitle": "Lagre som mal",
+    "templateSaved": "Lagret som malen «{name}»",
+    "archive": "Arkiver",
+    "unarchive": "Hent fra arkivet",
+    "archived": "«{name}» er arkivert",
+    "unarchived": "«{name}» er tilbake i biblioteket",
+    "archivedBadge": "Arkivert",
+    "moveToTrash": "Flytt til papirkurven",
+    "trashed": "«{name}» er flyttet til papirkurven",
+    "addToPage": "Legg til på side",
+    "addedToPage": "Lagt til på {name}",
+    "onPages": "På sidene:",
+    "onNoPage": "Ikke på noen side ennå",
+    "itemCount": "{count} element | {count} elementer",
+    "doneCount": "{count} ferdig"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Oppgaver"
+    },
+    "tasksPriority": {
+      "name": "Oppgaver med prioritet"
+    },
+    "shopping": {
+      "name": "Handleliste"
+    },
+    "books": {
+      "name": "Bøker"
+    },
+    "films": {
+      "name": "Filmer og serier"
+    },
+    "wishlist": {
+      "name": "Ønskeliste"
+    },
+    "recipes": {
+      "name": "Oppskrifter"
+    },
+    "project": {
+      "name": "Prosjekt"
+    },
+    "blank": {
+      "name": "Tom",
+      "description": "Bare en tittel; legg til egne egenskaper."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Ferdig",
+      "due": "Frist",
+      "priority": "Prioritet",
+      "tags": "Etiketter",
+      "bought": "Kjøpt",
+      "quantity": "Antall",
+      "shop": "Butikk",
+      "status": "Status",
+      "author": "Forfatter",
+      "rating": "Vurdering",
+      "finished": "Fullført",
+      "genre": "Sjanger",
+      "pages": "Sider",
+      "type": "Type",
+      "year": "År",
+      "price": "Pris",
+      "link": "Lenke",
+      "for": "Til",
+      "category": "Kategori",
+      "time": "Tid",
+      "source": "Kilde"
+    },
+    "options": {
+      "high": "Høy",
+      "medium": "Middels",
+      "low": "Lav",
+      "wantToRead": "Vil lese",
+      "reading": "Leser",
+      "read": "Lest",
+      "wantToWatch": "Vil se",
+      "watching": "Ser på",
+      "watched": "Sett",
+      "film": "Film",
+      "series": "Serie",
+      "notStarted": "Ikke startet",
+      "inProgress": "Pågår",
+      "done": "Ferdig"
+    }
+  },
+  "properties": {
+    "title": "Egenskaper",
+    "listTitle": "Egenskaper for {name}",
+    "editTitle": "Egenskap for {name}",
+    "all": "Alle egenskaper",
+    "add": "Legg til egenskap",
+    "newProperty": "Egenskap",
+    "titleName": "Navn",
+    "titleLabel": "Etikett for tittelen",
+    "always": "alltid",
+    "name": "Navn",
+    "type": "Type",
+    "types": {
+      "text": "Tekst",
+      "number": "Tall",
+      "checkbox": "Avmerkingsboks",
+      "date": "Dato",
+      "select": "Valg",
+      "multi": "Flervalg",
+      "status": "Status",
+      "rating": "Vurdering",
+      "url": "Lenke (URL)",
+      "email": "E-post",
+      "phone": "Telefon",
+      "created": "Opprettet",
+      "edited": "Redigert",
+      "completed": "Fullført"
+    },
+    "convertCount": "Når typen endres, konverteres {count} verdi. | Når typen endres, konverteres {count} verdier.",
+    "dropCount": "{count} kan ikke konverteres og blir slettet. | {count} kan ikke konverteres og blir slettet.",
+    "changeType": "Endre type",
+    "role": "Rolle i datasettet",
+    "roles": {
+      "none": "Ingen",
+      "done": "Ferdig",
+      "due": "Frist"
+    },
+    "doneHint": "Elementer som er avkrysset, eller som har en status i Ferdig-gruppen, regnes som ferdige: de flyttes til Ferdig-delen og forsvinner fra I dag.",
+    "dueHint": "Fristen plasserer elementer under I dag og Kommende, og påminnelser går etter den.",
+    "number": {
+      "format": "Format",
+      "number": "Tall",
+      "percent": "Prosent",
+      "currency": "Valuta",
+      "decimals": "Desimaler",
+      "asEntered": "Som skrevet inn",
+      "currencyCode": "Valutakode",
+      "unit": "Enhet",
+      "grouping": "Grupper tusener"
+    },
+    "range": "Med sluttdato",
+    "options": "Alternativer",
+    "addOption": "Legg til alternativ",
+    "newOption": "Alternativ",
+    "optionName": "Navn på alternativet",
+    "optionColor": "Farge for {name}",
+    "deleteOption": "Slett {name}",
+    "deleteOptionTitle": "Vil du slette alternativet «{name}»?",
+    "deleteOptionMessage": "Elementer som har det, mister det.",
+    "optionDeleted": "Alternativet «{name}» er slettet",
+    "deleteProperty": "Slett egenskapen",
+    "deleteTitle": "Vil du slette egenskapen «{name}»?",
+    "deleteMessage": "Verdiene slettes fra alle elementer.",
+    "delete": "Slett",
+    "deleted": "Egenskapen «{name}» er slettet",
+    "status": {
+      "notStarted": "Ikke startet",
+      "inProgress": "Pågår",
+      "done": "Ferdig"
+    }
+  },
+  "views": {
+    "layout": "Oppsett",
+    "layouts": {
+      "list": "Liste",
+      "table": "Tabell",
+      "board": "Tavle",
+      "gallery": "Galleri"
+    },
+    "noValue": "Ingen verdi",
+    "checked": "Avkrysset",
+    "unchecked": "Ikke avkrysset",
+    "statusGroups": {
+      "todo": "Å gjøre",
+      "progress": "Pågår",
+      "done": "Ferdig"
+    }
+  },
+  "items": {
+    "new": "Nytt element",
+    "add": "Legg til",
+    "addButton": "Legg til",
+    "title": "Tittel",
+    "untitled": "Uten tittel",
+    "open": "Åpne",
+    "detail": "Elementdetaljer",
+    "menu": "Handlinger for elementet",
+    "done": "Ferdig",
+    "star": "Stjernemerk",
+    "resize": "Dra for å endre bredden",
+    "doneSection": "Ferdig ({count})",
+    "subtasks": "Deloppgaver",
+    "subtaskCount": "{done} av {all} deloppgaver ferdige",
+    "addSubtask": "Legg til deloppgave",
+    "notes": "Notater",
+    "notesPlaceholder": "Legg til notater…",
+    "noReminders": "Ingen påminnelser",
+    "created": "Opprettet {time}",
+    "edited": "Redigert {time}",
+    "duplicate": "Dupliser",
+    "moveToTrash": "Flytt til papirkurven",
+    "trashed": "Elementet er flyttet til papirkurven | {count} elementer er flyttet til papirkurven",
+    "moveTo": "Flytt til…",
+    "moveTitle": "Vil du flytte «{title}» til {name}?",
+    "moveKeeps": "Tittelen, notatene, deloppgavene og vedleggene følger med, og alle verdier som har en egenskap med samme navn og type der.",
+    "moveDrops": "{name} har ingen egenskap med samme navn og type for:",
+    "move": "Flytt",
+    "moved": "Flyttet til {name} | {count} elementer er flyttet til {name}",
+    "noOtherDataset": "Det finnes ikke noe annet datasett å flytte det til.",
+    "conflictCopy": "Dette er en kopi som ble laget da elementet ble redigert to steder samtidig.",
+    "openOriginal": "Åpne originalen",
+    "dismissConflict": "Behold begge"
+  },
+  "values": {
+    "empty": "Tom",
+    "checked": "Ja",
+    "clear": "Tøm",
+    "searchOrCreate": "Søk eller legg til et alternativ",
+    "createOption": "Legg til «{name}»",
+    "rating": "{n} av 5",
+    "time": "Tid",
+    "end": "Slutt",
+    "endTime": "Sluttid",
+    "withTime": "Klokkeslett",
+    "openLink": "Åpne"
+  },
+  "format": {
+    "title": "Format",
+    "h1": "Overskrift",
+    "h2": "Underoverskrift",
+    "normal": "Tekst",
+    "bullets": "Punktliste",
+    "numbers": "Nummerert liste",
+    "bold": "Fet",
+    "italic": "Kursiv",
+    "underline": "Understreking",
+    "clear": "Fjern formatering"
+  },
+  "trash": {
+    "restore": "Gjenopprett",
+    "delete": "Slett permanent",
+    "deleteTitle": "Vil du slette «{name}» permanent?",
+    "deleteMessage": "Dette kan ikke angres.",
+    "empty": "Tøm papirkurven",
+    "emptyTitle": "Vil du tømme papirkurven?",
+    "emptyMessage": "Alt i papirkurven slettes permanent. Dette kan ikke angres.",
+    "period": "Det som ligger i papirkurven, slettes permanent etter {count} dag. | Det som ligger i papirkurven, slettes permanent etter {count} dager.",
+    "kept": "Det som ligger i papirkurven, blir liggende til du sletter det.",
+    "nothing": "Papirkurven er tom.",
+    "dataset": "Datasett"
+  },
+  "archive": {
+    "nothing": "Ingenting er arkivert."
+  },
+  "undo": {
+    "tooLate": "Det er allerede sendt og kan ikke angres."
   }
 }

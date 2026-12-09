@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Evet"
+  },
+  "dates": {
+    "today": "Bugün",
+    "tomorrow": "Yarın",
+    "yesterday": "Dün"
+  },
+  "colors": {
+    "red": "Kırmızı",
+    "orange": "Turuncu",
+    "amber": "Kehribar",
+    "lime": "Limon yeşili",
+    "green": "Yeşil",
+    "teal": "Deniz yeşili",
+    "cyan": "Camgöbeği",
+    "blue": "Mavi",
+    "indigo": "Çivit",
+    "violet": "Mor",
+    "pink": "Pembe",
+    "brown": "Kahverengi",
+    "graphite": "Grafit"
+  },
+  "datasets": {
+    "new": "Yeni veri kümesi",
+    "name": "Ad",
+    "namePlaceholder": "Veri kümesi adı",
+    "create": "Oluştur",
+    "icon": "Simge",
+    "color": "Renk",
+    "iconAndColor": "Simge ve renk",
+    "template": "Şablon",
+    "templateHint": "Şablon yalnızca özellikleri hazırlar. Her şeyi daha sonra değiştirebilirsiniz.",
+    "myTemplates": "Şablonlarım",
+    "templateMenu": "{name} için işlemler",
+    "renameTemplate": "Şablonu yeniden adlandır",
+    "deleteTemplate": "Şablonu sil",
+    "deleteTemplateTitle": "“{name}” şablonu silinsin mi?",
+    "deleteTemplateMessage": "Bu şablondan oluşturulan veri kümeleri olduğu gibi kalır.",
+    "menu": "Veri kümesi işlemleri",
+    "rename": "Yeniden adlandır",
+    "renameTitle": "Veri kümesini yeniden adlandır",
+    "saveAsTemplate": "Şablon olarak kaydet",
+    "saveAsTemplateTitle": "Şablon olarak kaydet",
+    "templateSaved": "“{name}” şablonu olarak kaydedildi",
+    "archive": "Arşivle",
+    "unarchive": "Arşivden çıkar",
+    "archived": "“{name}” arşivlendi",
+    "unarchived": "“{name}” yeniden kitaplıkta",
+    "archivedBadge": "Arşivlendi",
+    "moveToTrash": "Çöp kutusuna taşı",
+    "trashed": "“{name}” çöp kutusuna taşındı",
+    "addToPage": "Sayfaya ekle",
+    "addedToPage": "{name} sayfasına eklendi",
+    "onPages": "Bulunduğu sayfalar:",
+    "onNoPage": "Henüz hiçbir sayfada değil",
+    "itemCount": "{count} öğe | {count} öğe",
+    "doneCount": "{count} tamamlandı"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Görevler"
+    },
+    "tasksPriority": {
+      "name": "Öncelikli görevler"
+    },
+    "shopping": {
+      "name": "Alışveriş"
+    },
+    "books": {
+      "name": "Kitaplar"
+    },
+    "films": {
+      "name": "Filmler ve diziler"
+    },
+    "wishlist": {
+      "name": "İstek listesi"
+    },
+    "recipes": {
+      "name": "Tarifler"
+    },
+    "project": {
+      "name": "Proje"
+    },
+    "blank": {
+      "name": "Boş",
+      "description": "Yalnızca başlık; kendi özelliklerinizi ekleyin."
+    },
+    "minutes": "dk",
+    "props": {
+      "done": "Tamamlandı",
+      "due": "Son tarih",
+      "priority": "Öncelik",
+      "tags": "Etiketler",
+      "bought": "Alındı",
+      "quantity": "Miktar",
+      "shop": "Mağaza",
+      "status": "Durum",
+      "author": "Yazar",
+      "rating": "Puan",
+      "finished": "Bitirildi",
+      "genre": "Tür",
+      "pages": "Sayfa sayısı",
+      "type": "Tip",
+      "year": "Yıl",
+      "price": "Fiyat",
+      "link": "Bağlantı",
+      "for": "Kimin için",
+      "category": "Kategori",
+      "time": "Süre",
+      "source": "Kaynak"
+    },
+    "options": {
+      "high": "Yüksek",
+      "medium": "Orta",
+      "low": "Düşük",
+      "wantToRead": "Okunacak",
+      "reading": "Okunuyor",
+      "read": "Okundu",
+      "wantToWatch": "İzlenecek",
+      "watching": "İzleniyor",
+      "watched": "İzlendi",
+      "film": "Film",
+      "series": "Dizi",
+      "notStarted": "Başlanmadı",
+      "inProgress": "Devam ediyor",
+      "done": "Tamamlandı"
+    }
+  },
+  "properties": {
+    "title": "Özellikler",
+    "listTitle": "{name} özellikleri",
+    "editTitle": "{name} özelliği",
+    "all": "Tüm özellikler",
+    "add": "Özellik ekle",
+    "newProperty": "Özellik",
+    "titleName": "Ad",
+    "titleLabel": "Başlığın etiketi",
+    "always": "her zaman",
+    "name": "Ad",
+    "type": "Tür",
+    "types": {
+      "text": "Metin",
+      "number": "Sayı",
+      "checkbox": "Onay kutusu",
+      "date": "Tarih",
+      "select": "Seçim",
+      "multi": "Çoklu seçim",
+      "status": "Durum",
+      "rating": "Puan",
+      "url": "Bağlantı (URL)",
+      "email": "E-posta",
+      "phone": "Telefon",
+      "created": "Oluşturulma",
+      "edited": "Düzenlenme",
+      "completed": "Tamamlanma"
+    },
+    "convertCount": "Türü değiştirmek {count} değeri dönüştürür. | Türü değiştirmek {count} değeri dönüştürür.",
+    "dropCount": "{count} değer dönüştürülemez ve silinir. | {count} değer dönüştürülemez ve silinir.",
+    "changeType": "Türü değiştir",
+    "role": "Veri kümesindeki rolü",
+    "roles": {
+      "none": "Yok",
+      "done": "Tamamlandı",
+      "due": "Son tarih"
+    },
+    "doneHint": "İşaretlenen veya durumu Tamamlandı grubunda olan öğeler tamamlanmış sayılır: Tamamlandı bölümüne geçer ve Bugün listesinden çıkarlar.",
+    "dueHint": "Son tarih, öğeleri Bugün ve Yaklaşanlar listelerine yerleştirir; hatırlatıcılar da buna göre çalışır.",
+    "number": {
+      "format": "Biçim",
+      "number": "Sayı",
+      "percent": "Yüzde",
+      "currency": "Para birimi",
+      "decimals": "Ondalık basamak",
+      "asEntered": "Girildiği gibi",
+      "currencyCode": "Para birimi kodu",
+      "unit": "Birim",
+      "grouping": "Binlik ayırıcı"
+    },
+    "range": "Bitiş tarihiyle",
+    "options": "Seçenekler",
+    "addOption": "Seçenek ekle",
+    "newOption": "Seçenek",
+    "optionName": "Seçenek adı",
+    "optionColor": "{name} rengi",
+    "deleteOption": "{name} seçeneğini sil",
+    "deleteOptionTitle": "“{name}” seçeneği silinsin mi?",
+    "deleteOptionMessage": "Bu seçeneğe sahip öğeler onu kaybeder.",
+    "optionDeleted": "“{name}” seçeneği silindi",
+    "deleteProperty": "Özelliği sil",
+    "deleteTitle": "“{name}” özelliği silinsin mi?",
+    "deleteMessage": "Değerleri tüm öğelerden silinir.",
+    "delete": "Sil",
+    "deleted": "“{name}” özelliği silindi",
+    "status": {
+      "notStarted": "Başlanmadı",
+      "inProgress": "Devam ediyor",
+      "done": "Tamamlandı"
+    }
+  },
+  "views": {
+    "layout": "Düzen",
+    "layouts": {
+      "list": "Liste",
+      "table": "Tablo",
+      "board": "Pano",
+      "gallery": "Galeri"
+    },
+    "noValue": "Değer yok",
+    "checked": "İşaretli",
+    "unchecked": "İşaretsiz",
+    "statusGroups": {
+      "todo": "Yapılacak",
+      "progress": "Devam ediyor",
+      "done": "Tamamlandı"
+    }
+  },
+  "items": {
+    "new": "Yeni öğe",
+    "add": "Ekle",
+    "addButton": "Ekle",
+    "title": "Başlık",
+    "untitled": "Başlıksız",
+    "open": "Aç",
+    "detail": "Öğe ayrıntıları",
+    "menu": "Öğe işlemleri",
+    "done": "Tamamlandı",
+    "star": "Yıldızla",
+    "resize": "Genişliği değiştirmek için sürükleyin",
+    "doneSection": "Tamamlananlar ({count})",
+    "subtasks": "Alt görevler",
+    "subtaskCount": "{all} alt görevden {done} tanesi tamamlandı",
+    "addSubtask": "Alt görev ekle",
+    "notes": "Notlar",
+    "notesPlaceholder": "Not ekleyin…",
+    "noReminders": "Hatırlatıcı yok",
+    "created": "Oluşturulma: {time}",
+    "edited": "Düzenlenme: {time}",
+    "duplicate": "Çoğalt",
+    "moveToTrash": "Çöp kutusuna taşı",
+    "trashed": "Öğe çöp kutusuna taşındı | {count} öğe çöp kutusuna taşındı",
+    "moveTo": "Şuraya taşı…",
+    "moveTitle": "“{title}”, {name} veri kümesine taşınsın mı?",
+    "moveKeeps": "Başlık, notlar, alt görevler ve ekler öğeyle birlikte taşınır; hedefte aynı ad ve türde bir özelliği olan tüm değerler de taşınır.",
+    "moveDrops": "{name} veri kümesinde şunlar için aynı ad ve türde özellik yok:",
+    "move": "Taşı",
+    "moved": "{name} veri kümesine taşındı | {count} öğe {name} veri kümesine taşındı",
+    "noOtherDataset": "Taşınabilecek başka bir veri kümesi yok.",
+    "conflictCopy": "Bu, öğe aynı anda iki yerde düzenlendiğinde oluşturulan bir kopyadır.",
+    "openOriginal": "Orijinali aç",
+    "dismissConflict": "İkisini de tut"
+  },
+  "values": {
+    "empty": "Boş",
+    "checked": "Evet",
+    "clear": "Temizle",
+    "searchOrCreate": "Seçenek arayın veya ekleyin",
+    "createOption": "“{name}” ekle",
+    "rating": "5 üzerinden {n}",
+    "time": "Saat",
+    "end": "Bitiş",
+    "endTime": "Bitiş saati",
+    "withTime": "Saat",
+    "openLink": "Aç"
+  },
+  "format": {
+    "title": "Biçim",
+    "h1": "Başlık",
+    "h2": "Alt başlık",
+    "normal": "Metin",
+    "bullets": "Madde işaretli liste",
+    "numbers": "Numaralı liste",
+    "bold": "Kalın",
+    "italic": "İtalik",
+    "underline": "Altı çizili",
+    "clear": "Biçimlendirmeyi temizle"
+  },
+  "trash": {
+    "restore": "Geri yükle",
+    "delete": "Kalıcı olarak sil",
+    "deleteTitle": "“{name}” kalıcı olarak silinsin mi?",
+    "deleteMessage": "Bu işlem geri alınamaz.",
+    "empty": "Çöp kutusunu boşalt",
+    "emptyTitle": "Çöp kutusu boşaltılsın mı?",
+    "emptyMessage": "Çöp kutusundaki her şey kalıcı olarak silinir. Bu işlem geri alınamaz.",
+    "period": "Çöp kutusundakiler {count} gün sonra kalıcı olarak silinir. | Çöp kutusundakiler {count} gün sonra kalıcı olarak silinir.",
+    "kept": "Çöp kutusundakiler siz silene kadar kalır.",
+    "nothing": "Çöp kutusu boş.",
+    "dataset": "Veri kümesi"
+  },
+  "archive": {
+    "nothing": "Arşivlenmiş bir şey yok."
+  },
+  "undo": {
+    "tooLate": "Değişiklik zaten gönderildi ve geri alınamaz."
   }
 }

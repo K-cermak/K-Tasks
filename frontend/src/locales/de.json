@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Ja"
+  },
+  "dates": {
+    "today": "Heute",
+    "tomorrow": "Morgen",
+    "yesterday": "Gestern"
+  },
+  "colors": {
+    "red": "Rot",
+    "orange": "Orange",
+    "amber": "Bernstein",
+    "lime": "Limette",
+    "green": "Grün",
+    "teal": "Blaugrün",
+    "cyan": "Cyan",
+    "blue": "Blau",
+    "indigo": "Indigo",
+    "violet": "Violett",
+    "pink": "Rosa",
+    "brown": "Braun",
+    "graphite": "Graphit"
+  },
+  "datasets": {
+    "new": "Neue Datensammlung",
+    "name": "Name",
+    "namePlaceholder": "Name der Datensammlung",
+    "create": "Erstellen",
+    "icon": "Symbol",
+    "color": "Farbe",
+    "iconAndColor": "Symbol und Farbe",
+    "template": "Vorlage",
+    "templateHint": "Eine Vorlage legt nur die Eigenschaften an. Du kannst später alles ändern.",
+    "myTemplates": "Meine Vorlagen",
+    "templateMenu": "Aktionen für {name}",
+    "renameTemplate": "Vorlage umbenennen",
+    "deleteTemplate": "Vorlage löschen",
+    "deleteTemplateTitle": "Vorlage „{name}“ löschen?",
+    "deleteTemplateMessage": "Datensammlungen, die daraus erstellt wurden, bleiben unverändert.",
+    "menu": "Aktionen für die Datensammlung",
+    "rename": "Umbenennen",
+    "renameTitle": "Datensammlung umbenennen",
+    "saveAsTemplate": "Als Vorlage speichern",
+    "saveAsTemplateTitle": "Als Vorlage speichern",
+    "templateSaved": "Als Vorlage „{name}“ gespeichert",
+    "archive": "Archivieren",
+    "unarchive": "Aus dem Archiv holen",
+    "archived": "„{name}“ archiviert",
+    "unarchived": "„{name}“ ist wieder in der Bibliothek",
+    "archivedBadge": "Archiviert",
+    "moveToTrash": "In den Papierkorb",
+    "trashed": "„{name}“ in den Papierkorb verschoben",
+    "addToPage": "Zu Seite hinzufügen",
+    "addedToPage": "Zu {name} hinzugefügt",
+    "onPages": "Auf Seiten:",
+    "onNoPage": "Noch auf keiner Seite",
+    "itemCount": "{count} Eintrag | {count} Einträge",
+    "doneCount": "{count} erledigt"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Aufgaben"
+    },
+    "tasksPriority": {
+      "name": "Aufgaben mit Priorität"
+    },
+    "shopping": {
+      "name": "Einkaufen"
+    },
+    "books": {
+      "name": "Bücher"
+    },
+    "films": {
+      "name": "Filme und Serien"
+    },
+    "wishlist": {
+      "name": "Wunschliste"
+    },
+    "recipes": {
+      "name": "Rezepte"
+    },
+    "project": {
+      "name": "Projekt"
+    },
+    "blank": {
+      "name": "Leer",
+      "description": "Nur ein Titel; füge eigene Eigenschaften hinzu."
+    },
+    "minutes": "Min.",
+    "props": {
+      "done": "Erledigt",
+      "due": "Fällig",
+      "priority": "Priorität",
+      "tags": "Tags",
+      "bought": "Gekauft",
+      "quantity": "Menge",
+      "shop": "Geschäft",
+      "status": "Status",
+      "author": "Autor",
+      "rating": "Bewertung",
+      "finished": "Beendet",
+      "genre": "Genre",
+      "pages": "Seiten",
+      "type": "Art",
+      "year": "Jahr",
+      "price": "Preis",
+      "link": "Link",
+      "for": "Für",
+      "category": "Kategorie",
+      "time": "Zeit",
+      "source": "Quelle"
+    },
+    "options": {
+      "high": "Hoch",
+      "medium": "Mittel",
+      "low": "Niedrig",
+      "wantToRead": "Will ich lesen",
+      "reading": "Lese ich",
+      "read": "Gelesen",
+      "wantToWatch": "Will ich sehen",
+      "watching": "Schaue ich",
+      "watched": "Gesehen",
+      "film": "Film",
+      "series": "Serie",
+      "notStarted": "Nicht begonnen",
+      "inProgress": "In Arbeit",
+      "done": "Erledigt"
+    }
+  },
+  "properties": {
+    "title": "Eigenschaften",
+    "listTitle": "Eigenschaften von {name}",
+    "editTitle": "Eigenschaft von {name}",
+    "all": "Alle Eigenschaften",
+    "add": "Eigenschaft hinzufügen",
+    "newProperty": "Eigenschaft",
+    "titleName": "Name",
+    "titleLabel": "Bezeichnung des Titels",
+    "always": "immer",
+    "name": "Name",
+    "type": "Typ",
+    "types": {
+      "text": "Text",
+      "number": "Zahl",
+      "checkbox": "Kontrollkästchen",
+      "date": "Datum",
+      "select": "Auswahl",
+      "multi": "Mehrfachauswahl",
+      "status": "Status",
+      "rating": "Bewertung",
+      "url": "Link (URL)",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "created": "Erstellt",
+      "edited": "Bearbeitet",
+      "completed": "Erledigt am"
+    },
+    "convertCount": "Beim Ändern des Typs wird {count} Wert umgewandelt. | Beim Ändern des Typs werden {count} Werte umgewandelt.",
+    "dropCount": "{count} Wert lässt sich nicht umwandeln und wird gelöscht. | {count} Werte lassen sich nicht umwandeln und werden gelöscht.",
+    "changeType": "Typ ändern",
+    "role": "Rolle in der Datensammlung",
+    "roles": {
+      "none": "Keine",
+      "done": "Erledigt",
+      "due": "Fällig"
+    },
+    "doneHint": "Einträge, die abgehakt sind oder deren Status in der Gruppe Erledigt liegt, gelten als erledigt: Sie kommen in den Bereich Erledigt und verschwinden aus Heute.",
+    "dueHint": "Das Fälligkeitsdatum bringt Einträge in Heute und Anstehend, und Erinnerungen richten sich danach.",
+    "number": {
+      "format": "Format",
+      "number": "Zahl",
+      "percent": "Prozent",
+      "currency": "Währung",
+      "decimals": "Dezimalstellen",
+      "asEntered": "Wie eingegeben",
+      "currencyCode": "Währungscode",
+      "unit": "Einheit",
+      "grouping": "Tausendertrennzeichen"
+    },
+    "range": "Mit Enddatum",
+    "options": "Optionen",
+    "addOption": "Option hinzufügen",
+    "newOption": "Option",
+    "optionName": "Name der Option",
+    "optionColor": "Farbe von {name}",
+    "deleteOption": "{name} löschen",
+    "deleteOptionTitle": "Option „{name}“ löschen?",
+    "deleteOptionMessage": "Einträge, die sie haben, verlieren sie.",
+    "optionDeleted": "Option „{name}“ gelöscht",
+    "deleteProperty": "Eigenschaft löschen",
+    "deleteTitle": "Eigenschaft „{name}“ löschen?",
+    "deleteMessage": "Ihre Werte werden aus allen Einträgen gelöscht.",
+    "delete": "Löschen",
+    "deleted": "Eigenschaft „{name}“ gelöscht",
+    "status": {
+      "notStarted": "Nicht begonnen",
+      "inProgress": "In Arbeit",
+      "done": "Erledigt"
+    }
+  },
+  "views": {
+    "layout": "Layout",
+    "layouts": {
+      "list": "Liste",
+      "table": "Tabelle",
+      "board": "Board",
+      "gallery": "Galerie"
+    },
+    "noValue": "Kein Wert",
+    "checked": "Abgehakt",
+    "unchecked": "Nicht abgehakt",
+    "statusGroups": {
+      "todo": "Zu erledigen",
+      "progress": "In Arbeit",
+      "done": "Erledigt"
+    }
+  },
+  "items": {
+    "new": "Neuer Eintrag",
+    "add": "Hinzufügen",
+    "addButton": "Hinzufügen",
+    "title": "Titel",
+    "untitled": "Ohne Titel",
+    "open": "Öffnen",
+    "detail": "Eintragsdetails",
+    "menu": "Aktionen für den Eintrag",
+    "done": "Erledigt",
+    "star": "Mit Stern markieren",
+    "resize": "Zum Ändern der Breite ziehen",
+    "doneSection": "Erledigt ({count})",
+    "subtasks": "Unteraufgaben",
+    "subtaskCount": "{done} von {all} Unteraufgaben erledigt",
+    "addSubtask": "Unteraufgabe hinzufügen",
+    "notes": "Notizen",
+    "notesPlaceholder": "Notizen hinzufügen…",
+    "noReminders": "Keine Erinnerungen",
+    "created": "Erstellt {time}",
+    "edited": "Bearbeitet {time}",
+    "duplicate": "Duplizieren",
+    "moveToTrash": "In den Papierkorb",
+    "trashed": "Eintrag in den Papierkorb verschoben | {count} Einträge in den Papierkorb verschoben",
+    "moveTo": "Verschieben nach…",
+    "moveTitle": "„{title}“ nach {name} verschieben?",
+    "moveKeeps": "Titel, Notizen, Unteraufgaben und Anhänge werden mitverschoben, ebenso jeder Wert, für den es dort eine Eigenschaft mit gleichem Namen und Typ gibt.",
+    "moveDrops": "{name} hat keine Eigenschaft mit gleichem Namen und Typ für:",
+    "move": "Verschieben",
+    "moved": "Nach {name} verschoben | {count} Einträge nach {name} verschoben",
+    "noOtherDataset": "Es gibt keine andere Datensammlung, in die er verschoben werden kann.",
+    "conflictCopy": "Dies ist eine Kopie, die entstanden ist, als der Eintrag an zwei Stellen gleichzeitig bearbeitet wurde.",
+    "openOriginal": "Original öffnen",
+    "dismissConflict": "Beide behalten"
+  },
+  "values": {
+    "empty": "Leer",
+    "checked": "Ja",
+    "clear": "Leeren",
+    "searchOrCreate": "Option suchen oder hinzufügen",
+    "createOption": "„{name}“ hinzufügen",
+    "rating": "{n} von 5",
+    "time": "Uhrzeit",
+    "end": "Ende",
+    "endTime": "Endzeit",
+    "withTime": "Uhrzeit",
+    "openLink": "Öffnen"
+  },
+  "format": {
+    "title": "Format",
+    "h1": "Überschrift",
+    "h2": "Unterüberschrift",
+    "normal": "Text",
+    "bullets": "Aufzählung",
+    "numbers": "Nummerierte Liste",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "underline": "Unterstrichen",
+    "clear": "Formatierung entfernen"
+  },
+  "trash": {
+    "restore": "Wiederherstellen",
+    "delete": "Endgültig löschen",
+    "deleteTitle": "„{name}“ endgültig löschen?",
+    "deleteMessage": "Das lässt sich nicht rückgängig machen.",
+    "empty": "Papierkorb leeren",
+    "emptyTitle": "Papierkorb leeren?",
+    "emptyMessage": "Alles im Papierkorb wird endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
+    "period": "Was im Papierkorb liegt, wird nach {count} Tag endgültig gelöscht. | Was im Papierkorb liegt, wird nach {count} Tagen endgültig gelöscht.",
+    "kept": "Was im Papierkorb liegt, bleibt dort, bis du es löschst.",
+    "nothing": "Der Papierkorb ist leer.",
+    "dataset": "Datensammlung"
+  },
+  "archive": {
+    "nothing": "Nichts ist archiviert."
+  },
+  "undo": {
+    "tooLate": "Das wurde bereits gesendet und lässt sich nicht mehr rückgängig machen."
   }
 }

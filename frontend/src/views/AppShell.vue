@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useBackDismiss } from '@/composables/useBackDismiss'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { fromStartEdge, inlineEnd, reducedMotion, useSwipe } from '@/composables/useSwipe'
@@ -9,10 +10,16 @@ import NavDrawer from '@/components/shell/NavDrawer.vue'
 import PullToSync from '@/components/shell/PullToSync.vue'
 import TopBar from '@/components/shell/TopBar.vue'
 import UiNotice from '@/components/ui/UiNotice.vue'
+import NewDatasetDialog from '@/components/datasets/NewDatasetDialog.vue'
+import ItemDetail from '@/components/items/ItemDetail.vue'
+import { useLibraryStore } from '@/stores/library'
 import { useSyncStore } from '@/stores/sync'
 
 const session = useSessionStore()
 const sync = useSyncStore()
+const library = useLibraryStore()
+const route = useRoute()
+const router = useRouter()
 // Below 1024 px the drawer floats over the content; below 640 px the top bar is the phone's.
 const docked = useMediaQuery('(min-width: 1024px)')
 const compact = computed(() => !docked.value)
@@ -80,6 +87,32 @@ function closeInstallHint(): void {
   dismissInstallHint()
   installHint.value = false
 }
+// The open item (SPEC 8.4) is in the URL, so Back closes it: beside the content from 1024 px,
+// over it below that, and full screen on phones.
+const itemId = computed(() => (typeof route.query.item === 'string' ? route.query.item : null))
+const WIDTH_KEY = 'detail-width'
+function storedWidth(): number {
+  try {
+    return Number(localStorage.getItem(WIDTH_KEY)) || 420
+  } catch {
+    return 420
+  }
+}
+const detailWidth = ref(storedWidth())
+watch(detailWidth, (value) => {
+  try {
+    localStorage.setItem(WIDTH_KEY, String(value))
+  } catch {
+    // Unavailable storage only means the width is not remembered.
+  }
+})
+function closeItem(): void {
+  const { item: _item, ...query } = route.query
+  // Opened inside the app, the item goes the way it came; a link straight to it leaves the screen.
+  if (window.history.state?.back) router.back()
+  else void router.replace({ query })
+}
+
 const topBar = ref<{ focusSearch: () => void } | null>(null)
 
 function typing(target: EventTarget | null): boolean {
@@ -103,6 +136,7 @@ function onKeydown(event: KeyboardEvent): void {
     event.preventDefault()
     topBar.value?.focusSearch()
   }
+  if (event.key === 'Escape' && itemId.value && !layerOpen()) closeItem()
 }
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
@@ -120,6 +154,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   <main
     class="flex flex-col gap-6 px-4 pt-6 pb-28 transition-[margin] duration-200 ease-out motion-reduce:transition-none sm:px-6"
     :class="!compact && (drawerOpen ? 'ms-[280px]' : 'ms-[72px]')"
+    :style="itemId && docked ? { marginInlineEnd: `${detailWidth}px` } : undefined"
   >
     <UiNotice v-if="session.expired" tone="warning" class="mx-auto w-full max-w-[600px]">
       {{ $t('sync.signInAgain') }}
@@ -156,5 +191,27 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     </UiNotice>
     <RouterView />
   </main>
+  <template v-if="itemId">
+    <div
+      v-if="compact && wide"
+      class="fixed inset-0 z-40 animate-fade bg-scrim"
+      data-testid="detail-scrim"
+      @click="closeItem"
+    />
+    <div
+      class="fixed end-0 bottom-0 border-line"
+      :class="
+        docked
+          ? 'top-[calc(64px+env(safe-area-inset-top))] z-20 border-s'
+          : wide
+            ? 'top-0 z-40 w-[min(480px,100%)] border-s pt-[env(safe-area-inset-top)] shadow-float'
+            : 'start-0 top-0 z-40 pt-[env(safe-area-inset-top)]'
+      "
+      :style="docked ? { width: `${detailWidth}px` } : undefined"
+    >
+      <ItemDetail :key="itemId" v-model:width="detailWidth" :item-id="itemId" @close="closeItem" />
+    </div>
+  </template>
+  <NewDatasetDialog v-model:open="library.creating" />
   <PullToSync :disabled="(compact && drawerOpen) || drawerPull !== null" />
 </template>

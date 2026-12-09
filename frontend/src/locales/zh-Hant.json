@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "是"
+  },
+  "dates": {
+    "today": "今天",
+    "tomorrow": "明天",
+    "yesterday": "昨天"
+  },
+  "colors": {
+    "red": "紅色",
+    "orange": "橙色",
+    "amber": "琥珀色",
+    "lime": "萊姆綠",
+    "green": "綠色",
+    "teal": "藍綠色",
+    "cyan": "青色",
+    "blue": "藍色",
+    "indigo": "靛藍色",
+    "violet": "紫色",
+    "pink": "粉紅色",
+    "brown": "棕色",
+    "graphite": "石墨色"
+  },
+  "datasets": {
+    "new": "新增資料集",
+    "name": "名稱",
+    "namePlaceholder": "資料集名稱",
+    "create": "建立",
+    "icon": "圖示",
+    "color": "顏色",
+    "iconAndColor": "圖示和顏色",
+    "template": "範本",
+    "templateHint": "範本只會設定屬性。之後你可以變更任何內容。",
+    "myTemplates": "我的範本",
+    "templateMenu": "{name} 的動作",
+    "renameTemplate": "重新命名範本",
+    "deleteTemplate": "刪除範本",
+    "deleteTemplateTitle": "要刪除範本「{name}」嗎？",
+    "deleteTemplateMessage": "用它建立的資料集會維持原樣。",
+    "menu": "資料集動作",
+    "rename": "重新命名",
+    "renameTitle": "重新命名資料集",
+    "saveAsTemplate": "儲存為範本",
+    "saveAsTemplateTitle": "儲存為範本",
+    "templateSaved": "已儲存為範本「{name}」",
+    "archive": "封存",
+    "unarchive": "取消封存",
+    "archived": "已封存「{name}」",
+    "unarchived": "「{name}」已回到資料庫",
+    "archivedBadge": "已封存",
+    "moveToTrash": "移到垃圾桶",
+    "trashed": "已將「{name}」移到垃圾桶",
+    "addToPage": "加入頁面",
+    "addedToPage": "已加入 {name}",
+    "onPages": "所在頁面：",
+    "onNoPage": "尚未加入任何頁面",
+    "itemCount": "{count} 個項目",
+    "doneCount": "已完成 {count} 個"
+  },
+  "templates": {
+    "tasks": {
+      "name": "任務"
+    },
+    "tasksPriority": {
+      "name": "含優先順序的任務"
+    },
+    "shopping": {
+      "name": "購物"
+    },
+    "books": {
+      "name": "書籍"
+    },
+    "films": {
+      "name": "電影和影集"
+    },
+    "wishlist": {
+      "name": "願望清單"
+    },
+    "recipes": {
+      "name": "食譜"
+    },
+    "project": {
+      "name": "專案"
+    },
+    "blank": {
+      "name": "空白",
+      "description": "只有標題；請自行新增屬性。"
+    },
+    "minutes": "分鐘",
+    "props": {
+      "done": "完成",
+      "due": "到期",
+      "priority": "優先順序",
+      "tags": "標籤",
+      "bought": "已購買",
+      "quantity": "數量",
+      "shop": "商店",
+      "status": "狀態",
+      "author": "作者",
+      "rating": "評分",
+      "finished": "讀完日期",
+      "genre": "類型",
+      "pages": "頁數",
+      "type": "種類",
+      "year": "年份",
+      "price": "價格",
+      "link": "連結",
+      "for": "送給",
+      "category": "分類",
+      "time": "時間",
+      "source": "來源"
+    },
+    "options": {
+      "high": "高",
+      "medium": "中",
+      "low": "低",
+      "wantToRead": "想讀",
+      "reading": "閱讀中",
+      "read": "已讀",
+      "wantToWatch": "想看",
+      "watching": "觀看中",
+      "watched": "已看",
+      "film": "電影",
+      "series": "影集",
+      "notStarted": "未開始",
+      "inProgress": "進行中",
+      "done": "已完成"
+    }
+  },
+  "properties": {
+    "title": "屬性",
+    "listTitle": "{name} 的屬性",
+    "editTitle": "{name} 的屬性",
+    "all": "所有屬性",
+    "add": "新增屬性",
+    "newProperty": "屬性",
+    "titleName": "名稱",
+    "titleLabel": "標題的標籤",
+    "always": "一律",
+    "name": "名稱",
+    "type": "類型",
+    "types": {
+      "text": "文字",
+      "number": "數字",
+      "checkbox": "核取方塊",
+      "date": "日期",
+      "select": "單選",
+      "multi": "多選",
+      "status": "狀態",
+      "rating": "評分",
+      "url": "連結 (URL)",
+      "email": "電子郵件",
+      "phone": "電話",
+      "created": "建立時間",
+      "edited": "編輯時間",
+      "completed": "完成時間"
+    },
+    "convertCount": "變更類型會轉換 {count} 個值。",
+    "dropCount": "{count} 個值無法轉換，將被刪除。",
+    "changeType": "變更類型",
+    "role": "在資料集中的角色",
+    "roles": {
+      "none": "無",
+      "done": "完成",
+      "due": "到期"
+    },
+    "doneHint": "已勾選或狀態屬於「已完成」群組的項目會視為已完成：它們會移到「已完成」區段，並離開「今天」。",
+    "dueHint": "到期日決定項目是否出現在「今天」和「即將到來」中，提醒也會依此傳送。",
+    "number": {
+      "format": "格式",
+      "number": "數字",
+      "percent": "百分比",
+      "currency": "貨幣",
+      "decimals": "小數位數",
+      "asEntered": "依輸入顯示",
+      "currencyCode": "貨幣代碼",
+      "unit": "單位",
+      "grouping": "千分位分隔"
+    },
+    "range": "包含結束日期",
+    "options": "選項",
+    "addOption": "新增選項",
+    "newOption": "選項",
+    "optionName": "選項名稱",
+    "optionColor": "{name} 的顏色",
+    "deleteOption": "刪除 {name}",
+    "deleteOptionTitle": "要刪除選項「{name}」嗎？",
+    "deleteOptionMessage": "有此選項的項目將會失去它。",
+    "optionDeleted": "已刪除選項「{name}」",
+    "deleteProperty": "刪除屬性",
+    "deleteTitle": "要刪除屬性「{name}」嗎？",
+    "deleteMessage": "它在所有項目中的值都會被刪除。",
+    "delete": "刪除",
+    "deleted": "已刪除屬性「{name}」",
+    "status": {
+      "notStarted": "未開始",
+      "inProgress": "進行中",
+      "done": "已完成"
+    }
+  },
+  "views": {
+    "layout": "版面配置",
+    "layouts": {
+      "list": "清單",
+      "table": "表格",
+      "board": "看板",
+      "gallery": "圖庫"
+    },
+    "noValue": "無值",
+    "checked": "已勾選",
+    "unchecked": "未勾選",
+    "statusGroups": {
+      "todo": "待辦",
+      "progress": "進行中",
+      "done": "已完成"
+    }
+  },
+  "items": {
+    "new": "新增項目",
+    "add": "新增",
+    "addButton": "新增",
+    "title": "標題",
+    "untitled": "未命名",
+    "open": "開啟",
+    "detail": "項目詳細資料",
+    "menu": "項目動作",
+    "done": "完成",
+    "star": "加上星號",
+    "resize": "拖曳以變更寬度",
+    "doneSection": "已完成 ({count})",
+    "subtasks": "子任務",
+    "subtaskCount": "已完成 {done}/{all} 個子任務",
+    "addSubtask": "新增子任務",
+    "notes": "備註",
+    "notesPlaceholder": "新增備註…",
+    "noReminders": "無提醒",
+    "created": "建立於 {time}",
+    "edited": "編輯於 {time}",
+    "duplicate": "製作副本",
+    "moveToTrash": "移到垃圾桶",
+    "trashed": "已將 {count} 個項目移到垃圾桶",
+    "moveTo": "移到…",
+    "moveTitle": "要將「{title}」移到 {name} 嗎？",
+    "moveKeeps": "標題、備註、子任務和附件會一起移動，目標中有同名同類型屬性的每個值也會一起移動。",
+    "moveDrops": "{name} 中沒有同名同類型的屬性可存放：",
+    "move": "移動",
+    "moved": "已將 {count} 個項目移到 {name}",
+    "noOtherDataset": "沒有其他資料集可以移入。",
+    "conflictCopy": "這是此項目在兩處同時被編輯時產生的副本。",
+    "openOriginal": "開啟原始項目",
+    "dismissConflict": "保留兩者"
+  },
+  "values": {
+    "empty": "空白",
+    "checked": "是",
+    "clear": "清除",
+    "searchOrCreate": "搜尋或新增選項",
+    "createOption": "新增「{name}」",
+    "rating": "{n}/5",
+    "time": "時間",
+    "end": "結束",
+    "endTime": "結束時間",
+    "withTime": "時間",
+    "openLink": "開啟"
+  },
+  "format": {
+    "title": "格式",
+    "h1": "標題",
+    "h2": "副標題",
+    "normal": "內文",
+    "bullets": "項目符號清單",
+    "numbers": "編號清單",
+    "bold": "粗體",
+    "italic": "斜體",
+    "underline": "底線",
+    "clear": "清除格式"
+  },
+  "trash": {
+    "restore": "還原",
+    "delete": "永久刪除",
+    "deleteTitle": "要永久刪除「{name}」嗎？",
+    "deleteMessage": "此動作無法復原。",
+    "empty": "清空垃圾桶",
+    "emptyTitle": "要清空垃圾桶嗎？",
+    "emptyMessage": "垃圾桶中的所有內容都會被永久刪除。此動作無法復原。",
+    "period": "垃圾桶中的內容會在 {count} 天後被永久刪除。",
+    "kept": "垃圾桶中的內容會一直保留，直到你刪除為止。",
+    "nothing": "垃圾桶是空的。",
+    "dataset": "資料集"
+  },
+  "archive": {
+    "nothing": "沒有已封存的內容。"
+  },
+  "undo": {
+    "tooLate": "變更已傳送，無法復原。"
   }
 }

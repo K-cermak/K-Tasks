@@ -2,9 +2,12 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { inlineEnd, reducedMotion, useSwipe } from '@/composables/useSwipe'
+import { Plus } from '@lucide/vue'
 import { screens } from '@/screens'
+import { useLibraryStore } from '@/stores/library'
 import { useSyncStore } from '@/stores/sync'
 import AppLogo from '@/components/AppLogo.vue'
+import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 import StorageUsage from '@/components/StorageUsage.vue'
 import branding from '@branding'
 
@@ -21,17 +24,22 @@ const open = defineModel<boolean>('open', { required: true })
 
 const route = useRoute()
 const sync = useSyncStore()
+const library = useLibraryStore()
 const expanded = computed(() => props.compact || open.value || hovered.value)
 
 const hovered = ref(false)
 let hoverTimer: ReturnType<typeof setTimeout> | null = null
 
-// Pages and datasets go between the two groups once they exist (milestones 3 and 5).
+// Pages and datasets go between the two groups; pages come with milestone 5.
 const groups = [
   ['today', 'upcoming', 'starred'],
   ['archive', 'trash'],
 ] as const
-const sections = ['pages', 'datasets'] as const
+
+function createDataset(): void {
+  navigated()
+  library.creating = true
+}
 
 // A short delay keeps the rail from flickering open when the pointer only passes over it.
 function enter(): void {
@@ -52,6 +60,8 @@ const heading = computed(() => [
   'flex h-8 shrink-0 items-center px-6 text-meta font-medium tracking-[0.06em] whitespace-nowrap text-muted uppercase transition-opacity duration-150',
   !expanded.value && 'opacity-0',
 ])
+
+const isCurrent = (id: string) => route.name === 'dataset' && route.params.id === id
 
 function navigated(): void {
   if (props.compact) open.value = false
@@ -159,9 +169,40 @@ const followStyle = computed(() =>
         </RouterLink>
       </div>
       <div v-if="index === 0" class="flex flex-col py-1.5">
-        <h2 v-for="section in sections" :key="section" :class="heading">
-          {{ $t(`nav.${section}`) }}
-        </h2>
+        <h2 :class="heading">{{ $t('nav.pages') }}</h2>
+        <div class="flex items-center justify-between pe-3" :class="heading">
+          <h2>{{ $t('nav.datasets') }}</h2>
+          <!-- Only while expanded: focus coming back to it in the rail would scroll the rail sideways. -->
+          <button
+            v-if="expanded"
+            type="button"
+            class="ui-icon-button size-7 normal-case"
+            :aria-label="$t('datasets.new')"
+            :title="$t('datasets.new')"
+            data-testid="new-dataset-button"
+            @click="createDataset"
+          >
+            <Plus :size="16" />
+          </button>
+        </div>
+        <RouterLink
+          v-for="dataset in library.active"
+          :key="dataset.id"
+          :to="{ name: 'dataset', params: { id: dataset.id } }"
+          :class="[entry, isCurrent(dataset.id) ? activeEntry : 'text-muted']"
+          :aria-current="isCurrent(dataset.id) ? 'page' : undefined"
+          :data-testid="`nav-dataset-${dataset.id}`"
+          @click="navigated"
+        >
+          <DatasetIcon :icon="dataset.icon" :color="dataset.color" />
+          <span :class="[label, 'flex-1']">{{ dataset.name }}</span>
+          <span
+            v-if="library.open.get(dataset.id)"
+            :class="[label, 'flex-none text-meta text-muted tabular-nums']"
+          >
+            {{ library.open.get(dataset.id) }}
+          </span>
+        </RouterLink>
       </div>
     </template>
     <!-- A fixed width keeps the text from wrapping while the rail animates open. -->

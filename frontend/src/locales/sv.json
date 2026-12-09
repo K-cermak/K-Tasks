@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Ja"
+  },
+  "dates": {
+    "today": "Idag",
+    "tomorrow": "Imorgon",
+    "yesterday": "Igår"
+  },
+  "colors": {
+    "red": "Röd",
+    "orange": "Orange",
+    "amber": "Bärnsten",
+    "lime": "Limegrön",
+    "green": "Grön",
+    "teal": "Blågrön",
+    "cyan": "Cyan",
+    "blue": "Blå",
+    "indigo": "Indigo",
+    "violet": "Violett",
+    "pink": "Rosa",
+    "brown": "Brun",
+    "graphite": "Grafit"
+  },
+  "datasets": {
+    "new": "Ny datamängd",
+    "name": "Namn",
+    "namePlaceholder": "Datamängdens namn",
+    "create": "Skapa",
+    "icon": "Ikon",
+    "color": "Färg",
+    "iconAndColor": "Ikon och färg",
+    "template": "Mall",
+    "templateHint": "En mall skapar bara egenskaperna. Du kan ändra allt senare.",
+    "myTemplates": "Mina mallar",
+    "templateMenu": "Åtgärder för {name}",
+    "renameTemplate": "Byt namn på mall",
+    "deleteTemplate": "Radera mall",
+    "deleteTemplateTitle": "Radera mallen ”{name}”?",
+    "deleteTemplateMessage": "Datamängder som skapats från den förblir som de är.",
+    "menu": "Åtgärder för datamängden",
+    "rename": "Byt namn",
+    "renameTitle": "Byt namn på datamängd",
+    "saveAsTemplate": "Spara som mall",
+    "saveAsTemplateTitle": "Spara som mall",
+    "templateSaved": "Sparad som mallen ”{name}”",
+    "archive": "Arkivera",
+    "unarchive": "Återställ från arkivet",
+    "archived": "”{name}” har arkiverats",
+    "unarchived": "”{name}” är tillbaka i biblioteket",
+    "archivedBadge": "Arkiverad",
+    "moveToTrash": "Flytta till papperskorgen",
+    "trashed": "”{name}” har flyttats till papperskorgen",
+    "addToPage": "Lägg till på sida",
+    "addedToPage": "Tillagd på {name}",
+    "onPages": "På sidor:",
+    "onNoPage": "Inte på någon sida än",
+    "itemCount": "{count} post | {count} poster",
+    "doneCount": "{count} klara"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Uppgifter"
+    },
+    "tasksPriority": {
+      "name": "Uppgifter med prioritet"
+    },
+    "shopping": {
+      "name": "Inköp"
+    },
+    "books": {
+      "name": "Böcker"
+    },
+    "films": {
+      "name": "Filmer och serier"
+    },
+    "wishlist": {
+      "name": "Önskelista"
+    },
+    "recipes": {
+      "name": "Recept"
+    },
+    "project": {
+      "name": "Projekt"
+    },
+    "blank": {
+      "name": "Tom",
+      "description": "Bara en titel; lägg till egna egenskaper."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Klar",
+      "due": "Förfaller",
+      "priority": "Prioritet",
+      "tags": "Taggar",
+      "bought": "Köpt",
+      "quantity": "Antal",
+      "shop": "Butik",
+      "status": "Status",
+      "author": "Författare",
+      "rating": "Betyg",
+      "finished": "Avslutad",
+      "genre": "Genre",
+      "pages": "Sidor",
+      "type": "Typ",
+      "year": "År",
+      "price": "Pris",
+      "link": "Länk",
+      "for": "Till",
+      "category": "Kategori",
+      "time": "Tid",
+      "source": "Källa"
+    },
+    "options": {
+      "high": "Hög",
+      "medium": "Medel",
+      "low": "Låg",
+      "wantToRead": "Vill läsa",
+      "reading": "Läser",
+      "read": "Läst",
+      "wantToWatch": "Vill se",
+      "watching": "Tittar",
+      "watched": "Sedd",
+      "film": "Film",
+      "series": "Serie",
+      "notStarted": "Inte påbörjad",
+      "inProgress": "Pågår",
+      "done": "Klar"
+    }
+  },
+  "properties": {
+    "title": "Egenskaper",
+    "listTitle": "Egenskaper för {name}",
+    "editTitle": "Egenskap för {name}",
+    "all": "Alla egenskaper",
+    "add": "Lägg till egenskap",
+    "newProperty": "Egenskap",
+    "titleName": "Namn",
+    "titleLabel": "Etikett för titeln",
+    "always": "alltid",
+    "name": "Namn",
+    "type": "Typ",
+    "types": {
+      "text": "Text",
+      "number": "Tal",
+      "checkbox": "Kryssruta",
+      "date": "Datum",
+      "select": "Val",
+      "multi": "Flerval",
+      "status": "Status",
+      "rating": "Betyg",
+      "url": "Länk (URL)",
+      "email": "E-post",
+      "phone": "Telefon",
+      "created": "Skapad",
+      "edited": "Redigerad",
+      "completed": "Slutförd"
+    },
+    "convertCount": "Att byta typ konverterar {count} värde. | Att byta typ konverterar {count} värden.",
+    "dropCount": "{count} kan inte konverteras och raderas. | {count} kan inte konverteras och raderas.",
+    "changeType": "Byt typ",
+    "role": "Roll i datamängden",
+    "roles": {
+      "none": "Ingen",
+      "done": "Klar",
+      "due": "Förfaller"
+    },
+    "doneHint": "Poster som är ikryssade, eller vars status är i gruppen Klar, räknas som klara: de flyttas till avsnittet Klar och försvinner från Idag.",
+    "dueHint": "Förfallodatumet placerar poster under Idag och Kommande, och påminnelser utgår från det.",
+    "number": {
+      "format": "Format",
+      "number": "Tal",
+      "percent": "Procent",
+      "currency": "Valuta",
+      "decimals": "Decimaler",
+      "asEntered": "Som angivet",
+      "currencyCode": "Valutakod",
+      "unit": "Enhet",
+      "grouping": "Gruppera tusental"
+    },
+    "range": "Med slutdatum",
+    "options": "Alternativ",
+    "addOption": "Lägg till alternativ",
+    "newOption": "Alternativ",
+    "optionName": "Alternativets namn",
+    "optionColor": "Färg för {name}",
+    "deleteOption": "Radera {name}",
+    "deleteOptionTitle": "Radera alternativet ”{name}”?",
+    "deleteOptionMessage": "Poster som har det förlorar det.",
+    "optionDeleted": "Alternativet ”{name}” har raderats",
+    "deleteProperty": "Radera egenskap",
+    "deleteTitle": "Radera egenskapen ”{name}”?",
+    "deleteMessage": "Dess värden raderas från alla poster.",
+    "delete": "Radera",
+    "deleted": "Egenskapen ”{name}” har raderats",
+    "status": {
+      "notStarted": "Inte påbörjad",
+      "inProgress": "Pågår",
+      "done": "Klar"
+    }
+  },
+  "views": {
+    "layout": "Layout",
+    "layouts": {
+      "list": "Lista",
+      "table": "Tabell",
+      "board": "Tavla",
+      "gallery": "Galleri"
+    },
+    "noValue": "Inget värde",
+    "checked": "Ikryssad",
+    "unchecked": "Inte ikryssad",
+    "statusGroups": {
+      "todo": "Att göra",
+      "progress": "Pågår",
+      "done": "Klar"
+    }
+  },
+  "items": {
+    "new": "Ny post",
+    "add": "Lägg till",
+    "addButton": "Lägg till",
+    "title": "Titel",
+    "untitled": "Namnlös",
+    "open": "Öppna",
+    "detail": "Postens detaljer",
+    "menu": "Åtgärder för posten",
+    "done": "Klar",
+    "star": "Stjärnmärk",
+    "resize": "Dra för att ändra bredden",
+    "doneSection": "Klara ({count})",
+    "subtasks": "Deluppgifter",
+    "subtaskCount": "{done} av {all} deluppgifter klara",
+    "addSubtask": "Lägg till deluppgift",
+    "notes": "Anteckningar",
+    "notesPlaceholder": "Lägg till anteckningar…",
+    "noReminders": "Inga påminnelser",
+    "created": "Skapad {time}",
+    "edited": "Redigerad {time}",
+    "duplicate": "Duplicera",
+    "moveToTrash": "Flytta till papperskorgen",
+    "trashed": "Posten har flyttats till papperskorgen | {count} poster har flyttats till papperskorgen",
+    "moveTo": "Flytta till…",
+    "moveTitle": "Flytta ”{title}” till {name}?",
+    "moveKeeps": "Titeln, anteckningarna, deluppgifterna och bilagorna följer med, liksom alla värden som har en egenskap med samma namn och typ där.",
+    "moveDrops": "{name} har ingen egenskap med samma namn och typ för:",
+    "move": "Flytta",
+    "moved": "Flyttad till {name} | {count} poster har flyttats till {name}",
+    "noOtherDataset": "Det finns ingen annan datamängd att flytta den till.",
+    "conflictCopy": "Det här är en kopia som skapades när posten redigerades på två ställen samtidigt.",
+    "openOriginal": "Öppna originalet",
+    "dismissConflict": "Behåll båda"
+  },
+  "values": {
+    "empty": "Tom",
+    "checked": "Ja",
+    "clear": "Rensa",
+    "searchOrCreate": "Sök eller lägg till ett alternativ",
+    "createOption": "Lägg till ”{name}”",
+    "rating": "{n} av 5",
+    "time": "Tid",
+    "end": "Slut",
+    "endTime": "Sluttid",
+    "withTime": "Tid",
+    "openLink": "Öppna"
+  },
+  "format": {
+    "title": "Format",
+    "h1": "Rubrik",
+    "h2": "Underrubrik",
+    "normal": "Text",
+    "bullets": "Punktlista",
+    "numbers": "Numrerad lista",
+    "bold": "Fet",
+    "italic": "Kursiv",
+    "underline": "Understruken",
+    "clear": "Rensa formatering"
+  },
+  "trash": {
+    "restore": "Återställ",
+    "delete": "Radera permanent",
+    "deleteTitle": "Radera ”{name}” permanent?",
+    "deleteMessage": "Det här kan inte ångras.",
+    "empty": "Töm papperskorgen",
+    "emptyTitle": "Töm papperskorgen?",
+    "emptyMessage": "Allt i papperskorgen raderas permanent. Det här kan inte ångras.",
+    "period": "Saker i papperskorgen raderas permanent efter {count} dag. | Saker i papperskorgen raderas permanent efter {count} dagar.",
+    "kept": "Saker i papperskorgen ligger kvar tills du raderar dem.",
+    "nothing": "Papperskorgen är tom.",
+    "dataset": "Datamängd"
+  },
+  "archive": {
+    "nothing": "Inget är arkiverat."
+  },
+  "undo": {
+    "tooLate": "Ändringen har redan skickats och kan inte ångras."
   }
 }

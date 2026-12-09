@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Có"
+  },
+  "dates": {
+    "today": "Hôm nay",
+    "tomorrow": "Ngày mai",
+    "yesterday": "Hôm qua"
+  },
+  "colors": {
+    "red": "Đỏ",
+    "orange": "Cam",
+    "amber": "Hổ phách",
+    "lime": "Xanh chanh",
+    "green": "Xanh lá",
+    "teal": "Xanh mòng két",
+    "cyan": "Xanh lơ",
+    "blue": "Xanh dương",
+    "indigo": "Chàm",
+    "violet": "Tím",
+    "pink": "Hồng",
+    "brown": "Nâu",
+    "graphite": "Than chì"
+  },
+  "datasets": {
+    "new": "Bộ dữ liệu mới",
+    "name": "Tên",
+    "namePlaceholder": "Tên bộ dữ liệu",
+    "create": "Tạo",
+    "icon": "Biểu tượng",
+    "color": "Màu",
+    "iconAndColor": "Biểu tượng và màu",
+    "template": "Mẫu",
+    "templateHint": "Mẫu chỉ thiết lập các thuộc tính. Bạn có thể thay đổi mọi thứ sau.",
+    "myTemplates": "Mẫu của tôi",
+    "templateMenu": "Thao tác cho {name}",
+    "renameTemplate": "Đổi tên mẫu",
+    "deleteTemplate": "Xóa mẫu",
+    "deleteTemplateTitle": "Xóa mẫu “{name}”?",
+    "deleteTemplateMessage": "Các bộ dữ liệu tạo từ mẫu này vẫn giữ nguyên.",
+    "menu": "Thao tác với bộ dữ liệu",
+    "rename": "Đổi tên",
+    "renameTitle": "Đổi tên bộ dữ liệu",
+    "saveAsTemplate": "Lưu làm mẫu",
+    "saveAsTemplateTitle": "Lưu làm mẫu",
+    "templateSaved": "Đã lưu làm mẫu “{name}”",
+    "archive": "Lưu trữ",
+    "unarchive": "Bỏ lưu trữ",
+    "archived": "Đã lưu trữ “{name}”",
+    "unarchived": "“{name}” đã trở lại thư viện",
+    "archivedBadge": "Đã lưu trữ",
+    "moveToTrash": "Chuyển vào thùng rác",
+    "trashed": "Đã chuyển “{name}” vào thùng rác",
+    "addToPage": "Thêm vào trang",
+    "addedToPage": "Đã thêm vào {name}",
+    "onPages": "Trên các trang:",
+    "onNoPage": "Chưa có trên trang nào",
+    "itemCount": "{count} mục",
+    "doneCount": "{count} đã xong"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Công việc"
+    },
+    "tasksPriority": {
+      "name": "Công việc có mức ưu tiên"
+    },
+    "shopping": {
+      "name": "Mua sắm"
+    },
+    "books": {
+      "name": "Sách"
+    },
+    "films": {
+      "name": "Phim lẻ và phim bộ"
+    },
+    "wishlist": {
+      "name": "Danh sách mong muốn"
+    },
+    "recipes": {
+      "name": "Công thức nấu ăn"
+    },
+    "project": {
+      "name": "Dự án"
+    },
+    "blank": {
+      "name": "Trống",
+      "description": "Chỉ có tiêu đề; hãy tự thêm thuộc tính."
+    },
+    "minutes": "phút",
+    "props": {
+      "done": "Xong",
+      "due": "Hạn",
+      "priority": "Ưu tiên",
+      "tags": "Thẻ",
+      "bought": "Đã mua",
+      "quantity": "Số lượng",
+      "shop": "Cửa hàng",
+      "status": "Trạng thái",
+      "author": "Tác giả",
+      "rating": "Đánh giá",
+      "finished": "Đọc xong",
+      "genre": "Thể loại",
+      "pages": "Số trang",
+      "type": "Loại",
+      "year": "Năm",
+      "price": "Giá",
+      "link": "Liên kết",
+      "for": "Dành cho",
+      "category": "Danh mục",
+      "time": "Thời gian",
+      "source": "Nguồn"
+    },
+    "options": {
+      "high": "Cao",
+      "medium": "Trung bình",
+      "low": "Thấp",
+      "wantToRead": "Muốn đọc",
+      "reading": "Đang đọc",
+      "read": "Đã đọc",
+      "wantToWatch": "Muốn xem",
+      "watching": "Đang xem",
+      "watched": "Đã xem",
+      "film": "Phim lẻ",
+      "series": "Phim bộ",
+      "notStarted": "Chưa bắt đầu",
+      "inProgress": "Đang thực hiện",
+      "done": "Xong"
+    }
+  },
+  "properties": {
+    "title": "Thuộc tính",
+    "listTitle": "Thuộc tính của {name}",
+    "editTitle": "Thuộc tính của {name}",
+    "all": "Tất cả thuộc tính",
+    "add": "Thêm thuộc tính",
+    "newProperty": "Thuộc tính",
+    "titleName": "Tên",
+    "titleLabel": "Nhãn của tiêu đề",
+    "always": "luôn có",
+    "name": "Tên",
+    "type": "Kiểu",
+    "types": {
+      "text": "Văn bản",
+      "number": "Số",
+      "checkbox": "Hộp kiểm",
+      "date": "Ngày",
+      "select": "Lựa chọn",
+      "multi": "Nhiều lựa chọn",
+      "status": "Trạng thái",
+      "rating": "Đánh giá",
+      "url": "Liên kết (URL)",
+      "email": "Email",
+      "phone": "Điện thoại",
+      "created": "Ngày tạo",
+      "edited": "Ngày sửa",
+      "completed": "Ngày hoàn thành"
+    },
+    "convertCount": "Đổi kiểu sẽ chuyển đổi {count} giá trị.",
+    "dropCount": "{count} giá trị không thể chuyển đổi và sẽ bị xóa.",
+    "changeType": "Đổi kiểu",
+    "role": "Vai trò trong bộ dữ liệu",
+    "roles": {
+      "none": "Không có",
+      "done": "Xong",
+      "due": "Hạn"
+    },
+    "doneHint": "Các mục được đánh dấu, hoặc có trạng thái thuộc nhóm Xong, được tính là đã xong: chúng chuyển sang phần Xong và rời khỏi Hôm nay.",
+    "dueHint": "Ngày đến hạn đưa các mục vào Hôm nay và Sắp tới, và lời nhắc cũng dựa theo ngày này.",
+    "number": {
+      "format": "Định dạng",
+      "number": "Số",
+      "percent": "Phần trăm",
+      "currency": "Tiền tệ",
+      "decimals": "Số chữ số thập phân",
+      "asEntered": "Như đã nhập",
+      "currencyCode": "Mã tiền tệ",
+      "unit": "Đơn vị",
+      "grouping": "Phân tách hàng nghìn"
+    },
+    "range": "Có ngày kết thúc",
+    "options": "Tùy chọn",
+    "addOption": "Thêm tùy chọn",
+    "newOption": "Tùy chọn",
+    "optionName": "Tên tùy chọn",
+    "optionColor": "Màu của {name}",
+    "deleteOption": "Xóa {name}",
+    "deleteOptionTitle": "Xóa tùy chọn “{name}”?",
+    "deleteOptionMessage": "Các mục đang có tùy chọn này sẽ mất nó.",
+    "optionDeleted": "Đã xóa tùy chọn “{name}”",
+    "deleteProperty": "Xóa thuộc tính",
+    "deleteTitle": "Xóa thuộc tính “{name}”?",
+    "deleteMessage": "Giá trị của thuộc tính sẽ bị xóa khỏi mọi mục.",
+    "delete": "Xóa",
+    "deleted": "Đã xóa thuộc tính “{name}”",
+    "status": {
+      "notStarted": "Chưa bắt đầu",
+      "inProgress": "Đang thực hiện",
+      "done": "Xong"
+    }
+  },
+  "views": {
+    "layout": "Bố cục",
+    "layouts": {
+      "list": "Danh sách",
+      "table": "Bảng",
+      "board": "Bảng Kanban",
+      "gallery": "Thư viện ảnh"
+    },
+    "noValue": "Không có giá trị",
+    "checked": "Đã đánh dấu",
+    "unchecked": "Chưa đánh dấu",
+    "statusGroups": {
+      "todo": "Cần làm",
+      "progress": "Đang thực hiện",
+      "done": "Xong"
+    }
+  },
+  "items": {
+    "new": "Mục mới",
+    "add": "Thêm",
+    "addButton": "Thêm",
+    "title": "Tiêu đề",
+    "untitled": "Không có tiêu đề",
+    "open": "Mở",
+    "detail": "Chi tiết mục",
+    "menu": "Thao tác với mục",
+    "done": "Xong",
+    "star": "Gắn dấu sao",
+    "resize": "Kéo để thay đổi độ rộng",
+    "doneSection": "Đã xong ({count})",
+    "subtasks": "Công việc con",
+    "subtaskCount": "Đã xong {done}/{all} công việc con",
+    "addSubtask": "Thêm công việc con",
+    "notes": "Ghi chú",
+    "notesPlaceholder": "Thêm ghi chú…",
+    "noReminders": "Không có lời nhắc",
+    "created": "Đã tạo {time}",
+    "edited": "Đã sửa {time}",
+    "duplicate": "Nhân bản",
+    "moveToTrash": "Chuyển vào thùng rác",
+    "trashed": "Đã chuyển {count} mục vào thùng rác",
+    "moveTo": "Chuyển đến…",
+    "moveTitle": "Chuyển “{title}” đến {name}?",
+    "moveKeeps": "Tiêu đề, ghi chú, công việc con và tệp đính kèm sẽ được chuyển theo, cùng mọi giá trị có thuộc tính cùng tên và cùng kiểu ở đó.",
+    "moveDrops": "{name} không có thuộc tính cùng tên và cùng kiểu cho:",
+    "move": "Chuyển",
+    "moved": "Đã chuyển {count} mục đến {name}",
+    "noOtherDataset": "Không có bộ dữ liệu nào khác để chuyển đến.",
+    "conflictCopy": "Đây là bản sao được tạo khi mục bị sửa ở hai nơi cùng lúc.",
+    "openOriginal": "Mở bản gốc",
+    "dismissConflict": "Giữ cả hai"
+  },
+  "values": {
+    "empty": "Trống",
+    "checked": "Có",
+    "clear": "Xóa",
+    "searchOrCreate": "Tìm hoặc thêm tùy chọn",
+    "createOption": "Thêm “{name}”",
+    "rating": "{n}/5",
+    "time": "Thời gian",
+    "end": "Kết thúc",
+    "endTime": "Thời gian kết thúc",
+    "withTime": "Thời gian",
+    "openLink": "Mở"
+  },
+  "format": {
+    "title": "Định dạng",
+    "h1": "Tiêu đề",
+    "h2": "Tiêu đề phụ",
+    "normal": "Văn bản",
+    "bullets": "Danh sách dấu đầu dòng",
+    "numbers": "Danh sách đánh số",
+    "bold": "In đậm",
+    "italic": "In nghiêng",
+    "underline": "Gạch chân",
+    "clear": "Xóa định dạng"
+  },
+  "trash": {
+    "restore": "Khôi phục",
+    "delete": "Xóa vĩnh viễn",
+    "deleteTitle": "Xóa vĩnh viễn “{name}”?",
+    "deleteMessage": "Không thể hoàn tác thao tác này.",
+    "empty": "Dọn thùng rác",
+    "emptyTitle": "Dọn thùng rác?",
+    "emptyMessage": "Mọi thứ trong thùng rác sẽ bị xóa vĩnh viễn. Không thể hoàn tác thao tác này.",
+    "period": "Những thứ trong thùng rác sẽ bị xóa vĩnh viễn sau {count} ngày.",
+    "kept": "Những thứ trong thùng rác sẽ được giữ cho đến khi bạn xóa chúng.",
+    "nothing": "Thùng rác trống.",
+    "dataset": "Bộ dữ liệu"
+  },
+  "archive": {
+    "nothing": "Không có gì được lưu trữ."
+  },
+  "undo": {
+    "tooLate": "Thay đổi này đã được gửi và không thể hoàn tác."
   }
 }

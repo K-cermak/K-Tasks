@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Áno"
+  },
+  "dates": {
+    "today": "Dnes",
+    "tomorrow": "Zajtra",
+    "yesterday": "Včera"
+  },
+  "colors": {
+    "red": "Červená",
+    "orange": "Oranžová",
+    "amber": "Jantárová",
+    "lime": "Limetková",
+    "green": "Zelená",
+    "teal": "Modrozelená",
+    "cyan": "Azúrová",
+    "blue": "Modrá",
+    "indigo": "Indigová",
+    "violet": "Fialová",
+    "pink": "Ružová",
+    "brown": "Hnedá",
+    "graphite": "Grafitová"
+  },
+  "datasets": {
+    "new": "Nová množina údajov",
+    "name": "Názov",
+    "namePlaceholder": "Názov množiny údajov",
+    "create": "Vytvoriť",
+    "icon": "Ikona",
+    "color": "Farba",
+    "iconAndColor": "Ikona a farba",
+    "template": "Šablóna",
+    "templateHint": "Šablóna iba pripraví vlastnosti. Všetko môžete neskôr zmeniť.",
+    "myTemplates": "Moje šablóny",
+    "templateMenu": "Akcie pre šablónu {name}",
+    "renameTemplate": "Premenovať šablónu",
+    "deleteTemplate": "Odstrániť šablónu",
+    "deleteTemplateTitle": "Odstrániť šablónu „{name}“?",
+    "deleteTemplateMessage": "Množiny údajov vytvorené z nej zostanú bez zmeny.",
+    "menu": "Akcie množiny údajov",
+    "rename": "Premenovať",
+    "renameTitle": "Premenovať množinu údajov",
+    "saveAsTemplate": "Uložiť ako šablónu",
+    "saveAsTemplateTitle": "Uložiť ako šablónu",
+    "templateSaved": "Uložené ako šablóna „{name}“",
+    "archive": "Archivovať",
+    "unarchive": "Vrátiť z archívu",
+    "archived": "„{name}“ je archivovaná",
+    "unarchived": "„{name}“ je späť v knižnici",
+    "archivedBadge": "Archivovaná",
+    "moveToTrash": "Presunúť do koša",
+    "trashed": "„{name}“ je presunutá do koša",
+    "addToPage": "Pridať na stránku",
+    "addedToPage": "Pridané na stránku {name}",
+    "onPages": "Na stránkach:",
+    "onNoPage": "Zatiaľ nie je na žiadnej stránke",
+    "itemCount": "{count} položka | {count} položky | {count} položiek",
+    "doneCount": "hotovo: {count}"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Úlohy"
+    },
+    "tasksPriority": {
+      "name": "Úlohy s prioritou"
+    },
+    "shopping": {
+      "name": "Nákupy"
+    },
+    "books": {
+      "name": "Knihy"
+    },
+    "films": {
+      "name": "Filmy a seriály"
+    },
+    "wishlist": {
+      "name": "Zoznam želaní"
+    },
+    "recipes": {
+      "name": "Recepty"
+    },
+    "project": {
+      "name": "Projekt"
+    },
+    "blank": {
+      "name": "Prázdna",
+      "description": "Iba názov; vlastnosti si pridajte sami."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Hotovo",
+      "due": "Termín",
+      "priority": "Priorita",
+      "tags": "Štítky",
+      "bought": "Kúpené",
+      "quantity": "Množstvo",
+      "shop": "Obchod",
+      "status": "Stav",
+      "author": "Autor",
+      "rating": "Hodnotenie",
+      "finished": "Dočítané",
+      "genre": "Žáner",
+      "pages": "Počet strán",
+      "type": "Typ",
+      "year": "Rok",
+      "price": "Cena",
+      "link": "Odkaz",
+      "for": "Pre koho",
+      "category": "Kategória",
+      "time": "Čas",
+      "source": "Zdroj"
+    },
+    "options": {
+      "high": "Vysoká",
+      "medium": "Stredná",
+      "low": "Nízka",
+      "wantToRead": "Chcem prečítať",
+      "reading": "Čítam",
+      "read": "Prečítané",
+      "wantToWatch": "Chcem vidieť",
+      "watching": "Pozerám",
+      "watched": "Videné",
+      "film": "Film",
+      "series": "Seriál",
+      "notStarted": "Nezačaté",
+      "inProgress": "Prebieha",
+      "done": "Hotovo"
+    }
+  },
+  "properties": {
+    "title": "Vlastnosti",
+    "listTitle": "Vlastnosti: {name}",
+    "editTitle": "Vlastnosť: {name}",
+    "all": "Všetky vlastnosti",
+    "add": "Pridať vlastnosť",
+    "newProperty": "Vlastnosť",
+    "titleName": "Názov",
+    "titleLabel": "Označenie názvu",
+    "always": "vždy",
+    "name": "Názov",
+    "type": "Typ",
+    "types": {
+      "text": "Text",
+      "number": "Číslo",
+      "checkbox": "Začiarkavacie políčko",
+      "date": "Dátum",
+      "select": "Výber",
+      "multi": "Viacnásobný výber",
+      "status": "Stav",
+      "rating": "Hodnotenie",
+      "url": "Odkaz (URL)",
+      "email": "E-mail",
+      "phone": "Telefón",
+      "created": "Vytvorené",
+      "edited": "Upravené",
+      "completed": "Dokončené"
+    },
+    "convertCount": "Zmenou typu sa prevedie {count} hodnota. | Zmenou typu sa prevedú {count} hodnoty. | Zmenou typu sa prevedie {count} hodnôt.",
+    "dropCount": "{count} hodnotu nie je možné previesť a bude odstránená. | {count} hodnoty nie je možné previesť a budú odstránené. | {count} hodnôt nie je možné previesť a budú odstránené.",
+    "changeType": "Zmeniť typ",
+    "role": "Úloha v množine údajov",
+    "roles": {
+      "none": "Žiadna",
+      "done": "Hotovo",
+      "due": "Termín"
+    },
+    "doneHint": "Položky, ktoré sú začiarknuté alebo ktorých stav patrí do skupiny Hotovo, sa považujú za hotové: presunú sa do sekcie Hotovo a zmiznú z prehľadu Dnes.",
+    "dueHint": "Podľa termínu sa položky zobrazia v prehľadoch Dnes a Nadchádzajúce a podľa neho sa posielajú aj pripomienky.",
+    "number": {
+      "format": "Formát",
+      "number": "Číslo",
+      "percent": "Percentá",
+      "currency": "Mena",
+      "decimals": "Desatinné miesta",
+      "asEntered": "Ako je zadané",
+      "currencyCode": "Kód meny",
+      "unit": "Jednotka",
+      "grouping": "Oddeľovať tisíce"
+    },
+    "range": "S dátumom konca",
+    "options": "Možnosti",
+    "addOption": "Pridať možnosť",
+    "newOption": "Možnosť",
+    "optionName": "Názov možnosti",
+    "optionColor": "Farba: {name}",
+    "deleteOption": "Odstrániť {name}",
+    "deleteOptionTitle": "Odstrániť možnosť „{name}“?",
+    "deleteOptionMessage": "Položky, ktoré ju majú, o ňu prídu.",
+    "optionDeleted": "Možnosť „{name}“ bola odstránená",
+    "deleteProperty": "Odstrániť vlastnosť",
+    "deleteTitle": "Odstrániť vlastnosť „{name}“?",
+    "deleteMessage": "Jej hodnoty sa odstránia zo všetkých položiek.",
+    "delete": "Odstrániť",
+    "deleted": "Vlastnosť „{name}“ bola odstránená",
+    "status": {
+      "notStarted": "Nezačaté",
+      "inProgress": "Prebieha",
+      "done": "Hotovo"
+    }
+  },
+  "views": {
+    "layout": "Rozloženie",
+    "layouts": {
+      "list": "Zoznam",
+      "table": "Tabuľka",
+      "board": "Nástenka",
+      "gallery": "Galéria"
+    },
+    "noValue": "Bez hodnoty",
+    "checked": "Začiarknuté",
+    "unchecked": "Nezačiarknuté",
+    "statusGroups": {
+      "todo": "Na spracovanie",
+      "progress": "Prebieha",
+      "done": "Hotovo"
+    }
+  },
+  "items": {
+    "new": "Nová položka",
+    "add": "Pridať",
+    "addButton": "Pridať",
+    "title": "Názov",
+    "untitled": "Bez názvu",
+    "open": "Otvoriť",
+    "detail": "Podrobnosti položky",
+    "menu": "Akcie položky",
+    "done": "Hotovo",
+    "star": "Označiť hviezdičkou",
+    "resize": "Potiahnutím zmeníte šírku",
+    "doneSection": "Hotovo ({count})",
+    "subtasks": "Podúlohy",
+    "subtaskCount": "Hotové podúlohy: {done} z {all}",
+    "addSubtask": "Pridať podúlohu",
+    "notes": "Poznámky",
+    "notesPlaceholder": "Pridajte poznámky…",
+    "noReminders": "Žiadne pripomienky",
+    "created": "Vytvorené {time}",
+    "edited": "Upravené {time}",
+    "duplicate": "Duplikovať",
+    "moveToTrash": "Presunúť do koša",
+    "trashed": "Položka bola presunutá do koša | {count} položky boli presunuté do koša | {count} položiek bolo presunutých do koša",
+    "moveTo": "Presunúť do…",
+    "moveTitle": "Presunúť „{title}“ do {name}?",
+    "moveKeeps": "Názov, poznámky, podúlohy a prílohy sa presunú spolu s ňou, ako aj každá hodnota, pre ktorú tam existuje vlastnosť s rovnakým názvom a typom.",
+    "moveDrops": "{name} nemá vlastnosť s rovnakým názvom a typom pre:",
+    "move": "Presunúť",
+    "moved": "Presunuté do {name} | {count} položky boli presunuté do {name} | {count} položiek bolo presunutých do {name}",
+    "noOtherDataset": "Neexistuje iná množina údajov, do ktorej by sa dala presunúť.",
+    "conflictCopy": "Toto je kópia vytvorená, keď sa položka upravovala na dvoch miestach naraz.",
+    "openOriginal": "Otvoriť originál",
+    "dismissConflict": "Ponechať obe"
+  },
+  "values": {
+    "empty": "Prázdne",
+    "checked": "Áno",
+    "clear": "Vymazať",
+    "searchOrCreate": "Vyhľadajte alebo pridajte možnosť",
+    "createOption": "Pridať „{name}“",
+    "rating": "{n} z 5",
+    "time": "Čas",
+    "end": "Koniec",
+    "endTime": "Čas konca",
+    "withTime": "Čas",
+    "openLink": "Otvoriť"
+  },
+  "format": {
+    "title": "Formát",
+    "h1": "Nadpis",
+    "h2": "Podnadpis",
+    "normal": "Text",
+    "bullets": "Odrážkový zoznam",
+    "numbers": "Číslovaný zoznam",
+    "bold": "Tučné",
+    "italic": "Kurzíva",
+    "underline": "Podčiarknuté",
+    "clear": "Vymazať formátovanie"
+  },
+  "trash": {
+    "restore": "Obnoviť",
+    "delete": "Odstrániť navždy",
+    "deleteTitle": "Navždy odstrániť „{name}“?",
+    "deleteMessage": "Túto akciu nie je možné vrátiť späť.",
+    "empty": "Vysypať kôš",
+    "emptyTitle": "Vysypať kôš?",
+    "emptyMessage": "Všetko v koši bude navždy odstránené. Túto akciu nie je možné vrátiť späť.",
+    "period": "Obsah koša sa navždy odstráni po {count} dni. | Obsah koša sa navždy odstráni po {count} dňoch. | Obsah koša sa navždy odstráni po {count} dňoch.",
+    "kept": "Obsah koša v ňom zostane, kým ho neodstránite.",
+    "nothing": "Kôš je prázdny.",
+    "dataset": "Množina údajov"
+  },
+  "archive": {
+    "nothing": "Nič nie je archivované."
+  },
+  "undo": {
+    "tooLate": "Už sa to odoslalo a nedá sa to vrátiť späť."
   }
 }

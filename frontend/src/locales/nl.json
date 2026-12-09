@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Ja"
+  },
+  "dates": {
+    "today": "Vandaag",
+    "tomorrow": "Morgen",
+    "yesterday": "Gisteren"
+  },
+  "colors": {
+    "red": "Rood",
+    "orange": "Oranje",
+    "amber": "Amber",
+    "lime": "Limoen",
+    "green": "Groen",
+    "teal": "Groenblauw",
+    "cyan": "Cyaan",
+    "blue": "Blauw",
+    "indigo": "Indigo",
+    "violet": "Violet",
+    "pink": "Roze",
+    "brown": "Bruin",
+    "graphite": "Grafiet"
+  },
+  "datasets": {
+    "new": "Nieuwe dataset",
+    "name": "Naam",
+    "namePlaceholder": "Naam van de dataset",
+    "create": "Maken",
+    "icon": "Pictogram",
+    "color": "Kleur",
+    "iconAndColor": "Pictogram en kleur",
+    "template": "Sjabloon",
+    "templateHint": "Een sjabloon stelt alleen de eigenschappen in. Je kunt later alles wijzigen.",
+    "myTemplates": "Mijn sjablonen",
+    "templateMenu": "Acties voor {name}",
+    "renameTemplate": "Sjabloon hernoemen",
+    "deleteTemplate": "Sjabloon verwijderen",
+    "deleteTemplateTitle": "Het sjabloon ‘{name}’ verwijderen?",
+    "deleteTemplateMessage": "Datasets die ermee zijn gemaakt, blijven zoals ze zijn.",
+    "menu": "Acties voor de dataset",
+    "rename": "Hernoemen",
+    "renameTitle": "Dataset hernoemen",
+    "saveAsTemplate": "Opslaan als sjabloon",
+    "saveAsTemplateTitle": "Opslaan als sjabloon",
+    "templateSaved": "Opgeslagen als het sjabloon ‘{name}’",
+    "archive": "Archiveren",
+    "unarchive": "Uit archief halen",
+    "archived": "‘{name}’ gearchiveerd",
+    "unarchived": "‘{name}’ staat weer in de bibliotheek",
+    "archivedBadge": "Gearchiveerd",
+    "moveToTrash": "Naar prullenbak",
+    "trashed": "‘{name}’ naar de prullenbak verplaatst",
+    "addToPage": "Aan pagina toevoegen",
+    "addedToPage": "Toegevoegd aan {name}",
+    "onPages": "Op pagina’s:",
+    "onNoPage": "Nog op geen enkele pagina",
+    "itemCount": "{count} item | {count} items",
+    "doneCount": "{count} klaar"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Taken"
+    },
+    "tasksPriority": {
+      "name": "Taken met prioriteit"
+    },
+    "shopping": {
+      "name": "Boodschappen"
+    },
+    "books": {
+      "name": "Boeken"
+    },
+    "films": {
+      "name": "Films en series"
+    },
+    "wishlist": {
+      "name": "Verlanglijst"
+    },
+    "recipes": {
+      "name": "Recepten"
+    },
+    "project": {
+      "name": "Project"
+    },
+    "blank": {
+      "name": "Leeg",
+      "description": "Alleen een titel; voeg zelf eigenschappen toe."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Klaar",
+      "due": "Deadline",
+      "priority": "Prioriteit",
+      "tags": "Labels",
+      "bought": "Gekocht",
+      "quantity": "Aantal",
+      "shop": "Winkel",
+      "status": "Status",
+      "author": "Auteur",
+      "rating": "Beoordeling",
+      "finished": "Uitgelezen",
+      "genre": "Genre",
+      "pages": "Pagina’s",
+      "type": "Type",
+      "year": "Jaar",
+      "price": "Prijs",
+      "link": "Link",
+      "for": "Voor",
+      "category": "Categorie",
+      "time": "Tijd",
+      "source": "Bron"
+    },
+    "options": {
+      "high": "Hoog",
+      "medium": "Gemiddeld",
+      "low": "Laag",
+      "wantToRead": "Wil ik lezen",
+      "reading": "Aan het lezen",
+      "read": "Gelezen",
+      "wantToWatch": "Wil ik zien",
+      "watching": "Aan het kijken",
+      "watched": "Gezien",
+      "film": "Film",
+      "series": "Serie",
+      "notStarted": "Niet begonnen",
+      "inProgress": "Bezig",
+      "done": "Klaar"
+    }
+  },
+  "properties": {
+    "title": "Eigenschappen",
+    "listTitle": "Eigenschappen van {name}",
+    "editTitle": "Eigenschap van {name}",
+    "all": "Alle eigenschappen",
+    "add": "Eigenschap toevoegen",
+    "newProperty": "Eigenschap",
+    "titleName": "Naam",
+    "titleLabel": "Label van de titel",
+    "always": "altijd",
+    "name": "Naam",
+    "type": "Type",
+    "types": {
+      "text": "Tekst",
+      "number": "Getal",
+      "checkbox": "Selectievakje",
+      "date": "Datum",
+      "select": "Keuze",
+      "multi": "Meerkeuze",
+      "status": "Status",
+      "rating": "Beoordeling",
+      "url": "Link (URL)",
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "created": "Gemaakt",
+      "edited": "Bewerkt",
+      "completed": "Afgerond"
+    },
+    "convertCount": "Als je het type wijzigt, wordt {count} waarde omgezet. | Als je het type wijzigt, worden {count} waarden omgezet.",
+    "dropCount": "{count} kan niet worden omgezet en wordt verwijderd. | {count} kunnen niet worden omgezet en worden verwijderd.",
+    "changeType": "Type wijzigen",
+    "role": "Rol in de dataset",
+    "roles": {
+      "none": "Geen",
+      "done": "Klaar",
+      "due": "Deadline"
+    },
+    "doneHint": "Items die zijn aangevinkt of waarvan de status in de groep Klaar valt, gelden als klaar: ze gaan naar de sectie Klaar en verdwijnen uit Vandaag.",
+    "dueHint": "Met de deadline komen items onder Vandaag en Binnenkort te staan, en herinneringen zijn erop gebaseerd.",
+    "number": {
+      "format": "Notatie",
+      "number": "Getal",
+      "percent": "Percentage",
+      "currency": "Valuta",
+      "decimals": "Decimalen",
+      "asEntered": "Zoals ingevoerd",
+      "currencyCode": "Valutacode",
+      "unit": "Eenheid",
+      "grouping": "Duizendtallen scheiden"
+    },
+    "range": "Met een einddatum",
+    "options": "Opties",
+    "addOption": "Optie toevoegen",
+    "newOption": "Optie",
+    "optionName": "Naam van de optie",
+    "optionColor": "Kleur van {name}",
+    "deleteOption": "{name} verwijderen",
+    "deleteOptionTitle": "De optie ‘{name}’ verwijderen?",
+    "deleteOptionMessage": "Items die deze optie hebben, raken haar kwijt.",
+    "optionDeleted": "Optie ‘{name}’ verwijderd",
+    "deleteProperty": "Eigenschap verwijderen",
+    "deleteTitle": "De eigenschap ‘{name}’ verwijderen?",
+    "deleteMessage": "De waarden worden uit alle items verwijderd.",
+    "delete": "Verwijderen",
+    "deleted": "Eigenschap ‘{name}’ verwijderd",
+    "status": {
+      "notStarted": "Niet begonnen",
+      "inProgress": "Bezig",
+      "done": "Klaar"
+    }
+  },
+  "views": {
+    "layout": "Indeling",
+    "layouts": {
+      "list": "Lijst",
+      "table": "Tabel",
+      "board": "Bord",
+      "gallery": "Galerij"
+    },
+    "noValue": "Geen waarde",
+    "checked": "Aangevinkt",
+    "unchecked": "Niet aangevinkt",
+    "statusGroups": {
+      "todo": "Te doen",
+      "progress": "Bezig",
+      "done": "Klaar"
+    }
+  },
+  "items": {
+    "new": "Nieuw item",
+    "add": "Toevoegen",
+    "addButton": "Toevoegen",
+    "title": "Titel",
+    "untitled": "Naamloos",
+    "open": "Openen",
+    "detail": "Itemdetails",
+    "menu": "Acties voor het item",
+    "done": "Klaar",
+    "star": "Ster geven",
+    "resize": "Sleep om de breedte te wijzigen",
+    "doneSection": "Klaar ({count})",
+    "subtasks": "Subtaken",
+    "subtaskCount": "{done} van {all} subtaken klaar",
+    "addSubtask": "Subtaak toevoegen",
+    "notes": "Notities",
+    "notesPlaceholder": "Notities toevoegen…",
+    "noReminders": "Geen herinneringen",
+    "created": "Gemaakt {time}",
+    "edited": "Bewerkt {time}",
+    "duplicate": "Dupliceren",
+    "moveToTrash": "Naar prullenbak",
+    "trashed": "Item naar de prullenbak verplaatst | {count} items naar de prullenbak verplaatst",
+    "moveTo": "Verplaatsen naar…",
+    "moveTitle": "‘{title}’ naar {name} verplaatsen?",
+    "moveKeeps": "De titel, notities, subtaken en bijlagen gaan mee, en elke waarde waarvoor daar een eigenschap met dezelfde naam en hetzelfde type bestaat.",
+    "moveDrops": "{name} heeft geen eigenschap met dezelfde naam en hetzelfde type voor:",
+    "move": "Verplaatsen",
+    "moved": "Verplaatst naar {name} | {count} items verplaatst naar {name}",
+    "noOtherDataset": "Er is geen andere dataset om het naartoe te verplaatsen.",
+    "conflictCopy": "Dit is een kopie die is gemaakt toen het item op twee plekken tegelijk werd bewerkt.",
+    "openOriginal": "Origineel openen",
+    "dismissConflict": "Beide houden"
+  },
+  "values": {
+    "empty": "Leeg",
+    "checked": "Ja",
+    "clear": "Wissen",
+    "searchOrCreate": "Zoek of voeg een optie toe",
+    "createOption": "‘{name}’ toevoegen",
+    "rating": "{n} van 5",
+    "time": "Tijd",
+    "end": "Einde",
+    "endTime": "Eindtijd",
+    "withTime": "Tijd",
+    "openLink": "Openen"
+  },
+  "format": {
+    "title": "Opmaak",
+    "h1": "Kop",
+    "h2": "Subkop",
+    "normal": "Tekst",
+    "bullets": "Lijst met opsommingstekens",
+    "numbers": "Genummerde lijst",
+    "bold": "Vet",
+    "italic": "Cursief",
+    "underline": "Onderstrepen",
+    "clear": "Opmaak wissen"
+  },
+  "trash": {
+    "restore": "Terugzetten",
+    "delete": "Definitief verwijderen",
+    "deleteTitle": "‘{name}’ definitief verwijderen?",
+    "deleteMessage": "Dit kan niet ongedaan worden gemaakt.",
+    "empty": "Prullenbak legen",
+    "emptyTitle": "De prullenbak legen?",
+    "emptyMessage": "Alles in de prullenbak wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "period": "Wat in de prullenbak staat, wordt na {count} dag definitief verwijderd. | Wat in de prullenbak staat, wordt na {count} dagen definitief verwijderd.",
+    "kept": "Wat in de prullenbak staat, blijft daar tot je het verwijdert.",
+    "nothing": "De prullenbak is leeg.",
+    "dataset": "Dataset"
+  },
+  "archive": {
+    "nothing": "Er is niets gearchiveerd."
+  },
+  "undo": {
+    "tooLate": "Het is al verzonden en kan niet ongedaan worden gemaakt."
   }
 }

@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "כן"
+  },
+  "dates": {
+    "today": "היום",
+    "tomorrow": "מחר",
+    "yesterday": "אתמול"
+  },
+  "colors": {
+    "red": "אדום",
+    "orange": "כתום",
+    "amber": "ענבר",
+    "lime": "ליים",
+    "green": "ירוק",
+    "teal": "טורקיז",
+    "cyan": "תכלת",
+    "blue": "כחול",
+    "indigo": "אינדיגו",
+    "violet": "סגול",
+    "pink": "ורוד",
+    "brown": "חום",
+    "graphite": "גרפיט"
+  },
+  "datasets": {
+    "new": "מערך נתונים חדש",
+    "name": "שם",
+    "namePlaceholder": "שם מערך הנתונים",
+    "create": "יצירה",
+    "icon": "סמל",
+    "color": "צבע",
+    "iconAndColor": "סמל וצבע",
+    "template": "תבנית",
+    "templateHint": "התבנית רק מגדירה את המאפיינים. אפשר לשנות הכול אחר כך.",
+    "myTemplates": "התבניות שלי",
+    "templateMenu": "פעולות עבור {name}",
+    "renameTemplate": "שינוי שם התבנית",
+    "deleteTemplate": "מחיקת התבנית",
+    "deleteTemplateTitle": "למחוק את התבנית “{name}”?",
+    "deleteTemplateMessage": "מערכי נתונים שנוצרו ממנה יישארו כפי שהם.",
+    "menu": "פעולות על מערך הנתונים",
+    "rename": "שינוי שם",
+    "renameTitle": "שינוי שם מערך הנתונים",
+    "saveAsTemplate": "שמירה כתבנית",
+    "saveAsTemplateTitle": "שמירה כתבנית",
+    "templateSaved": "נשמר כתבנית “{name}”",
+    "archive": "העברה לארכיון",
+    "unarchive": "הוצאה מהארכיון",
+    "archived": "“{name}” הועבר לארכיון",
+    "unarchived": "“{name}” חזר לספרייה",
+    "archivedBadge": "בארכיון",
+    "moveToTrash": "העברה לאשפה",
+    "trashed": "“{name}” הועבר לאשפה",
+    "addToPage": "הוספה לדף",
+    "addedToPage": "נוסף אל {name}",
+    "onPages": "בדפים:",
+    "onNoPage": "עדיין לא נמצא באף דף",
+    "itemCount": "פריט אחד | שני פריטים | {count} פריטים",
+    "doneCount": "{count} בוצעו"
+  },
+  "templates": {
+    "tasks": {
+      "name": "משימות"
+    },
+    "tasksPriority": {
+      "name": "משימות עם עדיפות"
+    },
+    "shopping": {
+      "name": "קניות"
+    },
+    "books": {
+      "name": "ספרים"
+    },
+    "films": {
+      "name": "סרטים וסדרות"
+    },
+    "wishlist": {
+      "name": "רשימת משאלות"
+    },
+    "recipes": {
+      "name": "מתכונים"
+    },
+    "project": {
+      "name": "פרויקט"
+    },
+    "blank": {
+      "name": "ריק",
+      "description": "רק כותרת; אפשר להוסיף מאפיינים משלך."
+    },
+    "minutes": "דק׳",
+    "props": {
+      "done": "בוצע",
+      "due": "מועד",
+      "priority": "עדיפות",
+      "tags": "תגיות",
+      "bought": "נקנה",
+      "quantity": "כמות",
+      "shop": "חנות",
+      "status": "סטטוס",
+      "author": "מחבר",
+      "rating": "דירוג",
+      "finished": "תאריך סיום",
+      "genre": "ז׳אנר",
+      "pages": "עמודים",
+      "type": "סוג",
+      "year": "שנה",
+      "price": "מחיר",
+      "link": "קישור",
+      "for": "עבור",
+      "category": "קטגוריה",
+      "time": "זמן",
+      "source": "מקור"
+    },
+    "options": {
+      "high": "גבוהה",
+      "medium": "בינונית",
+      "low": "נמוכה",
+      "wantToRead": "לקריאה",
+      "reading": "בקריאה",
+      "read": "נקרא",
+      "wantToWatch": "לצפייה",
+      "watching": "בצפייה",
+      "watched": "נצפה",
+      "film": "סרט",
+      "series": "סדרה",
+      "notStarted": "לא התחיל",
+      "inProgress": "בתהליך",
+      "done": "בוצע"
+    }
+  },
+  "properties": {
+    "title": "מאפיינים",
+    "listTitle": "המאפיינים של {name}",
+    "editTitle": "מאפיין של {name}",
+    "all": "כל המאפיינים",
+    "add": "הוספת מאפיין",
+    "newProperty": "מאפיין",
+    "titleName": "שם",
+    "titleLabel": "התווית של הכותרת",
+    "always": "תמיד",
+    "name": "שם",
+    "type": "סוג",
+    "types": {
+      "text": "טקסט",
+      "number": "מספר",
+      "checkbox": "תיבת סימון",
+      "date": "תאריך",
+      "select": "בחירה",
+      "multi": "בחירה מרובה",
+      "status": "סטטוס",
+      "rating": "דירוג",
+      "url": "קישור (URL)",
+      "email": "אימייל",
+      "phone": "טלפון",
+      "created": "מועד יצירה",
+      "edited": "מועד עריכה",
+      "completed": "מועד השלמה"
+    },
+    "convertCount": "שינוי הסוג ימיר ערך אחד. | שינוי הסוג ימיר שני ערכים. | שינוי הסוג ימיר {count} ערכים.",
+    "dropCount": "ערך אחד לא ניתן להמרה וימחק. | שני ערכים לא ניתנים להמרה וימחקו. | {count} ערכים לא ניתנים להמרה וימחקו.",
+    "changeType": "שינוי הסוג",
+    "role": "תפקיד במערך הנתונים",
+    "roles": {
+      "none": "ללא",
+      "done": "בוצע",
+      "due": "מועד"
+    },
+    "doneHint": "פריטים מסומנים, או פריטים שהסטטוס שלהם בקבוצה “בוצע”, נחשבים כפריטים שבוצעו: הם עוברים למקטע “בוצע” ויוצאים מ“היום”.",
+    "dueHint": "המועד מציג פריטים ב“היום” וב“בקרוב”, והתזכורות נקבעות לפיו.",
+    "number": {
+      "format": "פורמט",
+      "number": "מספר",
+      "percent": "אחוז",
+      "currency": "מטבע",
+      "decimals": "ספרות אחרי הנקודה",
+      "asEntered": "כפי שהוזן",
+      "currencyCode": "קוד מטבע",
+      "unit": "יחידה",
+      "grouping": "הפרדת אלפים"
+    },
+    "range": "עם תאריך סיום",
+    "options": "אפשרויות",
+    "addOption": "הוספת אפשרות",
+    "newOption": "אפשרות",
+    "optionName": "שם האפשרות",
+    "optionColor": "הצבע של {name}",
+    "deleteOption": "מחיקת {name}",
+    "deleteOptionTitle": "למחוק את האפשרות “{name}”?",
+    "deleteOptionMessage": "היא תוסר מכל הפריטים שבהם היא מופיעה.",
+    "optionDeleted": "האפשרות “{name}” נמחקה",
+    "deleteProperty": "מחיקת המאפיין",
+    "deleteTitle": "למחוק את המאפיין “{name}”?",
+    "deleteMessage": "הערכים שלו יימחקו מכל הפריטים.",
+    "delete": "מחיקה",
+    "deleted": "המאפיין “{name}” נמחק",
+    "status": {
+      "notStarted": "לא התחיל",
+      "inProgress": "בתהליך",
+      "done": "בוצע"
+    }
+  },
+  "views": {
+    "layout": "פריסה",
+    "layouts": {
+      "list": "רשימה",
+      "table": "טבלה",
+      "board": "לוח",
+      "gallery": "גלריה"
+    },
+    "noValue": "ללא ערך",
+    "checked": "מסומן",
+    "unchecked": "לא מסומן",
+    "statusGroups": {
+      "todo": "לביצוע",
+      "progress": "בתהליך",
+      "done": "בוצע"
+    }
+  },
+  "items": {
+    "new": "פריט חדש",
+    "add": "הוספה",
+    "addButton": "הוספה",
+    "title": "כותרת",
+    "untitled": "ללא כותרת",
+    "open": "פתיחה",
+    "detail": "פרטי הפריט",
+    "menu": "פעולות על הפריט",
+    "done": "בוצע",
+    "star": "סימון בכוכב",
+    "resize": "גרירה לשינוי הרוחב",
+    "doneSection": "בוצעו ({count})",
+    "subtasks": "משימות משנה",
+    "subtaskCount": "{done} מתוך {all} משימות משנה בוצעו",
+    "addSubtask": "הוספת משימת משנה",
+    "notes": "הערות",
+    "notesPlaceholder": "הוספת הערות…",
+    "noReminders": "אין תזכורות",
+    "created": "נוצר {time}",
+    "edited": "נערך {time}",
+    "duplicate": "שכפול",
+    "moveToTrash": "העברה לאשפה",
+    "trashed": "הפריט הועבר לאשפה | שני פריטים הועברו לאשפה | {count} פריטים הועברו לאשפה",
+    "moveTo": "העברה אל…",
+    "moveTitle": "להעביר את “{title}” אל {name}?",
+    "moveKeeps": "הכותרת, ההערות, משימות המשנה והקבצים המצורפים יעברו יחד איתו, וגם כל ערך שיש לו שם מאפיין בעל אותו שם ואותו סוג.",
+    "moveDrops": "ב-{name} אין מאפיין עם אותו שם ואותו סוג עבור:",
+    "move": "העברה",
+    "moved": "הועבר אל {name} | שני פריטים הועברו אל {name} | {count} פריטים הועברו אל {name}",
+    "noOtherDataset": "אין מערך נתונים אחר שאפשר להעביר אליו.",
+    "conflictCopy": "זהו עותק שנוצר כשהפריט נערך בשני מקומות בו־זמנית.",
+    "openOriginal": "פתיחת המקור",
+    "dismissConflict": "שמירת שניהם"
+  },
+  "values": {
+    "empty": "ריק",
+    "checked": "כן",
+    "clear": "ניקוי",
+    "searchOrCreate": "חיפוש או הוספה של אפשרות",
+    "createOption": "הוספת “{name}”",
+    "rating": "{n} מתוך 5",
+    "time": "שעה",
+    "end": "סיום",
+    "endTime": "שעת סיום",
+    "withTime": "שעה",
+    "openLink": "פתיחה"
+  },
+  "format": {
+    "title": "עיצוב",
+    "h1": "כותרת",
+    "h2": "כותרת משנה",
+    "normal": "טקסט",
+    "bullets": "רשימת תבליטים",
+    "numbers": "רשימה ממוספרת",
+    "bold": "מודגש",
+    "italic": "נטוי",
+    "underline": "קו תחתון",
+    "clear": "ניקוי העיצוב"
+  },
+  "trash": {
+    "restore": "שחזור",
+    "delete": "מחיקה לצמיתות",
+    "deleteTitle": "למחוק את “{name}” לצמיתות?",
+    "deleteMessage": "אי אפשר לבטל את הפעולה הזו.",
+    "empty": "ריקון האשפה",
+    "emptyTitle": "לרוקן את האשפה?",
+    "emptyMessage": "כל מה שבאשפה יימחק לצמיתות. אי אפשר לבטל את הפעולה הזו.",
+    "period": "מה שבאשפה נמחק לצמיתות אחרי יום אחד. | מה שבאשפה נמחק לצמיתות אחרי יומיים. | מה שבאשפה נמחק לצמיתות אחרי {count} ימים.",
+    "kept": "מה שבאשפה נשאר בה עד שמוחקים אותו.",
+    "nothing": "האשפה ריקה.",
+    "dataset": "מערך נתונים"
+  },
+  "archive": {
+    "nothing": "אין שום דבר בארכיון."
+  },
+  "undo": {
+    "tooLate": "השינוי כבר נשלח, ואי אפשר לבטל אותו."
   }
 }

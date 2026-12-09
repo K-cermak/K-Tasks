@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Kyllä"
+  },
+  "dates": {
+    "today": "Tänään",
+    "tomorrow": "Huomenna",
+    "yesterday": "Eilen"
+  },
+  "colors": {
+    "red": "Punainen",
+    "orange": "Oranssi",
+    "amber": "Meripihka",
+    "lime": "Limetti",
+    "green": "Vihreä",
+    "teal": "Sinivihreä",
+    "cyan": "Syaani",
+    "blue": "Sininen",
+    "indigo": "Indigo",
+    "violet": "Violetti",
+    "pink": "Vaaleanpunainen",
+    "brown": "Ruskea",
+    "graphite": "Grafiitti"
+  },
+  "datasets": {
+    "new": "Uusi tietojoukko",
+    "name": "Nimi",
+    "namePlaceholder": "Tietojoukon nimi",
+    "create": "Luo",
+    "icon": "Kuvake",
+    "color": "Väri",
+    "iconAndColor": "Kuvake ja väri",
+    "template": "Malli",
+    "templateHint": "Malli luo vain ominaisuudet. Voit muuttaa kaikkea myöhemmin.",
+    "myTemplates": "Omat mallit",
+    "templateMenu": "Toiminnot: {name}",
+    "renameTemplate": "Nimeä malli uudelleen",
+    "deleteTemplate": "Poista malli",
+    "deleteTemplateTitle": "Poistetaanko malli ”{name}”?",
+    "deleteTemplateMessage": "Sen pohjalta luodut tietojoukot säilyvät ennallaan.",
+    "menu": "Tietojoukon toiminnot",
+    "rename": "Nimeä uudelleen",
+    "renameTitle": "Nimeä tietojoukko uudelleen",
+    "saveAsTemplate": "Tallenna malliksi",
+    "saveAsTemplateTitle": "Tallenna malliksi",
+    "templateSaved": "Tallennettu malliksi ”{name}”",
+    "archive": "Arkistoi",
+    "unarchive": "Palauta arkistosta",
+    "archived": "”{name}” arkistoitu",
+    "unarchived": "”{name}” on taas kirjastossa",
+    "archivedBadge": "Arkistoitu",
+    "moveToTrash": "Siirrä roskakoriin",
+    "trashed": "”{name}” siirretty roskakoriin",
+    "addToPage": "Lisää sivulle",
+    "addedToPage": "Lisätty sivulle {name}",
+    "onPages": "Sivuilla:",
+    "onNoPage": "Ei vielä millään sivulla",
+    "itemCount": "{count} kohde | {count} kohdetta",
+    "doneCount": "{count} valmiina"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Tehtävät"
+    },
+    "tasksPriority": {
+      "name": "Tehtävät ja prioriteetit"
+    },
+    "shopping": {
+      "name": "Ostokset"
+    },
+    "books": {
+      "name": "Kirjat"
+    },
+    "films": {
+      "name": "Elokuvat ja sarjat"
+    },
+    "wishlist": {
+      "name": "Toivelista"
+    },
+    "recipes": {
+      "name": "Reseptit"
+    },
+    "project": {
+      "name": "Projekti"
+    },
+    "blank": {
+      "name": "Tyhjä",
+      "description": "Vain otsikko; lisää omat ominaisuutesi."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Valmis",
+      "due": "Määräaika",
+      "priority": "Prioriteetti",
+      "tags": "Tunnisteet",
+      "bought": "Ostettu",
+      "quantity": "Määrä",
+      "shop": "Kauppa",
+      "status": "Tila",
+      "author": "Kirjailija",
+      "rating": "Arvio",
+      "finished": "Luettu loppuun",
+      "genre": "Lajityyppi",
+      "pages": "Sivuja",
+      "type": "Tyyppi",
+      "year": "Vuosi",
+      "price": "Hinta",
+      "link": "Linkki",
+      "for": "Kenelle",
+      "category": "Kategoria",
+      "time": "Aika",
+      "source": "Lähde"
+    },
+    "options": {
+      "high": "Korkea",
+      "medium": "Keskitaso",
+      "low": "Matala",
+      "wantToRead": "Haluan lukea",
+      "reading": "Luen",
+      "read": "Luettu",
+      "wantToWatch": "Haluan katsoa",
+      "watching": "Katson",
+      "watched": "Katsottu",
+      "film": "Elokuva",
+      "series": "Sarja",
+      "notStarted": "Ei aloitettu",
+      "inProgress": "Kesken",
+      "done": "Valmis"
+    }
+  },
+  "properties": {
+    "title": "Ominaisuudet",
+    "listTitle": "Ominaisuudet: {name}",
+    "editTitle": "Ominaisuus: {name}",
+    "all": "Kaikki ominaisuudet",
+    "add": "Lisää ominaisuus",
+    "newProperty": "Ominaisuus",
+    "titleName": "Nimi",
+    "titleLabel": "Otsikon nimike",
+    "always": "aina",
+    "name": "Nimi",
+    "type": "Tyyppi",
+    "types": {
+      "text": "Teksti",
+      "number": "Numero",
+      "checkbox": "Valintaruutu",
+      "date": "Päivämäärä",
+      "select": "Valinta",
+      "multi": "Monivalinta",
+      "status": "Tila",
+      "rating": "Arvio",
+      "url": "Linkki (URL)",
+      "email": "Sähköposti",
+      "phone": "Puhelin",
+      "created": "Luotu",
+      "edited": "Muokattu",
+      "completed": "Valmistunut"
+    },
+    "convertCount": "Tyypin vaihtaminen muuntaa {count} arvon. | Tyypin vaihtaminen muuntaa {count} arvoa.",
+    "dropCount": "{count} arvoa ei voi muuntaa, joten se poistetaan. | {count} arvoa ei voi muuntaa, joten ne poistetaan.",
+    "changeType": "Vaihda tyyppi",
+    "role": "Rooli tietojoukossa",
+    "roles": {
+      "none": "Ei mitään",
+      "done": "Valmis",
+      "due": "Määräaika"
+    },
+    "doneHint": "Kohteet, jotka on valittu tai joiden tila kuuluu Valmis-ryhmään, ovat valmiita: ne siirtyvät Valmis-osioon ja poistuvat Tänään-näkymästä.",
+    "dueHint": "Määräaika tuo kohteet Tänään- ja Tulossa-näkymiin, ja muistutukset perustuvat siihen.",
+    "number": {
+      "format": "Muoto",
+      "number": "Numero",
+      "percent": "Prosentti",
+      "currency": "Valuutta",
+      "decimals": "Desimaalit",
+      "asEntered": "Kuten syötetty",
+      "currencyCode": "Valuuttakoodi",
+      "unit": "Yksikkö",
+      "grouping": "Ryhmittele tuhannet"
+    },
+    "range": "Päättymispäivän kanssa",
+    "options": "Vaihtoehdot",
+    "addOption": "Lisää vaihtoehto",
+    "newOption": "Vaihtoehto",
+    "optionName": "Vaihtoehdon nimi",
+    "optionColor": "Väri: {name}",
+    "deleteOption": "Poista {name}",
+    "deleteOptionTitle": "Poistetaanko vaihtoehto ”{name}”?",
+    "deleteOptionMessage": "Se poistuu kohteista, joilla se on.",
+    "optionDeleted": "Vaihtoehto ”{name}” poistettu",
+    "deleteProperty": "Poista ominaisuus",
+    "deleteTitle": "Poistetaanko ominaisuus ”{name}”?",
+    "deleteMessage": "Sen arvot poistetaan kaikista kohteista.",
+    "delete": "Poista",
+    "deleted": "Ominaisuus ”{name}” poistettu",
+    "status": {
+      "notStarted": "Ei aloitettu",
+      "inProgress": "Kesken",
+      "done": "Valmis"
+    }
+  },
+  "views": {
+    "layout": "Asettelu",
+    "layouts": {
+      "list": "Lista",
+      "table": "Taulukko",
+      "board": "Taulu",
+      "gallery": "Galleria"
+    },
+    "noValue": "Ei arvoa",
+    "checked": "Valittu",
+    "unchecked": "Ei valittu",
+    "statusGroups": {
+      "todo": "Tekemättä",
+      "progress": "Kesken",
+      "done": "Valmis"
+    }
+  },
+  "items": {
+    "new": "Uusi kohde",
+    "add": "Lisää",
+    "addButton": "Lisää",
+    "title": "Otsikko",
+    "untitled": "Nimetön",
+    "open": "Avaa",
+    "detail": "Kohteen tiedot",
+    "menu": "Kohteen toiminnot",
+    "done": "Valmis",
+    "star": "Merkitse tähdellä",
+    "resize": "Muuta leveyttä vetämällä",
+    "doneSection": "Valmiit ({count})",
+    "subtasks": "Alitehtävät",
+    "subtaskCount": "{done}/{all} alitehtävää valmiina",
+    "addSubtask": "Lisää alitehtävä",
+    "notes": "Muistiinpanot",
+    "notesPlaceholder": "Lisää muistiinpanoja…",
+    "noReminders": "Ei muistutuksia",
+    "created": "Luotu {time}",
+    "edited": "Muokattu {time}",
+    "duplicate": "Monista",
+    "moveToTrash": "Siirrä roskakoriin",
+    "trashed": "Kohde siirretty roskakoriin | {count} kohdetta siirretty roskakoriin",
+    "moveTo": "Siirrä…",
+    "moveTitle": "Siirretäänkö ”{title}” tietojoukkoon {name}?",
+    "moveKeeps": "Otsikko, muistiinpanot, alitehtävät ja liitteet siirtyvät mukana, samoin jokainen arvo, jolle siellä on samanniminen ja -tyyppinen ominaisuus.",
+    "moveDrops": "Tietojoukossa {name} ei ole samannimistä ja -tyyppistä ominaisuutta näille:",
+    "move": "Siirrä",
+    "moved": "Siirretty tietojoukkoon {name} | {count} kohdetta siirretty tietojoukkoon {name}",
+    "noOtherDataset": "Ei ole muuta tietojoukkoa, johon sen voisi siirtää.",
+    "conflictCopy": "Tämä on kopio, joka syntyi, kun kohdetta muokattiin kahdessa paikassa yhtä aikaa.",
+    "openOriginal": "Avaa alkuperäinen",
+    "dismissConflict": "Säilytä molemmat"
+  },
+  "values": {
+    "empty": "Tyhjä",
+    "checked": "Kyllä",
+    "clear": "Tyhjennä",
+    "searchOrCreate": "Hae tai lisää vaihtoehto",
+    "createOption": "Lisää ”{name}”",
+    "rating": "{n}/5",
+    "time": "Aika",
+    "end": "Loppu",
+    "endTime": "Päättymisaika",
+    "withTime": "Aika",
+    "openLink": "Avaa"
+  },
+  "format": {
+    "title": "Muotoilu",
+    "h1": "Otsikko",
+    "h2": "Alaotsikko",
+    "normal": "Teksti",
+    "bullets": "Luettelo",
+    "numbers": "Numeroitu luettelo",
+    "bold": "Lihavointi",
+    "italic": "Kursivointi",
+    "underline": "Alleviivaus",
+    "clear": "Poista muotoilu"
+  },
+  "trash": {
+    "restore": "Palauta",
+    "delete": "Poista pysyvästi",
+    "deleteTitle": "Poistetaanko ”{name}” pysyvästi?",
+    "deleteMessage": "Tätä ei voi kumota.",
+    "empty": "Tyhjennä roskakori",
+    "emptyTitle": "Tyhjennetäänkö roskakori?",
+    "emptyMessage": "Kaikki roskakorissa oleva poistetaan pysyvästi. Tätä ei voi kumota.",
+    "period": "Roskakorissa oleva poistetaan lopullisesti {count} päivän kuluttua. | Roskakorissa oleva poistetaan lopullisesti {count} päivän kuluttua.",
+    "kept": "Roskakorissa oleva säilyy, kunnes poistat sen.",
+    "nothing": "Roskakori on tyhjä.",
+    "dataset": "Tietojoukko"
+  },
+  "archive": {
+    "nothing": "Arkistossa ei ole mitään."
+  },
+  "undo": {
+    "tooLate": "Se on jo lähetetty, eikä sitä voi enää kumota."
   }
 }

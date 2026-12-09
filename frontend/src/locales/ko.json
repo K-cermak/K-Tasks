@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "예"
+  },
+  "dates": {
+    "today": "오늘",
+    "tomorrow": "내일",
+    "yesterday": "어제"
+  },
+  "colors": {
+    "red": "빨강",
+    "orange": "주황",
+    "amber": "호박색",
+    "lime": "라임",
+    "green": "초록",
+    "teal": "청록",
+    "cyan": "시안",
+    "blue": "파랑",
+    "indigo": "남색",
+    "violet": "보라",
+    "pink": "분홍",
+    "brown": "갈색",
+    "graphite": "그래파이트"
+  },
+  "datasets": {
+    "new": "새 데이터셋",
+    "name": "이름",
+    "namePlaceholder": "데이터셋 이름",
+    "create": "만들기",
+    "icon": "아이콘",
+    "color": "색상",
+    "iconAndColor": "아이콘 및 색상",
+    "template": "템플릿",
+    "templateHint": "템플릿은 속성만 설정합니다. 나중에 모두 변경할 수 있습니다.",
+    "myTemplates": "내 템플릿",
+    "templateMenu": "{name}에 대한 작업",
+    "renameTemplate": "템플릿 이름 변경",
+    "deleteTemplate": "템플릿 삭제",
+    "deleteTemplateTitle": "‘{name}’ 템플릿을 삭제하시겠습니까?",
+    "deleteTemplateMessage": "이 템플릿으로 만든 데이터셋은 그대로 유지됩니다.",
+    "menu": "데이터셋 작업",
+    "rename": "이름 변경",
+    "renameTitle": "데이터셋 이름 변경",
+    "saveAsTemplate": "템플릿으로 저장",
+    "saveAsTemplateTitle": "템플릿으로 저장",
+    "templateSaved": "‘{name}’ 템플릿으로 저장했습니다",
+    "archive": "보관처리",
+    "unarchive": "보관 해제",
+    "archived": "‘{name}’ 데이터셋을 보관처리했습니다",
+    "unarchived": "‘{name}’ 데이터셋이 라이브러리로 돌아왔습니다",
+    "archivedBadge": "보관됨",
+    "moveToTrash": "휴지통으로 이동",
+    "trashed": "‘{name}’ 데이터셋을 휴지통으로 이동했습니다",
+    "addToPage": "페이지에 추가",
+    "addedToPage": "{name} 페이지에 추가했습니다",
+    "onPages": "포함된 페이지:",
+    "onNoPage": "아직 어떤 페이지에도 없음",
+    "itemCount": "항목 {count}개",
+    "doneCount": "완료 {count}개"
+  },
+  "templates": {
+    "tasks": {
+      "name": "할 일"
+    },
+    "tasksPriority": {
+      "name": "우선순위가 있는 할 일"
+    },
+    "shopping": {
+      "name": "장보기"
+    },
+    "books": {
+      "name": "책"
+    },
+    "films": {
+      "name": "영화 및 시리즈"
+    },
+    "wishlist": {
+      "name": "위시리스트"
+    },
+    "recipes": {
+      "name": "레시피"
+    },
+    "project": {
+      "name": "프로젝트"
+    },
+    "blank": {
+      "name": "빈 템플릿",
+      "description": "제목만 있습니다. 속성은 직접 추가하세요."
+    },
+    "minutes": "분",
+    "props": {
+      "done": "완료",
+      "due": "마감일",
+      "priority": "우선순위",
+      "tags": "태그",
+      "bought": "구매 완료",
+      "quantity": "수량",
+      "shop": "상점",
+      "status": "상태",
+      "author": "저자",
+      "rating": "평점",
+      "finished": "완독일",
+      "genre": "장르",
+      "pages": "페이지 수",
+      "type": "유형",
+      "year": "연도",
+      "price": "가격",
+      "link": "링크",
+      "for": "받는 사람",
+      "category": "카테고리",
+      "time": "시간",
+      "source": "출처"
+    },
+    "options": {
+      "high": "높음",
+      "medium": "보통",
+      "low": "낮음",
+      "wantToRead": "읽고 싶음",
+      "reading": "읽는 중",
+      "read": "완독",
+      "wantToWatch": "보고 싶음",
+      "watching": "시청 중",
+      "watched": "시청 완료",
+      "film": "영화",
+      "series": "시리즈",
+      "notStarted": "시작 전",
+      "inProgress": "진행 중",
+      "done": "완료"
+    }
+  },
+  "properties": {
+    "title": "속성",
+    "listTitle": "{name} 속성 목록",
+    "editTitle": "{name} 속성",
+    "all": "모든 속성",
+    "add": "속성 추가",
+    "newProperty": "속성",
+    "titleName": "이름",
+    "titleLabel": "제목 레이블",
+    "always": "항상",
+    "name": "이름",
+    "type": "유형",
+    "types": {
+      "text": "텍스트",
+      "number": "숫자",
+      "checkbox": "체크박스",
+      "date": "날짜",
+      "select": "선택",
+      "multi": "다중 선택",
+      "status": "상태",
+      "rating": "평점",
+      "url": "링크(URL)",
+      "email": "이메일",
+      "phone": "전화번호",
+      "created": "생성일",
+      "edited": "수정일",
+      "completed": "완료일"
+    },
+    "convertCount": "유형을 변경하면 값 {count}개가 변환됩니다.",
+    "dropCount": "{count}개는 변환할 수 없어 삭제됩니다.",
+    "changeType": "유형 변경",
+    "role": "데이터셋에서의 역할",
+    "roles": {
+      "none": "없음",
+      "done": "완료",
+      "due": "마감일"
+    },
+    "doneHint": "체크된 항목이나 상태가 ‘완료’ 그룹에 속한 항목은 완료된 것으로 간주되어 ‘완료’ 섹션으로 이동하고 ‘오늘’에서 사라집니다.",
+    "dueHint": "마감일에 따라 항목이 ‘오늘’과 ‘예정’에 표시되며, 알림도 마감일을 기준으로 합니다.",
+    "number": {
+      "format": "형식",
+      "number": "숫자",
+      "percent": "백분율",
+      "currency": "통화",
+      "decimals": "소수 자릿수",
+      "asEntered": "입력한 그대로",
+      "currencyCode": "통화 코드",
+      "unit": "단위",
+      "grouping": "천 단위 구분"
+    },
+    "range": "종료일 포함",
+    "options": "옵션",
+    "addOption": "옵션 추가",
+    "newOption": "옵션",
+    "optionName": "옵션 이름",
+    "optionColor": "{name} 색상",
+    "deleteOption": "{name} 삭제",
+    "deleteOptionTitle": "‘{name}’ 옵션을 삭제하시겠습니까?",
+    "deleteOptionMessage": "이 옵션이 지정된 항목에서 옵션이 제거됩니다.",
+    "optionDeleted": "‘{name}’ 옵션을 삭제했습니다",
+    "deleteProperty": "속성 삭제",
+    "deleteTitle": "‘{name}’ 속성을 삭제하시겠습니까?",
+    "deleteMessage": "모든 항목에서 이 속성의 값이 삭제됩니다.",
+    "delete": "삭제",
+    "deleted": "‘{name}’ 속성을 삭제했습니다",
+    "status": {
+      "notStarted": "시작 전",
+      "inProgress": "진행 중",
+      "done": "완료"
+    }
+  },
+  "views": {
+    "layout": "레이아웃",
+    "layouts": {
+      "list": "목록",
+      "table": "표",
+      "board": "보드",
+      "gallery": "갤러리"
+    },
+    "noValue": "값 없음",
+    "checked": "체크됨",
+    "unchecked": "체크 안 됨",
+    "statusGroups": {
+      "todo": "할 일",
+      "progress": "진행 중",
+      "done": "완료"
+    }
+  },
+  "items": {
+    "new": "새 항목",
+    "add": "추가",
+    "addButton": "추가",
+    "title": "제목",
+    "untitled": "제목 없음",
+    "open": "열기",
+    "detail": "항목 세부정보",
+    "menu": "항목 작업",
+    "done": "완료",
+    "star": "별표 표시",
+    "resize": "드래그하여 너비 변경",
+    "doneSection": "완료({count})",
+    "subtasks": "하위 작업",
+    "subtaskCount": "하위 작업 {all}개 중 {done}개 완료",
+    "addSubtask": "하위 작업 추가",
+    "notes": "메모",
+    "notesPlaceholder": "메모 추가…",
+    "noReminders": "알림 없음",
+    "created": "생성: {time}",
+    "edited": "수정: {time}",
+    "duplicate": "복제",
+    "moveToTrash": "휴지통으로 이동",
+    "trashed": "항목 {count}개를 휴지통으로 이동했습니다",
+    "moveTo": "이동…",
+    "moveTitle": "‘{title}’ 항목을 {name} 데이터셋으로 이동하시겠습니까?",
+    "moveKeeps": "제목, 메모, 하위 작업, 첨부파일이 함께 이동하며, 옮겨 갈 데이터셋에 이름과 유형이 같은 속성이 있는 값도 함께 이동합니다.",
+    "moveDrops": "{name} 데이터셋에는 다음 값과 이름 및 유형이 같은 속성이 없습니다:",
+    "move": "이동",
+    "moved": "항목 {count}개를 {name} 데이터셋으로 이동했습니다",
+    "noOtherDataset": "옮길 수 있는 다른 데이터셋이 없습니다.",
+    "conflictCopy": "이 항목은 두 곳에서 동시에 수정되어 만들어진 사본입니다.",
+    "openOriginal": "원본 열기",
+    "dismissConflict": "둘 다 유지"
+  },
+  "values": {
+    "empty": "비어 있음",
+    "checked": "예",
+    "clear": "지우기",
+    "searchOrCreate": "검색하거나 옵션 추가",
+    "createOption": "‘{name}’ 추가",
+    "rating": "{n}/5",
+    "time": "시간",
+    "end": "종료",
+    "endTime": "종료 시간",
+    "withTime": "시간",
+    "openLink": "열기"
+  },
+  "format": {
+    "title": "서식",
+    "h1": "제목",
+    "h2": "부제목",
+    "normal": "텍스트",
+    "bullets": "글머리 기호 목록",
+    "numbers": "번호 매기기 목록",
+    "bold": "굵게",
+    "italic": "기울임꼴",
+    "underline": "밑줄",
+    "clear": "서식 지우기"
+  },
+  "trash": {
+    "restore": "복원",
+    "delete": "영구 삭제",
+    "deleteTitle": "‘{name}’을(를) 영구적으로 삭제하시겠습니까?",
+    "deleteMessage": "되돌릴 수 없습니다.",
+    "empty": "휴지통 비우기",
+    "emptyTitle": "휴지통을 비우시겠습니까?",
+    "emptyMessage": "휴지통에 있는 모든 것이 영구적으로 삭제됩니다. 되돌릴 수 없습니다.",
+    "period": "휴지통에 있는 것은 {count}일 후 영구적으로 삭제됩니다.",
+    "kept": "휴지통에 있는 것은 직접 삭제할 때까지 남아 있습니다.",
+    "nothing": "휴지통이 비어 있습니다.",
+    "dataset": "데이터셋"
+  },
+  "archive": {
+    "nothing": "보관처리된 항목이 없습니다."
+  },
+  "undo": {
+    "tooLate": "이미 전송되어 실행취소할 수 없습니다."
   }
 }

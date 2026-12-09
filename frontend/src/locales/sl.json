@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Da"
+  },
+  "dates": {
+    "today": "Danes",
+    "tomorrow": "Jutri",
+    "yesterday": "Včeraj"
+  },
+  "colors": {
+    "red": "Rdeča",
+    "orange": "Oranžna",
+    "amber": "Jantarna",
+    "lime": "Limetna",
+    "green": "Zelena",
+    "teal": "Modrozelena",
+    "cyan": "Cian",
+    "blue": "Modra",
+    "indigo": "Indigo",
+    "violet": "Vijolična",
+    "pink": "Rožnata",
+    "brown": "Rjava",
+    "graphite": "Grafitna"
+  },
+  "datasets": {
+    "new": "Nova zbirka podatkov",
+    "name": "Ime",
+    "namePlaceholder": "Ime zbirke podatkov",
+    "create": "Ustvari",
+    "icon": "Ikona",
+    "color": "Barva",
+    "iconAndColor": "Ikona in barva",
+    "template": "Predloga",
+    "templateHint": "Predloga samo pripravi lastnosti. Vse lahko pozneje spremenite.",
+    "myTemplates": "Moje predloge",
+    "templateMenu": "Dejanja za {name}",
+    "renameTemplate": "Preimenuj predlogo",
+    "deleteTemplate": "Izbriši predlogo",
+    "deleteTemplateTitle": "Želite izbrisati predlogo „{name}“?",
+    "deleteTemplateMessage": "Zbirke podatkov, ustvarjene iz nje, ostanejo nespremenjene.",
+    "menu": "Dejanja zbirke podatkov",
+    "rename": "Preimenuj",
+    "renameTitle": "Preimenuj zbirko podatkov",
+    "saveAsTemplate": "Shrani kot predlogo",
+    "saveAsTemplateTitle": "Shrani kot predlogo",
+    "templateSaved": "Shranjeno kot predloga „{name}“",
+    "archive": "Arhiviraj",
+    "unarchive": "Vrni iz arhiva",
+    "archived": "„{name}“ je v arhivu",
+    "unarchived": "„{name}“ je spet v knjižnici",
+    "archivedBadge": "Arhivirano",
+    "moveToTrash": "Premakni v koš",
+    "trashed": "„{name}“ je zdaj v košu",
+    "addToPage": "Dodaj na stran",
+    "addedToPage": "Dodano na stran {name}",
+    "onPages": "Na straneh:",
+    "onNoPage": "Še ni na nobeni strani",
+    "itemCount": "{count} element | {count} elementa | {count} elementi | {count} elementov",
+    "doneCount": "Končano: {count}"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Opravila"
+    },
+    "tasksPriority": {
+      "name": "Opravila s prioriteto"
+    },
+    "shopping": {
+      "name": "Nakupovanje"
+    },
+    "books": {
+      "name": "Knjige"
+    },
+    "films": {
+      "name": "Filmi in serije"
+    },
+    "wishlist": {
+      "name": "Seznam želja"
+    },
+    "recipes": {
+      "name": "Recepti"
+    },
+    "project": {
+      "name": "Projekt"
+    },
+    "blank": {
+      "name": "Prazno",
+      "description": "Samo naslov; dodajte svoje lastnosti."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Končano",
+      "due": "Rok",
+      "priority": "Prioriteta",
+      "tags": "Oznake",
+      "bought": "Kupljeno",
+      "quantity": "Količina",
+      "shop": "Trgovina",
+      "status": "Stanje",
+      "author": "Avtor",
+      "rating": "Ocena",
+      "finished": "Dokončano",
+      "genre": "Žanr",
+      "pages": "Strani",
+      "type": "Vrsta",
+      "year": "Leto",
+      "price": "Cena",
+      "link": "Povezava",
+      "for": "Za koga",
+      "category": "Kategorija",
+      "time": "Čas",
+      "source": "Vir"
+    },
+    "options": {
+      "high": "Visoka",
+      "medium": "Srednja",
+      "low": "Nizka",
+      "wantToRead": "Želim prebrati",
+      "reading": "Berem",
+      "read": "Prebrano",
+      "wantToWatch": "Želim pogledati",
+      "watching": "Gledam",
+      "watched": "Pogledano",
+      "film": "Film",
+      "series": "Serija",
+      "notStarted": "Ni začeto",
+      "inProgress": "V teku",
+      "done": "Končano"
+    }
+  },
+  "properties": {
+    "title": "Lastnosti",
+    "listTitle": "Lastnosti zbirke {name}",
+    "editTitle": "Lastnost zbirke {name}",
+    "all": "Vse lastnosti",
+    "add": "Dodaj lastnost",
+    "newProperty": "Lastnost",
+    "titleName": "Ime",
+    "titleLabel": "Oznaka naslova",
+    "always": "vedno",
+    "name": "Ime",
+    "type": "Vrsta",
+    "types": {
+      "text": "Besedilo",
+      "number": "Število",
+      "checkbox": "Potrditveno polje",
+      "date": "Datum",
+      "select": "Izbira",
+      "multi": "Večkratna izbira",
+      "status": "Stanje",
+      "rating": "Ocena",
+      "url": "Povezava (URL)",
+      "email": "E-pošta",
+      "phone": "Telefon",
+      "created": "Ustvarjeno",
+      "edited": "Urejeno",
+      "completed": "Dokončano"
+    },
+    "convertCount": "Sprememba vrste pretvori {count} vrednost. | Sprememba vrste pretvori {count} vrednosti. | Sprememba vrste pretvori {count} vrednosti. | Sprememba vrste pretvori {count} vrednosti.",
+    "dropCount": "{count} vrednosti ni mogoče pretvoriti in bo izbrisana. | {count} vrednosti ni mogoče pretvoriti in bosta izbrisani. | {count} vrednosti ni mogoče pretvoriti in bodo izbrisane. | {count} vrednosti ni mogoče pretvoriti in bo izbrisanih.",
+    "changeType": "Spremeni vrsto",
+    "role": "Vloga v zbirki podatkov",
+    "roles": {
+      "none": "Brez",
+      "done": "Končano",
+      "due": "Rok"
+    },
+    "doneHint": "Elementi, ki so označeni ali katerih stanje je v skupini Končano, štejejo kot končani: premaknejo se v razdelek Končano in izginejo iz pogleda Danes.",
+    "dueHint": "Rok uvrsti elemente v Danes in Prihajajoče, po njem se ravnajo tudi opomniki.",
+    "number": {
+      "format": "Oblika",
+      "number": "Število",
+      "percent": "Odstotek",
+      "currency": "Valuta",
+      "decimals": "Decimalna mesta",
+      "asEntered": "Kot je vneseno",
+      "currencyCode": "Koda valute",
+      "unit": "Enota",
+      "grouping": "Ločilo tisočic"
+    },
+    "range": "S končnim datumom",
+    "options": "Možnosti",
+    "addOption": "Dodaj možnost",
+    "newOption": "Možnost",
+    "optionName": "Ime možnosti",
+    "optionColor": "Barva možnosti {name}",
+    "deleteOption": "Izbriši {name}",
+    "deleteOptionTitle": "Želite izbrisati možnost „{name}“?",
+    "deleteOptionMessage": "Elementi, ki jo imajo, jo izgubijo.",
+    "optionDeleted": "Možnost „{name}“ je izbrisana",
+    "deleteProperty": "Izbriši lastnost",
+    "deleteTitle": "Želite izbrisati lastnost „{name}“?",
+    "deleteMessage": "Njene vrednosti bodo izbrisane iz vseh elementov.",
+    "delete": "Izbriši",
+    "deleted": "Lastnost „{name}“ je izbrisana",
+    "status": {
+      "notStarted": "Ni začeto",
+      "inProgress": "V teku",
+      "done": "Končano"
+    }
+  },
+  "views": {
+    "layout": "Postavitev",
+    "layouts": {
+      "list": "Seznam",
+      "table": "Tabela",
+      "board": "Tabla",
+      "gallery": "Galerija"
+    },
+    "noValue": "Brez vrednosti",
+    "checked": "Označeno",
+    "unchecked": "Ni označeno",
+    "statusGroups": {
+      "todo": "Za opraviti",
+      "progress": "V teku",
+      "done": "Končano"
+    }
+  },
+  "items": {
+    "new": "Nov element",
+    "add": "Dodaj",
+    "addButton": "Dodaj",
+    "title": "Naslov",
+    "untitled": "Brez naslova",
+    "open": "Odpri",
+    "detail": "Podrobnosti elementa",
+    "menu": "Dejanja elementa",
+    "done": "Končano",
+    "star": "Označi z zvezdico",
+    "resize": "Povlecite za spremembo širine",
+    "doneSection": "Končano ({count})",
+    "subtasks": "Podopravila",
+    "subtaskCount": "Končanih podopravil: {done} od {all}",
+    "addSubtask": "Dodaj podopravilo",
+    "notes": "Opombe",
+    "notesPlaceholder": "Dodajte opombe …",
+    "noReminders": "Brez opomnikov",
+    "created": "Ustvarjeno {time}",
+    "edited": "Urejeno {time}",
+    "duplicate": "Podvoji",
+    "moveToTrash": "Premakni v koš",
+    "trashed": "V koš premaknjen {count} element | V koš premaknjena {count} elementa | V koš premaknjeni {count} elementi | V koš premaknjenih {count} elementov",
+    "moveTo": "Premakni v …",
+    "moveTitle": "Želite premakniti „{title}“ v {name}?",
+    "moveKeeps": "Z njim se premaknejo naslov, opombe, podopravila in priloge ter vse vrednosti, za katere ima ciljna zbirka lastnost z enakim imenom in vrsto.",
+    "moveDrops": "{name} nima lastnosti z enakim imenom in vrsto za:",
+    "move": "Premakni",
+    "moved": "V {name} premaknjen {count} element | V {name} premaknjena {count} elementa | V {name} premaknjeni {count} elementi | V {name} premaknjenih {count} elementov",
+    "noOtherDataset": "Ni druge zbirke podatkov, v katero bi ga lahko premaknili.",
+    "conflictCopy": "To je kopija, ustvarjena, ko je bil element hkrati urejen na dveh mestih.",
+    "openOriginal": "Odpri izvirnik",
+    "dismissConflict": "Obdrži oba"
+  },
+  "values": {
+    "empty": "Prazno",
+    "checked": "Da",
+    "clear": "Počisti",
+    "searchOrCreate": "Poiščite ali dodajte možnost",
+    "createOption": "Dodaj „{name}“",
+    "rating": "{n} od 5",
+    "time": "Čas",
+    "end": "Konec",
+    "endTime": "Čas konca",
+    "withTime": "Čas",
+    "openLink": "Odpri"
+  },
+  "format": {
+    "title": "Oblika",
+    "h1": "Naslov",
+    "h2": "Podnaslov",
+    "normal": "Besedilo",
+    "bullets": "Označeni seznam",
+    "numbers": "Oštevilčeni seznam",
+    "bold": "Krepko",
+    "italic": "Ležeče",
+    "underline": "Podčrtano",
+    "clear": "Počisti oblikovanje"
+  },
+  "trash": {
+    "restore": "Obnovi",
+    "delete": "Trajno izbriši",
+    "deleteTitle": "Želite trajno izbrisati „{name}“?",
+    "deleteMessage": "Tega ni mogoče razveljaviti.",
+    "empty": "Izprazni koš",
+    "emptyTitle": "Želite izprazniti koš?",
+    "emptyMessage": "Vse v košu bo trajno izbrisano. Tega ni mogoče razveljaviti.",
+    "period": "Vsebina koša se trajno izbriše po {count} dnevu. | Vsebina koša se trajno izbriše po {count} dneh. | Vsebina koša se trajno izbriše po {count} dneh. | Vsebina koša se trajno izbriše po {count} dneh.",
+    "kept": "Vsebina koša ostane, dokler je ne izbrišete.",
+    "nothing": "Koš je prazen.",
+    "dataset": "Zbirka podatkov"
+  },
+  "archive": {
+    "nothing": "Nič ni arhivirano."
+  },
+  "undo": {
+    "tooLate": "Sprememba je že poslana in je ni mogoče razveljaviti."
   }
 }

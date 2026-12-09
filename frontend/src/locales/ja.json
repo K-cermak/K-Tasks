@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "はい"
+  },
+  "dates": {
+    "today": "今日",
+    "tomorrow": "明日",
+    "yesterday": "昨日"
+  },
+  "colors": {
+    "red": "赤",
+    "orange": "オレンジ",
+    "amber": "アンバー",
+    "lime": "ライム",
+    "green": "緑",
+    "teal": "ティール",
+    "cyan": "シアン",
+    "blue": "青",
+    "indigo": "インディゴ",
+    "violet": "バイオレット",
+    "pink": "ピンク",
+    "brown": "茶",
+    "graphite": "グラファイト"
+  },
+  "datasets": {
+    "new": "新しいデータセット",
+    "name": "名前",
+    "namePlaceholder": "データセット名",
+    "create": "作成",
+    "icon": "アイコン",
+    "color": "色",
+    "iconAndColor": "アイコンと色",
+    "template": "テンプレート",
+    "templateHint": "テンプレートはプロパティを用意するだけです。あとからすべて変更できます。",
+    "myTemplates": "マイテンプレート",
+    "templateMenu": "{name} の操作",
+    "renameTemplate": "テンプレート名を変更",
+    "deleteTemplate": "テンプレートを削除",
+    "deleteTemplateTitle": "テンプレート「{name}」を削除しますか？",
+    "deleteTemplateMessage": "このテンプレートから作成したデータセットはそのまま残ります。",
+    "menu": "データセットの操作",
+    "rename": "名前を変更",
+    "renameTitle": "データセット名を変更",
+    "saveAsTemplate": "テンプレートとして保存",
+    "saveAsTemplateTitle": "テンプレートとして保存",
+    "templateSaved": "テンプレート「{name}」として保存しました",
+    "archive": "アーカイブ",
+    "unarchive": "アーカイブを解除",
+    "archived": "「{name}」をアーカイブしました",
+    "unarchived": "「{name}」をライブラリに戻しました",
+    "archivedBadge": "アーカイブ済み",
+    "moveToTrash": "ゴミ箱に移動",
+    "trashed": "「{name}」をゴミ箱に移動しました",
+    "addToPage": "ページに追加",
+    "addedToPage": "{name} に追加しました",
+    "onPages": "掲載ページ：",
+    "onNoPage": "まだどのページにもありません",
+    "itemCount": "{count}件",
+    "doneCount": "完了 {count}件"
+  },
+  "templates": {
+    "tasks": {
+      "name": "タスク"
+    },
+    "tasksPriority": {
+      "name": "優先度付きタスク"
+    },
+    "shopping": {
+      "name": "買い物"
+    },
+    "books": {
+      "name": "本"
+    },
+    "films": {
+      "name": "映画とドラマ"
+    },
+    "wishlist": {
+      "name": "ほしい物リスト"
+    },
+    "recipes": {
+      "name": "レシピ"
+    },
+    "project": {
+      "name": "プロジェクト"
+    },
+    "blank": {
+      "name": "空白",
+      "description": "タイトルのみ。プロパティは自分で追加します。"
+    },
+    "minutes": "分",
+    "props": {
+      "done": "完了",
+      "due": "期限",
+      "priority": "優先度",
+      "tags": "タグ",
+      "bought": "購入済み",
+      "quantity": "数量",
+      "shop": "店",
+      "status": "ステータス",
+      "author": "著者",
+      "rating": "評価",
+      "finished": "読了日",
+      "genre": "ジャンル",
+      "pages": "ページ数",
+      "type": "種類",
+      "year": "年",
+      "price": "価格",
+      "link": "リンク",
+      "for": "贈る相手",
+      "category": "カテゴリ",
+      "time": "時間",
+      "source": "出典"
+    },
+    "options": {
+      "high": "高",
+      "medium": "中",
+      "low": "低",
+      "wantToRead": "読みたい",
+      "reading": "読書中",
+      "read": "読了",
+      "wantToWatch": "見たい",
+      "watching": "視聴中",
+      "watched": "視聴済み",
+      "film": "映画",
+      "series": "シリーズ",
+      "notStarted": "未着手",
+      "inProgress": "進行中",
+      "done": "完了"
+    }
+  },
+  "properties": {
+    "title": "プロパティ",
+    "listTitle": "{name} のプロパティ一覧",
+    "editTitle": "{name} のプロパティ",
+    "all": "すべてのプロパティ",
+    "add": "プロパティを追加",
+    "newProperty": "プロパティ",
+    "titleName": "名前",
+    "titleLabel": "タイトルのラベル",
+    "always": "常に",
+    "name": "名前",
+    "type": "種類",
+    "types": {
+      "text": "テキスト",
+      "number": "数値",
+      "checkbox": "チェックボックス",
+      "date": "日付",
+      "select": "セレクト",
+      "multi": "マルチセレクト",
+      "status": "ステータス",
+      "rating": "評価",
+      "url": "リンク（URL）",
+      "email": "メールアドレス",
+      "phone": "電話番号",
+      "created": "作成日時",
+      "edited": "編集日時",
+      "completed": "完了日時"
+    },
+    "convertCount": "種類を変更すると、{count}件の値が変換されます。",
+    "dropCount": "{count}件は変換できないため削除されます。",
+    "changeType": "種類を変更",
+    "role": "データセットでの役割",
+    "roles": {
+      "none": "なし",
+      "done": "完了",
+      "due": "期限"
+    },
+    "doneHint": "チェックが入ったアイテムや、ステータスが「完了」グループにあるアイテムは完了とみなされ、「完了」セクションに移って「今日」から外れます。",
+    "dueHint": "期限のあるアイテムは「今日」と「今後の予定」に表示され、リマインダーも期限に基づいて届きます。",
+    "number": {
+      "format": "表示形式",
+      "number": "数値",
+      "percent": "パーセント",
+      "currency": "通貨",
+      "decimals": "小数点以下の桁数",
+      "asEntered": "入力どおり",
+      "currencyCode": "通貨コード",
+      "unit": "単位",
+      "grouping": "3桁区切り"
+    },
+    "range": "終了日あり",
+    "options": "選択肢",
+    "addOption": "選択肢を追加",
+    "newOption": "選択肢",
+    "optionName": "選択肢の名前",
+    "optionColor": "{name} の色",
+    "deleteOption": "{name} を削除",
+    "deleteOptionTitle": "選択肢「{name}」を削除しますか？",
+    "deleteOptionMessage": "この選択肢が設定されているアイテムからは外れます。",
+    "optionDeleted": "選択肢「{name}」を削除しました",
+    "deleteProperty": "プロパティを削除",
+    "deleteTitle": "プロパティ「{name}」を削除しますか？",
+    "deleteMessage": "すべてのアイテムからこのプロパティの値が削除されます。",
+    "delete": "削除",
+    "deleted": "プロパティ「{name}」を削除しました",
+    "status": {
+      "notStarted": "未着手",
+      "inProgress": "進行中",
+      "done": "完了"
+    }
+  },
+  "views": {
+    "layout": "レイアウト",
+    "layouts": {
+      "list": "リスト",
+      "table": "テーブル",
+      "board": "ボード",
+      "gallery": "ギャラリー"
+    },
+    "noValue": "値なし",
+    "checked": "チェックあり",
+    "unchecked": "チェックなし",
+    "statusGroups": {
+      "todo": "未着手",
+      "progress": "進行中",
+      "done": "完了"
+    }
+  },
+  "items": {
+    "new": "新しいアイテム",
+    "add": "追加",
+    "addButton": "追加",
+    "title": "タイトル",
+    "untitled": "無題",
+    "open": "開く",
+    "detail": "アイテムの詳細",
+    "menu": "アイテムの操作",
+    "done": "完了",
+    "star": "スターを付ける",
+    "resize": "ドラッグして幅を変更",
+    "doneSection": "完了（{count}）",
+    "subtasks": "サブタスク",
+    "subtaskCount": "サブタスク {done}/{all} 完了",
+    "addSubtask": "サブタスクを追加",
+    "notes": "メモ",
+    "notesPlaceholder": "メモを追加…",
+    "noReminders": "リマインダーなし",
+    "created": "作成：{time}",
+    "edited": "編集：{time}",
+    "duplicate": "複製",
+    "moveToTrash": "ゴミ箱に移動",
+    "trashed": "{count}件のアイテムをゴミ箱に移動しました",
+    "moveTo": "移動…",
+    "moveTitle": "「{title}」を {name} に移動しますか？",
+    "moveKeeps": "タイトル、メモ、サブタスク、添付ファイルは一緒に移動します。値も、移動先に同じ名前と種類のプロパティがあれば一緒に移動します。",
+    "moveDrops": "{name} には、次の値と同じ名前と種類のプロパティがありません：",
+    "move": "移動",
+    "moved": "{count}件のアイテムを {name} に移動しました",
+    "noOtherDataset": "移動先にできるデータセットがほかにありません。",
+    "conflictCopy": "これは、アイテムが2か所で同時に編集されたときに作られたコピーです。",
+    "openOriginal": "元のアイテムを開く",
+    "dismissConflict": "両方を残す"
+  },
+  "values": {
+    "empty": "空",
+    "checked": "はい",
+    "clear": "クリア",
+    "searchOrCreate": "検索、または選択肢を追加",
+    "createOption": "「{name}」を追加",
+    "rating": "{n}/5",
+    "time": "時刻",
+    "end": "終了",
+    "endTime": "終了時刻",
+    "withTime": "時刻",
+    "openLink": "開く"
+  },
+  "format": {
+    "title": "書式",
+    "h1": "見出し",
+    "h2": "小見出し",
+    "normal": "テキスト",
+    "bullets": "箇条書き",
+    "numbers": "番号付きリスト",
+    "bold": "太字",
+    "italic": "斜体",
+    "underline": "下線",
+    "clear": "書式をクリア"
+  },
+  "trash": {
+    "restore": "復元",
+    "delete": "完全に削除",
+    "deleteTitle": "「{name}」を完全に削除しますか？",
+    "deleteMessage": "この操作は元に戻せません。",
+    "empty": "ゴミ箱を空にする",
+    "emptyTitle": "ゴミ箱を空にしますか？",
+    "emptyMessage": "ゴミ箱内のものはすべて完全に削除されます。この操作は元に戻せません。",
+    "period": "ゴミ箱内のものは{count}日後に完全に削除されます。",
+    "kept": "ゴミ箱内のものは、削除するまで残ります。",
+    "nothing": "ゴミ箱は空です。",
+    "dataset": "データセット"
+  },
+  "archive": {
+    "nothing": "アーカイブされたものはありません。"
+  },
+  "undo": {
+    "tooLate": "すでに送信済みのため、元に戻せません。"
   }
 }

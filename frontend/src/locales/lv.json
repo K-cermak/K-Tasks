@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Jā"
+  },
+  "dates": {
+    "today": "Šodien",
+    "tomorrow": "Rīt",
+    "yesterday": "Vakar"
+  },
+  "colors": {
+    "red": "Sarkana",
+    "orange": "Oranža",
+    "amber": "Dzintara",
+    "lime": "Laima",
+    "green": "Zaļa",
+    "teal": "Zilganzaļa",
+    "cyan": "Ciāna",
+    "blue": "Zila",
+    "indigo": "Indigo",
+    "violet": "Violeta",
+    "pink": "Rozā",
+    "brown": "Brūna",
+    "graphite": "Grafīta"
+  },
+  "datasets": {
+    "new": "Jauna datu kopa",
+    "name": "Nosaukums",
+    "namePlaceholder": "Datu kopas nosaukums",
+    "create": "Izveidot",
+    "icon": "Ikona",
+    "color": "Krāsa",
+    "iconAndColor": "Ikona un krāsa",
+    "template": "Veidne",
+    "templateHint": "Veidne tikai iestata īpašības. Vēlāk visu var mainīt.",
+    "myTemplates": "Manas veidnes",
+    "templateMenu": "Darbības: {name}",
+    "renameTemplate": "Pārdēvēt veidni",
+    "deleteTemplate": "Dzēst veidni",
+    "deleteTemplateTitle": "Vai dzēst veidni „{name}”?",
+    "deleteTemplateMessage": "No tās izveidotās datu kopas paliks nemainītas.",
+    "menu": "Datu kopas darbības",
+    "rename": "Pārdēvēt",
+    "renameTitle": "Pārdēvēt datu kopu",
+    "saveAsTemplate": "Saglabāt kā veidni",
+    "saveAsTemplateTitle": "Saglabāt kā veidni",
+    "templateSaved": "Saglabāta kā veidne „{name}”",
+    "archive": "Arhivēt",
+    "unarchive": "Atjaunot no arhīva",
+    "archived": "„{name}” arhivēta",
+    "unarchived": "„{name}” atkal ir bibliotēkā",
+    "archivedBadge": "Arhivēta",
+    "moveToTrash": "Pārvietot uz miskasti",
+    "trashed": "„{name}” pārvietota uz miskasti",
+    "addToPage": "Pievienot lapai",
+    "addedToPage": "Pievienota lapai {name}",
+    "onPages": "Lapās:",
+    "onNoPage": "Vēl nav nevienā lapā",
+    "itemCount": "{count} ieraksti | {count} ieraksts | {count} ieraksti",
+    "doneCount": "pabeigti: {count}"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Uzdevumi"
+    },
+    "tasksPriority": {
+      "name": "Uzdevumi ar prioritāti"
+    },
+    "shopping": {
+      "name": "Iepirkumi"
+    },
+    "books": {
+      "name": "Grāmatas"
+    },
+    "films": {
+      "name": "Filmas un seriāli"
+    },
+    "wishlist": {
+      "name": "Vēlmju saraksts"
+    },
+    "recipes": {
+      "name": "Receptes"
+    },
+    "project": {
+      "name": "Projekts"
+    },
+    "blank": {
+      "name": "Tukša",
+      "description": "Tikai virsraksts; pievienojiet savas īpašības."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Pabeigts",
+      "due": "Termiņš",
+      "priority": "Prioritāte",
+      "tags": "Birkas",
+      "bought": "Nopirkts",
+      "quantity": "Daudzums",
+      "shop": "Veikals",
+      "status": "Statuss",
+      "author": "Autors",
+      "rating": "Vērtējums",
+      "finished": "Pabeigta",
+      "genre": "Žanrs",
+      "pages": "Lappuses",
+      "type": "Veids",
+      "year": "Gads",
+      "price": "Cena",
+      "link": "Saite",
+      "for": "Kam",
+      "category": "Kategorija",
+      "time": "Laiks",
+      "source": "Avots"
+    },
+    "options": {
+      "high": "Augsta",
+      "medium": "Vidēja",
+      "low": "Zema",
+      "wantToRead": "Gribu izlasīt",
+      "reading": "Lasu",
+      "read": "Izlasīta",
+      "wantToWatch": "Gribu noskatīties",
+      "watching": "Skatos",
+      "watched": "Noskatīta",
+      "film": "Filma",
+      "series": "Seriāls",
+      "notStarted": "Nav sākts",
+      "inProgress": "Procesā",
+      "done": "Pabeigts"
+    }
+  },
+  "properties": {
+    "title": "Īpašības",
+    "listTitle": "Īpašības: {name}",
+    "editTitle": "Īpašība: {name}",
+    "all": "Visas īpašības",
+    "add": "Pievienot īpašību",
+    "newProperty": "Īpašība",
+    "titleName": "Nosaukums",
+    "titleLabel": "Virsraksta etiķete",
+    "always": "vienmēr",
+    "name": "Nosaukums",
+    "type": "Tips",
+    "types": {
+      "text": "Teksts",
+      "number": "Skaitlis",
+      "checkbox": "Izvēles rūtiņa",
+      "date": "Datums",
+      "select": "Izvēle",
+      "multi": "Vairākas izvēles",
+      "status": "Statuss",
+      "rating": "Vērtējums",
+      "url": "Saite (URL)",
+      "email": "E-pasts",
+      "phone": "Tālrunis",
+      "created": "Izveidots",
+      "edited": "Rediģēts",
+      "completed": "Pabeigts"
+    },
+    "convertCount": "Mainot tipu, tiks pārveidotas {count} vērtības. | Mainot tipu, tiks pārveidota {count} vērtība. | Mainot tipu, tiks pārveidotas {count} vērtības.",
+    "dropCount": "{count} vērtības nevar pārveidot, un tās tiks dzēstas. | {count} vērtību nevar pārveidot, un tā tiks dzēsta. | {count} vērtības nevar pārveidot, un tās tiks dzēstas.",
+    "changeType": "Mainīt tipu",
+    "role": "Loma datu kopā",
+    "roles": {
+      "none": "Nav",
+      "done": "Pabeigts",
+      "due": "Termiņš"
+    },
+    "doneHint": "Ieraksti, kas ir atzīmēti vai kuru statuss ir grupā „Pabeigts”, tiek uzskatīti par pabeigtiem: tie nonāk sadaļā „Pabeigts” un pazūd no sadaļas „Šodien”.",
+    "dueHint": "Pēc termiņa ieraksti parādās sadaļās „Šodien” un „Gaidāmie”, un pēc tā tiek sūtīti atgādinājumi.",
+    "number": {
+      "format": "Formāts",
+      "number": "Skaitlis",
+      "percent": "Procenti",
+      "currency": "Valūta",
+      "decimals": "Decimāldaļas cipari",
+      "asEntered": "Kā ievadīts",
+      "currencyCode": "Valūtas kods",
+      "unit": "Mērvienība",
+      "grouping": "Grupēt tūkstošus"
+    },
+    "range": "Ar beigu datumu",
+    "options": "Opcijas",
+    "addOption": "Pievienot opciju",
+    "newOption": "Opcija",
+    "optionName": "Opcijas nosaukums",
+    "optionColor": "Krāsa: {name}",
+    "deleteOption": "Dzēst {name}",
+    "deleteOptionTitle": "Vai dzēst opciju „{name}”?",
+    "deleteOptionMessage": "Ieraksti, kuriem tā ir, to zaudēs.",
+    "optionDeleted": "Opcija „{name}” dzēsta",
+    "deleteProperty": "Dzēst īpašību",
+    "deleteTitle": "Vai dzēst īpašību „{name}”?",
+    "deleteMessage": "Tās vērtības tiks dzēstas no visiem ierakstiem.",
+    "delete": "Dzēst",
+    "deleted": "Īpašība „{name}” dzēsta",
+    "status": {
+      "notStarted": "Nav sākts",
+      "inProgress": "Procesā",
+      "done": "Pabeigts"
+    }
+  },
+  "views": {
+    "layout": "Izkārtojums",
+    "layouts": {
+      "list": "Saraksts",
+      "table": "Tabula",
+      "board": "Dēlis",
+      "gallery": "Galerija"
+    },
+    "noValue": "Nav vērtības",
+    "checked": "Atzīmēts",
+    "unchecked": "Nav atzīmēts",
+    "statusGroups": {
+      "todo": "Jādara",
+      "progress": "Procesā",
+      "done": "Pabeigts"
+    }
+  },
+  "items": {
+    "new": "Jauns ieraksts",
+    "add": "Pievienot",
+    "addButton": "Pievienot",
+    "title": "Virsraksts",
+    "untitled": "Bez nosaukuma",
+    "open": "Atvērt",
+    "detail": "Ieraksta informācija",
+    "menu": "Ieraksta darbības",
+    "done": "Pabeigts",
+    "star": "Atzīmēt ar zvaigznīti",
+    "resize": "Velciet, lai mainītu platumu",
+    "doneSection": "Pabeigts ({count})",
+    "subtasks": "Apakšuzdevumi",
+    "subtaskCount": "Pabeigti apakšuzdevumi: {done} no {all}",
+    "addSubtask": "Pievienot apakšuzdevumu",
+    "notes": "Piezīmes",
+    "notesPlaceholder": "Pievienojiet piezīmes…",
+    "noReminders": "Nav atgādinājumu",
+    "created": "Izveidots {time}",
+    "edited": "Rediģēts {time}",
+    "duplicate": "Dublēt",
+    "moveToTrash": "Pārvietot uz miskasti",
+    "trashed": "{count} ieraksti pārvietoti uz miskasti | {count} ieraksts pārvietots uz miskasti | {count} ieraksti pārvietoti uz miskasti",
+    "moveTo": "Pārvietot uz…",
+    "moveTitle": "Vai pārvietot „{title}” uz {name}?",
+    "moveKeeps": "Līdzi pārvietojas virsraksts, piezīmes, apakšuzdevumi un pielikumi, kā arī katra vērtība, kurai tur ir īpašība ar tādu pašu nosaukumu un tipu.",
+    "moveDrops": "{name} nav īpašības ar tādu pašu nosaukumu un tipu šīm vērtībām:",
+    "move": "Pārvietot",
+    "moved": "{count} ieraksti pārvietoti uz {name} | {count} ieraksts pārvietots uz {name} | {count} ieraksti pārvietoti uz {name}",
+    "noOtherDataset": "Nav citas datu kopas, uz kuru to pārvietot.",
+    "conflictCopy": "Šī ir kopija, kas izveidota, kad ieraksts vienlaikus tika rediģēts divās vietās.",
+    "openOriginal": "Atvērt oriģinālu",
+    "dismissConflict": "Paturēt abus"
+  },
+  "values": {
+    "empty": "Tukšs",
+    "checked": "Jā",
+    "clear": "Notīrīt",
+    "searchOrCreate": "Meklējiet vai pievienojiet opciju",
+    "createOption": "Pievienot „{name}”",
+    "rating": "{n} no 5",
+    "time": "Laiks",
+    "end": "Beigas",
+    "endTime": "Beigu laiks",
+    "withTime": "Laiks",
+    "openLink": "Atvērt"
+  },
+  "format": {
+    "title": "Formāts",
+    "h1": "Virsraksts",
+    "h2": "Apakšvirsraksts",
+    "normal": "Teksts",
+    "bullets": "Aizzīmju saraksts",
+    "numbers": "Numurēts saraksts",
+    "bold": "Treknraksts",
+    "italic": "Slīpraksts",
+    "underline": "Pasvītrojums",
+    "clear": "Notīrīt formatējumu"
+  },
+  "trash": {
+    "restore": "Atjaunot",
+    "delete": "Dzēst neatgriezeniski",
+    "deleteTitle": "Vai neatgriezeniski dzēst „{name}”?",
+    "deleteMessage": "Šo darbību nevar atsaukt.",
+    "empty": "Iztukšot miskasti",
+    "emptyTitle": "Vai iztukšot miskasti?",
+    "emptyMessage": "Viss miskastē esošais tiks neatgriezeniski dzēsts. Šo darbību nevar atsaukt.",
+    "period": "Miskastē esošais tiek neatgriezeniski dzēsts pēc {count} dienām. | Miskastē esošais tiek neatgriezeniski dzēsts pēc {count} dienas. | Miskastē esošais tiek neatgriezeniski dzēsts pēc {count} dienām.",
+    "kept": "Miskastē esošais paliek, līdz to izdzēšat.",
+    "nothing": "Miskaste ir tukša.",
+    "dataset": "Datu kopa"
+  },
+  "archive": {
+    "nothing": "Arhīvā nekā nav."
+  },
+  "undo": {
+    "tooLate": "Tas jau ir nosūtīts, un to nevar atsaukt."
   }
 }

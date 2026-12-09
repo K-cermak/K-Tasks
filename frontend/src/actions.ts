@@ -1,0 +1,60 @@
+/**
+ * Actions that offer Undo in the snackbar (SPEC 12, Shell): their ops wait on the device while the
+ * snackbar shows, and Undo takes everything back (db/undo.ts).
+ */
+import { i18n } from '@/i18n'
+import { moveItem, trashItem } from '@/db/items'
+import { purge, update } from '@/db/repo'
+import type { LocalDataset, LocalOption, LocalProperty } from '@/db/schema'
+import { undoable } from '@/db/undo'
+import { useSnackbarStore } from '@/stores/snackbar'
+
+async function withUndo(text: string, action: () => Promise<unknown>): Promise<void> {
+  const { t } = i18n.global
+  const snackbar = useSnackbarStore()
+  const handle = await undoable(action)
+  snackbar.show(text, {
+    label: t('common.undo'),
+    run: async () => {
+      if (!(await handle.undo())) snackbar.show(t('undo.tooLate'))
+    },
+  })
+}
+
+export function trashItems(ids: string[]): Promise<void> {
+  const { t } = i18n.global
+  return withUndo(t('items.trashed', { count: ids.length }, ids.length), async () => {
+    for (const id of ids) await trashItem(id)
+  })
+}
+
+export function moveItems(ids: string[], target: LocalDataset): Promise<void> {
+  const { t } = i18n.global
+  return withUndo(
+    t('items.moved', { count: ids.length, name: target.name }, ids.length),
+    async () => {
+      for (const id of ids) await moveItem(id, target.id)
+    },
+  )
+}
+
+export function trashDataset(dataset: LocalDataset): Promise<void> {
+  const { t } = i18n.global
+  return withUndo(t('datasets.trashed', { name: dataset.name }), () =>
+    update('dataset', dataset.id, { trashed_at: Date.now() }),
+  )
+}
+
+export function deleteProperty(property: LocalProperty): Promise<void> {
+  const { t } = i18n.global
+  return withUndo(t('properties.deleted', { name: property.name }), () =>
+    purge('property', property.id),
+  )
+}
+
+export function deleteOption(option: LocalOption): Promise<void> {
+  const { t } = i18n.global
+  return withUndo(t('properties.optionDeleted', { name: option.name }), () =>
+    purge('option', option.id),
+  )
+}

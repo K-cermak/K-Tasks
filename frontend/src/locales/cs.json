@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Ano"
+  },
+  "dates": {
+    "today": "Dnes",
+    "tomorrow": "Zítra",
+    "yesterday": "Včera"
+  },
+  "colors": {
+    "red": "Červená",
+    "orange": "Oranžová",
+    "amber": "Jantarová",
+    "lime": "Limetková",
+    "green": "Zelená",
+    "teal": "Modrozelená",
+    "cyan": "Azurová",
+    "blue": "Modrá",
+    "indigo": "Indigová",
+    "violet": "Fialová",
+    "pink": "Růžová",
+    "brown": "Hnědá",
+    "graphite": "Grafitová"
+  },
+  "datasets": {
+    "new": "Nový dataset",
+    "name": "Název",
+    "namePlaceholder": "Název datasetu",
+    "create": "Vytvořit",
+    "icon": "Ikona",
+    "color": "Barva",
+    "iconAndColor": "Ikona a barva",
+    "template": "Šablona",
+    "templateHint": "Šablona jen nastaví vlastnosti. Vše můžete později změnit.",
+    "myTemplates": "Moje šablony",
+    "templateMenu": "Akce pro šablonu {name}",
+    "renameTemplate": "Přejmenovat šablonu",
+    "deleteTemplate": "Smazat šablonu",
+    "deleteTemplateTitle": "Smazat šablonu „{name}“?",
+    "deleteTemplateMessage": "Datasety z ní vytvořené zůstanou beze změny.",
+    "menu": "Akce datasetu",
+    "rename": "Přejmenovat",
+    "renameTitle": "Přejmenovat dataset",
+    "saveAsTemplate": "Uložit jako šablonu",
+    "saveAsTemplateTitle": "Uložit jako šablonu",
+    "templateSaved": "Uloženo jako šablona „{name}“",
+    "archive": "Archivovat",
+    "unarchive": "Vrátit z archivu",
+    "archived": "„{name}“ archivováno",
+    "unarchived": "„{name}“ je zpět v knihovně",
+    "archivedBadge": "Archivováno",
+    "moveToTrash": "Přesunout do koše",
+    "trashed": "„{name}“ přesunuto do koše",
+    "addToPage": "Přidat na stránku",
+    "addedToPage": "Přidáno na stránku {name}",
+    "onPages": "Na stránkách:",
+    "onNoPage": "Zatím není na žádné stránce",
+    "itemCount": "{count} položka | {count} položky | {count} položek",
+    "doneCount": "Hotovo: {count}"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Úkoly"
+    },
+    "tasksPriority": {
+      "name": "Úkoly s prioritou"
+    },
+    "shopping": {
+      "name": "Nákupy"
+    },
+    "books": {
+      "name": "Knihy"
+    },
+    "films": {
+      "name": "Filmy a seriály"
+    },
+    "wishlist": {
+      "name": "Seznam přání"
+    },
+    "recipes": {
+      "name": "Recepty"
+    },
+    "project": {
+      "name": "Projekt"
+    },
+    "blank": {
+      "name": "Prázdný",
+      "description": "Jen název; vlastnosti si přidáte sami."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Hotovo",
+      "due": "Termín",
+      "priority": "Priorita",
+      "tags": "Štítky",
+      "bought": "Koupeno",
+      "quantity": "Množství",
+      "shop": "Obchod",
+      "status": "Stav",
+      "author": "Autor",
+      "rating": "Hodnocení",
+      "finished": "Dočteno",
+      "genre": "Žánr",
+      "pages": "Počet stran",
+      "type": "Typ",
+      "year": "Rok",
+      "price": "Cena",
+      "link": "Odkaz",
+      "for": "Pro koho",
+      "category": "Kategorie",
+      "time": "Čas",
+      "source": "Zdroj"
+    },
+    "options": {
+      "high": "Vysoká",
+      "medium": "Střední",
+      "low": "Nízká",
+      "wantToRead": "Chci číst",
+      "reading": "Čtu",
+      "read": "Přečteno",
+      "wantToWatch": "Chci vidět",
+      "watching": "Sleduji",
+      "watched": "Viděno",
+      "film": "Film",
+      "series": "Seriál",
+      "notStarted": "Nezahájeno",
+      "inProgress": "Probíhá",
+      "done": "Hotovo"
+    }
+  },
+  "properties": {
+    "title": "Vlastnosti",
+    "listTitle": "Vlastnosti datasetu {name}",
+    "editTitle": "Vlastnost datasetu {name}",
+    "all": "Všechny vlastnosti",
+    "add": "Přidat vlastnost",
+    "newProperty": "Vlastnost",
+    "titleName": "Název",
+    "titleLabel": "Popisek názvu",
+    "always": "vždy",
+    "name": "Název",
+    "type": "Typ",
+    "types": {
+      "text": "Text",
+      "number": "Číslo",
+      "checkbox": "Zaškrtávací pole",
+      "date": "Datum",
+      "select": "Výběr",
+      "multi": "Vícenásobný výběr",
+      "status": "Stav",
+      "rating": "Hodnocení",
+      "url": "Odkaz (URL)",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "created": "Vytvořeno",
+      "edited": "Upraveno",
+      "completed": "Dokončeno"
+    },
+    "convertCount": "Změnou typu se převede {count} hodnota. | Změnou typu se převedou {count} hodnoty. | Změnou typu se převede {count} hodnot.",
+    "dropCount": "{count} hodnotu nelze převést a bude smazána. | {count} hodnoty nelze převést a budou smazány. | {count} hodnot nelze převést a bude smazáno.",
+    "changeType": "Změnit typ",
+    "role": "Role v datasetu",
+    "roles": {
+      "none": "Žádná",
+      "done": "Hotovo",
+      "due": "Termín"
+    },
+    "doneHint": "Položky, které jsou zaškrtnuté nebo jejichž stav je ve skupině Hotovo, se počítají jako hotové: přesunou se do sekce Hotovo a zmizí z přehledu Dnes.",
+    "dueHint": "Podle termínu se položky zobrazují v přehledech Dnes a Nadcházející a řídí se jím připomínky.",
+    "number": {
+      "format": "Formát",
+      "number": "Číslo",
+      "percent": "Procenta",
+      "currency": "Měna",
+      "decimals": "Desetinná místa",
+      "asEntered": "Jak bylo zadáno",
+      "currencyCode": "Kód měny",
+      "unit": "Jednotka",
+      "grouping": "Oddělovat tisíce"
+    },
+    "range": "S koncovým datem",
+    "options": "Možnosti",
+    "addOption": "Přidat možnost",
+    "newOption": "Možnost",
+    "optionName": "Název možnosti",
+    "optionColor": "Barva možnosti {name}",
+    "deleteOption": "Smazat {name}",
+    "deleteOptionTitle": "Smazat možnost „{name}“?",
+    "deleteOptionMessage": "Položky, které ji mají, o ni přijdou.",
+    "optionDeleted": "Možnost „{name}“ byla smazána",
+    "deleteProperty": "Smazat vlastnost",
+    "deleteTitle": "Smazat vlastnost „{name}“?",
+    "deleteMessage": "Její hodnoty se smažou ze všech položek.",
+    "delete": "Smazat",
+    "deleted": "Vlastnost „{name}“ byla smazána",
+    "status": {
+      "notStarted": "Nezahájeno",
+      "inProgress": "Probíhá",
+      "done": "Hotovo"
+    }
+  },
+  "views": {
+    "layout": "Rozložení",
+    "layouts": {
+      "list": "Seznam",
+      "table": "Tabulka",
+      "board": "Nástěnka",
+      "gallery": "Galerie"
+    },
+    "noValue": "Bez hodnoty",
+    "checked": "Zaškrtnuto",
+    "unchecked": "Nezaškrtnuto",
+    "statusGroups": {
+      "todo": "K udělání",
+      "progress": "Probíhá",
+      "done": "Hotovo"
+    }
+  },
+  "items": {
+    "new": "Nová položka",
+    "add": "Přidat",
+    "addButton": "Přidat",
+    "title": "Název",
+    "untitled": "Bez názvu",
+    "open": "Otevřít",
+    "detail": "Detail položky",
+    "menu": "Akce položky",
+    "done": "Hotovo",
+    "star": "Označit hvězdičkou",
+    "resize": "Přetažením změníte šířku",
+    "doneSection": "Hotovo ({count})",
+    "subtasks": "Podúkoly",
+    "subtaskCount": "Hotovo {done} z {all} podúkolů",
+    "addSubtask": "Přidat podúkol",
+    "notes": "Poznámky",
+    "notesPlaceholder": "Přidat poznámky…",
+    "noReminders": "Žádné připomínky",
+    "created": "Vytvořeno {time}",
+    "edited": "Upraveno {time}",
+    "duplicate": "Duplikovat",
+    "moveToTrash": "Přesunout do koše",
+    "trashed": "Položka byla přesunuta do koše | {count} položky byly přesunuty do koše | {count} položek bylo přesunuto do koše",
+    "moveTo": "Přesunout do…",
+    "moveTitle": "Přesunout „{title}“ do datasetu {name}?",
+    "moveKeeps": "Přesune se i název, poznámky, podúkoly a přílohy a každá hodnota, pro kterou tam existuje vlastnost se stejným názvem a typem.",
+    "moveDrops": "Dataset {name} nemá vlastnost se stejným názvem a typem pro:",
+    "move": "Přesunout",
+    "moved": "Přesunuto do datasetu {name} | {count} položky přesunuty do datasetu {name} | {count} položek přesunuto do datasetu {name}",
+    "noOtherDataset": "Není žádný jiný dataset, kam by šla přesunout.",
+    "conflictCopy": "Toto je kopie vytvořená, když byla položka upravena na dvou místech současně.",
+    "openOriginal": "Otevřít originál",
+    "dismissConflict": "Ponechat obě"
+  },
+  "values": {
+    "empty": "Prázdné",
+    "checked": "Ano",
+    "clear": "Vymazat",
+    "searchOrCreate": "Hledat nebo přidat možnost",
+    "createOption": "Přidat „{name}“",
+    "rating": "{n} z 5",
+    "time": "Čas",
+    "end": "Konec",
+    "endTime": "Čas konce",
+    "withTime": "Čas",
+    "openLink": "Otevřít"
+  },
+  "format": {
+    "title": "Formát",
+    "h1": "Nadpis",
+    "h2": "Podnadpis",
+    "normal": "Text",
+    "bullets": "Odrážkový seznam",
+    "numbers": "Číslovaný seznam",
+    "bold": "Tučně",
+    "italic": "Kurzíva",
+    "underline": "Podtržení",
+    "clear": "Vymazat formátování"
+  },
+  "trash": {
+    "restore": "Obnovit",
+    "delete": "Smazat navždy",
+    "deleteTitle": "Navždy smazat „{name}“?",
+    "deleteMessage": "Tuto akci nelze vrátit zpět.",
+    "empty": "Vysypat koš",
+    "emptyTitle": "Vysypat koš?",
+    "emptyMessage": "Vše v koši bude navždy smazáno. Tuto akci nelze vrátit zpět.",
+    "period": "Věci v koši se natrvalo smažou po {count} dni. | Věci v koši se natrvalo smažou po {count} dnech. | Věci v koši se natrvalo smažou po {count} dnech.",
+    "kept": "Věci zůstanou v koši, dokud je nesmažete.",
+    "nothing": "Koš je prázdný.",
+    "dataset": "Dataset"
+  },
+  "archive": {
+    "nothing": "Nic není archivováno."
+  },
+  "undo": {
+    "tooLate": "Změna už byla odeslána a nelze ji vrátit zpět."
   }
 }

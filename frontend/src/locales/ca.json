@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Sí"
+  },
+  "dates": {
+    "today": "Avui",
+    "tomorrow": "Demà",
+    "yesterday": "Ahir"
+  },
+  "colors": {
+    "red": "Vermell",
+    "orange": "Taronja",
+    "amber": "Ambre",
+    "lime": "Llima",
+    "green": "Verd",
+    "teal": "Verd blavós",
+    "cyan": "Cian",
+    "blue": "Blau",
+    "indigo": "Índigo",
+    "violet": "Violeta",
+    "pink": "Rosa",
+    "brown": "Marró",
+    "graphite": "Grafit"
+  },
+  "datasets": {
+    "new": "Conjunt de dades nou",
+    "name": "Nom",
+    "namePlaceholder": "Nom del conjunt de dades",
+    "create": "Crea",
+    "icon": "Icona",
+    "color": "Color",
+    "iconAndColor": "Icona i color",
+    "template": "Plantilla",
+    "templateHint": "Una plantilla només configura les propietats. Ho pots canviar tot més endavant.",
+    "myTemplates": "Les meves plantilles",
+    "templateMenu": "Accions per a {name}",
+    "renameTemplate": "Canvia el nom de la plantilla",
+    "deleteTemplate": "Suprimeix la plantilla",
+    "deleteTemplateTitle": "Vols suprimir la plantilla «{name}»?",
+    "deleteTemplateMessage": "Els conjunts de dades creats a partir d’aquesta plantilla es mantenen igual.",
+    "menu": "Accions del conjunt de dades",
+    "rename": "Canvia el nom",
+    "renameTitle": "Canvia el nom del conjunt de dades",
+    "saveAsTemplate": "Desa com a plantilla",
+    "saveAsTemplateTitle": "Desa com a plantilla",
+    "templateSaved": "S’ha desat com la plantilla «{name}»",
+    "archive": "Arxiva",
+    "unarchive": "Desarxiva",
+    "archived": "S’ha arxivat «{name}»",
+    "unarchived": "«{name}» torna a ser a la biblioteca",
+    "archivedBadge": "Arxivat",
+    "moveToTrash": "Mou a la paperera",
+    "trashed": "S’ha mogut «{name}» a la paperera",
+    "addToPage": "Afegeix a una pàgina",
+    "addedToPage": "S’ha afegit a {name}",
+    "onPages": "A les pàgines:",
+    "onNoPage": "Encara no és a cap pàgina",
+    "itemCount": "{count} element | {count} elements",
+    "doneCount": "Fets: {count}"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Tasques"
+    },
+    "tasksPriority": {
+      "name": "Tasques amb prioritat"
+    },
+    "shopping": {
+      "name": "Compra"
+    },
+    "books": {
+      "name": "Llibres"
+    },
+    "films": {
+      "name": "Pel·lícules i sèries"
+    },
+    "wishlist": {
+      "name": "Llista de desitjos"
+    },
+    "recipes": {
+      "name": "Receptes"
+    },
+    "project": {
+      "name": "Projecte"
+    },
+    "blank": {
+      "name": "En blanc",
+      "description": "Només un títol; afegeix-hi les teves propietats."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Fet",
+      "due": "Venciment",
+      "priority": "Prioritat",
+      "tags": "Etiquetes",
+      "bought": "Comprat",
+      "quantity": "Quantitat",
+      "shop": "Botiga",
+      "status": "Estat",
+      "author": "Autor",
+      "rating": "Valoració",
+      "finished": "Acabat",
+      "genre": "Gènere",
+      "pages": "Pàgines",
+      "type": "Tipus",
+      "year": "Any",
+      "price": "Preu",
+      "link": "Enllaç",
+      "for": "Per a",
+      "category": "Categoria",
+      "time": "Temps",
+      "source": "Font"
+    },
+    "options": {
+      "high": "Alta",
+      "medium": "Mitjana",
+      "low": "Baixa",
+      "wantToRead": "Per llegir",
+      "reading": "Llegint",
+      "read": "Llegit",
+      "wantToWatch": "Per veure",
+      "watching": "Veient",
+      "watched": "Vist",
+      "film": "Pel·lícula",
+      "series": "Sèrie",
+      "notStarted": "No començat",
+      "inProgress": "En curs",
+      "done": "Fet"
+    }
+  },
+  "properties": {
+    "title": "Propietats",
+    "listTitle": "Propietats de {name}",
+    "editTitle": "Propietat de {name}",
+    "all": "Totes les propietats",
+    "add": "Afegeix una propietat",
+    "newProperty": "Propietat",
+    "titleName": "Nom",
+    "titleLabel": "Etiqueta del títol",
+    "always": "sempre",
+    "name": "Nom",
+    "type": "Tipus",
+    "types": {
+      "text": "Text",
+      "number": "Nombre",
+      "checkbox": "Casella",
+      "date": "Data",
+      "select": "Selecció",
+      "multi": "Selecció múltiple",
+      "status": "Estat",
+      "rating": "Valoració",
+      "url": "Enllaç (URL)",
+      "email": "Correu electrònic",
+      "phone": "Telèfon",
+      "created": "Creat",
+      "edited": "Editat",
+      "completed": "Completat"
+    },
+    "convertCount": "En canviar el tipus es converteix {count} valor. | En canviar el tipus es converteixen {count} valors.",
+    "dropCount": "{count} no es pot convertir i se suprimirà. | {count} no es poden convertir i se suprimiran.",
+    "changeType": "Canvia el tipus",
+    "role": "Funció al conjunt de dades",
+    "roles": {
+      "none": "Cap",
+      "done": "Fet",
+      "due": "Venciment"
+    },
+    "doneHint": "Els elements marcats, o amb un estat del grup Fet, compten com a fets: passen a la secció Fet i surten d’Avui.",
+    "dueHint": "La data de venciment fa que els elements apareguin a Avui i Properament, i els recordatoris s’hi basen.",
+    "number": {
+      "format": "Format",
+      "number": "Nombre",
+      "percent": "Percentatge",
+      "currency": "Moneda",
+      "decimals": "Decimals",
+      "asEntered": "Tal com s’ha introduït",
+      "currencyCode": "Codi de moneda",
+      "unit": "Unitat",
+      "grouping": "Separa els milers"
+    },
+    "range": "Amb data de finalització",
+    "options": "Opcions",
+    "addOption": "Afegeix una opció",
+    "newOption": "Opció",
+    "optionName": "Nom de l’opció",
+    "optionColor": "Color de {name}",
+    "deleteOption": "Suprimeix {name}",
+    "deleteOptionTitle": "Vols suprimir l’opció «{name}»?",
+    "deleteOptionMessage": "Els elements que la tenen la perden.",
+    "optionDeleted": "S’ha suprimit l’opció «{name}»",
+    "deleteProperty": "Suprimeix la propietat",
+    "deleteTitle": "Vols suprimir la propietat «{name}»?",
+    "deleteMessage": "Els seus valors se suprimeixen de tots els elements.",
+    "delete": "Suprimeix",
+    "deleted": "S’ha suprimit la propietat «{name}»",
+    "status": {
+      "notStarted": "No començat",
+      "inProgress": "En curs",
+      "done": "Fet"
+    }
+  },
+  "views": {
+    "layout": "Disposició",
+    "layouts": {
+      "list": "Llista",
+      "table": "Taula",
+      "board": "Tauler",
+      "gallery": "Galeria"
+    },
+    "noValue": "Sense valor",
+    "checked": "Marcat",
+    "unchecked": "Sense marcar",
+    "statusGroups": {
+      "todo": "Per fer",
+      "progress": "En curs",
+      "done": "Fet"
+    }
+  },
+  "items": {
+    "new": "Element nou",
+    "add": "Afegeix",
+    "addButton": "Afegeix",
+    "title": "Títol",
+    "untitled": "Sense títol",
+    "open": "Obre",
+    "detail": "Detall de l’element",
+    "menu": "Accions de l’element",
+    "done": "Fet",
+    "star": "Marca amb estrella",
+    "resize": "Arrossega per canviar l’amplada",
+    "doneSection": "Fet ({count})",
+    "subtasks": "Subtasques",
+    "subtaskCount": "{done} de {all} subtasques fetes",
+    "addSubtask": "Afegeix una subtasca",
+    "notes": "Notes",
+    "notesPlaceholder": "Afegeix notes…",
+    "noReminders": "Cap recordatori",
+    "created": "Creat {time}",
+    "edited": "Editat {time}",
+    "duplicate": "Duplica",
+    "moveToTrash": "Mou a la paperera",
+    "trashed": "S’ha mogut l’element a la paperera | S’han mogut {count} elements a la paperera",
+    "moveTo": "Mou a…",
+    "moveTitle": "Vols moure «{title}» a {name}?",
+    "moveKeeps": "El títol, les notes, les subtasques i els fitxers adjunts es mouen amb l’element, i també cada valor que allà tingui una propietat amb el mateix nom i tipus.",
+    "moveDrops": "{name} no té cap propietat amb el mateix nom i tipus per a:",
+    "move": "Mou",
+    "moved": "S’ha mogut a {name} | S’han mogut {count} elements a {name}",
+    "noOtherDataset": "No hi ha cap altre conjunt de dades on moure’l.",
+    "conflictCopy": "Aquesta és una còpia creada quan l’element es va editar en dos llocs alhora.",
+    "openOriginal": "Obre l’original",
+    "dismissConflict": "Conserva’ls tots dos"
+  },
+  "values": {
+    "empty": "Buit",
+    "checked": "Sí",
+    "clear": "Esborra",
+    "searchOrCreate": "Cerca o afegeix una opció",
+    "createOption": "Afegeix «{name}»",
+    "rating": "{n} de 5",
+    "time": "Hora",
+    "end": "Final",
+    "endTime": "Hora de finalització",
+    "withTime": "Hora",
+    "openLink": "Obre"
+  },
+  "format": {
+    "title": "Format",
+    "h1": "Encapçalament",
+    "h2": "Subencapçalament",
+    "normal": "Text",
+    "bullets": "Llista de pics",
+    "numbers": "Llista numerada",
+    "bold": "Negreta",
+    "italic": "Cursiva",
+    "underline": "Subratllat",
+    "clear": "Esborra el format"
+  },
+  "trash": {
+    "restore": "Restaura",
+    "delete": "Suprimeix definitivament",
+    "deleteTitle": "Vols suprimir «{name}» definitivament?",
+    "deleteMessage": "Aquesta acció no es pot desfer.",
+    "empty": "Buida la paperera",
+    "emptyTitle": "Vols buidar la paperera?",
+    "emptyMessage": "Tot el que hi ha a la paperera se suprimirà definitivament. Aquesta acció no es pot desfer.",
+    "period": "El que és a la paperera se suprimeix definitivament al cap de {count} dia. | El que és a la paperera se suprimeix definitivament al cap de {count} dies.",
+    "kept": "El que és a la paperera s’hi queda fins que el suprimeixis.",
+    "nothing": "La paperera és buida.",
+    "dataset": "Conjunt de dades"
+  },
+  "archive": {
+    "nothing": "No hi ha res arxivat."
+  },
+  "undo": {
+    "tooLate": "Ja s’ha enviat i no es pot desfer."
   }
 }

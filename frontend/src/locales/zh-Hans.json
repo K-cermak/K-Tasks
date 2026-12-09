@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "是"
+  },
+  "dates": {
+    "today": "今天",
+    "tomorrow": "明天",
+    "yesterday": "昨天"
+  },
+  "colors": {
+    "red": "红色",
+    "orange": "橙色",
+    "amber": "琥珀色",
+    "lime": "青柠色",
+    "green": "绿色",
+    "teal": "蓝绿色",
+    "cyan": "青色",
+    "blue": "蓝色",
+    "indigo": "靛蓝色",
+    "violet": "紫色",
+    "pink": "粉色",
+    "brown": "棕色",
+    "graphite": "石墨色"
+  },
+  "datasets": {
+    "new": "新建数据集",
+    "name": "名称",
+    "namePlaceholder": "数据集名称",
+    "create": "创建",
+    "icon": "图标",
+    "color": "颜色",
+    "iconAndColor": "图标和颜色",
+    "template": "模板",
+    "templateHint": "模板只会设置属性。之后你可以更改任何内容。",
+    "myTemplates": "我的模板",
+    "templateMenu": "{name} 的操作",
+    "renameTemplate": "重命名模板",
+    "deleteTemplate": "删除模板",
+    "deleteTemplateTitle": "要删除模板“{name}”吗？",
+    "deleteTemplateMessage": "用它创建的数据集将保持不变。",
+    "menu": "数据集操作",
+    "rename": "重命名",
+    "renameTitle": "重命名数据集",
+    "saveAsTemplate": "另存为模板",
+    "saveAsTemplateTitle": "另存为模板",
+    "templateSaved": "已另存为模板“{name}”",
+    "archive": "归档",
+    "unarchive": "取消归档",
+    "archived": "已归档“{name}”",
+    "unarchived": "“{name}”已回到资料库",
+    "archivedBadge": "已归档",
+    "moveToTrash": "移到回收站",
+    "trashed": "已将“{name}”移到回收站",
+    "addToPage": "添加到页面",
+    "addedToPage": "已添加到 {name}",
+    "onPages": "所在页面：",
+    "onNoPage": "尚未添加到任何页面",
+    "itemCount": "{count} 个条目",
+    "doneCount": "已完成 {count} 个"
+  },
+  "templates": {
+    "tasks": {
+      "name": "任务"
+    },
+    "tasksPriority": {
+      "name": "带优先级的任务"
+    },
+    "shopping": {
+      "name": "购物"
+    },
+    "books": {
+      "name": "图书"
+    },
+    "films": {
+      "name": "电影和剧集"
+    },
+    "wishlist": {
+      "name": "心愿单"
+    },
+    "recipes": {
+      "name": "食谱"
+    },
+    "project": {
+      "name": "项目"
+    },
+    "blank": {
+      "name": "空白",
+      "description": "只有标题；请自行添加属性。"
+    },
+    "minutes": "分钟",
+    "props": {
+      "done": "完成",
+      "due": "截止",
+      "priority": "优先级",
+      "tags": "标签",
+      "bought": "已购买",
+      "quantity": "数量",
+      "shop": "商店",
+      "status": "状态",
+      "author": "作者",
+      "rating": "评分",
+      "finished": "读完日期",
+      "genre": "类型",
+      "pages": "页数",
+      "type": "种类",
+      "year": "年份",
+      "price": "价格",
+      "link": "链接",
+      "for": "送给",
+      "category": "分类",
+      "time": "时间",
+      "source": "来源"
+    },
+    "options": {
+      "high": "高",
+      "medium": "中",
+      "low": "低",
+      "wantToRead": "想读",
+      "reading": "在读",
+      "read": "已读",
+      "wantToWatch": "想看",
+      "watching": "在看",
+      "watched": "已看",
+      "film": "电影",
+      "series": "剧集",
+      "notStarted": "未开始",
+      "inProgress": "进行中",
+      "done": "已完成"
+    }
+  },
+  "properties": {
+    "title": "属性",
+    "listTitle": "{name} 的属性",
+    "editTitle": "{name} 的属性",
+    "all": "所有属性",
+    "add": "添加属性",
+    "newProperty": "属性",
+    "titleName": "名称",
+    "titleLabel": "标题的标签",
+    "always": "始终",
+    "name": "名称",
+    "type": "类型",
+    "types": {
+      "text": "文本",
+      "number": "数字",
+      "checkbox": "复选框",
+      "date": "日期",
+      "select": "单选",
+      "multi": "多选",
+      "status": "状态",
+      "rating": "评分",
+      "url": "链接 (URL)",
+      "email": "电子邮件",
+      "phone": "电话",
+      "created": "创建时间",
+      "edited": "编辑时间",
+      "completed": "完成时间"
+    },
+    "convertCount": "更改类型将转换 {count} 个值。",
+    "dropCount": "{count} 个值无法转换，将被删除。",
+    "changeType": "更改类型",
+    "role": "在数据集中的作用",
+    "roles": {
+      "none": "无",
+      "done": "完成",
+      "due": "截止"
+    },
+    "doneHint": "已勾选或状态属于“已完成”组的条目视为已完成：它们会移到“已完成”部分，并离开“今天”。",
+    "dueHint": "截止日期决定条目是否出现在“今天”和“即将到来”中，提醒也以它为准。",
+    "number": {
+      "format": "格式",
+      "number": "数字",
+      "percent": "百分比",
+      "currency": "货币",
+      "decimals": "小数位数",
+      "asEntered": "按输入显示",
+      "currencyCode": "货币代码",
+      "unit": "单位",
+      "grouping": "千位分隔"
+    },
+    "range": "包含结束日期",
+    "options": "选项",
+    "addOption": "添加选项",
+    "newOption": "选项",
+    "optionName": "选项名称",
+    "optionColor": "{name} 的颜色",
+    "deleteOption": "删除 {name}",
+    "deleteOptionTitle": "要删除选项“{name}”吗？",
+    "deleteOptionMessage": "拥有该选项的条目将失去它。",
+    "optionDeleted": "已删除选项“{name}”",
+    "deleteProperty": "删除属性",
+    "deleteTitle": "要删除属性“{name}”吗？",
+    "deleteMessage": "它在所有条目中的值都会被删除。",
+    "delete": "删除",
+    "deleted": "已删除属性“{name}”",
+    "status": {
+      "notStarted": "未开始",
+      "inProgress": "进行中",
+      "done": "已完成"
+    }
+  },
+  "views": {
+    "layout": "布局",
+    "layouts": {
+      "list": "列表",
+      "table": "表格",
+      "board": "看板",
+      "gallery": "画廊"
+    },
+    "noValue": "无值",
+    "checked": "已勾选",
+    "unchecked": "未勾选",
+    "statusGroups": {
+      "todo": "待办",
+      "progress": "进行中",
+      "done": "已完成"
+    }
+  },
+  "items": {
+    "new": "新建条目",
+    "add": "添加",
+    "addButton": "添加",
+    "title": "标题",
+    "untitled": "无标题",
+    "open": "打开",
+    "detail": "条目详情",
+    "menu": "条目操作",
+    "done": "完成",
+    "star": "加星标",
+    "resize": "拖动以更改宽度",
+    "doneSection": "已完成 ({count})",
+    "subtasks": "子任务",
+    "subtaskCount": "已完成 {done}/{all} 个子任务",
+    "addSubtask": "添加子任务",
+    "notes": "备注",
+    "notesPlaceholder": "添加备注…",
+    "noReminders": "无提醒",
+    "created": "创建于 {time}",
+    "edited": "编辑于 {time}",
+    "duplicate": "创建副本",
+    "moveToTrash": "移到回收站",
+    "trashed": "已将 {count} 个条目移到回收站",
+    "moveTo": "移动到…",
+    "moveTitle": "要将“{title}”移动到 {name} 吗？",
+    "moveKeeps": "标题、备注、子任务和附件会一起移动，目标中有同名同类型属性的每个值也会一起移动。",
+    "moveDrops": "{name} 中没有同名同类型的属性来存放：",
+    "move": "移动",
+    "moved": "已将 {count} 个条目移动到 {name}",
+    "noOtherDataset": "没有其他数据集可以移动到。",
+    "conflictCopy": "这是该条目在两处同时被编辑时生成的副本。",
+    "openOriginal": "打开原条目",
+    "dismissConflict": "保留两者"
+  },
+  "values": {
+    "empty": "空",
+    "checked": "是",
+    "clear": "清除",
+    "searchOrCreate": "搜索或添加选项",
+    "createOption": "添加“{name}”",
+    "rating": "{n}/5",
+    "time": "时间",
+    "end": "结束",
+    "endTime": "结束时间",
+    "withTime": "时间",
+    "openLink": "打开"
+  },
+  "format": {
+    "title": "格式",
+    "h1": "标题",
+    "h2": "副标题",
+    "normal": "正文",
+    "bullets": "项目符号列表",
+    "numbers": "编号列表",
+    "bold": "粗体",
+    "italic": "斜体",
+    "underline": "下划线",
+    "clear": "清除格式"
+  },
+  "trash": {
+    "restore": "恢复",
+    "delete": "永久删除",
+    "deleteTitle": "要永久删除“{name}”吗？",
+    "deleteMessage": "此操作无法撤销。",
+    "empty": "清空回收站",
+    "emptyTitle": "要清空回收站吗？",
+    "emptyMessage": "回收站中的所有内容都将被永久删除。此操作无法撤销。",
+    "period": "回收站中的内容将在 {count} 天后被永久删除。",
+    "kept": "回收站中的内容会一直保留，直到你删除它们。",
+    "nothing": "回收站是空的。",
+    "dataset": "数据集"
+  },
+  "archive": {
+    "nothing": "没有已归档的内容。"
+  },
+  "undo": {
+    "tooLate": "更改已发送，无法撤销。"
   }
 }

@@ -388,5 +388,298 @@
   },
   "conversion": {
     "yes": "Tak"
+  },
+  "dates": {
+    "today": "Dziś",
+    "tomorrow": "Jutro",
+    "yesterday": "Wczoraj"
+  },
+  "colors": {
+    "red": "Czerwony",
+    "orange": "Pomarańczowy",
+    "amber": "Bursztynowy",
+    "lime": "Limonkowy",
+    "green": "Zielony",
+    "teal": "Morski",
+    "cyan": "Cyjan",
+    "blue": "Niebieski",
+    "indigo": "Indygo",
+    "violet": "Fioletowy",
+    "pink": "Różowy",
+    "brown": "Brązowy",
+    "graphite": "Grafitowy"
+  },
+  "datasets": {
+    "new": "Nowy zbiór danych",
+    "name": "Nazwa",
+    "namePlaceholder": "Nazwa zbioru danych",
+    "create": "Utwórz",
+    "icon": "Ikona",
+    "color": "Kolor",
+    "iconAndColor": "Ikona i kolor",
+    "template": "Szablon",
+    "templateHint": "Szablon tylko tworzy właściwości. Wszystko możesz później zmienić.",
+    "myTemplates": "Moje szablony",
+    "templateMenu": "Działania dla szablonu {name}",
+    "renameTemplate": "Zmień nazwę szablonu",
+    "deleteTemplate": "Usuń szablon",
+    "deleteTemplateTitle": "Usunąć szablon „{name}”?",
+    "deleteTemplateMessage": "Zbiory danych utworzone z niego pozostaną bez zmian.",
+    "menu": "Działania dla zbioru danych",
+    "rename": "Zmień nazwę",
+    "renameTitle": "Zmień nazwę zbioru danych",
+    "saveAsTemplate": "Zapisz jako szablon",
+    "saveAsTemplateTitle": "Zapisz jako szablon",
+    "templateSaved": "Zapisano jako szablon „{name}”",
+    "archive": "Archiwizuj",
+    "unarchive": "Przywróć z archiwum",
+    "archived": "Zarchiwizowano „{name}”",
+    "unarchived": "„{name}” jest z powrotem w bibliotece",
+    "archivedBadge": "Zarchiwizowany",
+    "moveToTrash": "Przenieś do kosza",
+    "trashed": "Przeniesiono „{name}” do kosza",
+    "addToPage": "Dodaj do strony",
+    "addedToPage": "Dodano do strony {name}",
+    "onPages": "Na stronach:",
+    "onNoPage": "Nie jest jeszcze na żadnej stronie",
+    "itemCount": "{count} element | {count} elementy | {count} elementów",
+    "doneCount": "ukończone: {count}"
+  },
+  "templates": {
+    "tasks": {
+      "name": "Zadania"
+    },
+    "tasksPriority": {
+      "name": "Zadania z priorytetem"
+    },
+    "shopping": {
+      "name": "Zakupy"
+    },
+    "books": {
+      "name": "Książki"
+    },
+    "films": {
+      "name": "Filmy i seriale"
+    },
+    "wishlist": {
+      "name": "Lista życzeń"
+    },
+    "recipes": {
+      "name": "Przepisy"
+    },
+    "project": {
+      "name": "Projekt"
+    },
+    "blank": {
+      "name": "Pusty",
+      "description": "Tylko tytuł; dodaj własne właściwości."
+    },
+    "minutes": "min",
+    "props": {
+      "done": "Ukończone",
+      "due": "Termin",
+      "priority": "Priorytet",
+      "tags": "Tagi",
+      "bought": "Kupione",
+      "quantity": "Ilość",
+      "shop": "Sklep",
+      "status": "Status",
+      "author": "Autor",
+      "rating": "Ocena",
+      "finished": "Ukończono",
+      "genre": "Gatunek",
+      "pages": "Strony",
+      "type": "Typ",
+      "year": "Rok",
+      "price": "Cena",
+      "link": "Link",
+      "for": "Dla kogo",
+      "category": "Kategoria",
+      "time": "Czas",
+      "source": "Źródło"
+    },
+    "options": {
+      "high": "Wysoki",
+      "medium": "Średni",
+      "low": "Niski",
+      "wantToRead": "Do przeczytania",
+      "reading": "Czytam",
+      "read": "Przeczytane",
+      "wantToWatch": "Do obejrzenia",
+      "watching": "Oglądam",
+      "watched": "Obejrzane",
+      "film": "Film",
+      "series": "Serial",
+      "notStarted": "Nie rozpoczęto",
+      "inProgress": "W toku",
+      "done": "Ukończone"
+    }
+  },
+  "properties": {
+    "title": "Właściwości",
+    "listTitle": "Właściwości: {name}",
+    "editTitle": "Właściwość: {name}",
+    "all": "Wszystkie właściwości",
+    "add": "Dodaj właściwość",
+    "newProperty": "Właściwość",
+    "titleName": "Nazwa",
+    "titleLabel": "Etykieta tytułu",
+    "always": "zawsze",
+    "name": "Nazwa",
+    "type": "Typ",
+    "types": {
+      "text": "Tekst",
+      "number": "Liczba",
+      "checkbox": "Pole wyboru",
+      "date": "Data",
+      "select": "Wybór",
+      "multi": "Wielokrotny wybór",
+      "status": "Status",
+      "rating": "Ocena",
+      "url": "Link (URL)",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "created": "Utworzono",
+      "edited": "Edytowano",
+      "completed": "Ukończono"
+    },
+    "convertCount": "Zmiana typu przekonwertuje {count} wartość. | Zmiana typu przekonwertuje {count} wartości. | Zmiana typu przekonwertuje {count} wartości.",
+    "dropCount": "{count} wartości nie da się przekonwertować i zostanie usunięta. | {count} wartości nie da się przekonwertować i zostaną usunięte. | {count} wartości nie da się przekonwertować i zostaną usunięte.",
+    "changeType": "Zmień typ",
+    "role": "Rola w zbiorze danych",
+    "roles": {
+      "none": "Brak",
+      "done": "Ukończone",
+      "due": "Termin"
+    },
+    "doneHint": "Elementy zaznaczone albo ze statusem z grupy Ukończone są uznawane za ukończone: trafiają do sekcji Ukończone i znikają z widoku Dziś.",
+    "dueHint": "Termin umieszcza elementy w widokach Dziś i Nadchodzące, a według niego wysyłane są przypomnienia.",
+    "number": {
+      "format": "Format",
+      "number": "Liczba",
+      "percent": "Procent",
+      "currency": "Waluta",
+      "decimals": "Miejsca dziesiętne",
+      "asEntered": "Jak wpisano",
+      "currencyCode": "Kod waluty",
+      "unit": "Jednostka",
+      "grouping": "Grupuj tysiące"
+    },
+    "range": "Z datą końcową",
+    "options": "Opcje",
+    "addOption": "Dodaj opcję",
+    "newOption": "Opcja",
+    "optionName": "Nazwa opcji",
+    "optionColor": "Kolor: {name}",
+    "deleteOption": "Usuń {name}",
+    "deleteOptionTitle": "Usunąć opcję „{name}”?",
+    "deleteOptionMessage": "Elementy, które ją mają, stracą ją.",
+    "optionDeleted": "Usunięto opcję „{name}”",
+    "deleteProperty": "Usuń właściwość",
+    "deleteTitle": "Usunąć właściwość „{name}”?",
+    "deleteMessage": "Jej wartości zostaną usunięte ze wszystkich elementów.",
+    "delete": "Usuń",
+    "deleted": "Usunięto właściwość „{name}”",
+    "status": {
+      "notStarted": "Nie rozpoczęto",
+      "inProgress": "W toku",
+      "done": "Ukończone"
+    }
+  },
+  "views": {
+    "layout": "Układ",
+    "layouts": {
+      "list": "Lista",
+      "table": "Tabela",
+      "board": "Tablica",
+      "gallery": "Galeria"
+    },
+    "noValue": "Brak wartości",
+    "checked": "Zaznaczone",
+    "unchecked": "Niezaznaczone",
+    "statusGroups": {
+      "todo": "Do zrobienia",
+      "progress": "W toku",
+      "done": "Ukończone"
+    }
+  },
+  "items": {
+    "new": "Nowy element",
+    "add": "Dodaj",
+    "addButton": "Dodaj",
+    "title": "Tytuł",
+    "untitled": "Bez tytułu",
+    "open": "Otwórz",
+    "detail": "Szczegóły elementu",
+    "menu": "Działania dla elementu",
+    "done": "Ukończone",
+    "star": "Oznacz gwiazdką",
+    "resize": "Przeciągnij, aby zmienić szerokość",
+    "doneSection": "Ukończone ({count})",
+    "subtasks": "Podzadania",
+    "subtaskCount": "Ukończone podzadania: {done} z {all}",
+    "addSubtask": "Dodaj podzadanie",
+    "notes": "Notatki",
+    "notesPlaceholder": "Dodaj notatki…",
+    "noReminders": "Brak przypomnień",
+    "created": "Utworzono {time}",
+    "edited": "Edytowano {time}",
+    "duplicate": "Duplikuj",
+    "moveToTrash": "Przenieś do kosza",
+    "trashed": "Przeniesiono element do kosza | Przeniesiono {count} elementy do kosza | Przeniesiono {count} elementów do kosza",
+    "moveTo": "Przenieś do…",
+    "moveTitle": "Przenieść „{title}” do zbioru {name}?",
+    "moveKeeps": "Tytuł, notatki, podzadania i załączniki zostaną przeniesione razem z nim, a także każda wartość, dla której jest tam właściwość o tej samej nazwie i typie.",
+    "moveDrops": "W zbiorze {name} nie ma właściwości o tej samej nazwie i typie dla:",
+    "move": "Przenieś",
+    "moved": "Przeniesiono do zbioru {name} | Przeniesiono {count} elementy do zbioru {name} | Przeniesiono {count} elementów do zbioru {name}",
+    "noOtherDataset": "Nie ma innego zbioru danych, do którego można go przenieść.",
+    "conflictCopy": "To kopia utworzona, gdy element był edytowany w dwóch miejscach jednocześnie.",
+    "openOriginal": "Otwórz oryginał",
+    "dismissConflict": "Zachowaj oba"
+  },
+  "values": {
+    "empty": "Puste",
+    "checked": "Tak",
+    "clear": "Wyczyść",
+    "searchOrCreate": "Wyszukaj lub dodaj opcję",
+    "createOption": "Dodaj „{name}”",
+    "rating": "{n} z 5",
+    "time": "Godzina",
+    "end": "Koniec",
+    "endTime": "Godzina zakończenia",
+    "withTime": "Godzina",
+    "openLink": "Otwórz"
+  },
+  "format": {
+    "title": "Formatowanie",
+    "h1": "Nagłówek",
+    "h2": "Podtytuł",
+    "normal": "Tekst",
+    "bullets": "Lista punktowana",
+    "numbers": "Lista numerowana",
+    "bold": "Pogrubienie",
+    "italic": "Kursywa",
+    "underline": "Podkreślenie",
+    "clear": "Wyczyść formatowanie"
+  },
+  "trash": {
+    "restore": "Przywróć",
+    "delete": "Usuń na zawsze",
+    "deleteTitle": "Usunąć „{name}” na zawsze?",
+    "deleteMessage": "Tego nie można cofnąć.",
+    "empty": "Opróżnij kosz",
+    "emptyTitle": "Opróżnić kosz?",
+    "emptyMessage": "Wszystko w koszu zostanie usunięte na zawsze. Tego nie można cofnąć.",
+    "period": "Zawartość kosza jest usuwana na zawsze po {count} dniu. | Zawartość kosza jest usuwana na zawsze po {count} dniach. | Zawartość kosza jest usuwana na zawsze po {count} dniach.",
+    "kept": "Zawartość kosza zostaje w nim, dopóki jej nie usuniesz.",
+    "nothing": "Kosz jest pusty.",
+    "dataset": "Zbiór danych"
+  },
+  "archive": {
+    "nothing": "Nic nie jest zarchiwizowane."
+  },
+  "undo": {
+    "tooLate": "Zmiana została już wysłana i nie można jej cofnąć."
   }
 }

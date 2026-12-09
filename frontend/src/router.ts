@@ -28,8 +28,15 @@ export const router = createRouter({
         { path: 'today', name: 'today', component: Placeholder },
         { path: 'upcoming', name: 'upcoming', component: Placeholder },
         { path: 'starred', name: 'starred', component: Placeholder },
-        { path: 'archive', name: 'archive', component: Placeholder },
-        { path: 'trash', name: 'trash', component: Placeholder },
+        { path: 'archive', name: 'archive', component: () => import('@/views/ArchiveView.vue') },
+        { path: 'trash', name: 'trash', component: () => import('@/views/TrashView.vue') },
+        {
+          path: 'dataset/:id',
+          name: 'dataset',
+          component: () => import('@/views/DatasetView.vue'),
+        },
+        // Pages are built in milestone 5.
+        { path: 'page/:id', name: 'page', component: Placeholder },
         { path: 'search', name: 'search', component: Placeholder },
       ],
     },
