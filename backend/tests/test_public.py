@@ -25,6 +25,8 @@ def test_config_reports_instance_settings(client: TestClient) -> None:
     assert body["oidc_enabled"] is False
     assert body["trash_retention_days"] == 7
     assert body["max_image_mb"] == 10
+    assert body["max_file_mb"] == 25
+    assert "pdf" in body["file_types"]
 
 
 def test_startup_creates_data_dir_database_and_secret(client: TestClient, settings: Settings) -> None:

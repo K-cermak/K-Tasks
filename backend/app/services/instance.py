@@ -32,6 +32,8 @@ def public_config(settings: Settings, db: Session) -> PublicConfig:
         oidc_provider_name=settings.oidc_provider_name,
         trash_retention_days=limits.trash_retention_days(db),
         max_image_mb=limits.max_image_mb(db),
+        max_file_mb=limits.max_file_mb(db),
+        file_types=limits.file_types(db),
         captcha=captcha.public(db),
     )
 
@@ -42,6 +44,8 @@ def get_settings(db: Session) -> InstanceSettings:
         default_storage_limit_bytes=storage.default_limit(db),
         trash_retention_days=limits.trash_retention_days(db),
         max_image_mb=limits.max_image_mb(db),
+        max_file_mb=limits.max_file_mb(db),
+        file_types=limits.file_types(db),
         session_days=limits.session_days(db),
     )
 
@@ -51,7 +55,9 @@ def update_settings(db: Session, update: InstanceSettingsUpdate) -> InstanceSett
         db.merge(Setting(key=_REGISTRATION, value="true" if update.registration_enabled else "false"))
     if "default_storage_limit_bytes" in update.model_fields_set:
         storage.set_default_limit(db, update.default_storage_limit_bytes)
-    for key in (limits.TRASH_RETENTION_DAYS, limits.MAX_IMAGE_MB, limits.SESSION_DAYS):
+    if update.file_types is not None:
+        limits.set_file_types(db, update.file_types)
+    for key in (limits.TRASH_RETENTION_DAYS, limits.MAX_IMAGE_MB, limits.MAX_FILE_MB, limits.SESSION_DAYS):
         value = getattr(update, key)
         if value is not None:
             limits.set_value(db, key, value)

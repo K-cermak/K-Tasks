@@ -689,12 +689,14 @@ export interface paths {
         };
         /**
          * Get Blob
-         * @description The image bytes. Only a user linked to the blob can read it; knowing the hash is not enough.
+         * @description The bytes. Only a user linked to the blob can read it; knowing the hash is not enough. A file
+         *     is always a download, never shown by the browser (SPEC 9).
          */
         get: operations["get_blob"];
         /**
          * Upload Blob
-         * @description Uploads image bytes. Uploading a blob the server already has is harmless.
+         * @description Uploads an image, or with a name a file of an allowed type (SPEC 9). Uploading a blob the
+         *     server already has is harmless.
          */
         put: operations["upload_blob"];
         post?: never;
@@ -1183,6 +1185,10 @@ export interface components {
             trash_retention_days: number;
             /** Max Image Mb */
             max_image_mb: number;
+            /** Max File Mb */
+            max_file_mb: number;
+            /** File Types */
+            file_types: string[];
             /** Session Days */
             session_days: number;
         };
@@ -1196,6 +1202,10 @@ export interface components {
             trash_retention_days?: number | null;
             /** Max Image Mb */
             max_image_mb?: number | null;
+            /** Max File Mb */
+            max_file_mb?: number | null;
+            /** File Types */
+            file_types?: string[] | null;
             /** Session Days */
             session_days?: number | null;
         };
@@ -1525,6 +1535,13 @@ export interface components {
             trash_retention_days: number;
             /** Max Image Mb */
             max_image_mb: number;
+            /** Max File Mb */
+            max_file_mb: number;
+            /**
+             * File Types
+             * @description Extensions of other files that may be attached
+             */
+            file_types: string[];
             /** @description None when no captcha is configured */
             captcha: components["schemas"]["PublicCaptcha"] | null;
         };
@@ -3094,13 +3111,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The image bytes */
+            /** @description The bytes */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "image/*": unknown;
+                    "application/octet-stream": unknown;
                 };
             };
             /** @description Not found for this user */
@@ -3125,7 +3143,10 @@ export interface operations {
     };
     upload_blob: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description A file's name; left out for an image */
+                name?: string | null;
+            };
             header?: never;
             path: {
                 /** @description SHA-256 of the bytes, in hex */
@@ -3164,7 +3185,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Not a JPEG, PNG, WebP or GIF image */
+            /** @description Not a JPEG, PNG, WebP or GIF image, or a file of a type that is not allowed */
             415: {
                 headers: {
                     [name: string]: unknown;

@@ -15,6 +15,8 @@ const config: PublicConfig = {
   oidc_provider_name: 'SSO',
   trash_retention_days: 7,
   max_image_mb: 10,
+  max_file_mb: 25,
+  file_types: ['pdf'],
   captcha: null,
 }
 

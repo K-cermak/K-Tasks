@@ -265,14 +265,20 @@ def test_unknown_user_returns_404(admin: TestClient) -> None:
 
 def test_instance_limits_default_update_and_validation(admin: TestClient) -> None:
     def limits(settings: dict[str, Any]) -> dict[str, Any]:
-        return {key: settings[key] for key in ("trash_retention_days", "max_image_mb", "session_days")}
+        keys = ("trash_retention_days", "max_image_mb", "max_file_mb", "file_types", "session_days")
+        return {key: settings[key] for key in keys}
 
-    assert limits(admin.get("/api/v1/admin/settings").json()) == {
-        "trash_retention_days": 7,
-        "max_image_mb": 10,
-        "session_days": 180,
+    defaults = limits(admin.get("/api/v1/admin/settings").json())
+    assert defaults == {**defaults, "trash_retention_days": 7, "max_image_mb": 10, "max_file_mb": 25}
+    assert defaults["session_days"] == 180
+    assert defaults["file_types"][:3] == ["pdf", "txt", "md"]
+    changed = {
+        "trash_retention_days": 0,
+        "max_image_mb": 25,
+        "max_file_mb": 500,
+        "file_types": ["pdf", "gpx"],
+        "session_days": 30,
     }
-    changed = {"trash_retention_days": 0, "max_image_mb": 25, "session_days": 30}
     assert limits(admin.patch("/api/v1/admin/settings", json=changed).json()) == changed
     # A partial update leaves the others as they are.
     after = admin.patch("/api/v1/admin/settings", json={"registration_enabled": True}).json()
@@ -280,12 +286,19 @@ def test_instance_limits_default_update_and_validation(admin: TestClient) -> Non
 
     config = admin.get("/api/v1/config").json()
     assert (config["trash_retention_days"], config["max_image_mb"]) == (0, 25)
+    assert (config["max_file_mb"], config["file_types"]) == (500, ["pdf", "gpx"])
+    # An empty list allows no files at all, rather than falling back to the default.
+    assert admin.patch("/api/v1/admin/settings", json={"file_types": []}).json()["file_types"] == []
 
     for invalid in (
         {"trash_retention_days": -1},
         {"trash_retention_days": 3651},
         {"max_image_mb": 0},
         {"max_image_mb": 101},
+        {"max_file_mb": 0},
+        {"max_file_mb": 501},
+        {"file_types": [".pdf"]},
+        {"file_types": ["PDF"]},
         {"session_days": 0},
         {"session_days": 3651},
     ):

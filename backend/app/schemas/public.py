@@ -29,4 +29,6 @@ class PublicConfig(BaseModel):
     oidc_provider_name: str
     trash_retention_days: int
     max_image_mb: int
+    max_file_mb: int
+    file_types: list[str] = Field(description="Extensions of other files that may be attached")
     captcha: PublicCaptcha | None = Field(description="None when no captcha is configured")

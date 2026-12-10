@@ -198,6 +198,9 @@ class Blob(Base):
         String(36), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
     )
     hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(8))
     size: Mapped[int]
     mime: Mapped[str] = mapped_column(String(128))
+    # A file's name as first uploaded, for the download; empty for images.
+    name: Mapped[str]
     created_at: Mapped[int]

@@ -1,6 +1,6 @@
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 
 # A user's quota: the instance default, unlimited, or a size in bytes.
 StorageLimit = Literal["default", "unlimited"] | int
@@ -48,6 +48,10 @@ class PendingInvite(BaseModel):
     expires_at: int
 
 
+# Lower case without the dot, as the client sends it.
+FileExtension = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]{1,16}$")]
+
+
 class InstanceSettings(BaseModel):
     registration_enabled: bool
     default_storage_limit_bytes: int | None = Field(description="None when unlimited")
@@ -55,6 +59,8 @@ class InstanceSettings(BaseModel):
         description="0 when items, datasets and pages stay in the trash until deleted by hand"
     )
     max_image_mb: int
+    max_file_mb: int
+    file_types: list[str]
     session_days: int
 
 
@@ -64,6 +70,8 @@ class InstanceSettingsUpdate(BaseModel):
     default_storage_limit_bytes: Annotated[int, Field(ge=0)] | None = None
     trash_retention_days: Annotated[int, Field(ge=0, le=3650)] | None = None
     max_image_mb: Annotated[int, Field(ge=1, le=100)] | None = None
+    max_file_mb: Annotated[int, Field(ge=1, le=500)] | None = None
+    file_types: Annotated[list[FileExtension], Field(max_length=100)] | None = None
     session_days: Annotated[int, Field(ge=1, le=3650)] | None = None
 
 
