@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Oui"
+  },
+  "item": {
+    "untitled": "Sans titre"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "AM",
+    "pm": "PM"
+  },
+  "date": {
+    "day": "{weekday} {day} {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "lun.",
+      "tue": "mar.",
+      "wed": "mer.",
+      "thu": "jeu.",
+      "fri": "ven.",
+      "sat": "sam.",
+      "sun": "dim."
+    },
+    "month": {
+      "jan": "janv.",
+      "feb": "févr.",
+      "mar": "mars",
+      "apr": "avr.",
+      "may": "mai",
+      "jun": "juin",
+      "jul": "juil.",
+      "aug": "août",
+      "sep": "sept.",
+      "oct": "oct.",
+      "nov": "nov.",
+      "dec": "déc."
+    }
+  },
+  "email": {
+    "signature": "Envoyé par {app} depuis {base_url}",
+    "reminder": {
+      "subject": "Rappel : {title}",
+      "eyebrow": "Rappel",
+      "when": "Quand",
+      "dataset": "Jeu de données",
+      "button": "Ouvrir dans {app}",
+      "settings": "Vous recevez ces e-mails parce que les rappels par e-mail sont activés dans vos paramètres."
+    },
+    "invite": {
+      "subject": "Invitation à rejoindre {app}",
+      "eyebrow": "Invitation",
+      "title": "Vous avez reçu une invitation à rejoindre {app}",
+      "text": "Créez votre compte à l’aide du lien ci-dessous. Il ne fonctionne qu’une fois et expire dans 7 jours.",
+      "button": "Créer votre compte"
+    },
+    "reset": {
+      "subject": "Réinitialisez votre mot de passe {app}",
+      "eyebrow": "Réinitialisation du mot de passe",
+      "title": "Définir un nouveau mot de passe",
+      "text": "Définissez un nouveau mot de passe à l’aide du lien ci-dessous. Il ne fonctionne qu’une fois et expire dans 24 heures. Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail.",
+      "button": "Définir un nouveau mot de passe"
+    },
+    "test": {
+      "subject": "{app} : e-mail de test",
+      "eyebrow": "E-mail de test",
+      "title": "L’envoi d’e-mails fonctionne",
+      "text": "Ce message a été envoyé depuis l’administration de {app} : les paramètres du serveur de messagerie sont donc corrects."
+    },
+    "fallback": "Si le bouton ne fonctionne pas, ouvrez cette adresse :"
   }
 }

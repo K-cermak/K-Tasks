@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Sim"
+  },
+  "item": {
+    "untitled": "Sem título"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "AM",
+    "pm": "PM"
+  },
+  "date": {
+    "day": "{weekday}, {day} de {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "seg.",
+      "tue": "ter.",
+      "wed": "qua.",
+      "thu": "qui.",
+      "fri": "sex.",
+      "sat": "sáb.",
+      "sun": "dom."
+    },
+    "month": {
+      "jan": "jan.",
+      "feb": "fev.",
+      "mar": "mar.",
+      "apr": "abr.",
+      "may": "mai.",
+      "jun": "jun.",
+      "jul": "jul.",
+      "aug": "ago.",
+      "sep": "set.",
+      "oct": "out.",
+      "nov": "nov.",
+      "dec": "dez."
+    }
+  },
+  "email": {
+    "signature": "Enviado por {app} em {base_url}",
+    "reminder": {
+      "subject": "Lembrete: {title}",
+      "eyebrow": "Lembrete",
+      "when": "Quando",
+      "dataset": "Conjunto de dados",
+      "button": "Abrir no {app}",
+      "settings": "Você recebe estes e-mails porque os lembretes por e-mail estão ativados nas suas configurações."
+    },
+    "invite": {
+      "subject": "Você recebeu um convite para o {app}",
+      "eyebrow": "Convite",
+      "title": "Você recebeu um convite para o {app}",
+      "text": "Crie sua conta com o link abaixo. Ele funciona uma vez e expira em 7 dias.",
+      "button": "Criar sua conta"
+    },
+    "reset": {
+      "subject": "Redefina sua senha do {app}",
+      "eyebrow": "Redefinição de senha",
+      "title": "Defina uma nova senha",
+      "text": "Defina uma nova senha com o link abaixo. Ele funciona uma vez e expira em 24 horas. Se você não pediu isso, ignore este e-mail.",
+      "button": "Definir uma nova senha"
+    },
+    "test": {
+      "subject": "{app}: e-mail de teste",
+      "eyebrow": "E-mail de teste",
+      "title": "O e-mail funciona",
+      "text": "Esta mensagem foi enviada pela administração do {app}, então as configurações do servidor de e-mail estão corretas."
+    },
+    "fallback": "Se o botão não funcionar, abra este endereço:"
   }
 }

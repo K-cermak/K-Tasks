@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Da"
+  },
+  "item": {
+    "untitled": "Brez naslova"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "dop.",
+    "pm": "pop."
+  },
+  "date": {
+    "day": "{weekday}, {day}. {month}",
+    "day_time": "{day} ob {time}",
+    "weekday": {
+      "mon": "pon.",
+      "tue": "tor.",
+      "wed": "sre.",
+      "thu": "čet.",
+      "fri": "pet.",
+      "sat": "sob.",
+      "sun": "ned."
+    },
+    "month": {
+      "jan": "jan.",
+      "feb": "feb.",
+      "mar": "mar.",
+      "apr": "apr.",
+      "may": "maj",
+      "jun": "jun.",
+      "jul": "jul.",
+      "aug": "avg.",
+      "sep": "sep.",
+      "oct": "okt.",
+      "nov": "nov.",
+      "dec": "dec."
+    }
+  },
+  "email": {
+    "signature": "Poslala aplikacija {app} z naslova {base_url}",
+    "reminder": {
+      "subject": "Opomnik: {title}",
+      "eyebrow": "Opomnik",
+      "when": "Kdaj",
+      "dataset": "Zbirka podatkov",
+      "button": "Odpri v aplikaciji {app}",
+      "settings": "Ta e-poštna sporočila prejemate, ker imate v nastavitvah vklopljene opomnike po e-pošti."
+    },
+    "invite": {
+      "subject": "Povabljeni ste v aplikacijo {app}",
+      "eyebrow": "Povabilo",
+      "title": "Povabljeni ste v aplikacijo {app}",
+      "text": "Ustvarite račun s spodnjo povezavo. Deluje enkrat in poteče čez 7 dni.",
+      "button": "Ustvarite račun"
+    },
+    "reset": {
+      "subject": "Ponastavitev gesla za {app}",
+      "eyebrow": "Ponastavitev gesla",
+      "title": "Nastavite novo geslo",
+      "text": "Novo geslo nastavite s spodnjo povezavo. Deluje enkrat in poteče čez 24 ur. Če tega niste zahtevali, prezrite to sporočilo.",
+      "button": "Nastavite novo geslo"
+    },
+    "test": {
+      "subject": "{app}: preizkusno e-poštno sporočilo",
+      "eyebrow": "Preizkusno sporočilo",
+      "title": "E-pošta deluje",
+      "text": "To sporočilo je bilo poslano iz skrbništva aplikacije {app}, zato so nastavitve poštnega strežnika pravilne."
+    },
+    "fallback": "Če gumb ne deluje, odprite ta naslov:"
   }
 }

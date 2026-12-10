@@ -13,7 +13,7 @@ from app.errors import (
 )
 from app.models import Page, User
 from app.schemas.account import Me, NewAccountDevice, ProfileUpdate
-from app.services import admin, clock, credentials, seed, sessions, zones
+from app.services import admin, clock, credentials, reminders, seed, sessions, zones
 from app.services.throttle import LoginThrottle
 
 MIN_PASSWORD_LENGTH = 10
@@ -152,8 +152,9 @@ def update_profile(db: Session, user: User, update: ProfileUpdate) -> User:
         user.theme = update.theme
     if update.time_format is not None:
         user.time_format = update.time_format
-    if update.timezone is not None:
+    if update.timezone is not None and update.timezone != user.timezone:
         user.timezone = zones.check_zone(update.timezone)
+        reminders.refresh_user(db, user)
     if update.week_start is not None:
         user.week_start = update.week_start
     if update.device_locale is not None:

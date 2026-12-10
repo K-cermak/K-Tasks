@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Response, status
+from fastapi import APIRouter, Request, Response, status
 
 from app.api.deps import AppSettings, CurrentAuth, clear_session_cookie
 from app.db import DbSession
@@ -10,6 +10,8 @@ from app.schemas.account import (
     Me,
     PasswordChange,
     ProfileUpdate,
+    PushEndpoint,
+    PushSubscriptionIn,
     RecoveryCodes,
     SessionInfo,
     StorageStatus,
@@ -19,6 +21,7 @@ from app.schemas.account import (
     TotpStatus,
 )
 from app.services import accounts, oidc, sessions, storage, tokens, totp
+from app.services.notify import devices
 
 router = APIRouter(prefix="/me", tags=["account"])
 
@@ -125,3 +128,20 @@ def unlink_oidc(auth: CurrentAuth, db: DbSession, settings: AppSettings) -> None
 def storage_status(auth: CurrentAuth, db: DbSession) -> StorageStatus:
     """How much the user stores and may store (SPEC 7, Storage quotas)."""
     return storage.status(db, auth.user)
+
+
+@router.post("/push-subscriptions", status_code=status.HTTP_204_NO_CONTENT)
+def subscribe_push(body: PushSubscriptionIn, request: Request, auth: CurrentAuth, db: DbSession) -> None:
+    """Registers this device for reminder notifications (SPEC 10)."""
+    devices.subscribe(db, auth.user, body, request.headers.get("user-agent"))
+
+
+@router.post("/push-subscriptions/check")
+def check_push(body: PushEndpoint, auth: CurrentAuth, db: DbSession) -> bool:
+    """Whether this device's subscription is registered for the signed-in user."""
+    return devices.is_subscribed(db, auth.user, body.endpoint)
+
+
+@router.post("/push-subscriptions/remove", status_code=status.HTTP_204_NO_CONTENT)
+def unsubscribe_push(body: PushEndpoint, auth: CurrentAuth, db: DbSession) -> None:
+    devices.unsubscribe(db, auth.user, body.endpoint)

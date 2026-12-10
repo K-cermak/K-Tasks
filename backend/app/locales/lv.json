@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Jā"
+  },
+  "item": {
+    "untitled": "Bez nosaukuma"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "priekšp.",
+    "pm": "pēcp."
+  },
+  "date": {
+    "day": "{weekday}, {day}. {month}",
+    "day_time": "{day}, plkst. {time}",
+    "weekday": {
+      "mon": "pirmd.",
+      "tue": "otrd.",
+      "wed": "trešd.",
+      "thu": "ceturtd.",
+      "fri": "piektd.",
+      "sat": "sestd.",
+      "sun": "svētd."
+    },
+    "month": {
+      "jan": "janv.",
+      "feb": "febr.",
+      "mar": "marts",
+      "apr": "apr.",
+      "may": "maijs",
+      "jun": "jūn.",
+      "jul": "jūl.",
+      "aug": "aug.",
+      "sep": "sept.",
+      "oct": "okt.",
+      "nov": "nov.",
+      "dec": "dec."
+    }
+  },
+  "email": {
+    "signature": "Nosūtīja {app} no {base_url}",
+    "reminder": {
+      "subject": "Atgādinājums: {title}",
+      "eyebrow": "Atgādinājums",
+      "when": "Kad",
+      "dataset": "Datu kopa",
+      "button": "Atvērt lietotnē {app}",
+      "settings": "Jūs saņemat šos e-pastus, jo savos iestatījumos esat ieslēdzis atgādinājumus pa e-pastu."
+    },
+    "invite": {
+      "subject": "Jūs esat uzaicināts uz {app}",
+      "eyebrow": "Uzaicinājums",
+      "title": "Jūs esat uzaicināts uz {app}",
+      "text": "Izveidojiet savu kontu, izmantojot tālāk norādīto saiti. Tā darbojas vienu reizi un zaudē derīgumu pēc 7 dienām.",
+      "button": "Izveidot kontu"
+    },
+    "reset": {
+      "subject": "{app} paroles atiestatīšana",
+      "eyebrow": "Paroles atiestatīšana",
+      "title": "Jaunas paroles iestatīšana",
+      "text": "Iestatiet jaunu paroli, izmantojot tālāk norādīto saiti. Tā darbojas vienu reizi un zaudē derīgumu pēc 24 stundām. Ja to nepieprasījāt, neņemiet šo e-pastu vērā.",
+      "button": "Iestatīt jaunu paroli"
+    },
+    "test": {
+      "subject": "{app}: testa e-pasts",
+      "eyebrow": "Testa e-pasts",
+      "title": "E-pasts darbojas",
+      "text": "Šis ziņojums tika nosūtīts no {app} administrēšanas sadaļas, tātad pasta servera iestatījumi ir pareizi."
+    },
+    "fallback": "Ja poga nedarbojas, atveriet šo adresi:"
   }
 }

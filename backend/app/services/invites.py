@@ -1,3 +1,4 @@
+import logging
 import uuid
 from typing import Literal
 
@@ -5,12 +6,25 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.config import Settings
-from app.errors import AppError, ConflictError, ForbiddenError, InvalidInputError, NotFoundError
+from app.errors import (
+    AppError,
+    ConflictError,
+    ForbiddenError,
+    InvalidInputError,
+    NotFoundError,
+    TooManyRequestsError,
+)
+from app.i18n import message_locale
 from app.models import Invite, User
 from app.schemas.account import NewAccountDevice
 from app.schemas.admin import CreatedLink, PendingInvite
-from app.services import accounts, clock, credentials, instance
+from app.services import accounts, clock, credentials, instance, smtp
 from app.services.clock import DAY_MS
+from app.services.notify import email as mail
+from app.services.reminders import DeliveryError
+from app.services.throttle import LoginThrottle
+
+logger = logging.getLogger(__name__)
 
 INVITE_LIFETIME_MS = 7 * DAY_MS
 RESET_LIFETIME_MS = DAY_MS
@@ -55,7 +69,36 @@ def create_invite(db: Session, settings: Settings, admin: User, email: str | Non
     normalized = accounts.normalize_email(email) if email else None
     if normalized and accounts.get_by_email(db, normalized):
         raise ConflictError("email_taken", "An account with this e-mail address already exists")
-    return _create(db, settings, purpose="invite", created_by=admin, email=normalized)
+    link = _create(db, settings, purpose="invite", created_by=admin, email=normalized)
+    if normalized and smtp.enabled(db):
+        # The link is shown either way, so a mail server that refuses is not an error here.
+        try:
+            mail.send_link(db, settings, message_locale(admin), normalized, "invite", link.url)
+            link.emailed = True
+        except DeliveryError as exc:
+            logger.warning("Invite e-mail could not be sent: %s", exc)
+    return link
+
+
+def request_reset(db: Session, settings: Settings, throttle: LoginThrottle, *, email: str, ip: str) -> None:
+    """E-mails a reset link (SPEC 10). The answer is the same whether or not the address has an
+    account, so it cannot be used to find out who has one."""
+    if not smtp.enabled(db):
+        raise ForbiddenError("email_disabled", "Ask your administrator for a reset link")
+    retry_after = throttle.retry_after(f"reset:{ip}", ip)
+    if retry_after:
+        raise TooManyRequestsError(retry_after)
+    # Every request counts, so the endpoint cannot be used to flood a mailbox.
+    throttle.failed(f"reset:{ip}", ip)
+    user = accounts.get_by_email(db, accounts.normalize_email(email))
+    if user is None or not user.is_active or user.password_hash is None:
+        return
+    link = create_reset_link(db, settings, None, user.id)
+    try:
+        mail.send_link(db, settings, message_locale(user), user.email, "reset", link.url)
+    except DeliveryError as exc:
+        # The answer must look the same either way; the admin finds the failure in the log.
+        logger.warning("Password reset e-mail could not be sent: %s", exc)
 
 
 def create_reset_link(db: Session, settings: Settings, admin: User | None, user_id: str) -> CreatedLink:

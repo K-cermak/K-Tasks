@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Da"
+  },
+  "item": {
+    "untitled": "Fără titlu"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "a.m.",
+    "pm": "p.m."
+  },
+  "date": {
+    "day": "{weekday}, {day} {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "lun.",
+      "tue": "mar.",
+      "wed": "mie.",
+      "thu": "joi",
+      "fri": "vin.",
+      "sat": "sâm.",
+      "sun": "dum."
+    },
+    "month": {
+      "jan": "ian.",
+      "feb": "feb.",
+      "mar": "mar.",
+      "apr": "apr.",
+      "may": "mai",
+      "jun": "iun.",
+      "jul": "iul.",
+      "aug": "aug.",
+      "sep": "sept.",
+      "oct": "oct.",
+      "nov": "nov.",
+      "dec": "dec."
+    }
+  },
+  "email": {
+    "signature": "Trimis de {app} de la {base_url}",
+    "reminder": {
+      "subject": "Memento: {title}",
+      "eyebrow": "Memento",
+      "when": "Când",
+      "dataset": "Set de date",
+      "button": "Deschideți în {app}",
+      "settings": "Primiți aceste e-mailuri deoarece mementourile prin e-mail sunt activate în setări."
+    },
+    "invite": {
+      "subject": "Aveți o invitație în {app}",
+      "eyebrow": "Invitație",
+      "title": "Aveți o invitație în {app}",
+      "text": "Creați-vă contul folosind linkul de mai jos. Funcționează o singură dată și expiră în 7 zile.",
+      "button": "Creați-vă contul"
+    },
+    "reset": {
+      "subject": "Resetați parola pentru {app}",
+      "eyebrow": "Resetarea parolei",
+      "title": "Setați o parolă nouă",
+      "text": "Setați o parolă nouă folosind linkul de mai jos. Funcționează o singură dată și expiră în 24 de ore. Dacă nu ați solicitat acest lucru, ignorați acest e-mail.",
+      "button": "Setați o parolă nouă"
+    },
+    "test": {
+      "subject": "{app}: e-mail de test",
+      "eyebrow": "E-mail de test",
+      "title": "E-mailul funcționează",
+      "text": "Acest mesaj a fost trimis din administrarea {app}, deci setările serverului de e-mail sunt corecte."
+    },
+    "fallback": "Dacă butonul nu funcționează, deschideți această adresă:"
   }
 }

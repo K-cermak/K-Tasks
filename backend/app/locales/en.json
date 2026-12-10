@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Yes"
+  },
+  "item": {
+    "untitled": "Untitled"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "AM",
+    "pm": "PM"
+  },
+  "date": {
+    "day": "{weekday} {day} {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "month": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Aug",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dec"
+    }
+  },
+  "email": {
+    "signature": "Sent by {app} at {base_url}",
+    "reminder": {
+      "subject": "Reminder: {title}",
+      "eyebrow": "Reminder",
+      "when": "When",
+      "dataset": "Dataset",
+      "button": "Open in {app}",
+      "settings": "You get these e-mails because e-mail reminders are on in your settings."
+    },
+    "invite": {
+      "subject": "You are invited to {app}",
+      "eyebrow": "Invitation",
+      "title": "You are invited to {app}",
+      "text": "Create your account with the link below. It works once and expires in 7 days.",
+      "button": "Create your account"
+    },
+    "reset": {
+      "subject": "Reset your {app} password",
+      "eyebrow": "Password reset",
+      "title": "Set a new password",
+      "text": "Set a new password with the link below. It works once and expires in 24 hours. If you did not ask for this, ignore this e-mail.",
+      "button": "Set a new password"
+    },
+    "test": {
+      "subject": "{app}: test e-mail",
+      "eyebrow": "Test e-mail",
+      "title": "E-mail works",
+      "text": "This message was sent from the administration of {app}, so the mail server settings are right."
+    },
+    "fallback": "If the button does not work, open this address:"
   }
 }

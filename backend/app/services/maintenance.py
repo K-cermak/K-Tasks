@@ -4,13 +4,14 @@ from sqlalchemy import delete, or_, select
 from sqlalchemy.orm import Session
 
 from app.models import AppliedOp, AuthSession, Dataset, Invite, Item, Page, User
-from app.services import clock, limits
+from app.services import clock, limits, reminders
 from app.services.clock import DAY_MS
 from app.services.merge import SERVER_DEVICE, Batch, server_op
 
 logger = logging.getLogger(__name__)
 
 APPLIED_OPS_RETENTION_MS = 30 * DAY_MS
+NOTIFICATION_LOG_RETENTION_MS = 30 * DAY_MS
 # Datasets first: purging one takes its items along, which then need no op of their own.
 TRASHABLE = (("dataset", Dataset), ("page", Page), ("item", Item))
 
@@ -41,6 +42,8 @@ def purge_expired_trash(db: Session) -> dict[str, int]:
                 batch = batches[user_id] = Batch(db, user, SERVER_DEVICE)
             if server_op(batch, entity, row_id, purge=True).status == "applied":
                 purged += 1
+    for batch in batches.values():
+        batch.finish()
     db.commit()
     if purged:
         logger.info("Purged %d items, datasets and pages from the trash", purged)
@@ -48,9 +51,10 @@ def purge_expired_trash(db: Session) -> dict[str, int]:
 
 
 def clean_up(db: Session) -> None:
-    """Nightly: expired sessions, used or expired links, and old idempotency records."""
+    """Nightly: expired sessions, used or expired links, old idempotency records and reminder log."""
     now = clock.now_ms()
     db.execute(delete(AuthSession).where(AuthSession.expires_at <= now))
     db.execute(delete(Invite).where(or_(Invite.used_at.is_not(None), Invite.expires_at <= now)))
     db.execute(delete(AppliedOp).where(AppliedOp.created_at < now - APPLIED_OPS_RETENTION_MS))
+    reminders.clean_up_log(db, NOTIFICATION_LOG_RETENTION_MS)
     db.commit()

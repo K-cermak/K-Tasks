@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Áno"
+  },
+  "item": {
+    "untitled": "Bez názvu"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "AM",
+    "pm": "PM"
+  },
+  "date": {
+    "day": "{weekday} {day}. {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "po",
+      "tue": "ut",
+      "wed": "st",
+      "thu": "št",
+      "fri": "pi",
+      "sat": "so",
+      "sun": "ne"
+    },
+    "month": {
+      "jan": "jan",
+      "feb": "feb",
+      "mar": "mar",
+      "apr": "apr",
+      "may": "máj",
+      "jun": "jún",
+      "jul": "júl",
+      "aug": "aug",
+      "sep": "sep",
+      "oct": "okt",
+      "nov": "nov",
+      "dec": "dec"
+    }
+  },
+  "email": {
+    "signature": "Odoslané z aplikácie {app} na adrese {base_url}",
+    "reminder": {
+      "subject": "Pripomienka: {title}",
+      "eyebrow": "Pripomienka",
+      "when": "Kedy",
+      "dataset": "Množina údajov",
+      "button": "Otvoriť v aplikácii {app}",
+      "settings": "Tieto e-maily dostávate, pretože máte v nastaveniach zapnuté pripomienky e-mailom."
+    },
+    "invite": {
+      "subject": "Pozvánka do aplikácie {app}",
+      "eyebrow": "Pozvánka",
+      "title": "Máte pozvánku do aplikácie {app}",
+      "text": "Vytvorte si účet pomocou odkazu nižšie. Dá sa použiť raz a o 7 dní vyprší.",
+      "button": "Vytvoriť účet"
+    },
+    "reset": {
+      "subject": "Obnovenie hesla do aplikácie {app}",
+      "eyebrow": "Obnovenie hesla",
+      "title": "Nastavte si nové heslo",
+      "text": "Nové heslo si nastavíte pomocou odkazu nižšie. Dá sa použiť raz a o 24 hodín vyprší. Ak ste o obnovenie nežiadali, tento e-mail ignorujte.",
+      "button": "Nastaviť nové heslo"
+    },
+    "test": {
+      "subject": "{app}: testovací e-mail",
+      "eyebrow": "Testovací e-mail",
+      "title": "E-mail funguje",
+      "text": "Táto správa bola odoslaná zo správy aplikácie {app}, takže nastavenia poštového servera sú v poriadku."
+    },
+    "fallback": "Ak tlačidlo nefunguje, otvorte túto adresu:"
   }
 }

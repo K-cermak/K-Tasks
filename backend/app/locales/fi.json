@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Kyllä"
+  },
+  "item": {
+    "untitled": "Nimetön"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "ap.",
+    "pm": "ip."
+  },
+  "date": {
+    "day": "{weekday} {day}. {month}",
+    "day_time": "{day} klo {time}",
+    "weekday": {
+      "mon": "ma",
+      "tue": "ti",
+      "wed": "ke",
+      "thu": "to",
+      "fri": "pe",
+      "sat": "la",
+      "sun": "su"
+    },
+    "month": {
+      "jan": "tammik.",
+      "feb": "helmik.",
+      "mar": "maalisk.",
+      "apr": "huhtik.",
+      "may": "toukok.",
+      "jun": "kesäk.",
+      "jul": "heinäk.",
+      "aug": "elok.",
+      "sep": "syysk.",
+      "oct": "lokak.",
+      "nov": "marrask.",
+      "dec": "jouluk."
+    }
+  },
+  "email": {
+    "signature": "Lähettäjä: {app} ({base_url})",
+    "reminder": {
+      "subject": "Muistutus: {title}",
+      "eyebrow": "Muistutus",
+      "when": "Milloin",
+      "dataset": "Tietojoukko",
+      "button": "Avaa {app}",
+      "settings": "Saat nämä sähköpostit, koska sähköpostimuistutukset ovat käytössä asetuksissasi."
+    },
+    "invite": {
+      "subject": "Sinut on kutsuttu: {app}",
+      "eyebrow": "Kutsu",
+      "title": "Sinut on kutsuttu: {app}",
+      "text": "Luo tilisi alla olevalla linkillä. Se toimii kerran ja vanhenee 7 päivän kuluttua.",
+      "button": "Luo tili"
+    },
+    "reset": {
+      "subject": "Palauta {app}-salasanasi",
+      "eyebrow": "Salasanan palautus",
+      "title": "Aseta uusi salasana",
+      "text": "Aseta uusi salasana alla olevalla linkillä. Se toimii kerran ja vanhenee 24 tunnin kuluttua. Jos et pyytänyt tätä, voit jättää viestin huomiotta.",
+      "button": "Aseta uusi salasana"
+    },
+    "test": {
+      "subject": "{app}: testiviesti",
+      "eyebrow": "Testiviesti",
+      "title": "Sähköposti toimii",
+      "text": "Tämä viesti lähetettiin sovelluksen {app} ylläpidosta, joten sähköpostipalvelimen asetukset ovat oikein."
+    },
+    "fallback": "Jos painike ei toimi, avaa tämä osoite:"
   }
 }

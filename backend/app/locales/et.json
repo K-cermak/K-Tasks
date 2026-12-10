@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Jah"
+  },
+  "item": {
+    "untitled": "Pealkirjata"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "AM",
+    "pm": "PM"
+  },
+  "date": {
+    "day": "{weekday}, {day}. {month}",
+    "day_time": "{day} kell {time}",
+    "weekday": {
+      "mon": "E",
+      "tue": "T",
+      "wed": "K",
+      "thu": "N",
+      "fri": "R",
+      "sat": "L",
+      "sun": "P"
+    },
+    "month": {
+      "jan": "jaan",
+      "feb": "veebr",
+      "mar": "märts",
+      "apr": "apr",
+      "may": "mai",
+      "jun": "juuni",
+      "jul": "juuli",
+      "aug": "aug",
+      "sep": "sept",
+      "oct": "okt",
+      "nov": "nov",
+      "dec": "dets"
+    }
+  },
+  "email": {
+    "signature": "Saatja: {app} ({base_url})",
+    "reminder": {
+      "subject": "Meeldetuletus: {title}",
+      "eyebrow": "Meeldetuletus",
+      "when": "Millal",
+      "dataset": "Andmekogum",
+      "button": "Ava rakenduses {app}",
+      "settings": "Saad neid e-kirju, sest sinu seadetes on e-posti meeldetuletused sisse lülitatud."
+    },
+    "invite": {
+      "subject": "Sind on kutsutud rakendusse {app}",
+      "eyebrow": "Kutse",
+      "title": "Sind on kutsutud rakendusse {app}",
+      "text": "Loo oma konto alloleva lingi abil. See töötab ühe korra ja aegub 7 päeva pärast.",
+      "button": "Loo konto"
+    },
+    "reset": {
+      "subject": "Lähtesta oma {app} parool",
+      "eyebrow": "Parooli lähtestamine",
+      "title": "Määra uus parool",
+      "text": "Määra uus parool alloleva lingi abil. See töötab ühe korra ja aegub 24 tunni pärast. Kui sa seda ei taotlenud, jäta see e-kiri tähelepanuta.",
+      "button": "Määra uus parool"
+    },
+    "test": {
+      "subject": "{app}: testkiri",
+      "eyebrow": "Testkiri",
+      "title": "E-post töötab",
+      "text": "See kiri saadeti rakenduse {app} haldusest, seega on meiliserveri seaded õiged."
+    },
+    "fallback": "Kui nupp ei tööta, ava see aadress:"
   }
 }

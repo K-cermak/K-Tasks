@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Sim"
+  },
+  "item": {
+    "untitled": "Sem título"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "a.m.",
+    "pm": "p.m."
+  },
+  "date": {
+    "day": "{weekday}, {day} de {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "seg.",
+      "tue": "ter.",
+      "wed": "qua.",
+      "thu": "qui.",
+      "fri": "sex.",
+      "sat": "sáb.",
+      "sun": "dom."
+    },
+    "month": {
+      "jan": "jan.",
+      "feb": "fev.",
+      "mar": "mar.",
+      "apr": "abr.",
+      "may": "mai.",
+      "jun": "jun.",
+      "jul": "jul.",
+      "aug": "ago.",
+      "sep": "set.",
+      "oct": "out.",
+      "nov": "nov.",
+      "dec": "dez."
+    }
+  },
+  "email": {
+    "signature": "Enviado por {app} em {base_url}",
+    "reminder": {
+      "subject": "Lembrete: {title}",
+      "eyebrow": "Lembrete",
+      "when": "Quando",
+      "dataset": "Conjunto de dados",
+      "button": "Abrir no {app}",
+      "settings": "Recebe estes emails porque os lembretes por email estão ativados nas suas definições."
+    },
+    "invite": {
+      "subject": "Recebeu um convite para o {app}",
+      "eyebrow": "Convite",
+      "title": "Recebeu um convite para o {app}",
+      "text": "Crie a sua conta com o link abaixo. Funciona uma vez e expira dentro de 7 dias.",
+      "button": "Criar a sua conta"
+    },
+    "reset": {
+      "subject": "Repor a palavra-passe do {app}",
+      "eyebrow": "Reposição da palavra-passe",
+      "title": "Definir uma nova palavra-passe",
+      "text": "Defina uma nova palavra-passe com o link abaixo. Funciona uma vez e expira dentro de 24 horas. Se não pediu isto, ignore este email.",
+      "button": "Definir uma nova palavra-passe"
+    },
+    "test": {
+      "subject": "{app}: email de teste",
+      "eyebrow": "Email de teste",
+      "title": "O email funciona",
+      "text": "Esta mensagem foi enviada a partir da administração do {app}, por isso as definições do servidor de correio estão corretas."
+    },
+    "fallback": "Se o botão não funcionar, abra este endereço:"
   }
 }

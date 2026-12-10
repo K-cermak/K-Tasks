@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Ja"
+  },
+  "item": {
+    "untitled": "Ohne Titel"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "AM",
+    "pm": "PM"
+  },
+  "date": {
+    "day": "{weekday}, {day}. {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "Mo.",
+      "tue": "Di.",
+      "wed": "Mi.",
+      "thu": "Do.",
+      "fri": "Fr.",
+      "sat": "Sa.",
+      "sun": "So."
+    },
+    "month": {
+      "jan": "Jan.",
+      "feb": "Feb.",
+      "mar": "März",
+      "apr": "Apr.",
+      "may": "Mai",
+      "jun": "Juni",
+      "jul": "Juli",
+      "aug": "Aug.",
+      "sep": "Sept.",
+      "oct": "Okt.",
+      "nov": "Nov.",
+      "dec": "Dez."
+    }
+  },
+  "email": {
+    "signature": "Gesendet von {app} unter {base_url}",
+    "reminder": {
+      "subject": "Erinnerung: {title}",
+      "eyebrow": "Erinnerung",
+      "when": "Wann",
+      "dataset": "Datensammlung",
+      "button": "In {app} öffnen",
+      "settings": "Du erhältst diese E-Mails, weil E-Mail-Erinnerungen in deinen Einstellungen aktiviert sind."
+    },
+    "invite": {
+      "subject": "Du wurdest zu {app} eingeladen",
+      "eyebrow": "Einladung",
+      "title": "Du wurdest zu {app} eingeladen",
+      "text": "Erstelle dein Konto über den Link unten. Er funktioniert einmal und läuft in 7 Tagen ab.",
+      "button": "Konto erstellen"
+    },
+    "reset": {
+      "subject": "Dein Passwort für {app} zurücksetzen",
+      "eyebrow": "Passwort zurücksetzen",
+      "title": "Neues Passwort festlegen",
+      "text": "Lege über den Link unten ein neues Passwort fest. Er funktioniert einmal und läuft in 24 Stunden ab. Wenn du das nicht angefordert hast, ignoriere diese E-Mail.",
+      "button": "Neues Passwort festlegen"
+    },
+    "test": {
+      "subject": "{app}: Test-E-Mail",
+      "eyebrow": "Test-E-Mail",
+      "title": "E-Mail funktioniert",
+      "text": "Diese Nachricht wurde aus der Verwaltung von {app} gesendet, die Einstellungen des Mailservers sind also richtig."
+    },
+    "fallback": "Wenn die Schaltfläche nicht funktioniert, öffne diese Adresse:"
   }
 }

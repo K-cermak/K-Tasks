@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Tak"
+  },
+  "item": {
+    "untitled": "Bez tytułu"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "AM",
+    "pm": "PM"
+  },
+  "date": {
+    "day": "{weekday}, {day} {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "pon.",
+      "tue": "wt.",
+      "wed": "śr.",
+      "thu": "czw.",
+      "fri": "pt.",
+      "sat": "sob.",
+      "sun": "niedz."
+    },
+    "month": {
+      "jan": "sty",
+      "feb": "lut",
+      "mar": "mar",
+      "apr": "kwi",
+      "may": "maj",
+      "jun": "cze",
+      "jul": "lip",
+      "aug": "sie",
+      "sep": "wrz",
+      "oct": "paź",
+      "nov": "lis",
+      "dec": "gru"
+    }
+  },
+  "email": {
+    "signature": "Wysłane przez aplikację {app} pod adresem {base_url}",
+    "reminder": {
+      "subject": "Przypomnienie: {title}",
+      "eyebrow": "Przypomnienie",
+      "when": "Kiedy",
+      "dataset": "Zbiór danych",
+      "button": "Otwórz w aplikacji {app}",
+      "settings": "Otrzymujesz te wiadomości, ponieważ w ustawieniach masz włączone przypomnienia e-mailem."
+    },
+    "invite": {
+      "subject": "Zaproszenie do aplikacji {app}",
+      "eyebrow": "Zaproszenie",
+      "title": "Masz zaproszenie do aplikacji {app}",
+      "text": "Utwórz konto, korzystając z linku poniżej. Działa jeden raz i wygasa po 7 dniach.",
+      "button": "Utwórz konto"
+    },
+    "reset": {
+      "subject": "Resetowanie hasła do aplikacji {app}",
+      "eyebrow": "Resetowanie hasła",
+      "title": "Ustaw nowe hasło",
+      "text": "Ustaw nowe hasło, korzystając z linku poniżej. Działa jeden raz i wygasa po 24 godzinach. Jeśli ta prośba nie pochodzi od ciebie, zignoruj tę wiadomość.",
+      "button": "Ustaw nowe hasło"
+    },
+    "test": {
+      "subject": "{app}: testowy e-mail",
+      "eyebrow": "Testowy e-mail",
+      "title": "E-mail działa",
+      "text": "Ta wiadomość została wysłana z panelu administracyjnego aplikacji {app}, więc ustawienia serwera poczty są prawidłowe."
+    },
+    "fallback": "Jeśli przycisk nie działa, otwórz ten adres:"
   }
 }

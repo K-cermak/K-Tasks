@@ -7,6 +7,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
+from app import scheduler
 from app.api import admin, auth, blobs, me, oidc, public, sync
 from app.branding import REPO_ROOT, get_branding
 from app.config import Settings, load_settings
@@ -19,6 +20,7 @@ from app.services import maintenance
 from app.services.captcha import CaptchaVerifier
 from app.services.clock import DAY_MS
 from app.services.events import EventHub
+from app.services.notify import push
 from app.services.oidc import OidcClient
 from app.services.throttle import LoginThrottle
 from app.spa import install_spa
@@ -72,11 +74,15 @@ def create_app(settings: Settings | None = None, static_dir: Path | None = None)
         db = Database(settings.database_path)
         run_migrations(db.write_engine)
         app.state.db = db
+        with db.writer() as session:
+            push.ensure_keys(session, settings)
         task = asyncio.create_task(_maintenance_loop(app))
+        reminder_task = asyncio.create_task(scheduler.run(app))
         logger.info("Started version %s with data in %s", VERSION, settings.data_dir)
         yield
         app.state.events.close()
         task.cancel()
+        reminder_task.cancel()
         db.dispose()
 
     app = FastAPI(

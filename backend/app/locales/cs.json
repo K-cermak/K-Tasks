@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Ano"
+  },
+  "item": {
+    "untitled": "Bez názvu"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "dop.",
+    "pm": "odp."
+  },
+  "date": {
+    "day": "{weekday} {day}. {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "po",
+      "tue": "út",
+      "wed": "st",
+      "thu": "čt",
+      "fri": "pá",
+      "sat": "so",
+      "sun": "ne"
+    },
+    "month": {
+      "jan": "led",
+      "feb": "úno",
+      "mar": "bře",
+      "apr": "dub",
+      "may": "kvě",
+      "jun": "čvn",
+      "jul": "čvc",
+      "aug": "srp",
+      "sep": "zář",
+      "oct": "říj",
+      "nov": "lis",
+      "dec": "pro"
+    }
+  },
+  "email": {
+    "signature": "Odesláno z aplikace {app} na adrese {base_url}",
+    "reminder": {
+      "subject": "Připomenutí: {title}",
+      "eyebrow": "Připomenutí",
+      "when": "Kdy",
+      "dataset": "Dataset",
+      "button": "Otevřít v aplikaci {app}",
+      "settings": "Tyto e-maily dostáváte, protože máte v nastavení zapnutá připomenutí e-mailem."
+    },
+    "invite": {
+      "subject": "Pozvánka do aplikace {app}",
+      "eyebrow": "Pozvánka",
+      "title": "Máte pozvánku do aplikace {app}",
+      "text": "Vytvořte si účet pomocí odkazu níže. Dá se použít jednou a za 7 dní vyprší.",
+      "button": "Vytvořit účet"
+    },
+    "reset": {
+      "subject": "Obnovení hesla do aplikace {app}",
+      "eyebrow": "Obnovení hesla",
+      "title": "Nastavte si nové heslo",
+      "text": "Nové heslo si nastavíte pomocí odkazu níže. Dá se použít jednou a za 24 hodin vyprší. Pokud jste o obnovení nežádali, tento e-mail ignorujte.",
+      "button": "Nastavit nové heslo"
+    },
+    "test": {
+      "subject": "{app}: testovací e-mail",
+      "eyebrow": "Testovací e-mail",
+      "title": "E-mail funguje",
+      "text": "Tato zpráva byla odeslána ze správy aplikace {app}, takže nastavení poštovního serveru je v pořádku."
+    },
+    "fallback": "Pokud tlačítko nefunguje, otevřete tuto adresu:"
   }
 }

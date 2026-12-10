@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Ja"
+  },
+  "item": {
+    "untitled": "Naamloos"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "a.m.",
+    "pm": "p.m."
+  },
+  "date": {
+    "day": "{weekday} {day} {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "ma",
+      "tue": "di",
+      "wed": "wo",
+      "thu": "do",
+      "fri": "vr",
+      "sat": "za",
+      "sun": "zo"
+    },
+    "month": {
+      "jan": "jan",
+      "feb": "feb",
+      "mar": "mrt",
+      "apr": "apr",
+      "may": "mei",
+      "jun": "jun",
+      "jul": "jul",
+      "aug": "aug",
+      "sep": "sep",
+      "oct": "okt",
+      "nov": "nov",
+      "dec": "dec"
+    }
+  },
+  "email": {
+    "signature": "Verstuurd door {app} op {base_url}",
+    "reminder": {
+      "subject": "Herinnering: {title}",
+      "eyebrow": "Herinnering",
+      "when": "Wanneer",
+      "dataset": "Dataset",
+      "button": "Openen in {app}",
+      "settings": "Je ontvangt deze e-mails omdat herinneringen per e-mail aanstaan in je instellingen."
+    },
+    "invite": {
+      "subject": "Je bent uitgenodigd voor {app}",
+      "eyebrow": "Uitnodiging",
+      "title": "Je bent uitgenodigd voor {app}",
+      "text": "Maak je account aan met de link hieronder. Hij werkt één keer en verloopt over 7 dagen.",
+      "button": "Account maken"
+    },
+    "reset": {
+      "subject": "Je wachtwoord voor {app} resetten",
+      "eyebrow": "Wachtwoordreset",
+      "title": "Nieuw wachtwoord instellen",
+      "text": "Stel met de link hieronder een nieuw wachtwoord in. Hij werkt één keer en verloopt over 24 uur. Heb je hier niet om gevraagd, negeer deze e-mail dan.",
+      "button": "Nieuw wachtwoord instellen"
+    },
+    "test": {
+      "subject": "{app}: test-e-mail",
+      "eyebrow": "Test-e-mail",
+      "title": "E-mail werkt",
+      "text": "Dit bericht is verstuurd vanuit het beheer van {app}, dus de instellingen van de mailserver kloppen."
+    },
+    "fallback": "Werkt de knop niet? Open dan dit adres:"
   }
 }

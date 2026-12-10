@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Sí"
+  },
+  "item": {
+    "untitled": "Sin título"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "a. m.",
+    "pm": "p. m."
+  },
+  "date": {
+    "day": "{weekday}, {day} {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "lun",
+      "tue": "mar",
+      "wed": "mié",
+      "thu": "jue",
+      "fri": "vie",
+      "sat": "sáb",
+      "sun": "dom"
+    },
+    "month": {
+      "jan": "ene",
+      "feb": "feb",
+      "mar": "mar",
+      "apr": "abr",
+      "may": "may",
+      "jun": "jun",
+      "jul": "jul",
+      "aug": "ago",
+      "sep": "sept",
+      "oct": "oct",
+      "nov": "nov",
+      "dec": "dic"
+    }
+  },
+  "email": {
+    "signature": "Enviado por {app} desde {base_url}",
+    "reminder": {
+      "subject": "Recordatorio: {title}",
+      "eyebrow": "Recordatorio",
+      "when": "Cuándo",
+      "dataset": "Conjunto de datos",
+      "button": "Abrir en {app}",
+      "settings": "Recibes estos correos porque tienes activados los recordatorios por correo en tus ajustes."
+    },
+    "invite": {
+      "subject": "Te han invitado a {app}",
+      "eyebrow": "Invitación",
+      "title": "Te han invitado a {app}",
+      "text": "Crea tu cuenta con el enlace de abajo. Funciona una sola vez y caduca en 7 días.",
+      "button": "Crear tu cuenta"
+    },
+    "reset": {
+      "subject": "Restablece tu contraseña de {app}",
+      "eyebrow": "Restablecimiento de contraseña",
+      "title": "Establece una nueva contraseña",
+      "text": "Establece una nueva contraseña con el enlace de abajo. Funciona una sola vez y caduca en 24 horas. Si no lo has solicitado, ignora este correo.",
+      "button": "Establecer una nueva contraseña"
+    },
+    "test": {
+      "subject": "{app}: correo de prueba",
+      "eyebrow": "Correo de prueba",
+      "title": "El correo funciona",
+      "text": "Este mensaje se ha enviado desde la administración de {app}, así que los ajustes del servidor de correo son correctos."
+    },
+    "fallback": "Si el botón no funciona, abre esta dirección:"
   }
 }

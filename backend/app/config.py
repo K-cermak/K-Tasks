@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     oidc_client_secret: str | None = None
     oidc_provider_name: str = "SSO"
     oidc_auto_provision: bool = False
+    # Web Push keys; generated on first start and kept in the settings table when unset (SPEC 10).
+    vapid_public_key: str | None = None
+    vapid_private_key: str | None = None
+    vapid_contact: str | None = None
     trusted_proxies: Annotated[list[str], NoDecode] = []
     log_level: Literal["debug", "info", "warning", "error", "critical"] = "info"
 
@@ -99,6 +103,14 @@ class Settings(BaseSettings):
         if 0 < len(missing) < len(OIDC_VARIABLES):
             raise ValueError(
                 f"OIDC needs all three of {', '.join(OIDC_VARIABLES)}; missing {', '.join(missing)}"
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _check_vapid_complete(self) -> Settings:
+        if bool(self.vapid_public_key) != bool(self.vapid_private_key):
+            raise ValueError(
+                "APP_VAPID_PUBLIC_KEY and APP_VAPID_PRIVATE_KEY go together; set both or neither"
             )
         return self
 

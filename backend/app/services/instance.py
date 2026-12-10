@@ -6,7 +6,8 @@ from app.config import Settings
 from app.models import Setting
 from app.schemas.admin import InstanceSettings, InstanceSettingsUpdate, InstanceStatus
 from app.schemas.public import PublicConfig
-from app.services import accounts, captcha, limits, storage
+from app.services import accounts, captcha, limits, smtp, storage
+from app.services.notify import push
 from app.version import VERSION
 
 _REGISTRATION = "registration_enabled"
@@ -42,6 +43,8 @@ def public_config(settings: Settings, db: Session) -> PublicConfig:
         max_file_mb=limits.max_file_mb(db),
         file_types=limits.file_types(db),
         web_blocks_enabled=web_blocks_enabled(db),
+        email_enabled=smtp.enabled(db),
+        vapid_public_key=push.public_key(db, settings),
         captcha=captcha.public(db),
     )
 

@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "예"
+  },
+  "item": {
+    "untitled": "제목 없음"
+  },
+  "time": {
+    "twelve": "{half} {hour}:{minute}",
+    "am": "오전",
+    "pm": "오후"
+  },
+  "date": {
+    "day": "{month} {day}일 ({weekday})",
+    "day_time": "{day} {time}",
+    "weekday": {
+      "mon": "월",
+      "tue": "화",
+      "wed": "수",
+      "thu": "목",
+      "fri": "금",
+      "sat": "토",
+      "sun": "일"
+    },
+    "month": {
+      "jan": "1월",
+      "feb": "2월",
+      "mar": "3월",
+      "apr": "4월",
+      "may": "5월",
+      "jun": "6월",
+      "jul": "7월",
+      "aug": "8월",
+      "sep": "9월",
+      "oct": "10월",
+      "nov": "11월",
+      "dec": "12월"
+    }
+  },
+  "email": {
+    "signature": "{base_url}의 {app}에서 보냄",
+    "reminder": {
+      "subject": "리마인더: {title}",
+      "eyebrow": "리마인더",
+      "when": "일시",
+      "dataset": "데이터셋",
+      "button": "{app}에서 열기",
+      "settings": "설정에서 이메일 리마인더가 사용 설정되어 있어 이 이메일이 발송되었습니다."
+    },
+    "invite": {
+      "subject": "{app}에 초대되었습니다",
+      "eyebrow": "초대",
+      "title": "{app}에 초대되었습니다",
+      "text": "아래 링크로 계정을 만드세요. 링크는 한 번만 사용할 수 있으며 7일 후에 만료됩니다.",
+      "button": "계정 만들기"
+    },
+    "reset": {
+      "subject": "{app} 비밀번호 재설정",
+      "eyebrow": "비밀번호 재설정",
+      "title": "새 비밀번호 설정",
+      "text": "아래 링크로 새 비밀번호를 설정하세요. 링크는 한 번만 사용할 수 있으며 24시간 후에 만료됩니다. 직접 요청하지 않았다면 이 이메일을 무시하세요.",
+      "button": "새 비밀번호 설정"
+    },
+    "test": {
+      "subject": "{app}: 테스트 이메일",
+      "eyebrow": "테스트 이메일",
+      "title": "이메일이 정상적으로 작동합니다",
+      "text": "이 메시지는 {app}의 관리 페이지에서 보냈습니다. 메일 서버 설정이 올바릅니다."
+    },
+    "fallback": "버튼이 작동하지 않으면 다음 주소를 여세요:"
   }
 }

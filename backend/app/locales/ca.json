@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Sí"
+  },
+  "item": {
+    "untitled": "Sense títol"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "a. m.",
+    "pm": "p. m."
+  },
+  "date": {
+    "day": "{weekday}, {day} {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "dl.",
+      "tue": "dt.",
+      "wed": "dc.",
+      "thu": "dj.",
+      "fri": "dv.",
+      "sat": "ds.",
+      "sun": "dg."
+    },
+    "month": {
+      "jan": "de gen.",
+      "feb": "de febr.",
+      "mar": "de març",
+      "apr": "d’abr.",
+      "may": "de maig",
+      "jun": "de juny",
+      "jul": "de jul.",
+      "aug": "d’ag.",
+      "sep": "de set.",
+      "oct": "d’oct.",
+      "nov": "de nov.",
+      "dec": "de des."
+    }
+  },
+  "email": {
+    "signature": "Enviat per {app} des de {base_url}",
+    "reminder": {
+      "subject": "Recordatori: {title}",
+      "eyebrow": "Recordatori",
+      "when": "Quan",
+      "dataset": "Conjunt de dades",
+      "button": "Obre a {app}",
+      "settings": "Reps aquests correus perquè tens activats els recordatoris per correu electrònic a la configuració."
+    },
+    "invite": {
+      "subject": "Has rebut una invitació a {app}",
+      "eyebrow": "Invitació",
+      "title": "Has rebut una invitació a {app}",
+      "text": "Crea el teu compte amb l’enllaç següent. Funciona una sola vegada i caduca d’aquí a 7 dies.",
+      "button": "Crea el teu compte"
+    },
+    "reset": {
+      "subject": "Restableix la contrasenya de {app}",
+      "eyebrow": "Restabliment de la contrasenya",
+      "title": "Defineix una contrasenya nova",
+      "text": "Defineix una contrasenya nova amb l’enllaç següent. Funciona una sola vegada i caduca d’aquí a 24 hores. Si no ho has demanat, ignora aquest correu.",
+      "button": "Defineix una contrasenya nova"
+    },
+    "test": {
+      "subject": "{app}: correu de prova",
+      "eyebrow": "Correu de prova",
+      "title": "El correu electrònic funciona",
+      "text": "Aquest missatge s’ha enviat des de l’administració de {app}, així que la configuració del servidor de correu és correcta."
+    },
+    "fallback": "Si el botó no funciona, obre aquesta adreça:"
   }
 }

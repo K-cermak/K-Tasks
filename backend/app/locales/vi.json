@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Có"
+  },
+  "item": {
+    "untitled": "Không có tiêu đề"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "SA",
+    "pm": "CH"
+  },
+  "date": {
+    "day": "{weekday}, {day} {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "Th 2",
+      "tue": "Th 3",
+      "wed": "Th 4",
+      "thu": "Th 5",
+      "fri": "Th 6",
+      "sat": "Th 7",
+      "sun": "CN"
+    },
+    "month": {
+      "jan": "thg 1",
+      "feb": "thg 2",
+      "mar": "thg 3",
+      "apr": "thg 4",
+      "may": "thg 5",
+      "jun": "thg 6",
+      "jul": "thg 7",
+      "aug": "thg 8",
+      "sep": "thg 9",
+      "oct": "thg 10",
+      "nov": "thg 11",
+      "dec": "thg 12"
+    }
+  },
+  "email": {
+    "signature": "Được gửi bởi {app} tại {base_url}",
+    "reminder": {
+      "subject": "Lời nhắc: {title}",
+      "eyebrow": "Lời nhắc",
+      "when": "Thời gian",
+      "dataset": "Bộ dữ liệu",
+      "button": "Mở trong {app}",
+      "settings": "Bạn nhận được các email này vì lời nhắc qua email đang bật trong cài đặt của bạn."
+    },
+    "invite": {
+      "subject": "Bạn được mời tham gia {app}",
+      "eyebrow": "Lời mời",
+      "title": "Bạn được mời tham gia {app}",
+      "text": "Tạo tài khoản bằng đường liên kết bên dưới. Đường liên kết chỉ dùng được một lần và hết hạn sau 7 ngày.",
+      "button": "Tạo tài khoản"
+    },
+    "reset": {
+      "subject": "Đặt lại mật khẩu {app} của bạn",
+      "eyebrow": "Đặt lại mật khẩu",
+      "title": "Đặt mật khẩu mới",
+      "text": "Đặt mật khẩu mới bằng đường liên kết bên dưới. Đường liên kết chỉ dùng được một lần và hết hạn sau 24 giờ. Nếu bạn không yêu cầu việc này, hãy bỏ qua email này.",
+      "button": "Đặt mật khẩu mới"
+    },
+    "test": {
+      "subject": "{app}: email thử",
+      "eyebrow": "Email thử",
+      "title": "Email hoạt động",
+      "text": "Thư này được gửi từ phần quản trị của {app}, nghĩa là cài đặt máy chủ thư đã đúng."
+    },
+    "fallback": "Nếu nút không hoạt động, hãy mở địa chỉ này:"
   }
 }

@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Ya"
+  },
+  "item": {
+    "untitled": "Tanpa judul"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "AM",
+    "pm": "PM"
+  },
+  "date": {
+    "day": "{weekday}, {day} {month}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "Sen",
+      "tue": "Sel",
+      "wed": "Rab",
+      "thu": "Kam",
+      "fri": "Jum",
+      "sat": "Sab",
+      "sun": "Min"
+    },
+    "month": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "Mei",
+      "jun": "Jun",
+      "jul": "Jul",
+      "aug": "Agu",
+      "sep": "Sep",
+      "oct": "Okt",
+      "nov": "Nov",
+      "dec": "Des"
+    }
+  },
+  "email": {
+    "signature": "Dikirim oleh {app} di {base_url}",
+    "reminder": {
+      "subject": "Pengingat: {title}",
+      "eyebrow": "Pengingat",
+      "when": "Waktu",
+      "dataset": "Dataset",
+      "button": "Buka di {app}",
+      "settings": "Anda menerima email ini karena pengingat email diaktifkan di setelan Anda."
+    },
+    "invite": {
+      "subject": "Anda diundang ke {app}",
+      "eyebrow": "Undangan",
+      "title": "Anda diundang ke {app}",
+      "text": "Buat akun Anda dengan link di bawah. Link hanya berlaku sekali dan kedaluwarsa dalam 7 hari.",
+      "button": "Buat akun Anda"
+    },
+    "reset": {
+      "subject": "Reset sandi {app} Anda",
+      "eyebrow": "Reset sandi",
+      "title": "Setel sandi baru",
+      "text": "Setel sandi baru dengan link di bawah. Link hanya berlaku sekali dan kedaluwarsa dalam 24 jam. Jika Anda tidak memintanya, abaikan email ini.",
+      "button": "Setel sandi baru"
+    },
+    "test": {
+      "subject": "{app}: email uji",
+      "eyebrow": "Email uji",
+      "title": "Email berfungsi",
+      "text": "Pesan ini dikirim dari halaman administrasi {app}, jadi setelan server email sudah benar."
+    },
+    "fallback": "Jika tombol tidak berfungsi, buka alamat ini:"
   }
 }

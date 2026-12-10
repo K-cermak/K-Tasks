@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Ja"
+  },
+  "item": {
+    "untitled": "Uden titel"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "AM",
+    "pm": "PM"
+  },
+  "date": {
+    "day": "{weekday} {day}. {month}",
+    "day_time": "{day} kl. {time}",
+    "weekday": {
+      "mon": "man.",
+      "tue": "tirs.",
+      "wed": "ons.",
+      "thu": "tors.",
+      "fri": "fre.",
+      "sat": "lør.",
+      "sun": "søn."
+    },
+    "month": {
+      "jan": "jan.",
+      "feb": "feb.",
+      "mar": "mar.",
+      "apr": "apr.",
+      "may": "maj",
+      "jun": "jun.",
+      "jul": "jul.",
+      "aug": "aug.",
+      "sep": "sep.",
+      "oct": "okt.",
+      "nov": "nov.",
+      "dec": "dec."
+    }
+  },
+  "email": {
+    "signature": "Sendt af {app} på {base_url}",
+    "reminder": {
+      "subject": "Påmindelse: {title}",
+      "eyebrow": "Påmindelse",
+      "when": "Hvornår",
+      "dataset": "Datasæt",
+      "button": "Åbn i {app}",
+      "settings": "Du får disse e-mails, fordi påmindelser via e-mail er slået til i dine indstillinger."
+    },
+    "invite": {
+      "subject": "Du er inviteret til {app}",
+      "eyebrow": "Invitation",
+      "title": "Du er inviteret til {app}",
+      "text": "Opret din konto med linket nedenfor. Det virker én gang og udløber om 7 dage.",
+      "button": "Opret din konto"
+    },
+    "reset": {
+      "subject": "Nulstil din adgangskode til {app}",
+      "eyebrow": "Nulstilling af adgangskode",
+      "title": "Vælg en ny adgangskode",
+      "text": "Vælg en ny adgangskode med linket nedenfor. Det virker én gang og udløber om 24 timer. Hvis du ikke har bedt om dette, kan du se bort fra denne e-mail.",
+      "button": "Vælg en ny adgangskode"
+    },
+    "test": {
+      "subject": "{app}: test-e-mail",
+      "eyebrow": "Test-e-mail",
+      "title": "E-mail virker",
+      "text": "Denne besked blev sendt fra administrationen af {app}, så mailserverens indstillinger er korrekte."
+    },
+    "fallback": "Hvis knappen ikke virker, så åbn denne adresse:"
   }
 }

@@ -6,17 +6,20 @@ from sqlalchemy.orm import Session
 
 from app.models import Attachment, Block, Dataset, Item, Option, Property, User
 from app.schemas.sync import Op, OpResult
+from app.services import reminders
 from app.services.merge.core import Conflicts, OpGoneError, OpRejectedError
 from app.services.merge.layout import Layout
 
 
 class Batch(Layout):
-    """Applies ops in the caller's transaction; finish() writes the conflict copies."""
+    """Applies ops in the caller's transaction; finish() writes the conflict copies and brings the
+    reminder schedule up to date."""
 
     def __init__(self, db: Session, user: User, device_id: str) -> None:
         super().__init__(db, user, device_id)
         self.snapshots = {}
         self.conflicts = Conflicts()
+        self.start_seq = user.seq
 
     def apply(self, op: Op) -> OpResult:
         conflicts = Conflicts()
@@ -49,6 +52,8 @@ class Batch(Layout):
 
     def finish(self) -> None:
         self.copy_conflicts()
+        # The reminder schedule follows every change of this batch (SPEC 10).
+        reminders.refresh_changed(self.db, self.user, self.start_seq)
 
     def purge_dataset(self, dataset: Dataset, at: int) -> None:
         del at

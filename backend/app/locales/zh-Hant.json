@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "是"
+  },
+  "item": {
+    "untitled": "未命名"
+  },
+  "time": {
+    "twelve": "{half}{hour}:{minute}",
+    "am": "上午",
+    "pm": "下午"
+  },
+  "date": {
+    "day": "{month}{day}日 {weekday}",
+    "day_time": "{day} {time}",
+    "weekday": {
+      "mon": "週一",
+      "tue": "週二",
+      "wed": "週三",
+      "thu": "週四",
+      "fri": "週五",
+      "sat": "週六",
+      "sun": "週日"
+    },
+    "month": {
+      "jan": "1月",
+      "feb": "2月",
+      "mar": "3月",
+      "apr": "4月",
+      "may": "5月",
+      "jun": "6月",
+      "jul": "7月",
+      "aug": "8月",
+      "sep": "9月",
+      "oct": "10月",
+      "nov": "11月",
+      "dec": "12月"
+    }
+  },
+  "email": {
+    "signature": "由 {base_url} 上的 {app} 寄出",
+    "reminder": {
+      "subject": "提醒：{title}",
+      "eyebrow": "提醒",
+      "when": "時間",
+      "dataset": "資料集",
+      "button": "在 {app} 中開啟",
+      "settings": "你收到這些郵件，是因為你在設定中開啟了電子郵件提醒。"
+    },
+    "invite": {
+      "subject": "你已受邀加入 {app}",
+      "eyebrow": "邀請",
+      "title": "你已受邀加入 {app}",
+      "text": "請透過下方連結建立帳戶。連結只能使用一次，7 天後失效。",
+      "button": "建立帳戶"
+    },
+    "reset": {
+      "subject": "重設你的 {app} 密碼",
+      "eyebrow": "密碼重設",
+      "title": "設定新密碼",
+      "text": "請透過下方連結設定新密碼。連結只能使用一次，24 小時後失效。如果你沒有提出這項要求，請忽略這封郵件。",
+      "button": "設定新密碼"
+    },
+    "test": {
+      "subject": "{app}：測試郵件",
+      "eyebrow": "測試郵件",
+      "title": "電子郵件運作正常",
+      "text": "這封郵件是從 {app} 的管理頁面寄出的，表示郵件伺服器設定正確。"
+    },
+    "fallback": "如果按鈕無法使用，請開啟這個網址："
   }
 }

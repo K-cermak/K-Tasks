@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Igen"
+  },
+  "item": {
+    "untitled": "Névtelen"
+  },
+  "time": {
+    "twelve": "{half} {hour}:{minute}",
+    "am": "de.",
+    "pm": "du."
+  },
+  "date": {
+    "day": "{month} {day}., {weekday}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "H",
+      "tue": "K",
+      "wed": "Sze",
+      "thu": "Cs",
+      "fri": "P",
+      "sat": "Szo",
+      "sun": "V"
+    },
+    "month": {
+      "jan": "jan.",
+      "feb": "febr.",
+      "mar": "márc.",
+      "apr": "ápr.",
+      "may": "máj.",
+      "jun": "jún.",
+      "jul": "júl.",
+      "aug": "aug.",
+      "sep": "szept.",
+      "oct": "okt.",
+      "nov": "nov.",
+      "dec": "dec."
+    }
+  },
+  "email": {
+    "signature": "Küldte: {app}, {base_url}",
+    "reminder": {
+      "subject": "Emlékeztető: {title}",
+      "eyebrow": "Emlékeztető",
+      "when": "Mikor",
+      "dataset": "Adatkészlet",
+      "button": "Megnyitás itt: {app}",
+      "settings": "Azért kapod ezeket az e-maileket, mert a beállításaidban be vannak kapcsolva az e-mailes emlékeztetők."
+    },
+    "invite": {
+      "subject": "Meghívást kaptál ide: {app}",
+      "eyebrow": "Meghívó",
+      "title": "Meghívást kaptál ide: {app}",
+      "text": "Hozd létre a fiókodat az alábbi linkkel. Egyszer használható, és 7 nap múlva lejár.",
+      "button": "Fiók létrehozása"
+    },
+    "reset": {
+      "subject": "{app}: jelszó visszaállítása",
+      "eyebrow": "Jelszó-visszaállítás",
+      "title": "Új jelszó beállítása",
+      "text": "Állíts be új jelszót az alábbi linkkel. Egyszer használható, és 24 óra múlva lejár. Ha nem te kérted, hagyd figyelmen kívül ezt az e-mailt.",
+      "button": "Új jelszó beállítása"
+    },
+    "test": {
+      "subject": "{app}: teszt e-mail",
+      "eyebrow": "Teszt e-mail",
+      "title": "Az e-mail működik",
+      "text": "Ezt az üzenetet a(z) {app} adminisztrációjából küldték, tehát a levelezőszerver beállításai helyesek."
+    },
+    "fallback": "Ha a gomb nem működik, nyisd meg ezt a címet:"
   }
 }

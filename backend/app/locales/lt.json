@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Taip"
+  },
+  "item": {
+    "untitled": "Be pavadinimo"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "priešpiet",
+    "pm": "popiet"
+  },
+  "date": {
+    "day": "{month} {day} d., {weekday}",
+    "day_time": "{day}, {time}",
+    "weekday": {
+      "mon": "pr",
+      "tue": "an",
+      "wed": "tr",
+      "thu": "kt",
+      "fri": "pn",
+      "sat": "št",
+      "sun": "sk"
+    },
+    "month": {
+      "jan": "saus.",
+      "feb": "vas.",
+      "mar": "kov.",
+      "apr": "bal.",
+      "may": "geg.",
+      "jun": "birž.",
+      "jul": "liep.",
+      "aug": "rugp.",
+      "sep": "rugs.",
+      "oct": "spal.",
+      "nov": "lapkr.",
+      "dec": "gruod."
+    }
+  },
+  "email": {
+    "signature": "Išsiuntė {app} iš {base_url}",
+    "reminder": {
+      "subject": "Priminimas: {title}",
+      "eyebrow": "Priminimas",
+      "when": "Kada",
+      "dataset": "Duomenų rinkinys",
+      "button": "Atidaryti programoje {app}",
+      "settings": "Šiuos laiškus gaunate, nes nustatymuose įjungti priminimai el. paštu."
+    },
+    "invite": {
+      "subject": "Esate pakviesti į {app}",
+      "eyebrow": "Pakvietimas",
+      "title": "Esate pakviesti į {app}",
+      "text": "Sukurkite paskyrą naudodami toliau pateiktą nuorodą. Ji veikia vieną kartą ir nustoja galioti po 7 dienų.",
+      "button": "Sukurti paskyrą"
+    },
+    "reset": {
+      "subject": "{app} slaptažodžio nustatymas iš naujo",
+      "eyebrow": "Slaptažodžio nustatymas iš naujo",
+      "title": "Naujo slaptažodžio nustatymas",
+      "text": "Nustatykite naują slaptažodį naudodami toliau pateiktą nuorodą. Ji veikia vieną kartą ir nustoja galioti po 24 valandų. Jei to neprašėte, nekreipkite dėmesio į šį laišką.",
+      "button": "Nustatyti naują slaptažodį"
+    },
+    "test": {
+      "subject": "{app}: bandomasis laiškas",
+      "eyebrow": "Bandomasis laiškas",
+      "title": "El. paštas veikia",
+      "text": "Šis laiškas išsiųstas iš {app} administravimo skyriaus, vadinasi, pašto serverio nustatymai teisingi."
+    },
+    "fallback": "Jei mygtukas neveikia, atidarykite šį adresą:"
   }
 }

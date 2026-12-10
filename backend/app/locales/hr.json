@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Da"
+  },
+  "item": {
+    "untitled": "Bez naslova"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "AM",
+    "pm": "PM"
+  },
+  "date": {
+    "day": "{weekday}, {day}. {month}",
+    "day_time": "{day} u {time}",
+    "weekday": {
+      "mon": "pon",
+      "tue": "uto",
+      "wed": "sri",
+      "thu": "čet",
+      "fri": "pet",
+      "sat": "sub",
+      "sun": "ned"
+    },
+    "month": {
+      "jan": "sij",
+      "feb": "velj",
+      "mar": "ožu",
+      "apr": "tra",
+      "may": "svi",
+      "jun": "lip",
+      "jul": "srp",
+      "aug": "kol",
+      "sep": "ruj",
+      "oct": "lis",
+      "nov": "stu",
+      "dec": "pro"
+    }
+  },
+  "email": {
+    "signature": "Poslala aplikacija {app} s adrese {base_url}",
+    "reminder": {
+      "subject": "Podsjetnik: {title}",
+      "eyebrow": "Podsjetnik",
+      "when": "Kada",
+      "dataset": "Skup podataka",
+      "button": "Otvori u aplikaciji {app}",
+      "settings": "Ove e-poruke primate jer su u vašim postavkama uključeni podsjetnici e-poštom."
+    },
+    "invite": {
+      "subject": "Pozvani ste u aplikaciju {app}",
+      "eyebrow": "Pozivnica",
+      "title": "Pozvani ste u aplikaciju {app}",
+      "text": "Izradite račun putem poveznice u nastavku. Vrijedi jednom i istječe za 7 dana.",
+      "button": "Izradite račun"
+    },
+    "reset": {
+      "subject": "Ponovno postavljanje zaporke za {app}",
+      "eyebrow": "Ponovno postavljanje zaporke",
+      "title": "Postavite novu zaporku",
+      "text": "Postavite novu zaporku putem poveznice u nastavku. Vrijedi jednom i istječe za 24 sata. Ako to niste zatražili, zanemarite ovu e-poruku.",
+      "button": "Postavite novu zaporku"
+    },
+    "test": {
+      "subject": "{app}: probna e-poruka",
+      "eyebrow": "Probna e-poruka",
+      "title": "E-pošta radi",
+      "text": "Ova je poruka poslana iz administracije aplikacije {app}, dakle postavke poslužitelja e-pošte su ispravne."
+    },
+    "fallback": "Ako gumb ne radi, otvorite ovu adresu:"
   }
 }

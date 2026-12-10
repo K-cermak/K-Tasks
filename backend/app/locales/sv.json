@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Ja"
+  },
+  "item": {
+    "untitled": "Namnlös"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "fm",
+    "pm": "em"
+  },
+  "date": {
+    "day": "{weekday} {day} {month}",
+    "day_time": "{day} kl. {time}",
+    "weekday": {
+      "mon": "mån",
+      "tue": "tis",
+      "wed": "ons",
+      "thu": "tors",
+      "fri": "fre",
+      "sat": "lör",
+      "sun": "sön"
+    },
+    "month": {
+      "jan": "jan.",
+      "feb": "feb.",
+      "mar": "mars",
+      "apr": "apr.",
+      "may": "maj",
+      "jun": "juni",
+      "jul": "juli",
+      "aug": "aug.",
+      "sep": "sep.",
+      "oct": "okt.",
+      "nov": "nov.",
+      "dec": "dec."
+    }
+  },
+  "email": {
+    "signature": "Skickat av {app} på {base_url}",
+    "reminder": {
+      "subject": "Påminnelse: {title}",
+      "eyebrow": "Påminnelse",
+      "when": "När",
+      "dataset": "Datamängd",
+      "button": "Öppna i {app}",
+      "settings": "Du får de här mejlen eftersom påminnelser via e-post är på i dina inställningar."
+    },
+    "invite": {
+      "subject": "Du har blivit inbjuden till {app}",
+      "eyebrow": "Inbjudan",
+      "title": "Du har blivit inbjuden till {app}",
+      "text": "Skapa ditt konto med länken nedan. Den fungerar en gång och upphör om 7 dagar.",
+      "button": "Skapa ditt konto"
+    },
+    "reset": {
+      "subject": "Återställ ditt lösenord för {app}",
+      "eyebrow": "Lösenordsåterställning",
+      "title": "Välj ett nytt lösenord",
+      "text": "Välj ett nytt lösenord med länken nedan. Den fungerar en gång och upphör om 24 timmar. Om du inte har bett om detta kan du ignorera det här mejlet.",
+      "button": "Välj ett nytt lösenord"
+    },
+    "test": {
+      "subject": "{app}: testmejl",
+      "eyebrow": "Testmejl",
+      "title": "E-posten fungerar",
+      "text": "Det här meddelandet skickades från administrationen av {app}, så inställningarna för e-postservern är rätt."
+    },
+    "fallback": "Om knappen inte fungerar kan du öppna den här adressen:"
   }
 }

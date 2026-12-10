@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "是"
+  },
+  "item": {
+    "untitled": "无标题"
+  },
+  "time": {
+    "twelve": "{half}{hour}:{minute}",
+    "am": "上午",
+    "pm": "下午"
+  },
+  "date": {
+    "day": "{month}{day}日{weekday}",
+    "day_time": "{day} {time}",
+    "weekday": {
+      "mon": "周一",
+      "tue": "周二",
+      "wed": "周三",
+      "thu": "周四",
+      "fri": "周五",
+      "sat": "周六",
+      "sun": "周日"
+    },
+    "month": {
+      "jan": "1月",
+      "feb": "2月",
+      "mar": "3月",
+      "apr": "4月",
+      "may": "5月",
+      "jun": "6月",
+      "jul": "7月",
+      "aug": "8月",
+      "sep": "9月",
+      "oct": "10月",
+      "nov": "11月",
+      "dec": "12月"
+    }
+  },
+  "email": {
+    "signature": "由 {base_url} 上的 {app} 发送",
+    "reminder": {
+      "subject": "提醒：{title}",
+      "eyebrow": "提醒",
+      "when": "时间",
+      "dataset": "数据集",
+      "button": "在 {app} 中打开",
+      "settings": "你收到这些邮件，是因为你在设置中开启了电子邮件提醒。"
+    },
+    "invite": {
+      "subject": "你已受邀加入 {app}",
+      "eyebrow": "邀请",
+      "title": "你已受邀加入 {app}",
+      "text": "请通过下方链接创建账号。链接仅可使用一次，7 天后失效。",
+      "button": "创建账号"
+    },
+    "reset": {
+      "subject": "重置你的 {app} 密码",
+      "eyebrow": "密码重置",
+      "title": "设置新密码",
+      "text": "请通过下方链接设置新密码。链接仅可使用一次，24 小时后失效。如果你没有发起此请求，请忽略这封邮件。",
+      "button": "设置新密码"
+    },
+    "test": {
+      "subject": "{app}：测试邮件",
+      "eyebrow": "测试邮件",
+      "title": "电子邮件工作正常",
+      "text": "这封邮件是从 {app} 的管理页面发送的，说明邮件服务器设置正确。"
+    },
+    "fallback": "如果按钮无法使用，请打开此地址："
   }
 }

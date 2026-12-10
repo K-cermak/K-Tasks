@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Ja"
+  },
+  "item": {
+    "untitled": "Uten tittel"
+  },
+  "time": {
+    "twelve": "{hour}:{minute} {half}",
+    "am": "a.m.",
+    "pm": "p.m."
+  },
+  "date": {
+    "day": "{weekday} {day}. {month}",
+    "day_time": "{day} kl. {time}",
+    "weekday": {
+      "mon": "man.",
+      "tue": "tir.",
+      "wed": "ons.",
+      "thu": "tor.",
+      "fri": "fre.",
+      "sat": "lør.",
+      "sun": "søn."
+    },
+    "month": {
+      "jan": "jan.",
+      "feb": "feb.",
+      "mar": "mar.",
+      "apr": "apr.",
+      "may": "mai",
+      "jun": "jun.",
+      "jul": "jul.",
+      "aug": "aug.",
+      "sep": "sep.",
+      "oct": "okt.",
+      "nov": "nov.",
+      "dec": "des."
+    }
+  },
+  "email": {
+    "signature": "Sendt av {app} på {base_url}",
+    "reminder": {
+      "subject": "Påminnelse: {title}",
+      "eyebrow": "Påminnelse",
+      "when": "Når",
+      "dataset": "Datasett",
+      "button": "Åpne i {app}",
+      "settings": "Du får disse e-postene fordi påminnelser på e-post er slått på i innstillingene dine."
+    },
+    "invite": {
+      "subject": "Du er invitert til {app}",
+      "eyebrow": "Invitasjon",
+      "title": "Du er invitert til {app}",
+      "text": "Opprett kontoen din med lenken nedenfor. Den fungerer én gang og utløper om 7 dager.",
+      "button": "Opprett kontoen din"
+    },
+    "reset": {
+      "subject": "Tilbakestill passordet ditt for {app}",
+      "eyebrow": "Tilbakestilling av passord",
+      "title": "Velg et nytt passord",
+      "text": "Velg et nytt passord med lenken nedenfor. Den fungerer én gang og utløper om 24 timer. Hvis du ikke har bedt om dette, kan du se bort fra denne e-posten.",
+      "button": "Velg et nytt passord"
+    },
+    "test": {
+      "subject": "{app}: test-e-post",
+      "eyebrow": "Test-e-post",
+      "title": "E-post fungerer",
+      "text": "Denne meldingen ble sendt fra administrasjonen av {app}, så innstillingene for e-postserveren er riktige."
+    },
+    "fallback": "Hvis knappen ikke fungerer, åpner du denne adressen:"
   }
 }

@@ -179,3 +179,23 @@ class StorageStatus(BaseModel):
     used_bytes: int
     limit_bytes: int | None = Field(description="None when unlimited")
     full: bool = Field(description="At or over the limit: no new items, images or files")
+
+
+class PushKeys(BaseModel):
+    p256dh: str = Field(max_length=200)
+    auth: str = Field(max_length=100)
+
+
+class PushSubscriptionIn(BaseModel):
+    """What the browser's PushSubscription.toJSON() gives."""
+
+    endpoint: str = Field(max_length=2000)
+    keys: PushKeys
+
+
+class PushEndpoint(BaseModel):
+    endpoint: str = Field(max_length=2000)
+
+
+class PasswordResetRequest(BaseModel):
+    email: str = Field(max_length=320)

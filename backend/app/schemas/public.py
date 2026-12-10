@@ -32,4 +32,6 @@ class PublicConfig(BaseModel):
     max_file_mb: int
     file_types: list[str] = Field(description="Extensions of other files that may be attached")
     web_blocks_enabled: bool = Field(description="Off shows existing web blocks as links")
+    email_enabled: bool = Field(description="Whether a mail server is set up; e-mail features hide without")
+    vapid_public_key: str | None = Field(description="For subscribing to push notifications")
     captcha: PublicCaptcha | None = Field(description="None when no captcha is configured")

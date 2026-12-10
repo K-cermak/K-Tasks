@@ -7,5 +7,72 @@
   },
   "conversion": {
     "yes": "Evet"
+  },
+  "item": {
+    "untitled": "Başlıksız"
+  },
+  "time": {
+    "twelve": "{half} {hour}:{minute}",
+    "am": "ÖÖ",
+    "pm": "ÖS"
+  },
+  "date": {
+    "day": "{day} {month} {weekday}",
+    "day_time": "{day} {time}",
+    "weekday": {
+      "mon": "Pzt",
+      "tue": "Sal",
+      "wed": "Çar",
+      "thu": "Per",
+      "fri": "Cum",
+      "sat": "Cmt",
+      "sun": "Paz"
+    },
+    "month": {
+      "jan": "Oca",
+      "feb": "Şub",
+      "mar": "Mar",
+      "apr": "Nis",
+      "may": "May",
+      "jun": "Haz",
+      "jul": "Tem",
+      "aug": "Ağu",
+      "sep": "Eyl",
+      "oct": "Eki",
+      "nov": "Kas",
+      "dec": "Ara"
+    }
+  },
+  "email": {
+    "signature": "{app} tarafından {base_url} adresinden gönderildi",
+    "reminder": {
+      "subject": "Hatırlatıcı: {title}",
+      "eyebrow": "Hatırlatıcı",
+      "when": "Ne zaman",
+      "dataset": "Veri kümesi",
+      "button": "{app} uygulamasında aç",
+      "settings": "Ayarlarınızda e-posta hatırlatıcıları açık olduğu için bu e-postaları alıyorsunuz."
+    },
+    "invite": {
+      "subject": "{app} uygulamasına davet edildiniz",
+      "eyebrow": "Davet",
+      "title": "{app} uygulamasına davet edildiniz",
+      "text": "Aşağıdaki bağlantıyla hesabınızı oluşturun. Bağlantı bir kez çalışır ve 7 gün sonra geçerliliğini yitirir.",
+      "button": "Hesabınızı oluşturun"
+    },
+    "reset": {
+      "subject": "{app} şifrenizi sıfırlayın",
+      "eyebrow": "Şifre sıfırlama",
+      "title": "Yeni şifre belirleyin",
+      "text": "Aşağıdaki bağlantıyla yeni bir şifre belirleyin. Bağlantı bir kez çalışır ve 24 saat sonra geçerliliğini yitirir. Bu isteği siz yapmadıysanız bu e-postayı dikkate almayın.",
+      "button": "Yeni şifre belirleyin"
+    },
+    "test": {
+      "subject": "{app}: test e-postası",
+      "eyebrow": "Test e-postası",
+      "title": "E-posta çalışıyor",
+      "text": "Bu mesaj {app} yönetim bölümünden gönderildi; yani posta sunucusu ayarları doğru."
+    },
+    "fallback": "Düğme çalışmazsa şu adresi açın:"
   }
 }
