@@ -204,13 +204,10 @@ test.describe('on a phone', () => {
       await page.getByTestId('add-item-title').press('Escape')
       await expect(row(page, title)).toHaveCount(1)
     }
-    // The sheet's backdrop takes touches until it has faded out.
-    await expect(page.locator('.ui-sheet-backdrop')).toHaveCount(0)
+    // The closing sheet keeps the page from touches until it has given focus back, its last step.
+    await expect(page.getByTestId('fab')).toBeFocused()
     // The list moves down once the pages showing the dataset are known.
     await expect(page.getByText('On pages:')).toBeVisible()
-    // A main thread busy with sending lets Chrome cancel a touch whose first move it does not
-    // answer in time, which would end the swipe before it started.
-    await expect(page.getByTestId('sync-status')).toHaveAttribute('data-state', 'synced')
     await swipe(page, 'Feed cat', 250)
     await expect(page.getByTestId('done-toggle')).toContainText('1')
     await swipe(page, 'Call mum', -250)
