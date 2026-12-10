@@ -62,11 +62,12 @@ describe('outbox coalescing', () => {
     ])
   })
 
-  it('forgets a row that never reached the server', async () => {
+  it('keeps the create of a row the server never saw ahead of its purge', async () => {
     const db = testDatabase()
     await upsert(db, { title: 'Oops' })
     await purge(db, 0)
-    expect(await db.outbox.count()).toBe(0)
+    const entries = await db.outbox.orderBy('seq').toArray()
+    expect(entries.map((e) => e.kind)).toEqual(['upsert', 'purge'])
   })
 
   it('replaces pending edits with a purge once the server has the row', async () => {

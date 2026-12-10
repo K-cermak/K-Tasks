@@ -232,11 +232,36 @@ describe('repositories', () => {
     ])
   })
 
-  it('forgets a row the server never saw', async () => {
+  it('sends the purge of a row the server never saw after its create', async () => {
     const db = testDatabase()
     const ds = await dataset(db)
     await purge('dataset', ds, db)
-    expect(await db.outbox.count()).toBe(0)
+    const entries = await db.outbox.orderBy('seq').toArray()
+    expect(entries.map((e) => [e.entity, e.kind])).toEqual([
+      ['dataset', 'upsert'],
+      ['dataset', 'purge'],
+    ])
+  })
+
+  it("keeps a block's create naming the column it left, ahead of the column's purge", async () => {
+    const db = testDatabase()
+    const page = await create('page', { name: 'P', position: 'a0' }, db)
+    const row = await create('row', { page_id: page, position: 'a0' }, db)
+    const first = await create('column', { row_id: row, width: 6, position: 'a0' }, db)
+    const second = await create('column', { row_id: row, width: 6, position: 'a1' }, db)
+    const block = await create(
+      'block',
+      { page_id: page, column_id: first, position: 'a0', kind: 'divider' },
+      db,
+    )
+    await create('row', { page_id: page, position: 'a1' }, db)
+    await update('block', block, { column_id: second }, db)
+    await purge('column', first, db)
+    const entries = await db.outbox.orderBy('seq').toArray()
+    expect(entries.filter((e) => e.entityId === first).map((e) => e.kind)).toEqual([
+      'upsert',
+      'purge',
+    ])
   })
 
   it('keeps property and option names unique as the server does', async () => {

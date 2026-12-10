@@ -96,7 +96,9 @@ export async function enqueueUpsert(
 }
 
 /**
- * Records a purge. A row the server has never seen is simply forgotten, along with its pending ops.
+ * Records a purge. Unsent edits of a row the server has go, as the purge supersedes them. A row
+ * the server has never seen keeps its pending create ahead of the purge: other ops may still
+ * refer to it, such as a block's create naming the column it was first put in.
  * Must run inside a transaction that includes the outbox.
  */
 export async function enqueuePurge(
@@ -106,23 +108,21 @@ export async function enqueuePurge(
   serverSeq: number,
   derived = false,
 ): Promise<void> {
-  const entries = await entriesFor(db, entity, entityId).toArray()
-  const unsent = entries.filter((e) => !e.inFlight)
-  await db.outbox.bulkDelete(unsent.map((e) => e.seq!))
-  const neverSent = serverSeq === 0 && entries.every((e) => !e.inFlight)
-  if (!neverSent) {
-    await db.outbox.add({
-      opId: crypto.randomUUID(),
-      entity,
-      entityId,
-      kind: 'purge',
-      fields: {},
-      baseSeq: serverSeq,
-      editedAt: Date.now(),
-      inFlight: 0,
-      derived: derived ? 1 : 0,
-    })
+  if (serverSeq > 0) {
+    const unsent = (await entriesFor(db, entity, entityId).toArray()).filter((e) => !e.inFlight)
+    await db.outbox.bulkDelete(unsent.map((e) => e.seq!))
   }
+  await db.outbox.add({
+    opId: crypto.randomUUID(),
+    entity,
+    entityId,
+    kind: 'purge',
+    fields: {},
+    baseSeq: serverSeq,
+    editedAt: Date.now(),
+    inFlight: 0,
+    derived: derived ? 1 : 0,
+  })
   localWrites.dispatchEvent(new Event('write'))
 }
 
