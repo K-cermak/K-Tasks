@@ -8,6 +8,7 @@ import {
   moveBlock,
   pageModel,
   ratio,
+  removeBlock,
   type LayoutChange,
   type PageGeometry,
   type PageModel,
@@ -272,6 +273,20 @@ describe('commands and gaps', () => {
       ['block', 'new1', 'create', 'new3'],
     ])
     expect(changes[2]).toMatchObject({ fields: { kind: 'divider', page_id: 'p' } })
+  })
+
+  it('removes a block, an emptied column handing its width on, an emptied row going too', () => {
+    expect(summary(removeBlock(model, 'b'))).toEqual([['block', 'b', 'purge', null]])
+    expect(summary(removeBlock(model, 'c'))).toEqual([
+      ['block', 'c', 'purge', null],
+      ['column', 'r0c0', 'update', 12],
+      ['column', 'r0c1', 'purge', null],
+    ])
+    expect(summary(removeBlock(model, 'd'))).toEqual([
+      ['block', 'd', 'purge', null],
+      ['column', 'r1c0', 'purge', null],
+      ['row', 'r1', 'purge', null],
+    ])
   })
 
   it('drags a gap in twelfths, never below two, and shows the ratio', () => {

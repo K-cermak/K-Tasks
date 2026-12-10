@@ -157,7 +157,7 @@ export type LayoutChange =
       kind: 'update'
       fields: Record<string, unknown>
     }
-  | { entity: 'row' | 'column'; id: string; kind: 'purge' }
+  | { entity: 'row' | 'column' | 'block'; id: string; kind: 'purge' }
 
 const between = (list: { position: string }[], index: number) =>
   generateKeyBetween(list[index - 1]?.position ?? null, list[index]?.position ?? null)
@@ -356,6 +356,32 @@ export function addBlock(
     ...changes,
     { entity: 'block', id: block, kind: 'create', fields: { ...fields, ...place.fields } },
   ]
+}
+
+/**
+ * The changes that take a block off its page (SPEC 7.2): a column it leaves empty goes and hands
+ * its width to its left neighbour (or right), and a row left empty goes too.
+ */
+export function removeBlock(page: PageModel, blockId: string): LayoutChange[] {
+  const source = locate(page, blockId)
+  if (!source) return []
+  const { row, column } = source
+  const changes: LayoutChange[] = [{ entity: 'block', id: blockId, kind: 'purge' }]
+  if (column.blocks.length > 1) return changes
+  const at = row.columns.indexOf(column)
+  const rest = row.columns.filter((c) => c.id !== column.id)
+  const heir = rest[Math.max(0, at - 1)]
+  if (heir) {
+    changes.push({
+      entity: 'column',
+      id: heir.id,
+      kind: 'update',
+      fields: { width: heir.width + column.width },
+    })
+  }
+  changes.push({ entity: 'column', id: column.id, kind: 'purge' })
+  if (!rest.length) changes.push({ entity: 'row', id: row.id, kind: 'purge' })
+  return changes
 }
 
 /** Widths of two neighbouring columns while their gap is dragged by some twelfths (SPEC 7.2). */
