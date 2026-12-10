@@ -17,6 +17,9 @@ _DIRECTIVES = {
     "connect-src": "'self'",
     "manifest-src": "'self'",
     "worker-src": "'self'",
+    # Web blocks (SPEC 7.7). Allowed even while an admin has them turned off: the service worker
+    # keeps index.html with the headers it was first fetched with.
+    "frame-src": "'self' https:",
     "object-src": "'none'",
     "base-uri": "'self'",
     "form-action": "'self'",

@@ -54,6 +54,7 @@ FileExtension = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]{1,16}$")]
 
 class InstanceSettings(BaseModel):
     registration_enabled: bool
+    web_blocks_enabled: bool
     default_storage_limit_bytes: int | None = Field(description="None when unlimited")
     trash_retention_days: int = Field(
         description="0 when items, datasets and pages stay in the trash until deleted by hand"
@@ -66,6 +67,7 @@ class InstanceSettings(BaseModel):
 
 class InstanceSettingsUpdate(BaseModel):
     registration_enabled: bool | None = None
+    web_blocks_enabled: bool | None = None
     # Sent as null, it makes the default unlimited; left out, it stays as it is.
     default_storage_limit_bytes: Annotated[int, Field(ge=0)] | None = None
     trash_retention_days: Annotated[int, Field(ge=0, le=3650)] | None = None

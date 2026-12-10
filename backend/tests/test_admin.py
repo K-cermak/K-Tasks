@@ -303,3 +303,13 @@ def test_instance_limits_default_update_and_validation(admin: TestClient) -> Non
         {"session_days": 3651},
     ):
         assert admin.patch("/api/v1/admin/settings", json=invalid).status_code == 422, invalid
+
+
+def test_web_blocks_can_be_turned_off(admin: TestClient, client: TestClient) -> None:
+    assert admin.get("/api/v1/admin/settings").json()["web_blocks_enabled"] is True
+    assert client.get("/api/v1/config").json()["web_blocks_enabled"] is True
+    changed = admin.patch("/api/v1/admin/settings", json={"web_blocks_enabled": False}).json()
+    assert changed["web_blocks_enabled"] is False
+    assert client.get("/api/v1/config").json()["web_blocks_enabled"] is False
+    # Turning them off hides them in the clients only; the policy keeps allowing the frames.
+    assert "frame-src 'self' https:" in client.get("/").headers["content-security-policy"]

@@ -31,4 +31,5 @@ class PublicConfig(BaseModel):
     max_image_mb: int
     max_file_mb: int
     file_types: list[str] = Field(description="Extensions of other files that may be attached")
+    web_blocks_enabled: bool = Field(description="Off shows existing web blocks as links")
     captcha: PublicCaptcha | None = Field(description="None when no captcha is configured")

@@ -1173,6 +1173,8 @@ export interface components {
         InstanceSettings: {
             /** Registration Enabled */
             registration_enabled: boolean;
+            /** Web Blocks Enabled */
+            web_blocks_enabled: boolean;
             /**
              * Default Storage Limit Bytes
              * @description None when unlimited
@@ -1196,6 +1198,8 @@ export interface components {
         InstanceSettingsUpdate: {
             /** Registration Enabled */
             registration_enabled?: boolean | null;
+            /** Web Blocks Enabled */
+            web_blocks_enabled?: boolean | null;
             /** Default Storage Limit Bytes */
             default_storage_limit_bytes?: number | null;
             /** Trash Retention Days */
@@ -1542,6 +1546,11 @@ export interface components {
              * @description Extensions of other files that may be attached
              */
             file_types: string[];
+            /**
+             * Web Blocks Enabled
+             * @description Off shows existing web blocks as links
+             */
+            web_blocks_enabled: boolean;
             /** @description None when no captcha is configured */
             captcha: components["schemas"]["PublicCaptcha"] | null;
         };

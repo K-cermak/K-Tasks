@@ -50,6 +50,7 @@ def test_security_headers(client: TestClient) -> None:
         assert "default-src 'self'" in csp
         assert "script-src 'self'" in csp
         assert "frame-ancestors 'none'" in csp
+        assert "frame-src 'self' https:" in csp
         assert "unsafe-inline" not in csp
 
 

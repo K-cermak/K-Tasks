@@ -17,6 +17,7 @@ const config: PublicConfig = {
   max_image_mb: 10,
   max_file_mb: 25,
   file_types: ['pdf'],
+  web_blocks_enabled: true,
   captcha: null,
 }
 
