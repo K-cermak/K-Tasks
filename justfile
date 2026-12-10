@@ -66,7 +66,7 @@ test-sync:
     data="$(mktemp -d)"
     port=18322
     (cd backend && APP_BASE_URL="http://127.0.0.1:$port" APP_DATA_DIR="$data" \
-        uv run python -m uvicorn app.main:create_app --factory --port "$port" > "$data/server.log" 2>&1) &
+        exec uv run python -m uvicorn app.main:create_app --factory --port "$port" > "$data/server.log" 2>&1) &
     server=$!
     trap 'kill $server 2> /dev/null; rm -rf "$data"' EXIT
     for _ in $(seq 1 60); do
