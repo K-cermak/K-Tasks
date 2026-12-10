@@ -37,6 +37,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
   test(`the main screens pass an accessibility check in the ${colorScheme} theme`, async ({
     browser,
   }) => {
+    // Many screens, each scanned in full.
+    test.slow()
     const { page } = await signedIn(browser, admin)
     await page.emulateMedia({ colorScheme })
     await expectAccessible(page, 'today')
