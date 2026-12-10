@@ -97,6 +97,11 @@
       "label": "Permitir que qualquer pessoa crie uma conta",
       "hint": "Quando desativado, só é possível registar-se através de um link de convite."
     },
+    "webBlocks": {
+      "title": "Blocos web",
+      "label": "Permitir páginas web incorporadas nas páginas",
+      "hint": "Quando desativado, os blocos web existentes aparecem como links e não é possível adicionar novos. Voltam quando for ativado novamente."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Peça a quem inicia sessão ou cria uma conta que prove que não é um bot. O início de sessão único não é afetado.",
@@ -897,6 +902,7 @@
       "text": "Algumas linhas de explicação",
       "link": "Para uma página, um conjunto de dados ou um site",
       "image": "Uma imagem com legenda",
+      "web": "Uma página incorporada, como um painel",
       "divider": "Uma linha horizontal"
     },
     "newDataset": "Novo conjunto de dados…",
@@ -929,7 +935,17 @@
     "unsupported": "Este tipo de bloco chegará numa versão futura.",
     "pickImage": "Escolher uma imagem",
     "caption": "Legenda",
-    "captionPlaceholder": "Adicionar uma legenda"
+    "captionPlaceholder": "Adicionar uma legenda",
+    "editWeb": "Editar página web",
+    "openWindow": "Abrir numa nova janela",
+    "reload": "Recarregar",
+    "webOffline": "As páginas web precisam de ligação.",
+    "webAddressHint": "Só podem ser incorporados endereços que comecem por https://.",
+    "webLimits": {
+      "embedding": "Muitos sites não permitem ser incorporados e o navegador não o indica: o bloco fica vazio. «Abrir numa nova janela» funciona sempre.",
+      "signIn": "Iniciar sessão dentro do bloco costuma falhar, porque os navegadores bloqueiam os cookies de outros sites. Os serviços no mesmo domínio desta aplicação, como ha.example.com junto a tasks.example.com, são a exceção.",
+      "offline": "Sem ligação, o bloco mostra apenas o título e o link."
+    }
   },
   "images": {
     "viewer": "Imagem",

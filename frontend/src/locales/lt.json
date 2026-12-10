@@ -97,6 +97,11 @@
       "label": "Leisti bet kam susikurti paskyrą",
       "hint": "Kai išjungta, užsiregistruoti galima tik per pakvietimo nuorodą."
     },
+    "webBlocks": {
+      "title": "Tinklalapių blokai",
+      "label": "Leisti puslapiuose įterptus tinklalapius",
+      "hint": "Kai išjungta, esami tinklalapių blokai rodomi kaip nuorodos, o naujų pridėti negalima. Jie sugrįžta vėl įjungus."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Prašykite prisijungiančių ar paskyrą kuriančių žmonių įrodyti, kad jie nėra robotai. Prisijungimui per SSO tai netaikoma.",
@@ -897,6 +902,7 @@
       "text": "Kelios paaiškinimo eilutės",
       "link": "Į puslapį, duomenų rinkinį ar svetainę",
       "image": "Paveikslėlis su parašu",
+      "web": "Įterptas puslapis, pavyzdžiui, skydelis",
       "divider": "Horizontali linija"
     },
     "newDataset": "Naujas duomenų rinkinys…",
@@ -929,7 +935,17 @@
     "unsupported": "Šio tipo blokai bus vėlesnėje versijoje.",
     "pickImage": "Pasirinkite vaizdą",
     "caption": "Parašas",
-    "captionPlaceholder": "Pridėkite parašą"
+    "captionPlaceholder": "Pridėkite parašą",
+    "editWeb": "Redaguoti tinklalapį",
+    "openWindow": "Atidaryti naujame lange",
+    "reload": "Įkelti iš naujo",
+    "webOffline": "Tinklalapiams reikia ryšio.",
+    "webAddressHint": "Galima įterpti tik adresus, prasidedančius https://.",
+    "webLimits": {
+      "embedding": "Daug svetainių neleidžia jų įterpti, o naršyklė apie tai nepraneša: blokas lieka tuščias. „Atidaryti naujame lange“ veikia visada.",
+      "signIn": "Prisijungimas bloko viduje dažniausiai nepavyksta, nes naršyklės blokuoja kitų svetainių slapukus. Išimtis yra paslaugos tame pačiame domene kaip ši programa, pavyzdžiui, ha.example.com šalia tasks.example.com.",
+      "offline": "Be ryšio blokas rodo tik pavadinimą ir nuorodą."
+    }
   },
   "images": {
     "viewer": "Vaizdas",

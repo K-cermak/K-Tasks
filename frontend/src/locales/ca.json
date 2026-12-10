@@ -97,6 +97,11 @@
       "label": "Permet que qualsevol persona creï un compte",
       "hint": "Si està desactivat, només es pot crear un compte amb un enllaç d’invitació."
     },
+    "webBlocks": {
+      "title": "Blocs web",
+      "label": "Permet pàgines web incrustades a les pàgines",
+      "hint": "Si està desactivat, els blocs web existents es mostren com a enllaços i no se’n poden afegir de nous. Tornen quan es torna a activar."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Demana a qui inicia la sessió o crea un compte que demostri que no és un bot. L’inici de sessió únic no es veu afectat.",
@@ -897,6 +902,7 @@
       "text": "Unes quantes línies d’explicació",
       "link": "A una pàgina, un conjunt de dades o un lloc web",
       "image": "Una imatge amb un peu",
+      "web": "Una pàgina incrustada, com ara un tauler",
       "divider": "Una línia horitzontal"
     },
     "newDataset": "Conjunt de dades nou…",
@@ -929,7 +935,17 @@
     "unsupported": "Aquest tipus de bloc arribarà en una versió posterior.",
     "pickImage": "Tria una imatge",
     "caption": "Peu",
-    "captionPlaceholder": "Afegeix un peu"
+    "captionPlaceholder": "Afegeix un peu",
+    "editWeb": "Edita la pàgina web",
+    "openWindow": "Obre en una finestra nova",
+    "reload": "Torna a carregar",
+    "webOffline": "Les pàgines web necessiten connexió.",
+    "webAddressHint": "Només es poden incrustar adreces que comencin per https://.",
+    "webLimits": {
+      "embedding": "Molts llocs no permeten que se’ls incrusti, i el navegador no ho avisa: el bloc es queda buit. «Obre en una finestra nova» sempre funciona.",
+      "signIn": "Iniciar la sessió dins del bloc sol fallar, perquè els navegadors bloquegen les galetes d’altres llocs. Els serveis del mateix domini que aquesta aplicació, com ha.example.com al costat de tasks.example.com, són l’excepció.",
+      "offline": "Sense connexió, el bloc només mostra el títol i l’enllaç."
+    }
   },
   "images": {
     "viewer": "Imatge",

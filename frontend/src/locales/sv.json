@@ -97,6 +97,11 @@
       "label": "Tillåt alla att skapa ett konto",
       "hint": "När detta är av kan man bara gå med via en inbjudningslänk."
     },
+    "webBlocks": {
+      "title": "Webbblock",
+      "label": "Tillåt webbsidor inbäddade på sidor",
+      "hint": "När det är av visas befintliga webbblock som länkar och nya går inte att lägga till. De kommer tillbaka när det slås på igen."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Be den som loggar in eller skapar ett konto att bevisa att hen inte är en bot. Enkel inloggning påverkas inte.",
@@ -897,6 +902,7 @@
       "text": "Några rader förklaring",
       "link": "Till en sida, en datamängd eller en webbplats",
       "image": "En bild med bildtext",
+      "web": "En inbäddad sida, till exempel en instrumentpanel",
       "divider": "En vågrät linje"
     },
     "newDataset": "Ny datamängd…",
@@ -929,7 +935,17 @@
     "unsupported": "Den här typen av block kommer i en senare version.",
     "pickImage": "Välj en bild",
     "caption": "Bildtext",
-    "captionPlaceholder": "Lägg till en bildtext"
+    "captionPlaceholder": "Lägg till en bildtext",
+    "editWeb": "Redigera webbsida",
+    "openWindow": "Öppna i ett nytt fönster",
+    "reload": "Läs in igen",
+    "webOffline": "Webbsidor kräver en anslutning.",
+    "webAddressHint": "Bara adresser som börjar med https:// kan bäddas in.",
+    "webLimits": {
+      "embedding": "Många webbplatser tillåter inte inbäddning, och webbläsaren säger inte till: blocket förblir tomt. ”Öppna i ett nytt fönster” fungerar alltid.",
+      "signIn": "Inloggning i blocket misslyckas oftast, eftersom webbläsare blockerar andra webbplatsers cookies. Tjänster på samma domän som den här appen, till exempel ha.example.com bredvid tasks.example.com, är undantaget.",
+      "offline": "Offline visar blocket bara sin titel och länken."
+    }
   },
   "images": {
     "viewer": "Bild",

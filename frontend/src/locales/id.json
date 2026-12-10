@@ -97,6 +97,11 @@
       "label": "Izinkan siapa saja membuat akun",
       "hint": "Jika dinonaktifkan, orang hanya dapat bergabung melalui link undangan."
     },
+    "webBlocks": {
+      "title": "Blok web",
+      "label": "Izinkan halaman web yang disematkan di halaman",
+      "hint": "Jika nonaktif, blok web yang ada tampil sebagai tautan dan blok baru tidak dapat ditambahkan. Blok akan kembali saat opsi ini diaktifkan lagi."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Minta orang yang login atau membuat akun untuk membuktikan bahwa mereka bukan bot. Single sign-on tidak terpengaruh.",
@@ -897,6 +902,7 @@
       "text": "Beberapa baris penjelasan",
       "link": "Ke halaman, dataset, atau situs web",
       "image": "Gambar dengan keterangan",
+      "web": "Halaman tersemat, misalnya dasbor",
       "divider": "Garis horizontal"
     },
     "newDataset": "Dataset baru…",
@@ -929,7 +935,17 @@
     "unsupported": "Jenis blok ini akan hadir di versi mendatang.",
     "pickImage": "Pilih gambar",
     "caption": "Keterangan",
-    "captionPlaceholder": "Tambahkan keterangan"
+    "captionPlaceholder": "Tambahkan keterangan",
+    "editWeb": "Edit halaman web",
+    "openWindow": "Buka di jendela baru",
+    "reload": "Muat ulang",
+    "webOffline": "Halaman web memerlukan koneksi.",
+    "webAddressHint": "Hanya alamat yang diawali https:// yang dapat disematkan.",
+    "webLimits": {
+      "embedding": "Banyak situs tidak mengizinkan penyematan, dan browser tidak memberi tahu: blok tetap kosong. “Buka di jendela baru” selalu berhasil.",
+      "signIn": "Login di dalam blok biasanya gagal karena browser memblokir cookie situs lain. Layanan di domain yang sama dengan aplikasi ini adalah pengecualian, misalnya ha.example.com di samping tasks.example.com.",
+      "offline": "Saat offline, blok hanya menampilkan judul dan tautannya."
+    }
   },
   "images": {
     "viewer": "Gambar",

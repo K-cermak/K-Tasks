@@ -97,6 +97,11 @@
       "label": "允许任何人创建账号",
       "hint": "关闭后，只能通过邀请链接加入。"
     },
+    "webBlocks": {
+      "title": "网页区块",
+      "label": "允许在页面中嵌入网页",
+      "hint": "关闭后，现有的网页区块会显示为链接，也无法添加新的网页区块。重新开启后它们会恢复。"
+    },
     "captcha": {
       "title": "人机验证",
       "description": "要求登录或创建账号的用户证明自己不是机器人。不影响单点登录。",
@@ -897,6 +902,7 @@
       "text": "几行说明文字",
       "link": "指向页面、数据集或网站",
       "image": "带说明文字的图片",
+      "web": "嵌入的页面，例如仪表板",
       "divider": "一条水平线"
     },
     "newDataset": "新建数据集…",
@@ -929,7 +935,17 @@
     "unsupported": "此类块将在后续版本中提供。",
     "pickImage": "选择图片",
     "caption": "说明文字",
-    "captionPlaceholder": "添加说明文字"
+    "captionPlaceholder": "添加说明文字",
+    "editWeb": "编辑网页",
+    "openWindow": "在新窗口中打开",
+    "reload": "重新加载",
+    "webOffline": "网页需要联网。",
+    "webAddressHint": "只能嵌入以 https:// 开头的地址。",
+    "webLimits": {
+      "embedding": "许多网站不允许被嵌入，而且浏览器不会提示：区块会保持空白。“在新窗口中打开”始终可用。",
+      "signIn": "在区块内登录通常会失败，因为浏览器会阻止其他网站的 Cookie。与此应用位于同一域名下的服务是例外，例如 tasks.example.com 旁边的 ha.example.com。",
+      "offline": "离线时，区块只显示标题和链接。"
+    }
   },
   "images": {
     "viewer": "图片",

@@ -97,6 +97,11 @@
       "label": "Povoliť komukoľvek vytvoriť si účet",
       "hint": "Keď je vypnutá, dá sa pripojiť iba cez odkaz s pozvánkou."
     },
+    "webBlocks": {
+      "title": "Webové bloky",
+      "label": "Povoliť webové stránky vložené na stránkach",
+      "hint": "Keď je vypnuté, existujúce webové bloky sa zobrazia ako odkazy a nové sa nedajú pridať. Vrátia sa, keď to znova zapnete."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Pri prihlásení alebo vytvorení účtu overiť, že nejde o robota. Jednotného prihlásenia sa to netýka.",
@@ -897,6 +902,7 @@
       "text": "Niekoľko riadkov vysvetlenia",
       "link": "Na stránku, množinu údajov alebo web",
       "image": "Obrázok s popisom",
+      "web": "Vložená stránka, napríklad prehľad",
       "divider": "Vodorovná čiara"
     },
     "newDataset": "Nová množina údajov…",
@@ -929,7 +935,17 @@
     "unsupported": "Tento druh bloku príde v niektorej z ďalších verzií.",
     "pickImage": "Vybrať obrázok",
     "caption": "Popis",
-    "captionPlaceholder": "Pridať popis"
+    "captionPlaceholder": "Pridať popis",
+    "editWeb": "Upraviť webovú stránku",
+    "openWindow": "Otvoriť v novom okne",
+    "reload": "Načítať znova",
+    "webOffline": "Webové stránky potrebujú pripojenie.",
+    "webAddressHint": "Vložiť sa dajú iba adresy, ktoré začínajú https://.",
+    "webLimits": {
+      "embedding": "Mnohé weby nepovoľujú vloženie a prehliadač to nehlási: blok zostane prázdny. „Otvoriť v novom okne“ funguje vždy.",
+      "signIn": "Prihlásenie vo vnútri bloku zvyčajne zlyhá, pretože prehliadače blokujú súbory cookie iných webov. Výnimkou sú služby v rovnakej doméne ako táto aplikácia, napríklad ha.example.com vedľa tasks.example.com.",
+      "offline": "Offline blok zobrazuje iba svoj názov a odkaz."
+    }
   },
   "images": {
     "viewer": "Obrázok",

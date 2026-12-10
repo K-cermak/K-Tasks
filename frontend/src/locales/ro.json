@@ -97,6 +97,11 @@
       "label": "Permiteți oricui să creeze un cont",
       "hint": "Când opțiunea este dezactivată, utilizatorii se pot alătura doar printr-un link de invitație."
     },
+    "webBlocks": {
+      "title": "Blocuri web",
+      "label": "Permite paginile web încorporate în pagini",
+      "hint": "Când este dezactivat, blocurile web existente apar ca linkuri, iar altele noi nu pot fi adăugate. Revin când opțiunea este activată din nou."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Cereți persoanelor care se conectează sau își creează un cont să dovedească faptul că nu sunt roboți. Autentificarea unică nu este afectată.",
@@ -897,6 +902,7 @@
       "text": "Câteva rânduri de explicație",
       "link": "Spre o pagină, un set de date sau un site web",
       "image": "O imagine cu legendă",
+      "web": "O pagină încorporată, de exemplu un panou de control",
       "divider": "O linie orizontală"
     },
     "newDataset": "Set de date nou…",
@@ -929,7 +935,17 @@
     "unsupported": "Acest tip de bloc va veni într-o versiune ulterioară.",
     "pickImage": "Alegeți o imagine",
     "caption": "Legendă",
-    "captionPlaceholder": "Adăugați o legendă"
+    "captionPlaceholder": "Adăugați o legendă",
+    "editWeb": "Editați pagina web",
+    "openWindow": "Deschide într-o fereastră nouă",
+    "reload": "Reîncărcați",
+    "webOffline": "Paginile web necesită o conexiune.",
+    "webAddressHint": "Pot fi încorporate doar adresele care încep cu https://.",
+    "webLimits": {
+      "embedding": "Multe site-uri nu permit încorporarea, iar browserul nu spune acest lucru: blocul rămâne gol. „Deschide într-o fereastră nouă” funcționează întotdeauna.",
+      "signIn": "Autentificarea în interiorul blocului eșuează de obicei, deoarece browserele blochează cookie-urile altor site-uri. Excepție fac serviciile de pe același domeniu cu această aplicație, precum ha.example.com alături de tasks.example.com.",
+      "offline": "Offline, blocul afișează doar titlul și linkul."
+    }
   },
   "images": {
     "viewer": "Imagine",

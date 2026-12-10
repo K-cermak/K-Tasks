@@ -97,6 +97,11 @@
       "label": "Consenti a chiunque di creare un account",
       "hint": "Se disattivata, ci si può registrare solo tramite un link di invito."
     },
+    "webBlocks": {
+      "title": "Blocchi web",
+      "label": "Consenti pagine web incorporate nelle pagine",
+      "hint": "Se disattivato, i blocchi web esistenti vengono mostrati come link e non se ne possono aggiungere di nuovi. Tornano quando l'opzione viene riattivata."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Chiedi a chi accede o crea un account di dimostrare di non essere un bot. Il Single Sign-On non è interessato.",
@@ -897,6 +902,7 @@
       "text": "Qualche riga di spiegazione",
       "link": "A una pagina, un dataset o un sito web",
       "image": "Un'immagine con didascalia",
+      "web": "Una pagina incorporata, ad esempio una dashboard",
       "divider": "Una linea orizzontale"
     },
     "newDataset": "Nuovo dataset…",
@@ -929,7 +935,17 @@
     "unsupported": "Questo tipo di blocco arriverà in una versione successiva.",
     "pickImage": "Scegli un'immagine",
     "caption": "Didascalia",
-    "captionPlaceholder": "Aggiungi una didascalia"
+    "captionPlaceholder": "Aggiungi una didascalia",
+    "editWeb": "Modifica pagina web",
+    "openWindow": "Apri in una nuova finestra",
+    "reload": "Ricarica",
+    "webOffline": "Le pagine web richiedono una connessione.",
+    "webAddressHint": "Si possono incorporare solo indirizzi che iniziano con https://.",
+    "webLimits": {
+      "embedding": "Molti siti non consentono di essere incorporati e il browser non lo segnala: il blocco resta vuoto. «Apri in una nuova finestra» funziona sempre.",
+      "signIn": "L'accesso all'interno del blocco di solito non riesce, perché i browser bloccano i cookie di altri siti. Fanno eccezione i servizi sullo stesso dominio di questa app, come ha.example.com accanto a tasks.example.com.",
+      "offline": "Offline, il blocco mostra solo il titolo e il link."
+    }
   },
   "images": {
     "viewer": "Immagine",

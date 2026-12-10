@@ -97,6 +97,11 @@
       "label": "允許任何人建立帳戶",
       "hint": "關閉時，其他人只能透過邀請連結加入。"
     },
+    "webBlocks": {
+      "title": "網頁區塊",
+      "label": "允許在頁面中嵌入網頁",
+      "hint": "關閉後，現有的網頁區塊會顯示為連結，也無法新增網頁區塊。重新開啟後它們會恢復。"
+    },
     "captcha": {
       "title": "人機驗證",
       "description": "要求登入或建立帳戶的人證明自己不是機器人。單一登入不受影響。",
@@ -897,6 +902,7 @@
       "text": "幾行說明文字",
       "link": "連到頁面、資料集或網站",
       "image": "附說明文字的圖片",
+      "web": "嵌入的頁面，例如儀表板",
       "divider": "一條水平線"
     },
     "newDataset": "新增資料集…",
@@ -929,7 +935,17 @@
     "unsupported": "此類區塊將在之後的版本中推出。",
     "pickImage": "選擇圖片",
     "caption": "說明文字",
-    "captionPlaceholder": "新增說明文字"
+    "captionPlaceholder": "新增說明文字",
+    "editWeb": "編輯網頁",
+    "openWindow": "在新視窗中開啟",
+    "reload": "重新載入",
+    "webOffline": "網頁需要連線。",
+    "webAddressHint": "只能嵌入以 https:// 開頭的位址。",
+    "webLimits": {
+      "embedding": "許多網站不允許被嵌入，而且瀏覽器不會提示：區塊會維持空白。「在新視窗中開啟」一律可用。",
+      "signIn": "在區塊內登入通常會失敗，因為瀏覽器會封鎖其他網站的 Cookie。與此應用程式位於同一網域下的服務是例外，例如 tasks.example.com 旁邊的 ha.example.com。",
+      "offline": "離線時，區塊只會顯示標題和連結。"
+    }
   },
   "images": {
     "viewer": "圖片",

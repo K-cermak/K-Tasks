@@ -97,6 +97,11 @@
       "label": "Iedereen mag een account maken",
       "hint": "Als dit uit staat, kunnen mensen alleen via een uitnodigingslink lid worden."
     },
+    "webBlocks": {
+      "title": "Webblokken",
+      "label": "Op pagina's ingesloten webpagina's toestaan",
+      "hint": "Als dit uit staat, worden bestaande webblokken als links getoond en kunnen er geen nieuwe worden toegevoegd. Ze komen terug zodra dit weer aan staat."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Vraag mensen die inloggen of een account maken om te bewijzen dat ze geen bot zijn. Single sign-on valt hier niet onder.",
@@ -897,6 +902,7 @@
       "text": "Een paar regels uitleg",
       "link": "Naar een pagina, dataset of website",
       "image": "Een afbeelding met bijschrift",
+      "web": "Een ingesloten pagina, zoals een dashboard",
       "divider": "Een horizontale lijn"
     },
     "newDataset": "Nieuwe dataset…",
@@ -929,7 +935,17 @@
     "unsupported": "Dit soort blok komt in een latere versie.",
     "pickImage": "Kies een afbeelding",
     "caption": "Bijschrift",
-    "captionPlaceholder": "Voeg een bijschrift toe"
+    "captionPlaceholder": "Voeg een bijschrift toe",
+    "editWeb": "Webpagina bewerken",
+    "openWindow": "Openen in een nieuw venster",
+    "reload": "Opnieuw laden",
+    "webOffline": "Webpagina's hebben een verbinding nodig.",
+    "webAddressHint": "Alleen adressen die beginnen met https:// kunnen worden ingesloten.",
+    "webLimits": {
+      "embedding": "Veel sites staan insluiten niet toe en de browser meldt dat niet: het blok blijft leeg. “Openen in een nieuw venster” werkt altijd.",
+      "signIn": "Inloggen binnen het blok mislukt meestal, omdat browsers cookies van andere sites blokkeren. Diensten op hetzelfde domein als deze app vormen de uitzondering, zoals ha.example.com naast tasks.example.com.",
+      "offline": "Offline toont het blok alleen de titel en de link."
+    }
   },
   "images": {
     "viewer": "Afbeelding",

@@ -97,6 +97,11 @@
       "label": "Herkesin hesap oluşturmasına izin ver",
       "hint": "Kapalıyken kişiler yalnızca davet bağlantısıyla kaydolabilir."
     },
+    "webBlocks": {
+      "title": "Web blokları",
+      "label": "Sayfalara gömülü web sayfalarına izin ver",
+      "hint": "Kapalıyken mevcut web blokları bağlantı olarak görünür ve yenileri eklenemez. Yeniden açıldığında geri gelirler."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Oturum açan veya hesap oluşturan kişilerden bot olmadıklarını kanıtlamalarını isteyin. SSO ile oturum açma bundan etkilenmez.",
@@ -897,6 +902,7 @@
       "text": "Birkaç satırlık açıklama",
       "link": "Bir sayfaya, veri kümesine veya web sitesine",
       "image": "Alt yazılı bir resim",
+      "web": "Gömülü bir sayfa, örneğin bir pano",
       "divider": "Yatay bir çizgi"
     },
     "newDataset": "Yeni veri kümesi…",
@@ -929,7 +935,17 @@
     "unsupported": "Bu blok türü sonraki bir sürümde gelecek.",
     "pickImage": "Görsel seç",
     "caption": "Alt yazı",
-    "captionPlaceholder": "Alt yazı ekle"
+    "captionPlaceholder": "Alt yazı ekle",
+    "editWeb": "Web sayfasını düzenle",
+    "openWindow": "Yeni pencerede aç",
+    "reload": "Yeniden yükle",
+    "webOffline": "Web sayfaları için bağlantı gerekir.",
+    "webAddressHint": "Yalnızca https:// ile başlayan adresler gömülebilir.",
+    "webLimits": {
+      "embedding": "Birçok site gömülmeye izin vermez ve tarayıcı bunu bildirmez: blok boş kalır. “Yeni pencerede aç” her zaman çalışır.",
+      "signIn": "Blok içinde oturum açmak genellikle başarısız olur, çünkü tarayıcılar diğer sitelerin çerezlerini engeller. Bu uygulamayla aynı alan adındaki hizmetler, örneğin tasks.example.com yanında ha.example.com, bunun istisnasıdır.",
+      "offline": "Çevrimdışıyken blok yalnızca başlığını ve bağlantıyı gösterir."
+    }
   },
   "images": {
     "viewer": "Görsel",

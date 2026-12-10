@@ -97,6 +97,11 @@
       "label": "Autoriser tout le monde à créer un compte",
       "hint": "Si cette option est désactivée, il n’est possible de s’inscrire que par un lien d’invitation."
     },
+    "webBlocks": {
+      "title": "Blocs web",
+      "label": "Autoriser les pages web intégrées aux pages",
+      "hint": "Lorsque l’option est désactivée, les blocs web existants s’affichent comme des liens et il est impossible d’en ajouter. Ils reviennent dès que l’option est réactivée."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Demandez aux personnes qui se connectent ou créent un compte de prouver qu’elles ne sont pas des robots. L’authentification unique n’est pas concernée.",
@@ -897,6 +902,7 @@
       "text": "Quelques lignes d’explication",
       "link": "Vers une page, un jeu de données ou un site web",
       "image": "Une image avec une légende",
+      "web": "Une page intégrée, par exemple un tableau de bord",
       "divider": "Une ligne horizontale"
     },
     "newDataset": "Nouveau jeu de données…",
@@ -929,7 +935,17 @@
     "unsupported": "Ce type de bloc arrivera dans une version ultérieure.",
     "pickImage": "Choisir une image",
     "caption": "Légende",
-    "captionPlaceholder": "Ajouter une légende"
+    "captionPlaceholder": "Ajouter une légende",
+    "editWeb": "Modifier la page web",
+    "openWindow": "Ouvrir dans une nouvelle fenêtre",
+    "reload": "Recharger",
+    "webOffline": "Les pages web nécessitent une connexion.",
+    "webAddressHint": "Seules les adresses commençant par https:// peuvent être intégrées.",
+    "webLimits": {
+      "embedding": "De nombreux sites n’autorisent pas l’intégration, et le navigateur ne le signale pas : le bloc reste vide. « Ouvrir dans une nouvelle fenêtre » fonctionne toujours.",
+      "signIn": "La connexion à un compte dans le bloc échoue généralement, car les navigateurs bloquent les cookies des autres sites. Les services du même domaine que cette application, comme ha.example.com à côté de tasks.example.com, font exception.",
+      "offline": "Hors connexion, le bloc n’affiche que son titre et le lien."
+    }
   },
   "images": {
     "viewer": "Image",

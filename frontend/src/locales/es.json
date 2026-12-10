@@ -97,6 +97,11 @@
       "label": "Permitir que cualquiera cree una cuenta",
       "hint": "Si está desactivado, solo es posible registrarse con un enlace de invitación."
     },
+    "webBlocks": {
+      "title": "Bloques web",
+      "label": "Permitir páginas web incrustadas en páginas",
+      "hint": "Si está desactivado, los bloques web existentes se muestran como enlaces y no se pueden añadir otros nuevos. Vuelven al activarlo de nuevo."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Pide a quien inicie sesión o cree una cuenta que demuestre que no es un bot. No afecta al inicio de sesión único.",
@@ -897,6 +902,7 @@
       "text": "Unas líneas de explicación",
       "link": "A una página, un conjunto de datos o un sitio web",
       "image": "Una imagen con pie de foto",
+      "web": "Una página incrustada, como un panel",
       "divider": "Una línea horizontal"
     },
     "newDataset": "Nuevo conjunto de datos…",
@@ -929,7 +935,17 @@
     "unsupported": "Este tipo de bloque llegará en una versión posterior.",
     "pickImage": "Elegir una imagen",
     "caption": "Pie de foto",
-    "captionPlaceholder": "Añadir un pie de foto"
+    "captionPlaceholder": "Añadir un pie de foto",
+    "editWeb": "Editar página web",
+    "openWindow": "Abrir en una ventana nueva",
+    "reload": "Volver a cargar",
+    "webOffline": "Las páginas web necesitan conexión.",
+    "webAddressHint": "Solo se pueden incrustar direcciones que empiecen por https://.",
+    "webLimits": {
+      "embedding": "Muchos sitios no permiten que se los incruste, y el navegador no lo avisa: el bloque se queda vacío. «Abrir en una ventana nueva» siempre funciona.",
+      "signIn": "Iniciar sesión dentro del bloque suele fallar, porque los navegadores bloquean las cookies de otros sitios. Los servicios del mismo dominio que esta aplicación, como ha.example.com junto a tasks.example.com, son la excepción.",
+      "offline": "Sin conexión, el bloque solo muestra su título y el enlace."
+    }
   },
   "images": {
     "viewer": "Imagen",

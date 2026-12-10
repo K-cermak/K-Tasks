@@ -97,6 +97,11 @@
       "label": "Cho phép bất kỳ ai tạo tài khoản",
       "hint": "Khi tắt, mọi người chỉ có thể tham gia qua đường liên kết mời."
     },
+    "webBlocks": {
+      "title": "Khối web",
+      "label": "Cho phép nhúng trang web vào các trang",
+      "hint": "Khi tắt, các khối web hiện có hiển thị dưới dạng liên kết và không thể thêm khối mới. Chúng sẽ trở lại khi bật lại."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Yêu cầu người đăng nhập hoặc tạo tài khoản chứng minh họ không phải là bot. Không ảnh hưởng đến đăng nhập một lần.",
@@ -897,6 +902,7 @@
       "text": "Vài dòng giải thích",
       "link": "Đến một trang, bộ dữ liệu hoặc trang web",
       "image": "Một hình ảnh kèm chú thích",
+      "web": "Một trang được nhúng, chẳng hạn như bảng điều khiển",
       "divider": "Một đường kẻ ngang"
     },
     "newDataset": "Bộ dữ liệu mới…",
@@ -929,7 +935,17 @@
     "unsupported": "Loại khối này sẽ có trong phiên bản sau.",
     "pickImage": "Chọn hình ảnh",
     "caption": "Chú thích",
-    "captionPlaceholder": "Thêm chú thích"
+    "captionPlaceholder": "Thêm chú thích",
+    "editWeb": "Sửa trang web",
+    "openWindow": "Mở trong cửa sổ mới",
+    "reload": "Tải lại",
+    "webOffline": "Trang web cần có kết nối.",
+    "webAddressHint": "Chỉ có thể nhúng các địa chỉ bắt đầu bằng https://.",
+    "webLimits": {
+      "embedding": "Nhiều trang web không cho phép nhúng và trình duyệt không thông báo điều đó: khối sẽ để trống. “Mở trong cửa sổ mới” luôn hoạt động.",
+      "signIn": "Đăng nhập bên trong khối thường không thành công vì trình duyệt chặn cookie của các trang web khác. Ngoại lệ là các dịch vụ cùng miền với ứng dụng này, chẳng hạn ha.example.com bên cạnh tasks.example.com.",
+      "offline": "Khi ngoại tuyến, khối chỉ hiển thị tiêu đề và liên kết."
+    }
   },
   "images": {
     "viewer": "Hình ảnh",

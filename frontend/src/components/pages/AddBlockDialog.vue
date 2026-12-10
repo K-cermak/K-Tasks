@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
+  AppWindow,
   Globe,
   Heading1,
   ImagePlus,
@@ -21,6 +22,7 @@ import type { Layout } from '@/composables/useView'
 import { storeBlob, type Upload } from '@/db/attachments'
 import type { LocalBlock } from '@/db/schema'
 import { validUrl } from '@/db/values'
+import { useInstanceStore } from '@/stores/instance'
 import { useLibraryStore } from '@/stores/library'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
@@ -29,7 +31,7 @@ import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 
 /**
  * Add block (SPEC 7.2): the kinds and the fields of the chosen one; the block goes in a new row at
- * the end of the page. With `editing` it changes a link block instead.
+ * the end of the page. With `editing` it changes a link or web block instead.
  */
 const props = defineProps<{ pageName: string; editing?: LocalBlock | null }>()
 const emit = defineEmits<{
@@ -39,18 +41,23 @@ const emit = defineEmits<{
 const open = defineModel<boolean>('open', { required: true })
 
 const { t } = useI18n()
+const instance = useInstanceStore()
 const library = useLibraryStore()
 
-type Kind = 'dataset' | 'heading' | 'text' | 'link' | 'image' | 'divider'
-const KINDS: { kind: Kind; icon: Component }[] = [
+type Kind = 'dataset' | 'heading' | 'text' | 'link' | 'image' | 'web' | 'divider'
+const ALL_KINDS: { kind: Kind; icon: Component }[] = [
   { kind: 'dataset', icon: Sheet },
   { kind: 'heading', icon: Heading1 },
   { kind: 'text', icon: TextAlignStart },
   { kind: 'link', icon: Link },
   { kind: 'image', icon: ImageIcon },
+  { kind: 'web', icon: AppWindow },
   { kind: 'divider', icon: SeparatorHorizontal },
 ]
-// Web pages come with milestone 7.
+// An admin can turn web blocks off (SPEC 7.7).
+const kinds = computed(() =>
+  ALL_KINDS.filter((k) => k.kind !== 'web' || (instance.config?.web_blocks_enabled ?? true)),
+)
 
 const kind = ref<Kind>('dataset')
 const datasetId = ref<string | null>(null)
@@ -81,6 +88,12 @@ watch(open, (value) => {
   setPicture(null)
   caption.value = ''
   const block = props.editing
+  if (block?.kind === 'web') {
+    kind.value = 'web'
+    url.value = block.url
+    title.value = block.title
+    return
+  }
   if (block) {
     kind.value = 'link'
     const target = (block.target ?? {}) as { page?: string; dataset?: string; url?: string }
@@ -126,6 +139,9 @@ const valid = computed(() => {
   if (kind.value === 'link')
     return linkKind.value === 'url' ? validUrl(url.value.trim()) : !!linkTarget.value
   if (kind.value === 'image') return !!picture.value
+  // The server accepts only https:// here, which the app's frame policy also requires.
+  if (kind.value === 'web')
+    return /^https:\/\//.test(url.value.trim()) && validUrl(url.value.trim())
   return true
 })
 
@@ -161,6 +177,8 @@ function fields(): Record<string, unknown> {
         image_height: picture.value!.height,
         caption: caption.value.trim(),
       }
+    case 'web':
+      return { kind: 'web', url: url.value.trim(), title: title.value.trim() }
     case 'divider':
       return { kind: 'divider' }
     default:
@@ -191,7 +209,11 @@ const tile =
 <template>
   <UiSheet
     v-model:open="open"
-    :title="editing ? $t('pages.editLink') : $t('pages.addTitle', { name: pageName })"
+    :title="
+      editing
+        ? $t(editing.kind === 'web' ? 'pages.editWeb' : 'pages.editLink')
+        : $t('pages.addTitle', { name: pageName })
+    "
   >
     <form class="flex flex-col gap-5" data-testid="add-block" @submit.prevent="submit">
       <div
@@ -201,7 +223,7 @@ const tile =
         :aria-label="$t('pages.kind')"
       >
         <button
-          v-for="k in KINDS"
+          v-for="k in kinds"
           :key="k.kind"
           type="button"
           role="radio"
@@ -320,6 +342,23 @@ const tile =
           <span class="ui-label">{{ $t('pages.caption') }}</span>
           <input v-model="caption" class="ui-input" maxlength="500" />
         </label>
+      </template>
+
+      <template v-else-if="kind === 'web'">
+        <label class="ui-field">
+          <span class="ui-label">{{ $t('pages.address') }}</span>
+          <input v-model="url" class="ui-input" type="url" maxlength="2048" data-testid="web-url" />
+          <span class="ui-hint">{{ $t('pages.webAddressHint') }}</span>
+        </label>
+        <label class="ui-field">
+          <span class="ui-label">{{ $t('pages.linkTitle') }}</span>
+          <input v-model="title" class="ui-input" maxlength="200" data-testid="web-title-input" />
+        </label>
+        <ul class="ui-hint flex list-disc flex-col gap-1 ps-4" data-testid="web-limits">
+          <li>{{ $t('pages.webLimits.embedding') }}</li>
+          <li>{{ $t('pages.webLimits.signIn') }}</li>
+          <li>{{ $t('pages.webLimits.offline') }}</li>
+        </ul>
       </template>
 
       <p v-else class="ui-hint">{{ $t('pages.dividerHint') }}</p>

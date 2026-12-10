@@ -97,6 +97,11 @@
       "label": "Salli kenen tahansa luoda tili",
       "hint": "Kun tämä ei ole käytössä, käyttäjät voivat liittyä vain kutsulinkillä."
     },
+    "webBlocks": {
+      "title": "Verkkolohkot",
+      "label": "Salli sivuille upotetut verkkosivut",
+      "hint": "Kun asetus on pois päältä, olemassa olevat verkkolohkot näkyvät linkkeinä eikä uusia voi lisätä. Ne palaavat, kun asetus kytketään uudelleen päälle."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Pyydä sisäänkirjautujia ja tilin luojia todistamaan, etteivät he ole botteja. Kertakirjautumiseen tämä ei vaikuta.",
@@ -897,6 +902,7 @@
       "text": "Muutama rivi selitystä",
       "link": "Sivulle, tietojoukkoon tai verkkosivustolle",
       "image": "Kuva kuvatekstillä",
+      "web": "Upotettu sivu, esimerkiksi kojelauta",
       "divider": "Vaakaviiva"
     },
     "newDataset": "Uusi tietojoukko…",
@@ -929,7 +935,17 @@
     "unsupported": "Tämä lohkotyyppi tulee myöhemmässä versiossa.",
     "pickImage": "Valitse kuva",
     "caption": "Kuvateksti",
-    "captionPlaceholder": "Lisää kuvateksti"
+    "captionPlaceholder": "Lisää kuvateksti",
+    "editWeb": "Muokkaa verkkosivua",
+    "openWindow": "Avaa uudessa ikkunassa",
+    "reload": "Lataa uudelleen",
+    "webOffline": "Verkkosivut tarvitsevat yhteyden.",
+    "webAddressHint": "Vain https://-alkuiset osoitteet voi upottaa.",
+    "webLimits": {
+      "embedding": "Moni sivusto ei salli upottamista, eikä selain kerro siitä: lohko jää tyhjäksi. ”Avaa uudessa ikkunassa” toimii aina.",
+      "signIn": "Kirjautuminen lohkon sisällä epäonnistuu yleensä, koska selaimet estävät muiden sivustojen evästeet. Poikkeus ovat palvelut, jotka ovat samalla verkkotunnuksella kuin tämä sovellus, kuten ha.example.com tasks.example.com-osoitteen vieressä.",
+      "offline": "Offline-tilassa lohko näyttää vain otsikkonsa ja linkin."
+    }
   },
   "images": {
     "viewer": "Kuva",

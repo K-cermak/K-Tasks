@@ -97,6 +97,11 @@
       "label": "Allen erlauben, ein Konto zu erstellen",
       "hint": "Wenn deaktiviert, ist ein Beitritt nur über einen Einladungslink möglich."
     },
+    "webBlocks": {
+      "title": "Web-Blöcke",
+      "label": "Eingebettete Webseiten auf Seiten erlauben",
+      "hint": "Wenn aus, werden vorhandene Web-Blöcke als Links angezeigt und neue lassen sich nicht hinzufügen. Sie kehren zurück, sobald die Option wieder eingeschaltet wird."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Wer sich anmeldet oder ein Konto erstellt, muss beweisen, kein Bot zu sein. Single Sign-On ist davon nicht betroffen.",
@@ -897,6 +902,7 @@
       "text": "Ein paar Zeilen Erklärung",
       "link": "Zu einer Seite, Datensammlung oder Website",
       "image": "Ein Bild mit Beschriftung",
+      "web": "Eine eingebettete Seite, z. B. ein Dashboard",
       "divider": "Eine waagerechte Linie"
     },
     "newDataset": "Neue Datensammlung…",
@@ -929,7 +935,17 @@
     "unsupported": "Diese Art von Block kommt in einer späteren Version.",
     "pickImage": "Bild auswählen",
     "caption": "Beschriftung",
-    "captionPlaceholder": "Beschriftung hinzufügen"
+    "captionPlaceholder": "Beschriftung hinzufügen",
+    "editWeb": "Webseite bearbeiten",
+    "openWindow": "In neuem Fenster öffnen",
+    "reload": "Neu laden",
+    "webOffline": "Webseiten brauchen eine Verbindung.",
+    "webAddressHint": "Nur Adressen, die mit https:// beginnen, können eingebettet werden.",
+    "webLimits": {
+      "embedding": "Viele Websites erlauben das Einbetten nicht, und der Browser meldet das nicht: Der Block bleibt leer. „In neuem Fenster öffnen“ funktioniert immer.",
+      "signIn": "Die Anmeldung im Block schlägt meist fehl, weil Browser Cookies anderer Websites blockieren. Ausnahme sind Dienste auf derselben Domain wie diese App, etwa ha.example.com neben tasks.example.com.",
+      "offline": "Offline zeigt der Block nur seinen Titel und den Link."
+    }
   },
   "images": {
     "viewer": "Bild",

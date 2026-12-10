@@ -23,6 +23,7 @@ import {
   type PageGeometry,
   type Rect,
 } from '@/layout/page'
+import { useInstanceStore } from '@/stores/instance'
 import { useLibraryStore } from '@/stores/library'
 import { useSessionStore } from '@/stores/session'
 import UiMenu from '@/components/ui/UiMenu.vue'
@@ -36,6 +37,7 @@ import DatasetBlock from '@/components/pages/DatasetBlock.vue'
 import ImageBlock from '@/components/pages/ImageBlock.vue'
 import LinkBlock from '@/components/pages/LinkBlock.vue'
 import TextBlock from '@/components/pages/TextBlock.vue'
+import WebBlock from '@/components/pages/WebBlock.vue'
 
 /**
  * A page (SPEC 7): rows of up to four columns, each a stack of blocks, rearranged by dragging the
@@ -45,6 +47,7 @@ import TextBlock from '@/components/pages/TextBlock.vue'
 const route = useRoute()
 const router = useRouter()
 const { t } = useI18n()
+const instance = useInstanceStore()
 const library = useLibraryStore()
 const session = useSessionStore()
 const wide = useMediaQuery('(min-width: 1024px)')
@@ -156,6 +159,9 @@ const blocksOf = (list: { id: string }[]) =>
 
 // The last block of a column stretches to the row's height, unless it would only be an empty box.
 const STRETCH = new Set(['dataset', 'image', 'web'])
+// With web blocks turned off by an admin, a web block is a link tile (SPEC 7.7).
+const webBlocks = computed(() => instance.config?.web_blocks_enabled ?? true)
+const framed = (block: LocalBlock) => block.kind !== 'web' || webBlocks.value
 
 // Dragging the gap between two columns changes their ratio in twelfths (SPEC 7.2).
 const gap = ref<{ row: string; left: string; right: string; widths: [number, number] } | null>(null)
@@ -450,8 +456,11 @@ const label = (block: LocalBlock) =>
               <section
                 class="group/block relative flex min-w-0 flex-col"
                 :class="[
-                  ['dataset', 'image', 'web'].includes(block.kind) && 'border border-line bg-bg',
-                  bi === column.blocks.length - 1 && STRETCH.has(block.kind) && wide
+                  STRETCH.has(block.kind) && framed(block) && 'border border-line bg-bg',
+                  bi === column.blocks.length - 1 &&
+                  STRETCH.has(block.kind) &&
+                  framed(block) &&
+                  wide
                     ? 'flex-1'
                     : 'shrink-0',
                   dragging?.id === block.id && 'opacity-40',
@@ -519,6 +528,37 @@ const label = (block: LocalBlock) =>
                     />
                   </template>
                 </ImageBlock>
+                <WebBlock
+                  v-else-if="block.kind === 'web' && webBlocks"
+                  :block="block"
+                  :height="heightOf(block)"
+                  :stretch="bi === column.blocks.length - 1 && wide"
+                >
+                  <template #grip>
+                    <span
+                      v-if="wide"
+                      class="ms-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint opacity-0 group-hover/block:opacity-100"
+                      aria-hidden="true"
+                      data-testid="block-grip"
+                      @pointerdown="(e) => onGripDown(e, block.id)"
+                    >
+                      <GripVertical :size="16" />
+                    </span>
+                    <span v-else class="w-2" />
+                  </template>
+                  <template #menu>
+                    <BlockMenu
+                      :label="$t('pages.blockMenu', { name: label(block) })"
+                      :can-up="!!commandTarget(model, block.id, 'up')"
+                      :can-down="!!commandTarget(model, block.id, 'down')"
+                      :can-new-row="!!commandTarget(model, block.id, 'newRow')"
+                      :edit-label="$t('pages.editWeb')"
+                      @move="(c) => command(block.id, c)"
+                      @remove="remove(block)"
+                      @edit="((editingLink = block), (editingOpen = true))"
+                    />
+                  </template>
+                </WebBlock>
                 <div
                   v-else
                   class="flex items-start gap-1"
@@ -538,7 +578,10 @@ const label = (block: LocalBlock) =>
                       v-if="block.kind === 'heading' || block.kind === 'text'"
                       :block="block"
                     />
-                    <LinkBlock v-else-if="block.kind === 'link'" :block="block" />
+                    <LinkBlock
+                      v-else-if="block.kind === 'link' || block.kind === 'web'"
+                      :block="block"
+                    />
                     <hr v-else-if="block.kind === 'divider'" class="my-2 w-full border-line" />
                     <span v-else class="ui-meta">{{ $t('pages.unsupported') }}</span>
                   </div>
@@ -550,7 +593,13 @@ const label = (block: LocalBlock) =>
                       :can-up="!!commandTarget(model, block.id, 'up')"
                       :can-down="!!commandTarget(model, block.id, 'down')"
                       :can-new-row="!!commandTarget(model, block.id, 'newRow')"
-                      :link="block.kind === 'link'"
+                      :edit-label="
+                        block.kind === 'link'
+                          ? $t('pages.editLink')
+                          : block.kind === 'web'
+                            ? $t('pages.editWeb')
+                            : undefined
+                      "
                       @move="(c) => command(block.id, c)"
                       @remove="remove(block)"
                       @edit="((editingLink = block), (editingOpen = true))"
@@ -558,7 +607,7 @@ const label = (block: LocalBlock) =>
                   </div>
                 </div>
                 <div
-                  v-if="wide && (block.kind === 'dataset' || block.kind === 'image')"
+                  v-if="wide && STRETCH.has(block.kind) && framed(block)"
                   class="absolute inset-x-0 -bottom-1.5 z-[1] h-3 cursor-row-resize touch-none"
                   aria-hidden="true"
                   @pointerdown="(e) => onResizeDown(e, block)"

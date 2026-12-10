@@ -97,6 +97,11 @@
       "label": "Luba kõigil konto luua",
       "hint": "Kui see on välja lülitatud, saab liituda ainult kutselingiga."
     },
+    "webBlocks": {
+      "title": "Veebiplokid",
+      "label": "Luba lehtedele manustatud veebilehed",
+      "hint": "Kui see on välja lülitatud, kuvatakse olemasolevad veebiplokid linkidena ja uusi ei saa lisada. Need tulevad tagasi, kui see uuesti sisse lülitada."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Palu sisselogijatel ja konto loojatel tõestada, et nad pole robotid. Ühekordset sisselogimist see ei mõjuta.",
@@ -897,6 +902,7 @@
       "text": "Paar rida selgitust",
       "link": "Lehele, andmekogumile või veebisaidile",
       "image": "Pilt allkirjaga",
+      "web": "Manustatud leht, näiteks töölaud",
       "divider": "Horisontaalne joon"
     },
     "newDataset": "Uus andmekogum…",
@@ -929,7 +935,17 @@
     "unsupported": "Seda liiki plokk tuleb hilisemas versioonis.",
     "pickImage": "Vali pilt",
     "caption": "Allkiri",
-    "captionPlaceholder": "Lisa allkiri"
+    "captionPlaceholder": "Lisa allkiri",
+    "editWeb": "Muuda veebilehte",
+    "openWindow": "Ava uues aknas",
+    "reload": "Laadi uuesti",
+    "webOffline": "Veebilehed vajavad ühendust.",
+    "webAddressHint": "Manustada saab ainult aadresse, mis algavad https://.",
+    "webLimits": {
+      "embedding": "Paljud saidid ei luba end manustada ja brauser sellest ei teata: plokk jääb tühjaks. „Ava uues aknas“ töötab alati.",
+      "signIn": "Plokis sisselogimine tavaliselt ebaõnnestub, sest brauserid blokeerivad teiste saitide küpsised. Erandiks on teenused samas domeenis kui see rakendus, näiteks ha.example.com koos tasks.example.com-iga.",
+      "offline": "Võrguühenduseta näitab plokk ainult oma pealkirja ja linki."
+    }
   },
   "images": {
     "viewer": "Pilt",

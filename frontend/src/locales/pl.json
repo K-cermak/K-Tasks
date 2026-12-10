@@ -97,6 +97,11 @@
       "label": "Pozwól każdemu utworzyć konto",
       "hint": "Gdy ta opcja jest wyłączona, można dołączyć tylko przez link z zaproszeniem."
     },
+    "webBlocks": {
+      "title": "Bloki internetowe",
+      "label": "Zezwalaj na strony internetowe osadzone na stronach",
+      "hint": "Gdy opcja jest wyłączona, istniejące bloki internetowe są pokazywane jako linki, a nowych nie można dodawać. Wracają po ponownym włączeniu."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Przy logowaniu i tworzeniu konta sprawdzaj, czy użytkownik nie jest botem. Nie dotyczy logowania jednokrotnego.",
@@ -897,6 +902,7 @@
       "text": "Kilka linijek wyjaśnienia",
       "link": "Do strony, zbioru danych lub witryny",
       "image": "Obraz z podpisem",
+      "web": "Osadzona strona, na przykład pulpit",
       "divider": "Pozioma linia"
     },
     "newDataset": "Nowy zbiór danych…",
@@ -929,7 +935,17 @@
     "unsupported": "Ten rodzaj bloku pojawi się w późniejszej wersji.",
     "pickImage": "Wybierz obraz",
     "caption": "Podpis",
-    "captionPlaceholder": "Dodaj podpis"
+    "captionPlaceholder": "Dodaj podpis",
+    "editWeb": "Edytuj stronę internetową",
+    "openWindow": "Otwórz w nowym oknie",
+    "reload": "Odśwież",
+    "webOffline": "Strony internetowe wymagają połączenia.",
+    "webAddressHint": "Osadzić można tylko adresy zaczynające się od https://.",
+    "webLimits": {
+      "embedding": "Wiele witryn nie pozwala na osadzenie, a przeglądarka tego nie sygnalizuje: blok pozostaje pusty. Opcja „Otwórz w nowym oknie” zawsze działa.",
+      "signIn": "Logowanie wewnątrz bloku zwykle się nie udaje, ponieważ przeglądarki blokują pliki cookie innych witryn. Wyjątkiem są usługi w tej samej domenie co ta aplikacja, na przykład ha.example.com obok tasks.example.com.",
+      "offline": "Offline blok pokazuje tylko tytuł i link."
+    }
   },
   "images": {
     "viewer": "Obraz",

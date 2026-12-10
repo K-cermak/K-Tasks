@@ -14,7 +14,8 @@ defineProps<{
   canDown: boolean
   canNewRow: boolean
   dataset?: boolean
-  link?: boolean
+  /** Offers Edit with this label, for link and web blocks. */
+  editLabel?: string
 }>()
 const emit = defineEmits<{
   move: [command: 'up' | 'down' | 'newRow']
@@ -37,9 +38,9 @@ const emit = defineEmits<{
       </DropdownMenuItem>
       <DropdownMenuSeparator class="ui-menu-separator" />
     </template>
-    <template v-if="link">
-      <DropdownMenuItem :class="menuItem" @select="emit('edit')">
-        <Pencil :size="16" />{{ $t('pages.editLink') }}
+    <template v-if="editLabel">
+      <DropdownMenuItem :class="menuItem" data-testid="edit-block" @select="emit('edit')">
+        <Pencil :size="16" />{{ editLabel }}
       </DropdownMenuItem>
       <DropdownMenuSeparator class="ui-menu-separator" />
     </template>

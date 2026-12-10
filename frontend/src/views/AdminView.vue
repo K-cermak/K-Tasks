@@ -51,12 +51,14 @@ function mbText(bytes: number | null): string {
 }
 const invites = ref<PendingInvite[]>([])
 const registration = ref(false)
+const webBlocks = ref(true)
 const inviteEmail = ref('')
 const link = ref<CreatedLink | null>(null)
 const copied = ref(false)
 const load = useSubmit()
 const create = useSubmit()
 const toggle = useSubmit()
+const webToggle = useSubmit()
 
 type InstanceSettings = components['schemas']['InstanceSettings']
 const LIMITS = {
@@ -182,6 +184,7 @@ async function refresh(): Promise<void> {
     users.value = u
     invites.value = i
     registration.value = s.registration_enabled
+    webBlocks.value = s.web_blocks_enabled
     defaultLimitMb.value = mbText(s.default_storage_limit_bytes)
     showLimits(s)
     status.value = st
@@ -218,6 +221,17 @@ async function revoke(invite: PendingInvite): Promise<void> {
     )
     invites.value = invites.value.filter((i) => i.id !== invite.id)
   })
+}
+
+async function setWebBlocks(value: boolean): Promise<void> {
+  await webToggle.run(async () => {
+    const result = await call(() =>
+      api.PATCH('/api/v1/admin/settings', { body: { web_blocks_enabled: value } }),
+    )
+    webBlocks.value = result.web_blocks_enabled
+    await instance.load()
+  })
+  if (!webToggle.error.value) snackbar.show(i18n.t('common.saved'))
 }
 
 async function setRegistration(value: boolean): Promise<void> {
@@ -599,6 +613,24 @@ onMounted(refresh)
         </span>
       </label>
       <UiNotice v-if="toggle.error.value" tone="error">{{ toggle.error.value }}</UiNotice>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="ui-section-title">{{ $t('admin.webBlocks.title') }}</h2>
+      <label class="flex cursor-pointer items-start gap-3">
+        <UiCheckbox
+          :model-value="webBlocks"
+          :disabled="webToggle.pending.value"
+          class="mt-0.5"
+          data-testid="web-blocks-toggle"
+          @update:model-value="setWebBlocks($event === true)"
+        />
+        <span class="flex flex-col">
+          <span>{{ $t('admin.webBlocks.label') }}</span>
+          <span class="text-label text-muted">{{ $t('admin.webBlocks.hint') }}</span>
+        </span>
+      </label>
+      <UiNotice v-if="webToggle.error.value" tone="error">{{ webToggle.error.value }}</UiNotice>
     </section>
 
     <section class="flex flex-col gap-3" data-testid="captcha-settings">

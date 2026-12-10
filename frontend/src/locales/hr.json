@@ -97,6 +97,11 @@
       "label": "Dopusti svima izradu računa",
       "hint": "Kada je isključeno, pridružiti se može samo putem pozivne poveznice."
     },
+    "webBlocks": {
+      "title": "Web-blokovi",
+      "label": "Dopusti web-stranice ugrađene u stranice",
+      "hint": "Kad je isključeno, postojeći web-blokovi prikazuju se kao poveznice, a novi se ne mogu dodati. Vraćaju se kad se opcija ponovno uključi."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Od osoba koje se prijavljuju ili izrađuju račun traži se da dokažu da nisu bot. Ne odnosi se na jedinstvenu prijavu.",
@@ -897,6 +902,7 @@
       "text": "Nekoliko redaka objašnjenja",
       "link": "Na stranicu, skup podataka ili web-mjesto",
       "image": "Slika s opisom",
+      "web": "Ugrađena stranica, na primjer nadzorna ploča",
       "divider": "Vodoravna crta"
     },
     "newDataset": "Novi skup podataka…",
@@ -929,7 +935,17 @@
     "unsupported": "Ova vrsta bloka dolazi u kasnijoj verziji.",
     "pickImage": "Odaberite sliku",
     "caption": "Opis",
-    "captionPlaceholder": "Dodajte opis"
+    "captionPlaceholder": "Dodajte opis",
+    "editWeb": "Uredi web-stranicu",
+    "openWindow": "Otvori u novom prozoru",
+    "reload": "Ponovno učitaj",
+    "webOffline": "Web-stranice zahtijevaju vezu.",
+    "webAddressHint": "Mogu se ugraditi samo adrese koje počinju s https://.",
+    "webLimits": {
+      "embedding": "Mnoge web-stranice ne dopuštaju ugradnju, a preglednik to ne javlja: blok ostaje prazan. „Otvori u novom prozoru” uvijek radi.",
+      "signIn": "Prijava unutar bloka obično ne uspijeva jer preglednici blokiraju kolačiće drugih web-mjesta. Iznimka su usluge na istoj domeni kao ova aplikacija, na primjer ha.example.com uz tasks.example.com.",
+      "offline": "Izvan mreže blok prikazuje samo naslov i poveznicu."
+    }
   },
   "images": {
     "viewer": "Slika",

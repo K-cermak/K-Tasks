@@ -97,6 +97,11 @@
       "label": "Allow anyone to create an account",
       "hint": "When off, people can only join through an invite link."
     },
+    "webBlocks": {
+      "title": "Web blocks",
+      "label": "Allow web pages embedded on pages",
+      "hint": "When off, existing web blocks show as links and new ones cannot be added. They come back when this is turned on again."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Ask people who sign in or create an account to prove they are not a bot. Single sign-on is not affected.",
@@ -897,6 +902,7 @@
       "text": "A few lines of explanation",
       "link": "To a page, a dataset or a website",
       "image": "A picture with a caption",
+      "web": "An embedded page, such as a dashboard",
       "divider": "A horizontal line"
     },
     "newDataset": "New dataset…",
@@ -929,7 +935,17 @@
     "unsupported": "This kind of block comes in a later version.",
     "pickImage": "Choose an image",
     "caption": "Caption",
-    "captionPlaceholder": "Add a caption"
+    "captionPlaceholder": "Add a caption",
+    "editWeb": "Edit web page",
+    "openWindow": "Open in a new window",
+    "reload": "Reload",
+    "webOffline": "Web pages need a connection.",
+    "webAddressHint": "Only addresses that start with https:// can be embedded.",
+    "webLimits": {
+      "embedding": "Many sites do not allow being embedded, and the browser does not say so: the block stays empty. “Open in a new window” always works.",
+      "signIn": "Signing in inside the block usually fails, because browsers block other sites’ cookies. Services on the same domain as this app, such as ha.example.com next to tasks.example.com, are the exception.",
+      "offline": "Offline, the block shows only its title and the link."
+    }
   },
   "images": {
     "viewer": "Image",

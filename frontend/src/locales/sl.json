@@ -97,6 +97,11 @@
       "label": "Dovoli, da si račun ustvari kdor koli",
       "hint": "Ko je izklopljeno, se je mogoče pridružiti samo s povezavo za povabilo."
     },
+    "webBlocks": {
+      "title": "Spletni bloki",
+      "label": "Dovoli spletne strani, vdelane na straneh",
+      "hint": "Ko je izklopljeno, se obstoječi spletni bloki prikažejo kot povezave, novih pa ni mogoče dodati. Vrnejo se, ko znova vklopite to možnost."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Od oseb, ki se prijavijo ali ustvarijo račun, zahtevajte dokaz, da niso robot. Na enotno prijavo to ne vpliva.",
@@ -897,6 +902,7 @@
       "text": "Nekaj vrstic pojasnila",
       "link": "Na stran, zbirko podatkov ali spletno mesto",
       "image": "Slika z naslovom",
+      "web": "Vdelana stran, na primer nadzorna plošča",
       "divider": "Vodoravna črta"
     },
     "newDataset": "Nova zbirka podatkov …",
@@ -929,7 +935,17 @@
     "unsupported": "Ta vrsta bloka bo na voljo v poznejši različici.",
     "pickImage": "Izberite sliko",
     "caption": "Napis",
-    "captionPlaceholder": "Dodajte napis"
+    "captionPlaceholder": "Dodajte napis",
+    "editWeb": "Uredi spletno stran",
+    "openWindow": "Odpri v novem oknu",
+    "reload": "Znova naloži",
+    "webOffline": "Spletne strani potrebujejo povezavo.",
+    "webAddressHint": "Vdelati je mogoče le naslove, ki se začnejo s https://.",
+    "webLimits": {
+      "embedding": "Številna spletna mesta vdelave ne dovolijo, brskalnik pa tega ne sporoči: blok ostane prazen. „Odpri v novem oknu“ vedno deluje.",
+      "signIn": "Prijava znotraj bloka običajno ne uspe, ker brskalniki blokirajo piškotke drugih spletnih mest. Izjema so storitve v isti domeni kot ta aplikacija, na primer ha.example.com ob tasks.example.com.",
+      "offline": "Brez povezave blok prikazuje le naslov in povezavo."
+    }
   },
   "images": {
     "viewer": "Slika",

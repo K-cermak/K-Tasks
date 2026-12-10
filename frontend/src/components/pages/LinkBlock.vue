@@ -7,12 +7,20 @@ import { iconFor } from '@/icons'
 import { useLibraryStore } from '@/stores/library'
 import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 
-/** A tile leading to a page, a dataset or a web address (SPEC 7.5). */
+/**
+ * A tile leading to a page, a dataset or a web address (SPEC 7.5); also a web block while an admin
+ * has web blocks turned off (SPEC 7.7).
+ */
 const props = defineProps<{ block: LocalBlock }>()
 const { t } = useI18n()
 const library = useLibraryStore()
 const target = computed(
-  () => (props.block.target ?? {}) as { page?: string; dataset?: string; url?: string },
+  () =>
+    (props.block.kind === 'web' ? { url: props.block.url } : (props.block.target ?? {})) as {
+      page?: string
+      dataset?: string
+      url?: string
+    },
 )
 const page = computed(() => library.pages.find((p) => p.id === target.value.page))
 const dataset = computed(() => library.datasets.find((d) => d.id === target.value.dataset))

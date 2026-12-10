@@ -97,6 +97,11 @@
       "label": "Ļaut ikvienam izveidot kontu",
       "hint": "Ja izslēgts, pievienoties var tikai ar uzaicinājuma saiti."
     },
+    "webBlocks": {
+      "title": "Tīmekļa bloki",
+      "label": "Atļaut lapās iegultas tīmekļa lapas",
+      "hint": "Ja izslēgts, esošie tīmekļa bloki tiek rādīti kā saites, un jaunus pievienot nevar. Tie atgriežas, kad iestatījumu atkal ieslēdz."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Lūgt cilvēkiem, kuri pierakstās vai izveido kontu, pierādīt, ka viņi nav roboti. Uz vienoto pierakstīšanos tas neattiecas.",
@@ -897,6 +902,7 @@
       "text": "Dažas paskaidrojuma rindiņas",
       "link": "Uz lapu, datu kopu vai tīmekļa vietni",
       "image": "Attēls ar parakstu",
+      "web": "Iegulta lapa, piemēram, informācijas panelis",
       "divider": "Horizontāla līnija"
     },
     "newDataset": "Jauna datu kopa…",
@@ -929,7 +935,17 @@
     "unsupported": "Šāda veida bloki būs pieejami kādā vēlākā versijā.",
     "pickImage": "Izvēlieties attēlu",
     "caption": "Paraksts",
-    "captionPlaceholder": "Pievienojiet parakstu"
+    "captionPlaceholder": "Pievienojiet parakstu",
+    "editWeb": "Rediģēt tīmekļa lapu",
+    "openWindow": "Atvērt jaunā logā",
+    "reload": "Pārlādēt",
+    "webOffline": "Tīmekļa lapām ir nepieciešams savienojums.",
+    "webAddressHint": "Iegult var tikai adreses, kas sākas ar https://.",
+    "webLimits": {
+      "embedding": "Daudzas vietnes neatļauj tās iegult, un pārlūks par to nepaziņo: bloks paliek tukšs. „Atvērt jaunā logā” darbojas vienmēr.",
+      "signIn": "Pierakstīšanās blokā parasti neizdodas, jo pārlūki bloķē citu vietņu sīkfailus. Izņēmums ir pakalpojumi tajā pašā domēnā, kur šī lietotne, piemēram, ha.example.com līdzās tasks.example.com.",
+      "offline": "Bezsaistē bloks rāda tikai nosaukumu un saiti."
+    }
   },
   "images": {
     "viewer": "Attēls",

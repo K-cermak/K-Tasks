@@ -97,6 +97,11 @@
       "label": "Tillad alle at oprette en konto",
       "hint": "Når det er slået fra, kan man kun blive medlem via et invitationslink."
     },
+    "webBlocks": {
+      "title": "Webblokke",
+      "label": "Tillad websider indlejret på sider",
+      "hint": "Når det er slået fra, vises eksisterende webblokke som links, og nye kan ikke tilføjes. De vender tilbage, når det slås til igen."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Bed personer, der logger ind eller opretter en konto, om at bevise, at de ikke er en bot. Single sign-on påvirkes ikke.",
@@ -897,6 +902,7 @@
       "text": "Et par linjers forklaring",
       "link": "Til en side, et datasæt eller et websted",
       "image": "Et billede med billedtekst",
+      "web": "En indlejret side, f.eks. et dashboard",
       "divider": "En vandret linje"
     },
     "newDataset": "Nyt datasæt…",
@@ -929,7 +935,17 @@
     "unsupported": "Denne type blok kommer i en senere version.",
     "pickImage": "Vælg et billede",
     "caption": "Billedtekst",
-    "captionPlaceholder": "Tilføj en billedtekst"
+    "captionPlaceholder": "Tilføj en billedtekst",
+    "editWeb": "Rediger webside",
+    "openWindow": "Åbn i et nyt vindue",
+    "reload": "Genindlæs",
+    "webOffline": "Websider kræver en forbindelse.",
+    "webAddressHint": "Kun adresser, der starter med https://, kan indlejres.",
+    "webLimits": {
+      "embedding": "Mange websteder tillader ikke at blive indlejret, og browseren siger det ikke: blokken forbliver tom. »Åbn i et nyt vindue« virker altid.",
+      "signIn": "Det fejler som regel at logge ind i blokken, fordi browsere blokerer andre websteders cookies. Tjenester på samme domæne som denne app, f.eks. ha.example.com ved siden af tasks.example.com, er undtagelsen.",
+      "offline": "Offline viser blokken kun sin titel og linket."
+    }
   },
   "images": {
     "viewer": "Billede",

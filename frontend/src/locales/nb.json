@@ -97,6 +97,11 @@
       "label": "La hvem som helst opprette en konto",
       "hint": "Når dette er av, kan man bare bli med via en invitasjonslenke."
     },
+    "webBlocks": {
+      "title": "Nettblokker",
+      "label": "Tillat nettsider innebygd på sider",
+      "hint": "Når dette er av, vises eksisterende nettblokker som lenker, og nye kan ikke legges til. De kommer tilbake når det slås på igjen."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Be dem som logger inn eller oppretter en konto, om å bevise at de ikke er en bot. Enkel pålogging påvirkes ikke.",
@@ -897,6 +902,7 @@
       "text": "Noen linjer med forklaring",
       "link": "Til en side, et datasett eller et nettsted",
       "image": "Et bilde med bildetekst",
+      "web": "En innebygd side, for eksempel et dashbord",
       "divider": "En vannrett linje"
     },
     "newDataset": "Nytt datasett…",
@@ -929,7 +935,17 @@
     "unsupported": "Denne typen blokk kommer i en senere versjon.",
     "pickImage": "Velg et bilde",
     "caption": "Bildetekst",
-    "captionPlaceholder": "Legg til en bildetekst"
+    "captionPlaceholder": "Legg til en bildetekst",
+    "editWeb": "Rediger nettside",
+    "openWindow": "Åpne i et nytt vindu",
+    "reload": "Last inn på nytt",
+    "webOffline": "Nettsider krever tilkobling.",
+    "webAddressHint": "Bare adresser som starter med https:// kan bygges inn.",
+    "webLimits": {
+      "embedding": "Mange nettsteder tillater ikke innebygging, og nettleseren sier ikke fra om det: blokken forblir tom. «Åpne i et nytt vindu» fungerer alltid.",
+      "signIn": "Innlogging i blokken mislykkes vanligvis, fordi nettlesere blokkerer andre nettsteders informasjonskapsler. Tjenester på samme domene som denne appen er unntaket, for eksempel ha.example.com ved siden av tasks.example.com.",
+      "offline": "Uten nett viser blokken bare tittelen og lenken."
+    }
   },
   "images": {
     "viewer": "Bilde",

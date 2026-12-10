@@ -97,6 +97,11 @@
       "label": "Bárki létrehozhat fiókot",
       "hint": "Kikapcsolt állapotban csak meghívólinkkel lehet csatlakozni."
     },
+    "webBlocks": {
+      "title": "Webes blokkok",
+      "label": "Oldalakba beágyazott weboldalak engedélyezése",
+      "hint": "Kikapcsolt állapotban a meglévő webes blokkok hivatkozásként jelennek meg, újak pedig nem adhatók hozzá. Visszakapcsoláskor újra megjelennek."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Arra kéri a bejelentkező és a fiókot létrehozó felhasználókat, hogy igazolják, nem robotok. Az egyszeri bejelentkezést ez nem érinti.",
@@ -897,6 +902,7 @@
       "text": "Néhány sor magyarázat",
       "link": "Oldalra, adatkészletre vagy webhelyre",
       "image": "Kép felirattal",
+      "web": "Beágyazott oldal, például egy irányítópult",
       "divider": "Vízszintes vonal"
     },
     "newDataset": "Új adatkészlet…",
@@ -929,7 +935,17 @@
     "unsupported": "Ez a blokktípus egy későbbi verzióban érkezik.",
     "pickImage": "Válassz egy képet",
     "caption": "Felirat",
-    "captionPlaceholder": "Felirat hozzáadása"
+    "captionPlaceholder": "Felirat hozzáadása",
+    "editWeb": "Weboldal szerkesztése",
+    "openWindow": "Megnyitás új ablakban",
+    "reload": "Újratöltés",
+    "webOffline": "A weboldalakhoz kapcsolat szükséges.",
+    "webAddressHint": "Csak a https:// kezdetű címek ágyazhatók be.",
+    "webLimits": {
+      "embedding": "Sok webhely nem engedi a beágyazást, és a böngésző ezt nem jelzi: a blokk üres marad. A(z) „Megnyitás új ablakban” mindig működik.",
+      "signIn": "A blokkon belüli bejelentkezés általában nem sikerül, mert a böngészők blokkolják más webhelyek sütijeit. Kivételt jelentenek az alkalmazással azonos tartományban lévő szolgáltatások, például a ha.example.com a tasks.example.com mellett.",
+      "offline": "Offline állapotban a blokk csak a címét és a hivatkozást mutatja."
+    }
   },
   "images": {
     "viewer": "Kép",
