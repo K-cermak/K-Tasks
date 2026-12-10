@@ -2,14 +2,16 @@
 import { computed } from 'vue'
 import { Archive, ArchiveRestore } from '@lucide/vue'
 import { update } from '@/db/repo'
+import { iconFor } from '@/icons'
 import { useLibraryStore } from '@/stores/library'
 import EmptyState from '@/components/EmptyState.vue'
 import { iconButton } from '@/components/ui/menu'
 import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 
-/** Archived datasets (pages join them in milestone 5), each with Unarchive (SPEC 12). */
+/** Archived datasets and pages, each with Unarchive (SPEC 12). */
 const library = useLibraryStore()
 const archived = computed(() => library.datasets.filter((d) => d.archived))
+const pages = computed(() => library.pages.filter((p) => p.archived))
 </script>
 
 <template>
@@ -17,8 +19,34 @@ const archived = computed(() => library.datasets.filter((d) => d.archived))
     <h1 class="text-[calc(var(--type)*1.375)] font-semibold tracking-[-0.02em] max-sm:sr-only">
       {{ $t('nav.archive') }}
     </h1>
-    <EmptyState v-if="!archived.length" :icon="Archive" :text="$t('archive.nothing')" />
+    <EmptyState
+      v-if="!archived.length && !pages.length"
+      :icon="Archive"
+      :text="$t('archive.nothing')"
+    />
     <ul v-else class="border-t border-line">
+      <li
+        v-for="page in pages"
+        :key="page.id"
+        class="flex min-h-11 items-center gap-3 border-b border-line ps-2"
+      >
+        <RouterLink
+          :to="{ name: 'page', params: { id: page.id } }"
+          class="flex min-w-0 flex-1 items-center gap-3"
+        >
+          <component :is="iconFor(page.icon, 'layout-dashboard')" :size="16" />
+          <span class="truncate">{{ page.name }}</span>
+        </RouterLink>
+        <button
+          type="button"
+          :class="iconButton"
+          :aria-label="$t('datasets.unarchive')"
+          :title="$t('datasets.unarchive')"
+          @click="update('page', page.id, { archived: false })"
+        >
+          <ArchiveRestore :size="16" />
+        </button>
+      </li>
       <li
         v-for="dataset in archived"
         :key="dataset.id"

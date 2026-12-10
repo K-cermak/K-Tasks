@@ -13,8 +13,6 @@ declare module 'vue-router' {
   }
 }
 
-const Placeholder = () => import('@/views/PlaceholderView.vue')
-
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
@@ -23,8 +21,14 @@ export const router = createRouter({
       path: '/',
       component: () => import('@/views/AppShell.vue'),
       children: [
-        // The home page takes this place once pages exist (SPEC 7.8).
-        { path: '', name: 'home', redirect: { name: 'today' } },
+        // The place last opened on this device; the first time the home page (SPEC 7.8).
+        // Decided once the session is known, after the guard below has loaded it.
+        {
+          path: '',
+          name: 'home',
+          component: () => import('@/views/CrossView.vue'),
+          beforeEnter: () => startPlace(),
+        },
         { path: 'today', name: 'today', component: () => import('@/views/CrossView.vue') },
         { path: 'upcoming', name: 'upcoming', component: () => import('@/views/CrossView.vue') },
         { path: 'starred', name: 'starred', component: () => import('@/views/CrossView.vue') },
@@ -36,7 +40,7 @@ export const router = createRouter({
           component: () => import('@/views/DatasetView.vue'),
         },
         // Pages are built in milestone 5.
-        { path: 'page/:id', name: 'page', component: Placeholder },
+        { path: 'page/:id', name: 'page', component: () => import('@/views/PageView.vue') },
         { path: 'search', name: 'search', component: () => import('@/views/SearchView.vue') },
       ],
     },
@@ -118,6 +122,29 @@ export const router = createRouter({
 })
 
 installLayers(router)
+
+const LAST_PLACE = 'last-place'
+const PLACES = new Set(['today', 'upcoming', 'starred', 'dataset', 'page', 'archive', 'trash'])
+
+function startPlace(): string {
+  try {
+    const last = localStorage.getItem(LAST_PLACE)
+    if (last) return last
+  } catch {
+    // Unavailable storage: the home page then.
+  }
+  const home = useSessionStore().user?.home_page_id
+  return home ? `/page/${home}` : '/today'
+}
+
+router.afterEach((to) => {
+  if (!PLACES.has(String(to.name))) return
+  try {
+    localStorage.setItem(LAST_PLACE, to.path)
+  } catch {
+    // Only means the place is not remembered.
+  }
+})
 
 router.beforeEach(async (to) => {
   const instance = useInstanceStore()

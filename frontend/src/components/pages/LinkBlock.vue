@@ -1,0 +1,68 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { ArrowRight, ExternalLink, Globe, LayoutDashboard } from '@lucide/vue'
+import type { LocalBlock } from '@/db/schema'
+import { iconFor } from '@/icons'
+import { useLibraryStore } from '@/stores/library'
+import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
+
+/** A tile leading to a page, a dataset or a web address (SPEC 7.5). */
+const props = defineProps<{ block: LocalBlock }>()
+const { t } = useI18n()
+const library = useLibraryStore()
+const target = computed(
+  () => (props.block.target ?? {}) as { page?: string; dataset?: string; url?: string },
+)
+const page = computed(() => library.pages.find((p) => p.id === target.value.page))
+const dataset = computed(() => library.datasets.find((d) => d.id === target.value.dataset))
+const external = computed(() => !!target.value.url)
+
+const title = computed(
+  () =>
+    props.block.title ||
+    page.value?.name ||
+    dataset.value?.name ||
+    target.value.url?.replace(/^https?:\/\//, '') ||
+    t('pages.missingTarget'),
+)
+const subtitle = computed(() => {
+  if (page.value) return t('pages.kinds.page')
+  if (dataset.value) {
+    const count = library.open.get(dataset.value.id) ?? 0
+    return t('pages.datasetItems', { count }, count)
+  }
+  return target.value.url ?? ''
+})
+const to = computed(() =>
+  page.value ? `/page/${page.value.id}` : dataset.value ? `/dataset/${dataset.value.id}` : null,
+)
+</script>
+
+<template>
+  <component
+    :is="external ? 'a' : to ? 'RouterLink' : 'div'"
+    :href="external ? target.url : undefined"
+    :to="to ?? undefined"
+    :target="external ? '_blank' : undefined"
+    :rel="external ? 'noopener noreferrer' : undefined"
+    class="flex min-h-14 w-full items-center gap-3 border border-line px-3.5 py-2.5 hover:border-line-hover"
+    data-testid="link-block"
+  >
+    <DatasetIcon v-if="dataset" :icon="dataset.icon" :color="dataset.color" :size="18" />
+    <component
+      :is="iconFor(page.icon, 'layout-dashboard')"
+      v-else-if="page"
+      :size="18"
+      class="shrink-0"
+    />
+    <Globe v-else-if="external" :size="18" class="shrink-0" />
+    <LayoutDashboard v-else :size="18" class="shrink-0 text-faint" />
+    <span class="flex min-w-0 flex-1 flex-col">
+      <span class="truncate font-medium">{{ title }}</span>
+      <span class="ui-meta truncate">{{ subtitle }}</span>
+    </span>
+    <ExternalLink v-if="external" :size="16" class="shrink-0 text-muted" />
+    <ArrowRight v-else :size="16" class="shrink-0 text-muted" />
+  </component>
+</template>

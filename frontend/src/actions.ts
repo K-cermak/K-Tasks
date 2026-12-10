@@ -5,11 +5,12 @@
 import { i18n } from '@/i18n'
 import { moveItem, trashItem } from '@/db/items'
 import { purge, update } from '@/db/repo'
-import type { LocalDataset, LocalOption, LocalProperty } from '@/db/schema'
+import type { LocalDataset, LocalOption, LocalPage, LocalProperty } from '@/db/schema'
 import { undoable } from '@/db/undo'
 import { useSnackbarStore } from '@/stores/snackbar'
 
-async function withUndo(text: string, action: () => Promise<unknown>): Promise<void> {
+/** Runs an action whose ops wait while the snackbar offers Undo. */
+export async function withUndo(text: string, action: () => Promise<unknown>): Promise<void> {
   const { t } = i18n.global
   const snackbar = useSnackbarStore()
   const handle = await undoable(action)
@@ -56,5 +57,12 @@ export function deleteOption(option: LocalOption): Promise<void> {
   const { t } = i18n.global
   return withUndo(t('properties.optionDeleted', { name: option.name }), () =>
     purge('option', option.id),
+  )
+}
+
+export function trashPage(page: LocalPage): Promise<void> {
+  const { t } = i18n.global
+  return withUndo(t('pages.trashed', { name: page.name }), () =>
+    update('page', page.id, { trashed_at: Date.now() }),
   )
 }

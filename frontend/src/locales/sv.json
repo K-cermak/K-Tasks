@@ -387,9 +387,6 @@
     "failed": "Det gick inte att läsa in captchan.",
     "retry": "Försök igen"
   },
-  "empty": {
-    "soon": "Den här delen av appen är fortfarande under uppbyggnad."
-  },
   "conversion": {
     "yes": "Ja"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Ange egenskap…",
     "value": "Värde",
     "apply": "Ange för {count} post | Ange för {count} poster"
+  },
+  "pages": {
+    "new": "Ny sida",
+    "name": "Sidans namn",
+    "home": "Startsida",
+    "setHome": "Gör till startsida",
+    "menu": "Åtgärder för sidan",
+    "addBlock": "Lägg till block",
+    "addTitle": "Lägg till ett block på {name}",
+    "addToEnd": "Lägg till längst ned på sidan",
+    "kind": "Typ av block",
+    "kinds": {
+      "dataset": "Datamängd",
+      "heading": "Rubrik",
+      "text": "Text",
+      "link": "Länk",
+      "divider": "Avdelare",
+      "image": "Bild",
+      "web": "Webbsida",
+      "page": "Sida"
+    },
+    "kindHints": {
+      "dataset": "En lista, tabell, tavla eller ett galleri",
+      "heading": "En rubrik för en del av sidan",
+      "text": "Några rader förklaring",
+      "link": "Till en sida, en datamängd eller en webbplats",
+      "divider": "En vågrät linje"
+    },
+    "newDataset": "Ny datamängd…",
+    "datasetHint": "Filter, sortering och synliga egenskaper ställs in i blocket. Samma datamängd kan finnas på en sida mer än en gång.",
+    "linkTo": "Leder till",
+    "address": "Adress",
+    "linkTitle": "Titel (valfritt)",
+    "editLink": "Redigera länk",
+    "dividerHint": "En tunn linje tvärs över kolumnen som skiljer delar av sidan åt utan rubrik.",
+    "headingPlaceholder": "Rubrik",
+    "textPlaceholder": "Skriv något…",
+    "dragHint": "Dra ett block i dess handtag: bredvid ett block för en ny kolumn, ovanför eller under ett block in i dess kolumn, mellan rader för en ny rad. Mellanrummet mellan kolumner ändrar deras proportioner, ett blocks nederkant dess höjd.",
+    "gap": "Dra för att ändra kolumnernas proportioner",
+    "blockMenu": "Åtgärder för {name}",
+    "openDataset": "Öppna datamängden",
+    "duplicateBlock": "Duplicera block",
+    "moveUp": "Flytta upp",
+    "moveDown": "Flytta ned",
+    "moveToNewRow": "Flytta till en ny rad",
+    "remove": "Ta bort från sidan",
+    "datasetStays": "datamängden finns kvar",
+    "removed": "Blocket har tagits bort från sidan",
+    "trashed": "”{name}” har flyttats till papperskorgen",
+    "filtered": "{count} filter | {count} filter",
+    "groupedBy": "efter {name}",
+    "inTrash": "”{name}” ligger i papperskorgen.",
+    "archived": "”{name}” är arkiverad.",
+    "missingTarget": "Inte tillgänglig",
+    "datasetItems": "Datamängd · {count} post | Datamängd · {count} poster",
+    "unsupported": "Den här typen av block kommer i en senare version."
   }
 }

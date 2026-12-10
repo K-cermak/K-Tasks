@@ -387,9 +387,6 @@
     "failed": "無法載入人機驗證。",
     "retry": "再試一次"
   },
-  "empty": {
-    "soon": "應用程式的這個部分仍在開發中。"
-  },
   "conversion": {
     "yes": "是"
   },
@@ -862,5 +859,61 @@
     "setProperty": "設定屬性…",
     "value": "值",
     "apply": "為 {count} 個項目設定"
+  },
+  "pages": {
+    "new": "新增頁面",
+    "name": "頁面名稱",
+    "home": "首頁",
+    "setHome": "設為首頁",
+    "menu": "頁面動作",
+    "addBlock": "新增區塊",
+    "addTitle": "在 {name} 新增區塊",
+    "addToEnd": "新增到頁面末尾",
+    "kind": "區塊類型",
+    "kinds": {
+      "dataset": "資料集",
+      "heading": "標題",
+      "text": "文字",
+      "link": "連結",
+      "divider": "分隔線",
+      "image": "圖片",
+      "web": "網頁",
+      "page": "頁面"
+    },
+    "kindHints": {
+      "dataset": "清單、表格、看板或圖庫",
+      "heading": "頁面中某個部分的標題",
+      "text": "幾行說明文字",
+      "link": "連到頁面、資料集或網站",
+      "divider": "一條水平線"
+    },
+    "newDataset": "新增資料集…",
+    "datasetHint": "篩選、排序和顯示的屬性在區塊中設定。同一個資料集可以在頁面上出現多次。",
+    "linkTo": "連到",
+    "address": "網址",
+    "linkTitle": "標題（選填）",
+    "editLink": "編輯連結",
+    "dividerHint": "橫跨整欄的一條細線，不用標題也能分隔頁面的各個部分。",
+    "headingPlaceholder": "標題",
+    "textPlaceholder": "寫點什麼…",
+    "dragHint": "拖曳區塊的控點：放在區塊旁可新增一欄，放在區塊上方或下方可移入該欄，放在列與列之間可新增一列。拖曳欄間的空隙可調整欄的比例，拖曳區塊的下緣可調整其高度。",
+    "gap": "拖曳以變更欄的比例",
+    "blockMenu": "{name} 的動作",
+    "openDataset": "開啟資料集",
+    "duplicateBlock": "複製區塊",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "moveToNewRow": "移到新的一列",
+    "remove": "從頁面中移除",
+    "datasetStays": "資料集仍會保留",
+    "removed": "已從頁面中移除區塊",
+    "trashed": "已將「{name}」移到垃圾桶",
+    "filtered": "{count} 個篩選條件",
+    "groupedBy": "依 {name}",
+    "inTrash": "「{name}」在垃圾桶中。",
+    "archived": "「{name}」已封存。",
+    "missingTarget": "無法使用",
+    "datasetItems": "資料集 · {count} 個項目",
+    "unsupported": "此類區塊將在之後的版本中推出。"
   }
 }

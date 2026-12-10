@@ -387,9 +387,6 @@
     "failed": "Não foi possível carregar o captcha.",
     "retry": "Tentar novamente"
   },
-  "empty": {
-    "soon": "Esta parte do app ainda está em construção."
-  },
   "conversion": {
     "yes": "Sim"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Definir propriedade…",
     "value": "Valor",
     "apply": "Definir para {count} item | Definir para {count} itens"
+  },
+  "pages": {
+    "new": "Nova página",
+    "name": "Nome da página",
+    "home": "Página inicial",
+    "setHome": "Tornar página inicial",
+    "menu": "Ações da página",
+    "addBlock": "Adicionar bloco",
+    "addTitle": "Adicionar um bloco a {name}",
+    "addToEnd": "Adicionar ao fim da página",
+    "kind": "Tipo de bloco",
+    "kinds": {
+      "dataset": "Conjunto de dados",
+      "heading": "Título",
+      "text": "Texto",
+      "link": "Link",
+      "divider": "Divisor",
+      "image": "Imagem",
+      "web": "Página web",
+      "page": "Página"
+    },
+    "kindHints": {
+      "dataset": "Uma lista, tabela, quadro ou galeria",
+      "heading": "Um título para uma parte da página",
+      "text": "Algumas linhas de explicação",
+      "link": "Para uma página, um conjunto de dados ou um site",
+      "divider": "Uma linha horizontal"
+    },
+    "newDataset": "Novo conjunto de dados…",
+    "datasetHint": "Filtro, ordenação e propriedades visíveis são definidos no bloco. O mesmo conjunto de dados pode aparecer mais de uma vez em uma página.",
+    "linkTo": "Leva a",
+    "address": "Endereço",
+    "linkTitle": "Título (opcional)",
+    "editLink": "Editar link",
+    "dividerHint": "Uma linha fina atravessando a coluna, para separar partes da página sem um título.",
+    "headingPlaceholder": "Título",
+    "textPlaceholder": "Escreva algo…",
+    "dragHint": "Arraste um bloco pela alça: ao lado de um bloco para uma nova coluna, acima ou abaixo de um bloco para a coluna dele, entre linhas para uma nova linha. O espaço entre as colunas muda a proporção delas, e a borda inferior de um bloco, a altura dele.",
+    "gap": "Arraste para mudar a proporção das colunas",
+    "blockMenu": "Ações para {name}",
+    "openDataset": "Abrir o conjunto de dados",
+    "duplicateBlock": "Duplicar bloco",
+    "moveUp": "Mover para cima",
+    "moveDown": "Mover para baixo",
+    "moveToNewRow": "Mover para uma nova linha",
+    "remove": "Remover da página",
+    "datasetStays": "o conjunto de dados continua existindo",
+    "removed": "Bloco removido da página",
+    "trashed": "“{name}” movido para a lixeira",
+    "filtered": "{count} filtro | {count} filtros",
+    "groupedBy": "por {name}",
+    "inTrash": "“{name}” está na lixeira.",
+    "archived": "“{name}” está arquivado.",
+    "missingTarget": "Indisponível",
+    "datasetItems": "Conjunto de dados · {count} item | Conjunto de dados · {count} itens",
+    "unsupported": "Este tipo de bloco virá em uma versão futura."
   }
 }

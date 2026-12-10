@@ -387,9 +387,6 @@
     "failed": "Captche ni bilo mogoče naložiti.",
     "retry": "Poskusi znova"
   },
-  "empty": {
-    "soon": "Ta del aplikacije je še v izdelavi."
-  },
   "conversion": {
     "yes": "Da"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Nastavi lastnost …",
     "value": "Vrednost",
     "apply": "Nastavi za {count} element | Nastavi za {count} elementa | Nastavi za {count} elemente | Nastavi za {count} elementov"
+  },
+  "pages": {
+    "new": "Nova stran",
+    "name": "Ime strani",
+    "home": "Domača stran",
+    "setHome": "Nastavi kot domačo stran",
+    "menu": "Dejanja strani",
+    "addBlock": "Dodaj blok",
+    "addTitle": "Dodaj blok na stran {name}",
+    "addToEnd": "Dodaj na konec strani",
+    "kind": "Vrsta bloka",
+    "kinds": {
+      "dataset": "Zbirka podatkov",
+      "heading": "Naslov",
+      "text": "Besedilo",
+      "link": "Povezava",
+      "divider": "Ločilna črta",
+      "image": "Slika",
+      "web": "Spletna stran",
+      "page": "Stran"
+    },
+    "kindHints": {
+      "dataset": "Seznam, tabela, tabla ali galerija",
+      "heading": "Naslov za del strani",
+      "text": "Nekaj vrstic pojasnila",
+      "link": "Na stran, zbirko podatkov ali spletno mesto",
+      "divider": "Vodoravna črta"
+    },
+    "newDataset": "Nova zbirka podatkov …",
+    "datasetHint": "Filter, razvrščanje in vidne lastnosti nastavite v bloku. Ista zbirka podatkov je lahko na strani večkrat.",
+    "linkTo": "Vodi na",
+    "address": "Spletni naslov",
+    "linkTitle": "Naslov (neobvezno)",
+    "editLink": "Uredi povezavo",
+    "dividerHint": "Tanka črta čez stolpec, ki loči dele strani brez naslova.",
+    "headingPlaceholder": "Naslov",
+    "textPlaceholder": "Napišite kaj …",
+    "dragHint": "Blok povlecite za ročico: ob blok za nov stolpec, nad blok ali pod njega v njegov stolpec, med vrstice za novo vrstico. Razmik med stolpci spremeni njihovo razmerje, spodnji rob bloka pa njegovo višino.",
+    "gap": "Povlecite za spremembo razmerja stolpcev",
+    "blockMenu": "Dejanja za {name}",
+    "openDataset": "Odpri zbirko podatkov",
+    "duplicateBlock": "Podvoji blok",
+    "moveUp": "Premakni gor",
+    "moveDown": "Premakni dol",
+    "moveToNewRow": "Premakni v novo vrstico",
+    "remove": "Odstrani s strani",
+    "datasetStays": "zbirka podatkov ostane",
+    "removed": "Blok je odstranjen s strani",
+    "trashed": "„{name}“ je zdaj v košu",
+    "filtered": "{count} filter | {count} filtra | {count} filtri | {count} filtrov",
+    "groupedBy": "po {name}",
+    "inTrash": "„{name}“ je v košu.",
+    "archived": "„{name}“ je v arhivu.",
+    "missingTarget": "Ni na voljo",
+    "datasetItems": "Zbirka podatkov · {count} element | Zbirka podatkov · {count} elementa | Zbirka podatkov · {count} elementi | Zbirka podatkov · {count} elementov",
+    "unsupported": "Ta vrsta bloka bo na voljo v poznejši različici."
   }
 }

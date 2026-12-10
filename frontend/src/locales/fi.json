@@ -387,9 +387,6 @@
     "failed": "Captchaa ei voitu ladata.",
     "retry": "Yritä uudelleen"
   },
-  "empty": {
-    "soon": "Tätä osaa sovelluksesta rakennetaan vielä."
-  },
   "conversion": {
     "yes": "Kyllä"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Aseta ominaisuus…",
     "value": "Arvo",
     "apply": "Aseta {count} kohteelle | Aseta {count} kohteelle"
+  },
+  "pages": {
+    "new": "Uusi sivu",
+    "name": "Sivun nimi",
+    "home": "Aloitussivu",
+    "setHome": "Tee aloitussivuksi",
+    "menu": "Sivun toiminnot",
+    "addBlock": "Lisää lohko",
+    "addTitle": "Lisää lohko sivulle {name}",
+    "addToEnd": "Lisää sivun loppuun",
+    "kind": "Lohkon tyyppi",
+    "kinds": {
+      "dataset": "Tietojoukko",
+      "heading": "Otsikko",
+      "text": "Teksti",
+      "link": "Linkki",
+      "divider": "Erotin",
+      "image": "Kuva",
+      "web": "Verkkosivu",
+      "page": "Sivu"
+    },
+    "kindHints": {
+      "dataset": "Lista, taulukko, taulu tai galleria",
+      "heading": "Otsikko sivun osalle",
+      "text": "Muutama rivi selitystä",
+      "link": "Sivulle, tietojoukkoon tai verkkosivustolle",
+      "divider": "Vaakaviiva"
+    },
+    "newDataset": "Uusi tietojoukko…",
+    "datasetHint": "Suodatin, lajittelu ja näkyvät ominaisuudet asetetaan lohkossa. Sama tietojoukko voi olla sivulla useammin kuin kerran.",
+    "linkTo": "Kohde",
+    "address": "Osoite",
+    "linkTitle": "Otsikko (valinnainen)",
+    "editLink": "Muokkaa linkkiä",
+    "dividerHint": "Ohut viiva sarakkeen poikki erottamaan sivun osia ilman otsikkoa.",
+    "headingPlaceholder": "Otsikko",
+    "textPlaceholder": "Kirjoita jotain…",
+    "dragHint": "Vedä lohkoa sen kahvasta: lohkon viereen uudeksi sarakkeeksi, lohkon ylä- tai alapuolelle sen sarakkeeseen, rivien väliin uudeksi riviksi. Sarakkeiden väli muuttaa niiden suhdetta, lohkon alareuna sen korkeutta.",
+    "gap": "Muuta sarakkeiden suhdetta vetämällä",
+    "blockMenu": "Toiminnot: {name}",
+    "openDataset": "Avaa tietojoukko",
+    "duplicateBlock": "Monista lohko",
+    "moveUp": "Siirrä ylös",
+    "moveDown": "Siirrä alas",
+    "moveToNewRow": "Siirrä uudelle riville",
+    "remove": "Poista sivulta",
+    "datasetStays": "tietojoukko säilyy",
+    "removed": "Lohko poistettu sivulta",
+    "trashed": "”{name}” siirretty roskakoriin",
+    "filtered": "{count} suodatin | {count} suodatinta",
+    "groupedBy": "ryhmittely: {name}",
+    "inTrash": "”{name}” on roskakorissa.",
+    "archived": "”{name}” on arkistoitu.",
+    "missingTarget": "Ei saatavilla",
+    "datasetItems": "Tietojoukko · {count} kohde | Tietojoukko · {count} kohdetta",
+    "unsupported": "Tämä lohkotyyppi tulee myöhemmässä versiossa."
   }
 }

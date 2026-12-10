@@ -61,3 +61,26 @@ export function subtaskCounts(
   }
   return counts
 }
+
+/**
+ * An item dropped onto a block of another dataset on a page asks to move there (SPEC 8.4): the
+ * page hears it as an `item-drop` event and confirms. True when the drop was taken for that.
+ */
+export function droppedOnOtherDataset(event: unknown, itemId: string, datasetId: string): boolean {
+  const original = (event as { originalEvent?: MouseEvent & TouchEvent }).originalEvent
+  const touch = original?.changedTouches?.[0]
+  const x = touch?.clientX ?? original?.clientX
+  const y = touch?.clientY ?? original?.clientY
+  if (x === undefined || y === undefined) return false
+  const target = document
+    .elementsFromPoint(x, y)
+    .map((el) => el.closest<HTMLElement>('[data-drop-dataset]'))
+    .find((el) => el && !el.closest('.sortable-fallback'))
+  const to = target?.dataset.dropDataset
+  if (!to || to === datasetId) return false
+  window.dispatchEvent(new CustomEvent('item-drop', { detail: { itemId, datasetId: to } }))
+  // SortableJS swallows the click after a drag, which a drop outside its list never gets, so the
+  // next click of the user (Move in the confirmation) would be lost. This one takes its place.
+  setTimeout(() => document.body.click())
+  return true
+}

@@ -387,9 +387,6 @@
     "failed": "Neizdevās ielādēt captcha.",
     "retry": "Mēģināt vēlreiz"
   },
-  "empty": {
-    "soon": "Šī lietotnes daļa vēl tiek izstrādāta."
-  },
   "conversion": {
     "yes": "Jā"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Iestatīt īpašību…",
     "value": "Vērtība",
     "apply": "Iestatīt {count} ierakstiem | Iestatīt {count} ierakstam | Iestatīt {count} ierakstiem"
+  },
+  "pages": {
+    "new": "Jauna lapa",
+    "name": "Lapas nosaukums",
+    "home": "Sākumlapa",
+    "setHome": "Padarīt par sākumlapu",
+    "menu": "Lapas darbības",
+    "addBlock": "Pievienot bloku",
+    "addTitle": "Pievienot bloku lapai {name}",
+    "addToEnd": "Pievienot lapas beigās",
+    "kind": "Bloka veids",
+    "kinds": {
+      "dataset": "Datu kopa",
+      "heading": "Virsraksts",
+      "text": "Teksts",
+      "link": "Saite",
+      "divider": "Atdalītājs",
+      "image": "Attēls",
+      "web": "Tīmekļa lapa",
+      "page": "Lapa"
+    },
+    "kindHints": {
+      "dataset": "Saraksts, tabula, dēlis vai galerija",
+      "heading": "Virsraksts lapas daļai",
+      "text": "Dažas paskaidrojuma rindiņas",
+      "link": "Uz lapu, datu kopu vai tīmekļa vietni",
+      "divider": "Horizontāla līnija"
+    },
+    "newDataset": "Jauna datu kopa…",
+    "datasetHint": "Filtru, kārtošanu un redzamās īpašības iestata blokā. Viena un tā pati datu kopa lapā var būt vairākas reizes.",
+    "linkTo": "Ved uz",
+    "address": "Adrese",
+    "linkTitle": "Nosaukums (nav obligāts)",
+    "editLink": "Rediģēt saiti",
+    "dividerHint": "Plāna līnija pāri kolonnai, lai atdalītu lapas daļas bez virsraksta.",
+    "headingPlaceholder": "Virsraksts",
+    "textPlaceholder": "Uzrakstiet kaut ko…",
+    "dragHint": "Velciet bloku aiz tā roktura: blakus blokam – jaunai kolonnai, virs vai zem bloka – tā kolonnā, starp rindām – jaunai rindai. Atstarpe starp kolonnām maina to attiecību, bloka apakšmala – tā augstumu.",
+    "gap": "Velciet, lai mainītu kolonnu attiecību",
+    "blockMenu": "Darbības: {name}",
+    "openDataset": "Atvērt datu kopu",
+    "duplicateBlock": "Dublēt bloku",
+    "moveUp": "Pārvietot uz augšu",
+    "moveDown": "Pārvietot uz leju",
+    "moveToNewRow": "Pārvietot uz jaunu rindu",
+    "remove": "Noņemt no lapas",
+    "datasetStays": "datu kopa paliek",
+    "removed": "Bloks noņemts no lapas",
+    "trashed": "„{name}” pārvietota uz miskasti",
+    "filtered": "{count} filtri | {count} filtrs | {count} filtri",
+    "groupedBy": "pēc {name}",
+    "inTrash": "„{name}” ir miskastē.",
+    "archived": "„{name}” ir arhivēta.",
+    "missingTarget": "Nav pieejams",
+    "datasetItems": "Datu kopa · {count} ieraksti | Datu kopa · {count} ieraksts | Datu kopa · {count} ieraksti",
+    "unsupported": "Šāda veida bloki būs pieejami kādā vēlākā versijā."
   }
 }

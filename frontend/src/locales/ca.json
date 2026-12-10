@@ -387,9 +387,6 @@
     "failed": "No s’ha pogut carregar el captcha.",
     "retry": "Torna-ho a provar"
   },
-  "empty": {
-    "soon": "Aquesta part de l’aplicació encara s’està construint."
-  },
   "conversion": {
     "yes": "Sí"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Defineix la propietat…",
     "value": "Valor",
     "apply": "Defineix per a {count} element | Defineix per a {count} elements"
+  },
+  "pages": {
+    "new": "Pàgina nova",
+    "name": "Nom de la pàgina",
+    "home": "Pàgina d’inici",
+    "setHome": "Fes-la pàgina d’inici",
+    "menu": "Accions de la pàgina",
+    "addBlock": "Afegeix un bloc",
+    "addTitle": "Afegeix un bloc a {name}",
+    "addToEnd": "Afegeix al final de la pàgina",
+    "kind": "Tipus de bloc",
+    "kinds": {
+      "dataset": "Conjunt de dades",
+      "heading": "Encapçalament",
+      "text": "Text",
+      "link": "Enllaç",
+      "divider": "Separador",
+      "image": "Imatge",
+      "web": "Pàgina web",
+      "page": "Pàgina"
+    },
+    "kindHints": {
+      "dataset": "Una llista, taula, tauler o galeria",
+      "heading": "Un títol per a una part de la pàgina",
+      "text": "Unes quantes línies d’explicació",
+      "link": "A una pàgina, un conjunt de dades o un lloc web",
+      "divider": "Una línia horitzontal"
+    },
+    "newDataset": "Conjunt de dades nou…",
+    "datasetHint": "El filtre, l’ordenació i les propietats visibles es configuren al bloc. El mateix conjunt de dades pot ser més d’una vegada en una pàgina.",
+    "linkTo": "Porta a",
+    "address": "Adreça",
+    "linkTitle": "Títol (opcional)",
+    "editLink": "Edita l’enllaç",
+    "dividerHint": "Una línia fina al llarg de la columna, per separar parts de la pàgina sense encapçalament.",
+    "headingPlaceholder": "Encapçalament",
+    "textPlaceholder": "Escriu alguna cosa…",
+    "dragHint": "Arrossega un bloc per la nansa: al costat d’un bloc per a una columna nova, damunt o sota d’un bloc per posar-lo a la seva columna, entre files per a una fila nova. L’espai entre columnes en canvia la proporció, i la vora inferior d’un bloc, l’alçada.",
+    "gap": "Arrossega per canviar la proporció de les columnes",
+    "blockMenu": "Accions per a {name}",
+    "openDataset": "Obre el conjunt de dades",
+    "duplicateBlock": "Duplica el bloc",
+    "moveUp": "Mou amunt",
+    "moveDown": "Mou avall",
+    "moveToNewRow": "Mou a una fila nova",
+    "remove": "Treu de la pàgina",
+    "datasetStays": "el conjunt de dades es manté",
+    "removed": "S’ha tret el bloc de la pàgina",
+    "trashed": "S’ha mogut «{name}» a la paperera",
+    "filtered": "{count} filtre | {count} filtres",
+    "groupedBy": "per {name}",
+    "inTrash": "«{name}» és a la paperera.",
+    "archived": "«{name}» és a l’arxiu.",
+    "missingTarget": "No disponible",
+    "datasetItems": "Conjunt de dades · {count} element | Conjunt de dades · {count} elements",
+    "unsupported": "Aquest tipus de bloc arribarà en una versió posterior."
   }
 }

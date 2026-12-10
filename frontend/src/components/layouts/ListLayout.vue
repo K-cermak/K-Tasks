@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { VueDraggable } from 'vue-draggable-plus'
-import { useWindowVirtualizer } from '@tanstack/vue-virtual'
+import { useVirtualizer, useWindowVirtualizer } from '@tanstack/vue-virtual'
 import { ChevronDown, Plus } from '@lucide/vue'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import type { DatasetData } from '@/composables/useDataset'
@@ -16,7 +16,7 @@ import { useSyncStore } from '@/stores/sync'
 import OptionChip from '@/components/items/OptionChip.vue'
 import { groupLabel, groupValues } from './groups'
 import ListRow from './ListRow.vue'
-import { clickSelects } from './shared'
+import { clickSelects, droppedOnOtherDataset } from './shared'
 import { longPress } from '@/composables/useLongPress'
 
 /**
@@ -30,6 +30,8 @@ const props = defineProps<{
   /** Where the open state of the Done section is kept on this device. */
   viewKey: string
   openId?: string | null
+  /** The element the list scrolls in, as a block on a page; the window otherwise. */
+  scroller?: HTMLElement | null
 }>()
 const emit = defineEmits<{ open: [id: string] }>()
 
@@ -262,10 +264,17 @@ function onDragStart(event: unknown): void {
   startX = pointerX(event)
 }
 
-async function onDragEnd(list: Row[], event: { oldIndex?: number; newIndex?: number }) {
+async function onDragEnd(
+  list: Row[],
+  event: { oldIndex?: number; newIndex?: number; item?: HTMLElement },
+) {
   dragging = false
   const { oldIndex, newIndex } = event
   const moved = newIndex === undefined ? undefined : list[newIndex]
+  if (moved && droppedOnOtherDataset(event, moved.item.id, moved.item.dataset_id)) {
+    lists.value = sections.value.map((s) => [...s.rows])
+    return
+  }
   const indent = pointerX(event) - startX >= INDENT_PX
   if (!moved || newIndex === undefined || (oldIndex === newIndex && !indent)) {
     lists.value = sections.value.map((s) => [...s.rows])
@@ -349,8 +358,10 @@ function bind(row: Row, section: string, canDrag: boolean) {
   }
 }
 
-const headClass =
-  'sticky top-[calc(64px+env(safe-area-inset-top))] z-[2] flex h-10 items-center gap-2 border-b border-line bg-bg px-2 text-meta font-medium tracking-[0.06em] text-muted uppercase'
+const headClass = computed(() => [
+  'sticky z-[2] flex h-10 items-center gap-2 border-b border-line bg-bg px-2 text-meta font-medium tracking-[0.06em] text-muted uppercase',
+  props.scroller ? 'top-0' : 'top-[calc(64px+env(safe-area-inset-top))]',
+])
 
 // Lists longer than this render only the rows near the screen (SPEC 14).
 const VIRTUAL_FROM = 200
@@ -381,17 +392,25 @@ const flat = computed<Flat[]>(() => [
 const virtual = computed(() => flat.value.length > VIRTUAL_FROM)
 const virtualBox = ref<HTMLElement | null>(null)
 const scrollMargin = ref(0)
-const virtualizer = useWindowVirtualizer(
+const options = (inBlock: boolean) =>
   computed(() => ({
-    count: virtual.value ? flat.value.length : 0,
+    count: virtual.value && !!props.scroller === inBlock ? flat.value.length : 0,
     estimateSize: () => 45,
     overscan: 10,
     scrollMargin: scrollMargin.value,
     getItemKey: (index: number) => flat.value[index]?.key ?? index,
-  })),
+  }))
+const inWindow = useWindowVirtualizer(options(false))
+const inBlock = useVirtualizer(
+  computed(() => ({ ...options(true).value, getScrollElement: () => props.scroller ?? null })),
 )
+const virtualizer = computed(() => (props.scroller ? inBlock.value : inWindow.value))
 watch(virtualBox, (el) => {
-  if (el) scrollMargin.value = el.getBoundingClientRect().top + window.scrollY
+  if (!el) return
+  const box = el.getBoundingClientRect().top
+  scrollMargin.value = props.scroller
+    ? box - props.scroller.getBoundingClientRect().top + props.scroller.scrollTop
+    : box + window.scrollY
 })
 function measure(el: unknown): void {
   if (el instanceof Element) virtualizer.value.measureElement(el)

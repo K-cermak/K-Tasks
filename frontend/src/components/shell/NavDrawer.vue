@@ -2,7 +2,16 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { inlineEnd, reducedMotion, useSwipe } from '@/composables/useSwipe'
-import { Plus } from '@lucide/vue'
+import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
+import { VueDraggable } from 'vue-draggable-plus'
+import { House, Plus } from '@lucide/vue'
+import { insertKeys } from '@/db/positions'
+import { create, update } from '@/db/repo'
+import type { LocalDataset, LocalPage } from '@/db/schema'
+import { iconFor } from '@/icons'
+import { usePromptStore } from '@/stores/prompt'
+import { useSessionStore } from '@/stores/session'
 import { useCross } from '@/composables/useCross'
 import { screens } from '@/screens'
 import { useLibraryStore } from '@/stores/library'
@@ -26,6 +35,10 @@ const open = defineModel<boolean>('open', { required: true })
 const route = useRoute()
 const sync = useSyncStore()
 const library = useLibraryStore()
+const session = useSessionStore()
+const prompt = usePromptStore()
+const router = useRouter()
+const { t } = useI18n()
 // Today counts what is due today or earlier, in danger when any of it is overdue (SPEC 12).
 const due = useCross(() => 'today')
 const starred = useCross(() => 'starred')
@@ -70,7 +83,46 @@ const heading = computed(() => [
   !expanded.value && 'opacity-0',
 ])
 
-const isCurrent = (id: string) => route.name === 'dataset' && route.params.id === id
+const isCurrent = (name: string, id: string) => route.name === name && route.params.id === id
+
+// Local copies for dragging; the order is written as one position per moved entry (SPEC 4.6).
+const pageList = ref<LocalPage[]>([])
+const datasetList = ref<LocalDataset[]>([])
+watch(
+  () => library.pages.filter((p) => !p.archived),
+  (v) => (pageList.value = [...v]),
+  { immediate: true },
+)
+watch(
+  () => library.active,
+  (v) => (datasetList.value = [...v]),
+  { immediate: true },
+)
+async function reorder(
+  entity: 'page' | 'dataset',
+  list: { id: string; position: string }[],
+  event: { oldIndex?: number; newIndex?: number },
+): Promise<void> {
+  const { oldIndex, newIndex } = event
+  const moved = newIndex === undefined ? undefined : list[newIndex]
+  if (!moved || oldIndex === newIndex || newIndex === undefined) return
+  const others = list.filter((e) => e.id !== moved.id).map((e) => e.position)
+  await update(entity, moved.id, { position: insertKeys(others, newIndex)[0] })
+}
+
+async function createPage(): Promise<void> {
+  navigated()
+  const name = await prompt.ask({
+    title: t('pages.new'),
+    label: t('pages.name'),
+    value: '',
+    confirmLabel: t('datasets.create'),
+  })
+  if (!name) return
+  const positions = library.pages.map((p) => p.position).sort()
+  const id = await create('page', { name, position: insertKeys(positions, positions.length)[0] })
+  await router.push({ name: 'page', params: { id } })
+}
 
 function navigated(): void {
   if (props.compact) open.value = false
@@ -189,10 +241,51 @@ const followStyle = computed(() =>
         </RouterLink>
       </div>
       <div v-if="index === 0" class="flex flex-col py-1.5">
-        <h2 :class="heading">{{ $t('nav.pages') }}</h2>
+        <div class="flex items-center justify-between pe-3" :class="heading">
+          <h2>{{ $t('nav.pages') }}</h2>
+          <!-- Only while expanded: focus coming back to it in the rail would scroll the rail sideways. -->
+          <button
+            v-if="expanded"
+            type="button"
+            class="ui-icon-button size-7 normal-case"
+            :aria-label="$t('pages.new')"
+            :title="$t('pages.new')"
+            data-testid="new-page-button"
+            @click="createPage"
+          >
+            <Plus :size="16" />
+          </button>
+        </div>
+        <VueDraggable
+          v-model="pageList"
+          :animation="150"
+          :force-fallback="true"
+          :delay="400"
+          :delay-on-touch-only="true"
+          ghost-class="opacity-30"
+          @end="(e) => reorder('page', pageList, e)"
+        >
+          <RouterLink
+            v-for="page in pageList"
+            :key="page.id"
+            :to="{ name: 'page', params: { id: page.id } }"
+            :class="[entry, isCurrent('page', page.id) ? activeEntry : 'text-muted']"
+            :aria-current="isCurrent('page', page.id) ? 'page' : undefined"
+            :data-testid="`nav-page-${page.name}`"
+            @click="navigated"
+          >
+            <component :is="iconFor(page.icon, 'layout-dashboard')" :size="20" class="shrink-0" />
+            <span :class="[label, 'flex-1']">{{ page.name }}</span>
+            <House
+              v-if="session.user?.home_page_id === page.id"
+              :size="13"
+              :class="[label, 'flex-none text-muted']"
+              :aria-label="$t('pages.home')"
+            />
+          </RouterLink>
+        </VueDraggable>
         <div class="flex items-center justify-between pe-3" :class="heading">
           <h2>{{ $t('nav.datasets') }}</h2>
-          <!-- Only while expanded: focus coming back to it in the rail would scroll the rail sideways. -->
           <button
             v-if="expanded"
             type="button"
@@ -205,24 +298,34 @@ const followStyle = computed(() =>
             <Plus :size="16" />
           </button>
         </div>
-        <RouterLink
-          v-for="dataset in library.active"
-          :key="dataset.id"
-          :to="{ name: 'dataset', params: { id: dataset.id } }"
-          :class="[entry, isCurrent(dataset.id) ? activeEntry : 'text-muted']"
-          :aria-current="isCurrent(dataset.id) ? 'page' : undefined"
-          :data-testid="`nav-dataset-${dataset.id}`"
-          @click="navigated"
+        <VueDraggable
+          v-model="datasetList"
+          :animation="150"
+          :force-fallback="true"
+          :delay="400"
+          :delay-on-touch-only="true"
+          ghost-class="opacity-30"
+          @end="(e) => reorder('dataset', datasetList, e)"
         >
-          <DatasetIcon :icon="dataset.icon" :color="dataset.color" />
-          <span :class="[label, 'flex-1']">{{ dataset.name }}</span>
-          <span
-            v-if="library.open.get(dataset.id)"
-            :class="[label, 'flex-none text-meta text-muted tabular-nums']"
+          <RouterLink
+            v-for="dataset in datasetList"
+            :key="dataset.id"
+            :to="{ name: 'dataset', params: { id: dataset.id } }"
+            :class="[entry, isCurrent('dataset', dataset.id) ? activeEntry : 'text-muted']"
+            :aria-current="isCurrent('dataset', dataset.id) ? 'page' : undefined"
+            :data-testid="`nav-dataset-${dataset.id}`"
+            @click="navigated"
           >
-            {{ library.open.get(dataset.id) }}
-          </span>
-        </RouterLink>
+            <DatasetIcon :icon="dataset.icon" :color="dataset.color" />
+            <span :class="[label, 'flex-1']">{{ dataset.name }}</span>
+            <span
+              v-if="library.open.get(dataset.id)"
+              :class="[label, 'flex-none text-meta text-muted tabular-nums']"
+            >
+              {{ library.open.get(dataset.id) }}
+            </span>
+          </RouterLink>
+        </VueDraggable>
       </div>
     </template>
     <!-- A fixed width keeps the text from wrapping while the rail animates open. -->

@@ -14,6 +14,8 @@ defineProps<{
   openId?: string | null
   /** The height a table scrolls within, as a block gives it. */
   height?: number
+  /** The element the other layouts scroll in, as a block on a page. */
+  scroller?: HTMLElement | null
 }>()
 const emit = defineEmits<{
   open: [id: string]
@@ -50,6 +52,7 @@ const list = defineModel<{ focusAdd: () => void } | null>('list', { default: nul
     :data="data"
     :view="view"
     :open-id="openId"
+    :scroller="scroller"
     @open="(id) => emit('open', id)"
   />
   <ListLayout
@@ -60,6 +63,7 @@ const list = defineModel<{ focusAdd: () => void } | null>('list', { default: nul
     :view="view"
     :view-key="viewKey"
     :open-id="openId"
+    :scroller="scroller"
     @open="(id) => emit('open', id)"
   />
 </template>

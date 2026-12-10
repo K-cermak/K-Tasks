@@ -387,9 +387,6 @@
     "failed": "The captcha could not be loaded.",
     "retry": "Try again"
   },
-  "empty": {
-    "soon": "This part of the app is still being built."
-  },
   "conversion": {
     "yes": "Yes"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Set property…",
     "value": "Value",
     "apply": "Set for {count} item | Set for {count} items"
+  },
+  "pages": {
+    "new": "New page",
+    "name": "Page name",
+    "home": "Home page",
+    "setHome": "Make home page",
+    "menu": "Page actions",
+    "addBlock": "Add block",
+    "addTitle": "Add a block to {name}",
+    "addToEnd": "Add to the end of the page",
+    "kind": "Kind of block",
+    "kinds": {
+      "dataset": "Dataset",
+      "heading": "Heading",
+      "text": "Text",
+      "link": "Link",
+      "divider": "Divider",
+      "image": "Image",
+      "web": "Web page",
+      "page": "Page"
+    },
+    "kindHints": {
+      "dataset": "A list, table, board or gallery",
+      "heading": "A title for a part of the page",
+      "text": "A few lines of explanation",
+      "link": "To a page, a dataset or a website",
+      "divider": "A horizontal line"
+    },
+    "newDataset": "New dataset…",
+    "datasetHint": "Filter, sort and visible properties are set in the block. The same dataset can be on a page more than once.",
+    "linkTo": "Leads to",
+    "address": "Address",
+    "linkTitle": "Title (optional)",
+    "editLink": "Edit link",
+    "dividerHint": "A thin line across the column, to separate parts of the page without a heading.",
+    "headingPlaceholder": "Heading",
+    "textPlaceholder": "Write something…",
+    "dragHint": "Drag a block by its grip: beside a block for a new column, above or below a block into its column, between rows for a new row. The gap between columns changes their ratio, a block’s bottom edge its height.",
+    "gap": "Drag to change the ratio of the columns",
+    "blockMenu": "Actions for {name}",
+    "openDataset": "Open the dataset",
+    "duplicateBlock": "Duplicate block",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "moveToNewRow": "Move to a new row",
+    "remove": "Remove from page",
+    "datasetStays": "the dataset stays",
+    "removed": "Block removed from the page",
+    "trashed": "“{name}” moved to the trash",
+    "filtered": "{count} filter | {count} filters",
+    "groupedBy": "by {name}",
+    "inTrash": "“{name}” is in the trash.",
+    "archived": "“{name}” is archived.",
+    "missingTarget": "Not available",
+    "datasetItems": "Dataset · {count} item | Dataset · {count} items",
+    "unsupported": "This kind of block comes in a later version."
   }
 }

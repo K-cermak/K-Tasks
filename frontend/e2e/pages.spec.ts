@@ -1,0 +1,200 @@
+import { expect, test, type Locator, type Page } from '@playwright/test'
+import { newUser, signedIn } from './helpers'
+
+test.use({ viewport: { width: 1400, height: 1500 } })
+
+async function drawer(page: Page): Promise<void> {
+  const menu = page.getByRole('button', { name: 'Main menu' })
+  if ((await menu.getAttribute('aria-expanded')) !== 'true') await menu.click()
+}
+
+async function newDataset(page: Page, template: string, name: string): Promise<void> {
+  await drawer(page)
+  await page.getByTestId('new-dataset-button').click()
+  await page.getByTestId(`template-${template}`).click()
+  await page.getByTestId('dataset-name').fill(name)
+  await page.getByTestId('create-dataset').click()
+  await expect(page.getByTestId('dataset-title')).toHaveText(name)
+}
+
+async function addDatasetBlock(page: Page, name: string): Promise<void> {
+  const before = await block(page, name).count()
+  await page.getByTestId('add-block-button').click()
+  await page.getByTestId(`pick-${name}`).click()
+  await page.getByTestId('add-block-submit').click()
+  await expect(block(page, name)).toHaveCount(before + 1)
+}
+
+const block = (page: Page, name: string) =>
+  page
+    .locator('[data-block]')
+    .filter({ has: page.getByTestId('block-dataset-name').filter({ hasText: name }) })
+
+const widths = (page: Page) =>
+  page
+    .locator('[data-column]')
+    .evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.width))
+
+/** Drags a block by its grip to a point, as a mouse does. */
+async function dragBlock(page: Page, source: Locator, x: number, y: number): Promise<void> {
+  await source.hover()
+  const grip = (await source.getByTestId('block-grip').first().boundingBox())!
+  await page.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2)
+  await page.mouse.down()
+  for (let i = 1; i <= 12; i++) {
+    await page.mouse.move(grip.x + ((x - grip.x) * i) / 12, grip.y + ((y - grip.y) * i) / 12)
+  }
+  await expect(page.getByTestId('drop-line')).toBeVisible()
+  await page.mouse.up()
+}
+
+test('the Overview is rebuilt by dragging blocks into columns and rows, and a phone sees it', async ({
+  browser,
+}) => {
+  const user = await newUser(browser)
+  const { page } = await signedIn(browser, user)
+  // A new account has a home page with My tasks on it.
+  await drawer(page)
+  await page.getByTestId('nav-page-Overview').click()
+  await expect(page.getByTestId('page-title')).toHaveValue('Overview')
+  await expect(block(page, 'My tasks')).toHaveCount(1)
+  await newDataset(page, 'shopping', 'Shopping')
+  await newDataset(page, 'wishlist', 'Wishlist')
+  await page.getByTestId('nav-page-Overview').click()
+  await addDatasetBlock(page, 'Shopping')
+  await addDatasetBlock(page, 'Wishlist')
+  expect(await page.locator('[data-row]').count()).toBe(3)
+
+  // Shopping beside My tasks: a new column taking half of it.
+  const tasks = (await block(page, 'My tasks').boundingBox())!
+  await dragBlock(page, block(page, 'Shopping'), tasks.x + tasks.width - 20, tasks.y + 200)
+  await expect.poll(() => widths(page)).toEqual(['6', '6', '12'])
+  // Wishlist under Shopping, in the same column.
+  const shopping = (await block(page, 'Shopping').boundingBox())!
+  await dragBlock(
+    page,
+    block(page, 'Wishlist'),
+    shopping.x + shopping.width / 2,
+    shopping.y + shopping.height - 40,
+  )
+  await expect.poll(() => widths(page)).toEqual(['6', '6'])
+  await expect(page.locator('[data-row]')).toHaveCount(1)
+
+  // The gap between the columns: My tasks wider.
+  const gap = (await page.locator('[data-testid^=gap-]').first().boundingBox())!
+  await page.mouse.move(gap.x + gap.width / 2, gap.y + 200)
+  await page.mouse.down()
+  await page.mouse.move(gap.x + gap.width / 2 + 220, gap.y + 200, { steps: 8 })
+  await expect(page.getByTestId('gap-ratio')).toHaveText('2 : 1')
+  await page.mouse.up()
+  await expect.poll(() => widths(page)).toEqual(['8', '4'])
+
+  // Removing a block offers Undo; the dataset stays.
+  await block(page, 'Wishlist').getByTestId('block-menu').click()
+  await page.getByTestId('remove-block').click()
+  await expect(block(page, 'Wishlist')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(block(page, 'Wishlist')).toHaveCount(1)
+
+  // On a phone the same page, its columns stacked.
+  const phone = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  })
+  await phone.request.post('/api/v1/auth/login', {
+    data: { email: user.email, password: user.password },
+  })
+  const small = await phone.newPage()
+  await small.goto('/')
+  await expect(small.getByTestId('page-title')).toHaveValue('Overview')
+  await expect(block(small, 'Wishlist')).toHaveCount(1, { timeout: 15_000 })
+  const boxes = await Promise.all(
+    ['My tasks', 'Shopping', 'Wishlist'].map((n) => block(small, n).boundingBox()),
+  )
+  for (const box of boxes) expect(Math.round(box!.width)).toBeGreaterThan(340)
+  expect(boxes[0]!.y).toBeLessThan(boxes[1]!.y)
+  expect(boxes[1]!.y).toBeLessThan(boxes[2]!.y)
+})
+
+test('the same dataset twice on a page with different filters, and blocks moved offline', async ({
+  browser,
+}) => {
+  const user = await newUser(browser)
+  const { page, context } = await signedIn(browser, user)
+  await newDataset(page, 'tasks', 'Books')
+  await page
+    .getByRole('radiogroup', { name: 'Layout' })
+    .getByRole('radio', { name: 'List' })
+    .click()
+  for (const title of ['Dune', 'Emma']) {
+    await page.getByTestId('add-row').fill(title)
+    await page.getByTestId('add-row').press('Enter')
+  }
+  await drawer(page)
+  await page.getByTestId('new-page-button').click()
+  await page.getByTestId('prompt-input').fill('Reading')
+  await page.getByTestId('prompt-input').press('Enter')
+  await expect(page.getByTestId('page-title')).toHaveValue('Reading')
+  await addDatasetBlock(page, 'Books')
+  await addDatasetBlock(page, 'Books')
+  const [first, second] = [block(page, 'Books').first(), block(page, 'Books').nth(1)]
+  await first.hover()
+  await first.getByTestId('tool-filter').click()
+  await page.getByTestId('add-condition').click()
+  await page.getByTestId('condition-value').fill('dune')
+  await page.keyboard.press('Escape')
+  await expect(first.locator('[data-item]')).toHaveCount(1)
+  await expect(second.locator('[data-item]')).toHaveCount(2)
+
+  // Offline, the second block goes up; it reaches the server once online.
+  await context.setOffline(true)
+  await second.getByTestId('block-menu').click()
+  await page.getByTestId('move-up').click()
+  await expect(block(page, 'Books').first().locator('[data-item]')).toHaveCount(2)
+  await context.setOffline(false)
+  await expect(page.getByTestId('sync-status')).toHaveAttribute('data-state', 'synced')
+
+  const other = await signedIn(browser, user)
+  await drawer(other.page)
+  await other.page.getByTestId('nav-page-Reading').click()
+  await expect(block(other.page, 'Books').first().locator('[data-item]')).toHaveCount(2)
+  await expect(block(other.page, 'Books').nth(1).locator('[data-item]')).toHaveCount(1)
+
+  // The app opens where it was left on this device.
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/page\//)
+  await expect(page.getByTestId('page-title')).toHaveValue('Reading')
+})
+
+test('an item dragged onto a block of another dataset moves there after the confirmation', async ({
+  browser,
+}) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await newDataset(page, 'books', 'Books')
+  await page.getByTestId('nav-page-Overview').click()
+  await addDatasetBlock(page, 'Books')
+  const tasks = block(page, 'My tasks')
+  await tasks.getByTestId('add-row').fill('Read Dune')
+  await tasks.getByTestId('add-row').press('Enter')
+  const row = tasks.locator('[data-title="Read Dune"]')
+  await row.getByTestId('row-open').click()
+  await page.getByTestId('date-start').fill('2026-12-24')
+  await page.getByTestId('detail-close').click()
+  await row.hover()
+  const handle = (await row.locator('.drag-handle').boundingBox())!
+  const target = (await block(page, 'Books').boundingBox())!
+  await page.mouse.move(handle.x + 10, handle.y + 10)
+  await page.mouse.down()
+  for (let i = 1; i <= 15; i++) {
+    await page.mouse.move(
+      handle.x + ((target.x + 200 - handle.x) * i) / 15,
+      handle.y + ((target.y + 150 - handle.y) * i) / 15,
+    )
+  }
+  await page.mouse.up()
+  await expect(page.getByTestId('move-lost')).toHaveText('Due')
+  await page.getByTestId('move-ok').click()
+  await expect(block(page, 'Books').locator('[data-title="Read Dune"]')).toHaveCount(1)
+  await expect(tasks.locator('[data-title="Read Dune"]')).toHaveCount(0)
+})

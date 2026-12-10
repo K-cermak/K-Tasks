@@ -387,9 +387,6 @@
     "failed": "De captcha kan niet worden geladen.",
     "retry": "Opnieuw proberen"
   },
-  "empty": {
-    "soon": "Dit onderdeel van de app is nog in aanbouw."
-  },
   "conversion": {
     "yes": "Ja"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Eigenschap instellen…",
     "value": "Waarde",
     "apply": "Instellen voor {count} item | Instellen voor {count} items"
+  },
+  "pages": {
+    "new": "Nieuwe pagina",
+    "name": "Paginanaam",
+    "home": "Startpagina",
+    "setHome": "Als startpagina instellen",
+    "menu": "Acties voor de pagina",
+    "addBlock": "Blok toevoegen",
+    "addTitle": "Blok toevoegen aan {name}",
+    "addToEnd": "Onderaan de pagina toevoegen",
+    "kind": "Soort blok",
+    "kinds": {
+      "dataset": "Dataset",
+      "heading": "Kop",
+      "text": "Tekst",
+      "link": "Link",
+      "divider": "Scheidingslijn",
+      "image": "Afbeelding",
+      "web": "Webpagina",
+      "page": "Pagina"
+    },
+    "kindHints": {
+      "dataset": "Een lijst, tabel, bord of galerij",
+      "heading": "Een titel voor een deel van de pagina",
+      "text": "Een paar regels uitleg",
+      "link": "Naar een pagina, dataset of website",
+      "divider": "Een horizontale lijn"
+    },
+    "newDataset": "Nieuwe dataset…",
+    "datasetHint": "Filter, sortering en zichtbare eigenschappen stel je in het blok in. Dezelfde dataset kan vaker dan één keer op een pagina staan.",
+    "linkTo": "Gaat naar",
+    "address": "Adres",
+    "linkTitle": "Titel (optioneel)",
+    "editLink": "Link bewerken",
+    "dividerHint": "Een dunne lijn over de kolom, om delen van de pagina zonder kop te scheiden.",
+    "headingPlaceholder": "Kop",
+    "textPlaceholder": "Schrijf iets…",
+    "dragHint": "Sleep een blok aan zijn greep: naast een blok voor een nieuwe kolom, boven of onder een blok in diens kolom, tussen rijen voor een nieuwe rij. De ruimte tussen kolommen verandert hun verhouding, de onderrand van een blok de hoogte.",
+    "gap": "Sleep om de verhouding van de kolommen te wijzigen",
+    "blockMenu": "Acties voor {name}",
+    "openDataset": "Dataset openen",
+    "duplicateBlock": "Blok dupliceren",
+    "moveUp": "Omhoog verplaatsen",
+    "moveDown": "Omlaag verplaatsen",
+    "moveToNewRow": "Naar een nieuwe rij verplaatsen",
+    "remove": "Van pagina verwijderen",
+    "datasetStays": "de dataset blijft bestaan",
+    "removed": "Blok van de pagina verwijderd",
+    "trashed": "‘{name}’ naar de prullenbak verplaatst",
+    "filtered": "{count} filter | {count} filters",
+    "groupedBy": "op {name}",
+    "inTrash": "‘{name}’ staat in de prullenbak.",
+    "archived": "‘{name}’ is gearchiveerd.",
+    "missingTarget": "Niet beschikbaar",
+    "datasetItems": "Dataset · {count} item | Dataset · {count} items",
+    "unsupported": "Dit soort blok komt in een latere versie."
   }
 }

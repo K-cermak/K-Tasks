@@ -160,7 +160,7 @@ defineExpose({
 
 <template>
   <div
-    class="relative touch-pan-y overflow-hidden"
+    class="relative touch-pan-y pointer-coarse:overflow-hidden"
     @touchstart.passive="onSwipeStart"
     @touchmove="onSwipeMove"
     @touchend="onSwipeEnd"

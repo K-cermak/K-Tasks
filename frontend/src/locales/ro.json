@@ -387,9 +387,6 @@
     "failed": "Captcha nu a putut fi încărcat.",
     "retry": "Încercați din nou"
   },
-  "empty": {
-    "soon": "Această parte a aplicației este încă în lucru."
-  },
   "conversion": {
     "yes": "Da"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Setați proprietatea…",
     "value": "Valoare",
     "apply": "Setați pentru {count} element | Setați pentru {count} elemente | Setați pentru {count} de elemente"
+  },
+  "pages": {
+    "new": "Pagină nouă",
+    "name": "Numele paginii",
+    "home": "Pagina principală",
+    "setHome": "Setați ca pagină principală",
+    "menu": "Acțiuni pentru pagină",
+    "addBlock": "Adăugați un bloc",
+    "addTitle": "Adăugați un bloc pe {name}",
+    "addToEnd": "Adăugați la finalul paginii",
+    "kind": "Tipul blocului",
+    "kinds": {
+      "dataset": "Set de date",
+      "heading": "Titlu",
+      "text": "Text",
+      "link": "Link",
+      "divider": "Separator",
+      "image": "Imagine",
+      "web": "Pagină web",
+      "page": "Pagină"
+    },
+    "kindHints": {
+      "dataset": "O listă, un tabel, un panou sau o galerie",
+      "heading": "Un titlu pentru o parte a paginii",
+      "text": "Câteva rânduri de explicație",
+      "link": "Spre o pagină, un set de date sau un site web",
+      "divider": "O linie orizontală"
+    },
+    "newDataset": "Set de date nou…",
+    "datasetHint": "Filtrul, sortarea și proprietățile vizibile se setează în bloc. Același set de date poate apărea pe o pagină de mai multe ori.",
+    "linkTo": "Duce la",
+    "address": "Adresă",
+    "linkTitle": "Titlu (opțional)",
+    "editLink": "Editați linkul",
+    "dividerHint": "O linie subțire de-a latul coloanei, pentru a separa părți ale paginii fără titlu.",
+    "headingPlaceholder": "Titlu",
+    "textPlaceholder": "Scrieți ceva…",
+    "dragHint": "Trageți un bloc de mâner: lângă un bloc pentru o coloană nouă, deasupra sau dedesubtul unui bloc în coloana lui, între rânduri pentru un rând nou. Spațiul dintre coloane le schimbă proporția, iar marginea de jos a unui bloc, înălțimea lui.",
+    "gap": "Trageți pentru a schimba proporția coloanelor",
+    "blockMenu": "Acțiuni pentru {name}",
+    "openDataset": "Deschideți setul de date",
+    "duplicateBlock": "Duplicați blocul",
+    "moveUp": "Mutați în sus",
+    "moveDown": "Mutați în jos",
+    "moveToNewRow": "Mutați pe un rând nou",
+    "remove": "Eliminați de pe pagină",
+    "datasetStays": "setul de date rămâne",
+    "removed": "Blocul a fost eliminat de pe pagină",
+    "trashed": "„{name}” a fost mutat în coșul de gunoi",
+    "filtered": "{count} filtru | {count} filtre | {count} de filtre",
+    "groupedBy": "după {name}",
+    "inTrash": "„{name}” este în coșul de gunoi.",
+    "archived": "„{name}” este arhivat.",
+    "missingTarget": "Indisponibil",
+    "datasetItems": "Set de date · {count} element | Set de date · {count} elemente | Set de date · {count} de elemente",
+    "unsupported": "Acest tip de bloc va veni într-o versiune ulterioară."
   }
 }

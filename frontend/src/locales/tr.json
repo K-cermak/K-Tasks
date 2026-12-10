@@ -387,9 +387,6 @@
     "failed": "Captcha yüklenemedi.",
     "retry": "Tekrar dene"
   },
-  "empty": {
-    "soon": "Uygulamanın bu bölümü hâlâ yapım aşamasında."
-  },
   "conversion": {
     "yes": "Evet"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Özellik ayarla…",
     "value": "Değer",
     "apply": "{count} öğe için ayarla | {count} öğe için ayarla"
+  },
+  "pages": {
+    "new": "Yeni sayfa",
+    "name": "Sayfa adı",
+    "home": "Ana sayfa",
+    "setHome": "Ana sayfa yap",
+    "menu": "Sayfa işlemleri",
+    "addBlock": "Blok ekle",
+    "addTitle": "{name} sayfasına blok ekle",
+    "addToEnd": "Sayfanın sonuna ekle",
+    "kind": "Blok türü",
+    "kinds": {
+      "dataset": "Veri kümesi",
+      "heading": "Başlık",
+      "text": "Metin",
+      "link": "Bağlantı",
+      "divider": "Ayırıcı",
+      "image": "Görsel",
+      "web": "Web sayfası",
+      "page": "Sayfa"
+    },
+    "kindHints": {
+      "dataset": "Liste, tablo, pano veya galeri",
+      "heading": "Sayfanın bir bölümü için başlık",
+      "text": "Birkaç satırlık açıklama",
+      "link": "Bir sayfaya, veri kümesine veya web sitesine",
+      "divider": "Yatay bir çizgi"
+    },
+    "newDataset": "Yeni veri kümesi…",
+    "datasetHint": "Filtre, sıralama ve görünen özellikler blokta ayarlanır. Aynı veri kümesi bir sayfada birden fazla kez yer alabilir.",
+    "linkTo": "Hedef",
+    "address": "Adres",
+    "linkTitle": "Başlık (isteğe bağlı)",
+    "editLink": "Bağlantıyı düzenle",
+    "dividerHint": "Sütun boyunca ince bir çizgi; sayfanın bölümlerini başlık kullanmadan ayırır.",
+    "headingPlaceholder": "Başlık",
+    "textPlaceholder": "Bir şeyler yazın…",
+    "dragHint": "Bir bloğu tutamacından sürükleyin: yeni sütun için bir bloğun yanına, bir bloğun sütununa eklemek için üstüne veya altına, yeni satır için satırların arasına. Sütunlar arasındaki boşluk sütunların oranını, bloğun alt kenarı ise yüksekliğini değiştirir.",
+    "gap": "Sütunların oranını değiştirmek için sürükleyin",
+    "blockMenu": "{name} için işlemler",
+    "openDataset": "Veri kümesini aç",
+    "duplicateBlock": "Bloğu çoğalt",
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "moveToNewRow": "Yeni satıra taşı",
+    "remove": "Sayfadan kaldır",
+    "datasetStays": "veri kümesi silinmez",
+    "removed": "Blok sayfadan kaldırıldı",
+    "trashed": "“{name}” çöp kutusuna taşındı",
+    "filtered": "{count} filtre | {count} filtre",
+    "groupedBy": "{name} bazında",
+    "inTrash": "“{name}” çöp kutusunda.",
+    "archived": "“{name}” arşivde.",
+    "missingTarget": "Kullanılamıyor",
+    "datasetItems": "Veri kümesi · {count} öğe | Veri kümesi · {count} öğe",
+    "unsupported": "Bu blok türü sonraki bir sürümde gelecek."
   }
 }

@@ -387,9 +387,6 @@
     "failed": "A captchát nem sikerült betölteni.",
     "retry": "Újrapróbálás"
   },
-  "empty": {
-    "soon": "Az alkalmazásnak ez a része még készül."
-  },
   "conversion": {
     "yes": "Igen"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Tulajdonság beállítása…",
     "value": "Érték",
     "apply": "Beállítás {count} elemre | Beállítás {count} elemre"
+  },
+  "pages": {
+    "new": "Új oldal",
+    "name": "Oldal neve",
+    "home": "Kezdőlap",
+    "setHome": "Beállítás kezdőlapként",
+    "menu": "Oldalműveletek",
+    "addBlock": "Blokk hozzáadása",
+    "addTitle": "Blokk hozzáadása ide: {name}",
+    "addToEnd": "Hozzáadás az oldal végére",
+    "kind": "Blokk típusa",
+    "kinds": {
+      "dataset": "Adatkészlet",
+      "heading": "Címsor",
+      "text": "Szöveg",
+      "link": "Link",
+      "divider": "Elválasztó",
+      "image": "Kép",
+      "web": "Weboldal",
+      "page": "Oldal"
+    },
+    "kindHints": {
+      "dataset": "Lista, táblázat, tábla vagy galéria",
+      "heading": "Cím az oldal egy részéhez",
+      "text": "Néhány sor magyarázat",
+      "link": "Oldalra, adatkészletre vagy webhelyre",
+      "divider": "Vízszintes vonal"
+    },
+    "newDataset": "Új adatkészlet…",
+    "datasetHint": "A szűrést, a rendezést és a látható tulajdonságokat a blokkban állíthatod be. Ugyanaz az adatkészlet többször is szerepelhet egy oldalon.",
+    "linkTo": "Cél",
+    "address": "Webcím",
+    "linkTitle": "Cím (nem kötelező)",
+    "editLink": "Link szerkesztése",
+    "dividerHint": "Vékony vonal az oszlopon át, amely címsor nélkül választja el az oldal részeit.",
+    "headingPlaceholder": "Címsor",
+    "textPlaceholder": "Írj valamit…",
+    "dragHint": "Húzz egy blokkot a fogantyújánál: egy blokk mellé új oszlophoz, egy blokk fölé vagy alá annak oszlopába, sorok közé új sorhoz. Az oszlopok közti rés az arányukat, a blokk alsó széle a magasságát módosítja.",
+    "gap": "Húzd az oszlopok arányának módosításához",
+    "blockMenu": "Műveletek: {name}",
+    "openDataset": "Adatkészlet megnyitása",
+    "duplicateBlock": "Blokk duplikálása",
+    "moveUp": "Mozgatás felfelé",
+    "moveDown": "Mozgatás lefelé",
+    "moveToNewRow": "Áthelyezés új sorba",
+    "remove": "Eltávolítás az oldalról",
+    "datasetStays": "az adatkészlet megmarad",
+    "removed": "A blokk eltávolítva az oldalról",
+    "trashed": "„{name}” a kukába került",
+    "filtered": "{count} szűrő | {count} szűrő",
+    "groupedBy": "csoportosítás: {name}",
+    "inTrash": "„{name}” a kukában van.",
+    "archived": "„{name}” archiválva van.",
+    "missingTarget": "Nem érhető el",
+    "datasetItems": "Adatkészlet · {count} elem | Adatkészlet · {count} elem",
+    "unsupported": "Ez a blokktípus egy későbbi verzióban érkezik."
   }
 }

@@ -1,0 +1,285 @@
+<script setup lang="ts">
+import { computed, ref, watch, type Component } from 'vue'
+import { useI18n } from 'vue-i18n'
+import {
+  Globe,
+  Heading1,
+  LayoutDashboard,
+  LayoutGrid,
+  Link,
+  ListChecks,
+  Plus,
+  SeparatorHorizontal,
+  Sheet,
+  SquareKanban,
+  TextAlignStart,
+} from '@lucide/vue'
+import type { Layout } from '@/composables/useView'
+import type { LocalBlock } from '@/db/schema'
+import { validUrl } from '@/db/values'
+import { useLibraryStore } from '@/stores/library'
+import UiButton from '@/components/ui/UiButton.vue'
+import UiSegmented from '@/components/ui/UiSegmented.vue'
+import UiSheet from '@/components/ui/UiSheet.vue'
+import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
+
+/**
+ * Add block (SPEC 7.2): the kinds and the fields of the chosen one; the block goes in a new row at
+ * the end of the page. With `editing` it changes a link block instead.
+ */
+const props = defineProps<{ pageName: string; editing?: LocalBlock | null }>()
+const emit = defineEmits<{
+  add: [fields: Record<string, unknown>]
+  change: [fields: Record<string, unknown>]
+}>()
+const open = defineModel<boolean>('open', { required: true })
+
+const { t } = useI18n()
+const library = useLibraryStore()
+
+type Kind = 'dataset' | 'heading' | 'text' | 'link' | 'divider'
+const KINDS: { kind: Kind; icon: Component }[] = [
+  { kind: 'dataset', icon: Sheet },
+  { kind: 'heading', icon: Heading1 },
+  { kind: 'text', icon: TextAlignStart },
+  { kind: 'link', icon: Link },
+  { kind: 'divider', icon: SeparatorHorizontal },
+]
+// Images and web pages come with milestones 6 and 7.
+
+const kind = ref<Kind>('dataset')
+const datasetId = ref<string | null>(null)
+const layout = ref<Layout>('list')
+const text = ref('')
+const linkKind = ref<'page' | 'dataset' | 'url'>('page')
+const linkTarget = ref<string>('')
+const url = ref('https://')
+const title = ref('')
+
+watch(open, (value) => {
+  if (!value) return
+  const block = props.editing
+  if (block) {
+    kind.value = 'link'
+    const target = (block.target ?? {}) as { page?: string; dataset?: string; url?: string }
+    linkKind.value = target.page ? 'page' : target.dataset ? 'dataset' : 'url'
+    linkTarget.value = target.page ?? target.dataset ?? ''
+    url.value = target.url ?? 'https://'
+    title.value = block.title
+    return
+  }
+  kind.value = 'dataset'
+  datasetId.value = library.active[0]?.id ?? null
+  layout.value = 'list'
+  text.value = ''
+  linkKind.value = 'page'
+  linkTarget.value = library.pages[0]?.id ?? ''
+  url.value = 'https://'
+  title.value = ''
+})
+// A dataset block starts in the layout of the dataset's own view.
+watch(datasetId, (value) => {
+  const dataset = library.datasets.find((d) => d.id === value)
+  if (dataset) layout.value = dataset.layout as Layout
+})
+watch(linkKind, (value) => {
+  if (props.editing && open.value && linkTarget.value) return
+  linkTarget.value = value === 'page' ? (library.pages[0]?.id ?? '') : (library.active[0]?.id ?? '')
+})
+
+const layouts = computed(() => [
+  { value: 'list', label: t('views.layouts.list'), icon: ListChecks },
+  { value: 'table', label: t('views.layouts.table'), icon: Sheet },
+  { value: 'board', label: t('views.layouts.board'), icon: SquareKanban },
+  { value: 'gallery', label: t('views.layouts.gallery'), icon: LayoutGrid },
+])
+const linkKinds = computed(() => [
+  { value: 'page' as const, label: t('pages.kinds.page'), icon: LayoutDashboard },
+  { value: 'dataset' as const, label: t('pages.kinds.dataset'), icon: Sheet },
+  { value: 'url' as const, label: t('pages.kinds.web'), icon: Globe },
+])
+
+const valid = computed(() => {
+  if (kind.value === 'dataset') return !!datasetId.value
+  if (kind.value === 'link')
+    return linkKind.value === 'url' ? validUrl(url.value.trim()) : !!linkTarget.value
+  return true
+})
+
+function fields(): Record<string, unknown> {
+  switch (kind.value) {
+    case 'dataset': {
+      const dataset = library.datasets.find((d) => d.id === datasetId.value)
+      // The block starts from the dataset's own view, in the chosen layout.
+      const view = dataset
+        ? Object.fromEntries(
+            ['filter', 'sorts', 'group', 'props', 'calcs', 'show_done', 'done_last', 'card'].map(
+              (f) => [f, dataset[f as keyof typeof dataset]],
+            ),
+          )
+        : {}
+      return { kind: 'dataset', dataset_id: datasetId.value, ...view, layout: layout.value }
+    }
+    case 'link':
+      return {
+        kind: 'link',
+        title: title.value.trim(),
+        target:
+          linkKind.value === 'url'
+            ? { url: url.value.trim() }
+            : { [linkKind.value]: linkTarget.value },
+      }
+    case 'divider':
+      return { kind: 'divider' }
+    default:
+      return { kind: kind.value, text: text.value.trim() }
+  }
+}
+
+function submit(): void {
+  if (!valid.value) return
+  if (props.editing) {
+    const { kind: _kind, ...rest } = fields()
+    emit('change', rest)
+  } else emit('add', fields())
+  open.value = false
+}
+
+function newDataset(): void {
+  open.value = false
+  library.creating = true
+}
+
+const tile =
+  'flex min-h-12 cursor-pointer items-center gap-2.5 border border-line px-3 text-start aria-checked:border-ink aria-checked:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))]'
+</script>
+
+<template>
+  <UiSheet
+    v-model:open="open"
+    :title="editing ? $t('pages.editLink') : $t('pages.addTitle', { name: pageName })"
+  >
+    <form class="flex flex-col gap-5" data-testid="add-block" @submit.prevent="submit">
+      <div
+        v-if="!editing"
+        class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-1.5"
+        role="radiogroup"
+        :aria-label="$t('pages.kind')"
+      >
+        <button
+          v-for="k in KINDS"
+          :key="k.kind"
+          type="button"
+          role="radio"
+          :aria-checked="kind === k.kind"
+          :class="tile"
+          :data-testid="`kind-${k.kind}`"
+          @click="kind = k.kind"
+        >
+          <component :is="k.icon" :size="16" class="shrink-0 text-muted" />
+          <span class="flex min-w-0 flex-col">
+            <b class="font-medium">{{ $t(`pages.kinds.${k.kind}`) }}</b>
+            <span class="ui-meta">{{ $t(`pages.kindHints.${k.kind}`) }}</span>
+          </span>
+        </button>
+      </div>
+
+      <template v-if="kind === 'dataset'">
+        <div class="ui-field">
+          <span class="ui-label">{{ $t('pages.kinds.dataset') }}</span>
+          <div
+            class="flex max-h-60 flex-col overflow-y-auto border border-line"
+            role="radiogroup"
+            :aria-label="$t('pages.kinds.dataset')"
+          >
+            <button
+              v-for="dataset in library.active"
+              :key="dataset.id"
+              type="button"
+              role="radio"
+              :aria-checked="datasetId === dataset.id"
+              class="flex min-h-10 cursor-pointer items-center gap-2.5 px-3 text-start aria-checked:bg-[color-mix(in_srgb,var(--ink)_6%,var(--bg))] aria-checked:font-medium"
+              :data-testid="`pick-${dataset.name}`"
+              @click="datasetId = dataset.id"
+            >
+              <DatasetIcon :icon="dataset.icon" :color="dataset.color" :size="16" />
+              <span class="min-w-0 flex-1 truncate">{{ dataset.name }}</span>
+            </button>
+            <button
+              type="button"
+              class="flex min-h-10 cursor-pointer items-center gap-2.5 px-3 text-start text-muted hover:text-ink"
+              @click="newDataset"
+            >
+              <Plus :size="16" />{{ $t('pages.newDataset') }}
+            </button>
+          </div>
+        </div>
+        <div class="ui-field">
+          <span class="ui-label">{{ $t('views.layout') }}</span>
+          <UiSegmented v-model="layout" :options="layouts" :label="$t('views.layout')" />
+          <span class="ui-hint">{{ $t('pages.datasetHint') }}</span>
+        </div>
+      </template>
+
+      <label v-else-if="kind === 'heading' || kind === 'text'" class="ui-field">
+        <span class="ui-label">{{ $t(`pages.kinds.${kind}`) }}</span>
+        <input
+          v-if="kind === 'heading'"
+          v-model="text"
+          class="ui-input"
+          maxlength="200"
+          data-testid="block-text"
+        />
+        <textarea
+          v-else
+          v-model="text"
+          class="ui-input"
+          rows="3"
+          maxlength="5000"
+          data-testid="block-text"
+        />
+      </label>
+
+      <template v-else-if="kind === 'link'">
+        <div class="ui-field">
+          <span class="ui-label">{{ $t('pages.linkTo') }}</span>
+          <UiSegmented v-model="linkKind" :options="linkKinds" :label="$t('pages.linkTo')" />
+        </div>
+        <label v-if="linkKind === 'url'" class="ui-field">
+          <span class="ui-label">{{ $t('pages.address') }}</span>
+          <input
+            v-model="url"
+            class="ui-input"
+            type="url"
+            maxlength="2048"
+            data-testid="link-url"
+          />
+        </label>
+        <label v-else class="ui-field">
+          <span class="ui-label">{{ $t(`pages.kinds.${linkKind}`) }}</span>
+          <select v-model="linkTarget" class="ui-select" data-testid="link-target">
+            <template v-if="linkKind === 'page'">
+              <option v-for="p in library.pages" :key="p.id" :value="p.id">{{ p.name }}</option>
+            </template>
+            <template v-else>
+              <option v-for="d in library.active" :key="d.id" :value="d.id">{{ d.name }}</option>
+            </template>
+          </select>
+        </label>
+        <label class="ui-field">
+          <span class="ui-label">{{ $t('pages.linkTitle') }}</span>
+          <input v-model="title" class="ui-input" maxlength="200" />
+        </label>
+      </template>
+
+      <p v-else class="ui-hint">{{ $t('pages.dividerHint') }}</p>
+
+      <div class="ui-dialog__actions">
+        <UiButton @click="open = false">{{ $t('common.cancel') }}</UiButton>
+        <UiButton type="submit" variant="primary" :disabled="!valid" data-testid="add-block-submit">
+          {{ editing ? $t('common.save') : $t('pages.addToEnd') }}
+        </UiButton>
+      </div>
+    </form>
+  </UiSheet>
+</template>

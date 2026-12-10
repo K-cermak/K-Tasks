@@ -15,7 +15,13 @@ import { clickSelects, subtaskCounts } from './shared'
  * columns on phones. Cards are placed by their measured height (estimated until measured), and
  * only those near the screen are in the page (SPEC 14). A rectangle drawn with the mouse selects.
  */
-const props = defineProps<{ data: DatasetData; view: ViewSettings; openId?: string | null }>()
+const props = defineProps<{
+  data: DatasetData
+  view: ViewSettings
+  openId?: string | null
+  /** The element the gallery scrolls in, as a block on a page; the window otherwise. */
+  scroller?: HTMLElement | null
+}>()
 const emit = defineEmits<{ open: [id: string] }>()
 
 const selection = useSelectionStore()
@@ -58,8 +64,10 @@ const layout = computed(() => {
 // The part of the gallery on screen, with a margin, in the gallery's own coordinates.
 const window_ = ref({ top: 0, bottom: 2000 })
 function measureWindow(): void {
-  const top = container.value?.getBoundingClientRect().top ?? 0
-  window_.value = { top: -top - 800, bottom: -top + window.innerHeight + 800 }
+  const frame = props.scroller?.getBoundingClientRect()
+  const top = (container.value?.getBoundingClientRect().top ?? 0) - (frame?.top ?? 0)
+  const height = frame?.height ?? window.innerHeight
+  window_.value = { top: -top - 800, bottom: -top + height + 800 }
 }
 const shown = computed(() =>
   layout.value.placed.filter(
@@ -91,13 +99,13 @@ function track(id: string, element: unknown): void {
 
 onMounted(() => {
   if (container.value) resize.observe(container.value)
-  window.addEventListener('scroll', measureWindow, { passive: true })
+  ;(props.scroller ?? window).addEventListener('scroll', measureWindow, { passive: true })
   measureWindow()
 })
 onBeforeUnmount(() => {
   resize.disconnect()
   cards.disconnect()
-  window.removeEventListener('scroll', measureWindow)
+  ;(props.scroller ?? window).removeEventListener('scroll', measureWindow)
 })
 
 const marquee = useMarqueeSelection(container, () => true)

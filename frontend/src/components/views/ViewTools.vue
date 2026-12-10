@@ -36,6 +36,8 @@ const props = defineProps<{
   labels?: boolean
   /** Also offers the layout, for a view without a layout switch of its own. */
   withLayout?: boolean
+  /** Tighter, as in a block's header. */
+  compact?: boolean
 }>()
 const emit = defineEmits<{ update: [fields: Record<string, unknown>]; editProperties: [] }>()
 
@@ -99,7 +101,7 @@ const tool =
         @update:open="(value) => (open = value ? item.key : null)"
       >
         <PopoverTrigger
-          :class="tool"
+          :class="[tool, compact && 'px-1.5']"
           :aria-pressed="item.active || open === item.key"
           :title="item.label"
           :data-testid="`tool-${item.key}`"

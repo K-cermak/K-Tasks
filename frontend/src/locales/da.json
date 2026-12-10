@@ -387,9 +387,6 @@
     "failed": "Captchaen kunne ikke indlæses.",
     "retry": "Prøv igen"
   },
-  "empty": {
-    "soon": "Denne del af appen er stadig under udvikling."
-  },
   "conversion": {
     "yes": "Ja"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Angiv egenskab…",
     "value": "Værdi",
     "apply": "Angiv for {count} element | Angiv for {count} elementer"
+  },
+  "pages": {
+    "new": "Ny side",
+    "name": "Sidens navn",
+    "home": "Startside",
+    "setHome": "Gør til startside",
+    "menu": "Handlinger for side",
+    "addBlock": "Tilføj blok",
+    "addTitle": "Tilføj en blok til {name}",
+    "addToEnd": "Tilføj nederst på siden",
+    "kind": "Bloktype",
+    "kinds": {
+      "dataset": "Datasæt",
+      "heading": "Overskrift",
+      "text": "Tekst",
+      "link": "Link",
+      "divider": "Skillelinje",
+      "image": "Billede",
+      "web": "Webside",
+      "page": "Side"
+    },
+    "kindHints": {
+      "dataset": "En liste, tabel, tavle eller et galleri",
+      "heading": "En titel til en del af siden",
+      "text": "Et par linjers forklaring",
+      "link": "Til en side, et datasæt eller et websted",
+      "divider": "En vandret linje"
+    },
+    "newDataset": "Nyt datasæt…",
+    "datasetHint": "Filter, sortering og synlige egenskaber indstilles i blokken. Det samme datasæt kan være på en side mere end én gang.",
+    "linkTo": "Fører til",
+    "address": "Adresse",
+    "linkTitle": "Titel (valgfri)",
+    "editLink": "Rediger link",
+    "dividerHint": "En tynd linje på tværs af kolonnen, der adskiller dele af siden uden en overskrift.",
+    "headingPlaceholder": "Overskrift",
+    "textPlaceholder": "Skriv noget…",
+    "dragHint": "Træk en blok i dens greb: ved siden af en blok for en ny kolonne, over eller under en blok for at sætte den i dens kolonne, mellem rækker for en ny række. Mellemrummet mellem kolonner ændrer deres forhold, en bloks nederste kant dens højde.",
+    "gap": "Træk for at ændre kolonnernes forhold",
+    "blockMenu": "Handlinger for {name}",
+    "openDataset": "Åbn datasættet",
+    "duplicateBlock": "Dupliker blok",
+    "moveUp": "Flyt op",
+    "moveDown": "Flyt ned",
+    "moveToNewRow": "Flyt til en ny række",
+    "remove": "Fjern fra side",
+    "datasetStays": "datasættet bliver",
+    "removed": "Blokken er fjernet fra siden",
+    "trashed": "»{name}« er flyttet til papirkurven",
+    "filtered": "{count} filter | {count} filtre",
+    "groupedBy": "efter {name}",
+    "inTrash": "»{name}« er i papirkurven.",
+    "archived": "»{name}« er arkiveret.",
+    "missingTarget": "Ikke tilgængelig",
+    "datasetItems": "Datasæt · {count} element | Datasæt · {count} elementer",
+    "unsupported": "Denne type blok kommer i en senere version."
   }
 }

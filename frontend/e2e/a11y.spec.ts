@@ -110,6 +110,18 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.getByTestId('tool-filter').click()
     await page.getByTestId('condition-remove').click()
     await page.keyboard.press('Escape')
+    // The home page with its blocks, and the Add block dialog.
+    await page.getByTestId('drawer').getByRole('link', { name: 'Overview' }).click()
+    await expect(page.getByTestId('page-view')).toBeVisible()
+    // Away from the rail, which otherwise stays open with its labels fading.
+    await page.mouse.move(900, 700)
+    await expect
+      .poll(() => page.getByTestId('drawer').evaluate((el) => el.getBoundingClientRect().width))
+      .toBe(72)
+    await expectAccessible(page, 'page')
+    await page.getByTestId('add-block-button').click()
+    await expectAccessible(page, 'add block')
+    await page.keyboard.press('Escape')
   })
 }
 

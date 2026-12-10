@@ -13,7 +13,11 @@ import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
  * Move to…: the datasets an item can go to, and before a move that would drop values, a
  * confirmation that names them (SPEC 5.5, 8.4).
  */
-const props = defineProps<{ items: LocalItem[] }>()
+const props = defineProps<{
+  items: LocalItem[]
+  /** Chosen already, as when an item is dropped on another dataset's block. */
+  preset?: LocalDataset | null
+}>()
 const emit = defineEmits<{ moved: [] }>()
 const open = defineModel<boolean>('open', { required: true })
 const library = useLibraryStore()
@@ -23,9 +27,15 @@ const targets = computed(() =>
 )
 const target = ref<LocalDataset | null>(null)
 const lost = ref<string[]>([])
-watch(open, (value) => {
-  if (value) target.value = null
-})
+watch(
+  open,
+  (value) => {
+    if (!value) return
+    target.value = null
+    if (props.preset) void choose(props.preset)
+  },
+  { immediate: true },
+)
 
 async function choose(dataset: LocalDataset): Promise<void> {
   const moving = props.items.filter((i) => i.dataset_id !== dataset.id)

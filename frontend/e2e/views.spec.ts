@@ -206,6 +206,8 @@ test.describe('on a phone', () => {
     }
     // The sheet's backdrop takes touches until it has faded out.
     await expect(page.locator('.ui-sheet-backdrop')).toHaveCount(0)
+    // The list moves down once the pages showing the dataset are known.
+    await expect(page.getByText('On pages:')).toBeVisible()
     await swipe(page, 'Feed cat', 250)
     await expect(page.getByTestId('done-toggle')).toContainText('1')
     await swipe(page, 'Call mum', -250)

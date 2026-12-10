@@ -6,6 +6,7 @@ import { Trash2, Undo2 } from '@lucide/vue'
 import { useLiveQuery } from '@/composables/useLiveQuery'
 import { purge, update } from '@/db/repo'
 import { db, type LocalItem } from '@/db/schema'
+import { iconFor } from '@/icons'
 import { useConfirmStore } from '@/stores/confirm'
 import { useInstanceStore } from '@/stores/instance'
 import { useLibraryStore } from '@/stores/library'
@@ -23,6 +24,7 @@ const instance = useInstanceStore()
 const library = useLibraryStore()
 
 const datasets = computed(() => library.all.filter((d) => d.trashed_at !== null))
+const pages = computed(() => library.allPages.filter((p) => p.trashed_at !== null))
 // Items whose dataset is trashed go with it; subtasks of a trashed parent go with the parent.
 const items = useLiveQuery(async () => {
   const trashed = await db.items.filter((i) => i.trashed_at !== null).toArray()
@@ -36,9 +38,13 @@ const items = useLiveQuery(async () => {
 }, [] as LocalItem[])
 const datasetOf = (id: string) => library.all.find((d) => d.id === id)
 const days = computed(() => instance.config?.trash_retention_days ?? 0)
-const empty = computed(() => !datasets.value.length && !items.value.length)
+const empty = computed(() => !datasets.value.length && !items.value.length && !pages.value.length)
 
-async function forever(entity: 'item' | 'dataset', id: string, name: string): Promise<void> {
+async function forever(
+  entity: 'item' | 'dataset' | 'page',
+  id: string,
+  name: string,
+): Promise<void> {
   const yes = await confirm.ask({
     title: t('trash.deleteTitle', { name: name || t('items.untitled') }),
     message: t('trash.deleteMessage'),
@@ -58,6 +64,7 @@ async function emptyTrash(): Promise<void> {
   if (!yes) return
   for (const item of items.value) await purge('item', item.id)
   for (const dataset of datasets.value) await purge('dataset', dataset.id)
+  for (const page of pages.value) await purge('page', page.id)
 }
 
 function open(item: LocalItem): void {
@@ -112,6 +119,34 @@ function open(item: LocalItem): void {
           :aria-label="$t('trash.delete')"
           :title="$t('trash.delete')"
           @click="forever('dataset', dataset.id, dataset.name)"
+        >
+          <Trash2 :size="16" />
+        </button>
+      </li>
+      <li
+        v-for="page in pages"
+        :key="page.id"
+        class="flex min-h-11 items-center gap-3 border-b border-line ps-2"
+        :data-testid="`trashed-${page.name}`"
+      >
+        <component :is="iconFor(page.icon, 'layout-dashboard')" :size="16" />
+        <span class="min-w-0 flex-1 truncate">{{ page.name }}</span>
+        <span class="ui-meta">{{ $t('pages.kinds.page') }}</span>
+        <button
+          type="button"
+          :class="iconButton"
+          :aria-label="$t('trash.restore')"
+          :title="$t('trash.restore')"
+          @click="update('page', page.id, { trashed_at: null })"
+        >
+          <Undo2 :size="16" />
+        </button>
+        <button
+          type="button"
+          :class="iconButton"
+          :aria-label="$t('trash.delete')"
+          :title="$t('trash.delete')"
+          @click="forever('page', page.id, page.name)"
         >
           <Trash2 :size="16" />
         </button>

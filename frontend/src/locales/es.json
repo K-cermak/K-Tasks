@@ -387,9 +387,6 @@
     "failed": "No se ha podido cargar el captcha.",
     "retry": "Reintentar"
   },
-  "empty": {
-    "soon": "Esta parte de la app aún está en construcción."
-  },
   "conversion": {
     "yes": "Sí"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Establecer propiedad…",
     "value": "Valor",
     "apply": "Establecer para {count} elemento | Establecer para {count} elementos"
+  },
+  "pages": {
+    "new": "Nueva página",
+    "name": "Nombre de la página",
+    "home": "Página de inicio",
+    "setHome": "Convertir en página de inicio",
+    "menu": "Acciones de la página",
+    "addBlock": "Añadir bloque",
+    "addTitle": "Añadir un bloque a {name}",
+    "addToEnd": "Añadir al final de la página",
+    "kind": "Tipo de bloque",
+    "kinds": {
+      "dataset": "Conjunto de datos",
+      "heading": "Título",
+      "text": "Texto",
+      "link": "Enlace",
+      "divider": "Separador",
+      "image": "Imagen",
+      "web": "Página web",
+      "page": "Página"
+    },
+    "kindHints": {
+      "dataset": "Una lista, tabla, tablero o galería",
+      "heading": "Un título para una parte de la página",
+      "text": "Unas líneas de explicación",
+      "link": "A una página, un conjunto de datos o un sitio web",
+      "divider": "Una línea horizontal"
+    },
+    "newDataset": "Nuevo conjunto de datos…",
+    "datasetHint": "El filtro, la ordenación y las propiedades visibles se configuran en el bloque. El mismo conjunto de datos puede estar más de una vez en una página.",
+    "linkTo": "Lleva a",
+    "address": "Dirección",
+    "linkTitle": "Título (opcional)",
+    "editLink": "Editar enlace",
+    "dividerHint": "Una línea fina a lo ancho de la columna, para separar partes de la página sin un título.",
+    "headingPlaceholder": "Título",
+    "textPlaceholder": "Escribe algo…",
+    "dragHint": "Arrastra un bloque por su asa: junto a un bloque para una columna nueva, encima o debajo de un bloque para ponerlo en su columna, entre filas para una fila nueva. El espacio entre columnas cambia su proporción; el borde inferior de un bloque, su altura.",
+    "gap": "Arrastra para cambiar la proporción de las columnas",
+    "blockMenu": "Acciones para {name}",
+    "openDataset": "Abrir el conjunto de datos",
+    "duplicateBlock": "Duplicar bloque",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "moveToNewRow": "Mover a una fila nueva",
+    "remove": "Quitar de la página",
+    "datasetStays": "el conjunto de datos se conserva",
+    "removed": "Bloque quitado de la página",
+    "trashed": "«{name}» se ha movido a la papelera",
+    "filtered": "{count} filtro | {count} filtros",
+    "groupedBy": "por {name}",
+    "inTrash": "«{name}» está en la papelera.",
+    "archived": "«{name}» está archivado.",
+    "missingTarget": "No disponible",
+    "datasetItems": "Conjunto de datos · {count} elemento | Conjunto de datos · {count} elementos",
+    "unsupported": "Este tipo de bloque llegará en una versión posterior."
   }
 }

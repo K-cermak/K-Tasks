@@ -387,9 +387,6 @@
     "failed": "Impossible de charger le captcha.",
     "retry": "Réessayer"
   },
-  "empty": {
-    "soon": "Cette partie de l’application est encore en cours de développement."
-  },
   "conversion": {
     "yes": "Oui"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Définir une propriété…",
     "value": "Valeur",
     "apply": "Définir pour {count} élément | Définir pour {count} éléments"
+  },
+  "pages": {
+    "new": "Nouvelle page",
+    "name": "Nom de la page",
+    "home": "Page d’accueil",
+    "setHome": "Définir comme page d’accueil",
+    "menu": "Actions de la page",
+    "addBlock": "Ajouter un bloc",
+    "addTitle": "Ajouter un bloc à {name}",
+    "addToEnd": "Ajouter à la fin de la page",
+    "kind": "Type de bloc",
+    "kinds": {
+      "dataset": "Jeu de données",
+      "heading": "Titre",
+      "text": "Texte",
+      "link": "Lien",
+      "divider": "Séparateur",
+      "image": "Image",
+      "web": "Page web",
+      "page": "Page"
+    },
+    "kindHints": {
+      "dataset": "Une liste, un tableau, un kanban ou une galerie",
+      "heading": "Un titre pour une partie de la page",
+      "text": "Quelques lignes d’explication",
+      "link": "Vers une page, un jeu de données ou un site web",
+      "divider": "Une ligne horizontale"
+    },
+    "newDataset": "Nouveau jeu de données…",
+    "datasetHint": "Le filtre, le tri et les propriétés visibles se règlent dans le bloc. Le même jeu de données peut figurer plusieurs fois sur une page.",
+    "linkTo": "Mène à",
+    "address": "Adresse",
+    "linkTitle": "Titre (facultatif)",
+    "editLink": "Modifier le lien",
+    "dividerHint": "Une fine ligne en travers de la colonne, pour séparer des parties de la page sans titre.",
+    "headingPlaceholder": "Titre",
+    "textPlaceholder": "Écrivez quelque chose…",
+    "dragHint": "Faites glisser un bloc par sa poignée : à côté d’un bloc pour une nouvelle colonne, au-dessus ou en dessous d’un bloc pour le placer dans sa colonne, entre deux rangées pour une nouvelle rangée. L’espace entre les colonnes change leurs proportions, le bord inférieur d’un bloc sa hauteur.",
+    "gap": "Faire glisser pour changer les proportions des colonnes",
+    "blockMenu": "Actions pour {name}",
+    "openDataset": "Ouvrir le jeu de données",
+    "duplicateBlock": "Dupliquer le bloc",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "moveToNewRow": "Déplacer vers une nouvelle rangée",
+    "remove": "Retirer de la page",
+    "datasetStays": "le jeu de données est conservé",
+    "removed": "Bloc retiré de la page",
+    "trashed": "Page « {name} » mise à la corbeille",
+    "filtered": "{count} filtre | {count} filtres",
+    "groupedBy": "par {name}",
+    "inTrash": "« {name} » est dans la corbeille.",
+    "archived": "« {name} » est archivé.",
+    "missingTarget": "Non disponible",
+    "datasetItems": "Jeu de données · {count} élément | Jeu de données · {count} éléments",
+    "unsupported": "Ce type de bloc arrivera dans une version ultérieure."
   }
 }

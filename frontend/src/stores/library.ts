@@ -26,5 +26,5 @@ export const useLibraryStore = defineStore('library', () => {
   /** The New dataset dialog, opened from the drawer and elsewhere. */
   const creating = ref(false)
 
-  return { all, datasets, active, templates, pages: livePages, open, creating }
+  return { all, datasets, active, templates, pages: livePages, allPages: pages, open, creating }
 })

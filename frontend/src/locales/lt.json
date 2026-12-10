@@ -387,9 +387,6 @@
     "failed": "Nepavyko įkelti captcha.",
     "retry": "Bandyti dar kartą"
   },
-  "empty": {
-    "soon": "Ši programos dalis dar kuriama."
-  },
   "conversion": {
     "yes": "Taip"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Nustatyti ypatybę…",
     "value": "Reikšmė",
     "apply": "Nustatyti {count} įrašui | Nustatyti {count} įrašams | Nustatyti {count} įrašų"
+  },
+  "pages": {
+    "new": "Naujas puslapis",
+    "name": "Puslapio pavadinimas",
+    "home": "Pagrindinis puslapis",
+    "setHome": "Padaryti pagrindiniu puslapiu",
+    "menu": "Puslapio veiksmai",
+    "addBlock": "Pridėti bloką",
+    "addTitle": "Pridėti bloką į {name}",
+    "addToEnd": "Pridėti puslapio pabaigoje",
+    "kind": "Bloko tipas",
+    "kinds": {
+      "dataset": "Duomenų rinkinys",
+      "heading": "Antraštė",
+      "text": "Tekstas",
+      "link": "Nuoroda",
+      "divider": "Skiriamoji linija",
+      "image": "Vaizdas",
+      "web": "Tinklalapis",
+      "page": "Puslapis"
+    },
+    "kindHints": {
+      "dataset": "Sąrašas, lentelė, lenta arba galerija",
+      "heading": "Puslapio dalies pavadinimas",
+      "text": "Kelios paaiškinimo eilutės",
+      "link": "Į puslapį, duomenų rinkinį ar svetainę",
+      "divider": "Horizontali linija"
+    },
+    "newDataset": "Naujas duomenų rinkinys…",
+    "datasetHint": "Filtras, rikiavimas ir rodomos ypatybės nustatomi bloke. Tas pats duomenų rinkinys puslapyje gali būti daugiau nei kartą.",
+    "linkTo": "Veda į",
+    "address": "Adresas",
+    "linkTitle": "Pavadinimas (nebūtina)",
+    "editLink": "Redaguoti nuorodą",
+    "dividerHint": "Plona linija per visą stulpelį, skirianti puslapio dalis be antraštės.",
+    "headingPlaceholder": "Antraštė",
+    "textPlaceholder": "Parašykite ką nors…",
+    "dragHint": "Vilkite bloką už rankenėlės: šalia bloko – naujam stulpeliui, virš ar po bloku – į jo stulpelį, tarp eilučių – naujai eilutei. Tarpas tarp stulpelių keičia jų santykį, apatinis bloko kraštas – jo aukštį.",
+    "gap": "Vilkite, kad pakeistumėte stulpelių santykį",
+    "blockMenu": "Veiksmai: {name}",
+    "openDataset": "Atidaryti duomenų rinkinį",
+    "duplicateBlock": "Dubliuoti bloką",
+    "moveUp": "Perkelti aukštyn",
+    "moveDown": "Perkelti žemyn",
+    "moveToNewRow": "Perkelti į naują eilutę",
+    "remove": "Pašalinti iš puslapio",
+    "datasetStays": "duomenų rinkinys liks",
+    "removed": "Blokas pašalintas iš puslapio",
+    "trashed": "„{name}“ perkeltas į šiukšliadėžę",
+    "filtered": "{count} filtras | {count} filtrai | {count} filtrų",
+    "groupedBy": "pagal {name}",
+    "inTrash": "„{name}“ yra šiukšliadėžėje.",
+    "archived": "„{name}“ suarchyvuotas.",
+    "missingTarget": "Nepasiekiama",
+    "datasetItems": "Duomenų rinkinys · {count} įrašas | Duomenų rinkinys · {count} įrašai | Duomenų rinkinys · {count} įrašų",
+    "unsupported": "Šio tipo blokai bus vėlesnėje versijoje."
   }
 }

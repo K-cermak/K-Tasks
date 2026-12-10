@@ -387,9 +387,6 @@
     "failed": "Captchat ei õnnestunud laadida.",
     "retry": "Proovi uuesti"
   },
-  "empty": {
-    "soon": "See osa rakendusest on alles tegemisel."
-  },
   "conversion": {
     "yes": "Jah"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Määra omadus…",
     "value": "Väärtus",
     "apply": "Määra {count} kirjele | Määra {count} kirjele"
+  },
+  "pages": {
+    "new": "Uus leht",
+    "name": "Lehe nimi",
+    "home": "Avaleht",
+    "setHome": "Tee avaleheks",
+    "menu": "Lehe toimingud",
+    "addBlock": "Lisa plokk",
+    "addTitle": "Lisa plokk lehele {name}",
+    "addToEnd": "Lisa lehe lõppu",
+    "kind": "Ploki liik",
+    "kinds": {
+      "dataset": "Andmekogum",
+      "heading": "Pealkiri",
+      "text": "Tekst",
+      "link": "Link",
+      "divider": "Eraldaja",
+      "image": "Pilt",
+      "web": "Veebileht",
+      "page": "Leht"
+    },
+    "kindHints": {
+      "dataset": "Loend, tabel, tahvel või galerii",
+      "heading": "Pealkiri lehe ühele osale",
+      "text": "Paar rida selgitust",
+      "link": "Lehele, andmekogumile või veebisaidile",
+      "divider": "Horisontaalne joon"
+    },
+    "newDataset": "Uus andmekogum…",
+    "datasetHint": "Filter, sortimine ja nähtavad omadused määratakse plokis. Sama andmekogum võib olla lehel mitu korda.",
+    "linkTo": "Sihtkoht",
+    "address": "Aadress",
+    "linkTitle": "Pealkiri (valikuline)",
+    "editLink": "Muuda linki",
+    "dividerHint": "Õhuke joon üle veeru, et eraldada lehe osi ilma pealkirjata.",
+    "headingPlaceholder": "Pealkiri",
+    "textPlaceholder": "Kirjuta midagi…",
+    "dragHint": "Lohista plokki selle pidemest: ploki kõrvale uue veeru jaoks, ploki kohale või alla selle veergu, ridade vahele uue rea jaoks. Veergude vahe muudab nende suhet, ploki alumine serv selle kõrgust.",
+    "gap": "Lohista veergude suhte muutmiseks",
+    "blockMenu": "Toimingud: {name}",
+    "openDataset": "Ava andmekogum",
+    "duplicateBlock": "Tee plokist koopia",
+    "moveUp": "Liiguta üles",
+    "moveDown": "Liiguta alla",
+    "moveToNewRow": "Teisalda uuele reale",
+    "remove": "Eemalda lehelt",
+    "datasetStays": "andmekogum jääb alles",
+    "removed": "Plokk eemaldati lehelt",
+    "trashed": "„{name}“ tõsteti prügikasti",
+    "filtered": "{count} filter | {count} filtrit",
+    "groupedBy": "rühmitus: {name}",
+    "inTrash": "„{name}“ on prügikastis.",
+    "archived": "„{name}“ on arhiveeritud.",
+    "missingTarget": "Pole saadaval",
+    "datasetItems": "Andmekogum · {count} kirje | Andmekogum · {count} kirjet",
+    "unsupported": "Seda liiki plokk tuleb hilisemas versioonis."
   }
 }

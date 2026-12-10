@@ -387,9 +387,6 @@
     "failed": "Captchu se nepodařilo načíst.",
     "retry": "Zkusit znovu"
   },
-  "empty": {
-    "soon": "Tato část aplikace se teprve vytváří."
-  },
   "conversion": {
     "yes": "Ano"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Nastavit vlastnost…",
     "value": "Hodnota",
     "apply": "Nastavit pro {count} položku | Nastavit pro {count} položky | Nastavit pro {count} položek"
+  },
+  "pages": {
+    "new": "Nová stránka",
+    "name": "Název stránky",
+    "home": "Domovská stránka",
+    "setHome": "Nastavit jako domovskou",
+    "menu": "Akce stránky",
+    "addBlock": "Přidat blok",
+    "addTitle": "Přidat blok na stránku {name}",
+    "addToEnd": "Přidat na konec stránky",
+    "kind": "Druh bloku",
+    "kinds": {
+      "dataset": "Dataset",
+      "heading": "Nadpis",
+      "text": "Text",
+      "link": "Odkaz",
+      "divider": "Oddělovač",
+      "image": "Obrázek",
+      "web": "Webová stránka",
+      "page": "Stránka"
+    },
+    "kindHints": {
+      "dataset": "Seznam, tabulka, nástěnka nebo galerie",
+      "heading": "Název pro část stránky",
+      "text": "Pár řádků vysvětlení",
+      "link": "Na stránku, dataset nebo web",
+      "divider": "Vodorovná čára"
+    },
+    "newDataset": "Nový dataset…",
+    "datasetHint": "Filtr, řazení a zobrazené vlastnosti se nastavují v bloku. Stejný dataset může být na stránce i vícekrát.",
+    "linkTo": "Vede na",
+    "address": "Adresa",
+    "linkTitle": "Název (nepovinný)",
+    "editLink": "Upravit odkaz",
+    "dividerHint": "Tenká čára přes sloupec, která oddělí části stránky bez nadpisu.",
+    "headingPlaceholder": "Nadpis",
+    "textPlaceholder": "Napište něco…",
+    "dragHint": "Blok přetáhněte za úchyt: vedle bloku pro nový sloupec, nad nebo pod blok do jeho sloupce, mezi řádky pro nový řádek. Mezera mezi sloupci mění jejich poměr, spodní okraj bloku jeho výšku.",
+    "gap": "Přetažením změníte poměr sloupců",
+    "blockMenu": "Akce pro {name}",
+    "openDataset": "Otevřít dataset",
+    "duplicateBlock": "Duplikovat blok",
+    "moveUp": "Posunout nahoru",
+    "moveDown": "Posunout dolů",
+    "moveToNewRow": "Přesunout na nový řádek",
+    "remove": "Odebrat ze stránky",
+    "datasetStays": "dataset zůstane",
+    "removed": "Blok odebrán ze stránky",
+    "trashed": "Stránka „{name}“ přesunuta do koše",
+    "filtered": "{count} filtr | {count} filtry | {count} filtrů",
+    "groupedBy": "seskupeno: {name}",
+    "inTrash": "„{name}“ je v koši.",
+    "archived": "„{name}“ je v archivu.",
+    "missingTarget": "Není k dispozici",
+    "datasetItems": "Dataset · {count} položka | Dataset · {count} položky | Dataset · {count} položek",
+    "unsupported": "Tento druh bloku přibude v pozdější verzi."
   }
 }

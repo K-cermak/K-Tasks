@@ -387,9 +387,6 @@
     "failed": "Nie udało się wczytać captchy.",
     "retry": "Spróbuj ponownie"
   },
-  "empty": {
-    "soon": "Ta część aplikacji jest jeszcze w budowie."
-  },
   "conversion": {
     "yes": "Tak"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Ustaw właściwość…",
     "value": "Wartość",
     "apply": "Ustaw dla {count} elementu | Ustaw dla {count} elementów | Ustaw dla {count} elementów"
+  },
+  "pages": {
+    "new": "Nowa strona",
+    "name": "Nazwa strony",
+    "home": "Strona główna",
+    "setHome": "Ustaw jako stronę główną",
+    "menu": "Działania dla strony",
+    "addBlock": "Dodaj blok",
+    "addTitle": "Dodaj blok do strony {name}",
+    "addToEnd": "Dodaj na końcu strony",
+    "kind": "Rodzaj bloku",
+    "kinds": {
+      "dataset": "Zbiór danych",
+      "heading": "Nagłówek",
+      "text": "Tekst",
+      "link": "Link",
+      "divider": "Separator",
+      "image": "Obraz",
+      "web": "Strona internetowa",
+      "page": "Strona"
+    },
+    "kindHints": {
+      "dataset": "Lista, tabela, tablica lub galeria",
+      "heading": "Tytuł części strony",
+      "text": "Kilka linijek wyjaśnienia",
+      "link": "Do strony, zbioru danych lub witryny",
+      "divider": "Pozioma linia"
+    },
+    "newDataset": "Nowy zbiór danych…",
+    "datasetHint": "Filtr, sortowanie i widoczne właściwości ustawiasz w bloku. Ten sam zbiór danych może być na stronie więcej niż raz.",
+    "linkTo": "Prowadzi do",
+    "address": "Adres",
+    "linkTitle": "Tytuł (opcjonalnie)",
+    "editLink": "Edytuj link",
+    "dividerHint": "Cienka linia w poprzek kolumny, która oddziela części strony bez nagłówka.",
+    "headingPlaceholder": "Nagłówek",
+    "textPlaceholder": "Napisz coś…",
+    "dragHint": "Przeciągnij blok za uchwyt: obok bloku, by utworzyć nową kolumnę, nad lub pod blok, by trafił do jego kolumny, między wiersze, by utworzyć nowy wiersz. Odstęp między kolumnami zmienia ich proporcje, a dolna krawędź bloku – jego wysokość.",
+    "gap": "Przeciągnij, aby zmienić proporcje kolumn",
+    "blockMenu": "Działania dla bloku {name}",
+    "openDataset": "Otwórz zbiór danych",
+    "duplicateBlock": "Duplikuj blok",
+    "moveUp": "Przenieś w górę",
+    "moveDown": "Przenieś w dół",
+    "moveToNewRow": "Przenieś do nowego wiersza",
+    "remove": "Usuń ze strony",
+    "datasetStays": "zbiór danych pozostanie",
+    "removed": "Usunięto blok ze strony",
+    "trashed": "Przeniesiono „{name}” do kosza",
+    "filtered": "{count} filtr | {count} filtry | {count} filtrów",
+    "groupedBy": "według {name}",
+    "inTrash": "„{name}” jest w koszu.",
+    "archived": "„{name}” jest w archiwum.",
+    "missingTarget": "Niedostępne",
+    "datasetItems": "Zbiór danych · {count} element | Zbiór danych · {count} elementy | Zbiór danych · {count} elementów",
+    "unsupported": "Ten rodzaj bloku pojawi się w późniejszej wersji."
   }
 }

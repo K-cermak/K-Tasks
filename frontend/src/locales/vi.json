@@ -387,9 +387,6 @@
     "failed": "Không thể tải captcha.",
     "retry": "Thử lại"
   },
-  "empty": {
-    "soon": "Phần này của ứng dụng vẫn đang được xây dựng."
-  },
   "conversion": {
     "yes": "Có"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Đặt thuộc tính…",
     "value": "Giá trị",
     "apply": "Đặt cho {count} mục"
+  },
+  "pages": {
+    "new": "Trang mới",
+    "name": "Tên trang",
+    "home": "Trang chủ",
+    "setHome": "Đặt làm trang chủ",
+    "menu": "Thao tác với trang",
+    "addBlock": "Thêm khối",
+    "addTitle": "Thêm khối vào {name}",
+    "addToEnd": "Thêm vào cuối trang",
+    "kind": "Loại khối",
+    "kinds": {
+      "dataset": "Bộ dữ liệu",
+      "heading": "Tiêu đề",
+      "text": "Văn bản",
+      "link": "Liên kết",
+      "divider": "Đường phân cách",
+      "image": "Hình ảnh",
+      "web": "Trang web",
+      "page": "Trang"
+    },
+    "kindHints": {
+      "dataset": "Danh sách, bảng, bảng Kanban hoặc thư viện ảnh",
+      "heading": "Tiêu đề cho một phần của trang",
+      "text": "Vài dòng giải thích",
+      "link": "Đến một trang, bộ dữ liệu hoặc trang web",
+      "divider": "Một đường kẻ ngang"
+    },
+    "newDataset": "Bộ dữ liệu mới…",
+    "datasetHint": "Bộ lọc, sắp xếp và các thuộc tính hiển thị được thiết lập trong khối. Cùng một bộ dữ liệu có thể xuất hiện nhiều lần trên một trang.",
+    "linkTo": "Dẫn đến",
+    "address": "Địa chỉ",
+    "linkTitle": "Tiêu đề (không bắt buộc)",
+    "editLink": "Sửa liên kết",
+    "dividerHint": "Một đường mảnh ngang qua cột, để tách các phần của trang mà không cần tiêu đề.",
+    "headingPlaceholder": "Tiêu đề",
+    "textPlaceholder": "Viết gì đó…",
+    "dragHint": "Kéo khối bằng tay nắm: thả cạnh một khối để tạo cột mới, phía trên hoặc dưới một khối để vào cột của khối đó, giữa các hàng để tạo hàng mới. Khoảng cách giữa các cột thay đổi tỉ lệ của chúng, cạnh dưới của khối thay đổi chiều cao.",
+    "gap": "Kéo để thay đổi tỉ lệ các cột",
+    "blockMenu": "Thao tác cho {name}",
+    "openDataset": "Mở bộ dữ liệu",
+    "duplicateBlock": "Nhân bản khối",
+    "moveUp": "Di chuyển lên",
+    "moveDown": "Di chuyển xuống",
+    "moveToNewRow": "Chuyển sang hàng mới",
+    "remove": "Gỡ khỏi trang",
+    "datasetStays": "bộ dữ liệu vẫn được giữ",
+    "removed": "Đã gỡ khối khỏi trang",
+    "trashed": "Đã chuyển “{name}” vào thùng rác",
+    "filtered": "{count} bộ lọc",
+    "groupedBy": "theo {name}",
+    "inTrash": "“{name}” đang ở trong thùng rác.",
+    "archived": "“{name}” đã được lưu trữ.",
+    "missingTarget": "Không khả dụng",
+    "datasetItems": "Bộ dữ liệu · {count} mục",
+    "unsupported": "Loại khối này sẽ có trong phiên bản sau."
   }
 }

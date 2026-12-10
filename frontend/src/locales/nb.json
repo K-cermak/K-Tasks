@@ -387,9 +387,6 @@
     "failed": "Kunne ikke laste inn captchaen.",
     "retry": "Prøv igjen"
   },
-  "empty": {
-    "soon": "Denne delen av appen er fortsatt under utvikling."
-  },
   "conversion": {
     "yes": "Ja"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Angi egenskap…",
     "value": "Verdi",
     "apply": "Angi for {count} element | Angi for {count} elementer"
+  },
+  "pages": {
+    "new": "Ny side",
+    "name": "Navn på siden",
+    "home": "Startside",
+    "setHome": "Gjør til startside",
+    "menu": "Handlinger for siden",
+    "addBlock": "Legg til blokk",
+    "addTitle": "Legg til en blokk på {name}",
+    "addToEnd": "Legg til nederst på siden",
+    "kind": "Blokktype",
+    "kinds": {
+      "dataset": "Datasett",
+      "heading": "Overskrift",
+      "text": "Tekst",
+      "link": "Lenke",
+      "divider": "Skillelinje",
+      "image": "Bilde",
+      "web": "Nettside",
+      "page": "Side"
+    },
+    "kindHints": {
+      "dataset": "En liste, tabell, tavle eller et galleri",
+      "heading": "En tittel for en del av siden",
+      "text": "Noen linjer med forklaring",
+      "link": "Til en side, et datasett eller et nettsted",
+      "divider": "En vannrett linje"
+    },
+    "newDataset": "Nytt datasett…",
+    "datasetHint": "Filter, sortering og synlige egenskaper stilles inn i blokken. Det samme datasettet kan stå på en side flere ganger.",
+    "linkTo": "Fører til",
+    "address": "Adresse",
+    "linkTitle": "Tittel (valgfritt)",
+    "editLink": "Rediger lenken",
+    "dividerHint": "En tynn linje over kolonnen som skiller deler av siden uten overskrift.",
+    "headingPlaceholder": "Overskrift",
+    "textPlaceholder": "Skriv noe…",
+    "dragHint": "Dra en blokk i håndtaket: ved siden av en blokk for en ny kolonne, over eller under en blokk inn i kolonnen dens, mellom rader for en ny rad. Mellomrommet mellom kolonnene endrer forholdet mellom dem, og nederkanten på en blokk endrer høyden.",
+    "gap": "Dra for å endre forholdet mellom kolonnene",
+    "blockMenu": "Handlinger for {name}",
+    "openDataset": "Åpne datasettet",
+    "duplicateBlock": "Dupliser blokken",
+    "moveUp": "Flytt opp",
+    "moveDown": "Flytt ned",
+    "moveToNewRow": "Flytt til en ny rad",
+    "remove": "Fjern fra siden",
+    "datasetStays": "datasettet blir værende",
+    "removed": "Blokken er fjernet fra siden",
+    "trashed": "«{name}» er flyttet til papirkurven",
+    "filtered": "{count} filter | {count} filtre",
+    "groupedBy": "etter {name}",
+    "inTrash": "«{name}» ligger i papirkurven.",
+    "archived": "«{name}» er arkivert.",
+    "missingTarget": "Ikke tilgjengelig",
+    "datasetItems": "Datasett · {count} element | Datasett · {count} elementer",
+    "unsupported": "Denne typen blokk kommer i en senere versjon."
   }
 }

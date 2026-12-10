@@ -387,9 +387,6 @@
     "failed": "CAPTCHA를 불러올 수 없습니다.",
     "retry": "다시 시도"
   },
-  "empty": {
-    "soon": "앱의 이 부분은 아직 만드는 중입니다."
-  },
   "conversion": {
     "yes": "예"
   },
@@ -862,5 +859,61 @@
     "setProperty": "속성 설정…",
     "value": "값",
     "apply": "항목 {count}개에 설정"
+  },
+  "pages": {
+    "new": "새 페이지",
+    "name": "페이지 이름",
+    "home": "홈",
+    "setHome": "홈으로 설정",
+    "menu": "페이지 작업",
+    "addBlock": "블록 추가",
+    "addTitle": "{name} 페이지에 블록 추가",
+    "addToEnd": "페이지 끝에 추가",
+    "kind": "블록 종류",
+    "kinds": {
+      "dataset": "데이터셋",
+      "heading": "제목",
+      "text": "텍스트",
+      "link": "링크",
+      "divider": "구분선",
+      "image": "이미지",
+      "web": "웹 페이지",
+      "page": "페이지"
+    },
+    "kindHints": {
+      "dataset": "목록, 표, 보드 또는 갤러리",
+      "heading": "페이지 한 부분의 제목",
+      "text": "몇 줄의 설명",
+      "link": "페이지, 데이터셋 또는 웹사이트로 연결",
+      "divider": "가로선"
+    },
+    "newDataset": "새 데이터셋…",
+    "datasetHint": "필터, 정렬, 표시할 속성은 블록에서 설정합니다. 같은 데이터셋을 한 페이지에 여러 번 넣을 수 있습니다.",
+    "linkTo": "연결 대상",
+    "address": "주소",
+    "linkTitle": "제목(선택 사항)",
+    "editLink": "링크 편집",
+    "dividerHint": "열을 가로지르는 가는 선으로, 제목 없이 페이지의 부분을 나눕니다.",
+    "headingPlaceholder": "제목",
+    "textPlaceholder": "내용을 입력하세요…",
+    "dragHint": "블록의 핸들을 잡고 드래그하세요. 블록 옆에 놓으면 새 열이 되고, 블록 위나 아래에 놓으면 그 열에 들어가며, 행 사이에 놓으면 새 행이 됩니다. 열 사이의 간격으로 열 비율을, 블록의 아래쪽 가장자리로 높이를 바꿀 수 있습니다.",
+    "gap": "드래그하여 열 비율 변경",
+    "blockMenu": "{name}에 대한 작업",
+    "openDataset": "데이터셋 열기",
+    "duplicateBlock": "블록 복제",
+    "moveUp": "위로 이동",
+    "moveDown": "아래로 이동",
+    "moveToNewRow": "새 행으로 이동",
+    "remove": "페이지에서 제거",
+    "datasetStays": "데이터셋은 유지됨",
+    "removed": "페이지에서 블록을 제거했습니다",
+    "trashed": "‘{name}’ 페이지를 휴지통으로 이동했습니다",
+    "filtered": "필터 {count}개",
+    "groupedBy": "{name} 기준",
+    "inTrash": "‘{name}’ 데이터셋이 휴지통에 있습니다.",
+    "archived": "‘{name}’ 데이터셋이 보관처리되었습니다.",
+    "missingTarget": "사용할 수 없음",
+    "datasetItems": "데이터셋 · 항목 {count}개",
+    "unsupported": "이 종류의 블록은 이후 버전에서 지원됩니다."
   }
 }

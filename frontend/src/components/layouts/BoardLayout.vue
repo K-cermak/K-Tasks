@@ -18,7 +18,7 @@ import { useSyncStore } from '@/stores/sync'
 import EmptyState from '@/components/EmptyState.vue'
 import ItemCard from './ItemCard.vue'
 import { groupLabel, groupValues } from './groups'
-import { clickSelects, subtaskCounts } from './shared'
+import { clickSelects, droppedOnOtherDataset, subtaskCounts } from './shared'
 
 /**
  * The board layout of SPEC 6.4: a column per option of a select or status, or per state of a
@@ -116,6 +116,13 @@ async function onEnd(event: {
   const column = columns.value.find((c) => c.key === to)
   const card = column?.items.find((i) => i.id === id)
   if (!id || from === undefined || to === undefined || !column || !card) return
+  if (droppedOnOtherDataset(event, id, card.dataset_id)) {
+    columns.value = (evaluated.value?.groups ?? []).map((g) => ({
+      key: g.key,
+      items: [...g.items],
+    }))
+    return
+  }
   const fields: Record<string, unknown> = {}
   if (from !== to) fields[`value:${property.value!.id}`] = moveValue(from, to)
   if (props.view.sorts.length === 0) {

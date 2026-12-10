@@ -387,9 +387,6 @@
     "failed": "Captchu sa nepodarilo načítať.",
     "retry": "Skúsiť znova"
   },
-  "empty": {
-    "soon": "Táto časť aplikácie sa ešte vyvíja."
-  },
   "conversion": {
     "yes": "Áno"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Nastaviť vlastnosť…",
     "value": "Hodnota",
     "apply": "Nastaviť pre {count} položku | Nastaviť pre {count} položky | Nastaviť pre {count} položiek"
+  },
+  "pages": {
+    "new": "Nová stránka",
+    "name": "Názov stránky",
+    "home": "Domovská stránka",
+    "setHome": "Nastaviť ako domovskú stránku",
+    "menu": "Akcie stránky",
+    "addBlock": "Pridať blok",
+    "addTitle": "Pridať blok na stránku {name}",
+    "addToEnd": "Pridať na koniec stránky",
+    "kind": "Druh bloku",
+    "kinds": {
+      "dataset": "Množina údajov",
+      "heading": "Nadpis",
+      "text": "Text",
+      "link": "Odkaz",
+      "divider": "Oddeľovač",
+      "image": "Obrázok",
+      "web": "Webová stránka",
+      "page": "Stránka"
+    },
+    "kindHints": {
+      "dataset": "Zoznam, tabuľka, nástenka alebo galéria",
+      "heading": "Nadpis pre časť stránky",
+      "text": "Niekoľko riadkov vysvetlenia",
+      "link": "Na stránku, množinu údajov alebo web",
+      "divider": "Vodorovná čiara"
+    },
+    "newDataset": "Nová množina údajov…",
+    "datasetHint": "Filter, zoradenie a viditeľné vlastnosti sa nastavujú v bloku. Tá istá množina údajov môže byť na stránke aj viackrát.",
+    "linkTo": "Vedie na",
+    "address": "Adresa",
+    "linkTitle": "Názov (nepovinné)",
+    "editLink": "Upraviť odkaz",
+    "dividerHint": "Tenká čiara cez stĺpec, ktorá oddelí časti stránky bez nadpisu.",
+    "headingPlaceholder": "Nadpis",
+    "textPlaceholder": "Napíšte niečo…",
+    "dragHint": "Blok presúvajte za úchyt: vedľa bloku pre nový stĺpec, nad blok alebo pod neho do jeho stĺpca, medzi riadky pre nový riadok. Medzera medzi stĺpcami mení ich pomer, spodný okraj bloku jeho výšku.",
+    "gap": "Potiahnutím zmeníte pomer stĺpcov",
+    "blockMenu": "Akcie pre blok {name}",
+    "openDataset": "Otvoriť množinu údajov",
+    "duplicateBlock": "Duplikovať blok",
+    "moveUp": "Presunúť nahor",
+    "moveDown": "Presunúť nadol",
+    "moveToNewRow": "Presunúť do nového riadka",
+    "remove": "Odobrať zo stránky",
+    "datasetStays": "množina údajov zostane",
+    "removed": "Blok bol odobratý zo stránky",
+    "trashed": "„{name}“ je presunutá do koša",
+    "filtered": "{count} filter | {count} filtre | {count} filtrov",
+    "groupedBy": "podľa {name}",
+    "inTrash": "„{name}“ je v koši.",
+    "archived": "„{name}“ je v archíve.",
+    "missingTarget": "Nedostupné",
+    "datasetItems": "Množina údajov · {count} položka | Množina údajov · {count} položky | Množina údajov · {count} položiek",
+    "unsupported": "Tento druh bloku príde v niektorej z ďalších verzií."
   }
 }

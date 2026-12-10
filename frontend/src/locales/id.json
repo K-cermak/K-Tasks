@@ -387,9 +387,6 @@
     "failed": "Captcha tidak dapat dimuat.",
     "retry": "Coba lagi"
   },
-  "empty": {
-    "soon": "Bagian aplikasi ini masih dalam pengembangan."
-  },
   "conversion": {
     "yes": "Ya"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Atur properti…",
     "value": "Nilai",
     "apply": "Atur untuk {count} item"
+  },
+  "pages": {
+    "new": "Halaman baru",
+    "name": "Nama halaman",
+    "home": "Halaman beranda",
+    "setHome": "Jadikan halaman beranda",
+    "menu": "Tindakan halaman",
+    "addBlock": "Tambah blok",
+    "addTitle": "Tambahkan blok ke {name}",
+    "addToEnd": "Tambahkan ke akhir halaman",
+    "kind": "Jenis blok",
+    "kinds": {
+      "dataset": "Dataset",
+      "heading": "Judul",
+      "text": "Teks",
+      "link": "Tautan",
+      "divider": "Pemisah",
+      "image": "Gambar",
+      "web": "Halaman web",
+      "page": "Halaman"
+    },
+    "kindHints": {
+      "dataset": "Daftar, tabel, papan, atau galeri",
+      "heading": "Judul untuk satu bagian halaman",
+      "text": "Beberapa baris penjelasan",
+      "link": "Ke halaman, dataset, atau situs web",
+      "divider": "Garis horizontal"
+    },
+    "newDataset": "Dataset baru…",
+    "datasetHint": "Filter, pengurutan, dan properti yang terlihat diatur di dalam blok. Dataset yang sama bisa muncul lebih dari sekali di satu halaman.",
+    "linkTo": "Menuju ke",
+    "address": "Alamat",
+    "linkTitle": "Judul (opsional)",
+    "editLink": "Edit tautan",
+    "dividerHint": "Garis tipis melintang kolom, untuk memisahkan bagian halaman tanpa judul.",
+    "headingPlaceholder": "Judul",
+    "textPlaceholder": "Tulis sesuatu…",
+    "dragHint": "Seret blok dari pegangannya: ke samping blok untuk kolom baru, ke atas atau bawah blok untuk masuk ke kolomnya, ke antara baris untuk baris baru. Celah antarkolom mengubah perbandingannya, tepi bawah blok mengubah tingginya.",
+    "gap": "Seret untuk mengubah perbandingan kolom",
+    "blockMenu": "Tindakan untuk {name}",
+    "openDataset": "Buka dataset",
+    "duplicateBlock": "Duplikasi blok",
+    "moveUp": "Pindahkan ke atas",
+    "moveDown": "Pindahkan ke bawah",
+    "moveToNewRow": "Pindahkan ke baris baru",
+    "remove": "Hapus dari halaman",
+    "datasetStays": "dataset tetap ada",
+    "removed": "Blok dihapus dari halaman",
+    "trashed": "“{name}” dipindahkan ke sampah",
+    "filtered": "{count} filter",
+    "groupedBy": "menurut {name}",
+    "inTrash": "“{name}” ada di sampah.",
+    "archived": "“{name}” diarsipkan.",
+    "missingTarget": "Tidak tersedia",
+    "datasetItems": "Dataset · {count} item",
+    "unsupported": "Jenis blok ini akan hadir di versi mendatang."
   }
 }

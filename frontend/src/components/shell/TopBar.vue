@@ -24,6 +24,7 @@ const searching = computed(() => !props.phone || route.name === 'search')
 const library = useLibraryStore()
 const title = computed(() => {
   if (route.name === 'dataset') return library.all.find((d) => d.id === route.params.id)?.name
+  if (route.name === 'page') return library.allPages.find((p) => p.id === route.params.id)?.name
   const key = screens[String(route.name)]?.title
   return key ? t(key) : undefined
 })

@@ -1,0 +1,603 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRoute, useRouter } from 'vue-router'
+import { DropdownMenuItem, DropdownMenuSeparator } from 'reka-ui'
+import { Archive, ArchiveRestore, Ellipsis, GripVertical, House, Plus, Trash2 } from '@lucide/vue'
+import { trashPage, withUndo } from '@/actions'
+import { useDebouncedSave } from '@/composables/useDebouncedSave'
+import { useMediaQuery } from '@/composables/useMediaQuery'
+import { usePage } from '@/composables/usePage'
+import { applyLayout } from '@/db/pages'
+import { update } from '@/db/repo'
+import { db, type LocalBlock, type LocalDataset, type LocalItem } from '@/db/schema'
+import {
+  addBlock,
+  commandTarget,
+  dragGap,
+  dropTarget,
+  moveBlock,
+  ratio,
+  removeBlock,
+  type DropTarget,
+  type PageGeometry,
+  type Rect,
+} from '@/layout/page'
+import { useLibraryStore } from '@/stores/library'
+import { useSessionStore } from '@/stores/session'
+import UiMenu from '@/components/ui/UiMenu.vue'
+import { iconButton, menuItem } from '@/components/ui/menu'
+import IconColorPicker from '@/components/datasets/IconColorPicker.vue'
+import AddItemSheet from '@/components/items/AddItemSheet.vue'
+import MoveDialog from '@/components/items/MoveDialog.vue'
+import AddBlockDialog from '@/components/pages/AddBlockDialog.vue'
+import BlockMenu from '@/components/pages/BlockMenu.vue'
+import DatasetBlock from '@/components/pages/DatasetBlock.vue'
+import LinkBlock from '@/components/pages/LinkBlock.vue'
+import TextBlock from '@/components/pages/TextBlock.vue'
+
+/**
+ * A page (SPEC 7): rows of up to four columns, each a stack of blocks, rearranged by dragging the
+ * grip of a block or the gap between columns, or with the Move commands of the block menu. Below
+ * 1024 px the columns stack, and only the commands are offered.
+ */
+const route = useRoute()
+const router = useRouter()
+const { t } = useI18n()
+const library = useLibraryStore()
+const session = useSessionStore()
+const wide = useMediaQuery('(min-width: 1024px)')
+const phone = useMediaQuery('(max-width: 639px)')
+const addingItem = ref(false)
+
+const id = computed(() => String(route.params.id))
+const { page, model, blocks } = usePage(() => id.value)
+/** The live datasets the page shows, for adding items on a phone. */
+const pageDatasets = computed(() => {
+  const ids = new Set(
+    [...blocks.value.values()].flatMap((b) =>
+      b.kind === 'dataset' && b.dataset_id ? [b.dataset_id] : [],
+    ),
+  )
+  return library.active.filter((d) => ids.has(d.id))
+})
+const isHome = computed(() => session.user?.home_page_id === id.value)
+
+// Name, saved as typed.
+const name = ref('')
+const nameSave = useDebouncedSave(async () => {
+  const value = name.value.trim()
+  if (page.value && value && value !== page.value.name)
+    await update('page', page.value.id, { name: value })
+})
+watch(
+  () => page.value?.name,
+  (value) => {
+    if (!nameSave.pending()) name.value = value ?? ''
+  },
+  { immediate: true },
+)
+const icon = computed({
+  get: () => page.value?.icon ?? 'layout-dashboard',
+  set: (value) => {
+    if (page.value) void update('page', page.value.id, { icon: value })
+  },
+})
+const color = ref('graphite')
+
+const adding = ref(false)
+const editingLink = ref<LocalBlock | null>(null)
+const editingOpen = ref(false)
+
+async function add(fields: Record<string, unknown>): Promise<void> {
+  await applyLayout(id.value, addBlock(model.value, fields))
+}
+
+async function changeLink(fields: Record<string, unknown>): Promise<void> {
+  if (editingLink.value) await update('block', editingLink.value.id, fields)
+}
+
+async function command(blockId: string, which: 'up' | 'down' | 'newRow'): Promise<void> {
+  const target = commandTarget(model.value, blockId, which)
+  if (target) await applyLayout(id.value, moveBlock(model.value, blockId, target))
+}
+
+async function remove(block: LocalBlock): Promise<void> {
+  const changes = removeBlock(model.value, block.id)
+  await withUndo(t('pages.removed'), () => applyLayout(id.value, changes))
+}
+
+async function duplicate(block: LocalBlock): Promise<void> {
+  const {
+    id: _id,
+    serverSeq: _seq,
+    page_id: _page,
+    column_id: _column,
+    position: _position,
+    ...fields
+  } = block
+  await add(fields)
+}
+
+// Block heights: dragged at the bottom edge, 160 to 1200 px in steps of 8 (SPEC 7.1).
+const DEFAULT_HEIGHT: Record<string, number> = { dataset: 420, image: 220, web: 400 }
+const resizing = ref<{ id: string; height: number } | null>(null)
+function heightOf(block: LocalBlock): number {
+  if (resizing.value?.id === block.id) return resizing.value.height
+  return block.height ?? DEFAULT_HEIGHT[block.kind] ?? 420
+}
+let resizeStart = { y: 0, height: 0 }
+function onResizeDown(event: PointerEvent, block: LocalBlock): void {
+  event.preventDefault()
+  resizeStart = { y: event.clientY, height: heightOf(block) }
+  resizing.value = { id: block.id, height: resizeStart.height }
+  ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
+}
+function onResizeMove(event: PointerEvent): void {
+  if (!resizing.value) return
+  const raw = resizeStart.height + event.clientY - resizeStart.y
+  resizing.value = {
+    ...resizing.value,
+    height: Math.max(160, Math.min(1200, Math.round(raw / 8) * 8)),
+  }
+}
+async function onResizeUp(): Promise<void> {
+  const current = resizing.value
+  resizing.value = null
+  if (current) await update('block', current.id, { height: current.height })
+}
+
+const blocksOf = (list: { id: string }[]) =>
+  list.flatMap((b) => {
+    const block = blocks.value.get(b.id)
+    return block ? [block] : []
+  })
+
+// The last block of a column stretches to the row's height, unless it would only be an empty box.
+const STRETCH = new Set(['dataset', 'image', 'web'])
+
+// Dragging the gap between two columns changes their ratio in twelfths (SPEC 7.2).
+const gap = ref<{ row: string; left: string; right: string; widths: [number, number] } | null>(null)
+let gapStart = { x: 0, unit: 1, left: 0, right: 0 }
+function onGapDown(event: PointerEvent, rowId: string, index: number): void {
+  const row = model.value.rows.find((r) => r.id === rowId)!
+  const left = row.columns[index - 1]!
+  const right = row.columns[index]!
+  const rowEl = (event.currentTarget as HTMLElement).closest('[data-row]')!
+  const total = row.columns.reduce((sum, c) => sum + c.width, 0)
+  gapStart = {
+    x: event.clientX,
+    unit: rowEl.getBoundingClientRect().width / total,
+    left: left.width,
+    right: right.width,
+  }
+  gap.value = { row: rowId, left: left.id, right: right.id, widths: [left.width, right.width] }
+  ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
+}
+function onGapMove(event: PointerEvent): void {
+  if (!gap.value) return
+  const rtl = document.documentElement.dir === 'rtl' ? -1 : 1
+  const delta = Math.round(((event.clientX - gapStart.x) * rtl) / gapStart.unit)
+  gap.value = { ...gap.value, widths: dragGap(gapStart.left, gapStart.right, delta) }
+}
+async function onGapUp(): Promise<void> {
+  const current = gap.value
+  gap.value = null
+  if (!current || (current.widths[0] === gapStart.left && current.widths[1] === gapStart.right))
+    return
+  await applyLayout(id.value, [
+    { entity: 'column', id: current.left, kind: 'update', fields: { width: current.widths[0] } },
+    { entity: 'column', id: current.right, kind: 'update', fields: { width: current.widths[1] } },
+  ])
+}
+function widthOf(columnId: string, width: number): number {
+  if (gap.value?.left === columnId) return gap.value.widths[0]
+  if (gap.value?.right === columnId) return gap.value.widths[1]
+  return width
+}
+
+// Moving a block by its grip: an accent line shows where it would land (SPEC 7.2).
+const pageEl = ref<HTMLElement | null>(null)
+const dragging = ref<{ id: string; x: number; y: number; target: DropTarget | null } | null>(null)
+let pending: {
+  id: string
+  x: number
+  y: number
+  timer: ReturnType<typeof setTimeout> | null
+} | null = null
+const GAP = 16
+
+function rectOf(el: Element): Rect {
+  const r = el.getBoundingClientRect()
+  return { left: r.left, top: r.top, right: r.right, bottom: r.bottom }
+}
+
+function geometry(): PageGeometry {
+  const root = pageEl.value!
+  return {
+    rows: [...root.querySelectorAll<HTMLElement>('[data-row]')].map((rowEl) => ({
+      id: rowEl.dataset.row!,
+      rect: rectOf(rowEl),
+      columns: [...rowEl.querySelectorAll<HTMLElement>(':scope > [data-column]')].map((colEl) => ({
+        id: colEl.dataset.column!,
+        rect: rectOf(colEl),
+        blocks: [...colEl.querySelectorAll<HTMLElement>(':scope > [data-block]')].map((b) => ({
+          id: b.dataset.block!,
+          rect: rectOf(b),
+        })),
+      })),
+    })),
+  }
+}
+
+const line = computed(() => {
+  const target = dragging.value?.target
+  if (!target || !pageEl.value) return null
+  const g = geometry()
+  const rows = g.rows
+  if (!rows.length) return null
+  const left = Math.min(...rows.map((r) => r.rect.left))
+  const right = Math.max(...rows.map((r) => r.rect.right))
+  if (target.kind === 'row') {
+    const row = rows.find((r) => r.id === target.before)
+    const y = row ? row.rect.top - GAP / 2 : rows.at(-1)!.rect.bottom + GAP / 2
+    return { left, top: y - 1, width: right - left, height: 2 }
+  }
+  if (target.kind === 'column') {
+    const row = rows.find((r) => r.id === target.row)!
+    const anchorIndex = row.columns.findIndex((c) => c.id === target.anchor)
+    const anchor = row.columns[anchorIndex]!.rect
+    const x = target.index <= anchorIndex ? anchor.left - GAP / 2 : anchor.right + GAP / 2
+    return { left: x - 1, top: row.rect.top, width: 2, height: row.rect.bottom - row.rect.top }
+  }
+  const column = rows.flatMap((r) => r.columns).find((c) => c.id === target.column)!
+  const block = column.blocks[target.index]
+  const y = block
+    ? block.rect.top - GAP / 2
+    : (column.blocks.at(-1)?.rect.bottom ?? column.rect.top) + GAP / 2
+  return {
+    left: column.rect.left,
+    top: y - 1,
+    width: column.rect.right - column.rect.left,
+    height: 2,
+  }
+})
+
+function onGripDown(event: PointerEvent, blockId: string): void {
+  if (!wide.value || event.button !== 0) return
+  event.preventDefault()
+  pending = { id: blockId, x: event.clientX, y: event.clientY, timer: null }
+  // On touch a long press picks the block up, so a swipe over the grip still scrolls.
+  if (event.pointerType !== 'mouse') {
+    pending.timer = setTimeout(() => start(event.clientX, event.clientY), 400)
+  }
+  window.addEventListener('pointermove', onPointerMove)
+  window.addEventListener('pointerup', onPointerUp)
+  window.addEventListener('pointercancel', cancel)
+}
+
+function start(x: number, y: number): void {
+  if (!pending) return
+  navigator.vibrate?.(10)
+  dragging.value = { id: pending.id, x, y, target: null }
+  document.documentElement.dataset.dragging = ''
+  pending = null
+}
+
+function onPointerMove(event: PointerEvent): void {
+  if (pending && !dragging.value) {
+    const moved = Math.hypot(event.clientX - pending.x, event.clientY - pending.y)
+    if (event.pointerType === 'mouse' && moved > 4) start(event.clientX, event.clientY)
+    else if (moved > 10) cancel()
+    return
+  }
+  const drag = dragging.value
+  if (!drag) return
+  const target = dropTarget(model.value, geometry(), event.clientX, event.clientY, drag.id)
+  dragging.value = { ...drag, x: event.clientX, y: event.clientY, target }
+  // Near the top or bottom of the window the page scrolls along.
+  if (event.clientY < 80) window.scrollBy(0, -12)
+  else if (event.clientY > window.innerHeight - 60) window.scrollBy(0, 12)
+}
+
+function onPointerUp(): void {
+  const drag = dragging.value
+  cancel()
+  if (drag?.target) void applyLayout(id.value, moveBlock(model.value, drag.id, drag.target))
+}
+
+function cancel(): void {
+  if (pending?.timer) clearTimeout(pending.timer)
+  pending = null
+  dragging.value = null
+  delete document.documentElement.dataset.dragging
+  window.removeEventListener('pointermove', onPointerMove)
+  window.removeEventListener('pointerup', onPointerUp)
+  window.removeEventListener('pointercancel', cancel)
+}
+onBeforeUnmount(cancel)
+
+// An item dragged out of a dataset block onto a block of another dataset moves there (SPEC 8.4).
+const moving = ref<{ item: LocalItem; target: LocalDataset } | null>(null)
+const moveOpen = ref(false)
+function onItemDrop(event: Event): void {
+  void dropItem(event)
+}
+async function dropItem(event: Event): Promise<void> {
+  const { itemId, datasetId } = (event as CustomEvent<{ itemId: string; datasetId: string }>).detail
+  const item = await db.items.get(itemId)
+  const target = library.active.find((d) => d.id === datasetId)
+  if (!item || !target || item.dataset_id === target.id) return
+  moving.value = { item, target }
+  moveOpen.value = true
+}
+onMounted(() => window.addEventListener('item-drop', onItemDrop))
+onBeforeUnmount(() => window.removeEventListener('item-drop', onItemDrop))
+
+async function setHome(): Promise<void> {
+  await session.updateProfile({ home_page_id: id.value })
+}
+async function archive(value: boolean): Promise<void> {
+  if (page.value) await update('page', page.value.id, { archived: value })
+}
+async function trash(): Promise<void> {
+  const current = page.value
+  if (!current) return
+  await router.replace({ name: 'today' })
+  await trashPage(current)
+}
+
+const label = (block: LocalBlock) =>
+  block.kind === 'dataset'
+    ? (library.all.find((d) => d.id === block.dataset_id)?.name ?? t('pages.kinds.dataset'))
+    : t(`pages.kinds.${block.kind}`)
+</script>
+
+<template>
+  <div v-if="page" class="mx-auto flex w-full max-w-[1400px] flex-col" data-testid="page-view">
+    <header class="mb-1 flex items-center gap-2.5">
+      <IconColorPicker v-model:icon="icon" v-model:color="color" :with-color="false" bare />
+      <input
+        v-model="name"
+        class="min-w-0 flex-1 bg-transparent text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em] outline-none"
+        maxlength="200"
+        :aria-label="$t('pages.name')"
+        data-testid="page-title"
+        @input="nameSave.schedule"
+        @blur="nameSave.flush"
+        @keydown.enter.prevent="($event.target as HTMLInputElement).blur()"
+      />
+      <span v-if="isHome" class="ui-badge shrink-0">{{ $t('pages.home') }}</span>
+      <span v-if="page.archived" class="ui-badge shrink-0">{{ $t('datasets.archivedBadge') }}</span>
+      <button
+        type="button"
+        class="ui-button ui-button--sm shrink-0 max-sm:hidden"
+        data-testid="add-block-button"
+        @click="adding = true"
+      >
+        <Plus :size="16" />{{ $t('pages.addBlock') }}
+      </button>
+      <UiMenu :label="$t('pages.menu')" :trigger-class="iconButton" testid="page-menu">
+        <template #trigger><Ellipsis :size="20" /></template>
+        <DropdownMenuItem :class="[menuItem, 'sm:hidden']" @select="adding = true">
+          <Plus :size="16" />{{ $t('pages.addBlock') }}
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          :class="menuItem"
+          :disabled="isHome"
+          data-testid="set-home"
+          @select="setHome"
+        >
+          <House :size="16" />{{ $t('pages.setHome') }}
+        </DropdownMenuItem>
+        <DropdownMenuItem :class="menuItem" @select="archive(!page.archived)">
+          <ArchiveRestore v-if="page.archived" :size="16" />
+          <Archive v-else :size="16" />
+          {{ $t(page.archived ? 'datasets.unarchive' : 'datasets.archive') }}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator class="ui-menu-separator" />
+        <DropdownMenuItem
+          :class="[menuItem, 'text-danger']"
+          data-testid="trash-page"
+          @select="trash"
+        >
+          <Trash2 :size="16" />{{ $t('datasets.moveToTrash') }}
+        </DropdownMenuItem>
+      </UiMenu>
+    </header>
+    <p v-if="wide && model.rows.length" class="ui-meta mb-4">{{ $t('pages.dragHint') }}</p>
+
+    <div ref="pageEl" class="flex flex-col gap-4" :class="!wide && 'mt-3'" data-testid="page-rows">
+      <div
+        v-for="row in model.rows"
+        :key="row.id"
+        class="flex"
+        :class="wide ? 'items-stretch' : 'flex-col gap-4'"
+        :data-row="row.id"
+      >
+        <template v-for="(column, ci) in row.columns" :key="column.id">
+          <div
+            v-if="wide && ci > 0"
+            class="group/gap relative w-4 shrink-0 cursor-col-resize touch-none"
+            :aria-label="$t('pages.gap')"
+            role="separator"
+            aria-orientation="vertical"
+            :data-testid="`gap-${row.id}-${ci}`"
+            @pointerdown="(e) => onGapDown(e, row.id, ci)"
+            @pointermove="onGapMove"
+            @pointerup="onGapUp"
+          >
+            <span
+              class="absolute inset-y-0 start-1/2 w-0.5 -translate-x-1/2 bg-accent opacity-0 group-hover/gap:opacity-100"
+              :class="gap?.right === column.id && 'opacity-100'"
+            />
+            <span
+              v-if="gap?.right === column.id"
+              class="absolute start-1/2 top-2 z-10 -translate-x-1/2 bg-accent px-1.5 py-0.5 text-meta whitespace-nowrap text-on-accent tabular-nums"
+              data-testid="gap-ratio"
+            >
+              {{ ratio(gap.widths[0], gap.widths[1]) }}
+            </span>
+          </div>
+          <div
+            class="flex min-w-0 flex-col gap-4"
+            :style="wide ? { flex: `${widthOf(column.id, column.width)} 1 0%` } : undefined"
+            :data-column="column.id"
+            :data-width="widthOf(column.id, column.width)"
+          >
+            <template v-for="(block, bi) in blocksOf(column.blocks)" :key="block.id">
+              <section
+                class="group/block relative flex min-w-0 flex-col"
+                :class="[
+                  ['dataset', 'image', 'web'].includes(block.kind) && 'border border-line bg-bg',
+                  bi === column.blocks.length - 1 && STRETCH.has(block.kind) && wide
+                    ? 'flex-1'
+                    : 'shrink-0',
+                  dragging?.id === block.id && 'opacity-40',
+                ]"
+                :data-block="block.id"
+                :data-kind="block.kind"
+              >
+                <DatasetBlock
+                  v-if="block.kind === 'dataset'"
+                  :block="block"
+                  :height="heightOf(block)"
+                  :stretch="bi === column.blocks.length - 1 && wide"
+                >
+                  <template #grip>
+                    <span
+                      v-if="wide"
+                      class="ms-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint opacity-0 group-hover/block:opacity-100"
+                      aria-hidden="true"
+                      data-testid="block-grip"
+                      @pointerdown="(e) => onGripDown(e, block.id)"
+                    >
+                      <GripVertical :size="16" />
+                    </span>
+                    <span v-else class="w-2" />
+                  </template>
+                  <template #menu>
+                    <BlockMenu
+                      :label="$t('pages.blockMenu', { name: label(block) })"
+                      :can-up="!!commandTarget(model, block.id, 'up')"
+                      :can-down="!!commandTarget(model, block.id, 'down')"
+                      :can-new-row="!!commandTarget(model, block.id, 'newRow')"
+                      dataset
+                      @move="(c) => command(block.id, c)"
+                      @remove="remove(block)"
+                      @open="router.push({ name: 'dataset', params: { id: block.dataset_id } })"
+                      @duplicate="duplicate(block)"
+                    />
+                  </template>
+                </DatasetBlock>
+                <div
+                  v-else
+                  class="flex items-start gap-1"
+                  :class="block.kind === 'divider' && 'items-center'"
+                >
+                  <span
+                    v-if="wide"
+                    class="mt-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint opacity-0 group-hover/block:opacity-100"
+                    aria-hidden="true"
+                    data-testid="block-grip"
+                    @pointerdown="(e) => onGripDown(e, block.id)"
+                  >
+                    <GripVertical :size="16" />
+                  </span>
+                  <div class="flex min-w-0 flex-1 py-1">
+                    <TextBlock
+                      v-if="block.kind === 'heading' || block.kind === 'text'"
+                      :block="block"
+                    />
+                    <LinkBlock v-else-if="block.kind === 'link'" :block="block" />
+                    <hr v-else-if="block.kind === 'divider'" class="my-2 w-full border-line" />
+                    <span v-else class="ui-meta">{{ $t('pages.unsupported') }}</span>
+                  </div>
+                  <div
+                    class="shrink-0 opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/block:opacity-100 [@media(hover:hover)]:group-hover/block:opacity-100"
+                  >
+                    <BlockMenu
+                      :label="$t('pages.blockMenu', { name: label(block) })"
+                      :can-up="!!commandTarget(model, block.id, 'up')"
+                      :can-down="!!commandTarget(model, block.id, 'down')"
+                      :can-new-row="!!commandTarget(model, block.id, 'newRow')"
+                      :link="block.kind === 'link'"
+                      @move="(c) => command(block.id, c)"
+                      @remove="remove(block)"
+                      @edit="((editingLink = block), (editingOpen = true))"
+                    />
+                  </div>
+                </div>
+                <div
+                  v-if="wide && block.kind === 'dataset'"
+                  class="absolute inset-x-0 -bottom-1.5 z-[1] h-3 cursor-row-resize touch-none"
+                  aria-hidden="true"
+                  @pointerdown="(e) => onResizeDown(e, block)"
+                  @pointermove="onResizeMove"
+                  @pointerup="onResizeUp"
+                />
+              </section>
+            </template>
+          </div>
+        </template>
+      </div>
+    </div>
+    <button
+      type="button"
+      class="mt-4 flex min-h-11 cursor-pointer items-center justify-center gap-2 border border-dashed border-line-hover text-muted hover:text-ink"
+      data-testid="add-block-end"
+      @click="adding = true"
+    >
+      <Plus :size="16" />{{ $t('pages.addBlock') }}
+    </button>
+
+    <div
+      v-if="line"
+      class="pointer-events-none fixed z-50 bg-accent"
+      :style="{
+        left: `${line.left}px`,
+        top: `${line.top}px`,
+        width: `${line.width}px`,
+        height: `${line.height}px`,
+      }"
+      data-testid="drop-line"
+    />
+    <div
+      v-if="dragging"
+      class="pointer-events-none fixed z-50 border border-line bg-bg px-2.5 py-1 text-label shadow-float"
+      :style="{ left: `${dragging.x + 12}px`, top: `${dragging.y + 12}px` }"
+    >
+      {{ label(blocks.get(dragging.id)!) }}
+    </div>
+
+    <template v-if="phone && pageDatasets.length">
+      <button
+        type="button"
+        class="fixed end-4 bottom-[calc(16px+env(safe-area-inset-bottom))] z-30 grid size-14 cursor-pointer place-items-center bg-accent text-on-accent shadow-float"
+        :aria-label="$t('items.new')"
+        data-testid="fab"
+        @click="addingItem = true"
+      >
+        <Plus :size="26" />
+      </button>
+      <AddItemSheet
+        v-model:open="addingItem"
+        :dataset-id="pageDatasets[0]!.id"
+        :choices="pageDatasets"
+      />
+    </template>
+    <AddBlockDialog v-model:open="adding" :page-name="page.name" @add="add" />
+    <AddBlockDialog
+      v-model:open="editingOpen"
+      :page-name="page.name"
+      :editing="editingLink"
+      @change="changeLink"
+    />
+    <MoveDialog
+      v-if="moving"
+      v-model:open="moveOpen"
+      :items="[moving.item]"
+      :preset="moving.target"
+    />
+  </div>
+</template>

@@ -387,9 +387,6 @@
     "failed": "Captcha se nije mogla učitati.",
     "retry": "Pokušaj ponovno"
   },
-  "empty": {
-    "soon": "Ovaj dio aplikacije još se izrađuje."
-  },
   "conversion": {
     "yes": "Da"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Postavi svojstvo…",
     "value": "Vrijednost",
     "apply": "Postavi za {count} stavku | Postavi za {count} stavke | Postavi za {count} stavki"
+  },
+  "pages": {
+    "new": "Nova stranica",
+    "name": "Naziv stranice",
+    "home": "Početna stranica",
+    "setHome": "Postavi kao početnu",
+    "menu": "Radnje stranice",
+    "addBlock": "Dodaj blok",
+    "addTitle": "Dodaj blok na stranicu {name}",
+    "addToEnd": "Dodaj na kraj stranice",
+    "kind": "Vrsta bloka",
+    "kinds": {
+      "dataset": "Skup podataka",
+      "heading": "Naslov",
+      "text": "Tekst",
+      "link": "Poveznica",
+      "divider": "Razdjelnik",
+      "image": "Slika",
+      "web": "Web-stranica",
+      "page": "Stranica"
+    },
+    "kindHints": {
+      "dataset": "Popis, tablica, ploča ili galerija",
+      "heading": "Naslov za dio stranice",
+      "text": "Nekoliko redaka objašnjenja",
+      "link": "Na stranicu, skup podataka ili web-mjesto",
+      "divider": "Vodoravna crta"
+    },
+    "newDataset": "Novi skup podataka…",
+    "datasetHint": "Filtar, sortiranje i vidljiva svojstva postavljaju se u bloku. Isti skup podataka može biti na stranici više puta.",
+    "linkTo": "Vodi na",
+    "address": "Adresa",
+    "linkTitle": "Naslov (neobavezno)",
+    "editLink": "Uredi poveznicu",
+    "dividerHint": "Tanka crta preko stupca koja odvaja dijelove stranice bez naslova.",
+    "headingPlaceholder": "Naslov",
+    "textPlaceholder": "Napišite nešto…",
+    "dragHint": "Povucite blok za ručicu: pokraj bloka za novi stupac, iznad ili ispod bloka u njegov stupac, između redaka za novi redak. Razmak između stupaca mijenja njihov omjer, a donji rub bloka njegovu visinu.",
+    "gap": "Povucite za promjenu omjera stupaca",
+    "blockMenu": "Radnje za {name}",
+    "openDataset": "Otvori skup podataka",
+    "duplicateBlock": "Dupliciraj blok",
+    "moveUp": "Pomakni gore",
+    "moveDown": "Pomakni dolje",
+    "moveToNewRow": "Premjesti u novi redak",
+    "remove": "Ukloni sa stranice",
+    "datasetStays": "skup podataka ostaje",
+    "removed": "Blok uklonjen sa stranice",
+    "trashed": "Stranica „{name}” premještena u otpad",
+    "filtered": "{count} filtar | {count} filtra | {count} filtara",
+    "groupedBy": "grupirano: {name}",
+    "inTrash": "„{name}” je u otpadu.",
+    "archived": "„{name}” je u arhivi.",
+    "missingTarget": "Nije dostupno",
+    "datasetItems": "Skup podataka · {count} stavka | Skup podataka · {count} stavke | Skup podataka · {count} stavki",
+    "unsupported": "Ova vrsta bloka dolazi u kasnijoj verziji."
   }
 }

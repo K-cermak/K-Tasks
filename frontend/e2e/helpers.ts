@@ -28,7 +28,7 @@ export async function newUser(browser: Browser): Promise<{ email: string; passwo
   return user
 }
 
-/** A browser signed in as the user, showing the first screen. */
+/** A browser signed in as the user, showing Today. */
 export async function signedIn(
   browser: Browser,
   user: { email: string; password: string },
@@ -39,7 +39,8 @@ export async function signedIn(
   })
   expect(login.ok()).toBe(true)
   const page = await context.newPage()
-  await page.goto('/')
+  // Today rather than the home page, so every test starts on the same screen.
+  await page.goto('/today')
   await expect(page.getByTestId('sync-status')).toHaveAttribute('data-state', 'synced')
   return { context, page }
 }

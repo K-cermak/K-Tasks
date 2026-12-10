@@ -387,9 +387,6 @@
     "failed": "CAPTCHA を読み込めませんでした。",
     "retry": "再試行"
   },
-  "empty": {
-    "soon": "アプリのこの部分は現在作成中です。"
-  },
   "conversion": {
     "yes": "はい"
   },
@@ -862,5 +859,61 @@
     "setProperty": "プロパティを設定…",
     "value": "値",
     "apply": "{count}件に設定"
+  },
+  "pages": {
+    "new": "新しいページ",
+    "name": "ページ名",
+    "home": "ホーム",
+    "setHome": "ホームに設定",
+    "menu": "ページの操作",
+    "addBlock": "ブロックを追加",
+    "addTitle": "{name} にブロックを追加",
+    "addToEnd": "ページの末尾に追加",
+    "kind": "ブロックの種類",
+    "kinds": {
+      "dataset": "データセット",
+      "heading": "見出し",
+      "text": "テキスト",
+      "link": "リンク",
+      "divider": "区切り線",
+      "image": "画像",
+      "web": "ウェブページ",
+      "page": "ページ"
+    },
+    "kindHints": {
+      "dataset": "リスト、テーブル、ボード、ギャラリー",
+      "heading": "ページの一部分のタイトル",
+      "text": "数行の説明",
+      "link": "ページ、データセット、ウェブサイトへ",
+      "divider": "水平線"
+    },
+    "newDataset": "新しいデータセット…",
+    "datasetHint": "フィルター、並べ替え、表示するプロパティはブロックで設定します。同じデータセットを1つのページに複数回置くこともできます。",
+    "linkTo": "リンク先",
+    "address": "アドレス",
+    "linkTitle": "タイトル（任意）",
+    "editLink": "リンクを編集",
+    "dividerHint": "列を横切る細い線です。見出しを使わずにページの各部分を区切ります。",
+    "headingPlaceholder": "見出し",
+    "textPlaceholder": "何か書いてください…",
+    "dragHint": "ブロックはつまみをドラッグして動かします。ブロックの横に置くと新しい列、ブロックの上下に置くとその列の中、行と行の間に置くと新しい行になります。列の間の隙間で列の比率を、ブロックの下端で高さを変更できます。",
+    "gap": "ドラッグして列の比率を変更",
+    "blockMenu": "{name} の操作",
+    "openDataset": "データセットを開く",
+    "duplicateBlock": "ブロックを複製",
+    "moveUp": "上へ移動",
+    "moveDown": "下へ移動",
+    "moveToNewRow": "新しい行へ移動",
+    "remove": "ページから外す",
+    "datasetStays": "データセットは残ります",
+    "removed": "ブロックをページから外しました",
+    "trashed": "「{name}」をゴミ箱に移動しました",
+    "filtered": "フィルター {count}件",
+    "groupedBy": "{name} でグループ化",
+    "inTrash": "「{name}」はゴミ箱にあります。",
+    "archived": "「{name}」はアーカイブされています。",
+    "missingTarget": "利用できません",
+    "datasetItems": "データセット · {count}件",
+    "unsupported": "この種類のブロックは今後のバージョンで対応予定です。"
   }
 }

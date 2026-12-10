@@ -387,9 +387,6 @@
     "failed": "无法加载人机验证。",
     "retry": "重试"
   },
-  "empty": {
-    "soon": "应用的这一部分仍在开发中。"
-  },
   "conversion": {
     "yes": "是"
   },
@@ -862,5 +859,61 @@
     "setProperty": "设置属性…",
     "value": "值",
     "apply": "为 {count} 个条目设置"
+  },
+  "pages": {
+    "new": "新建页面",
+    "name": "页面名称",
+    "home": "首页",
+    "setHome": "设为首页",
+    "menu": "页面操作",
+    "addBlock": "添加块",
+    "addTitle": "向 {name} 添加块",
+    "addToEnd": "添加到页面末尾",
+    "kind": "块类型",
+    "kinds": {
+      "dataset": "数据集",
+      "heading": "标题",
+      "text": "文本",
+      "link": "链接",
+      "divider": "分隔线",
+      "image": "图片",
+      "web": "网页",
+      "page": "页面"
+    },
+    "kindHints": {
+      "dataset": "列表、表格、看板或画廊",
+      "heading": "页面中某一部分的标题",
+      "text": "几行说明文字",
+      "link": "指向页面、数据集或网站",
+      "divider": "一条水平线"
+    },
+    "newDataset": "新建数据集…",
+    "datasetHint": "筛选、排序和显示的属性在块中设置。同一个数据集可以在一个页面上出现多次。",
+    "linkTo": "指向",
+    "address": "网址",
+    "linkTitle": "标题（可选）",
+    "editLink": "编辑链接",
+    "dividerHint": "横贯整列的一条细线，不用标题也能分隔页面的各个部分。",
+    "headingPlaceholder": "标题",
+    "textPlaceholder": "写点什么…",
+    "dragHint": "拖动块的手柄：放在块旁边可新建一列，放在块上方或下方可移入其所在列，放在行与行之间可新建一行。拖动列间的空隙可调整列的比例，拖动块的下边缘可调整其高度。",
+    "gap": "拖动以更改列的比例",
+    "blockMenu": "{name} 的操作",
+    "openDataset": "打开数据集",
+    "duplicateBlock": "复制块",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "moveToNewRow": "移到新的一行",
+    "remove": "从页面中移除",
+    "datasetStays": "数据集仍会保留",
+    "removed": "已从页面中移除块",
+    "trashed": "已将“{name}”移到回收站",
+    "filtered": "{count} 个筛选条件",
+    "groupedBy": "按 {name}",
+    "inTrash": "“{name}”在回收站中。",
+    "archived": "“{name}”已归档。",
+    "missingTarget": "不可用",
+    "datasetItems": "数据集 · {count} 个条目",
+    "unsupported": "此类块将在后续版本中提供。"
   }
 }

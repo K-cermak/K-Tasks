@@ -387,9 +387,6 @@
     "failed": "Das Captcha konnte nicht geladen werden.",
     "retry": "Noch einmal versuchen"
   },
-  "empty": {
-    "soon": "Dieser Teil der App ist noch in Arbeit."
-  },
   "conversion": {
     "yes": "Ja"
   },
@@ -862,5 +859,61 @@
     "setProperty": "Eigenschaft festlegen…",
     "value": "Wert",
     "apply": "Für {count} Eintrag festlegen | Für {count} Einträge festlegen"
+  },
+  "pages": {
+    "new": "Neue Seite",
+    "name": "Seitenname",
+    "home": "Startseite",
+    "setHome": "Als Startseite festlegen",
+    "menu": "Aktionen für die Seite",
+    "addBlock": "Block hinzufügen",
+    "addTitle": "Block zu {name} hinzufügen",
+    "addToEnd": "Am Ende der Seite hinzufügen",
+    "kind": "Art des Blocks",
+    "kinds": {
+      "dataset": "Datensammlung",
+      "heading": "Überschrift",
+      "text": "Text",
+      "link": "Link",
+      "divider": "Trennlinie",
+      "image": "Bild",
+      "web": "Webseite",
+      "page": "Seite"
+    },
+    "kindHints": {
+      "dataset": "Eine Liste, Tabelle, ein Board oder eine Galerie",
+      "heading": "Ein Titel für einen Teil der Seite",
+      "text": "Ein paar Zeilen Erklärung",
+      "link": "Zu einer Seite, Datensammlung oder Website",
+      "divider": "Eine waagerechte Linie"
+    },
+    "newDataset": "Neue Datensammlung…",
+    "datasetHint": "Filter, Sortierung und sichtbare Eigenschaften legst du im Block fest. Dieselbe Datensammlung kann mehrmals auf einer Seite stehen.",
+    "linkTo": "Führt zu",
+    "address": "Adresse",
+    "linkTitle": "Titel (optional)",
+    "editLink": "Link bearbeiten",
+    "dividerHint": "Eine dünne Linie quer über die Spalte, um Teile der Seite ohne Überschrift zu trennen.",
+    "headingPlaceholder": "Überschrift",
+    "textPlaceholder": "Schreib etwas…",
+    "dragHint": "Zieh einen Block an seinem Griff: neben einen Block für eine neue Spalte, über oder unter einen Block in dessen Spalte, zwischen Zeilen für eine neue Zeile. Der Abstand zwischen Spalten ändert ihr Verhältnis, die Unterkante eines Blocks seine Höhe.",
+    "gap": "Zum Ändern des Spaltenverhältnisses ziehen",
+    "blockMenu": "Aktionen für {name}",
+    "openDataset": "Datensammlung öffnen",
+    "duplicateBlock": "Block duplizieren",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "moveToNewRow": "In eine neue Zeile",
+    "remove": "Von der Seite entfernen",
+    "datasetStays": "die Datensammlung bleibt",
+    "removed": "Block von der Seite entfernt",
+    "trashed": "„{name}“ in den Papierkorb verschoben",
+    "filtered": "{count} Filter | {count} Filter",
+    "groupedBy": "nach {name}",
+    "inTrash": "„{name}“ ist im Papierkorb.",
+    "archived": "„{name}“ ist archiviert.",
+    "missingTarget": "Nicht verfügbar",
+    "datasetItems": "Datensammlung · {count} Eintrag | Datensammlung · {count} Einträge",
+    "unsupported": "Diese Art von Block kommt in einer späteren Version."
   }
 }
