@@ -137,6 +137,15 @@
         "label": "Ukuran gambar maksimum (MB)",
         "hint": "Gambar diperkecil di perangkat sebelum diupload; batas ini berlaku untuk hasilnya."
       },
+      "max_file_mb": {
+        "label": "Ukuran berkas maksimum (MB)",
+        "hint": "Berlaku untuk berkas terlampir selain gambar. Reverse proxy harus mengizinkan unggahan sebesar ini."
+      },
+      "file_types": {
+        "label": "Jenis berkas yang diizinkan",
+        "hint": "Ekstensi berkas selain gambar yang dapat dilampirkan, dipisahkan dengan koma.",
+        "invalid": "Masukkan ekstensi berupa huruf dan angka, dipisahkan dengan koma."
+      },
       "session_days": {
         "label": "Logout otomatis setelah tidak aktif (hari)",
         "hint": "Berapa lama orang tetap login tanpa membuka aplikasi. Hitungan dimulai ulang setiap kali aplikasi dibuka."
@@ -286,7 +295,9 @@
         "m": "Default",
         "l": "Besar",
         "xl": "Sangat besar"
-      }
+      },
+      "files": "Berkas yang diunduh memakan {size} di perangkat ini.",
+      "removeFiles": "Hapus berkas yang diunduh"
     },
     "password": {
       "title": "Sandi",
@@ -885,6 +896,7 @@
       "heading": "Judul untuk satu bagian halaman",
       "text": "Beberapa baris penjelasan",
       "link": "Ke halaman, dataset, atau situs web",
+      "image": "Gambar dengan keterangan",
       "divider": "Garis horizontal"
     },
     "newDataset": "Dataset baru…",
@@ -914,6 +926,29 @@
     "archived": "“{name}” diarsipkan.",
     "missingTarget": "Tidak tersedia",
     "datasetItems": "Dataset · {count} item",
-    "unsupported": "Jenis blok ini akan hadir di versi mendatang."
+    "unsupported": "Jenis blok ini akan hadir di versi mendatang.",
+    "pickImage": "Pilih gambar",
+    "caption": "Keterangan",
+    "captionPlaceholder": "Tambahkan keterangan"
+  },
+  "images": {
+    "viewer": "Gambar",
+    "previous": "Gambar sebelumnya",
+    "next": "Gambar berikutnya",
+    "download": "Download gambar",
+    "remove": "Hapus gambar",
+    "unsupported": "Hanya gambar JPEG, PNG, WebP, dan GIF yang dapat ditambahkan.",
+    "unreadable": "Gambar ini tidak dapat dibaca.",
+    "too_large": "Ukuran gambar maksimal {mb} MB."
+  },
+  "files": {
+    "title": "Lampiran",
+    "add": "Lampirkan",
+    "empty": "Gambar dan berkas, seperti PDF.",
+    "open": "Unduh {name}",
+    "remove": "Hapus {name}",
+    "unsupported": "Hanya berkas ini yang dapat dilampirkan: {types}.",
+    "tooLarge": "Ukuran berkas maksimal {mb} MB.",
+    "unavailable": "Berkas ini belum ada di perangkat ini. Hubungkan ke internet untuk mengunduhnya."
   }
 }

@@ -1,5 +1,8 @@
-/** Behaviour every layout shares: clicks that select, and groups collapsed on this device. */
+/** Behaviour every layout shares: clicks that select, groups collapsed on this device, covers. */
 import { reactive } from 'vue'
+import { useLiveQuery } from '@/composables/useLiveQuery'
+import type { DatasetData } from '@/composables/useDataset'
+import { db, type LocalAttachment } from '@/db/schema'
 import type { useSelectionStore } from '@/stores/selection'
 
 /**
@@ -83,4 +86,27 @@ export function droppedOnOtherDataset(event: unknown, itemId: string, datasetId:
   // next click of the user (Move in the confirmation) would be lost. This one takes its place.
   setTimeout(() => document.body.click())
   return true
+}
+
+/**
+ * The cover of each item of a dataset: its first image attachment (SPEC 6.5). Empty while the
+ * view's cards have covers turned off.
+ */
+export function useCovers(data: DatasetData, enabled: () => boolean) {
+  return useLiveQuery(
+    async () => {
+      const covers = new Map<string, LocalAttachment>()
+      if (!enabled()) return covers
+      const ids = data.items.value.map((i) => i.id)
+      const images = await db.attachments.where('item_id').anyOf(ids).toArray()
+      for (const image of images) {
+        if (image.kind !== 'image' || !image.width || !image.height) continue
+        const first = covers.get(image.item_id)
+        if (!first || image.position < first.position) covers.set(image.item_id, image)
+      }
+      return covers
+    },
+    new Map<string, LocalAttachment>(),
+    () => [enabled(), data.items.value],
+  )
 }

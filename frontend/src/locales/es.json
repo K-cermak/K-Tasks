@@ -137,6 +137,15 @@
         "label": "Tamaño máximo de imagen (MB)",
         "hint": "Las imágenes se reducen en el dispositivo antes de subirlas; el límite se aplica al resultado."
       },
+      "max_file_mb": {
+        "label": "Tamaño máximo de archivo (MB)",
+        "hint": "Se aplica a los archivos adjuntos que no son imágenes. El proxy inverso debe permitir subidas de este tamaño."
+      },
+      "file_types": {
+        "label": "Tipos de archivo permitidos",
+        "hint": "Extensiones de los archivos que no son imágenes y se pueden adjuntar, separadas por comas.",
+        "invalid": "Escribe extensiones de letras y dígitos, separadas por comas."
+      },
       "session_days": {
         "label": "Cerrar sesión tras inactividad (días)",
         "hint": "Cuánto tiempo se mantiene la sesión iniciada sin abrir la app. Cada visita reinicia el plazo."
@@ -286,7 +295,9 @@
         "m": "Predeterminado",
         "l": "Grande",
         "xl": "Muy grande"
-      }
+      },
+      "files": "Los archivos descargados ocupan {size} en este dispositivo.",
+      "removeFiles": "Quitar los archivos descargados"
     },
     "password": {
       "title": "Contraseña",
@@ -885,6 +896,7 @@
       "heading": "Un título para una parte de la página",
       "text": "Unas líneas de explicación",
       "link": "A una página, un conjunto de datos o un sitio web",
+      "image": "Una imagen con pie de foto",
       "divider": "Una línea horizontal"
     },
     "newDataset": "Nuevo conjunto de datos…",
@@ -914,6 +926,29 @@
     "archived": "«{name}» está archivado.",
     "missingTarget": "No disponible",
     "datasetItems": "Conjunto de datos · {count} elemento | Conjunto de datos · {count} elementos",
-    "unsupported": "Este tipo de bloque llegará en una versión posterior."
+    "unsupported": "Este tipo de bloque llegará en una versión posterior.",
+    "pickImage": "Elegir una imagen",
+    "caption": "Pie de foto",
+    "captionPlaceholder": "Añadir un pie de foto"
+  },
+  "images": {
+    "viewer": "Imagen",
+    "previous": "Imagen anterior",
+    "next": "Imagen siguiente",
+    "download": "Descargar imagen",
+    "remove": "Quitar imagen",
+    "unsupported": "Solo se pueden añadir imágenes JPEG, PNG, WebP y GIF.",
+    "unreadable": "No se ha podido leer esta imagen.",
+    "too_large": "Las imágenes pueden ocupar como máximo {mb} MB."
+  },
+  "files": {
+    "title": "Adjuntos",
+    "add": "Adjuntar",
+    "empty": "Imágenes y archivos, como PDF.",
+    "open": "Descargar {name}",
+    "remove": "Quitar {name}",
+    "unsupported": "Solo se pueden adjuntar estos archivos: {types}.",
+    "tooLarge": "Los archivos pueden pesar como máximo {mb} MB.",
+    "unavailable": "Este archivo aún no está en este dispositivo. Conéctate a internet para descargarlo."
   }
 }

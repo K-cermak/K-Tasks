@@ -33,6 +33,7 @@ import MoveDialog from '@/components/items/MoveDialog.vue'
 import AddBlockDialog from '@/components/pages/AddBlockDialog.vue'
 import BlockMenu from '@/components/pages/BlockMenu.vue'
 import DatasetBlock from '@/components/pages/DatasetBlock.vue'
+import ImageBlock from '@/components/pages/ImageBlock.vue'
 import LinkBlock from '@/components/pages/LinkBlock.vue'
 import TextBlock from '@/components/pages/TextBlock.vue'
 
@@ -490,6 +491,34 @@ const label = (block: LocalBlock) =>
                     />
                   </template>
                 </DatasetBlock>
+                <ImageBlock
+                  v-else-if="block.kind === 'image'"
+                  :block="block"
+                  :height="heightOf(block)"
+                  :stretch="bi === column.blocks.length - 1 && wide"
+                >
+                  <template #grip>
+                    <span
+                      v-if="wide"
+                      class="grid h-8 w-5 cursor-grab touch-none place-items-center text-muted"
+                      aria-hidden="true"
+                      data-testid="block-grip"
+                      @pointerdown="(e) => onGripDown(e, block.id)"
+                    >
+                      <GripVertical :size="16" />
+                    </span>
+                  </template>
+                  <template #menu>
+                    <BlockMenu
+                      :label="$t('pages.blockMenu', { name: label(block) })"
+                      :can-up="!!commandTarget(model, block.id, 'up')"
+                      :can-down="!!commandTarget(model, block.id, 'down')"
+                      :can-new-row="!!commandTarget(model, block.id, 'newRow')"
+                      @move="(c) => command(block.id, c)"
+                      @remove="remove(block)"
+                    />
+                  </template>
+                </ImageBlock>
                 <div
                   v-else
                   class="flex items-start gap-1"
@@ -529,7 +558,7 @@ const label = (block: LocalBlock) =>
                   </div>
                 </div>
                 <div
-                  v-if="wide && block.kind === 'dataset'"
+                  v-if="wide && (block.kind === 'dataset' || block.kind === 'image')"
                   class="absolute inset-x-0 -bottom-1.5 z-[1] h-3 cursor-row-resize touch-none"
                   aria-hidden="true"
                   @pointerdown="(e) => onResizeDown(e, block)"

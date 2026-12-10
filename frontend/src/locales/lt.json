@@ -137,6 +137,15 @@
         "label": "Didžiausias vaizdo dydis (MB)",
         "hint": "Prieš įkeliant vaizdai sumažinami įrenginyje; apribojimas taikomas rezultatui."
       },
+      "max_file_mb": {
+        "label": "Didžiausias failo dydis (MB)",
+        "hint": "Taikoma prisegtiems failams, išskyrus vaizdus. Atvirkštinis tarpinis serveris turi leisti tokio dydžio įkėlimus."
+      },
+      "file_types": {
+        "label": "Leidžiami failų tipai",
+        "hint": "Failų, išskyrus vaizdus, kuriuos galima prisegti, plėtiniai, atskirti kableliais.",
+        "invalid": "Įveskite raidžių ir skaitmenų plėtinius, atskirtus kableliais."
+      },
       "session_days": {
         "label": "Atjungti po neaktyvumo (dienų)",
         "hint": "Kiek laiko žmonės lieka prisijungę neatidarę programos. Kiekvienas apsilankymas laiką skaičiuoja iš naujo."
@@ -286,7 +295,9 @@
         "m": "Numatytasis",
         "l": "Didelis",
         "xl": "Labai didelis"
-      }
+      },
+      "files": "Atsisiųsti failai užima {size} šiame įrenginyje.",
+      "removeFiles": "Pašalinti atsisiųstus failus"
     },
     "password": {
       "title": "Slaptažodis",
@@ -885,6 +896,7 @@
       "heading": "Puslapio dalies pavadinimas",
       "text": "Kelios paaiškinimo eilutės",
       "link": "Į puslapį, duomenų rinkinį ar svetainę",
+      "image": "Paveikslėlis su parašu",
       "divider": "Horizontali linija"
     },
     "newDataset": "Naujas duomenų rinkinys…",
@@ -914,6 +926,29 @@
     "archived": "„{name}“ suarchyvuotas.",
     "missingTarget": "Nepasiekiama",
     "datasetItems": "Duomenų rinkinys · {count} įrašas | Duomenų rinkinys · {count} įrašai | Duomenų rinkinys · {count} įrašų",
-    "unsupported": "Šio tipo blokai bus vėlesnėje versijoje."
+    "unsupported": "Šio tipo blokai bus vėlesnėje versijoje.",
+    "pickImage": "Pasirinkite vaizdą",
+    "caption": "Parašas",
+    "captionPlaceholder": "Pridėkite parašą"
+  },
+  "images": {
+    "viewer": "Vaizdas",
+    "previous": "Ankstesnis vaizdas",
+    "next": "Kitas vaizdas",
+    "download": "Atsisiųsti vaizdą",
+    "remove": "Pašalinti vaizdą",
+    "unsupported": "Galima pridėti tik JPEG, PNG, WebP ir GIF vaizdus.",
+    "unreadable": "Šio vaizdo nepavyko perskaityti.",
+    "too_large": "Vaizdas negali būti didesnis nei {mb} MB."
+  },
+  "files": {
+    "title": "Priedai",
+    "add": "Pridėti priedą",
+    "empty": "Vaizdai ir failai, pavyzdžiui, PDF.",
+    "open": "Atsisiųsti {name}",
+    "remove": "Pašalinti {name}",
+    "unsupported": "Galima prisegti tik šiuos failus: {types}.",
+    "tooLarge": "Failai gali būti ne didesni kaip {mb} MB.",
+    "unavailable": "Šio failo dar nėra šiame įrenginyje. Prisijunkite prie interneto, kad jį atsisiųstumėte."
   }
 }

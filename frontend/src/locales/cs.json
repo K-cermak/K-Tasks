@@ -137,6 +137,15 @@
         "label": "Maximální velikost obrázku (MB)",
         "hint": "Obrázky se před nahráním zmenší přímo v zařízení; limit platí pro výsledek."
       },
+      "max_file_mb": {
+        "label": "Maximální velikost souboru (MB)",
+        "hint": "Platí pro přiložené soubory jiné než obrázky. Reverzní proxy musí povolit nahrávání takové velikosti."
+      },
+      "file_types": {
+        "label": "Povolené typy souborů",
+        "hint": "Přípony souborů jiných než obrázků, které lze přiložit, oddělené čárkami.",
+        "invalid": "Zadejte přípony z písmen a číslic oddělené čárkami."
+      },
       "session_days": {
         "label": "Odhlásit po nečinnosti (počet dní)",
         "hint": "Jak dlouho zůstanou lidé přihlášeni, aniž by aplikaci otevřeli. Každá návštěva tuto dobu obnoví."
@@ -286,7 +295,9 @@
         "m": "Výchozí",
         "l": "Velká",
         "xl": "Velmi velká"
-      }
+      },
+      "files": "Stažené soubory zabírají v tomto zařízení {size}.",
+      "removeFiles": "Odebrat stažené soubory"
     },
     "password": {
       "title": "Heslo",
@@ -885,6 +896,7 @@
       "heading": "Název pro část stránky",
       "text": "Pár řádků vysvětlení",
       "link": "Na stránku, dataset nebo web",
+      "image": "Obrázek s popiskem",
       "divider": "Vodorovná čára"
     },
     "newDataset": "Nový dataset…",
@@ -914,6 +926,29 @@
     "archived": "„{name}“ je v archivu.",
     "missingTarget": "Není k dispozici",
     "datasetItems": "Dataset · {count} položka | Dataset · {count} položky | Dataset · {count} položek",
-    "unsupported": "Tento druh bloku přibude v pozdější verzi."
+    "unsupported": "Tento druh bloku přibude v pozdější verzi.",
+    "pickImage": "Vybrat obrázek",
+    "caption": "Popisek",
+    "captionPlaceholder": "Přidat popisek"
+  },
+  "images": {
+    "viewer": "Obrázek",
+    "previous": "Předchozí obrázek",
+    "next": "Další obrázek",
+    "download": "Stáhnout obrázek",
+    "remove": "Odstranit obrázek",
+    "unsupported": "Přidat lze jen obrázky JPEG, PNG, WebP a GIF.",
+    "unreadable": "Tento obrázek se nepodařilo načíst.",
+    "too_large": "Obrázky mohou mít nejvýše {mb} MB."
+  },
+  "files": {
+    "title": "Přílohy",
+    "add": "Přiložit",
+    "empty": "Obrázky a soubory, například PDF.",
+    "open": "Stáhnout {name}",
+    "remove": "Odebrat {name}",
+    "unsupported": "Přiložit lze jen tyto soubory: {types}.",
+    "tooLarge": "Soubory mohou mít nejvýše {mb} MB.",
+    "unavailable": "Tento soubor ještě není v tomto zařízení. Pro stažení se připojte k internetu."
   }
 }

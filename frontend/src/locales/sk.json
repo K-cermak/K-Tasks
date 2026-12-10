@@ -137,6 +137,15 @@
         "label": "Maximálna veľkosť obrázka (MB)",
         "hint": "Obrázky sa pred nahraním zmenšia priamo v zariadení; limit platí pre výsledok."
       },
+      "max_file_mb": {
+        "label": "Maximálna veľkosť súboru (MB)",
+        "hint": "Platí pre pripojené súbory, ktoré nie sú obrázky. Reverzný proxy server musí povoliť nahrávanie takýchto veľkých súborov."
+      },
+      "file_types": {
+        "label": "Povolené typy súborov",
+        "hint": "Prípony súborov, ktoré nie sú obrázky a dajú sa pripojiť, oddelené čiarkami.",
+        "invalid": "Zadajte prípony z písmen a číslic oddelené čiarkami."
+      },
       "session_days": {
         "label": "Odhlásiť po nečinnosti (počet dní)",
         "hint": "Ako dlho zostanú ľudia prihlásení bez toho, aby aplikáciu otvorili. Každá návšteva túto dobu obnoví."
@@ -286,7 +295,9 @@
         "m": "Predvolená",
         "l": "Veľká",
         "xl": "Veľmi veľká"
-      }
+      },
+      "files": "Stiahnuté súbory zaberajú v tomto zariadení {size}.",
+      "removeFiles": "Odstrániť stiahnuté súbory"
     },
     "password": {
       "title": "Heslo",
@@ -885,6 +896,7 @@
       "heading": "Nadpis pre časť stránky",
       "text": "Niekoľko riadkov vysvetlenia",
       "link": "Na stránku, množinu údajov alebo web",
+      "image": "Obrázok s popisom",
       "divider": "Vodorovná čiara"
     },
     "newDataset": "Nová množina údajov…",
@@ -914,6 +926,29 @@
     "archived": "„{name}“ je v archíve.",
     "missingTarget": "Nedostupné",
     "datasetItems": "Množina údajov · {count} položka | Množina údajov · {count} položky | Množina údajov · {count} položiek",
-    "unsupported": "Tento druh bloku príde v niektorej z ďalších verzií."
+    "unsupported": "Tento druh bloku príde v niektorej z ďalších verzií.",
+    "pickImage": "Vybrať obrázok",
+    "caption": "Popis",
+    "captionPlaceholder": "Pridať popis"
+  },
+  "images": {
+    "viewer": "Obrázok",
+    "previous": "Predchádzajúci obrázok",
+    "next": "Ďalší obrázok",
+    "download": "Stiahnuť obrázok",
+    "remove": "Odstrániť obrázok",
+    "unsupported": "Pridať sa dajú iba obrázky JPEG, PNG, WebP a GIF.",
+    "unreadable": "Tento obrázok sa nepodarilo načítať.",
+    "too_large": "Obrázky môžu mať najviac {mb} MB."
+  },
+  "files": {
+    "title": "Prílohy",
+    "add": "Pripojiť",
+    "empty": "Obrázky a súbory, napríklad PDF.",
+    "open": "Stiahnuť {name}",
+    "remove": "Odstrániť {name}",
+    "unsupported": "Pripojiť sa dajú iba tieto súbory: {types}.",
+    "tooLarge": "Súbory môžu mať najviac {mb} MB.",
+    "unavailable": "Tento súbor ešte nie je v tomto zariadení. Na stiahnutie sa pripojte na internet."
   }
 }

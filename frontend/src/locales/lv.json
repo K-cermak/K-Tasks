@@ -137,6 +137,15 @@
         "label": "Maksimālais attēla izmērs (MB)",
         "hint": "Attēli tiek samazināti ierīcē pirms augšupielādes; ierobežojums attiecas uz rezultātu."
       },
+      "max_file_mb": {
+        "label": "Maksimālais faila izmērs (MB)",
+        "hint": "Attiecas uz pievienotajiem failiem, kas nav attēli. Reversajam starpniekserverim jāatļauj tik lielas augšupielādes."
+      },
+      "file_types": {
+        "label": "Atļautie failu veidi",
+        "hint": "Failu, kas nav attēli un ko var pievienot, paplašinājumi, atdalīti ar komatiem.",
+        "invalid": "Ievadiet paplašinājumus no burtiem un cipariem, atdalītus ar komatiem."
+      },
       "session_days": {
         "label": "Izrakstīt pēc neaktivitātes (dienām)",
         "hint": "Cik ilgi lietotāji paliek pierakstīti, neatverot lietotni. Katrs apmeklējums sāk skaitīšanu no jauna."
@@ -286,7 +295,9 @@
         "m": "Noklusējums",
         "l": "Liels",
         "xl": "Ļoti liels"
-      }
+      },
+      "files": "Lejupielādētie faili šajā ierīcē aizņem {size}.",
+      "removeFiles": "Noņemt lejupielādētos failus"
     },
     "password": {
       "title": "Parole",
@@ -885,6 +896,7 @@
       "heading": "Virsraksts lapas daļai",
       "text": "Dažas paskaidrojuma rindiņas",
       "link": "Uz lapu, datu kopu vai tīmekļa vietni",
+      "image": "Attēls ar parakstu",
       "divider": "Horizontāla līnija"
     },
     "newDataset": "Jauna datu kopa…",
@@ -914,6 +926,29 @@
     "archived": "„{name}” ir arhivēta.",
     "missingTarget": "Nav pieejams",
     "datasetItems": "Datu kopa · {count} ieraksti | Datu kopa · {count} ieraksts | Datu kopa · {count} ieraksti",
-    "unsupported": "Šāda veida bloki būs pieejami kādā vēlākā versijā."
+    "unsupported": "Šāda veida bloki būs pieejami kādā vēlākā versijā.",
+    "pickImage": "Izvēlieties attēlu",
+    "caption": "Paraksts",
+    "captionPlaceholder": "Pievienojiet parakstu"
+  },
+  "images": {
+    "viewer": "Attēls",
+    "previous": "Iepriekšējais attēls",
+    "next": "Nākamais attēls",
+    "download": "Lejupielādēt attēlu",
+    "remove": "Noņemt attēlu",
+    "unsupported": "Var pievienot tikai JPEG, PNG, WebP un GIF attēlus.",
+    "unreadable": "Šo attēlu neizdevās nolasīt.",
+    "too_large": "Attēla izmērs nedrīkst pārsniegt {mb} MB."
+  },
+  "files": {
+    "title": "Pielikumi",
+    "add": "Pievienot",
+    "empty": "Attēli un faili, piemēram, PDF.",
+    "open": "Lejupielādēt {name}",
+    "remove": "Noņemt {name}",
+    "unsupported": "Pievienot var tikai šos failus: {types}.",
+    "tooLarge": "Faili var būt ne lielāki par {mb} MB.",
+    "unavailable": "Šī faila vēl nav šajā ierīcē. Lai to lejupielādētu, izveidojiet savienojumu ar internetu."
   }
 }

@@ -137,6 +137,15 @@
         "label": "图片大小上限（MB）",
         "hint": "图片在上传前会在设备上缩小，此限制适用于缩小后的图片。"
       },
+      "max_file_mb": {
+        "label": "文件大小上限（MB）",
+        "hint": "适用于图片以外的附件。反向代理必须允许上传这么大的文件。"
+      },
+      "file_types": {
+        "label": "允许的文件类型",
+        "hint": "可附加的图片以外文件的扩展名，用逗号分隔。",
+        "invalid": "请输入由字母和数字组成的扩展名，用逗号分隔。"
+      },
       "session_days": {
         "label": "闲置多久后退出登录（天）",
         "hint": "不打开应用时保持登录状态的时长。每次访问都会重新计时。"
@@ -286,7 +295,9 @@
         "m": "默认",
         "l": "大",
         "xl": "特大"
-      }
+      },
+      "files": "已下载的文件在此设备上占用 {size}。",
+      "removeFiles": "移除已下载的文件"
     },
     "password": {
       "title": "密码",
@@ -885,6 +896,7 @@
       "heading": "页面中某一部分的标题",
       "text": "几行说明文字",
       "link": "指向页面、数据集或网站",
+      "image": "带说明文字的图片",
       "divider": "一条水平线"
     },
     "newDataset": "新建数据集…",
@@ -914,6 +926,29 @@
     "archived": "“{name}”已归档。",
     "missingTarget": "不可用",
     "datasetItems": "数据集 · {count} 个条目",
-    "unsupported": "此类块将在后续版本中提供。"
+    "unsupported": "此类块将在后续版本中提供。",
+    "pickImage": "选择图片",
+    "caption": "说明文字",
+    "captionPlaceholder": "添加说明文字"
+  },
+  "images": {
+    "viewer": "图片",
+    "previous": "上一张图片",
+    "next": "下一张图片",
+    "download": "下载图片",
+    "remove": "移除图片",
+    "unsupported": "只能添加 JPEG、PNG、WebP 和 GIF 图片。",
+    "unreadable": "无法读取此图片。",
+    "too_large": "图片不能超过 {mb} MB。"
+  },
+  "files": {
+    "title": "附件",
+    "add": "附加",
+    "empty": "图片和文件，例如 PDF。",
+    "open": "下载 {name}",
+    "remove": "移除 {name}",
+    "unsupported": "只能附加这些文件：{types}。",
+    "tooLarge": "文件最大为 {mb} MB。",
+    "unavailable": "此文件尚未保存在此设备上。请连接互联网后下载。"
   }
 }

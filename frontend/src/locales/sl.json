@@ -137,6 +137,15 @@
         "label": "Največja velikost slike (MB)",
         "hint": "Slike se pred nalaganjem pomanjšajo v napravi; omejitev velja za pomanjšano sliko."
       },
+      "max_file_mb": {
+        "label": "Največja velikost datoteke (MB)",
+        "hint": "Velja za pripete datoteke, ki niso slike. Povratni proxy mora dovoljevati tako velike prenose na strežnik."
+      },
+      "file_types": {
+        "label": "Dovoljene vrste datotek",
+        "hint": "Končnice datotek, ki niso slike in jih je mogoče pripeti, ločene z vejicami.",
+        "invalid": "Vnesite končnice iz črk in števk, ločene z vejicami."
+      },
       "session_days": {
         "label": "Odjavi uporabnike po nedejavnosti (dni)",
         "hint": "Kako dolgo uporabniki ostanejo prijavljeni, ne da bi odprli aplikacijo. Vsak obisk šteje znova."
@@ -286,7 +295,9 @@
         "m": "Privzeta",
         "l": "Velika",
         "xl": "Zelo velika"
-      }
+      },
+      "files": "Prenesene datoteke zasedajo {size} v tej napravi.",
+      "removeFiles": "Odstrani prenesene datoteke"
     },
     "password": {
       "title": "Geslo",
@@ -885,6 +896,7 @@
       "heading": "Naslov za del strani",
       "text": "Nekaj vrstic pojasnila",
       "link": "Na stran, zbirko podatkov ali spletno mesto",
+      "image": "Slika z naslovom",
       "divider": "Vodoravna črta"
     },
     "newDataset": "Nova zbirka podatkov …",
@@ -914,6 +926,29 @@
     "archived": "„{name}“ je v arhivu.",
     "missingTarget": "Ni na voljo",
     "datasetItems": "Zbirka podatkov · {count} element | Zbirka podatkov · {count} elementa | Zbirka podatkov · {count} elementi | Zbirka podatkov · {count} elementov",
-    "unsupported": "Ta vrsta bloka bo na voljo v poznejši različici."
+    "unsupported": "Ta vrsta bloka bo na voljo v poznejši različici.",
+    "pickImage": "Izberite sliko",
+    "caption": "Napis",
+    "captionPlaceholder": "Dodajte napis"
+  },
+  "images": {
+    "viewer": "Slika",
+    "previous": "Prejšnja slika",
+    "next": "Naslednja slika",
+    "download": "Prenesi sliko",
+    "remove": "Odstrani sliko",
+    "unsupported": "Dodati je mogoče samo slike JPEG, PNG, WebP in GIF.",
+    "unreadable": "Te slike ni bilo mogoče prebrati.",
+    "too_large": "Slike so lahko velike največ {mb} MB."
+  },
+  "files": {
+    "title": "Priponke",
+    "add": "Pripni",
+    "empty": "Slike in datoteke, na primer PDF-ji.",
+    "open": "Prenesi {name}",
+    "remove": "Odstrani {name}",
+    "unsupported": "Pripnete lahko samo te datoteke: {types}.",
+    "tooLarge": "Datoteke so lahko velike največ {mb} MB.",
+    "unavailable": "Te datoteke še ni v tej napravi. Za prenos se povežite z internetom."
   }
 }

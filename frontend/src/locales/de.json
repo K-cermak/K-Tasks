@@ -137,6 +137,15 @@
         "label": "Maximale Bildgröße (MB)",
         "hint": "Bilder werden vor dem Hochladen auf dem Gerät verkleinert; das Limit gilt für das Ergebnis."
       },
+      "max_file_mb": {
+        "label": "Maximale Dateigröße (MB)",
+        "hint": "Gilt für angehängte Dateien, die keine Bilder sind. Der Reverse-Proxy muss Uploads dieser Größe erlauben."
+      },
+      "file_types": {
+        "label": "Erlaubte Dateitypen",
+        "hint": "Endungen der Dateien, die keine Bilder sind und angehängt werden können, durch Kommas getrennt.",
+        "invalid": "Gib Endungen aus Buchstaben und Ziffern ein, durch Kommas getrennt."
+      },
       "session_days": {
         "label": "Bei Inaktivität abmelden nach (Tagen)",
         "hint": "So lange bleiben Personen angemeldet, ohne die App zu öffnen. Jeder Besuch setzt die Frist zurück."
@@ -286,7 +295,9 @@
         "m": "Standard",
         "l": "Groß",
         "xl": "Sehr groß"
-      }
+      },
+      "files": "Heruntergeladene Dateien belegen {size} auf diesem Gerät.",
+      "removeFiles": "Heruntergeladene Dateien entfernen"
     },
     "password": {
       "title": "Passwort",
@@ -885,6 +896,7 @@
       "heading": "Ein Titel für einen Teil der Seite",
       "text": "Ein paar Zeilen Erklärung",
       "link": "Zu einer Seite, Datensammlung oder Website",
+      "image": "Ein Bild mit Beschriftung",
       "divider": "Eine waagerechte Linie"
     },
     "newDataset": "Neue Datensammlung…",
@@ -914,6 +926,29 @@
     "archived": "„{name}“ ist archiviert.",
     "missingTarget": "Nicht verfügbar",
     "datasetItems": "Datensammlung · {count} Eintrag | Datensammlung · {count} Einträge",
-    "unsupported": "Diese Art von Block kommt in einer späteren Version."
+    "unsupported": "Diese Art von Block kommt in einer späteren Version.",
+    "pickImage": "Bild auswählen",
+    "caption": "Beschriftung",
+    "captionPlaceholder": "Beschriftung hinzufügen"
+  },
+  "images": {
+    "viewer": "Bild",
+    "previous": "Vorheriges Bild",
+    "next": "Nächstes Bild",
+    "download": "Bild herunterladen",
+    "remove": "Bild entfernen",
+    "unsupported": "Nur JPEG-, PNG-, WebP- und GIF-Bilder können hinzugefügt werden.",
+    "unreadable": "Dieses Bild konnte nicht gelesen werden.",
+    "too_large": "Bilder dürfen höchstens {mb} MB groß sein."
+  },
+  "files": {
+    "title": "Anhänge",
+    "add": "Anhängen",
+    "empty": "Bilder und Dateien, etwa PDFs.",
+    "open": "{name} herunterladen",
+    "remove": "{name} entfernen",
+    "unsupported": "Nur diese Dateien können angehängt werden: {types}.",
+    "tooLarge": "Dateien dürfen höchstens {mb} MB groß sein.",
+    "unavailable": "Diese Datei ist noch nicht auf diesem Gerät. Verbinde dich mit dem Internet, um sie herunterzuladen."
   }
 }

@@ -32,6 +32,7 @@ import { iconButton, menuItem } from '@/components/ui/menu'
 import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 import PropertiesDialog from '@/components/datasets/PropertiesDialog.vue'
 import { TYPE_ICONS } from '@/components/datasets/propertyTypes'
+import AttachmentList from './AttachmentList.vue'
 import MoveDialog from './MoveDialog.vue'
 import NotesEditor from './NotesEditor.vue'
 import ValueEditor from './ValueEditor.vue'
@@ -39,7 +40,7 @@ import ValueView from './ValueView.vue'
 
 /**
  * The open item (SPEC 8.4): done, title and star; every property, editable in place; subtasks;
- * notes; created and edited; a menu with Move to…, Duplicate and Move to trash. Its place on the
+ * notes; attachments; created and edited; a menu with Move to…, Duplicate and Move to trash. Its place on the
  * screen is the shell's business.
  */
 const props = defineProps<{ itemId: string }>()
@@ -400,6 +401,8 @@ function onResizeMove(event: PointerEvent): void {
         :readonly="trashed"
       />
     </section>
+
+    <AttachmentList :item-id="item.id" :readonly="trashed" />
 
     <p
       class="ui-meta mt-auto border-t border-line px-5 pt-3.5 pb-[max(20px,env(safe-area-inset-bottom))]"

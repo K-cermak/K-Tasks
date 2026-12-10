@@ -42,6 +42,8 @@ export interface LocalBlob {
   hash: string
   blob: Blob
   uploaded: 0 | 1
+  /** A file's name, which the upload sends so the server can check its type; none for images. */
+  name?: string
 }
 
 export interface OutboxEntry {

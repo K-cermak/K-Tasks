@@ -137,6 +137,15 @@
         "label": "Dimensiunea maximă a imaginii (MB)",
         "hint": "Imaginile sunt redimensionate pe dispozitiv înainte de încărcare; limita se aplică rezultatului."
       },
+      "max_file_mb": {
+        "label": "Dimensiunea maximă a fișierului (MB)",
+        "hint": "Se aplică fișierelor atașate care nu sunt imagini. Proxy-ul invers trebuie să permită încărcări de această dimensiune."
+      },
+      "file_types": {
+        "label": "Tipuri de fișiere permise",
+        "hint": "Extensiile fișierelor, altele decât imaginile, care pot fi atașate, separate prin virgule.",
+        "invalid": "Introduceți extensii formate din litere și cifre, separate prin virgule."
+      },
       "session_days": {
         "label": "Deconectați utilizatorii după inactivitate (zile)",
         "hint": "Cât timp rămân utilizatorii conectați fără să deschidă aplicația. Fiecare vizită resetează intervalul."
@@ -286,7 +295,9 @@
         "m": "Implicită",
         "l": "Mare",
         "xl": "Foarte mare"
-      }
+      },
+      "files": "Fișierele descărcate ocupă {size} pe acest dispozitiv.",
+      "removeFiles": "Elimină fișierele descărcate"
     },
     "password": {
       "title": "Parolă",
@@ -885,6 +896,7 @@
       "heading": "Un titlu pentru o parte a paginii",
       "text": "Câteva rânduri de explicație",
       "link": "Spre o pagină, un set de date sau un site web",
+      "image": "O imagine cu legendă",
       "divider": "O linie orizontală"
     },
     "newDataset": "Set de date nou…",
@@ -914,6 +926,29 @@
     "archived": "„{name}” este arhivat.",
     "missingTarget": "Indisponibil",
     "datasetItems": "Set de date · {count} element | Set de date · {count} elemente | Set de date · {count} de elemente",
-    "unsupported": "Acest tip de bloc va veni într-o versiune ulterioară."
+    "unsupported": "Acest tip de bloc va veni într-o versiune ulterioară.",
+    "pickImage": "Alegeți o imagine",
+    "caption": "Legendă",
+    "captionPlaceholder": "Adăugați o legendă"
+  },
+  "images": {
+    "viewer": "Imagine",
+    "previous": "Imaginea anterioară",
+    "next": "Imaginea următoare",
+    "download": "Descărcați imaginea",
+    "remove": "Eliminați imaginea",
+    "unsupported": "Se pot adăuga doar imagini JPEG, PNG, WebP și GIF.",
+    "unreadable": "Imaginea nu a putut fi citită.",
+    "too_large": "Imaginile pot avea cel mult {mb} MB."
+  },
+  "files": {
+    "title": "Atașamente",
+    "add": "Atașează",
+    "empty": "Imagini și fișiere, precum PDF-uri.",
+    "open": "Descarcă {name}",
+    "remove": "Elimină {name}",
+    "unsupported": "Pot fi atașate doar aceste fișiere: {types}.",
+    "tooLarge": "Fișierele pot avea cel mult {mb} MB.",
+    "unavailable": "Acest fișier nu se află încă pe acest dispozitiv. Conectați-vă la internet pentru a-l descărca."
   }
 }

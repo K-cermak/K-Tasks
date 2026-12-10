@@ -41,3 +41,25 @@ export async function discardBlob(hash: string, db: AppDatabase = defaultDb): Pr
     return attachments.length + blocks.length
   })
 }
+
+/** Files other than images kept on this device and already on the server, by hash (SPEC 9). */
+async function keptFiles(db: AppDatabase): Promise<Map<string, number>> {
+  const sizes = new Map<string, number>()
+  for (const a of await db.attachments.filter((a) => a.kind === 'file').toArray()) {
+    sizes.set(a.blob_hash, a.size)
+  }
+  const kept = await db.blobs.where('uploaded').equals(1).primaryKeys()
+  return new Map(kept.filter((hash) => sizes.has(hash)).map((hash) => [hash, sizes.get(hash)!]))
+}
+
+/** The space the downloaded files take, in bytes. */
+export async function downloadedFilesSize(db: AppDatabase = defaultDb): Promise<number> {
+  return [...(await keptFiles(db)).values()].reduce((sum, size) => sum + size, 0)
+}
+
+/** Removes downloaded files; opening one downloads it again. Files not yet uploaded stay. */
+export async function removeDownloadedFiles(db: AppDatabase = defaultDb): Promise<void> {
+  await db.transaction('rw', db.attachments, db.blobs, async () => {
+    await db.blobs.bulkDelete([...(await keptFiles(db)).keys()])
+  })
+}

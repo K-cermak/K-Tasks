@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { ListChecks, Star } from '@lucide/vue'
-import type { LocalItem, LocalOption, LocalProperty } from '@/db/schema'
+import type { LocalAttachment, LocalItem, LocalOption, LocalProperty } from '@/db/schema'
+import StoredImage from '@/components/images/StoredImage.vue'
 import ValueView from '@/components/items/ValueView.vue'
 
 /**
  * An item as a card on a board or in a gallery (SPEC 6.4, 6.5): the title, the visible properties
- * and the count of subtasks. Covers come with images (milestone 6).
+ * and the count of subtasks, under the cover when the view shows covers. A gallery shows the whole
+ * picture; a board a strip of it, so its columns stay easy to scan.
  */
 const props = defineProps<{
   item: LocalItem
@@ -18,6 +20,9 @@ const props = defineProps<{
   selected: boolean
   current: boolean
   today: string
+  cover?: LocalAttachment
+  /** A fixed height for the cover, cropping it; the picture's own proportions otherwise. */
+  coverHeight?: number
 }>()
 
 const meta = computed(() =>
@@ -43,6 +48,21 @@ const meta = computed(() =>
     :data-title="item.title"
     :data-masonry-key="item.id"
   >
+    <StoredImage
+      v-if="cover"
+      :hash="cover.blob_hash"
+      :width="cover.width!"
+      :height="cover.height!"
+      lazy
+      :fill="!!coverHeight"
+      class="shrink-0"
+      :class="[
+        size === 'small' ? '-mx-2.5 -mt-2.5' : size === 'large' ? '-mx-4 -mt-4' : '-mx-3 -mt-3',
+        !coverHeight && 'max-h-[480px]',
+      ]"
+      :style="coverHeight ? { height: `${coverHeight}px` } : undefined"
+      data-testid="card-cover"
+    />
     <div
       class="flex items-start gap-1.5 font-medium"
       :class="[size === 'large' && 'text-base', item.done === 1 && 'text-muted']"

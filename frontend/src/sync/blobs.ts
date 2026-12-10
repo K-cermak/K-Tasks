@@ -5,7 +5,8 @@ import type { BlobTransfer } from './engine'
 
 export interface BlobApi {
   exists(hash: string): Promise<boolean>
-  upload(hash: string, blob: Blob): Promise<void>
+  /** With a name, the bytes are a file rather than an image. */
+  upload(hash: string, blob: Blob, name?: string): Promise<void>
   /** Null when the server does not have it for this user. */
   download(hash: string): Promise<Blob | null>
 }
@@ -27,12 +28,12 @@ export class BlobSync implements BlobTransfer {
   ) {}
 
   async upload(): Promise<void> {
-    for (const { hash, blob } of await this.db.blobs.where('uploaded').equals(0).toArray()) {
+    for (const { hash, blob, name } of await this.db.blobs.where('uploaded').equals(0).toArray()) {
       try {
-        if (!(await this.api.exists(hash))) await this.api.upload(hash, blob)
+        if (!(await this.api.exists(hash))) await this.api.upload(hash, blob, name)
       } catch (e) {
         if (e instanceof Failure && e.status !== null && REFUSED.has(e.status)) {
-          console.warn('Image refused by the server', hash, e.code)
+          console.warn('Upload refused by the server', hash, e.code)
           this.options.onRefused?.(await discardBlob(hash, this.db))
           continue
         }

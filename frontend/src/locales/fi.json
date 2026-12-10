@@ -137,6 +137,15 @@
         "label": "Kuvan enimmäiskoko (MB)",
         "hint": "Kuvat pienennetään laitteella ennen lähettämistä; raja koskee lopputulosta."
       },
+      "max_file_mb": {
+        "label": "Tiedoston enimmäiskoko (Mt)",
+        "hint": "Koskee liitettyjä tiedostoja, jotka eivät ole kuvia. Käänteisen välityspalvelimen on sallittava näin suuret lataukset."
+      },
+      "file_types": {
+        "label": "Sallitut tiedostotyypit",
+        "hint": "Liitettävien muiden kuin kuvatiedostojen tunnisteet pilkuilla erotettuina.",
+        "invalid": "Anna kirjaimista ja numeroista koostuvia tunnisteita pilkuilla erotettuina."
+      },
       "session_days": {
         "label": "Uloskirjaus käyttämättömyyden jälkeen (päivää)",
         "hint": "Kuinka kauan käyttäjät pysyvät kirjautuneina avaamatta sovellusta. Jokainen käynti nollaa ajan."
@@ -286,7 +295,9 @@
         "m": "Oletus",
         "l": "Suuri",
         "xl": "Erittäin suuri"
-      }
+      },
+      "files": "Ladatut tiedostot vievät tällä laitteella {size}.",
+      "removeFiles": "Poista ladatut tiedostot"
     },
     "password": {
       "title": "Salasana",
@@ -885,6 +896,7 @@
       "heading": "Otsikko sivun osalle",
       "text": "Muutama rivi selitystä",
       "link": "Sivulle, tietojoukkoon tai verkkosivustolle",
+      "image": "Kuva kuvatekstillä",
       "divider": "Vaakaviiva"
     },
     "newDataset": "Uusi tietojoukko…",
@@ -914,6 +926,29 @@
     "archived": "”{name}” on arkistoitu.",
     "missingTarget": "Ei saatavilla",
     "datasetItems": "Tietojoukko · {count} kohde | Tietojoukko · {count} kohdetta",
-    "unsupported": "Tämä lohkotyyppi tulee myöhemmässä versiossa."
+    "unsupported": "Tämä lohkotyyppi tulee myöhemmässä versiossa.",
+    "pickImage": "Valitse kuva",
+    "caption": "Kuvateksti",
+    "captionPlaceholder": "Lisää kuvateksti"
+  },
+  "images": {
+    "viewer": "Kuva",
+    "previous": "Edellinen kuva",
+    "next": "Seuraava kuva",
+    "download": "Lataa kuva",
+    "remove": "Poista kuva",
+    "unsupported": "Vain JPEG-, PNG-, WebP- ja GIF-kuvia voi lisätä.",
+    "unreadable": "Kuvaa ei voitu lukea.",
+    "too_large": "Kuvan koko voi olla enintään {mb} MB."
+  },
+  "files": {
+    "title": "Liitteet",
+    "add": "Liitä",
+    "empty": "Kuvia ja tiedostoja, kuten PDF-tiedostoja.",
+    "open": "Lataa {name}",
+    "remove": "Poista {name}",
+    "unsupported": "Vain nämä tiedostot voi liittää: {types}.",
+    "tooLarge": "Tiedostot saavat olla enintään {mb} Mt.",
+    "unavailable": "Tämä tiedosto ei ole vielä tällä laitteella. Muodosta internetyhteys ladataksesi sen."
   }
 }

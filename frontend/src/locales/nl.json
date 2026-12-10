@@ -137,6 +137,15 @@
         "label": "Maximale afbeeldingsgrootte (MB)",
         "hint": "Afbeeldingen worden vóór het uploaden op het apparaat verkleind; dit geldt voor het resultaat."
       },
+      "max_file_mb": {
+        "label": "Maximale bestandsgrootte (MB)",
+        "hint": "Geldt voor bijgevoegde bestanden die geen afbeeldingen zijn. De reverse proxy moet uploads van deze grootte toestaan."
+      },
+      "file_types": {
+        "label": "Toegestane bestandstypen",
+        "hint": "Extensies van bestanden die geen afbeeldingen zijn en kunnen worden toegevoegd, gescheiden door komma's.",
+        "invalid": "Voer extensies van letters en cijfers in, gescheiden door komma's."
+      },
       "session_days": {
         "label": "Uitloggen na inactiviteit (dagen)",
         "hint": "Hoelang mensen ingelogd blijven zonder de app te openen. Elk bezoek zet de teller weer op nul."
@@ -286,7 +295,9 @@
         "m": "Standaard",
         "l": "Groot",
         "xl": "Extra groot"
-      }
+      },
+      "files": "Gedownloade bestanden nemen {size} in beslag op dit apparaat.",
+      "removeFiles": "Gedownloade bestanden verwijderen"
     },
     "password": {
       "title": "Wachtwoord",
@@ -885,6 +896,7 @@
       "heading": "Een titel voor een deel van de pagina",
       "text": "Een paar regels uitleg",
       "link": "Naar een pagina, dataset of website",
+      "image": "Een afbeelding met bijschrift",
       "divider": "Een horizontale lijn"
     },
     "newDataset": "Nieuwe dataset…",
@@ -914,6 +926,29 @@
     "archived": "‘{name}’ is gearchiveerd.",
     "missingTarget": "Niet beschikbaar",
     "datasetItems": "Dataset · {count} item | Dataset · {count} items",
-    "unsupported": "Dit soort blok komt in een latere versie."
+    "unsupported": "Dit soort blok komt in een latere versie.",
+    "pickImage": "Kies een afbeelding",
+    "caption": "Bijschrift",
+    "captionPlaceholder": "Voeg een bijschrift toe"
+  },
+  "images": {
+    "viewer": "Afbeelding",
+    "previous": "Vorige afbeelding",
+    "next": "Volgende afbeelding",
+    "download": "Afbeelding downloaden",
+    "remove": "Afbeelding verwijderen",
+    "unsupported": "Je kunt alleen JPEG-, PNG-, WebP- en GIF-afbeeldingen toevoegen.",
+    "unreadable": "Deze afbeelding kan niet worden gelezen.",
+    "too_large": "Afbeeldingen mogen maximaal {mb} MB zijn."
+  },
+  "files": {
+    "title": "Bijlagen",
+    "add": "Toevoegen",
+    "empty": "Afbeeldingen en bestanden, zoals pdf's.",
+    "open": "{name} downloaden",
+    "remove": "{name} verwijderen",
+    "unsupported": "Alleen deze bestanden kunnen worden toegevoegd: {types}.",
+    "tooLarge": "Bestanden mogen maximaal {mb} MB zijn.",
+    "unavailable": "Dit bestand staat nog niet op dit apparaat. Maak verbinding met internet om het te downloaden."
   }
 }

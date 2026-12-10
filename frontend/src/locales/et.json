@@ -137,6 +137,15 @@
         "label": "Pildi maksimaalne suurus (MB)",
         "hint": "Pilte vähendatakse enne üleslaadimist seadmes; piirang kehtib tulemusele."
       },
+      "max_file_mb": {
+        "label": "Faili maksimaalne suurus (MB)",
+        "hint": "Kehtib manustatud failidele, mis ei ole pildid. Pöördpuhverserver peab lubama nii suuri üleslaadimisi."
+      },
+      "file_types": {
+        "label": "Lubatud failitüübid",
+        "hint": "Manustatavate failide, mis ei ole pildid, laiendid, komadega eraldatud.",
+        "invalid": "Sisesta tähtedest ja numbritest koosnevad laiendid, komadega eraldatud."
+      },
       "session_days": {
         "label": "Logi mitteaktiivsed kasutajad välja (päeva pärast)",
         "hint": "Kui kaua jäävad kasutajad sisselogituks, kui nad rakendust ei ava. Iga külastus alustab arvestust uuesti."
@@ -286,7 +295,9 @@
         "m": "Vaikimisi",
         "l": "Suur",
         "xl": "Väga suur"
-      }
+      },
+      "files": "Allalaaditud failid võtavad selles seadmes {size}.",
+      "removeFiles": "Eemalda allalaaditud failid"
     },
     "password": {
       "title": "Parool",
@@ -885,6 +896,7 @@
       "heading": "Pealkiri lehe ühele osale",
       "text": "Paar rida selgitust",
       "link": "Lehele, andmekogumile või veebisaidile",
+      "image": "Pilt allkirjaga",
       "divider": "Horisontaalne joon"
     },
     "newDataset": "Uus andmekogum…",
@@ -914,6 +926,29 @@
     "archived": "„{name}“ on arhiveeritud.",
     "missingTarget": "Pole saadaval",
     "datasetItems": "Andmekogum · {count} kirje | Andmekogum · {count} kirjet",
-    "unsupported": "Seda liiki plokk tuleb hilisemas versioonis."
+    "unsupported": "Seda liiki plokk tuleb hilisemas versioonis.",
+    "pickImage": "Vali pilt",
+    "caption": "Allkiri",
+    "captionPlaceholder": "Lisa allkiri"
+  },
+  "images": {
+    "viewer": "Pilt",
+    "previous": "Eelmine pilt",
+    "next": "Järgmine pilt",
+    "download": "Laadi pilt alla",
+    "remove": "Eemalda pilt",
+    "unsupported": "Lisada saab ainult JPEG-, PNG-, WebP- ja GIF-pilte.",
+    "unreadable": "Seda pilti ei õnnestunud lugeda.",
+    "too_large": "Pildi suurus võib olla kuni {mb} MB."
+  },
+  "files": {
+    "title": "Manused",
+    "add": "Lisa manus",
+    "empty": "Pildid ja failid, näiteks PDF-id.",
+    "open": "Laadi alla {name}",
+    "remove": "Eemalda {name}",
+    "unsupported": "Manustada saab ainult neid faile: {types}.",
+    "tooLarge": "Failid võivad olla kuni {mb} MB.",
+    "unavailable": "Seda faili ei ole veel selles seadmes. Allalaadimiseks ühendu internetiga."
   }
 }

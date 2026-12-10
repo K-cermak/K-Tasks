@@ -137,6 +137,15 @@
         "label": "Största bildstorlek (MB)",
         "hint": "Bilder skalas ned på enheten före uppladdning. Gränsen gäller resultatet."
       },
+      "max_file_mb": {
+        "label": "Största filstorlek (MB)",
+        "hint": "Gäller bifogade filer som inte är bilder. Den omvända proxyn måste tillåta så stora uppladdningar."
+      },
+      "file_types": {
+        "label": "Tillåtna filtyper",
+        "hint": "Filändelser för andra filer än bilder som kan bifogas, avgränsade med kommatecken.",
+        "invalid": "Ange filändelser med bokstäver och siffror, avgränsade med kommatecken."
+      },
       "session_days": {
         "label": "Logga ut efter inaktivitet (dagar)",
         "hint": "Hur länge man förblir inloggad utan att öppna appen. Varje besök nollställer tiden."
@@ -286,7 +295,9 @@
         "m": "Standard",
         "l": "Stor",
         "xl": "Extra stor"
-      }
+      },
+      "files": "Nedladdade filer tar {size} på den här enheten.",
+      "removeFiles": "Ta bort nedladdade filer"
     },
     "password": {
       "title": "Lösenord",
@@ -885,6 +896,7 @@
       "heading": "En rubrik för en del av sidan",
       "text": "Några rader förklaring",
       "link": "Till en sida, en datamängd eller en webbplats",
+      "image": "En bild med bildtext",
       "divider": "En vågrät linje"
     },
     "newDataset": "Ny datamängd…",
@@ -914,6 +926,29 @@
     "archived": "”{name}” är arkiverad.",
     "missingTarget": "Inte tillgänglig",
     "datasetItems": "Datamängd · {count} post | Datamängd · {count} poster",
-    "unsupported": "Den här typen av block kommer i en senare version."
+    "unsupported": "Den här typen av block kommer i en senare version.",
+    "pickImage": "Välj en bild",
+    "caption": "Bildtext",
+    "captionPlaceholder": "Lägg till en bildtext"
+  },
+  "images": {
+    "viewer": "Bild",
+    "previous": "Föregående bild",
+    "next": "Nästa bild",
+    "download": "Ladda ned bild",
+    "remove": "Ta bort bild",
+    "unsupported": "Bara bilder i formaten JPEG, PNG, WebP och GIF kan läggas till.",
+    "unreadable": "Bilden kunde inte läsas.",
+    "too_large": "Bilder får vara högst {mb} MB."
+  },
+  "files": {
+    "title": "Bilagor",
+    "add": "Bifoga",
+    "empty": "Bilder och filer, till exempel PDF-filer.",
+    "open": "Ladda ned {name}",
+    "remove": "Ta bort {name}",
+    "unsupported": "Bara dessa filer kan bifogas: {types}.",
+    "tooLarge": "Filer får vara högst {mb} MB.",
+    "unavailable": "Den här filen finns inte på den här enheten än. Anslut till internet för att ladda ned den."
   }
 }

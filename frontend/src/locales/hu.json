@@ -137,6 +137,15 @@
         "label": "Maximális képméret (MB)",
         "hint": "A képeket feltöltés előtt az eszköz átméretezi; a korlát az eredményre vonatkozik."
       },
+      "max_file_mb": {
+        "label": "Maximális fájlméret (MB)",
+        "hint": "A képeken kívüli csatolt fájlokra vonatkozik. A fordított proxynak engednie kell ekkora feltöltéseket."
+      },
+      "file_types": {
+        "label": "Engedélyezett fájltípusok",
+        "hint": "A csatolható, képeken kívüli fájlok kiterjesztései, vesszővel elválasztva.",
+        "invalid": "Betűkből és számjegyekből álló kiterjesztéseket adj meg, vesszővel elválasztva."
+      },
       "session_days": {
         "label": "Kijelentkeztetés inaktivitás után (nap)",
         "hint": "Meddig maradnak bejelentkezve a felhasználók, ha nem nyitják meg az alkalmazást. Minden látogatás újraindítja."
@@ -286,7 +295,9 @@
         "m": "Alapértelmezett",
         "l": "Nagy",
         "xl": "Nagyon nagy"
-      }
+      },
+      "files": "A letöltött fájlok {size} helyet foglalnak ezen az eszközön.",
+      "removeFiles": "Letöltött fájlok eltávolítása"
     },
     "password": {
       "title": "Jelszó",
@@ -885,6 +896,7 @@
       "heading": "Cím az oldal egy részéhez",
       "text": "Néhány sor magyarázat",
       "link": "Oldalra, adatkészletre vagy webhelyre",
+      "image": "Kép felirattal",
       "divider": "Vízszintes vonal"
     },
     "newDataset": "Új adatkészlet…",
@@ -914,6 +926,29 @@
     "archived": "„{name}” archiválva van.",
     "missingTarget": "Nem érhető el",
     "datasetItems": "Adatkészlet · {count} elem | Adatkészlet · {count} elem",
-    "unsupported": "Ez a blokktípus egy későbbi verzióban érkezik."
+    "unsupported": "Ez a blokktípus egy későbbi verzióban érkezik.",
+    "pickImage": "Válassz egy képet",
+    "caption": "Felirat",
+    "captionPlaceholder": "Felirat hozzáadása"
+  },
+  "images": {
+    "viewer": "Kép",
+    "previous": "Előző kép",
+    "next": "Következő kép",
+    "download": "Kép letöltése",
+    "remove": "Kép eltávolítása",
+    "unsupported": "Csak JPEG, PNG, WebP és GIF formátumú képek adhatók hozzá.",
+    "unreadable": "Ezt a képet nem sikerült beolvasni.",
+    "too_large": "Egy kép legfeljebb {mb} MB méretű lehet."
+  },
+  "files": {
+    "title": "Mellékletek",
+    "add": "Csatolás",
+    "empty": "Képek és fájlok, például PDF-ek.",
+    "open": "{name} letöltése",
+    "remove": "{name} eltávolítása",
+    "unsupported": "Csak ezek a fájlok csatolhatók: {types}.",
+    "tooLarge": "A fájlok legfeljebb {mb} MB méretűek lehetnek.",
+    "unavailable": "Ez a fájl még nincs ezen az eszközön. A letöltéshez csatlakozz az internethez."
   }
 }

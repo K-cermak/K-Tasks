@@ -137,6 +137,15 @@
         "label": "圖片大小上限（MB）",
         "hint": "圖片會先在裝置上縮小再上傳；此上限適用於縮小後的圖片。"
       },
+      "max_file_mb": {
+        "label": "檔案大小上限（MB）",
+        "hint": "適用於圖片以外的附件。反向代理必須允許上傳這麼大的檔案。"
+      },
+      "file_types": {
+        "label": "允許的檔案類型",
+        "hint": "可附加的圖片以外檔案的副檔名，以逗號分隔。",
+        "invalid": "請輸入由字母和數字組成的副檔名，以逗號分隔。"
+      },
       "session_days": {
         "label": "閒置幾天後自動登出",
         "hint": "使用者未開啟應用程式時可保持登入的時間。每次造訪都會重新計算。"
@@ -286,7 +295,9 @@
         "m": "預設",
         "l": "大",
         "xl": "特大"
-      }
+      },
+      "files": "已下載的檔案在此裝置上佔用 {size}。",
+      "removeFiles": "移除已下載的檔案"
     },
     "password": {
       "title": "密碼",
@@ -885,6 +896,7 @@
       "heading": "頁面中某個部分的標題",
       "text": "幾行說明文字",
       "link": "連到頁面、資料集或網站",
+      "image": "附說明文字的圖片",
       "divider": "一條水平線"
     },
     "newDataset": "新增資料集…",
@@ -914,6 +926,29 @@
     "archived": "「{name}」已封存。",
     "missingTarget": "無法使用",
     "datasetItems": "資料集 · {count} 個項目",
-    "unsupported": "此類區塊將在之後的版本中推出。"
+    "unsupported": "此類區塊將在之後的版本中推出。",
+    "pickImage": "選擇圖片",
+    "caption": "說明文字",
+    "captionPlaceholder": "新增說明文字"
+  },
+  "images": {
+    "viewer": "圖片",
+    "previous": "上一張圖片",
+    "next": "下一張圖片",
+    "download": "下載圖片",
+    "remove": "移除圖片",
+    "unsupported": "只能新增 JPEG、PNG、WebP 和 GIF 圖片。",
+    "unreadable": "無法讀取這張圖片。",
+    "too_large": "圖片大小不得超過 {mb} MB。"
+  },
+  "files": {
+    "title": "附件",
+    "add": "附加",
+    "empty": "圖片和檔案，例如 PDF。",
+    "open": "下載 {name}",
+    "remove": "移除 {name}",
+    "unsupported": "只能附加這些檔案：{types}。",
+    "tooLarge": "檔案大小上限為 {mb} MB。",
+    "unavailable": "此檔案尚未儲存在此裝置上。請連上網際網路後下載。"
   }
 }

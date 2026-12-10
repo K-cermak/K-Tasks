@@ -18,7 +18,7 @@ import { useSyncStore } from '@/stores/sync'
 import EmptyState from '@/components/EmptyState.vue'
 import ItemCard from './ItemCard.vue'
 import { groupLabel, groupValues } from './groups'
-import { clickSelects, droppedOnOtherDataset, subtaskCounts } from './shared'
+import { clickSelects, droppedOnOtherDataset, subtaskCounts, useCovers } from './shared'
 
 /**
  * The board layout of SPEC 6.4: a column per option of a select or status, or per state of a
@@ -52,6 +52,7 @@ const { evaluated, today } = useEvaluated(props.data, () =>
   grouping.value ? { ...props.view, group: grouping.value } : undefined,
 )
 const counts = computed(() => subtaskCounts(props.data.items.value))
+const covers = useCovers(props.data, () => props.view.card.cover)
 const dueId = computed(() => props.data.dataset.value?.due_property_id ?? null)
 const visible = computed(() => {
   const byId = new Map(props.data.properties.value.map((p) => [p.id, p]))
@@ -212,6 +213,8 @@ const width = computed(() =>
           :options="data.optionById.value"
           :due-id="dueId"
           :subtasks="counts.get(item.id)"
+          :cover="covers.get(item.id)"
+          :cover-height="96"
           :size="view.card.size"
           :selected="selection.has(item.id)"
           :current="openId === item.id"

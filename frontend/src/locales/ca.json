@@ -137,6 +137,15 @@
         "label": "Mida màxima de les imatges (MB)",
         "hint": "Les imatges es redimensionen al dispositiu abans de pujar-les; el límit s’aplica al resultat."
       },
+      "max_file_mb": {
+        "label": "Mida màxima del fitxer (MB)",
+        "hint": "S’aplica als fitxers adjunts que no són imatges. El servidor intermediari ha de permetre pujades d’aquesta mida."
+      },
+      "file_types": {
+        "label": "Tipus de fitxer permesos",
+        "hint": "Extensions dels fitxers que no són imatges i es poden adjuntar, separades per comes.",
+        "invalid": "Introdueix extensions de lletres i xifres, separades per comes."
+      },
       "session_days": {
         "label": "Tanca la sessió després d’un període d’inactivitat (dies)",
         "hint": "Quant de temps es manté la sessió iniciada sense obrir l’aplicació. Cada visita torna a començar el recompte."
@@ -286,7 +295,9 @@
         "m": "Per defecte",
         "l": "Gran",
         "xl": "Molt gran"
-      }
+      },
+      "files": "Els fitxers baixats ocupen {size} en aquest dispositiu.",
+      "removeFiles": "Elimina els fitxers baixats"
     },
     "password": {
       "title": "Contrasenya",
@@ -885,6 +896,7 @@
       "heading": "Un títol per a una part de la pàgina",
       "text": "Unes quantes línies d’explicació",
       "link": "A una pàgina, un conjunt de dades o un lloc web",
+      "image": "Una imatge amb un peu",
       "divider": "Una línia horitzontal"
     },
     "newDataset": "Conjunt de dades nou…",
@@ -914,6 +926,29 @@
     "archived": "«{name}» és a l’arxiu.",
     "missingTarget": "No disponible",
     "datasetItems": "Conjunt de dades · {count} element | Conjunt de dades · {count} elements",
-    "unsupported": "Aquest tipus de bloc arribarà en una versió posterior."
+    "unsupported": "Aquest tipus de bloc arribarà en una versió posterior.",
+    "pickImage": "Tria una imatge",
+    "caption": "Peu",
+    "captionPlaceholder": "Afegeix un peu"
+  },
+  "images": {
+    "viewer": "Imatge",
+    "previous": "Imatge anterior",
+    "next": "Imatge següent",
+    "download": "Baixa la imatge",
+    "remove": "Suprimeix la imatge",
+    "unsupported": "Només es poden afegir imatges JPEG, PNG, WebP i GIF.",
+    "unreadable": "No s’ha pogut llegir aquesta imatge.",
+    "too_large": "Les imatges poden tenir com a màxim {mb} MB."
+  },
+  "files": {
+    "title": "Adjunts",
+    "add": "Adjunta",
+    "empty": "Imatges i fitxers, com ara PDF.",
+    "open": "Baixa {name}",
+    "remove": "Elimina {name}",
+    "unsupported": "Només es poden adjuntar aquests fitxers: {types}.",
+    "tooLarge": "Els fitxers poden fer {mb} MB com a màxim.",
+    "unavailable": "Aquest fitxer encara no és en aquest dispositiu. Connecta’t a internet per baixar-lo."
   }
 }

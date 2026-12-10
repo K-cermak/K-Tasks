@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { computed, ref, watch, type Component } from 'vue'
+import { computed, onBeforeUnmount, ref, watch, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   Globe,
   Heading1,
+  ImagePlus,
+  Image as ImageIcon,
   LayoutDashboard,
   LayoutGrid,
   Link,
@@ -14,7 +16,9 @@ import {
   SquareKanban,
   TextAlignStart,
 } from '@lucide/vue'
+import { useAttach } from '@/composables/useAttach'
 import type { Layout } from '@/composables/useView'
+import { storeBlob, type Upload } from '@/db/attachments'
 import type { LocalBlock } from '@/db/schema'
 import { validUrl } from '@/db/values'
 import { useLibraryStore } from '@/stores/library'
@@ -37,15 +41,16 @@ const open = defineModel<boolean>('open', { required: true })
 const { t } = useI18n()
 const library = useLibraryStore()
 
-type Kind = 'dataset' | 'heading' | 'text' | 'link' | 'divider'
+type Kind = 'dataset' | 'heading' | 'text' | 'link' | 'image' | 'divider'
 const KINDS: { kind: Kind; icon: Component }[] = [
   { kind: 'dataset', icon: Sheet },
   { kind: 'heading', icon: Heading1 },
   { kind: 'text', icon: TextAlignStart },
   { kind: 'link', icon: Link },
+  { kind: 'image', icon: ImageIcon },
   { kind: 'divider', icon: SeparatorHorizontal },
 ]
-// Images and web pages come with milestones 6 and 7.
+// Web pages come with milestone 7.
 
 const kind = ref<Kind>('dataset')
 const datasetId = ref<string | null>(null)
@@ -55,9 +60,26 @@ const linkKind = ref<'page' | 'dataset' | 'url'>('page')
 const linkTarget = ref<string>('')
 const url = ref('https://')
 const title = ref('')
+const { pick } = useAttach()
+const picture = ref<Upload | null>(null)
+const preview = ref<string | null>(null)
+const caption = ref('')
+
+function setPicture(upload: Upload | null): void {
+  if (preview.value) URL.revokeObjectURL(preview.value)
+  picture.value = upload
+  preview.value = upload ? URL.createObjectURL(upload.blob) : null
+}
+async function pickPicture(): Promise<void> {
+  const [upload] = await pick(true)
+  if (upload) setPicture(upload)
+}
+onBeforeUnmount(() => setPicture(null))
 
 watch(open, (value) => {
   if (!value) return
+  setPicture(null)
+  caption.value = ''
   const block = props.editing
   if (block) {
     kind.value = 'link'
@@ -103,6 +125,7 @@ const valid = computed(() => {
   if (kind.value === 'dataset') return !!datasetId.value
   if (kind.value === 'link')
     return linkKind.value === 'url' ? validUrl(url.value.trim()) : !!linkTarget.value
+  if (kind.value === 'image') return !!picture.value
   return true
 })
 
@@ -129,6 +152,15 @@ function fields(): Record<string, unknown> {
             ? { url: url.value.trim() }
             : { [linkKind.value]: linkTarget.value },
       }
+    case 'image':
+      return {
+        kind: 'image',
+        blob_hash: picture.value!.hash,
+        mime: picture.value!.mime,
+        image_width: picture.value!.width,
+        image_height: picture.value!.height,
+        caption: caption.value.trim(),
+      }
     case 'divider':
       return { kind: 'divider' }
     default:
@@ -136,8 +168,10 @@ function fields(): Record<string, unknown> {
   }
 }
 
-function submit(): void {
+async function submit(): Promise<void> {
   if (!valid.value) return
+  // The bytes wait on this device for the next sync cycle, like an attachment's (SPEC 7.6).
+  if (kind.value === 'image' && picture.value) await storeBlob(picture.value)
   if (props.editing) {
     const { kind: _kind, ...rest } = fields()
     emit('change', rest)
@@ -269,6 +303,22 @@ const tile =
         <label class="ui-field">
           <span class="ui-label">{{ $t('pages.linkTitle') }}</span>
           <input v-model="title" class="ui-input" maxlength="200" />
+        </label>
+      </template>
+
+      <template v-else-if="kind === 'image'">
+        <button
+          type="button"
+          class="flex h-44 cursor-pointer items-center justify-center gap-2 overflow-hidden border border-dashed border-line-hover text-muted hover:text-ink"
+          data-testid="pick-image"
+          @click="pickPicture"
+        >
+          <img v-if="preview" :src="preview" alt="" class="size-full object-cover" />
+          <template v-else><ImagePlus :size="18" />{{ $t('pages.pickImage') }}</template>
+        </button>
+        <label class="ui-field">
+          <span class="ui-label">{{ $t('pages.caption') }}</span>
+          <input v-model="caption" class="ui-input" maxlength="500" />
         </label>
       </template>
 

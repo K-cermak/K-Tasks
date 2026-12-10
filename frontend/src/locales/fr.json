@@ -137,6 +137,15 @@
         "label": "Taille maximale des images (Mo)",
         "hint": "Les images sont redimensionnées sur l’appareil avant l’envoi ; cette limite s’applique au résultat."
       },
+      "max_file_mb": {
+        "label": "Taille maximale des fichiers (Mo)",
+        "hint": "S’applique aux fichiers joints autres que des images. Le proxy inverse doit autoriser des envois de cette taille."
+      },
+      "file_types": {
+        "label": "Types de fichiers autorisés",
+        "hint": "Extensions des fichiers autres que des images qui peuvent être joints, séparées par des virgules.",
+        "invalid": "Saisissez des extensions de lettres et de chiffres, séparées par des virgules."
+      },
       "session_days": {
         "label": "Déconnecter après une période d’inactivité (jours)",
         "hint": "Durée pendant laquelle les personnes restent connectées sans ouvrir l’application. Chaque visite remet le compteur à zéro."
@@ -286,7 +295,9 @@
         "m": "Par défaut",
         "l": "Grande",
         "xl": "Très grande"
-      }
+      },
+      "files": "Les fichiers téléchargés occupent {size} sur cet appareil.",
+      "removeFiles": "Supprimer les fichiers téléchargés"
     },
     "password": {
       "title": "Mot de passe",
@@ -885,6 +896,7 @@
       "heading": "Un titre pour une partie de la page",
       "text": "Quelques lignes d’explication",
       "link": "Vers une page, un jeu de données ou un site web",
+      "image": "Une image avec une légende",
       "divider": "Une ligne horizontale"
     },
     "newDataset": "Nouveau jeu de données…",
@@ -914,6 +926,29 @@
     "archived": "« {name} » est archivé.",
     "missingTarget": "Non disponible",
     "datasetItems": "Jeu de données · {count} élément | Jeu de données · {count} éléments",
-    "unsupported": "Ce type de bloc arrivera dans une version ultérieure."
+    "unsupported": "Ce type de bloc arrivera dans une version ultérieure.",
+    "pickImage": "Choisir une image",
+    "caption": "Légende",
+    "captionPlaceholder": "Ajouter une légende"
+  },
+  "images": {
+    "viewer": "Image",
+    "previous": "Image précédente",
+    "next": "Image suivante",
+    "download": "Télécharger l’image",
+    "remove": "Supprimer l’image",
+    "unsupported": "Seules les images JPEG, PNG, WebP et GIF peuvent être ajoutées.",
+    "unreadable": "Impossible de lire cette image.",
+    "too_large": "Les images ne doivent pas dépasser {mb} Mo."
+  },
+  "files": {
+    "title": "Pièces jointes",
+    "add": "Joindre",
+    "empty": "Des images et des fichiers, comme des PDF.",
+    "open": "Télécharger {name}",
+    "remove": "Retirer {name}",
+    "unsupported": "Seuls ces fichiers peuvent être joints : {types}.",
+    "tooLarge": "Les fichiers ne peuvent pas dépasser {mb} Mo.",
+    "unavailable": "Ce fichier n’est pas encore sur cet appareil. Connectez-vous à Internet pour le télécharger."
   }
 }

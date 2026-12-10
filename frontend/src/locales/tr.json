@@ -137,6 +137,15 @@
         "label": "Maksimum görsel boyutu (MB)",
         "hint": "Görseller yüklenmeden önce cihazda yeniden boyutlandırılır; sınır sonuca uygulanır."
       },
+      "max_file_mb": {
+        "label": "En büyük dosya boyutu (MB)",
+        "hint": "Görseller dışındaki eklenen dosyalar için geçerlidir. Ters proxy bu boyutta yüklemelere izin vermelidir."
+      },
+      "file_types": {
+        "label": "İzin verilen dosya türleri",
+        "hint": "Görseller dışında eklenebilecek dosyaların uzantıları, virgülle ayrılmış.",
+        "invalid": "Harf ve rakamlardan oluşan uzantıları virgülle ayırarak girin."
+      },
       "session_days": {
         "label": "Hareketsizlik sonrası oturumu kapatma süresi (gün)",
         "hint": "Kişilerin uygulamayı açmadan ne kadar süre oturumunun açık kalacağı. Her ziyaret bu süreyi sıfırlar."
@@ -286,7 +295,9 @@
         "m": "Varsayılan",
         "l": "Büyük",
         "xl": "Çok büyük"
-      }
+      },
+      "files": "İndirilen dosyalar bu cihazda {size} yer kaplıyor.",
+      "removeFiles": "İndirilen dosyaları kaldır"
     },
     "password": {
       "title": "Şifre",
@@ -885,6 +896,7 @@
       "heading": "Sayfanın bir bölümü için başlık",
       "text": "Birkaç satırlık açıklama",
       "link": "Bir sayfaya, veri kümesine veya web sitesine",
+      "image": "Alt yazılı bir resim",
       "divider": "Yatay bir çizgi"
     },
     "newDataset": "Yeni veri kümesi…",
@@ -914,6 +926,29 @@
     "archived": "“{name}” arşivde.",
     "missingTarget": "Kullanılamıyor",
     "datasetItems": "Veri kümesi · {count} öğe | Veri kümesi · {count} öğe",
-    "unsupported": "Bu blok türü sonraki bir sürümde gelecek."
+    "unsupported": "Bu blok türü sonraki bir sürümde gelecek.",
+    "pickImage": "Görsel seç",
+    "caption": "Alt yazı",
+    "captionPlaceholder": "Alt yazı ekle"
+  },
+  "images": {
+    "viewer": "Görsel",
+    "previous": "Önceki görsel",
+    "next": "Sonraki görsel",
+    "download": "Görseli indir",
+    "remove": "Görseli kaldır",
+    "unsupported": "Yalnızca JPEG, PNG, WebP ve GIF görselleri eklenebilir.",
+    "unreadable": "Bu görsel okunamadı.",
+    "too_large": "Görseller en fazla {mb} MB olabilir."
+  },
+  "files": {
+    "title": "Ekler",
+    "add": "Ekle",
+    "empty": "Görseller ve PDF gibi dosyalar.",
+    "open": "{name} dosyasını indir",
+    "remove": "{name} öğesini kaldır",
+    "unsupported": "Yalnızca şu dosyalar eklenebilir: {types}.",
+    "tooLarge": "Dosyalar en fazla {mb} MB olabilir.",
+    "unavailable": "Bu dosya henüz bu cihazda yok. İndirmek için internete bağlanın."
   }
 }

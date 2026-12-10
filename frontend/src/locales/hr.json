@@ -137,6 +137,15 @@
         "label": "Najveća veličina slike (MB)",
         "hint": "Slike se smanjuju na uređaju prije prijenosa; ograničenje se odnosi na rezultat."
       },
+      "max_file_mb": {
+        "label": "Najveća veličina datoteke (MB)",
+        "hint": "Odnosi se na priložene datoteke koje nisu slike. Obrnuti proxy mora dopuštati toliko velike uploade."
+      },
+      "file_types": {
+        "label": "Dopuštene vrste datoteka",
+        "hint": "Nastavci datoteka koje nisu slike, a mogu se priložiti, odvojeni zarezima.",
+        "invalid": "Unesite nastavke od slova i znamenki, odvojene zarezima."
+      },
       "session_days": {
         "label": "Odjava nakon neaktivnosti (dana)",
         "hint": "Koliko dugo osobe ostaju prijavljene bez otvaranja aplikacije. Svaki posjet ponovno pokreće odbrojavanje."
@@ -286,7 +295,9 @@
         "m": "Zadana",
         "l": "Velika",
         "xl": "Vrlo velika"
-      }
+      },
+      "files": "Preuzete datoteke zauzimaju {size} na ovom uređaju.",
+      "removeFiles": "Ukloni preuzete datoteke"
     },
     "password": {
       "title": "Zaporka",
@@ -885,6 +896,7 @@
       "heading": "Naslov za dio stranice",
       "text": "Nekoliko redaka objašnjenja",
       "link": "Na stranicu, skup podataka ili web-mjesto",
+      "image": "Slika s opisom",
       "divider": "Vodoravna crta"
     },
     "newDataset": "Novi skup podataka…",
@@ -914,6 +926,29 @@
     "archived": "„{name}” je u arhivi.",
     "missingTarget": "Nije dostupno",
     "datasetItems": "Skup podataka · {count} stavka | Skup podataka · {count} stavke | Skup podataka · {count} stavki",
-    "unsupported": "Ova vrsta bloka dolazi u kasnijoj verziji."
+    "unsupported": "Ova vrsta bloka dolazi u kasnijoj verziji.",
+    "pickImage": "Odaberite sliku",
+    "caption": "Opis",
+    "captionPlaceholder": "Dodajte opis"
+  },
+  "images": {
+    "viewer": "Slika",
+    "previous": "Prethodna slika",
+    "next": "Sljedeća slika",
+    "download": "Preuzmi sliku",
+    "remove": "Ukloni sliku",
+    "unsupported": "Mogu se dodati samo slike u formatu JPEG, PNG, WebP i GIF.",
+    "unreadable": "Ova se slika ne može pročitati.",
+    "too_large": "Slike mogu imati najviše {mb} MB."
+  },
+  "files": {
+    "title": "Privici",
+    "add": "Priloži",
+    "empty": "Slike i datoteke, na primjer PDF-ovi.",
+    "open": "Preuzmi {name}",
+    "remove": "Ukloni {name}",
+    "unsupported": "Mogu se priložiti samo ove datoteke: {types}.",
+    "tooLarge": "Datoteke mogu imati najviše {mb} MB.",
+    "unavailable": "Ove datoteke još nema na ovom uređaju. Povežite se s internetom da biste je preuzeli."
   }
 }

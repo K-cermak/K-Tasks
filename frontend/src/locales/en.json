@@ -137,6 +137,15 @@
         "label": "Maximum image size (MB)",
         "hint": "Images are resized on the device before upload; this applies to the result."
       },
+      "max_file_mb": {
+        "label": "Maximum file size (MB)",
+        "hint": "Applies to attached files other than images. The reverse proxy must allow uploads this large."
+      },
+      "file_types": {
+        "label": "Allowed file types",
+        "hint": "Extensions of the files other than images that can be attached, separated by commas.",
+        "invalid": "Enter extensions of letters and digits, separated by commas."
+      },
       "session_days": {
         "label": "Sign people out after inactivity (days)",
         "hint": "How long people stay signed in without opening the app. Each visit resets it."
@@ -286,7 +295,9 @@
         "m": "Default",
         "l": "Large",
         "xl": "Extra large"
-      }
+      },
+      "files": "Downloaded files take {size} on this device.",
+      "removeFiles": "Remove downloaded files"
     },
     "password": {
       "title": "Password",
@@ -885,6 +896,7 @@
       "heading": "A title for a part of the page",
       "text": "A few lines of explanation",
       "link": "To a page, a dataset or a website",
+      "image": "A picture with a caption",
       "divider": "A horizontal line"
     },
     "newDataset": "New dataset…",
@@ -914,6 +926,29 @@
     "archived": "“{name}” is archived.",
     "missingTarget": "Not available",
     "datasetItems": "Dataset · {count} item | Dataset · {count} items",
-    "unsupported": "This kind of block comes in a later version."
+    "unsupported": "This kind of block comes in a later version.",
+    "pickImage": "Choose an image",
+    "caption": "Caption",
+    "captionPlaceholder": "Add a caption"
+  },
+  "images": {
+    "viewer": "Image",
+    "previous": "Previous image",
+    "next": "Next image",
+    "download": "Download image",
+    "remove": "Remove image",
+    "unsupported": "Only JPEG, PNG, WebP and GIF images can be added.",
+    "unreadable": "This image could not be read.",
+    "too_large": "Images can be at most {mb} MB."
+  },
+  "files": {
+    "title": "Attachments",
+    "add": "Attach",
+    "empty": "Images and files, such as PDFs.",
+    "open": "Download {name}",
+    "remove": "Remove {name}",
+    "unsupported": "Only these files can be attached: {types}.",
+    "tooLarge": "Files can be at most {mb} MB.",
+    "unavailable": "This file is not on this device yet. Connect to the internet to download it."
   }
 }

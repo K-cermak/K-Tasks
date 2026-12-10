@@ -137,6 +137,15 @@
         "label": "Tamanho máximo da imagem (MB)",
         "hint": "As imagens são redimensionadas no dispositivo antes do envio; o limite vale para o resultado."
       },
+      "max_file_mb": {
+        "label": "Tamanho máximo do arquivo (MB)",
+        "hint": "Vale para arquivos anexados que não são imagens. O proxy reverso precisa permitir uploads desse tamanho."
+      },
+      "file_types": {
+        "label": "Tipos de arquivo permitidos",
+        "hint": "Extensões dos arquivos, exceto imagens, que podem ser anexados, separadas por vírgulas.",
+        "invalid": "Informe extensões com letras e dígitos, separadas por vírgulas."
+      },
       "session_days": {
         "label": "Desconectar após inatividade (dias)",
         "hint": "Por quanto tempo as pessoas continuam conectadas sem abrir o app. Cada acesso reinicia a contagem."
@@ -286,7 +295,9 @@
         "m": "Padrão",
         "l": "Grande",
         "xl": "Muito grande"
-      }
+      },
+      "files": "Os arquivos baixados ocupam {size} neste dispositivo.",
+      "removeFiles": "Remover arquivos baixados"
     },
     "password": {
       "title": "Senha",
@@ -885,6 +896,7 @@
       "heading": "Um título para uma parte da página",
       "text": "Algumas linhas de explicação",
       "link": "Para uma página, um conjunto de dados ou um site",
+      "image": "Uma imagem com legenda",
       "divider": "Uma linha horizontal"
     },
     "newDataset": "Novo conjunto de dados…",
@@ -914,6 +926,29 @@
     "archived": "“{name}” está arquivado.",
     "missingTarget": "Indisponível",
     "datasetItems": "Conjunto de dados · {count} item | Conjunto de dados · {count} itens",
-    "unsupported": "Este tipo de bloco virá em uma versão futura."
+    "unsupported": "Este tipo de bloco virá em uma versão futura.",
+    "pickImage": "Escolher uma imagem",
+    "caption": "Legenda",
+    "captionPlaceholder": "Adicione uma legenda"
+  },
+  "images": {
+    "viewer": "Imagem",
+    "previous": "Imagem anterior",
+    "next": "Próxima imagem",
+    "download": "Baixar imagem",
+    "remove": "Remover imagem",
+    "unsupported": "Só é possível adicionar imagens JPEG, PNG, WebP e GIF.",
+    "unreadable": "Não foi possível ler esta imagem.",
+    "too_large": "As imagens podem ter no máximo {mb} MB."
+  },
+  "files": {
+    "title": "Anexos",
+    "add": "Anexar",
+    "empty": "Imagens e arquivos, como PDFs.",
+    "open": "Baixar {name}",
+    "remove": "Remover {name}",
+    "unsupported": "Só é possível anexar estes arquivos: {types}.",
+    "tooLarge": "Os arquivos podem ter no máximo {mb} MB.",
+    "unavailable": "Este arquivo ainda não está neste dispositivo. Conecte-se à internet para baixá-lo."
   }
 }

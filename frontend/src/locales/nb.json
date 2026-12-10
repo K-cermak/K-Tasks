@@ -137,6 +137,15 @@
         "label": "Maksimal bildestørrelse (MB)",
         "hint": "Bildene skaleres ned på enheten før opplasting. Grensen gjelder resultatet."
       },
+      "max_file_mb": {
+        "label": "Maksimal filstørrelse (MB)",
+        "hint": "Gjelder vedlagte filer som ikke er bilder. Reverse proxyen må tillate opplastinger av denne størrelsen."
+      },
+      "file_types": {
+        "label": "Tillatte filtyper",
+        "hint": "Filendelser for filer som ikke er bilder og kan legges ved, atskilt med komma.",
+        "invalid": "Skriv inn filendelser med bokstaver og sifre, atskilt med komma."
+      },
       "session_days": {
         "label": "Logg ut etter inaktivitet (dager)",
         "hint": "Hvor lenge man forblir innlogget uten å åpne appen. Hvert besøk nullstiller tiden."
@@ -286,7 +295,9 @@
         "m": "Standard",
         "l": "Stor",
         "xl": "Ekstra stor"
-      }
+      },
+      "files": "Nedlastede filer tar {size} på denne enheten.",
+      "removeFiles": "Fjern nedlastede filer"
     },
     "password": {
       "title": "Passord",
@@ -885,6 +896,7 @@
       "heading": "En tittel for en del av siden",
       "text": "Noen linjer med forklaring",
       "link": "Til en side, et datasett eller et nettsted",
+      "image": "Et bilde med bildetekst",
       "divider": "En vannrett linje"
     },
     "newDataset": "Nytt datasett…",
@@ -914,6 +926,29 @@
     "archived": "«{name}» er arkivert.",
     "missingTarget": "Ikke tilgjengelig",
     "datasetItems": "Datasett · {count} element | Datasett · {count} elementer",
-    "unsupported": "Denne typen blokk kommer i en senere versjon."
+    "unsupported": "Denne typen blokk kommer i en senere versjon.",
+    "pickImage": "Velg et bilde",
+    "caption": "Bildetekst",
+    "captionPlaceholder": "Legg til en bildetekst"
+  },
+  "images": {
+    "viewer": "Bilde",
+    "previous": "Forrige bilde",
+    "next": "Neste bilde",
+    "download": "Last ned bildet",
+    "remove": "Fjern bildet",
+    "unsupported": "Bare JPEG-, PNG-, WebP- og GIF-bilder kan legges til.",
+    "unreadable": "Kunne ikke lese bildet.",
+    "too_large": "Bilder kan være på maks {mb} MB."
+  },
+  "files": {
+    "title": "Vedlegg",
+    "add": "Legg ved",
+    "empty": "Bilder og filer, for eksempel PDF-er.",
+    "open": "Last ned {name}",
+    "remove": "Fjern {name}",
+    "unsupported": "Bare disse filene kan legges ved: {types}.",
+    "tooLarge": "Filer kan være høyst {mb} MB.",
+    "unavailable": "Denne filen er ikke på denne enheten ennå. Koble til internett for å laste den ned."
   }
 }

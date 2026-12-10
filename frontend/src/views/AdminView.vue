@@ -62,6 +62,7 @@ type InstanceSettings = components['schemas']['InstanceSettings']
 const LIMITS = {
   trash_retention_days: { min: 0, max: 3650 },
   max_image_mb: { min: 1, max: 100 },
+  max_file_mb: { min: 1, max: 500 },
   session_days: { min: 1, max: 3650 },
 } as const
 type LimitKey = keyof typeof LIMITS
@@ -69,8 +70,11 @@ const limitKeys = Object.keys(LIMITS) as LimitKey[]
 const limits = ref<Record<LimitKey, string>>({
   trash_retention_days: '',
   max_image_mb: '',
+  max_file_mb: '',
   session_days: '',
 })
+const fileTypes = ref('')
+const fileTypesError = ref('')
 const savedRetention = ref(0)
 const limitErrors = ref<Partial<Record<LimitKey, string>>>({})
 const limitsSave = useSubmit()
@@ -79,8 +83,10 @@ function showLimits(s: InstanceSettings): void {
   limits.value = {
     trash_retention_days: String(s.trash_retention_days),
     max_image_mb: String(s.max_image_mb),
+    max_file_mb: String(s.max_file_mb),
     session_days: String(s.session_days),
   }
+  fileTypes.value = s.file_types.join(', ')
   savedRetention.value = s.trash_retention_days
 }
 
@@ -288,7 +294,16 @@ async function saveLimits(): Promise<void> {
       limitErrors.value[key] = i18n.t('admin.limits.range', { min, max })
     body[key] = value
   }
-  if (Object.keys(limitErrors.value).length) return
+  // Typed as a list such as "pdf, .docx ZIP"; sent without dots, in lower case.
+  const file_types = fileTypes.value
+    .toLowerCase()
+    .split(/[\s,;]+/)
+    .map((e) => e.replace(/^\./, ''))
+    .filter(Boolean)
+  fileTypesError.value = file_types.every((e) => /^[a-z0-9]{1,16}$/.test(e))
+    ? ''
+    : i18n.t('admin.limits.file_types.invalid')
+  if (Object.keys(limitErrors.value).length || fileTypesError.value) return
   const retention = body.trash_retention_days
   // Trashed things past the new period are purged within the hour, with no way back.
   if (retention > 0 && (savedRetention.value === 0 || retention < savedRetention.value)) {
@@ -301,7 +316,9 @@ async function saveLimits(): Promise<void> {
     if (!sure) return
   }
   await limitsSave.run(async () => {
-    showLimits(await call(() => api.PATCH('/api/v1/admin/settings', { body })))
+    showLimits(
+      await call(() => api.PATCH('/api/v1/admin/settings', { body: { ...body, file_types } })),
+    )
     await instance.load()
   })
   if (!limitsSave.error.value) snackbar.show(i18n.t('common.saved'))
@@ -679,21 +696,36 @@ onMounted(refresh)
     <section class="flex flex-col gap-3">
       <h2 class="ui-section-title">{{ $t('admin.limits.title') }}</h2>
       <form class="flex flex-col gap-4 sm:w-80" novalidate @submit.prevent="saveLimits">
-        <UiField
-          v-for="key in limitKeys"
-          :key="key"
-          :label="$t(`admin.limits.${key}.label`)"
-          :for="`limit-${key}`"
-          :hint="$t(`admin.limits.${key}.hint`)"
-          :error="limitErrors[key]"
-        >
-          <UiInput
-            :id="`limit-${key}`"
-            v-model="limits[key]"
-            inputmode="numeric"
-            :invalid="!!limitErrors[key]"
-          />
-        </UiField>
+        <template v-for="key in limitKeys" :key="key">
+          <UiField
+            :label="$t(`admin.limits.${key}.label`)"
+            :for="`limit-${key}`"
+            :hint="$t(`admin.limits.${key}.hint`)"
+            :error="limitErrors[key]"
+          >
+            <UiInput
+              :id="`limit-${key}`"
+              v-model="limits[key]"
+              inputmode="numeric"
+              :invalid="!!limitErrors[key]"
+            />
+          </UiField>
+          <UiField
+            v-if="key === 'max_file_mb'"
+            :label="$t('admin.limits.file_types.label')"
+            for="limit-file-types"
+            :hint="$t('admin.limits.file_types.hint')"
+            :error="fileTypesError"
+          >
+            <UiInput
+              id="limit-file-types"
+              v-model="fileTypes"
+              multiline
+              :invalid="!!fileTypesError"
+              data-testid="limit-file-types"
+            />
+          </UiField>
+        </template>
         <UiNotice v-if="limitsSave.error.value" tone="error">{{ limitsSave.error.value }}</UiNotice>
         <UiButton type="submit" class="self-start" :disabled="limitsSave.pending.value">
           {{ $t('common.save') }}

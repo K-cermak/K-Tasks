@@ -137,6 +137,15 @@
         "label": "Kích thước hình ảnh tối đa (MB)",
         "hint": "Hình ảnh được thu nhỏ trên thiết bị trước khi tải lên; giới hạn này áp dụng cho kết quả sau khi thu nhỏ."
       },
+      "max_file_mb": {
+        "label": "Dung lượng tệp tối đa (MB)",
+        "hint": "Áp dụng cho các tệp đính kèm không phải hình ảnh. Reverse proxy phải cho phép tải lên dung lượng lớn như vậy."
+      },
+      "file_types": {
+        "label": "Loại tệp được phép",
+        "hint": "Phần mở rộng của các tệp không phải hình ảnh có thể đính kèm, phân tách bằng dấu phẩy.",
+        "invalid": "Hãy nhập các phần mở rộng gồm chữ cái và chữ số, phân tách bằng dấu phẩy."
+      },
       "session_days": {
         "label": "Tự động đăng xuất sau thời gian không hoạt động (ngày)",
         "hint": "Khoảng thời gian người dùng vẫn được đăng nhập mà không cần mở ứng dụng. Mỗi lần truy cập sẽ tính lại từ đầu."
@@ -286,7 +295,9 @@
         "m": "Mặc định",
         "l": "Lớn",
         "xl": "Rất lớn"
-      }
+      },
+      "files": "Các tệp đã tải xuống chiếm {size} trên thiết bị này.",
+      "removeFiles": "Xóa các tệp đã tải xuống"
     },
     "password": {
       "title": "Mật khẩu",
@@ -885,6 +896,7 @@
       "heading": "Tiêu đề cho một phần của trang",
       "text": "Vài dòng giải thích",
       "link": "Đến một trang, bộ dữ liệu hoặc trang web",
+      "image": "Một hình ảnh kèm chú thích",
       "divider": "Một đường kẻ ngang"
     },
     "newDataset": "Bộ dữ liệu mới…",
@@ -914,6 +926,29 @@
     "archived": "“{name}” đã được lưu trữ.",
     "missingTarget": "Không khả dụng",
     "datasetItems": "Bộ dữ liệu · {count} mục",
-    "unsupported": "Loại khối này sẽ có trong phiên bản sau."
+    "unsupported": "Loại khối này sẽ có trong phiên bản sau.",
+    "pickImage": "Chọn hình ảnh",
+    "caption": "Chú thích",
+    "captionPlaceholder": "Thêm chú thích"
+  },
+  "images": {
+    "viewer": "Hình ảnh",
+    "previous": "Hình ảnh trước",
+    "next": "Hình ảnh tiếp theo",
+    "download": "Tải hình ảnh xuống",
+    "remove": "Xóa hình ảnh",
+    "unsupported": "Chỉ có thể thêm hình ảnh JPEG, PNG, WebP và GIF.",
+    "unreadable": "Không thể đọc hình ảnh này.",
+    "too_large": "Hình ảnh chỉ được có kích thước tối đa {mb} MB."
+  },
+  "files": {
+    "title": "Tệp đính kèm",
+    "add": "Đính kèm",
+    "empty": "Hình ảnh và tệp, chẳng hạn như PDF.",
+    "open": "Tải xuống {name}",
+    "remove": "Xóa {name}",
+    "unsupported": "Chỉ có thể đính kèm các tệp sau: {types}.",
+    "tooLarge": "Mỗi tệp có dung lượng tối đa {mb} MB.",
+    "unavailable": "Tệp này chưa có trên thiết bị này. Hãy kết nối internet để tải xuống."
   }
 }

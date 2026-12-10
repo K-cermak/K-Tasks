@@ -137,6 +137,15 @@
         "label": "Maksimal billedstørrelse (MB)",
         "hint": "Billeder gøres mindre på enheden før upload; grænsen gælder for resultatet."
       },
+      "max_file_mb": {
+        "label": "Maksimal filstørrelse (MB)",
+        "hint": "Gælder for vedhæftede filer, der ikke er billeder. Reverse proxyen skal tillade så store uploads."
+      },
+      "file_types": {
+        "label": "Tilladte filtyper",
+        "hint": "Filtypenavne på de filer, der ikke er billeder, og som kan vedhæftes, adskilt af kommaer.",
+        "invalid": "Angiv filtypenavne med bogstaver og tal, adskilt af kommaer."
+      },
       "session_days": {
         "label": "Log ud efter inaktivitet (dage)",
         "hint": "Hvor længe man forbliver logget ind uden at åbne appen. Hvert besøg nulstiller tiden."
@@ -286,7 +295,9 @@
         "m": "Standard",
         "l": "Stor",
         "xl": "Ekstra stor"
-      }
+      },
+      "files": "Downloadede filer fylder {size} på denne enhed.",
+      "removeFiles": "Fjern downloadede filer"
     },
     "password": {
       "title": "Adgangskode",
@@ -885,6 +896,7 @@
       "heading": "En titel til en del af siden",
       "text": "Et par linjers forklaring",
       "link": "Til en side, et datasæt eller et websted",
+      "image": "Et billede med billedtekst",
       "divider": "En vandret linje"
     },
     "newDataset": "Nyt datasæt…",
@@ -914,6 +926,29 @@
     "archived": "»{name}« er arkiveret.",
     "missingTarget": "Ikke tilgængelig",
     "datasetItems": "Datasæt · {count} element | Datasæt · {count} elementer",
-    "unsupported": "Denne type blok kommer i en senere version."
+    "unsupported": "Denne type blok kommer i en senere version.",
+    "pickImage": "Vælg et billede",
+    "caption": "Billedtekst",
+    "captionPlaceholder": "Tilføj en billedtekst"
+  },
+  "images": {
+    "viewer": "Billede",
+    "previous": "Forrige billede",
+    "next": "Næste billede",
+    "download": "Download billede",
+    "remove": "Fjern billede",
+    "unsupported": "Du kan kun tilføje JPEG-, PNG-, WebP- og GIF-billeder.",
+    "unreadable": "Billedet kunne ikke læses.",
+    "too_large": "Billeder må højst være {mb} MB."
+  },
+  "files": {
+    "title": "Vedhæftede filer",
+    "add": "Vedhæft",
+    "empty": "Billeder og filer, f.eks. PDF-filer.",
+    "open": "Download {name}",
+    "remove": "Fjern {name}",
+    "unsupported": "Kun disse filer kan vedhæftes: {types}.",
+    "tooLarge": "Filer må højst være {mb} MB.",
+    "unavailable": "Denne fil er ikke på denne enhed endnu. Opret forbindelse til internettet for at downloade den."
   }
 }

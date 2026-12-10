@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { formatBytes } from '@/format'
+import { downloadedFilesSize, removeDownloadedFiles } from '@/db/blobs'
 import { deviceSettings, setDeviceSettings } from '@/db/meta'
 import { db } from '@/db/schema'
 import { useSyncStore } from '@/stores/sync'
 import { parseTextSize, setTextSize, textSizes, type TextSize } from '@/textSize'
+import UiButton from '@/components/ui/UiButton.vue'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import UiField from '@/components/ui/UiField.vue'
 
@@ -12,13 +14,20 @@ const sync = useSyncStore()
 const onDemand = ref(false)
 const textSize = ref<TextSize>('m')
 const usage = ref<number | null>(null)
+const files = ref(0)
 
 onMounted(async () => {
   const settings = await deviceSettings(db)
   onDemand.value = settings.downloadOnDemand
   textSize.value = settings.textSize
   usage.value = (await navigator.storage?.estimate?.())?.usage ?? null
+  files.value = await downloadedFilesSize()
 })
+
+async function removeFiles(): Promise<void> {
+  await removeDownloadedFiles()
+  files.value = await downloadedFilesSize()
+}
 
 async function setOnDemand(value: boolean): Promise<void> {
   onDemand.value = value
@@ -67,6 +76,14 @@ async function chooseTextSize(event: Event): Promise<void> {
         <span class="text-label text-muted">{{ $t('settings.device.onDemandHint') }}</span>
       </span>
     </label>
+    <div class="flex flex-wrap items-center gap-3">
+      <span data-testid="device-files">
+        {{ $t('settings.device.files', { size: formatBytes(files) }) }}
+      </span>
+      <UiButton v-if="files > 0" size="sm" data-testid="remove-files" @click="removeFiles">
+        {{ $t('settings.device.removeFiles') }}
+      </UiButton>
+    </div>
     <p v-if="usage !== null" class="ui-meta" data-testid="device-usage">
       {{ $t('settings.device.usage', { size: formatBytes(usage) }) }}
     </p>

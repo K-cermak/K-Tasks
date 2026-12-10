@@ -137,6 +137,15 @@
         "label": "Dimensione massima delle immagini (MB)",
         "hint": "Le immagini vengono ridimensionate sul dispositivo prima del caricamento; il limite si applica al risultato."
       },
+      "max_file_mb": {
+        "label": "Dimensione massima dei file (MB)",
+        "hint": "Vale per i file allegati diversi dalle immagini. Il reverse proxy deve consentire upload di questa dimensione."
+      },
+      "file_types": {
+        "label": "Tipi di file consentiti",
+        "hint": "Estensioni dei file diversi dalle immagini che si possono allegare, separate da virgole.",
+        "invalid": "Inserisci estensioni di lettere e cifre, separate da virgole."
+      },
       "session_days": {
         "label": "Disconnetti dopo un periodo di inattività (giorni)",
         "hint": "Per quanto tempo le persone restano connesse senza aprire l’app. Ogni visita azzera il conteggio."
@@ -286,7 +295,9 @@
         "m": "Predefinite",
         "l": "Grandi",
         "xl": "Molto grandi"
-      }
+      },
+      "files": "I file scaricati occupano {size} su questo dispositivo.",
+      "removeFiles": "Rimuovi i file scaricati"
     },
     "password": {
       "title": "Password",
@@ -885,6 +896,7 @@
       "heading": "Un titolo per una parte della pagina",
       "text": "Qualche riga di spiegazione",
       "link": "A una pagina, un dataset o un sito web",
+      "image": "Un'immagine con didascalia",
       "divider": "Una linea orizzontale"
     },
     "newDataset": "Nuovo dataset…",
@@ -914,6 +926,29 @@
     "archived": "“{name}” è archiviato.",
     "missingTarget": "Non disponibile",
     "datasetItems": "Dataset · {count} elemento | Dataset · {count} elementi",
-    "unsupported": "Questo tipo di blocco arriverà in una versione successiva."
+    "unsupported": "Questo tipo di blocco arriverà in una versione successiva.",
+    "pickImage": "Scegli un'immagine",
+    "caption": "Didascalia",
+    "captionPlaceholder": "Aggiungi una didascalia"
+  },
+  "images": {
+    "viewer": "Immagine",
+    "previous": "Immagine precedente",
+    "next": "Immagine successiva",
+    "download": "Scarica immagine",
+    "remove": "Rimuovi immagine",
+    "unsupported": "Si possono aggiungere solo immagini JPEG, PNG, WebP e GIF.",
+    "unreadable": "Impossibile leggere questa immagine.",
+    "too_large": "Le immagini possono essere al massimo di {mb} MB."
+  },
+  "files": {
+    "title": "Allegati",
+    "add": "Allega",
+    "empty": "Immagini e file, come i PDF.",
+    "open": "Scarica {name}",
+    "remove": "Rimuovi {name}",
+    "unsupported": "Si possono allegare solo questi file: {types}.",
+    "tooLarge": "I file possono essere al massimo di {mb} MB.",
+    "unavailable": "Questo file non è ancora su questo dispositivo. Connettiti a internet per scaricarlo."
   }
 }

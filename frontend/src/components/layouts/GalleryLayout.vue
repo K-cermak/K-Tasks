@@ -8,7 +8,7 @@ import type { LocalItem } from '@/db/schema'
 import { useSelectionStore } from '@/stores/selection'
 import { longPress } from '@/composables/useLongPress'
 import ItemCard from './ItemCard.vue'
-import { clickSelects, subtaskCounts } from './shared'
+import { clickSelects, useCovers, subtaskCounts } from './shared'
 
 /**
  * The gallery layout of SPEC 6.5: cards of the chosen size in a masonry grid, as in K-Notes, two
@@ -30,6 +30,7 @@ const { evaluated, today } = useEvaluated(props.data, () => props.view)
 const items = computed(() => evaluated.value?.items ?? [])
 const order = computed(() => items.value.map((i) => i.id))
 const counts = computed(() => subtaskCounts(props.data.items.value))
+const covers = useCovers(props.data, () => props.view.card.cover)
 const dueId = computed(() => props.data.dataset.value?.due_property_id ?? null)
 const visible = computed(() => {
   const byId = new Map(props.data.properties.value.map((p) => [p.id, p]))
@@ -138,6 +139,7 @@ function onClick(event: MouseEvent, item: LocalItem): void {
       :options="data.optionById.value"
       :due-id="dueId"
       :subtasks="counts.get(place.item.id)"
+      :cover="covers.get(place.item.id)"
       :size="view.card.size"
       :selected="selection.has(place.item.id)"
       :current="openId === place.item.id"

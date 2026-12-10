@@ -137,6 +137,15 @@
         "label": "Maksymalny rozmiar obrazu (MB)",
         "hint": "Obrazy są zmniejszane na urządzeniu przed przesłaniem; limit dotyczy wyniku."
       },
+      "max_file_mb": {
+        "label": "Maksymalny rozmiar pliku (MB)",
+        "hint": "Dotyczy załączonych plików innych niż obrazy. Reverse proxy musi zezwalać na przesyłanie plików tej wielkości."
+      },
+      "file_types": {
+        "label": "Dozwolone typy plików",
+        "hint": "Rozszerzenia plików innych niż obrazy, które można załączyć, oddzielone przecinkami.",
+        "invalid": "Wpisz rozszerzenia z liter i cyfr, oddzielone przecinkami."
+      },
       "session_days": {
         "label": "Wylogowanie po bezczynności (liczba dni)",
         "hint": "Jak długo użytkownicy pozostają zalogowani bez otwierania aplikacji. Każda wizyta liczy ten czas od nowa."
@@ -286,7 +295,9 @@
         "m": "Domyślny",
         "l": "Duży",
         "xl": "Bardzo duży"
-      }
+      },
+      "files": "Pobrane pliki zajmują {size} na tym urządzeniu.",
+      "removeFiles": "Usuń pobrane pliki"
     },
     "password": {
       "title": "Hasło",
@@ -885,6 +896,7 @@
       "heading": "Tytuł części strony",
       "text": "Kilka linijek wyjaśnienia",
       "link": "Do strony, zbioru danych lub witryny",
+      "image": "Obraz z podpisem",
       "divider": "Pozioma linia"
     },
     "newDataset": "Nowy zbiór danych…",
@@ -914,6 +926,29 @@
     "archived": "„{name}” jest w archiwum.",
     "missingTarget": "Niedostępne",
     "datasetItems": "Zbiór danych · {count} element | Zbiór danych · {count} elementy | Zbiór danych · {count} elementów",
-    "unsupported": "Ten rodzaj bloku pojawi się w późniejszej wersji."
+    "unsupported": "Ten rodzaj bloku pojawi się w późniejszej wersji.",
+    "pickImage": "Wybierz obraz",
+    "caption": "Podpis",
+    "captionPlaceholder": "Dodaj podpis"
+  },
+  "images": {
+    "viewer": "Obraz",
+    "previous": "Poprzedni obraz",
+    "next": "Następny obraz",
+    "download": "Pobierz obraz",
+    "remove": "Usuń obraz",
+    "unsupported": "Można dodawać tylko obrazy JPEG, PNG, WebP i GIF.",
+    "unreadable": "Nie udało się odczytać tego obrazu.",
+    "too_large": "Obrazy mogą mieć maksymalnie {mb} MB."
+  },
+  "files": {
+    "title": "Załączniki",
+    "add": "Załącz",
+    "empty": "Obrazy i pliki, na przykład PDF-y.",
+    "open": "Pobierz {name}",
+    "remove": "Usuń {name}",
+    "unsupported": "Można załączyć tylko te pliki: {types}.",
+    "tooLarge": "Pliki mogą mieć najwyżej {mb} MB.",
+    "unavailable": "Tego pliku nie ma jeszcze na tym urządzeniu. Połącz się z internetem, aby go pobrać."
   }
 }
