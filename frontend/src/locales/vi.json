@@ -17,7 +17,9 @@
     "undo": "Hoàn tác",
     "done": "Xong",
     "save": "Lưu",
-    "saved": "Đã lưu thay đổi"
+    "saved": "Đã lưu thay đổi",
+    "noTimezone": "Không có múi giờ nào phù hợp.",
+    "add": "Thêm"
   },
   "account": {
     "displayName": "Tên hiển thị",
@@ -42,7 +44,11 @@
     "codeHint": "Nhập mã 6 chữ số từ ứng dụng xác thực hoặc một trong các mã khôi phục của bạn.",
     "code": "Mã",
     "verify": "Xác minh",
-    "invalidCode": "Mã không đúng."
+    "invalidCode": "Mã không đúng.",
+    "forgotLink": "Bạn quên mật khẩu?",
+    "resetIntro": "Nhập địa chỉ email của bạn. Nếu địa chỉ này thuộc về một tài khoản, đường liên kết để đặt mật khẩu mới sẽ được gửi đến.",
+    "resetSent": "Nếu địa chỉ này có tài khoản, đường liên kết đang được gửi đến. Đường liên kết có hiệu lực trong 24 giờ.",
+    "resetSubmit": "Gửi đường liên kết"
   },
   "register": {
     "title": "Tạo tài khoản",
@@ -71,7 +77,8 @@
       "once": "Dùng được một lần, đến hết {date}.",
       "anyone": "Bất kỳ ai có đường liên kết",
       "expires": "đến hết {date}",
-      "revoke": "Thu hồi lời mời"
+      "revoke": "Thu hồi lời mời",
+      "emailed": "Đường liên kết cũng đã được gửi qua email."
     },
     "users": {
       "title": "Người dùng",
@@ -178,6 +185,26 @@
       "mb": "Giới hạn (MB)",
       "defaultLabel": "Giới hạn mặc định cho mỗi người dùng (MB)",
       "defaultHint": "Để trống nếu không muốn giới hạn. Quản trị viên không bao giờ bị giới hạn."
+    },
+    "smtp": {
+      "title": "Email",
+      "intro": "Máy chủ thư dùng cho lời nhắc, đường liên kết mời và đặt lại mật khẩu. Nếu không có, ứng dụng sẽ không gửi email nào.",
+      "host": "Máy chủ thư",
+      "hostHint": "Để trống ô này và địa chỉ người gửi để tắt email.",
+      "security": "Bảo mật",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Không"
+      },
+      "port": "Cổng",
+      "portHint": "Để trống sẽ dùng cổng thông thường cho kiểu bảo mật đã chọn.",
+      "username": "Tên người dùng",
+      "password": "Mật khẩu",
+      "passwordKept": "Đã lưu mật khẩu. Để trống ô này nếu muốn giữ nguyên.",
+      "from": "Địa chỉ người gửi",
+      "testMail": "Gửi email thử",
+      "testMailSent": "Email thử đang được gửi đến {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Không thể kết nối với dịch vụ captcha. Hãy thử lại.",
     "captcha_secret_invalid": "Nhà cung cấp captcha không chấp nhận khóa bí mật này.",
     "captcha_site_key_required": "Hãy nhập khóa trang web.",
-    "captcha_secret_key_required": "Hãy nhập khóa bí mật."
+    "captcha_secret_key_required": "Hãy nhập khóa bí mật.",
+    "email_failed": "Không thể gửi email. Hãy kiểm tra cài đặt SMTP.",
+    "email_disabled": "Email chưa được thiết lập trên máy chủ này.",
+    "smtp_incomplete": "Hãy điền cả máy chủ thư và địa chỉ người gửi, hoặc để trống cả hai.",
+    "smtp_host_invalid": "Hãy nhập tên máy chủ thư không có dấu cách.",
+    "invalid_endpoint": "Địa chỉ thông báo đẩy của trình duyệt này không được phép."
   },
   "sync": {
     "idle": "Đang khởi động",
@@ -282,7 +314,14 @@
       "languageSystem": "Giống với thiết bị",
       "timeFormat": "Định dạng giờ",
       "hours24": "24 giờ",
-      "hours12": "12 giờ"
+      "hours12": "12 giờ",
+      "timezone": "Múi giờ",
+      "weekStart": "Tuần bắt đầu vào",
+      "monday": "Thứ Hai",
+      "sunday": "Chủ Nhật",
+      "emailReminders": "Gửi cả lời nhắc qua email",
+      "emailRemindersHint": "Đến {email}, ngoài thông báo.",
+      "timezoneHint": "Ngày đến hạn và lời nhắc dùng múi giờ này."
     },
     "storage": {
       "title": "Bộ nhớ",
@@ -302,7 +341,15 @@
         "xl": "Rất lớn"
       },
       "files": "Các tệp đã tải xuống chiếm {size} trên thiết bị này.",
-      "removeFiles": "Xóa các tệp đã tải xuống"
+      "removeFiles": "Xóa các tệp đã tải xuống",
+      "notifications": "Thông báo",
+      "notificationsIntro": "Lời nhắc xuất hiện dưới dạng thông báo trên mọi thiết bị mà bạn bật thông báo.",
+      "noPush": "Trình duyệt này không hỗ trợ thông báo.",
+      "pushDenied": "Thông báo đã bị chặn cho trang web này. Hãy cho phép trong phần cài đặt trang web của trình duyệt, rồi quay lại.",
+      "pushOn": "Lời nhắc sẽ được gửi đến thiết bị này.",
+      "pushTurnOn": "Bật thông báo",
+      "pushTurnOff": "Tắt thông báo",
+      "iosPush": "Trên iPhone và iPad, thông báo chỉ hoạt động trong ứng dụng đã được thêm vào Màn hình chính. Hãy thêm ứng dụng từ menu Chia sẻ trong Safari, mở ứng dụng từ đó rồi bật thông báo tại đây."
     },
     "password": {
       "title": "Mật khẩu",
@@ -797,7 +844,6 @@
     "addSubtask": "Thêm công việc con",
     "notes": "Ghi chú",
     "notesPlaceholder": "Thêm ghi chú…",
-    "noReminders": "Không có lời nhắc",
     "created": "Đã tạo {time}",
     "edited": "Đã sửa {time}",
     "duplicate": "Nhân bản",
@@ -966,5 +1012,41 @@
     "unsupported": "Chỉ có thể đính kèm các tệp sau: {types}.",
     "tooLarge": "Mỗi tệp có dung lượng tối đa {mb} MB.",
     "unavailable": "Tệp này chưa có trên thiết bị này. Hãy kết nối internet để tải xuống."
+  },
+  "reminders": {
+    "label": "Lời nhắc",
+    "add": "Thêm lời nhắc",
+    "custom": "Tùy chỉnh…",
+    "remove": "Xóa lời nhắc",
+    "before": {
+      "minutes": "{n} phút trước",
+      "hours": "{n} giờ trước",
+      "days": "{n} ngày trước"
+    },
+    "sameDay": "Trong ngày lúc {time}",
+    "dayBefore": "Ngày hôm trước lúc {time}",
+    "none": "Không có lời nhắc",
+    "unit": {
+      "minutes": "phút",
+      "hours": "giờ",
+      "days": "ngày"
+    },
+    "beforeWord": "trước",
+    "at": "lúc",
+    "atDue": "Đúng hạn",
+    "daysBefore": "{n} ngày trước lúc {time}",
+    "amount": "Trước bao lâu",
+    "unitLabel": "Đơn vị",
+    "daysLabel": "Số ngày trước",
+    "daysBeforeAt": "ngày trước, lúc",
+    "defaultsMenu": "Lời nhắc mặc định…",
+    "defaultsTitle": "Lời nhắc mặc định",
+    "defaultsIntro": "Các mục nhận những lời nhắc này khi lần đầu có ngày đến hạn. Lời nhắc cho ngày đến hạn có giờ được tính từ giờ đó; với ngày không có giờ thì đó là một thời điểm trong ngày.",
+    "withTime": "Ngày đến hạn có giờ",
+    "withDate": "Ngày đến hạn không có giờ"
+  },
+  "zone": {
+    "switch": "Dùng {device}",
+    "differs": "Thiết bị này đang ở {device}; hồ sơ của bạn dùng {profile}."
   }
 }

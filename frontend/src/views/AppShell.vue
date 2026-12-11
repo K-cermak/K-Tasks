@@ -9,6 +9,7 @@ import { useSessionStore } from '@/stores/session'
 import NavDrawer from '@/components/shell/NavDrawer.vue'
 import PullToSync from '@/components/shell/PullToSync.vue'
 import TopBar from '@/components/shell/TopBar.vue'
+import ZoneBanner from '@/components/shell/ZoneBanner.vue'
 import UiNotice from '@/components/ui/UiNotice.vue'
 import NewDatasetDialog from '@/components/datasets/NewDatasetDialog.vue'
 import ItemDetail from '@/components/items/ItemDetail.vue'
@@ -176,6 +177,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         {{ $t('pwa.dismiss') }}
       </button>
     </UiNotice>
+    <ZoneBanner />
     <UiNotice
       v-if="sync.storageFull"
       tone="warning"

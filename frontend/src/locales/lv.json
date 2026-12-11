@@ -17,7 +17,9 @@
     "undo": "Atsaukt",
     "done": "Gatavs",
     "save": "Saglabāt",
-    "saved": "Izmaiņas saglabātas"
+    "saved": "Izmaiņas saglabātas",
+    "noTimezone": "Neviena laika josla neatbilst.",
+    "add": "Pievienot"
   },
   "account": {
     "displayName": "Parādāmais vārds",
@@ -42,7 +44,11 @@
     "codeHint": "Ievadiet 6 ciparu kodu no autentificētāja lietotnes vai kādu no saviem atkopšanas kodiem.",
     "code": "Kods",
     "verify": "Apstiprināt",
-    "invalidCode": "Kods nav pareizs."
+    "invalidCode": "Kods nav pareizs.",
+    "forgotLink": "Aizmirsāt paroli?",
+    "resetIntro": "Ievadiet savu e-pasta adresi. Ja tā pieder kādam kontam, uz to tiks nosūtīta saite jaunas paroles iestatīšanai.",
+    "resetSent": "Ja šai adresei ir konts, saite jau ir ceļā. Tā ir derīga 24 stundas.",
+    "resetSubmit": "Nosūtīt saiti"
   },
   "register": {
     "title": "Konta izveide",
@@ -71,7 +77,8 @@
       "once": "Derīga vienu reizi, līdz {date}.",
       "anyone": "Ikviens, kam ir saite",
       "expires": "līdz {date}",
-      "revoke": "Atsaukt uzaicinājumu"
+      "revoke": "Atsaukt uzaicinājumu",
+      "emailed": "Saite tika nosūtīta arī pa e-pastu."
     },
     "users": {
       "title": "Lietotāji",
@@ -178,6 +185,26 @@
       "mb": "Ierobežojums (MB)",
       "defaultLabel": "Noklusējuma ierobežojums vienam lietotājam (MB)",
       "defaultHint": "Atstājiet tukšu, lai krātuve būtu neierobežota. Administratoriem ierobežojumu nav."
+    },
+    "smtp": {
+      "title": "E-pasts",
+      "intro": "Pasta serveris atgādinājumiem, uzaicinājuma saitēm un paroļu atiestatīšanai. Bez tā lietotne nesūta e-pastus.",
+      "host": "Pasta serveris",
+      "hostHint": "Lai izslēgtu e-pastu, atstājiet šo lauku un sūtītāja adresi tukšu.",
+      "security": "Drošība",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Nav"
+      },
+      "port": "Ports",
+      "portHint": "Ja tukšs, tiek izmantots izvēlētajai drošībai ierastais ports.",
+      "username": "Lietotājvārds",
+      "password": "Parole",
+      "passwordKept": "Parole ir saglabāta. Atstājiet šo lauku tukšu, lai to paturētu.",
+      "from": "Sūtītāja adrese",
+      "testMail": "Nosūtīt testa e-pastu",
+      "testMailSent": "Testa e-pasts ir ceļā uz {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Neizdevās sazināties ar captcha pakalpojumu. Mēģiniet vēlreiz.",
     "captcha_secret_invalid": "Captcha nodrošinātājs nepieņem šo slepeno atslēgu.",
     "captcha_site_key_required": "Ievadiet vietnes atslēgu.",
-    "captcha_secret_key_required": "Ievadiet slepeno atslēgu."
+    "captcha_secret_key_required": "Ievadiet slepeno atslēgu.",
+    "email_failed": "E-pastu neizdevās nosūtīt. Pārbaudiet SMTP iestatījumus.",
+    "email_disabled": "Šajā serverī e-pasts nav iestatīts.",
+    "smtp_incomplete": "Aizpildiet gan pasta serveri, gan sūtītāja adresi vai neko no tiem.",
+    "smtp_host_invalid": "Ievadiet pasta servera nosaukumu bez atstarpēm.",
+    "invalid_endpoint": "Šīs pārlūkprogrammas push adrese nav atļauta."
   },
   "sync": {
     "idle": "Sāk darbu",
@@ -282,7 +314,14 @@
       "languageSystem": "Tāda pati kā ierīcē",
       "timeFormat": "Laika formāts",
       "hours24": "24 stundu",
-      "hours12": "12 stundu"
+      "hours12": "12 stundu",
+      "timezone": "Laika josla",
+      "weekStart": "Nedēļas pirmā diena",
+      "monday": "Pirmdiena",
+      "sunday": "Svētdiena",
+      "emailReminders": "Sūtīt atgādinājumus arī pa e-pastu",
+      "emailRemindersHint": "Uz {email}, papildus paziņojumiem.",
+      "timezoneHint": "Termiņiem un atgādinājumiem tiek izmantota šī josla."
     },
     "storage": {
       "title": "Krātuve",
@@ -302,7 +341,15 @@
         "xl": "Ļoti liels"
       },
       "files": "Lejupielādētie faili šajā ierīcē aizņem {size}.",
-      "removeFiles": "Noņemt lejupielādētos failus"
+      "removeFiles": "Noņemt lejupielādētos failus",
+      "notifications": "Paziņojumi",
+      "notificationsIntro": "Atgādinājumi tiek rādīti kā paziņojumi katrā ierīcē, kurā tos ieslēdzat.",
+      "noPush": "Šī pārlūkprogramma neatbalsta paziņojumus.",
+      "pushDenied": "Paziņojumi šai vietnei ir bloķēti. Atļaujiet tos pārlūkprogrammas vietnes iestatījumos un pēc tam atgriezieties.",
+      "pushOn": "Atgādinājumi tiek saņemti šajā ierīcē.",
+      "pushTurnOn": "Ieslēgt paziņojumus",
+      "pushTurnOff": "Izslēgt paziņojumus",
+      "iosPush": "iPhone un iPad ierīcēs paziņojumi darbojas tikai sākuma ekrānam pievienotajā lietotnē. Pievienojiet to no Safari kopīgošanas izvēlnes, atveriet no turienes un šeit ieslēdziet paziņojumus."
     },
     "password": {
       "title": "Parole",
@@ -797,7 +844,6 @@
     "addSubtask": "Pievienot apakšuzdevumu",
     "notes": "Piezīmes",
     "notesPlaceholder": "Pievienojiet piezīmes…",
-    "noReminders": "Nav atgādinājumu",
     "created": "Izveidots {time}",
     "edited": "Rediģēts {time}",
     "duplicate": "Dublēt",
@@ -966,5 +1012,41 @@
     "unsupported": "Pievienot var tikai šos failus: {types}.",
     "tooLarge": "Faili var būt ne lielāki par {mb} MB.",
     "unavailable": "Šī faila vēl nav šajā ierīcē. Lai to lejupielādētu, izveidojiet savienojumu ar internetu."
+  },
+  "reminders": {
+    "label": "Atgādinājumi",
+    "add": "Pievienot atgādinājumu",
+    "custom": "Pielāgots…",
+    "remove": "Noņemt atgādinājumu",
+    "before": {
+      "minutes": "{n} minūtes iepriekš | {n} minūti iepriekš | {n} minūtes iepriekš",
+      "hours": "{n} stundas iepriekš | {n} stundu iepriekš | {n} stundas iepriekš",
+      "days": "{n} dienas iepriekš | {n} dienu iepriekš | {n} dienas iepriekš"
+    },
+    "sameDay": "Notikuma dienā plkst. {time}",
+    "dayBefore": "Dienu iepriekš plkst. {time}",
+    "none": "Nav atgādinājumu",
+    "unit": {
+      "minutes": "minūtes",
+      "hours": "stundas",
+      "days": "dienas"
+    },
+    "beforeWord": "iepriekš",
+    "at": "plkst.",
+    "atDue": "Termiņa laikā",
+    "daysBefore": "{n} dienas iepriekš plkst. {time} | {n} dienu iepriekš plkst. {time} | {n} dienas iepriekš plkst. {time}",
+    "amount": "Cik ilgi iepriekš",
+    "unitLabel": "Vienība",
+    "daysLabel": "Dienas iepriekš",
+    "daysBeforeAt": "dienas iepriekš, plkst.",
+    "defaultsMenu": "Noklusējuma atgādinājumi…",
+    "defaultsTitle": "Noklusējuma atgādinājumi",
+    "defaultsIntro": "Vienumi saņem šos atgādinājumus, kad tiem pirmoreiz tiek piešķirts termiņš. Atgādinājumi termiņam ar laiku tiek skaitīti no šī laika, bet termiņam tikai ar datumu tie ir diennakts laiks.",
+    "withTime": "Termiņš ar laiku",
+    "withDate": "Termiņš bez laika"
+  },
+  "zone": {
+    "switch": "Izmantot {device}",
+    "differs": "Šī ierīce atrodas joslā {device}, bet jūsu profilā tiek izmantota {profile}."
   }
 }

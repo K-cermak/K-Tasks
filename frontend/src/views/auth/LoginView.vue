@@ -39,6 +39,18 @@ function closeInstallHint(): void {
 
 const email = ref('')
 const password = ref('')
+// A reset link by e-mail, once an admin has set up a mail server (SPEC 10).
+const resetting = ref(false)
+const resetSent = ref(false)
+const reset = useSubmit()
+
+async function requestReset(): Promise<void> {
+  resetSent.value = false
+  const ok = await reset.run(() =>
+    call(() => api.POST('/api/v1/auth/password-reset/request', { body: { email: email.value } })),
+  )
+  if (ok) resetSent.value = true
+}
 // With two-factor on, the password step returns a pending token for the code step (SPEC 7).
 const pendingToken = ref<string | null>(null)
 const code = ref('')
@@ -136,6 +148,30 @@ async function submitCode(): Promise<void> {
         {{ $t('common.back') }}
       </button>
     </form>
+    <form
+      v-else-if="resetting"
+      class="flex flex-col gap-5"
+      novalidate
+      data-testid="reset-request"
+      @submit.prevent="requestReset"
+    >
+      <p class="text-muted">{{ $t('login.resetIntro') }}</p>
+      <UiField :label="$t('account.email')" for="reset-email">
+        <UiInput id="reset-email" v-model="email" type="email" autocomplete="username" required />
+      </UiField>
+      <UiNotice v-if="resetSent" tone="success">{{ $t('login.resetSent') }}</UiNotice>
+      <UiNotice v-if="reset.error.value" tone="error">{{ reset.error.value }}</UiNotice>
+      <UiButton type="submit" variant="primary" :loading="reset.pending.value">
+        {{ $t('login.resetSubmit') }}
+      </UiButton>
+      <button
+        type="button"
+        class="cursor-pointer self-start font-medium text-accent"
+        @click="((resetting = false), (resetSent = false))"
+      >
+        {{ $t('common.back') }}
+      </button>
+    </form>
     <template v-else>
       <form v-if="passwordLogin" class="flex flex-col gap-5" novalidate @submit.prevent="submit">
         <UiField :label="$t('account.email')" for="login-email">
@@ -171,7 +207,16 @@ async function submitCode(): Promise<void> {
       </form>
       <OidcButton v-if="instance.config?.oidc_enabled" :next="route.query.next" />
       <div class="flex flex-col gap-2 text-muted">
-        <p v-if="passwordLogin">{{ $t('login.forgot') }}</p>
+        <p v-if="passwordLogin && !instance.config?.email_enabled">{{ $t('login.forgot') }}</p>
+        <button
+          v-if="passwordLogin && instance.config?.email_enabled"
+          type="button"
+          class="cursor-pointer self-start font-medium text-accent"
+          data-testid="forgot-password"
+          @click="resetting = true"
+        >
+          {{ $t('login.forgotLink') }}
+        </button>
         <p v-if="instance.config?.registration_open && passwordLogin">
           {{ $t('login.noAccount') }}
           <RouterLink to="/register" class="font-medium text-accent">

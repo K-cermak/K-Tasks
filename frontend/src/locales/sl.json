@@ -17,7 +17,9 @@
     "undo": "Razveljavi",
     "done": "Končano",
     "save": "Shrani",
-    "saved": "Spremembe so shranjene"
+    "saved": "Spremembe so shranjene",
+    "noTimezone": "Noben časovni pas se ne ujema.",
+    "add": "Dodaj"
   },
   "account": {
     "displayName": "Prikazno ime",
@@ -42,7 +44,11 @@
     "codeHint": "Vnesite 6-mestno kodo iz aplikacije za preverjanje pristnosti ali eno od obnovitvenih kod.",
     "code": "Koda",
     "verify": "Preveri",
-    "invalidCode": "Koda ni pravilna."
+    "invalidCode": "Koda ni pravilna.",
+    "forgotLink": "Ste pozabili geslo?",
+    "resetIntro": "Vnesite svoj e-poštni naslov. Če pripada računu, vam bomo nanj poslali povezavo za nastavitev novega gesla.",
+    "resetSent": "Če za ta naslov obstaja račun, je povezava že na poti. Velja 24 ur.",
+    "resetSubmit": "Pošlji povezavo"
   },
   "register": {
     "title": "Ustvarite račun",
@@ -71,7 +77,8 @@
       "once": "Deluje enkrat, do {date}.",
       "anyone": "Kdor koli s povezavo",
       "expires": "do {date}",
-      "revoke": "Prekliči povabilo"
+      "revoke": "Prekliči povabilo",
+      "emailed": "Povezava je bila poslana tudi po e-pošti."
     },
     "users": {
       "title": "Uporabniki",
@@ -178,6 +185,26 @@
       "mb": "Omejitev v MB",
       "defaultLabel": "Privzeta omejitev na uporabnika (MB)",
       "defaultHint": "Za neomejeno pustite prazno. Skrbniki niso nikoli omejeni."
+    },
+    "smtp": {
+      "title": "E-pošta",
+      "intro": "Poštni strežnik za opomnike, povezave za povabila in ponastavitve gesel. Brez njega aplikacija ne pošilja e-pošte.",
+      "host": "Poštni strežnik",
+      "hostHint": "Če želite izklopiti e-pošto, pustite prazno to polje in naslov pošiljatelja.",
+      "security": "Varnost",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Brez"
+      },
+      "port": "Vrata",
+      "portHint": "Če je prazno, se uporabijo običajna vrata za izbrano varnost.",
+      "username": "Uporabniško ime",
+      "password": "Geslo",
+      "passwordKept": "Geslo je shranjeno. Če ga želite obdržati, pustite polje prazno.",
+      "from": "Naslov pošiljatelja",
+      "testMail": "Pošlji preizkusno e-pošto",
+      "testMailSent": "Preizkusno e-poštno sporočilo je na poti na {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Storitve captcha ni bilo mogoče doseči. Poskusite znova.",
     "captcha_secret_invalid": "Ponudnik captche ne sprejme tega skrivnega ključa.",
     "captcha_site_key_required": "Vnesite ključ spletnega mesta.",
-    "captcha_secret_key_required": "Vnesite skrivni ključ."
+    "captcha_secret_key_required": "Vnesite skrivni ključ.",
+    "email_failed": "E-poštnega sporočila ni bilo mogoče poslati. Preverite nastavitve SMTP.",
+    "email_disabled": "E-pošta na tem strežniku ni nastavljena.",
+    "smtp_incomplete": "Izpolnite poštni strežnik in naslov pošiljatelja ali pa nobenega.",
+    "smtp_host_invalid": "Ime poštnega strežnika vnesite brez presledkov.",
+    "invalid_endpoint": "Naslov za potisna obvestila tega brskalnika ni dovoljen."
   },
   "sync": {
     "idle": "Zaganjanje",
@@ -282,7 +314,14 @@
       "languageSystem": "Kot v napravi",
       "timeFormat": "Oblika časa",
       "hours24": "24-urna",
-      "hours12": "12-urna"
+      "hours12": "12-urna",
+      "timezone": "Časovni pas",
+      "weekStart": "Prvi dan v tednu",
+      "monday": "Ponedeljek",
+      "sunday": "Nedelja",
+      "emailReminders": "Opomnike pošiljaj tudi po e-pošti",
+      "emailRemindersHint": "Na {email}, poleg obvestil.",
+      "timezoneHint": "Roki in opomniki uporabljajo ta časovni pas."
     },
     "storage": {
       "title": "Shramba",
@@ -302,7 +341,15 @@
         "xl": "Zelo velika"
       },
       "files": "Prenesene datoteke zasedajo {size} v tej napravi.",
-      "removeFiles": "Odstrani prenesene datoteke"
+      "removeFiles": "Odstrani prenesene datoteke",
+      "notifications": "Obvestila",
+      "notificationsIntro": "Opomniki so prikazani kot obvestila v vsaki napravi, v kateri jih vklopite.",
+      "noPush": "Ta brskalnik ne podpira obvestil.",
+      "pushDenied": "Obvestila so za to spletno mesto blokirana. Dovolite jih v nastavitvah spletnega mesta v brskalniku in se vrnite.",
+      "pushOn": "Opomniki prihajajo v to napravo.",
+      "pushTurnOn": "Vklopi obvestila",
+      "pushTurnOff": "Izklopi obvestila",
+      "iosPush": "Na iPhonu in iPadu obvestila delujejo samo v aplikaciji, dodani na začetni zaslon. Dodajte jo prek menija Deli v Safariju, jo odprite od tam in tukaj vklopite obvestila."
     },
     "password": {
       "title": "Geslo",
@@ -797,7 +844,6 @@
     "addSubtask": "Dodaj podopravilo",
     "notes": "Opombe",
     "notesPlaceholder": "Dodajte opombe …",
-    "noReminders": "Brez opomnikov",
     "created": "Ustvarjeno {time}",
     "edited": "Urejeno {time}",
     "duplicate": "Podvoji",
@@ -966,5 +1012,41 @@
     "unsupported": "Pripnete lahko samo te datoteke: {types}.",
     "tooLarge": "Datoteke so lahko velike največ {mb} MB.",
     "unavailable": "Te datoteke še ni v tej napravi. Za prenos se povežite z internetom."
+  },
+  "reminders": {
+    "label": "Opomniki",
+    "add": "Dodaj opomnik",
+    "custom": "Po meri …",
+    "remove": "Odstrani opomnik",
+    "before": {
+      "minutes": "{n} minuto prej | {n} minuti prej | {n} minute prej | {n} minut prej",
+      "hours": "{n} uro prej | {n} uri prej | {n} ure prej | {n} ur prej",
+      "days": "{n} dan prej | {n} dneva prej | {n} dni prej | {n} dni prej"
+    },
+    "sameDay": "Na dan dogodka ob {time}",
+    "dayBefore": "Dan prej ob {time}",
+    "none": "Brez opomnikov",
+    "unit": {
+      "minutes": "minut",
+      "hours": "ur",
+      "days": "dni"
+    },
+    "beforeWord": "prej",
+    "at": "ob",
+    "atDue": "Ob roku",
+    "daysBefore": "{n} dan prej ob {time} | {n} dneva prej ob {time} | {n} dni prej ob {time} | {n} dni prej ob {time}",
+    "amount": "Koliko časa prej",
+    "unitLabel": "Enota",
+    "daysLabel": "Dni prej",
+    "daysBeforeAt": "dni prej, ob",
+    "defaultsMenu": "Privzeti opomniki …",
+    "defaultsTitle": "Privzeti opomniki",
+    "defaultsIntro": "Elementi dobijo te opomnike, ko prvič dobijo rok. Opomniki za rok z uro se štejejo od te ure; pri roku brez ure gre za uro v dnevu.",
+    "withTime": "Rok z uro",
+    "withDate": "Rok brez ure"
+  },
+  "zone": {
+    "switch": "Uporabi {device}",
+    "differs": "Ta naprava je v pasu {device}, vaš profil pa uporablja {profile}."
   }
 }

@@ -17,7 +17,9 @@
     "undo": "Urungkan",
     "done": "Selesai",
     "save": "Simpan",
-    "saved": "Perubahan disimpan"
+    "saved": "Perubahan disimpan",
+    "noTimezone": "Tidak ada zona waktu yang cocok.",
+    "add": "Tambahkan"
   },
   "account": {
     "displayName": "Nama tampilan",
@@ -42,7 +44,11 @@
     "codeHint": "Masukkan kode 6 digit dari aplikasi autentikator, atau salah satu kode pemulihan Anda.",
     "code": "Kode",
     "verify": "Verifikasi",
-    "invalidCode": "Kode salah."
+    "invalidCode": "Kode salah.",
+    "forgotLink": "Lupa sandi?",
+    "resetIntro": "Masukkan alamat email Anda. Jika alamat tersebut terdaftar di sebuah akun, link untuk menyetel sandi baru akan segera dikirim.",
+    "resetSent": "Jika alamat ini memiliki akun, link sedang dikirim. Link berlaku selama 24 jam.",
+    "resetSubmit": "Kirim link"
   },
   "register": {
     "title": "Buat akun",
@@ -71,7 +77,8 @@
       "once": "Berlaku sekali, hingga {date}.",
       "anyone": "Siapa saja yang memiliki link",
       "expires": "hingga {date}",
-      "revoke": "Cabut undangan"
+      "revoke": "Cabut undangan",
+      "emailed": "Link juga dikirim lewat email."
     },
     "users": {
       "title": "Pengguna",
@@ -178,6 +185,26 @@
       "mb": "Batas dalam MB",
       "defaultLabel": "Batas default per pengguna (MB)",
       "defaultHint": "Kosongkan untuk tanpa batas. Admin tidak pernah dibatasi."
+    },
+    "smtp": {
+      "title": "Email",
+      "intro": "Server email untuk pengingat, link undangan, dan reset sandi. Tanpa server email, aplikasi tidak mengirim email apa pun.",
+      "host": "Server email",
+      "hostHint": "Kosongkan kolom ini dan alamat pengirim untuk menonaktifkan email.",
+      "security": "Keamanan",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Tidak ada"
+      },
+      "port": "Port",
+      "portHint": "Jika kosong, port yang biasa untuk keamanan tersebut akan digunakan.",
+      "username": "Nama pengguna",
+      "password": "Sandi",
+      "passwordKept": "Sandi sudah disimpan. Biarkan kosong untuk mempertahankannya.",
+      "from": "Alamat pengirim",
+      "testMail": "Kirim email uji",
+      "testMailSent": "Email uji sedang dikirim ke {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Layanan captcha tidak dapat dihubungi. Coba lagi.",
     "captcha_secret_invalid": "Penyedia captcha tidak menerima kunci rahasia ini.",
     "captcha_site_key_required": "Masukkan kunci situs.",
-    "captcha_secret_key_required": "Masukkan kunci rahasia."
+    "captcha_secret_key_required": "Masukkan kunci rahasia.",
+    "email_failed": "Email tidak dapat dikirim. Periksa setelan SMTP.",
+    "email_disabled": "Email belum disiapkan di server ini.",
+    "smtp_incomplete": "Isi server email dan alamat pengirim, atau kosongkan keduanya.",
+    "smtp_host_invalid": "Masukkan nama server email tanpa spasi.",
+    "invalid_endpoint": "Alamat push browser ini tidak diizinkan."
   },
   "sync": {
     "idle": "Memulai",
@@ -282,7 +314,14 @@
       "languageSystem": "Sama dengan perangkat",
       "timeFormat": "Format waktu",
       "hours24": "24 jam",
-      "hours12": "12 jam"
+      "hours12": "12 jam",
+      "timezone": "Zona waktu",
+      "weekStart": "Minggu dimulai pada",
+      "monday": "Senin",
+      "sunday": "Minggu",
+      "emailReminders": "Kirim pengingat juga lewat email",
+      "emailRemindersHint": "Ke {email}, selain notifikasi.",
+      "timezoneHint": "Tenggat dan pengingat memakai zona ini."
     },
     "storage": {
       "title": "Penyimpanan",
@@ -302,7 +341,15 @@
         "xl": "Sangat besar"
       },
       "files": "Berkas yang diunduh memakan {size} di perangkat ini.",
-      "removeFiles": "Hapus berkas yang diunduh"
+      "removeFiles": "Hapus berkas yang diunduh",
+      "notifications": "Notifikasi",
+      "notificationsIntro": "Pengingat muncul sebagai notifikasi di setiap perangkat tempat Anda mengaktifkannya.",
+      "noPush": "Browser ini tidak mendukung notifikasi.",
+      "pushDenied": "Notifikasi diblokir untuk situs ini. Izinkan di setelan situs browser, lalu kembali ke sini.",
+      "pushOn": "Pengingat dikirim ke perangkat ini.",
+      "pushTurnOn": "Aktifkan notifikasi",
+      "pushTurnOff": "Nonaktifkan notifikasi",
+      "iosPush": "Di iPhone dan iPad, notifikasi hanya berfungsi di app yang ditambahkan ke Layar Utama. Tambahkan dari menu Bagikan di Safari, buka dari sana, lalu aktifkan notifikasi di sini."
     },
     "password": {
       "title": "Sandi",
@@ -797,7 +844,6 @@
     "addSubtask": "Tambah subtugas",
     "notes": "Catatan",
     "notesPlaceholder": "Tambahkan catatan…",
-    "noReminders": "Tidak ada pengingat",
     "created": "Dibuat {time}",
     "edited": "Diedit {time}",
     "duplicate": "Duplikasi",
@@ -966,5 +1012,41 @@
     "unsupported": "Hanya berkas ini yang dapat dilampirkan: {types}.",
     "tooLarge": "Ukuran berkas maksimal {mb} MB.",
     "unavailable": "Berkas ini belum ada di perangkat ini. Hubungkan ke internet untuk mengunduhnya."
+  },
+  "reminders": {
+    "label": "Pengingat",
+    "add": "Tambahkan pengingat",
+    "custom": "Kustom…",
+    "remove": "Hapus pengingat",
+    "before": {
+      "minutes": "{n} menit sebelumnya",
+      "hours": "{n} jam sebelumnya",
+      "days": "{n} hari sebelumnya"
+    },
+    "sameDay": "Pada hari itu pukul {time}",
+    "dayBefore": "Sehari sebelumnya pukul {time}",
+    "none": "Tanpa pengingat",
+    "unit": {
+      "minutes": "menit",
+      "hours": "jam",
+      "days": "hari"
+    },
+    "beforeWord": "sebelumnya",
+    "at": "pukul",
+    "atDue": "Pada waktu tenggat",
+    "daysBefore": "{n} hari sebelumnya pukul {time}",
+    "amount": "Berapa lama sebelumnya",
+    "unitLabel": "Satuan",
+    "daysLabel": "Hari sebelumnya",
+    "daysBeforeAt": "hari sebelumnya, pukul",
+    "defaultsMenu": "Pengingat default…",
+    "defaultsTitle": "Pengingat default",
+    "defaultsIntro": "Item mendapat pengingat ini saat pertama kali diberi tenggat. Pengingat untuk tenggat dengan waktu dihitung dari waktu tersebut; untuk tenggat tanpa waktu, pengingat berupa jam dalam sehari.",
+    "withTime": "Tenggat dengan waktu",
+    "withDate": "Tenggat tanpa waktu"
+  },
+  "zone": {
+    "switch": "Gunakan {device}",
+    "differs": "Perangkat ini berada di {device}; profil Anda memakai {profile}."
   }
 }

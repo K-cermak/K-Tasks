@@ -17,7 +17,9 @@
     "undo": "Visszavonás",
     "done": "Kész",
     "save": "Mentés",
-    "saved": "Módosítások mentve"
+    "saved": "Módosítások mentve",
+    "noTimezone": "Nincs egyező időzóna.",
+    "add": "Hozzáadás"
   },
   "account": {
     "displayName": "Megjelenített név",
@@ -42,7 +44,11 @@
     "codeHint": "Add meg a hitelesítő alkalmazásod 6 jegyű kódját vagy valamelyik helyreállítási kódodat.",
     "code": "Kód",
     "verify": "Ellenőrzés",
-    "invalidCode": "A kód nem megfelelő."
+    "invalidCode": "A kód nem megfelelő.",
+    "forgotLink": "Elfelejtetted a jelszavad?",
+    "resetIntro": "Add meg az e-mail-címedet. Ha tartozik hozzá fiók, elküldjük a linket, amellyel új jelszót állíthatsz be.",
+    "resetSent": "Ha a címhez tartozik fiók, a linket elküldtük. 24 óráig érvényes.",
+    "resetSubmit": "Link küldése"
   },
   "register": {
     "title": "Fiók létrehozása",
@@ -71,7 +77,8 @@
       "once": "Egyszer használható, lejárat: {date}.",
       "anyone": "Bárki, akinél a link van",
       "expires": "lejárat: {date}",
-      "revoke": "Meghívó visszavonása"
+      "revoke": "Meghívó visszavonása",
+      "emailed": "A linket e-mailben is elküldtük."
     },
     "users": {
       "title": "Felhasználók",
@@ -178,6 +185,26 @@
       "mb": "Korlát (MB)",
       "defaultLabel": "Alapértelmezett korlát felhasználónként (MB)",
       "defaultHint": "Hagyd üresen a korlátlan tárhelyhez. Az adminokra soha nem vonatkozik korlát."
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "A levelezőszerver az emlékeztetőkhöz, a meghívólinkekhez és a jelszó-visszaállításhoz. Enélkül az alkalmazás nem küld e-mailt.",
+      "host": "Levelezőszerver",
+      "hostHint": "Ha ezt és a feladó címét üresen hagyod, az e-mail ki lesz kapcsolva.",
+      "security": "Biztonság",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Nincs"
+      },
+      "port": "Port",
+      "portHint": "Üresen a választott biztonsághoz szokásos port lesz használva.",
+      "username": "Felhasználónév",
+      "password": "Jelszó",
+      "passwordKept": "Egy jelszó már el van mentve. Hagyd üresen a mezőt, ha meg akarod tartani.",
+      "from": "Feladó címe",
+      "testMail": "Teszt e-mail küldése",
+      "testMailSent": "Teszt e-mailt küldtünk ide: {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "A captchaszolgáltatás nem érhető el. Próbáld újra.",
     "captcha_secret_invalid": "A captchaszolgáltató nem fogadja el ezt a titkos kulcsot.",
     "captcha_site_key_required": "Add meg a webhelykulcsot.",
-    "captcha_secret_key_required": "Add meg a titkos kulcsot."
+    "captcha_secret_key_required": "Add meg a titkos kulcsot.",
+    "email_failed": "Az e-mailt nem sikerült elküldeni. Ellenőrizd az SMTP-beállításokat.",
+    "email_disabled": "Ezen a szerveren nincs beállítva e-mail.",
+    "smtp_incomplete": "Add meg a levelezőszervert és a feladó címét is, vagy egyiket se.",
+    "smtp_host_invalid": "A levelezőszerver nevét szóközök nélkül add meg.",
+    "invalid_endpoint": "Ennek a böngészőnek a push-címe nem engedélyezett."
   },
   "sync": {
     "idle": "Indítás",
@@ -282,7 +314,14 @@
       "languageSystem": "Az eszköz nyelve",
       "timeFormat": "Időformátum",
       "hours24": "24 órás",
-      "hours12": "12 órás"
+      "hours12": "12 órás",
+      "timezone": "Időzóna",
+      "weekStart": "A hét első napja",
+      "monday": "Hétfő",
+      "sunday": "Vasárnap",
+      "emailReminders": "Emlékeztetők küldése e-mailben is",
+      "emailRemindersHint": "Ide: {email}, az értesítések mellett.",
+      "timezoneHint": "A határidők és az emlékeztetők ezt az időzónát használják."
     },
     "storage": {
       "title": "Tárhely",
@@ -302,7 +341,15 @@
         "xl": "Nagyon nagy"
       },
       "files": "A letöltött fájlok {size} helyet foglalnak ezen az eszközön.",
-      "removeFiles": "Letöltött fájlok eltávolítása"
+      "removeFiles": "Letöltött fájlok eltávolítása",
+      "notifications": "Értesítések",
+      "notificationsIntro": "Az emlékeztetők értesítésként jelennek meg minden eszközön, amelyen bekapcsolod őket.",
+      "noPush": "Ez a böngésző nem támogatja az értesítéseket.",
+      "pushDenied": "Az értesítések le vannak tiltva ennél a webhelynél. Engedélyezd őket a böngésző webhelybeállításaiban, majd térj vissza.",
+      "pushOn": "Az emlékeztetők megérkeznek erre az eszközre.",
+      "pushTurnOn": "Értesítések bekapcsolása",
+      "pushTurnOff": "Értesítések kikapcsolása",
+      "iosPush": "iPhone-on és iPaden az értesítések csak a kezdőképernyőre helyezett alkalmazásban működnek. Add hozzá a Safari megosztás menüjéből, onnan nyisd meg, és kapcsold be itt az értesítéseket."
     },
     "password": {
       "title": "Jelszó",
@@ -797,7 +844,6 @@
     "addSubtask": "Részfeladat hozzáadása",
     "notes": "Jegyzetek",
     "notesPlaceholder": "Jegyzetek hozzáadása…",
-    "noReminders": "Nincs emlékeztető",
     "created": "Létrehozva: {time}",
     "edited": "Szerkesztve: {time}",
     "duplicate": "Duplikálás",
@@ -966,5 +1012,41 @@
     "unsupported": "Csak ezek a fájlok csatolhatók: {types}.",
     "tooLarge": "A fájlok legfeljebb {mb} MB méretűek lehetnek.",
     "unavailable": "Ez a fájl még nincs ezen az eszközön. A letöltéshez csatlakozz az internethez."
+  },
+  "reminders": {
+    "label": "Emlékeztetők",
+    "add": "Emlékeztető hozzáadása",
+    "custom": "Egyéni…",
+    "remove": "Emlékeztető eltávolítása",
+    "before": {
+      "minutes": "{n} perccel előtte | {n} perccel előtte",
+      "hours": "{n} órával előtte | {n} órával előtte",
+      "days": "{n} nappal előtte | {n} nappal előtte"
+    },
+    "sameDay": "Aznap {time}-kor",
+    "dayBefore": "Előző nap {time}-kor",
+    "none": "Nincs emlékeztető",
+    "unit": {
+      "minutes": "perccel",
+      "hours": "órával",
+      "days": "nappal"
+    },
+    "beforeWord": "előtte",
+    "at": "időpont:",
+    "atDue": "A határidő időpontjában",
+    "daysBefore": "{n} nappal előtte, {time}-kor | {n} nappal előtte, {time}-kor",
+    "amount": "Mennyivel előtte",
+    "unitLabel": "Mértékegység",
+    "daysLabel": "Hány nappal előtte",
+    "daysBeforeAt": "nappal előtte, ekkor:",
+    "defaultsMenu": "Alapértelmezett emlékeztetők…",
+    "defaultsTitle": "Alapértelmezett emlékeztetők",
+    "defaultsIntro": "A tételek akkor kapják ezeket az emlékeztetőket, amikor először kapnak határidőt. Az időponttal megadott határidő emlékeztetői ettől az időponttól számítanak, a csak dátumos határidőé pedig napszakot jelent.",
+    "withTime": "Határidő időponttal",
+    "withDate": "Határidő időpont nélkül"
+  },
+  "zone": {
+    "switch": "Váltás erre: {device}",
+    "differs": "Ez az eszköz itt van: {device}; a profilod ezt használja: {profile}."
   }
 }

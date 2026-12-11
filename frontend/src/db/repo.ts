@@ -179,6 +179,25 @@ async function siblingsOf(db: AppDatabase, entity: Entity, row: Record<string, u
     .toArray()
 }
 
+/**
+ * A dataset's default reminders, for an item that gets its first due date (SPEC 10); null when
+ * nothing changes, as for an item that has reminders of its own.
+ */
+async function defaultReminders(
+  db: AppDatabase,
+  datasetId: string,
+  before: Record<string, unknown>,
+  after: Record<string, unknown>,
+  reminders: unknown,
+): Promise<unknown[] | null> {
+  if (Array.isArray(reminders) && reminders.length) return null
+  const dataset = await db.datasets.get(datasetId)
+  const due = dataset?.due_property_id
+  if (!dataset || !due || before[due] || !after[due] || !dataset.default_reminders.length)
+    return null
+  return dataset.default_reminders
+}
+
 /** Makes a row and returns its ID. Item values go in as `value:<property id>` fields. */
 export async function create(
   entity: Entity,
@@ -207,8 +226,16 @@ export async function create(
       const ctx = await datasetContext(db, row.dataset_id as string)
       if (!('completed_at' in own) && isDone(row as Pick<LocalItem, 'values'>, ctx)) {
         row.completed_at = now
-        sent = { ...fields, completed_at: now }
+        sent = { ...sent, completed_at: now }
       }
+      const given = await defaultReminders(
+        db,
+        row.dataset_id as string,
+        {},
+        row.values as Record<string, unknown>,
+        row.reminders,
+      )
+      if (given) row.reminders = (sent = { ...sent, reminders: given }).reminders
     }
     await db.syncedTable(entity).put(row as never)
     await enqueueUpsert(db, entity, id, sent, 0)
@@ -247,6 +274,16 @@ export async function update(
         const was = isDone(row as Pick<LocalItem, 'values'>, ctx)
         const is = isDone({ values: patch.values as LocalItem['values'] }, ctx)
         if (was !== is) patch.completed_at = sent.completed_at = is ? Date.now() : null
+      }
+      if (!moving && !('reminders' in own) && Object.keys(values).length) {
+        const given = await defaultReminders(
+          db,
+          row.dataset_id as string,
+          row.values as Record<string, unknown>,
+          patch.values as Record<string, unknown>,
+          row.reminders,
+        )
+        if (given) patch.reminders = sent.reminders = given
       }
     }
     if (entity === 'dataset' && Object.keys(own).some((name) => name !== 'position')) {

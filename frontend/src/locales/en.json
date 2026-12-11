@@ -17,7 +17,9 @@
     "undo": "Undo",
     "done": "Done",
     "save": "Save",
-    "saved": "Changes saved"
+    "saved": "Changes saved",
+    "noTimezone": "No time zone matches.",
+    "add": "Add"
   },
   "account": {
     "displayName": "Display name",
@@ -42,7 +44,11 @@
     "codeHint": "Enter the 6-digit code from your authenticator app, or one of your recovery codes.",
     "code": "Code",
     "verify": "Verify",
-    "invalidCode": "The code is not correct."
+    "invalidCode": "The code is not correct.",
+    "forgotLink": "Forgot your password?",
+    "resetIntro": "Enter your e-mail address. If it belongs to an account, a link to set a new password is on its way.",
+    "resetSent": "If the address has an account, the link is on its way. It works for 24 hours.",
+    "resetSubmit": "Send the link"
   },
   "register": {
     "title": "Create an account",
@@ -71,7 +77,8 @@
       "once": "Works once, until {date}.",
       "anyone": "Anyone with the link",
       "expires": "until {date}",
-      "revoke": "Revoke invite"
+      "revoke": "Revoke invite",
+      "emailed": "The link was also sent by e-mail."
     },
     "users": {
       "title": "Users",
@@ -178,6 +185,26 @@
       "mb": "Limit in MB",
       "defaultLabel": "Default limit per user (MB)",
       "defaultHint": "Leave empty for unlimited. Admins are never limited."
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "The mail server for reminders, invite links and password resets. Without one, the app sends no e-mail.",
+      "host": "Mail server",
+      "hostHint": "Leave it and the sender address empty to turn e-mail off.",
+      "security": "Security",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "None"
+      },
+      "port": "Port",
+      "portHint": "Empty uses the usual port for the security.",
+      "username": "User name",
+      "password": "Password",
+      "passwordKept": "A password is saved. Leave this empty to keep it.",
+      "from": "Sender address",
+      "testMail": "Send a test e-mail",
+      "testMailSent": "A test e-mail is on its way to {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "The captcha service could not be reached. Try again.",
     "captcha_secret_invalid": "The captcha provider does not accept this secret key.",
     "captcha_site_key_required": "Enter the site key.",
-    "captcha_secret_key_required": "Enter the secret key."
+    "captcha_secret_key_required": "Enter the secret key.",
+    "email_failed": "The e-mail could not be sent. Check the SMTP settings.",
+    "email_disabled": "E-mail is not set up on this server.",
+    "smtp_incomplete": "Fill in both the mail server and the sender address, or neither.",
+    "smtp_host_invalid": "Enter the mail server's name without spaces.",
+    "invalid_endpoint": "This browser's push address is not allowed."
   },
   "sync": {
     "idle": "Starting",
@@ -282,7 +314,14 @@
       "languageSystem": "Same as the device",
       "timeFormat": "Time format",
       "hours24": "24-hour",
-      "hours12": "12-hour"
+      "hours12": "12-hour",
+      "timezone": "Time zone",
+      "weekStart": "Week starts on",
+      "monday": "Monday",
+      "sunday": "Sunday",
+      "emailReminders": "Send reminders by e-mail too",
+      "emailRemindersHint": "To {email}, in addition to notifications.",
+      "timezoneHint": "Due dates and reminders use this zone."
     },
     "storage": {
       "title": "Storage",
@@ -302,7 +341,15 @@
         "xl": "Extra large"
       },
       "files": "Downloaded files take {size} on this device.",
-      "removeFiles": "Remove downloaded files"
+      "removeFiles": "Remove downloaded files",
+      "notifications": "Notifications",
+      "notificationsIntro": "Reminders appear as notifications on every device where you turn them on.",
+      "noPush": "This browser does not support notifications.",
+      "pushDenied": "Notifications are blocked for this site. Allow them in the browser's site settings, then come back.",
+      "pushOn": "Reminders arrive on this device.",
+      "pushTurnOn": "Turn on notifications",
+      "pushTurnOff": "Turn off notifications",
+      "iosPush": "On iPhone and iPad, notifications work only in the app added to the Home Screen. Add it from the Share menu in Safari, open it from there and turn notifications on here."
     },
     "password": {
       "title": "Password",
@@ -797,7 +844,6 @@
     "addSubtask": "Add subtask",
     "notes": "Notes",
     "notesPlaceholder": "Add notes…",
-    "noReminders": "No reminders",
     "created": "Created {time}",
     "edited": "Edited {time}",
     "duplicate": "Duplicate",
@@ -966,5 +1012,41 @@
     "unsupported": "Only these files can be attached: {types}.",
     "tooLarge": "Files can be at most {mb} MB.",
     "unavailable": "This file is not on this device yet. Connect to the internet to download it."
+  },
+  "reminders": {
+    "label": "Reminders",
+    "add": "Add reminder",
+    "custom": "Custom…",
+    "remove": "Remove reminder",
+    "before": {
+      "minutes": "{n} minute before | {n} minutes before",
+      "hours": "{n} hour before | {n} hours before",
+      "days": "{n} day before | {n} days before"
+    },
+    "sameDay": "On the day at {time}",
+    "dayBefore": "The day before at {time}",
+    "none": "No reminders",
+    "unit": {
+      "minutes": "minutes",
+      "hours": "hours",
+      "days": "days"
+    },
+    "beforeWord": "before",
+    "at": "at",
+    "atDue": "At the due time",
+    "daysBefore": "{n} day before at {time} | {n} days before at {time}",
+    "amount": "How long before",
+    "unitLabel": "Unit",
+    "daysLabel": "Days before",
+    "daysBeforeAt": "days before, at",
+    "defaultsMenu": "Default reminders…",
+    "defaultsTitle": "Default reminders",
+    "defaultsIntro": "Items get these reminders when they first get a due date. Reminders for a due date with a time count from that time; those for a date alone are a time of day.",
+    "withTime": "Due date with a time",
+    "withDate": "Due date without a time"
+  },
+  "zone": {
+    "switch": "Use {device}",
+    "differs": "This device is in {device}; your profile uses {profile}."
   }
 }

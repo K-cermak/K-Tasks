@@ -17,7 +17,9 @@
     "undo": "Anulați",
     "done": "Gata",
     "save": "Salvați",
-    "saved": "Modificările au fost salvate"
+    "saved": "Modificările au fost salvate",
+    "noTimezone": "Niciun fus orar nu corespunde.",
+    "add": "Adăugați"
   },
   "account": {
     "displayName": "Nume afișat",
@@ -42,7 +44,11 @@
     "codeHint": "Introduceți codul de 6 cifre din aplicația de autentificare sau unul dintre codurile de recuperare.",
     "code": "Cod",
     "verify": "Verificați",
-    "invalidCode": "Codul nu este corect."
+    "invalidCode": "Codul nu este corect.",
+    "forgotLink": "Ați uitat parola?",
+    "resetIntro": "Introduceți adresa de e-mail. Dacă aparține unui cont, vi se va trimite un link pentru a seta o parolă nouă.",
+    "resetSent": "Dacă adresa are un cont, linkul a fost trimis. Este valabil 24 de ore.",
+    "resetSubmit": "Trimiteți linkul"
   },
   "register": {
     "title": "Creați un cont",
@@ -71,7 +77,8 @@
       "once": "Funcționează o singură dată, până la {date}.",
       "anyone": "Oricine are linkul",
       "expires": "până la {date}",
-      "revoke": "Revocați invitația"
+      "revoke": "Revocați invitația",
+      "emailed": "Linkul a fost trimis și prin e-mail."
     },
     "users": {
       "title": "Utilizatori",
@@ -178,6 +185,26 @@
       "mb": "Limită în MB",
       "defaultLabel": "Limita implicită per utilizator (MB)",
       "defaultHint": "Lăsați gol pentru stocare nelimitată. Administratorii nu sunt niciodată limitați."
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "Serverul de e-mail pentru mementouri, linkuri de invitație și resetări de parolă. Fără el, aplicația nu trimite e-mailuri.",
+      "host": "Server de e-mail",
+      "hostHint": "Lăsați-l gol, împreună cu adresa expeditorului, pentru a dezactiva e-mailul.",
+      "security": "Securitate",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Niciuna"
+      },
+      "port": "Port",
+      "portHint": "Dacă este gol, se folosește portul obișnuit pentru securitatea aleasă.",
+      "username": "Nume de utilizator",
+      "password": "Parolă",
+      "passwordKept": "O parolă este salvată. Lăsați câmpul gol pentru a o păstra.",
+      "from": "Adresa expeditorului",
+      "testMail": "Trimiteți un e-mail de test",
+      "testMailSent": "Un e-mail de test a fost trimis la {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Serviciul captcha nu a putut fi contactat. Încercați din nou.",
     "captcha_secret_invalid": "Furnizorul captcha nu acceptă această cheie secretă.",
     "captcha_site_key_required": "Introduceți cheia site-ului.",
-    "captcha_secret_key_required": "Introduceți cheia secretă."
+    "captcha_secret_key_required": "Introduceți cheia secretă.",
+    "email_failed": "E-mailul nu a putut fi trimis. Verificați setările SMTP.",
+    "email_disabled": "E-mailul nu este configurat pe acest server.",
+    "smtp_incomplete": "Completați atât serverul de e-mail, cât și adresa expeditorului, sau niciuna.",
+    "smtp_host_invalid": "Introduceți numele serverului de e-mail fără spații.",
+    "invalid_endpoint": "Adresa push a acestui browser nu este permisă."
   },
   "sync": {
     "idle": "Se pornește",
@@ -282,7 +314,14 @@
       "languageSystem": "La fel ca dispozitivul",
       "timeFormat": "Formatul orei",
       "hours24": "24 de ore",
-      "hours12": "12 ore"
+      "hours12": "12 ore",
+      "timezone": "Fus orar",
+      "weekStart": "Prima zi a săptămânii",
+      "monday": "Luni",
+      "sunday": "Duminică",
+      "emailReminders": "Trimiteți mementourile și prin e-mail",
+      "emailRemindersHint": "La {email}, pe lângă notificări.",
+      "timezoneHint": "Datele scadente și mementourile folosesc acest fus orar."
     },
     "storage": {
       "title": "Stocare",
@@ -302,7 +341,15 @@
         "xl": "Foarte mare"
       },
       "files": "Fișierele descărcate ocupă {size} pe acest dispozitiv.",
-      "removeFiles": "Elimină fișierele descărcate"
+      "removeFiles": "Elimină fișierele descărcate",
+      "notifications": "Notificări",
+      "notificationsIntro": "Mementourile apar ca notificări pe fiecare dispozitiv pe care le activați.",
+      "noPush": "Acest browser nu acceptă notificări.",
+      "pushDenied": "Notificările sunt blocate pentru acest site. Permiteți-le din setările site-ului din browser, apoi reveniți.",
+      "pushOn": "Mementourile ajung pe acest dispozitiv.",
+      "pushTurnOn": "Activați notificările",
+      "pushTurnOff": "Dezactivați notificările",
+      "iosPush": "Pe iPhone și iPad, notificările funcționează doar în aplicația adăugată pe ecranul principal. Adăugați-o din meniul Distribuie din Safari, deschideți-o de acolo și activați notificările aici."
     },
     "password": {
       "title": "Parolă",
@@ -797,7 +844,6 @@
     "addSubtask": "Adăugați o subsarcină",
     "notes": "Note",
     "notesPlaceholder": "Adăugați note…",
-    "noReminders": "Fără mementouri",
     "created": "Creat {time}",
     "edited": "Editat {time}",
     "duplicate": "Duplicați",
@@ -966,5 +1012,41 @@
     "unsupported": "Pot fi atașate doar aceste fișiere: {types}.",
     "tooLarge": "Fișierele pot avea cel mult {mb} MB.",
     "unavailable": "Acest fișier nu se află încă pe acest dispozitiv. Conectați-vă la internet pentru a-l descărca."
+  },
+  "reminders": {
+    "label": "Mementouri",
+    "add": "Adăugați un memento",
+    "custom": "Personalizat…",
+    "remove": "Eliminați mementoul",
+    "before": {
+      "minutes": "Cu {n} minut înainte | Cu {n} minute înainte | Cu {n} de minute înainte",
+      "hours": "Cu {n} oră înainte | Cu {n} ore înainte | Cu {n} de ore înainte",
+      "days": "Cu {n} zi înainte | Cu {n} zile înainte | Cu {n} de zile înainte"
+    },
+    "sameDay": "În aceeași zi, la {time}",
+    "dayBefore": "Cu o zi înainte, la {time}",
+    "none": "Fără mementouri",
+    "unit": {
+      "minutes": "minute",
+      "hours": "ore",
+      "days": "zile"
+    },
+    "beforeWord": "înainte",
+    "at": "la ora",
+    "atDue": "La ora scadenței",
+    "daysBefore": "Cu {n} zi înainte, la {time} | Cu {n} zile înainte, la {time} | Cu {n} de zile înainte, la {time}",
+    "amount": "Cu cât timp înainte",
+    "unitLabel": "Unitate",
+    "daysLabel": "Zile înainte",
+    "daysBeforeAt": "zile înainte, la ora",
+    "defaultsMenu": "Mementouri implicite…",
+    "defaultsTitle": "Mementouri implicite",
+    "defaultsIntro": "Elementele primesc aceste mementouri când li se setează prima dată o dată scadentă. Mementourile pentru o dată scadentă cu oră se numără de la acea oră; cele pentru o dată fără oră sunt o oră a zilei.",
+    "withTime": "Dată scadentă cu oră",
+    "withDate": "Dată scadentă fără oră"
+  },
+  "zone": {
+    "switch": "Folosiți {device}",
+    "differs": "Acest dispozitiv este în {device}; profilul dvs. folosește {profile}."
   }
 }

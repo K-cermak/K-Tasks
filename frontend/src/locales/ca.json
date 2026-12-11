@@ -17,7 +17,9 @@
     "undo": "Desfés",
     "done": "Fet",
     "save": "Desa",
-    "saved": "S’han desat els canvis"
+    "saved": "S’han desat els canvis",
+    "noTimezone": "No hi ha cap zona horària que coincideixi.",
+    "add": "Afegeix"
   },
   "account": {
     "displayName": "Nom visible",
@@ -42,7 +44,11 @@
     "codeHint": "Introdueix el codi de 6 xifres de l’aplicació d’autenticació o un dels teus codis de recuperació.",
     "code": "Codi",
     "verify": "Verifica",
-    "invalidCode": "El codi no és correcte."
+    "invalidCode": "El codi no és correcte.",
+    "forgotLink": "Has oblidat la contrasenya?",
+    "resetIntro": "Introdueix la teva adreça electrònica. Si pertany a un compte, t’enviarem un enllaç per definir una contrasenya nova.",
+    "resetSent": "Si l’adreça té un compte, l’enllaç ja és de camí. És vàlid durant 24 hores.",
+    "resetSubmit": "Envia l’enllaç"
   },
   "register": {
     "title": "Crea un compte",
@@ -71,7 +77,8 @@
       "once": "Funciona una sola vegada, fins al {date}.",
       "anyone": "Qualsevol persona amb l’enllaç",
       "expires": "fins al {date}",
-      "revoke": "Revoca la invitació"
+      "revoke": "Revoca la invitació",
+      "emailed": "L’enllaç també s’ha enviat per correu electrònic."
     },
     "users": {
       "title": "Usuaris",
@@ -178,6 +185,26 @@
       "mb": "Límit en MB",
       "defaultLabel": "Límit per defecte per usuari (MB)",
       "defaultHint": "Deixa-ho en blanc per no posar cap límit. Els administradors no tenen mai límit."
+    },
+    "smtp": {
+      "title": "Correu electrònic",
+      "intro": "El servidor de correu per als recordatoris, els enllaços d’invitació i el restabliment de contrasenyes. Sense servidor, l’aplicació no envia cap correu.",
+      "host": "Servidor de correu",
+      "hostHint": "Deixa’l buit, juntament amb l’adreça del remitent, per desactivar el correu electrònic.",
+      "security": "Seguretat",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Cap"
+      },
+      "port": "Port",
+      "portHint": "Si és buit, es fa servir el port habitual per a aquesta seguretat.",
+      "username": "Nom d’usuari",
+      "password": "Contrasenya",
+      "passwordKept": "Hi ha una contrasenya desada. Deixa aquest camp buit per conservar-la.",
+      "from": "Adreça del remitent",
+      "testMail": "Envia un correu de prova",
+      "testMailSent": "S’ha enviat un correu de prova a {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "No s’ha pogut connectar amb el servei de captcha. Torna-ho a provar.",
     "captcha_secret_invalid": "El proveïdor del captcha no accepta aquesta clau secreta.",
     "captcha_site_key_required": "Introdueix la clau del lloc.",
-    "captcha_secret_key_required": "Introdueix la clau secreta."
+    "captcha_secret_key_required": "Introdueix la clau secreta.",
+    "email_failed": "No s’ha pogut enviar el correu. Comprova la configuració SMTP.",
+    "email_disabled": "El correu electrònic no està configurat en aquest servidor.",
+    "smtp_incomplete": "Omple tant el servidor de correu com l’adreça del remitent, o cap dels dos.",
+    "smtp_host_invalid": "Introdueix el nom del servidor de correu sense espais.",
+    "invalid_endpoint": "L’adreça de notificacions d’aquest navegador no està permesa."
   },
   "sync": {
     "idle": "S’està iniciant",
@@ -282,7 +314,14 @@
       "languageSystem": "La mateixa que el dispositiu",
       "timeFormat": "Format de l’hora",
       "hours24": "24 hores",
-      "hours12": "12 hores"
+      "hours12": "12 hores",
+      "timezone": "Zona horària",
+      "weekStart": "La setmana comença el",
+      "monday": "Dilluns",
+      "sunday": "Diumenge",
+      "emailReminders": "Envia també els recordatoris per correu electrònic",
+      "emailRemindersHint": "A {email}, a més de les notificacions.",
+      "timezoneHint": "Les dates de venciment i els recordatoris fan servir aquesta zona."
     },
     "storage": {
       "title": "Emmagatzematge",
@@ -302,7 +341,15 @@
         "xl": "Molt gran"
       },
       "files": "Els fitxers baixats ocupen {size} en aquest dispositiu.",
-      "removeFiles": "Elimina els fitxers baixats"
+      "removeFiles": "Elimina els fitxers baixats",
+      "notifications": "Notificacions",
+      "notificationsIntro": "Els recordatoris apareixen com a notificacions a cada dispositiu on les activis.",
+      "noPush": "Aquest navegador no admet notificacions.",
+      "pushDenied": "Les notificacions estan bloquejades per a aquest lloc. Permet-les a la configuració del lloc del navegador i després torna aquí.",
+      "pushOn": "Els recordatoris arriben a aquest dispositiu.",
+      "pushTurnOn": "Activa les notificacions",
+      "pushTurnOff": "Desactiva les notificacions",
+      "iosPush": "A l’iPhone i l’iPad, les notificacions només funcionen a l’app afegida a la pantalla d’inici. Afegeix-la des del menú Comparteix al Safari, obre-la des d’allà i activa aquí les notificacions."
     },
     "password": {
       "title": "Contrasenya",
@@ -797,7 +844,6 @@
     "addSubtask": "Afegeix una subtasca",
     "notes": "Notes",
     "notesPlaceholder": "Afegeix notes…",
-    "noReminders": "Cap recordatori",
     "created": "Creat {time}",
     "edited": "Editat {time}",
     "duplicate": "Duplica",
@@ -966,5 +1012,41 @@
     "unsupported": "Només es poden adjuntar aquests fitxers: {types}.",
     "tooLarge": "Els fitxers poden fer {mb} MB com a màxim.",
     "unavailable": "Aquest fitxer encara no és en aquest dispositiu. Connecta’t a internet per baixar-lo."
+  },
+  "reminders": {
+    "label": "Recordatoris",
+    "add": "Afegeix un recordatori",
+    "custom": "Personalitza…",
+    "remove": "Elimina el recordatori",
+    "before": {
+      "minutes": "{n} minut abans | {n} minuts abans",
+      "hours": "{n} hora abans | {n} hores abans",
+      "days": "{n} dia abans | {n} dies abans"
+    },
+    "sameDay": "El mateix dia a les {time}",
+    "dayBefore": "El dia abans a les {time}",
+    "none": "Cap recordatori",
+    "unit": {
+      "minutes": "minuts",
+      "hours": "hores",
+      "days": "dies"
+    },
+    "beforeWord": "abans",
+    "at": "a les",
+    "atDue": "A l’hora de venciment",
+    "daysBefore": "{n} dia abans a les {time} | {n} dies abans a les {time}",
+    "amount": "Quant abans",
+    "unitLabel": "Unitat",
+    "daysLabel": "Dies abans",
+    "daysBeforeAt": "dies abans, a les",
+    "defaultsMenu": "Recordatoris per defecte…",
+    "defaultsTitle": "Recordatoris per defecte",
+    "defaultsIntro": "Els elements reben aquests recordatoris quan se’ls assigna una data de venciment per primera vegada. Els recordatoris d’una data de venciment amb hora es compten des d’aquesta hora; els d’una data sense hora són una hora del dia.",
+    "withTime": "Data de venciment amb hora",
+    "withDate": "Data de venciment sense hora"
+  },
+  "zone": {
+    "switch": "Fes servir {device}",
+    "differs": "Aquest dispositiu és a {device}; el teu perfil fa servir {profile}."
   }
 }

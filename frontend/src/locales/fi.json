@@ -17,7 +17,9 @@
     "undo": "Kumoa",
     "done": "Valmis",
     "save": "Tallenna",
-    "saved": "Muutokset tallennettu"
+    "saved": "Muutokset tallennettu",
+    "noTimezone": "Yksikään aikavyöhyke ei vastaa hakua.",
+    "add": "Lisää"
   },
   "account": {
     "displayName": "Näyttönimi",
@@ -42,7 +44,11 @@
     "codeHint": "Anna todennussovelluksen 6-numeroinen koodi tai jokin palautuskoodeistasi.",
     "code": "Koodi",
     "verify": "Vahvista",
-    "invalidCode": "Koodi on väärä."
+    "invalidCode": "Koodi on väärä.",
+    "forgotLink": "Unohditko salasanan?",
+    "resetIntro": "Anna sähköpostiosoitteesi. Jos se kuuluu tilille, saat linkin uuden salasanan asettamista varten.",
+    "resetSent": "Jos osoitteella on tili, linkki on matkalla. Se toimii 24 tuntia.",
+    "resetSubmit": "Lähetä linkki"
   },
   "register": {
     "title": "Luo tili",
@@ -71,7 +77,8 @@
       "once": "Toimii kerran, {date} asti.",
       "anyone": "Kuka tahansa linkin saanut",
       "expires": "{date} asti",
-      "revoke": "Peru kutsu"
+      "revoke": "Peru kutsu",
+      "emailed": "Linkki lähetettiin myös sähköpostitse."
     },
     "users": {
       "title": "Käyttäjät",
@@ -178,6 +185,26 @@
       "mb": "Raja (MB)",
       "defaultLabel": "Oletusraja käyttäjää kohden (MB)",
       "defaultHint": "Tyhjä tarkoittaa rajatonta. Ylläpitäjiä ei koskaan rajoiteta."
+    },
+    "smtp": {
+      "title": "Sähköposti",
+      "intro": "Sähköpostipalvelin muistutuksia, kutsulinkkejä ja salasanan palautuksia varten. Ilman sitä sovellus ei lähetä sähköpostia.",
+      "host": "Sähköpostipalvelin",
+      "hostHint": "Jätä tämä ja lähettäjän osoite tyhjiksi, jos haluat poistaa sähköpostin käytöstä.",
+      "security": "Suojaus",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Ei mitään"
+      },
+      "port": "Portti",
+      "portHint": "Tyhjänä käytetään valitun suojauksen tavallista porttia.",
+      "username": "Käyttäjänimi",
+      "password": "Salasana",
+      "passwordKept": "Salasana on tallennettu. Jätä kenttä tyhjäksi, jos haluat säilyttää sen.",
+      "from": "Lähettäjän osoite",
+      "testMail": "Lähetä testiviesti",
+      "testMailSent": "Testiviesti on matkalla osoitteeseen {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Captcha-palveluun ei saatu yhteyttä. Yritä uudelleen.",
     "captcha_secret_invalid": "Captcha-palvelu ei hyväksy tätä salaista avainta.",
     "captcha_site_key_required": "Anna sivuston avain.",
-    "captcha_secret_key_required": "Anna salainen avain."
+    "captcha_secret_key_required": "Anna salainen avain.",
+    "email_failed": "Sähköpostia ei voitu lähettää. Tarkista SMTP-asetukset.",
+    "email_disabled": "Sähköpostia ei ole määritetty tällä palvelimella.",
+    "smtp_incomplete": "Täytä sekä sähköpostipalvelin että lähettäjän osoite tai jätä molemmat tyhjiksi.",
+    "smtp_host_invalid": "Anna sähköpostipalvelimen nimi ilman välilyöntejä.",
+    "invalid_endpoint": "Tämän selaimen push-osoitetta ei sallita."
   },
   "sync": {
     "idle": "Käynnistyy",
@@ -282,7 +314,14 @@
       "languageSystem": "Sama kuin laitteessa",
       "timeFormat": "Ajan muoto",
       "hours24": "24 tuntia",
-      "hours12": "12 tuntia"
+      "hours12": "12 tuntia",
+      "timezone": "Aikavyöhyke",
+      "weekStart": "Viikon ensimmäinen päivä",
+      "monday": "Maanantai",
+      "sunday": "Sunnuntai",
+      "emailReminders": "Lähetä muistutukset myös sähköpostitse",
+      "emailRemindersHint": "Osoitteeseen {email} ilmoitusten lisäksi.",
+      "timezoneHint": "Eräpäivät ja muistutukset käyttävät tätä aikavyöhykettä."
     },
     "storage": {
       "title": "Tallennustila",
@@ -302,7 +341,15 @@
         "xl": "Erittäin suuri"
       },
       "files": "Ladatut tiedostot vievät tällä laitteella {size}.",
-      "removeFiles": "Poista ladatut tiedostot"
+      "removeFiles": "Poista ladatut tiedostot",
+      "notifications": "Ilmoitukset",
+      "notificationsIntro": "Muistutukset näkyvät ilmoituksina kaikilla laitteilla, joilla otat ne käyttöön.",
+      "noPush": "Tämä selain ei tue ilmoituksia.",
+      "pushDenied": "Ilmoitukset on estetty tältä sivustolta. Salli ne selaimen sivustoasetuksista ja palaa sitten tänne.",
+      "pushOn": "Muistutukset tulevat tälle laitteelle.",
+      "pushTurnOn": "Ota ilmoitukset käyttöön",
+      "pushTurnOff": "Poista ilmoitukset käytöstä",
+      "iosPush": "iPhonessa ja iPadissa ilmoitukset toimivat vain Koti-valikkoon lisätyssä sovelluksessa. Lisää se Safarin jakovalikosta, avaa se sieltä ja ota ilmoitukset käyttöön täällä."
     },
     "password": {
       "title": "Salasana",
@@ -797,7 +844,6 @@
     "addSubtask": "Lisää alitehtävä",
     "notes": "Muistiinpanot",
     "notesPlaceholder": "Lisää muistiinpanoja…",
-    "noReminders": "Ei muistutuksia",
     "created": "Luotu {time}",
     "edited": "Muokattu {time}",
     "duplicate": "Monista",
@@ -966,5 +1012,41 @@
     "unsupported": "Vain nämä tiedostot voi liittää: {types}.",
     "tooLarge": "Tiedostot saavat olla enintään {mb} Mt.",
     "unavailable": "Tämä tiedosto ei ole vielä tällä laitteella. Muodosta internetyhteys ladataksesi sen."
+  },
+  "reminders": {
+    "label": "Muistutukset",
+    "add": "Lisää muistutus",
+    "custom": "Muokattu…",
+    "remove": "Poista muistutus",
+    "before": {
+      "minutes": "{n} minuutti ennen | {n} minuuttia ennen",
+      "hours": "{n} tunti ennen | {n} tuntia ennen",
+      "days": "{n} päivä ennen | {n} päivää ennen"
+    },
+    "sameDay": "Samana päivänä klo {time}",
+    "dayBefore": "Edellisenä päivänä klo {time}",
+    "none": "Ei muistutuksia",
+    "unit": {
+      "minutes": "minuuttia",
+      "hours": "tuntia",
+      "days": "päivää"
+    },
+    "beforeWord": "ennen",
+    "at": "klo",
+    "atDue": "Eräpäivänä",
+    "daysBefore": "{n} päivä ennen klo {time} | {n} päivää ennen klo {time}",
+    "amount": "Kuinka kauan ennen",
+    "unitLabel": "Yksikkö",
+    "daysLabel": "Päivää ennen",
+    "daysBeforeAt": "päivää ennen, klo",
+    "defaultsMenu": "Oletusmuistutukset…",
+    "defaultsTitle": "Oletusmuistutukset",
+    "defaultsIntro": "Kohteet saavat nämä muistutukset, kun ne saavat ensimmäisen kerran eräpäivän. Kellonajallisen eräpäivän muistutukset lasketaan siitä ajasta; pelkän päivämäärän muistutukset ovat kellonaika.",
+    "withTime": "Eräpäivä kellonajalla",
+    "withDate": "Eräpäivä ilman kellonaikaa"
+  },
+  "zone": {
+    "switch": "Käytä aikavyöhykettä {device}",
+    "differs": "Tämä laite on vyöhykkeellä {device}, profiilisi käyttää vyöhykettä {profile}."
   }
 }

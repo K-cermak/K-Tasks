@@ -17,7 +17,9 @@
     "undo": "Annulla",
     "done": "Fine",
     "save": "Salva",
-    "saved": "Modifiche salvate"
+    "saved": "Modifiche salvate",
+    "noTimezone": "Nessun fuso orario corrispondente.",
+    "add": "Aggiungi"
   },
   "account": {
     "displayName": "Nome visualizzato",
@@ -42,7 +44,11 @@
     "codeHint": "Inserisci il codice a 6 cifre dell’app di autenticazione o uno dei tuoi codici di recupero.",
     "code": "Codice",
     "verify": "Verifica",
-    "invalidCode": "Il codice non è corretto."
+    "invalidCode": "Il codice non è corretto.",
+    "forgotLink": "Password dimenticata?",
+    "resetIntro": "Inserisci il tuo indirizzo email. Se appartiene a un account, ti invieremo un link per impostare una nuova password.",
+    "resetSent": "Se all’indirizzo corrisponde un account, il link è in arrivo. È valido per 24 ore.",
+    "resetSubmit": "Invia il link"
   },
   "register": {
     "title": "Crea un account",
@@ -71,7 +77,8 @@
       "once": "Valido una sola volta, fino al {date}.",
       "anyone": "Chiunque abbia il link",
       "expires": "fino al {date}",
-      "revoke": "Revoca invito"
+      "revoke": "Revoca invito",
+      "emailed": "Il link è stato inviato anche via email."
     },
     "users": {
       "title": "Utenti",
@@ -178,6 +185,26 @@
       "mb": "Limite in MB",
       "defaultLabel": "Limite predefinito per utente (MB)",
       "defaultHint": "Lascia vuoto per non impostare limiti. Gli amministratori non hanno mai limiti."
+    },
+    "smtp": {
+      "title": "Email",
+      "intro": "Il server di posta per i promemoria, i link di invito e il ripristino delle password. Senza server, l’app non invia email.",
+      "host": "Server di posta",
+      "hostHint": "Lascia vuoti questo campo e l’indirizzo del mittente per disattivare le email.",
+      "security": "Sicurezza",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Nessuna"
+      },
+      "port": "Porta",
+      "portHint": "Se vuoto, viene usata la porta standard per il tipo di sicurezza.",
+      "username": "Nome utente",
+      "password": "Password",
+      "passwordKept": "È salvata una password. Lascia vuoto questo campo per mantenerla.",
+      "from": "Indirizzo del mittente",
+      "testMail": "Invia un’email di prova",
+      "testMailSent": "Un’email di prova è in arrivo a {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Impossibile raggiungere il servizio captcha. Riprova.",
     "captcha_secret_invalid": "Il provider del captcha non accetta questa chiave segreta.",
     "captcha_site_key_required": "Inserisci la chiave del sito.",
-    "captcha_secret_key_required": "Inserisci la chiave segreta."
+    "captcha_secret_key_required": "Inserisci la chiave segreta.",
+    "email_failed": "Impossibile inviare l’email. Controlla le impostazioni SMTP.",
+    "email_disabled": "L’invio di email non è configurato su questo server.",
+    "smtp_incomplete": "Compila sia il server di posta sia l’indirizzo del mittente, oppure nessuno dei due.",
+    "smtp_host_invalid": "Inserisci il nome del server di posta senza spazi.",
+    "invalid_endpoint": "L’indirizzo per le notifiche push di questo browser non è consentito."
   },
   "sync": {
     "idle": "Avvio",
@@ -282,7 +314,14 @@
       "languageSystem": "Uguale al dispositivo",
       "timeFormat": "Formato dell’ora",
       "hours24": "24 ore",
-      "hours12": "12 ore"
+      "hours12": "12 ore",
+      "timezone": "Fuso orario",
+      "weekStart": "Inizio della settimana",
+      "monday": "Lunedì",
+      "sunday": "Domenica",
+      "emailReminders": "Invia i promemoria anche via email",
+      "emailRemindersHint": "A {email}, oltre alle notifiche.",
+      "timezoneHint": "Scadenze e promemoria usano questo fuso orario."
     },
     "storage": {
       "title": "Spazio di archiviazione",
@@ -302,7 +341,15 @@
         "xl": "Molto grandi"
       },
       "files": "I file scaricati occupano {size} su questo dispositivo.",
-      "removeFiles": "Rimuovi i file scaricati"
+      "removeFiles": "Rimuovi i file scaricati",
+      "notifications": "Notifiche",
+      "notificationsIntro": "I promemoria compaiono come notifiche su ogni dispositivo in cui le attivi.",
+      "noPush": "Questo browser non supporta le notifiche.",
+      "pushDenied": "Le notifiche sono bloccate per questo sito. Consentile nelle impostazioni del sito del browser, poi torna qui.",
+      "pushOn": "I promemoria arrivano su questo dispositivo.",
+      "pushTurnOn": "Attiva le notifiche",
+      "pushTurnOff": "Disattiva le notifiche",
+      "iosPush": "Su iPhone e iPad le notifiche funzionano solo nell’app aggiunta alla schermata Home. Aggiungila dal menu Condividi di Safari, aprila da lì e attiva qui le notifiche."
     },
     "password": {
       "title": "Password",
@@ -797,7 +844,6 @@
     "addSubtask": "Aggiungi sottoattività",
     "notes": "Note",
     "notesPlaceholder": "Aggiungi note…",
-    "noReminders": "Nessun promemoria",
     "created": "Creato {time}",
     "edited": "Modificato {time}",
     "duplicate": "Duplica",
@@ -966,5 +1012,41 @@
     "unsupported": "Si possono allegare solo questi file: {types}.",
     "tooLarge": "I file possono essere al massimo di {mb} MB.",
     "unavailable": "Questo file non è ancora su questo dispositivo. Connettiti a internet per scaricarlo."
+  },
+  "reminders": {
+    "label": "Promemoria",
+    "add": "Aggiungi promemoria",
+    "custom": "Personalizza…",
+    "remove": "Rimuovi promemoria",
+    "before": {
+      "minutes": "{n} minuto prima | {n} minuti prima",
+      "hours": "{n} ora prima | {n} ore prima",
+      "days": "{n} giorno prima | {n} giorni prima"
+    },
+    "sameDay": "Il giorno stesso alle {time}",
+    "dayBefore": "Il giorno prima alle {time}",
+    "none": "Nessun promemoria",
+    "unit": {
+      "minutes": "minuti",
+      "hours": "ore",
+      "days": "giorni"
+    },
+    "beforeWord": "prima",
+    "at": "alle",
+    "atDue": "All’ora di scadenza",
+    "daysBefore": "{n} giorno prima alle {time} | {n} giorni prima alle {time}",
+    "amount": "Quanto prima",
+    "unitLabel": "Unità",
+    "daysLabel": "Giorni prima",
+    "daysBeforeAt": "giorni prima, alle",
+    "defaultsMenu": "Promemoria predefiniti…",
+    "defaultsTitle": "Promemoria predefiniti",
+    "defaultsIntro": "Gli elementi ricevono questi promemoria quando ottengono per la prima volta una scadenza. I promemoria di una scadenza con ora si contano da quell’ora; quelli di una scadenza con sola data sono un’ora del giorno.",
+    "withTime": "Scadenza con ora",
+    "withDate": "Scadenza senza ora"
+  },
+  "zone": {
+    "switch": "Usa {device}",
+    "differs": "Questo dispositivo è in {device}; il tuo profilo usa {profile}."
   }
 }

@@ -17,7 +17,9 @@
     "undo": "Vrátit zpět",
     "done": "Hotovo",
     "save": "Uložit",
-    "saved": "Změny byly uloženy"
+    "saved": "Změny byly uloženy",
+    "noTimezone": "Žádné časové pásmo neodpovídá.",
+    "add": "Přidat"
   },
   "account": {
     "displayName": "Zobrazované jméno",
@@ -42,7 +44,11 @@
     "codeHint": "Zadejte šestimístný kód z ověřovací aplikace nebo jeden ze záložních kódů.",
     "code": "Kód",
     "verify": "Ověřit",
-    "invalidCode": "Kód není správný."
+    "invalidCode": "Kód není správný.",
+    "forgotLink": "Zapomněli jste heslo?",
+    "resetIntro": "Zadejte svou e-mailovou adresu. Pokud patří k nějakému účtu, pošleme na ni odkaz pro nastavení nového hesla.",
+    "resetSent": "Pokud k adrese existuje účet, odkaz je na cestě. Platí 24 hodin.",
+    "resetSubmit": "Poslat odkaz"
   },
   "register": {
     "title": "Vytvoření účtu",
@@ -71,7 +77,8 @@
       "once": "Lze použít jednou, do {date}.",
       "anyone": "Kdokoli s odkazem",
       "expires": "do {date}",
-      "revoke": "Odvolat pozvánku"
+      "revoke": "Odvolat pozvánku",
+      "emailed": "Odkaz byl odeslán i e-mailem."
     },
     "users": {
       "title": "Uživatelé",
@@ -178,6 +185,26 @@
       "mb": "Limit v MB",
       "defaultLabel": "Výchozí limit na uživatele (MB)",
       "defaultHint": "Pro neomezené úložiště nechte prázdné. Správci nejsou nikdy omezeni."
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "Poštovní server pro připomenutí, odkazy s pozvánkou a obnovení hesla. Bez něj aplikace neposílá žádné e-maily.",
+      "host": "Poštovní server",
+      "hostHint": "Když ho i adresu odesílatele necháte prázdné, e-mail se vypne.",
+      "security": "Zabezpečení",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Žádné"
+      },
+      "port": "Port",
+      "portHint": "Když pole necháte prázdné, použije se obvyklý port pro zvolené zabezpečení.",
+      "username": "Uživatelské jméno",
+      "password": "Heslo",
+      "passwordKept": "Heslo je uložené. Chcete-li ho zachovat, nechte pole prázdné.",
+      "from": "Adresa odesílatele",
+      "testMail": "Odeslat testovací e-mail",
+      "testMailSent": "Testovací e-mail je na cestě na adresu {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Službu captcha se nepodařilo kontaktovat. Zkuste to znovu.",
     "captcha_secret_invalid": "Poskytovatel captchy tento tajný klíč nepřijímá.",
     "captcha_site_key_required": "Zadejte klíč webu.",
-    "captcha_secret_key_required": "Zadejte tajný klíč."
+    "captcha_secret_key_required": "Zadejte tajný klíč.",
+    "email_failed": "E-mail se nepodařilo odeslat. Zkontrolujte nastavení SMTP.",
+    "email_disabled": "Na tomto serveru není nastavený e-mail.",
+    "smtp_incomplete": "Vyplňte poštovní server i adresu odesílatele, nebo ani jedno.",
+    "smtp_host_invalid": "Zadejte název poštovního serveru bez mezer.",
+    "invalid_endpoint": "Adresa pro push oznámení z tohoto prohlížeče není povolená."
   },
   "sync": {
     "idle": "Spouštění",
@@ -282,7 +314,14 @@
       "languageSystem": "Podle zařízení",
       "timeFormat": "Formát času",
       "hours24": "24hodinový",
-      "hours12": "12hodinový"
+      "hours12": "12hodinový",
+      "timezone": "Časové pásmo",
+      "weekStart": "První den týdne",
+      "monday": "Pondělí",
+      "sunday": "Neděle",
+      "emailReminders": "Posílat připomenutí i e-mailem",
+      "emailRemindersHint": "Na adresu {email}, navíc k oznámením.",
+      "timezoneHint": "Termíny a připomenutí používají toto časové pásmo."
     },
     "storage": {
       "title": "Úložiště",
@@ -302,7 +341,15 @@
         "xl": "Velmi velká"
       },
       "files": "Stažené soubory zabírají v tomto zařízení {size}.",
-      "removeFiles": "Odebrat stažené soubory"
+      "removeFiles": "Odebrat stažené soubory",
+      "notifications": "Oznámení",
+      "notificationsIntro": "Připomenutí se zobrazují jako oznámení na každém zařízení, kde je zapnete.",
+      "noPush": "Tento prohlížeč oznámení nepodporuje.",
+      "pushDenied": "Oznámení jsou pro tento web zablokovaná. Povolte je v nastavení webu v prohlížeči a pak se vraťte.",
+      "pushOn": "Připomenutí chodí do tohoto zařízení.",
+      "pushTurnOn": "Zapnout oznámení",
+      "pushTurnOff": "Vypnout oznámení",
+      "iosPush": "Na iPhonu a iPadu fungují oznámení jen v aplikaci přidané na plochu. Přidejte ji z nabídky Sdílet v Safari, otevřete ji odtud a zapněte zde oznámení."
     },
     "password": {
       "title": "Heslo",
@@ -797,7 +844,6 @@
     "addSubtask": "Přidat podúkol",
     "notes": "Poznámky",
     "notesPlaceholder": "Přidat poznámky…",
-    "noReminders": "Žádné připomínky",
     "created": "Vytvořeno {time}",
     "edited": "Upraveno {time}",
     "duplicate": "Duplikovat",
@@ -966,5 +1012,41 @@
     "unsupported": "Přiložit lze jen tyto soubory: {types}.",
     "tooLarge": "Soubory mohou mít nejvýše {mb} MB.",
     "unavailable": "Tento soubor ještě není v tomto zařízení. Pro stažení se připojte k internetu."
+  },
+  "reminders": {
+    "label": "Připomenutí",
+    "add": "Přidat připomenutí",
+    "custom": "Vlastní…",
+    "remove": "Odebrat připomenutí",
+    "before": {
+      "minutes": "{n} minutu předem | {n} minuty předem | {n} minut předem",
+      "hours": "{n} hodinu předem | {n} hodiny předem | {n} hodin předem",
+      "days": "{n} den předem | {n} dny předem | {n} dní předem"
+    },
+    "sameDay": "V den události v {time}",
+    "dayBefore": "Den předem v {time}",
+    "none": "Bez připomenutí",
+    "unit": {
+      "minutes": "minut",
+      "hours": "hodin",
+      "days": "dní"
+    },
+    "beforeWord": "předem",
+    "at": "v",
+    "atDue": "V čas termínu",
+    "daysBefore": "{n} den předem v {time} | {n} dny předem v {time} | {n} dní předem v {time}",
+    "amount": "Za jak dlouho předem",
+    "unitLabel": "Jednotka",
+    "daysLabel": "Dnů předem",
+    "daysBeforeAt": "dnů předem, v",
+    "defaultsMenu": "Výchozí připomenutí…",
+    "defaultsTitle": "Výchozí připomenutí",
+    "defaultsIntro": "Položky dostanou tato připomenutí, když poprvé získají termín. Připomenutí u termínu s časem se počítají od tohoto času, u termínu bez času jde o denní dobu.",
+    "withTime": "Termín s časem",
+    "withDate": "Termín bez času"
+  },
+  "zone": {
+    "switch": "Použít {device}",
+    "differs": "Toto zařízení je v pásmu {device}, váš profil používá {profile}."
   }
 }

@@ -17,7 +17,9 @@
     "undo": "復原",
     "done": "完成",
     "save": "儲存",
-    "saved": "變更已儲存"
+    "saved": "變更已儲存",
+    "noTimezone": "沒有相符的時區。",
+    "add": "新增"
   },
   "account": {
     "displayName": "顯示名稱",
@@ -42,7 +44,11 @@
     "codeHint": "請輸入驗證器應用程式中的 6 位數驗證碼，或任一組備用碼。",
     "code": "驗證碼",
     "verify": "驗證",
-    "invalidCode": "驗證碼不正確。"
+    "invalidCode": "驗證碼不正確。",
+    "forgotLink": "忘記密碼了嗎？",
+    "resetIntro": "請輸入你的電子郵件地址。如果這個地址屬於某個帳戶，設定新密碼的連結就會寄出。",
+    "resetSent": "如果這個地址有對應的帳戶，連結已經寄出。連結在 24 小時內有效。",
+    "resetSubmit": "傳送連結"
   },
   "register": {
     "title": "建立帳戶",
@@ -71,7 +77,8 @@
       "once": "只能使用一次，有效期限至 {date}。",
       "anyone": "任何持有連結的人",
       "expires": "有效期限至 {date}",
-      "revoke": "撤銷邀請"
+      "revoke": "撤銷邀請",
+      "emailed": "連結也已透過電子郵件寄出。"
     },
     "users": {
       "title": "使用者",
@@ -178,6 +185,26 @@
       "mb": "上限（MB）",
       "defaultLabel": "每位使用者的預設上限（MB）",
       "defaultHint": "留空表示無限制。管理員一律不受限制。"
+    },
+    "smtp": {
+      "title": "電子郵件",
+      "intro": "用來寄送提醒、邀請連結和密碼重設郵件的郵件伺服器。未設定時，應用程式不會寄送任何電子郵件。",
+      "host": "郵件伺服器",
+      "hostHint": "將此欄和寄件者地址留空，即可關閉電子郵件。",
+      "security": "安全性",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "無"
+      },
+      "port": "連接埠",
+      "portHint": "留空則使用該安全性類型的慣用連接埠。",
+      "username": "使用者名稱",
+      "password": "密碼",
+      "passwordKept": "已儲存密碼。如要保留，請將此欄留空。",
+      "from": "寄件者地址",
+      "testMail": "寄送測試郵件",
+      "testMailSent": "測試郵件正在寄往 {email}。"
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "無法連線至人機驗證服務，請再試一次。",
     "captcha_secret_invalid": "人機驗證服務不接受這個密鑰。",
     "captcha_site_key_required": "請輸入網站金鑰。",
-    "captcha_secret_key_required": "請輸入密鑰。"
+    "captcha_secret_key_required": "請輸入密鑰。",
+    "email_failed": "無法寄出電子郵件。請檢查 SMTP 設定。",
+    "email_disabled": "這部伺服器尚未設定電子郵件。",
+    "smtp_incomplete": "請同時填寫郵件伺服器和寄件者地址，或兩者都不填。",
+    "smtp_host_invalid": "請輸入不含空格的郵件伺服器名稱。",
+    "invalid_endpoint": "不允許使用這個瀏覽器的推播位址。"
   },
   "sync": {
     "idle": "啟動中",
@@ -282,7 +314,14 @@
       "languageSystem": "與裝置相同",
       "timeFormat": "時間格式",
       "hours24": "24 小時制",
-      "hours12": "12 小時制"
+      "hours12": "12 小時制",
+      "timezone": "時區",
+      "weekStart": "每週起始日",
+      "monday": "星期一",
+      "sunday": "星期日",
+      "emailReminders": "同時以電子郵件傳送提醒",
+      "emailRemindersHint": "除了通知之外，也會寄到 {email}。",
+      "timezoneHint": "到期日和提醒使用此時區。"
     },
     "storage": {
       "title": "儲存空間",
@@ -302,7 +341,15 @@
         "xl": "特大"
       },
       "files": "已下載的檔案在此裝置上佔用 {size}。",
-      "removeFiles": "移除已下載的檔案"
+      "removeFiles": "移除已下載的檔案",
+      "notifications": "通知",
+      "notificationsIntro": "在你開啟通知的每部裝置上，提醒都會以通知的形式顯示。",
+      "noPush": "這個瀏覽器不支援通知。",
+      "pushDenied": "這個網站的通知已遭封鎖。請在瀏覽器的網站設定中允許通知，然後再回來。",
+      "pushOn": "提醒會傳送到這部裝置。",
+      "pushTurnOn": "開啟通知",
+      "pushTurnOff": "關閉通知",
+      "iosPush": "在 iPhone 和 iPad 上，通知僅在已加入主畫面的 App 中有效。請在 Safari 的「分享」選單中加入，從主畫面開啟，然後在此開啟通知。"
     },
     "password": {
       "title": "密碼",
@@ -797,7 +844,6 @@
     "addSubtask": "新增子任務",
     "notes": "備註",
     "notesPlaceholder": "新增備註…",
-    "noReminders": "無提醒",
     "created": "建立於 {time}",
     "edited": "編輯於 {time}",
     "duplicate": "製作副本",
@@ -966,5 +1012,41 @@
     "unsupported": "只能附加這些檔案：{types}。",
     "tooLarge": "檔案大小上限為 {mb} MB。",
     "unavailable": "此檔案尚未儲存在此裝置上。請連上網際網路後下載。"
+  },
+  "reminders": {
+    "label": "提醒",
+    "add": "新增提醒",
+    "custom": "自訂…",
+    "remove": "移除提醒",
+    "before": {
+      "minutes": "{n} 分鐘前",
+      "hours": "{n} 小時前",
+      "days": "{n} 天前"
+    },
+    "sameDay": "當天 {time}",
+    "dayBefore": "前一天 {time}",
+    "none": "無提醒",
+    "unit": {
+      "minutes": "分鐘",
+      "hours": "小時",
+      "days": "天"
+    },
+    "beforeWord": "前",
+    "at": "時間",
+    "atDue": "到期時",
+    "daysBefore": "提前 {n} 天，{time}",
+    "amount": "提前多久",
+    "unitLabel": "單位",
+    "daysLabel": "提前天數",
+    "daysBeforeAt": "天前，時間",
+    "defaultsMenu": "預設提醒…",
+    "defaultsTitle": "預設提醒",
+    "defaultsIntro": "項目在首次設定到期日時會獲得這些提醒。含時間的到期日，提醒從該時間起算；只有日期的到期日，提醒則是一天中的某個時間。",
+    "withTime": "含時間的到期日",
+    "withDate": "不含時間的到期日"
+  },
+  "zone": {
+    "switch": "使用 {device}",
+    "differs": "這部裝置位於 {device}；你的個人資料使用 {profile}。"
   }
 }

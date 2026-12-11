@@ -17,7 +17,9 @@
     "undo": "Cofnij",
     "done": "Gotowe",
     "save": "Zapisz",
-    "saved": "Zapisano zmiany"
+    "saved": "Zapisano zmiany",
+    "noTimezone": "Żadna strefa czasowa nie pasuje.",
+    "add": "Dodaj"
   },
   "account": {
     "displayName": "Wyświetlana nazwa",
@@ -42,7 +44,11 @@
     "codeHint": "Wpisz 6-cyfrowy kod z aplikacji uwierzytelniającej albo jeden z kodów zapasowych.",
     "code": "Kod",
     "verify": "Zweryfikuj",
-    "invalidCode": "Kod jest nieprawidłowy."
+    "invalidCode": "Kod jest nieprawidłowy.",
+    "forgotLink": "Nie pamiętasz hasła?",
+    "resetIntro": "Wpisz swój adres e-mail. Jeśli należy do konta, wyślemy na niego link do ustawienia nowego hasła.",
+    "resetSent": "Jeśli ten adres ma konto, link jest już w drodze. Działa przez 24 godziny.",
+    "resetSubmit": "Wyślij link"
   },
   "register": {
     "title": "Utwórz konto",
@@ -71,7 +77,8 @@
       "once": "Działa jeden raz, do {date}.",
       "anyone": "Każdy, kto ma link",
       "expires": "do {date}",
-      "revoke": "Unieważnij zaproszenie"
+      "revoke": "Unieważnij zaproszenie",
+      "emailed": "Link został wysłany również e-mailem."
     },
     "users": {
       "title": "Użytkownicy",
@@ -178,6 +185,26 @@
       "mb": "Limit w MB",
       "defaultLabel": "Domyślny limit na użytkownika (MB)",
       "defaultHint": "Zostaw puste, aby nie ustawiać limitu. Administratorzy nigdy nie mają limitu."
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "Serwer poczty do przypomnień, linków z zaproszeniem i resetowania haseł. Bez niego aplikacja nie wysyła żadnych e-maili.",
+      "host": "Serwer poczty",
+      "hostHint": "Zostaw puste to pole i adres nadawcy, aby wyłączyć e-mail.",
+      "security": "Zabezpieczenia",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Brak"
+      },
+      "port": "Port",
+      "portHint": "Puste pole oznacza zwykły port dla wybranego zabezpieczenia.",
+      "username": "Nazwa użytkownika",
+      "password": "Hasło",
+      "passwordKept": "Hasło jest zapisane. Zostaw to pole puste, aby je zachować.",
+      "from": "Adres nadawcy",
+      "testMail": "Wyślij testowy e-mail",
+      "testMailSent": "Testowy e-mail jest w drodze na adres {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Nie udało się połączyć z usługą captcha. Spróbuj ponownie.",
     "captcha_secret_invalid": "Dostawca captchy nie akceptuje tego tajnego klucza.",
     "captcha_site_key_required": "Wpisz klucz witryny.",
-    "captcha_secret_key_required": "Wpisz tajny klucz."
+    "captcha_secret_key_required": "Wpisz tajny klucz.",
+    "email_failed": "Nie udało się wysłać wiadomości e-mail. Sprawdź ustawienia SMTP.",
+    "email_disabled": "Na tym serwerze nie skonfigurowano poczty e-mail.",
+    "smtp_incomplete": "Wypełnij zarówno serwer poczty, jak i adres nadawcy, albo żadne z nich.",
+    "smtp_host_invalid": "Wpisz nazwę serwera poczty bez spacji.",
+    "invalid_endpoint": "Adres powiadomień push tej przeglądarki jest niedozwolony."
   },
   "sync": {
     "idle": "Uruchamianie",
@@ -282,7 +314,14 @@
       "languageSystem": "Jak na urządzeniu",
       "timeFormat": "Format godziny",
       "hours24": "24-godzinny",
-      "hours12": "12-godzinny"
+      "hours12": "12-godzinny",
+      "timezone": "Strefa czasowa",
+      "weekStart": "Pierwszy dzień tygodnia",
+      "monday": "Poniedziałek",
+      "sunday": "Niedziela",
+      "emailReminders": "Wysyłaj przypomnienia także e-mailem",
+      "emailRemindersHint": "Na adres {email}, oprócz powiadomień.",
+      "timezoneHint": "Terminy i przypomnienia używają tej strefy."
     },
     "storage": {
       "title": "Miejsce na dane",
@@ -302,7 +341,15 @@
         "xl": "Bardzo duży"
       },
       "files": "Pobrane pliki zajmują {size} na tym urządzeniu.",
-      "removeFiles": "Usuń pobrane pliki"
+      "removeFiles": "Usuń pobrane pliki",
+      "notifications": "Powiadomienia",
+      "notificationsIntro": "Przypomnienia pojawiają się jako powiadomienia na każdym urządzeniu, na którym je włączysz.",
+      "noPush": "Ta przeglądarka nie obsługuje powiadomień.",
+      "pushDenied": "Powiadomienia z tej witryny są zablokowane. Zezwól na nie w ustawieniach witryny w przeglądarce, a potem wróć tutaj.",
+      "pushOn": "Przypomnienia trafiają na to urządzenie.",
+      "pushTurnOn": "Włącz powiadomienia",
+      "pushTurnOff": "Wyłącz powiadomienia",
+      "iosPush": "Na iPhonie i iPadzie powiadomienia działają tylko w aplikacji dodanej do ekranu głównego. Dodaj ją z menu udostępniania w Safari, otwórz stamtąd i włącz tutaj powiadomienia."
     },
     "password": {
       "title": "Hasło",
@@ -797,7 +844,6 @@
     "addSubtask": "Dodaj podzadanie",
     "notes": "Notatki",
     "notesPlaceholder": "Dodaj notatki…",
-    "noReminders": "Brak przypomnień",
     "created": "Utworzono {time}",
     "edited": "Edytowano {time}",
     "duplicate": "Duplikuj",
@@ -966,5 +1012,41 @@
     "unsupported": "Można załączyć tylko te pliki: {types}.",
     "tooLarge": "Pliki mogą mieć najwyżej {mb} MB.",
     "unavailable": "Tego pliku nie ma jeszcze na tym urządzeniu. Połącz się z internetem, aby go pobrać."
+  },
+  "reminders": {
+    "label": "Przypomnienia",
+    "add": "Dodaj przypomnienie",
+    "custom": "Niestandardowe…",
+    "remove": "Usuń przypomnienie",
+    "before": {
+      "minutes": "{n} minutę przed | {n} minuty przed | {n} minut przed",
+      "hours": "{n} godzinę przed | {n} godziny przed | {n} godzin przed",
+      "days": "{n} dzień przed | {n} dni przed | {n} dni przed"
+    },
+    "sameDay": "W dniu wydarzenia o {time}",
+    "dayBefore": "Dzień wcześniej o {time}",
+    "none": "Brak przypomnień",
+    "unit": {
+      "minutes": "minut",
+      "hours": "godzin",
+      "days": "dni"
+    },
+    "beforeWord": "przed",
+    "at": "o",
+    "atDue": "W chwili terminu",
+    "daysBefore": "{n} dzień przed o {time} | {n} dni przed o {time} | {n} dni przed o {time}",
+    "amount": "Ile wcześniej",
+    "unitLabel": "Jednostka",
+    "daysLabel": "Dni przed",
+    "daysBeforeAt": "dni przed, o",
+    "defaultsMenu": "Domyślne przypomnienia…",
+    "defaultsTitle": "Domyślne przypomnienia",
+    "defaultsIntro": "Elementy dostają te przypomnienia, gdy po raz pierwszy otrzymają termin. Przypomnienia dla terminu z godziną liczą się od tej godziny, a dla terminu samej daty są porą dnia.",
+    "withTime": "Termin z godziną",
+    "withDate": "Termin bez godziny"
+  },
+  "zone": {
+    "switch": "Użyj {device}",
+    "differs": "To urządzenie jest w strefie {device}, a Twój profil używa {profile}."
   }
 }

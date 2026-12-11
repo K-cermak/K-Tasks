@@ -17,7 +17,9 @@
     "undo": "Angre",
     "done": "Ferdig",
     "save": "Lagre",
-    "saved": "Endringene er lagret"
+    "saved": "Endringene er lagret",
+    "noTimezone": "Ingen tidssone samsvarer.",
+    "add": "Legg til"
   },
   "account": {
     "displayName": "Visningsnavn",
@@ -42,7 +44,11 @@
     "codeHint": "Skriv inn den sekssifrede koden fra autentiseringsappen eller en av gjenopprettingskodene dine.",
     "code": "Kode",
     "verify": "Bekreft",
-    "invalidCode": "Koden er feil."
+    "invalidCode": "Koden er feil.",
+    "forgotLink": "Glemt passordet?",
+    "resetIntro": "Skriv inn e-postadressen din. Hvis den hører til en konto, er en lenke for å velge et nytt passord på vei.",
+    "resetSent": "Hvis adressen har en konto, er lenken på vei. Den fungerer i 24 timer.",
+    "resetSubmit": "Send lenken"
   },
   "register": {
     "title": "Opprett en konto",
@@ -71,7 +77,8 @@
       "once": "Fungerer én gang, til {date}.",
       "anyone": "Alle som har lenken",
       "expires": "til {date}",
-      "revoke": "Trekk tilbake invitasjonen"
+      "revoke": "Trekk tilbake invitasjonen",
+      "emailed": "Lenken ble også sendt på e-post."
     },
     "users": {
       "title": "Brukere",
@@ -178,6 +185,26 @@
       "mb": "Grense i MB",
       "defaultLabel": "Standardgrense per bruker (MB)",
       "defaultHint": "La stå tomt for ubegrenset. Administratorer har aldri noen grense."
+    },
+    "smtp": {
+      "title": "E-post",
+      "intro": "E-postserveren for påminnelser, invitasjonslenker og tilbakestilling av passord. Uten en slik sender appen ingen e-post.",
+      "host": "E-postserver",
+      "hostHint": "La feltet og avsenderadressen stå tomme for å slå av e-post.",
+      "security": "Sikkerhet",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Ingen"
+      },
+      "port": "Port",
+      "portHint": "Tomt bruker den vanlige porten for den valgte sikkerheten.",
+      "username": "Brukernavn",
+      "password": "Passord",
+      "passwordKept": "Et passord er lagret. La feltet stå tomt for å beholde det.",
+      "from": "Avsenderadresse",
+      "testMail": "Send en test-e-post",
+      "testMailSent": "En test-e-post er på vei til {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Kunne ikke nå captcha-tjenesten. Prøv igjen.",
     "captcha_secret_invalid": "Captcha-leverandøren godtar ikke denne hemmelige nøkkelen.",
     "captcha_site_key_required": "Skriv inn nettstedsnøkkelen.",
-    "captcha_secret_key_required": "Skriv inn den hemmelige nøkkelen."
+    "captcha_secret_key_required": "Skriv inn den hemmelige nøkkelen.",
+    "email_failed": "E-posten kunne ikke sendes. Sjekk SMTP-innstillingene.",
+    "email_disabled": "E-post er ikke konfigurert på denne serveren.",
+    "smtp_incomplete": "Fyll ut både e-postserveren og avsenderadressen, eller ingen av dem.",
+    "smtp_host_invalid": "Skriv inn navnet på e-postserveren uten mellomrom.",
+    "invalid_endpoint": "Push-adressen til denne nettleseren er ikke tillatt."
   },
   "sync": {
     "idle": "Starter",
@@ -282,7 +314,14 @@
       "languageSystem": "Samme som enheten",
       "timeFormat": "Tidsformat",
       "hours24": "24-timers",
-      "hours12": "12-timers"
+      "hours12": "12-timers",
+      "timezone": "Tidssone",
+      "weekStart": "Uken starter på",
+      "monday": "Mandag",
+      "sunday": "Søndag",
+      "emailReminders": "Send påminnelser på e-post også",
+      "emailRemindersHint": "Til {email}, i tillegg til varslene.",
+      "timezoneHint": "Frister og påminnelser bruker denne sonen."
     },
     "storage": {
       "title": "Lagring",
@@ -302,7 +341,15 @@
         "xl": "Ekstra stor"
       },
       "files": "Nedlastede filer tar {size} på denne enheten.",
-      "removeFiles": "Fjern nedlastede filer"
+      "removeFiles": "Fjern nedlastede filer",
+      "notifications": "Varsler",
+      "notificationsIntro": "Påminnelser vises som varsler på alle enheter der du slår dem på.",
+      "noPush": "Denne nettleseren støtter ikke varsler.",
+      "pushDenied": "Varsler er blokkert for dette nettstedet. Tillat dem i nettleserens nettstedsinnstillinger, og kom så tilbake.",
+      "pushOn": "Påminnelser kommer frem på denne enheten.",
+      "pushTurnOn": "Slå på varsler",
+      "pushTurnOff": "Slå av varsler",
+      "iosPush": "På iPhone og iPad fungerer varsler bare i appen som er lagt til på Hjem-skjermen. Legg den til fra delingsmenyen i Safari, åpne den derfra og slå på varsler her."
     },
     "password": {
       "title": "Passord",
@@ -797,7 +844,6 @@
     "addSubtask": "Legg til deloppgave",
     "notes": "Notater",
     "notesPlaceholder": "Legg til notater…",
-    "noReminders": "Ingen påminnelser",
     "created": "Opprettet {time}",
     "edited": "Redigert {time}",
     "duplicate": "Dupliser",
@@ -966,5 +1012,41 @@
     "unsupported": "Bare disse filene kan legges ved: {types}.",
     "tooLarge": "Filer kan være høyst {mb} MB.",
     "unavailable": "Denne filen er ikke på denne enheten ennå. Koble til internett for å laste den ned."
+  },
+  "reminders": {
+    "label": "Påminnelser",
+    "add": "Legg til påminnelse",
+    "custom": "Tilpasset…",
+    "remove": "Fjern påminnelsen",
+    "before": {
+      "minutes": "{n} minutt før | {n} minutter før",
+      "hours": "{n} time før | {n} timer før",
+      "days": "{n} dag før | {n} dager før"
+    },
+    "sameDay": "Samme dag kl. {time}",
+    "dayBefore": "Dagen før kl. {time}",
+    "none": "Ingen påminnelser",
+    "unit": {
+      "minutes": "minutter",
+      "hours": "timer",
+      "days": "dager"
+    },
+    "beforeWord": "før",
+    "at": "kl.",
+    "atDue": "Når fristen går ut",
+    "daysBefore": "{n} dag før kl. {time} | {n} dager før kl. {time}",
+    "amount": "Hvor lenge før",
+    "unitLabel": "Enhet",
+    "daysLabel": "Dager før",
+    "daysBeforeAt": "dager før, kl.",
+    "defaultsMenu": "Standardpåminnelser…",
+    "defaultsTitle": "Standardpåminnelser",
+    "defaultsIntro": "Oppføringer får disse påminnelsene første gang de får en frist. Påminnelser for en frist med klokkeslett regnes fra det klokkeslettet, mens de for en frist med bare dato er et klokkeslett på dagen.",
+    "withTime": "Frist med klokkeslett",
+    "withDate": "Frist uten klokkeslett"
+  },
+  "zone": {
+    "switch": "Bruk {device}",
+    "differs": "Denne enheten er i {device}, men profilen din bruker {profile}."
   }
 }

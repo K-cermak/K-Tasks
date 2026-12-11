@@ -17,7 +17,9 @@
     "undo": "Rückgängig",
     "done": "Fertig",
     "save": "Speichern",
-    "saved": "Änderungen gespeichert"
+    "saved": "Änderungen gespeichert",
+    "noTimezone": "Keine passende Zeitzone.",
+    "add": "Hinzufügen"
   },
   "account": {
     "displayName": "Anzeigename",
@@ -42,7 +44,11 @@
     "codeHint": "Gib den 6-stelligen Code aus deiner Authenticator-App oder einen deiner Wiederherstellungscodes ein.",
     "code": "Code",
     "verify": "Bestätigen",
-    "invalidCode": "Der Code ist falsch."
+    "invalidCode": "Der Code ist falsch.",
+    "forgotLink": "Passwort vergessen?",
+    "resetIntro": "Gib deine E-Mail-Adresse ein. Gehört sie zu einem Konto, ist ein Link zum Festlegen eines neuen Passworts unterwegs.",
+    "resetSent": "Wenn es zu dieser Adresse ein Konto gibt, ist der Link unterwegs. Er ist 24 Stunden gültig.",
+    "resetSubmit": "Link senden"
   },
   "register": {
     "title": "Konto erstellen",
@@ -71,7 +77,8 @@
       "once": "Einmal gültig, bis {date}.",
       "anyone": "Alle mit dem Link",
       "expires": "bis {date}",
-      "revoke": "Einladung widerrufen"
+      "revoke": "Einladung widerrufen",
+      "emailed": "Der Link wurde auch per E-Mail gesendet."
     },
     "users": {
       "title": "Nutzer",
@@ -178,6 +185,26 @@
       "mb": "Limit in MB",
       "defaultLabel": "Standardlimit pro Nutzer (MB)",
       "defaultHint": "Leer lassen für unbegrenzt. Admins sind nie begrenzt."
+    },
+    "smtp": {
+      "title": "E-Mail",
+      "intro": "Der Mailserver für Erinnerungen, Einladungslinks und das Zurücksetzen von Passwörtern. Ohne ihn versendet die App keine E-Mails.",
+      "host": "Mailserver",
+      "hostHint": "Lass dieses Feld und die Absenderadresse leer, um E-Mail zu deaktivieren.",
+      "security": "Sicherheit",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Keine"
+      },
+      "port": "Port",
+      "portHint": "Leer bedeutet den üblichen Port für die gewählte Sicherheit.",
+      "username": "Benutzername",
+      "password": "Passwort",
+      "passwordKept": "Ein Passwort ist gespeichert. Lass das Feld leer, um es zu behalten.",
+      "from": "Absenderadresse",
+      "testMail": "Test-E-Mail senden",
+      "testMailSent": "Eine Test-E-Mail an {email} ist unterwegs."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Der Captcha-Dienst ist nicht erreichbar. Versuch es noch einmal.",
     "captcha_secret_invalid": "Der Captcha-Anbieter akzeptiert diesen geheimen Schlüssel nicht.",
     "captcha_site_key_required": "Gib den Websiteschlüssel ein.",
-    "captcha_secret_key_required": "Gib den geheimen Schlüssel ein."
+    "captcha_secret_key_required": "Gib den geheimen Schlüssel ein.",
+    "email_failed": "Die E-Mail konnte nicht gesendet werden. Prüfe die SMTP-Einstellungen.",
+    "email_disabled": "E-Mail ist auf diesem Server nicht eingerichtet.",
+    "smtp_incomplete": "Fülle den Mailserver und die Absenderadresse aus – oder keins von beiden.",
+    "smtp_host_invalid": "Gib den Namen des Mailservers ohne Leerzeichen ein.",
+    "invalid_endpoint": "Die Push-Adresse dieses Browsers ist nicht zulässig."
   },
   "sync": {
     "idle": "Wird gestartet",
@@ -282,7 +314,14 @@
       "languageSystem": "Wie auf dem Gerät",
       "timeFormat": "Zeitformat",
       "hours24": "24 Stunden",
-      "hours12": "12 Stunden"
+      "hours12": "12 Stunden",
+      "timezone": "Zeitzone",
+      "weekStart": "Woche beginnt am",
+      "monday": "Montag",
+      "sunday": "Sonntag",
+      "emailReminders": "Erinnerungen auch per E-Mail senden",
+      "emailRemindersHint": "An {email}, zusätzlich zu den Benachrichtigungen.",
+      "timezoneHint": "Fälligkeitsdaten und Erinnerungen verwenden diese Zeitzone."
     },
     "storage": {
       "title": "Speicher",
@@ -302,7 +341,15 @@
         "xl": "Sehr groß"
       },
       "files": "Heruntergeladene Dateien belegen {size} auf diesem Gerät.",
-      "removeFiles": "Heruntergeladene Dateien entfernen"
+      "removeFiles": "Heruntergeladene Dateien entfernen",
+      "notifications": "Benachrichtigungen",
+      "notificationsIntro": "Erinnerungen erscheinen als Benachrichtigungen auf jedem Gerät, auf dem du sie aktivierst.",
+      "noPush": "Dieser Browser unterstützt keine Benachrichtigungen.",
+      "pushDenied": "Benachrichtigungen sind für diese Website blockiert. Erlaube sie in den Website-Einstellungen des Browsers und komm dann zurück.",
+      "pushOn": "Erinnerungen kommen auf diesem Gerät an.",
+      "pushTurnOn": "Benachrichtigungen aktivieren",
+      "pushTurnOff": "Benachrichtigungen deaktivieren",
+      "iosPush": "Auf iPhone und iPad funktionieren Benachrichtigungen nur in der App, die zum Home-Bildschirm hinzugefügt wurde. Füge sie im Teilen-Menü in Safari hinzu, öffne sie von dort und aktiviere hier die Benachrichtigungen."
     },
     "password": {
       "title": "Passwort",
@@ -797,7 +844,6 @@
     "addSubtask": "Unteraufgabe hinzufügen",
     "notes": "Notizen",
     "notesPlaceholder": "Notizen hinzufügen…",
-    "noReminders": "Keine Erinnerungen",
     "created": "Erstellt {time}",
     "edited": "Bearbeitet {time}",
     "duplicate": "Duplizieren",
@@ -966,5 +1012,41 @@
     "unsupported": "Nur diese Dateien können angehängt werden: {types}.",
     "tooLarge": "Dateien dürfen höchstens {mb} MB groß sein.",
     "unavailable": "Diese Datei ist noch nicht auf diesem Gerät. Verbinde dich mit dem Internet, um sie herunterzuladen."
+  },
+  "reminders": {
+    "label": "Erinnerungen",
+    "add": "Erinnerung hinzufügen",
+    "custom": "Benutzerdefiniert…",
+    "remove": "Erinnerung entfernen",
+    "before": {
+      "minutes": "{n} Minute vorher | {n} Minuten vorher",
+      "hours": "{n} Stunde vorher | {n} Stunden vorher",
+      "days": "{n} Tag vorher | {n} Tage vorher"
+    },
+    "sameDay": "Am selben Tag um {time}",
+    "dayBefore": "Am Vortag um {time}",
+    "none": "Keine Erinnerungen",
+    "unit": {
+      "minutes": "Minuten",
+      "hours": "Stunden",
+      "days": "Tage"
+    },
+    "beforeWord": "vorher",
+    "at": "um",
+    "atDue": "Zum Fälligkeitszeitpunkt",
+    "daysBefore": "{n} Tag vorher um {time} | {n} Tage vorher um {time}",
+    "amount": "Wie lange vorher",
+    "unitLabel": "Einheit",
+    "daysLabel": "Tage vorher",
+    "daysBeforeAt": "Tage vorher, um",
+    "defaultsMenu": "Standard-Erinnerungen…",
+    "defaultsTitle": "Standard-Erinnerungen",
+    "defaultsIntro": "Einträge erhalten diese Erinnerungen, sobald sie zum ersten Mal ein Fälligkeitsdatum bekommen. Erinnerungen für ein Fälligkeitsdatum mit Uhrzeit zählen ab dieser Uhrzeit; bei einem Datum ohne Uhrzeit sind sie eine Tageszeit.",
+    "withTime": "Fälligkeitsdatum mit Uhrzeit",
+    "withDate": "Fälligkeitsdatum ohne Uhrzeit"
+  },
+  "zone": {
+    "switch": "{device} verwenden",
+    "differs": "Dieses Gerät befindet sich in {device}, dein Profil verwendet {profile}."
   }
 }

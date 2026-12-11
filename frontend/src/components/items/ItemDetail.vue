@@ -3,18 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { DropdownMenuItem, DropdownMenuSeparator } from 'reka-ui'
-import {
-  ArrowLeft,
-  Bell,
-  Copy,
-  Ellipsis,
-  FolderInput,
-  Plus,
-  Star,
-  Trash2,
-  Undo2,
-  X,
-} from '@lucide/vue'
+import { ArrowLeft, Copy, Ellipsis, FolderInput, Plus, Star, Trash2, Undo2, X } from '@lucide/vue'
 import { trashItems } from '@/actions'
 import { byPosition, useDataset, useToday } from '@/composables/useDataset'
 import { useDebouncedSave } from '@/composables/useDebouncedSave'
@@ -25,6 +14,7 @@ import { update } from '@/db/repo'
 import { addProperty } from '@/db/datasets'
 import type { RichNode } from '@/db/richtext'
 import { db } from '@/db/schema'
+import type { Reminder } from '@/reminders'
 import { useSyncStore } from '@/stores/sync'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import UiMenu from '@/components/ui/UiMenu.vue'
@@ -34,6 +24,7 @@ import PropertiesDialog from '@/components/datasets/PropertiesDialog.vue'
 import { TYPE_ICONS } from '@/components/datasets/propertyTypes'
 import AttachmentList from './AttachmentList.vue'
 import MoveDialog from './MoveDialog.vue'
+import ReminderField from './ReminderField.vue'
 import NotesEditor from './NotesEditor.vue'
 import ValueEditor from './ValueEditor.vue'
 import ValueView from './ValueView.vue'
@@ -73,6 +64,12 @@ const doneProperty = computed(() =>
 const rows = computed(() =>
   data.properties.value.filter((p) => !(p.id === doneProperty.value?.id && p.type === 'checkbox')),
 )
+const dueValue = computed(() => {
+  const value = item.value?.values[dataset.value?.due_property_id ?? '']
+  return value && typeof value === 'object' && 'start' in value
+    ? (value as { start: string })
+    : null
+})
 const subtasks = computed(() =>
   data.items.value
     .filter((i) => i.parent_id === props.itemId && i.trashed_at === null)
@@ -307,7 +304,7 @@ function onResizeMove(event: PointerEvent): void {
       class="grid grid-cols-[minmax(96px,128px)_1fr] items-center gap-x-3 gap-y-0.5 px-5 pt-2 pb-3"
     >
       <template v-for="property in rows" :key="property.id">
-        <dt class="flex min-h-9 items-center gap-2 text-label text-muted">
+        <dt class="flex min-h-9 items-center gap-2 self-start text-label text-muted">
           <component :is="TYPE_ICONS[property.type]" :size="15" class="shrink-0" />
           <span class="truncate">{{ property.name }}</span>
         </dt>
@@ -320,12 +317,14 @@ function onResizeMove(event: PointerEvent): void {
             :options="data.optionsOf.value.get(property.id) ?? []"
             :readonly="trashed"
           />
-          <span
-            v-if="property.id === dataset?.due_property_id && item.values[property.id]"
-            class="ui-meta mt-0.5 flex items-center gap-1"
-          >
-            <Bell :size="13" />{{ $t('items.noReminders') }}
-          </span>
+          <ReminderField
+            v-if="property.id === dataset?.due_property_id && dueValue"
+            class="mt-0.5"
+            :model-value="item.reminders as Reminder[]"
+            :timed="dueValue.start.length > 10"
+            :readonly="trashed"
+            @update:model-value="(reminders) => update('item', item!.id, { reminders })"
+          />
         </dd>
       </template>
     </dl>

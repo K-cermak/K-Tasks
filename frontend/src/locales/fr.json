@@ -17,7 +17,9 @@
     "undo": "Annuler",
     "done": "Terminé",
     "save": "Enregistrer",
-    "saved": "Modifications enregistrées"
+    "saved": "Modifications enregistrées",
+    "noTimezone": "Aucun fuseau horaire ne correspond.",
+    "add": "Ajouter"
   },
   "account": {
     "displayName": "Nom d’affichage",
@@ -42,7 +44,11 @@
     "codeHint": "Saisissez le code à 6 chiffres de votre application d’authentification, ou l’un de vos codes de récupération.",
     "code": "Code",
     "verify": "Valider",
-    "invalidCode": "Le code est incorrect."
+    "invalidCode": "Le code est incorrect.",
+    "forgotLink": "Mot de passe oublié ?",
+    "resetIntro": "Saisissez votre adresse e-mail. Si elle correspond à un compte, un lien pour définir un nouveau mot de passe vous sera envoyé.",
+    "resetSent": "Si un compte correspond à cette adresse, le lien est en route. Il est valable 24 heures.",
+    "resetSubmit": "Envoyer le lien"
   },
   "register": {
     "title": "Créer un compte",
@@ -71,7 +77,8 @@
       "once": "Valable une seule fois, jusqu’au {date}.",
       "anyone": "Toute personne disposant du lien",
       "expires": "jusqu’au {date}",
-      "revoke": "Révoquer l’invitation"
+      "revoke": "Révoquer l’invitation",
+      "emailed": "Le lien a également été envoyé par e-mail."
     },
     "users": {
       "title": "Utilisateurs",
@@ -178,6 +185,26 @@
       "mb": "Limite en Mo",
       "defaultLabel": "Limite par défaut par utilisateur (Mo)",
       "defaultHint": "Laissez vide pour ne fixer aucune limite. Les administrateurs ne sont jamais limités."
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "Le serveur de messagerie utilisé pour les rappels, les liens d’invitation et la réinitialisation des mots de passe. Sans serveur, l’application n’envoie aucun e-mail.",
+      "host": "Serveur de messagerie",
+      "hostHint": "Laissez ce champ et l’adresse d’expéditeur vides pour désactiver l’envoi d’e-mails.",
+      "security": "Sécurité",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Aucune"
+      },
+      "port": "Port",
+      "portHint": "Laissé vide, le port habituel pour ce type de sécurité est utilisé.",
+      "username": "Nom d’utilisateur",
+      "password": "Mot de passe",
+      "passwordKept": "Un mot de passe est enregistré. Laissez ce champ vide pour le conserver.",
+      "from": "Adresse d’expéditeur",
+      "testMail": "Envoyer un e-mail de test",
+      "testMailSent": "Un e-mail de test a été envoyé à {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Impossible de joindre le service captcha. Réessayez.",
     "captcha_secret_invalid": "Le fournisseur de captcha n’accepte pas cette clé secrète.",
     "captcha_site_key_required": "Saisissez la clé du site.",
-    "captcha_secret_key_required": "Saisissez la clé secrète."
+    "captcha_secret_key_required": "Saisissez la clé secrète.",
+    "email_failed": "Impossible d’envoyer l’e-mail. Vérifiez les paramètres SMTP.",
+    "email_disabled": "L’envoi d’e-mails n’est pas configuré sur ce serveur.",
+    "smtp_incomplete": "Renseignez à la fois le serveur de messagerie et l’adresse d’expéditeur, ou aucun des deux.",
+    "smtp_host_invalid": "Saisissez le nom du serveur de messagerie sans espaces.",
+    "invalid_endpoint": "L’adresse de notification de ce navigateur n’est pas autorisée."
   },
   "sync": {
     "idle": "Démarrage",
@@ -282,7 +314,14 @@
       "languageSystem": "Identique à l’appareil",
       "timeFormat": "Format de l’heure",
       "hours24": "24 heures",
-      "hours12": "12 heures"
+      "hours12": "12 heures",
+      "timezone": "Fuseau horaire",
+      "weekStart": "Début de la semaine",
+      "monday": "Lundi",
+      "sunday": "Dimanche",
+      "emailReminders": "Envoyer aussi les rappels par e-mail",
+      "emailRemindersHint": "À {email}, en plus des notifications.",
+      "timezoneHint": "Les échéances et les rappels utilisent ce fuseau."
     },
     "storage": {
       "title": "Stockage",
@@ -302,7 +341,15 @@
         "xl": "Très grande"
       },
       "files": "Les fichiers téléchargés occupent {size} sur cet appareil.",
-      "removeFiles": "Supprimer les fichiers téléchargés"
+      "removeFiles": "Supprimer les fichiers téléchargés",
+      "notifications": "Notifications",
+      "notificationsIntro": "Les rappels s’affichent sous forme de notifications sur chaque appareil où vous les activez.",
+      "noPush": "Ce navigateur ne prend pas en charge les notifications.",
+      "pushDenied": "Les notifications sont bloquées pour ce site. Autorisez-les dans les paramètres du site de votre navigateur, puis revenez ici.",
+      "pushOn": "Les rappels arrivent sur cet appareil.",
+      "pushTurnOn": "Activer les notifications",
+      "pushTurnOff": "Désactiver les notifications",
+      "iosPush": "Sur iPhone et iPad, les notifications ne fonctionnent que dans l’app ajoutée à l’écran d’accueil. Ajoutez-la depuis le menu Partager de Safari, ouvrez-la à partir de là et activez ici les notifications."
     },
     "password": {
       "title": "Mot de passe",
@@ -797,7 +844,6 @@
     "addSubtask": "Ajouter une sous-tâche",
     "notes": "Notes",
     "notesPlaceholder": "Ajouter des notes…",
-    "noReminders": "Aucun rappel",
     "created": "Créé {time}",
     "edited": "Modifié {time}",
     "duplicate": "Dupliquer",
@@ -966,5 +1012,41 @@
     "unsupported": "Seuls ces fichiers peuvent être joints : {types}.",
     "tooLarge": "Les fichiers ne peuvent pas dépasser {mb} Mo.",
     "unavailable": "Ce fichier n’est pas encore sur cet appareil. Connectez-vous à Internet pour le télécharger."
+  },
+  "reminders": {
+    "label": "Rappels",
+    "add": "Ajouter un rappel",
+    "custom": "Personnaliser…",
+    "remove": "Supprimer le rappel",
+    "before": {
+      "minutes": "{n} minute avant | {n} minutes avant",
+      "hours": "{n} heure avant | {n} heures avant",
+      "days": "{n} jour avant | {n} jours avant"
+    },
+    "sameDay": "Le jour même à {time}",
+    "dayBefore": "La veille à {time}",
+    "none": "Aucun rappel",
+    "unit": {
+      "minutes": "minutes",
+      "hours": "heures",
+      "days": "jours"
+    },
+    "beforeWord": "avant",
+    "at": "à",
+    "atDue": "À l’échéance",
+    "daysBefore": "{n} jour avant à {time} | {n} jours avant à {time}",
+    "amount": "Combien de temps avant",
+    "unitLabel": "Unité",
+    "daysLabel": "Jours avant",
+    "daysBeforeAt": "jours avant, à",
+    "defaultsMenu": "Rappels par défaut…",
+    "defaultsTitle": "Rappels par défaut",
+    "defaultsIntro": "Les éléments reçoivent ces rappels lorsqu’ils obtiennent une échéance pour la première fois. Les rappels d’une échéance avec heure se comptent à partir de cette heure ; ceux d’une date seule correspondent à une heure de la journée.",
+    "withTime": "Échéance avec heure",
+    "withDate": "Échéance sans heure"
+  },
+  "zone": {
+    "switch": "Utiliser {device}",
+    "differs": "Cet appareil est en {device} ; votre profil utilise {profile}."
   }
 }

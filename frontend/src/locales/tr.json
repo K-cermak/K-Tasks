@@ -17,7 +17,9 @@
     "undo": "Geri al",
     "done": "Bitti",
     "save": "Kaydet",
-    "saved": "Değişiklikler kaydedildi"
+    "saved": "Değişiklikler kaydedildi",
+    "noTimezone": "Eşleşen saat dilimi yok.",
+    "add": "Ekle"
   },
   "account": {
     "displayName": "Görünen ad",
@@ -42,7 +44,11 @@
     "codeHint": "Kimlik doğrulama uygulamanızdaki 6 haneli kodu veya kurtarma kodlarınızdan birini girin.",
     "code": "Kod",
     "verify": "Doğrula",
-    "invalidCode": "Kod yanlış."
+    "invalidCode": "Kod yanlış.",
+    "forgotLink": "Şifrenizi mi unuttunuz?",
+    "resetIntro": "E-posta adresinizi girin. Adres bir hesaba aitse yeni şifre belirlemeniz için bir bağlantı gönderilecek.",
+    "resetSent": "Bu adrese ait bir hesap varsa bağlantı gönderildi. Bağlantı 24 saat geçerlidir.",
+    "resetSubmit": "Bağlantıyı gönder"
   },
   "register": {
     "title": "Hesap oluşturun",
@@ -71,7 +77,8 @@
       "once": "Bir kez çalışır, son geçerlilik tarihi: {date}.",
       "anyone": "Bağlantıya sahip herkes",
       "expires": "son geçerlilik: {date}",
-      "revoke": "Daveti iptal et"
+      "revoke": "Daveti iptal et",
+      "emailed": "Bağlantı e-postayla da gönderildi."
     },
     "users": {
       "title": "Kullanıcılar",
@@ -178,6 +185,26 @@
       "mb": "Sınır (MB)",
       "defaultLabel": "Kullanıcı başına varsayılan sınır (MB)",
       "defaultHint": "Sınırsız için boş bırakın. Yöneticiler hiçbir zaman sınırlanmaz."
+    },
+    "smtp": {
+      "title": "E-posta",
+      "intro": "Hatırlatıcılar, davet bağlantıları ve şifre sıfırlamaları için posta sunucusu. Posta sunucusu olmadan uygulama e-posta göndermez.",
+      "host": "Posta sunucusu",
+      "hostHint": "E-postayı kapatmak için bunu ve gönderen adresini boş bırakın.",
+      "security": "Güvenlik",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Yok"
+      },
+      "port": "Bağlantı noktası",
+      "portHint": "Boş bırakılırsa seçilen güvenlik için olağan bağlantı noktası kullanılır.",
+      "username": "Kullanıcı adı",
+      "password": "Şifre",
+      "passwordKept": "Kayıtlı bir şifre var. Korumak için bu alanı boş bırakın.",
+      "from": "Gönderen adresi",
+      "testMail": "Test e-postası gönder",
+      "testMailSent": "{email} adresine bir test e-postası gönderildi."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Captcha hizmetine ulaşılamadı. Tekrar deneyin.",
     "captcha_secret_invalid": "Captcha sağlayıcısı bu gizli anahtarı kabul etmiyor.",
     "captcha_site_key_required": "Site anahtarını girin.",
-    "captcha_secret_key_required": "Gizli anahtarı girin."
+    "captcha_secret_key_required": "Gizli anahtarı girin.",
+    "email_failed": "E-posta gönderilemedi. SMTP ayarlarını kontrol edin.",
+    "email_disabled": "Bu sunucuda e-posta ayarlanmamış.",
+    "smtp_incomplete": "Posta sunucusunu ve gönderen adresini birlikte doldurun ya da ikisini de boş bırakın.",
+    "smtp_host_invalid": "Posta sunucusunun adını boşluk olmadan girin.",
+    "invalid_endpoint": "Bu tarayıcının anlık bildirim adresine izin verilmiyor."
   },
   "sync": {
     "idle": "Başlatılıyor",
@@ -282,7 +314,14 @@
       "languageSystem": "Cihazla aynı",
       "timeFormat": "Saat biçimi",
       "hours24": "24 saat",
-      "hours12": "12 saat"
+      "hours12": "12 saat",
+      "timezone": "Saat dilimi",
+      "weekStart": "Haftanın ilk günü",
+      "monday": "Pazartesi",
+      "sunday": "Pazar",
+      "emailReminders": "Hatırlatıcıları e-postayla da gönder",
+      "emailRemindersHint": "Bildirimlere ek olarak {email} adresine.",
+      "timezoneHint": "Bitiş tarihleri ve hatırlatıcılar bu saat dilimini kullanır."
     },
     "storage": {
       "title": "Depolama alanı",
@@ -302,7 +341,15 @@
         "xl": "Çok büyük"
       },
       "files": "İndirilen dosyalar bu cihazda {size} yer kaplıyor.",
-      "removeFiles": "İndirilen dosyaları kaldır"
+      "removeFiles": "İndirilen dosyaları kaldır",
+      "notifications": "Bildirimler",
+      "notificationsIntro": "Hatırlatıcılar, bildirimleri açtığınız her cihazda bildirim olarak görünür.",
+      "noPush": "Bu tarayıcı bildirimleri desteklemiyor.",
+      "pushDenied": "Bu site için bildirimler engellendi. Tarayıcının site ayarlarından izin verin, ardından geri gelin.",
+      "pushOn": "Hatırlatıcılar bu cihaza gelir.",
+      "pushTurnOn": "Bildirimleri aç",
+      "pushTurnOff": "Bildirimleri kapat",
+      "iosPush": "iPhone ve iPad’de bildirimler yalnızca Ana Ekrana eklenen uygulamada çalışır. Uygulamayı Safari’deki Paylaş menüsünden ekleyin, buradan açın ve bildirimleri burada açın."
     },
     "password": {
       "title": "Şifre",
@@ -797,7 +844,6 @@
     "addSubtask": "Alt görev ekle",
     "notes": "Notlar",
     "notesPlaceholder": "Not ekleyin…",
-    "noReminders": "Hatırlatıcı yok",
     "created": "Oluşturulma: {time}",
     "edited": "Düzenlenme: {time}",
     "duplicate": "Çoğalt",
@@ -966,5 +1012,41 @@
     "unsupported": "Yalnızca şu dosyalar eklenebilir: {types}.",
     "tooLarge": "Dosyalar en fazla {mb} MB olabilir.",
     "unavailable": "Bu dosya henüz bu cihazda yok. İndirmek için internete bağlanın."
+  },
+  "reminders": {
+    "label": "Hatırlatıcılar",
+    "add": "Hatırlatıcı ekle",
+    "custom": "Özel…",
+    "remove": "Hatırlatıcıyı kaldır",
+    "before": {
+      "minutes": "{n} dakika önce | {n} dakika önce",
+      "hours": "{n} saat önce | {n} saat önce",
+      "days": "{n} gün önce | {n} gün önce"
+    },
+    "sameDay": "Aynı gün saat {time}",
+    "dayBefore": "Bir gün önce saat {time}",
+    "none": "Hatırlatıcı yok",
+    "unit": {
+      "minutes": "dakika",
+      "hours": "saat",
+      "days": "gün"
+    },
+    "beforeWord": "önce",
+    "at": "saat",
+    "atDue": "Bitiş zamanında",
+    "daysBefore": "{n} gün önce, saat {time} | {n} gün önce, saat {time}",
+    "amount": "Ne kadar önce",
+    "unitLabel": "Birim",
+    "daysLabel": "Kaç gün önce",
+    "daysBeforeAt": "gün önce, saat",
+    "defaultsMenu": "Varsayılan hatırlatıcılar…",
+    "defaultsTitle": "Varsayılan hatırlatıcılar",
+    "defaultsIntro": "Öğeler, ilk kez bir bitiş tarihi aldıklarında bu hatırlatıcıları alır. Saatli bir bitiş tarihi için hatırlatıcılar o saatten itibaren sayılır; saatsiz bir tarih için ise günün bir saatidir.",
+    "withTime": "Saatli bitiş tarihi",
+    "withDate": "Saatsiz bitiş tarihi"
+  },
+  "zone": {
+    "switch": "{device} saat dilimini kullan",
+    "differs": "Bu cihaz {device} diliminde; profiliniz {profile} dilimini kullanıyor."
   }
 }

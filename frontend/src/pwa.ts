@@ -36,7 +36,8 @@ export function iosHomeScreenApp(): boolean {
   return 'standalone' in navigator && navigator.standalone === true
 }
 
-function isIosSafari(): boolean {
+/** Safari on iPhone or iPad, outside an app added to the Home Screen. */
+export function isIosSafari(): boolean {
   const ios =
     /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)

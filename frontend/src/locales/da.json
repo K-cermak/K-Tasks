@@ -17,7 +17,9 @@
     "undo": "Fortryd",
     "done": "Færdig",
     "save": "Gem",
-    "saved": "Ændringerne er gemt"
+    "saved": "Ændringerne er gemt",
+    "noTimezone": "Ingen tidszone passer.",
+    "add": "Tilføj"
   },
   "account": {
     "displayName": "Visningsnavn",
@@ -42,7 +44,11 @@
     "codeHint": "Indtast den 6-cifrede kode fra din godkendelsesapp eller en af dine gendannelseskoder.",
     "code": "Kode",
     "verify": "Bekræft",
-    "invalidCode": "Koden er forkert."
+    "invalidCode": "Koden er forkert.",
+    "forgotLink": "Har du glemt din adgangskode?",
+    "resetIntro": "Indtast din e-mailadresse. Hvis den hører til en konto, er et link til at vælge en ny adgangskode på vej.",
+    "resetSent": "Hvis adressen har en konto, er linket på vej. Det virker i 24 timer.",
+    "resetSubmit": "Send linket"
   },
   "register": {
     "title": "Opret en konto",
@@ -71,7 +77,8 @@
       "once": "Virker én gang, indtil {date}.",
       "anyone": "Alle med linket",
       "expires": "indtil {date}",
-      "revoke": "Tilbagekald invitation"
+      "revoke": "Tilbagekald invitation",
+      "emailed": "Linket blev også sendt via e-mail."
     },
     "users": {
       "title": "Brugere",
@@ -178,6 +185,26 @@
       "mb": "Grænse i MB",
       "defaultLabel": "Standardgrænse pr. bruger (MB)",
       "defaultHint": "Lad feltet være tomt for ubegrænset. Administratorer er aldrig begrænset."
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "Mailserveren til påmindelser, invitationslinks og nulstilling af adgangskoder. Uden en mailserver sender appen ingen e-mails.",
+      "host": "Mailserver",
+      "hostHint": "Lad feltet og afsenderadressen være tomme for at slå e-mail fra.",
+      "security": "Sikkerhed",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Ingen"
+      },
+      "port": "Port",
+      "portHint": "Tomt bruger den sædvanlige port for den valgte sikkerhed.",
+      "username": "Brugernavn",
+      "password": "Adgangskode",
+      "passwordKept": "Der er gemt en adgangskode. Lad feltet være tomt for at beholde den.",
+      "from": "Afsenderadresse",
+      "testMail": "Send en test-e-mail",
+      "testMailSent": "En test-e-mail er på vej til {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Captcha-tjenesten kunne ikke nås. Prøv igen.",
     "captcha_secret_invalid": "Captcha-udbyderen godkender ikke denne hemmelige nøgle.",
     "captcha_site_key_required": "Indtast webstedsnøglen.",
-    "captcha_secret_key_required": "Indtast den hemmelige nøgle."
+    "captcha_secret_key_required": "Indtast den hemmelige nøgle.",
+    "email_failed": "E-mailen kunne ikke sendes. Tjek SMTP-indstillingerne.",
+    "email_disabled": "E-mail er ikke konfigureret på denne server.",
+    "smtp_incomplete": "Udfyld både mailserveren og afsenderadressen eller ingen af dem.",
+    "smtp_host_invalid": "Indtast mailserverens navn uden mellemrum.",
+    "invalid_endpoint": "Denne browsers push-adresse er ikke tilladt."
   },
   "sync": {
     "idle": "Starter",
@@ -282,7 +314,14 @@
       "languageSystem": "Samme som enheden",
       "timeFormat": "Tidsformat",
       "hours24": "24 timer",
-      "hours12": "12 timer"
+      "hours12": "12 timer",
+      "timezone": "Tidszone",
+      "weekStart": "Ugen starter",
+      "monday": "Mandag",
+      "sunday": "Søndag",
+      "emailReminders": "Send også påmindelser via e-mail",
+      "emailRemindersHint": "Til {email} ud over notifikationerne.",
+      "timezoneHint": "Forfaldsdatoer og påmindelser bruger denne zone."
     },
     "storage": {
       "title": "Lagerplads",
@@ -302,7 +341,15 @@
         "xl": "Ekstra stor"
       },
       "files": "Downloadede filer fylder {size} på denne enhed.",
-      "removeFiles": "Fjern downloadede filer"
+      "removeFiles": "Fjern downloadede filer",
+      "notifications": "Notifikationer",
+      "notificationsIntro": "Påmindelser vises som notifikationer på alle enheder, hvor du slår dem til.",
+      "noPush": "Denne browser understøtter ikke notifikationer.",
+      "pushDenied": "Notifikationer er blokeret for dette websted. Tillad dem i browserens webstedsindstillinger, og kom så tilbage.",
+      "pushOn": "Påmindelser kommer frem på denne enhed.",
+      "pushTurnOn": "Slå notifikationer til",
+      "pushTurnOff": "Slå notifikationer fra",
+      "iosPush": "På iPhone og iPad virker notifikationer kun i appen, når den er føjet til hjemmeskærmen. Føj den til fra delingsmenuen i Safari, åbn den derfra, og slå notifikationer til her."
     },
     "password": {
       "title": "Adgangskode",
@@ -797,7 +844,6 @@
     "addSubtask": "Tilføj delopgave",
     "notes": "Noter",
     "notesPlaceholder": "Tilføj noter…",
-    "noReminders": "Ingen påmindelser",
     "created": "Oprettet {time}",
     "edited": "Redigeret {time}",
     "duplicate": "Dupliker",
@@ -966,5 +1012,41 @@
     "unsupported": "Kun disse filer kan vedhæftes: {types}.",
     "tooLarge": "Filer må højst være {mb} MB.",
     "unavailable": "Denne fil er ikke på denne enhed endnu. Opret forbindelse til internettet for at downloade den."
+  },
+  "reminders": {
+    "label": "Påmindelser",
+    "add": "Tilføj påmindelse",
+    "custom": "Tilpasset…",
+    "remove": "Fjern påmindelse",
+    "before": {
+      "minutes": "{n} minut før | {n} minutter før",
+      "hours": "{n} time før | {n} timer før",
+      "days": "{n} dag før | {n} dage før"
+    },
+    "sameDay": "Samme dag kl. {time}",
+    "dayBefore": "Dagen før kl. {time}",
+    "none": "Ingen påmindelser",
+    "unit": {
+      "minutes": "minutter",
+      "hours": "timer",
+      "days": "dage"
+    },
+    "beforeWord": "før",
+    "at": "kl.",
+    "atDue": "På forfaldstidspunktet",
+    "daysBefore": "{n} dag før kl. {time} | {n} dage før kl. {time}",
+    "amount": "Hvor længe før",
+    "unitLabel": "Enhed",
+    "daysLabel": "Dage før",
+    "daysBeforeAt": "dage før, kl.",
+    "defaultsMenu": "Standardpåmindelser…",
+    "defaultsTitle": "Standardpåmindelser",
+    "defaultsIntro": "Elementer får disse påmindelser, når de første gang får en forfaldsdato. Påmindelser for en forfaldsdato med klokkeslæt regnes fra det tidspunkt; for en dato alene er de et tidspunkt på dagen.",
+    "withTime": "Forfaldsdato med klokkeslæt",
+    "withDate": "Forfaldsdato uden klokkeslæt"
+  },
+  "zone": {
+    "switch": "Brug {device}",
+    "differs": "Denne enhed er i {device}, men din profil bruger {profile}."
   }
 }

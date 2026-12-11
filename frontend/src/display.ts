@@ -49,7 +49,7 @@ function utc(date: string): Date {
 
 /** A date as "Today", "Tomorrow", "Yesterday" or short, with its time; `relative` off for plain. */
 export function formatDate(text: string, today = localDate(Date.now()), relative = true): string {
-  const { t, d } = i18n.global
+  const { t } = i18n.global
   const date = text.slice(0, 10)
   let label: string
   if (relative && date === today) label = t('dates.today')
@@ -66,8 +66,13 @@ export function formatDate(text: string, today = localDate(Date.now()), relative
     }).format(utc(date))
   }
   if (text.length <= 10) return label
-  const [hours, minutes] = text.slice(11, 16).split(':').map(Number) as [number, number]
-  return `${label} ${d(new Date(2000, 0, 1, hours, minutes), 'time')}`
+  return `${label} ${formatClock(text.slice(11, 16))}`
+}
+
+/** A time of day written HH:MM, in the interface's time format. */
+export function formatClock(hhmm: string): string {
+  const [hours, minutes] = hhmm.split(':').map(Number) as [number, number]
+  return i18n.global.d(new Date(2000, 0, 1, hours, minutes), 'time')
 }
 
 export function formatDateValue(value: DateValue, today?: string, relative = true): string {

@@ -6,6 +6,7 @@ import { DropdownMenuItem, DropdownMenuSeparator } from 'reka-ui'
 import {
   Archive,
   ArchiveRestore,
+  Bell,
   Ellipsis,
   LayoutDashboard,
   LayoutGrid,
@@ -35,6 +36,7 @@ import { useSyncStore } from '@/stores/sync'
 import UiMenu from '@/components/ui/UiMenu.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
 import { iconButton, menuItem } from '@/components/ui/menu'
+import DefaultRemindersDialog from '@/components/datasets/DefaultRemindersDialog.vue'
 import IconColorPicker from '@/components/datasets/IconColorPicker.vue'
 import PropertiesDialog from '@/components/datasets/PropertiesDialog.vue'
 import AddItemSheet from '@/components/items/AddItemSheet.vue'
@@ -99,6 +101,7 @@ const color = computed({
 })
 const picking = ref(false)
 const editingProperties = ref(false)
+const editingReminders = ref(false)
 const editingProperty = ref<string | null>(null)
 function editProperty(id: string | null): void {
   editingProperty.value = id
@@ -254,6 +257,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             <DropdownMenuItem :class="menuItem" @select="pickIcon">
               <Palette :size="16" />{{ $t('datasets.iconAndColor') }}
             </DropdownMenuItem>
+            <DropdownMenuItem
+              v-if="dataset.due_property_id"
+              :class="menuItem"
+              data-testid="default-reminders-open"
+              @select="editingReminders = true"
+            >
+              <Bell :size="16" />{{ $t('reminders.defaultsMenu') }}
+            </DropdownMenuItem>
             <DropdownMenuItem :class="menuItem" @select="saveTemplate">
               <Save :size="16" />{{ $t('datasets.saveAsTemplate') }}
             </DropdownMenuItem>
@@ -330,6 +341,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       <Plus :size="26" />
     </button>
     <AddItemSheet v-model:open="adding" :dataset-id="dataset.id" />
+    <DefaultRemindersDialog v-if="dataset" v-model:open="editingReminders" :dataset="dataset" />
     <PropertiesDialog
       v-model:open="editingProperties"
       v-model:editing="editingProperty"

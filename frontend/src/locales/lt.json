@@ -17,7 +17,9 @@
     "undo": "Anuliuoti",
     "done": "Atlikta",
     "save": "Išsaugoti",
-    "saved": "Pakeitimai išsaugoti"
+    "saved": "Pakeitimai išsaugoti",
+    "noTimezone": "Neatitinka jokia laiko juosta.",
+    "add": "Pridėti"
   },
   "account": {
     "displayName": "Rodomas vardas",
@@ -42,7 +44,11 @@
     "codeHint": "Įveskite 6 skaitmenų kodą iš autentifikavimo programos arba vieną iš atkūrimo kodų.",
     "code": "Kodas",
     "verify": "Patvirtinti",
-    "invalidCode": "Kodas neteisingas."
+    "invalidCode": "Kodas neteisingas.",
+    "forgotLink": "Pamiršote slaptažodį?",
+    "resetIntro": "Įveskite savo el. pašto adresą. Jei jis priklauso paskyrai, į jį bus išsiųsta nuoroda naujam slaptažodžiui nustatyti.",
+    "resetSent": "Jei šiuo adresu yra paskyra, nuoroda jau siunčiama. Ji galioja 24 valandas.",
+    "resetSubmit": "Siųsti nuorodą"
   },
   "register": {
     "title": "Paskyros kūrimas",
@@ -71,7 +77,8 @@
       "once": "Veikia vieną kartą, galioja iki {date}.",
       "anyone": "Bet kas, turintis nuorodą",
       "expires": "galioja iki {date}",
-      "revoke": "Atšaukti pakvietimą"
+      "revoke": "Atšaukti pakvietimą",
+      "emailed": "Nuoroda taip pat išsiųsta el. paštu."
     },
     "users": {
       "title": "Naudotojai",
@@ -178,6 +185,26 @@
       "mb": "Limitas MB",
       "defaultLabel": "Numatytasis limitas vienam naudotojui (MB)",
       "defaultHint": "Palikite tuščią, jei limito nereikia. Administratoriams limitas niekada netaikomas."
+    },
+    "smtp": {
+      "title": "El. paštas",
+      "intro": "Pašto serveris priminimams, pakvietimo nuorodoms ir slaptažodžių nustatymui iš naujo. Be jo programa nesiunčia el. laiškų.",
+      "host": "Pašto serveris",
+      "hostHint": "Kad išjungtumėte el. paštą, palikite tuščią šį lauką ir siuntėjo adresą.",
+      "security": "Sauga",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Nėra"
+      },
+      "port": "Prievadas",
+      "portHint": "Jei tuščia, naudojamas įprastas pasirinktos saugos prievadas.",
+      "username": "Naudotojo vardas",
+      "password": "Slaptažodis",
+      "passwordKept": "Slaptažodis išsaugotas. Jei norite jį palikti, šio lauko nepildykite.",
+      "from": "Siuntėjo adresas",
+      "testMail": "Siųsti bandomąjį el. laišką",
+      "testMailSent": "Bandomasis el. laiškas siunčiamas adresu {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Nepavyko pasiekti captcha paslaugos. Bandykite dar kartą.",
     "captcha_secret_invalid": "Captcha teikėjas nepriima šio slaptojo rakto.",
     "captcha_site_key_required": "Įveskite svetainės raktą.",
-    "captcha_secret_key_required": "Įveskite slaptąjį raktą."
+    "captcha_secret_key_required": "Įveskite slaptąjį raktą.",
+    "email_failed": "El. laiško išsiųsti nepavyko. Patikrinkite SMTP nustatymus.",
+    "email_disabled": "Šiame serveryje el. paštas nenustatytas.",
+    "smtp_incomplete": "Užpildykite ir pašto serverį, ir siuntėjo adresą arba nė vieno.",
+    "smtp_host_invalid": "Įveskite pašto serverio pavadinimą be tarpų.",
+    "invalid_endpoint": "Šios naršyklės tiesioginių pranešimų adresas neleidžiamas."
   },
   "sync": {
     "idle": "Paleidžiama",
@@ -282,7 +314,14 @@
       "languageSystem": "Kaip įrenginyje",
       "timeFormat": "Laiko formatas",
       "hours24": "24 valandų",
-      "hours12": "12 valandų"
+      "hours12": "12 valandų",
+      "timezone": "Laiko juosta",
+      "weekStart": "Savaitės pradžia",
+      "monday": "Pirmadienis",
+      "sunday": "Sekmadienis",
+      "emailReminders": "Priminimus siųsti ir el. paštu",
+      "emailRemindersHint": "Adresu {email}, be pranešimų.",
+      "timezoneHint": "Terminams ir priminimams naudojama ši juosta."
     },
     "storage": {
       "title": "Saugykla",
@@ -302,7 +341,15 @@
         "xl": "Labai didelis"
       },
       "files": "Atsisiųsti failai užima {size} šiame įrenginyje.",
-      "removeFiles": "Pašalinti atsisiųstus failus"
+      "removeFiles": "Pašalinti atsisiųstus failus",
+      "notifications": "Pranešimai",
+      "notificationsIntro": "Priminimai rodomi kaip pranešimai kiekviename įrenginyje, kuriame juos įjungiate.",
+      "noPush": "Ši naršyklė nepalaiko pranešimų.",
+      "pushDenied": "Šios svetainės pranešimai užblokuoti. Leiskite juos naršyklės svetainės nustatymuose ir grįžkite.",
+      "pushOn": "Priminimai gaunami šiame įrenginyje.",
+      "pushTurnOn": "Įjungti pranešimus",
+      "pushTurnOff": "Išjungti pranešimus",
+      "iosPush": "„iPhone“ ir „iPad“ įrenginiuose pranešimai veikia tik į pradžios ekraną pridėtoje programoje. Pridėkite ją iš „Safari“ bendrinimo meniu, atidarykite iš ten ir čia įjunkite pranešimus."
     },
     "password": {
       "title": "Slaptažodis",
@@ -797,7 +844,6 @@
     "addSubtask": "Pridėti použduotį",
     "notes": "Pastabos",
     "notesPlaceholder": "Pridėkite pastabų…",
-    "noReminders": "Priminimų nėra",
     "created": "Sukurta {time}",
     "edited": "Redaguota {time}",
     "duplicate": "Dubliuoti",
@@ -966,5 +1012,41 @@
     "unsupported": "Galima prisegti tik šiuos failus: {types}.",
     "tooLarge": "Failai gali būti ne didesni kaip {mb} MB.",
     "unavailable": "Šio failo dar nėra šiame įrenginyje. Prisijunkite prie interneto, kad jį atsisiųstumėte."
+  },
+  "reminders": {
+    "label": "Priminimai",
+    "add": "Pridėti priminimą",
+    "custom": "Pasirinktinai…",
+    "remove": "Pašalinti priminimą",
+    "before": {
+      "minutes": "Prieš {n} minutę | Prieš {n} minutes | Prieš {n} minučių",
+      "hours": "Prieš {n} valandą | Prieš {n} valandas | Prieš {n} valandų",
+      "days": "Prieš {n} dieną | Prieš {n} dienas | Prieš {n} dienų"
+    },
+    "sameDay": "Įvykio dieną, {time}",
+    "dayBefore": "Dieną prieš, {time}",
+    "none": "Priminimų nėra",
+    "unit": {
+      "minutes": "min.",
+      "hours": "val.",
+      "days": "d."
+    },
+    "beforeWord": "prieš",
+    "at": "laiku",
+    "atDue": "Termino metu",
+    "daysBefore": "Prieš {n} dieną, {time} | Prieš {n} dienas, {time} | Prieš {n} dienų, {time}",
+    "amount": "Kiek prieš",
+    "unitLabel": "Vienetas",
+    "daysLabel": "Dienų prieš",
+    "daysBeforeAt": "d. prieš, laiku",
+    "defaultsMenu": "Numatytieji priminimai…",
+    "defaultsTitle": "Numatytieji priminimai",
+    "defaultsIntro": "Elementai gauna šiuos priminimus, kai pirmą kartą gauna terminą. Termino su laiku priminimai skaičiuojami nuo to laiko, o termino tik su data – paros laikas.",
+    "withTime": "Terminas su laiku",
+    "withDate": "Terminas be laiko"
+  },
+  "zone": {
+    "switch": "Naudoti {device}",
+    "differs": "Šis įrenginys yra juostoje {device}, o jūsų profilyje naudojama {profile}."
   }
 }

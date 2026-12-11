@@ -17,7 +17,9 @@
     "undo": "Desfazer",
     "done": "Concluído",
     "save": "Salvar",
-    "saved": "Alterações salvas"
+    "saved": "Alterações salvas",
+    "noTimezone": "Nenhum fuso horário corresponde.",
+    "add": "Adicionar"
   },
   "account": {
     "displayName": "Nome de exibição",
@@ -42,7 +44,11 @@
     "codeHint": "Digite o código de 6 dígitos do seu app autenticador ou um dos seus códigos de recuperação.",
     "code": "Código",
     "verify": "Verificar",
-    "invalidCode": "O código está incorreto."
+    "invalidCode": "O código está incorreto.",
+    "forgotLink": "Esqueceu sua senha?",
+    "resetIntro": "Digite seu endereço de e-mail. Se ele pertencer a uma conta, enviaremos um link para definir uma nova senha.",
+    "resetSent": "Se o endereço tiver uma conta, o link já está a caminho. Ele vale por 24 horas.",
+    "resetSubmit": "Enviar o link"
   },
   "register": {
     "title": "Criar uma conta",
@@ -71,7 +77,8 @@
       "once": "Funciona uma vez, até {date}.",
       "anyone": "Qualquer pessoa com o link",
       "expires": "até {date}",
-      "revoke": "Revogar convite"
+      "revoke": "Revogar convite",
+      "emailed": "O link também foi enviado por e-mail."
     },
     "users": {
       "title": "Usuários",
@@ -178,6 +185,26 @@
       "mb": "Limite em MB",
       "defaultLabel": "Limite padrão por usuário (MB)",
       "defaultHint": "Deixe em branco para ilimitado. Administradores nunca têm limite."
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "O servidor de e-mail para lembretes, links de convite e redefinições de senha. Sem ele, o app não envia e-mails.",
+      "host": "Servidor de e-mail",
+      "hostHint": "Deixe este campo e o endereço do remetente vazios para desativar o e-mail.",
+      "security": "Segurança",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Nenhuma"
+      },
+      "port": "Porta",
+      "portHint": "Se vazio, usa a porta padrão para o tipo de segurança.",
+      "username": "Nome de usuário",
+      "password": "Senha",
+      "passwordKept": "Há uma senha salva. Deixe este campo vazio para mantê-la.",
+      "from": "Endereço do remetente",
+      "testMail": "Enviar um e-mail de teste",
+      "testMailSent": "Um e-mail de teste está a caminho de {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Não foi possível acessar o serviço de captcha. Tente novamente.",
     "captcha_secret_invalid": "O provedor do captcha não aceita esta chave secreta.",
     "captcha_site_key_required": "Digite a chave do site.",
-    "captcha_secret_key_required": "Digite a chave secreta."
+    "captcha_secret_key_required": "Digite a chave secreta.",
+    "email_failed": "Não foi possível enviar o e-mail. Verifique as configurações de SMTP.",
+    "email_disabled": "O e-mail não está configurado neste servidor.",
+    "smtp_incomplete": "Preencha tanto o servidor de e-mail quanto o endereço do remetente, ou nenhum dos dois.",
+    "smtp_host_invalid": "Digite o nome do servidor de e-mail sem espaços.",
+    "invalid_endpoint": "O endereço de notificações deste navegador não é permitido."
   },
   "sync": {
     "idle": "Iniciando",
@@ -282,7 +314,14 @@
       "languageSystem": "Igual ao do dispositivo",
       "timeFormat": "Formato de hora",
       "hours24": "24 horas",
-      "hours12": "12 horas"
+      "hours12": "12 horas",
+      "timezone": "Fuso horário",
+      "weekStart": "Início da semana",
+      "monday": "Segunda-feira",
+      "sunday": "Domingo",
+      "emailReminders": "Enviar lembretes também por e-mail",
+      "emailRemindersHint": "Para {email}, além das notificações.",
+      "timezoneHint": "Prazos e lembretes usam este fuso."
     },
     "storage": {
       "title": "Armazenamento",
@@ -302,7 +341,15 @@
         "xl": "Muito grande"
       },
       "files": "Os arquivos baixados ocupam {size} neste dispositivo.",
-      "removeFiles": "Remover arquivos baixados"
+      "removeFiles": "Remover arquivos baixados",
+      "notifications": "Notificações",
+      "notificationsIntro": "Os lembretes aparecem como notificações em todos os dispositivos onde você as ativar.",
+      "noPush": "Este navegador não é compatível com notificações.",
+      "pushDenied": "As notificações estão bloqueadas para este site. Permita-as nas configurações do site no navegador e depois volte aqui.",
+      "pushOn": "Os lembretes chegam neste dispositivo.",
+      "pushTurnOn": "Ativar notificações",
+      "pushTurnOff": "Desativar notificações",
+      "iosPush": "No iPhone e no iPad, as notificações só funcionam no app adicionado à Tela de Início. Adicione-o pelo menu Compartilhar do Safari, abra-o de lá e ative as notificações aqui."
     },
     "password": {
       "title": "Senha",
@@ -797,7 +844,6 @@
     "addSubtask": "Adicionar subtarefa",
     "notes": "Notas",
     "notesPlaceholder": "Adicionar notas…",
-    "noReminders": "Sem lembretes",
     "created": "Criado {time}",
     "edited": "Editado {time}",
     "duplicate": "Duplicar",
@@ -966,5 +1012,41 @@
     "unsupported": "Só é possível anexar estes arquivos: {types}.",
     "tooLarge": "Os arquivos podem ter no máximo {mb} MB.",
     "unavailable": "Este arquivo ainda não está neste dispositivo. Conecte-se à internet para baixá-lo."
+  },
+  "reminders": {
+    "label": "Lembretes",
+    "add": "Adicionar lembrete",
+    "custom": "Personalizar…",
+    "remove": "Remover lembrete",
+    "before": {
+      "minutes": "{n} minuto antes | {n} minutos antes",
+      "hours": "{n} hora antes | {n} horas antes",
+      "days": "{n} dia antes | {n} dias antes"
+    },
+    "sameDay": "No dia, às {time}",
+    "dayBefore": "No dia anterior, às {time}",
+    "none": "Nenhum lembrete",
+    "unit": {
+      "minutes": "minutos",
+      "hours": "horas",
+      "days": "dias"
+    },
+    "beforeWord": "antes",
+    "at": "às",
+    "atDue": "No horário do prazo",
+    "daysBefore": "{n} dia antes, às {time} | {n} dias antes, às {time}",
+    "amount": "Quanto tempo antes",
+    "unitLabel": "Unidade",
+    "daysLabel": "Dias antes",
+    "daysBeforeAt": "dias antes, às",
+    "defaultsMenu": "Lembretes padrão…",
+    "defaultsTitle": "Lembretes padrão",
+    "defaultsIntro": "Os itens recebem estes lembretes quando ganham um prazo pela primeira vez. Os lembretes de um prazo com horário contam a partir desse horário; os de um prazo só com data são um horário do dia.",
+    "withTime": "Prazo com horário",
+    "withDate": "Prazo sem horário"
+  },
+  "zone": {
+    "switch": "Usar {device}",
+    "differs": "Este dispositivo está em {device}; seu perfil usa {profile}."
   }
 }

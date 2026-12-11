@@ -17,7 +17,9 @@
     "undo": "Ångra",
     "done": "Klar",
     "save": "Spara",
-    "saved": "Ändringarna har sparats"
+    "saved": "Ändringarna har sparats",
+    "noTimezone": "Ingen tidszon matchar.",
+    "add": "Lägg till"
   },
   "account": {
     "displayName": "Visningsnamn",
@@ -42,7 +44,11 @@
     "codeHint": "Ange den 6-siffriga koden från din autentiseringsapp eller en av dina återställningskoder.",
     "code": "Kod",
     "verify": "Verifiera",
-    "invalidCode": "Koden är fel."
+    "invalidCode": "Koden är fel.",
+    "forgotLink": "Glömt lösenordet?",
+    "resetIntro": "Ange din e-postadress. Om den hör till ett konto skickas en länk där du kan välja ett nytt lösenord.",
+    "resetSent": "Om adressen har ett konto är länken på väg. Den fungerar i 24 timmar.",
+    "resetSubmit": "Skicka länken"
   },
   "register": {
     "title": "Skapa ett konto",
@@ -71,7 +77,8 @@
       "once": "Fungerar en gång, till {date}.",
       "anyone": "Alla med länken",
       "expires": "till {date}",
-      "revoke": "Återkalla inbjudan"
+      "revoke": "Återkalla inbjudan",
+      "emailed": "Länken skickades även via e-post."
     },
     "users": {
       "title": "Användare",
@@ -178,6 +185,26 @@
       "mb": "Gräns i MB",
       "defaultLabel": "Standardgräns per användare (MB)",
       "defaultHint": "Lämna tomt för obegränsat. Administratörer begränsas aldrig."
+    },
+    "smtp": {
+      "title": "E-post",
+      "intro": "E-postservern för påminnelser, inbjudningslänkar och lösenordsåterställning. Utan en sådan skickar appen ingen e-post.",
+      "host": "E-postserver",
+      "hostHint": "Lämna fältet och avsändaradressen tomma för att stänga av e-post.",
+      "security": "Säkerhet",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Ingen"
+      },
+      "port": "Port",
+      "portHint": "Tomt använder den vanliga porten för den valda säkerheten.",
+      "username": "Användarnamn",
+      "password": "Lösenord",
+      "passwordKept": "Ett lösenord är sparat. Lämna fältet tomt för att behålla det.",
+      "from": "Avsändaradress",
+      "testMail": "Skicka ett testmejl",
+      "testMailSent": "Ett testmejl är på väg till {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Det gick inte att nå captcha-tjänsten. Försök igen.",
     "captcha_secret_invalid": "Captcha-leverantören godtar inte den här hemliga nyckeln.",
     "captcha_site_key_required": "Ange webbplatsnyckeln.",
-    "captcha_secret_key_required": "Ange den hemliga nyckeln."
+    "captcha_secret_key_required": "Ange den hemliga nyckeln.",
+    "email_failed": "Det gick inte att skicka e-postmeddelandet. Kontrollera SMTP-inställningarna.",
+    "email_disabled": "E-post är inte konfigurerad på den här servern.",
+    "smtp_incomplete": "Fyll i både e-postservern och avsändaradressen, eller ingen av dem.",
+    "smtp_host_invalid": "Ange e-postserverns namn utan mellanslag.",
+    "invalid_endpoint": "Den här webbläsarens push-adress är inte tillåten."
   },
   "sync": {
     "idle": "Startar",
@@ -282,7 +314,14 @@
       "languageSystem": "Samma som enheten",
       "timeFormat": "Tidsformat",
       "hours24": "24-timmars",
-      "hours12": "12-timmars"
+      "hours12": "12-timmars",
+      "timezone": "Tidszon",
+      "weekStart": "Veckan börjar på",
+      "monday": "Måndag",
+      "sunday": "Söndag",
+      "emailReminders": "Skicka även påminnelser via e-post",
+      "emailRemindersHint": "Till {email}, utöver aviseringarna.",
+      "timezoneHint": "Förfallodatum och påminnelser använder den här tidszonen."
     },
     "storage": {
       "title": "Lagring",
@@ -302,7 +341,15 @@
         "xl": "Extra stor"
       },
       "files": "Nedladdade filer tar {size} på den här enheten.",
-      "removeFiles": "Ta bort nedladdade filer"
+      "removeFiles": "Ta bort nedladdade filer",
+      "notifications": "Aviseringar",
+      "notificationsIntro": "Påminnelser visas som aviseringar på alla enheter där du slår på dem.",
+      "noPush": "Den här webbläsaren har inte stöd för aviseringar.",
+      "pushDenied": "Aviseringar är blockerade för den här webbplatsen. Tillåt dem i webbläsarens webbplatsinställningar och kom sedan tillbaka.",
+      "pushOn": "Påminnelser kommer fram till den här enheten.",
+      "pushTurnOn": "Slå på aviseringar",
+      "pushTurnOff": "Stäng av aviseringar",
+      "iosPush": "På iPhone och iPad fungerar aviseringar bara i appen när den har lagts till på hemskärmen. Lägg till den från delningsmenyn i Safari, öppna den därifrån och slå på aviseringar här."
     },
     "password": {
       "title": "Lösenord",
@@ -797,7 +844,6 @@
     "addSubtask": "Lägg till deluppgift",
     "notes": "Anteckningar",
     "notesPlaceholder": "Lägg till anteckningar…",
-    "noReminders": "Inga påminnelser",
     "created": "Skapad {time}",
     "edited": "Redigerad {time}",
     "duplicate": "Duplicera",
@@ -966,5 +1012,41 @@
     "unsupported": "Bara dessa filer kan bifogas: {types}.",
     "tooLarge": "Filer får vara högst {mb} MB.",
     "unavailable": "Den här filen finns inte på den här enheten än. Anslut till internet för att ladda ned den."
+  },
+  "reminders": {
+    "label": "Påminnelser",
+    "add": "Lägg till påminnelse",
+    "custom": "Anpassad…",
+    "remove": "Ta bort påminnelse",
+    "before": {
+      "minutes": "{n} minut före | {n} minuter före",
+      "hours": "{n} timme före | {n} timmar före",
+      "days": "{n} dag före | {n} dagar före"
+    },
+    "sameDay": "Samma dag kl. {time}",
+    "dayBefore": "Dagen före kl. {time}",
+    "none": "Inga påminnelser",
+    "unit": {
+      "minutes": "minuter",
+      "hours": "timmar",
+      "days": "dagar"
+    },
+    "beforeWord": "före",
+    "at": "kl.",
+    "atDue": "Vid förfallotiden",
+    "daysBefore": "{n} dag före kl. {time} | {n} dagar före kl. {time}",
+    "amount": "Hur lång tid före",
+    "unitLabel": "Enhet",
+    "daysLabel": "Dagar före",
+    "daysBeforeAt": "dagar före, kl.",
+    "defaultsMenu": "Standardpåminnelser…",
+    "defaultsTitle": "Standardpåminnelser",
+    "defaultsIntro": "Objekt får de här påminnelserna när de först får ett förfallodatum. Påminnelser för ett förfallodatum med klockslag räknas från den tiden; för ett datum utan klockslag är det en tid på dagen.",
+    "withTime": "Förfallodatum med klockslag",
+    "withDate": "Förfallodatum utan klockslag"
+  },
+  "zone": {
+    "switch": "Använd {device}",
+    "differs": "Den här enheten är i {device}; din profil använder {profile}."
   }
 }

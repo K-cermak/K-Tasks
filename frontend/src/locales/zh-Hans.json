@@ -17,7 +17,9 @@
     "undo": "撤销",
     "done": "完成",
     "save": "保存",
-    "saved": "更改已保存"
+    "saved": "更改已保存",
+    "noTimezone": "没有匹配的时区。",
+    "add": "添加"
   },
   "account": {
     "displayName": "显示名称",
@@ -42,7 +44,11 @@
     "codeHint": "请输入身份验证器应用中的 6 位验证码，或任意一个恢复码。",
     "code": "验证码",
     "verify": "验证",
-    "invalidCode": "验证码不正确。"
+    "invalidCode": "验证码不正确。",
+    "forgotLink": "忘记密码？",
+    "resetIntro": "请输入你的电子邮件地址。如果该地址对应某个账号，设置新密码的链接将发送到该地址。",
+    "resetSent": "如果该地址对应某个账号，链接已在发送途中。链接 24 小时内有效。",
+    "resetSubmit": "发送链接"
   },
   "register": {
     "title": "创建账号",
@@ -71,7 +77,8 @@
       "once": "仅可使用一次，有效期至 {date}。",
       "anyone": "任何拥有链接的人",
       "expires": "有效期至 {date}",
-      "revoke": "撤销邀请"
+      "revoke": "撤销邀请",
+      "emailed": "链接也已通过电子邮件发送。"
     },
     "users": {
       "title": "用户",
@@ -178,6 +185,26 @@
       "mb": "上限（MB）",
       "defaultLabel": "每位用户的默认上限（MB）",
       "defaultHint": "留空表示无限制。管理员不受限制。"
+    },
+    "smtp": {
+      "title": "电子邮件",
+      "intro": "用于发送提醒、邀请链接和密码重置邮件的邮件服务器。未设置时，应用不会发送任何电子邮件。",
+      "host": "邮件服务器",
+      "hostHint": "将此项和发件人地址留空即可关闭电子邮件。",
+      "security": "安全",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "无"
+      },
+      "port": "端口",
+      "portHint": "留空则使用该安全方式的常用端口。",
+      "username": "用户名",
+      "password": "密码",
+      "passwordKept": "已保存密码。留空即可保留。",
+      "from": "发件人地址",
+      "testMail": "发送测试邮件",
+      "testMailSent": "测试邮件正在发送至 {email}。"
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "无法连接人机验证服务，请重试。",
     "captcha_secret_invalid": "人机验证服务提供方不接受此私密密钥。",
     "captcha_site_key_required": "请输入站点密钥。",
-    "captcha_secret_key_required": "请输入私密密钥。"
+    "captcha_secret_key_required": "请输入私密密钥。",
+    "email_failed": "无法发送电子邮件。请检查 SMTP 设置。",
+    "email_disabled": "此服务器未设置电子邮件。",
+    "smtp_incomplete": "请同时填写邮件服务器和发件人地址，或者都不填。",
+    "smtp_host_invalid": "请输入不含空格的邮件服务器名称。",
+    "invalid_endpoint": "不允许使用此浏览器的推送地址。"
   },
   "sync": {
     "idle": "正在启动",
@@ -282,7 +314,14 @@
       "languageSystem": "与设备相同",
       "timeFormat": "时间格式",
       "hours24": "24 小时制",
-      "hours12": "12 小时制"
+      "hours12": "12 小时制",
+      "timezone": "时区",
+      "weekStart": "每周开始于",
+      "monday": "星期一",
+      "sunday": "星期日",
+      "emailReminders": "同时通过电子邮件发送提醒",
+      "emailRemindersHint": "除通知外，还会发送到 {email}。",
+      "timezoneHint": "到期日和提醒使用此时区。"
     },
     "storage": {
       "title": "存储空间",
@@ -302,7 +341,15 @@
         "xl": "特大"
       },
       "files": "已下载的文件在此设备上占用 {size}。",
-      "removeFiles": "移除已下载的文件"
+      "removeFiles": "移除已下载的文件",
+      "notifications": "通知",
+      "notificationsIntro": "在你开启了通知的每台设备上，提醒都会以通知的形式显示。",
+      "noPush": "此浏览器不支持通知。",
+      "pushDenied": "此网站的通知已被阻止。请在浏览器的网站设置中允许通知，然后再回来。",
+      "pushOn": "提醒会发送到此设备。",
+      "pushTurnOn": "开启通知",
+      "pushTurnOff": "关闭通知",
+      "iosPush": "在 iPhone 和 iPad 上，通知仅在已添加到主屏幕的应用中有效。请在 Safari 的“共享”菜单中添加，从主屏幕打开，然后在此开启通知。"
     },
     "password": {
       "title": "密码",
@@ -797,7 +844,6 @@
     "addSubtask": "添加子任务",
     "notes": "备注",
     "notesPlaceholder": "添加备注…",
-    "noReminders": "无提醒",
     "created": "创建于 {time}",
     "edited": "编辑于 {time}",
     "duplicate": "创建副本",
@@ -966,5 +1012,41 @@
     "unsupported": "只能附加这些文件：{types}。",
     "tooLarge": "文件最大为 {mb} MB。",
     "unavailable": "此文件尚未保存在此设备上。请连接互联网后下载。"
+  },
+  "reminders": {
+    "label": "提醒",
+    "add": "添加提醒",
+    "custom": "自定义…",
+    "remove": "移除提醒",
+    "before": {
+      "minutes": "提前 {n} 分钟",
+      "hours": "提前 {n} 小时",
+      "days": "提前 {n} 天"
+    },
+    "sameDay": "当天 {time}",
+    "dayBefore": "前一天 {time}",
+    "none": "无提醒",
+    "unit": {
+      "minutes": "分钟",
+      "hours": "小时",
+      "days": "天"
+    },
+    "beforeWord": "前",
+    "at": "时间",
+    "atDue": "到期时",
+    "daysBefore": "提前 {n} 天，{time}",
+    "amount": "提前多久",
+    "unitLabel": "单位",
+    "daysLabel": "提前天数",
+    "daysBeforeAt": "天前，时间",
+    "defaultsMenu": "默认提醒…",
+    "defaultsTitle": "默认提醒",
+    "defaultsIntro": "项目在首次设置到期日时会获得这些提醒。带时间的到期日，提醒从该时间起算；只有日期的到期日，提醒则是一天中的某个时间。",
+    "withTime": "带时间的到期日",
+    "withDate": "不带时间的到期日"
+  },
+  "zone": {
+    "switch": "使用 {device}",
+    "differs": "此设备位于 {device}；你的个人资料使用 {profile}。"
   }
 }

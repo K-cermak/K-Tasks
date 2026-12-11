@@ -17,7 +17,9 @@
     "undo": "Ongedaan maken",
     "done": "Klaar",
     "save": "Opslaan",
-    "saved": "Wijzigingen opgeslagen"
+    "saved": "Wijzigingen opgeslagen",
+    "noTimezone": "Geen tijdzone gevonden.",
+    "add": "Toevoegen"
   },
   "account": {
     "displayName": "Weergavenaam",
@@ -42,7 +44,11 @@
     "codeHint": "Voer de 6-cijferige code uit je authenticator-app in, of een van je herstelcodes.",
     "code": "Code",
     "verify": "Verifiëren",
-    "invalidCode": "De code is onjuist."
+    "invalidCode": "De code is onjuist.",
+    "forgotLink": "Wachtwoord vergeten?",
+    "resetIntro": "Voer je e-mailadres in. Als het bij een account hoort, is er een link onderweg om een nieuw wachtwoord in te stellen.",
+    "resetSent": "Als er een account bij dit adres hoort, is de link onderweg. Hij werkt 24 uur.",
+    "resetSubmit": "Link versturen"
   },
   "register": {
     "title": "Account maken",
@@ -71,7 +77,8 @@
       "once": "Werkt één keer, tot {date}.",
       "anyone": "Iedereen met de link",
       "expires": "tot {date}",
-      "revoke": "Uitnodiging intrekken"
+      "revoke": "Uitnodiging intrekken",
+      "emailed": "De link is ook per e-mail verstuurd."
     },
     "users": {
       "title": "Gebruikers",
@@ -178,6 +185,26 @@
       "mb": "Limiet in MB",
       "defaultLabel": "Standaardlimiet per gebruiker (MB)",
       "defaultHint": "Laat leeg voor onbeperkt. Voor beheerders geldt nooit een limiet."
+    },
+    "smtp": {
+      "title": "E-mail",
+      "intro": "De mailserver voor herinneringen, uitnodigingslinks en wachtwoordresets. Zonder mailserver verstuurt de app geen e-mail.",
+      "host": "Mailserver",
+      "hostHint": "Laat dit veld en het afzenderadres leeg om e-mail uit te zetten.",
+      "security": "Beveiliging",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Geen"
+      },
+      "port": "Poort",
+      "portHint": "Leeg gebruikt de gebruikelijke poort voor de gekozen beveiliging.",
+      "username": "Gebruikersnaam",
+      "password": "Wachtwoord",
+      "passwordKept": "Er is een wachtwoord opgeslagen. Laat dit veld leeg om het te behouden.",
+      "from": "Afzenderadres",
+      "testMail": "Test-e-mail versturen",
+      "testMailSent": "Er is een test-e-mail onderweg naar {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "De captcha-dienst is niet bereikbaar. Probeer het opnieuw.",
     "captcha_secret_invalid": "De captcha-provider accepteert deze geheime sleutel niet.",
     "captcha_site_key_required": "Voer de sitesleutel in.",
-    "captcha_secret_key_required": "Voer de geheime sleutel in."
+    "captcha_secret_key_required": "Voer de geheime sleutel in.",
+    "email_failed": "De e-mail kon niet worden verstuurd. Controleer de SMTP-instellingen.",
+    "email_disabled": "E-mail is niet ingesteld op deze server.",
+    "smtp_incomplete": "Vul zowel de mailserver als het afzenderadres in, of geen van beide.",
+    "smtp_host_invalid": "Voer de naam van de mailserver in zonder spaties.",
+    "invalid_endpoint": "Het pushadres van deze browser is niet toegestaan."
   },
   "sync": {
     "idle": "Starten",
@@ -282,7 +314,14 @@
       "languageSystem": "Zelfde als het apparaat",
       "timeFormat": "Tijdnotatie",
       "hours24": "24-uurs",
-      "hours12": "12-uurs"
+      "hours12": "12-uurs",
+      "timezone": "Tijdzone",
+      "weekStart": "Week begint op",
+      "monday": "Maandag",
+      "sunday": "Zondag",
+      "emailReminders": "Herinneringen ook per e-mail versturen",
+      "emailRemindersHint": "Naar {email}, naast de meldingen.",
+      "timezoneHint": "Deadlines en herinneringen gebruiken deze zone."
     },
     "storage": {
       "title": "Opslag",
@@ -302,7 +341,15 @@
         "xl": "Extra groot"
       },
       "files": "Gedownloade bestanden nemen {size} in beslag op dit apparaat.",
-      "removeFiles": "Gedownloade bestanden verwijderen"
+      "removeFiles": "Gedownloade bestanden verwijderen",
+      "notifications": "Meldingen",
+      "notificationsIntro": "Herinneringen verschijnen als meldingen op elk apparaat waarop je ze aanzet.",
+      "noPush": "Deze browser ondersteunt geen meldingen.",
+      "pushDenied": "Meldingen zijn geblokkeerd voor deze site. Sta ze toe in de site-instellingen van je browser en kom dan terug.",
+      "pushOn": "Herinneringen komen binnen op dit apparaat.",
+      "pushTurnOn": "Meldingen aanzetten",
+      "pushTurnOff": "Meldingen uitzetten",
+      "iosPush": "Op een iPhone of iPad werken meldingen alleen in de app die aan het beginscherm is toegevoegd. Voeg de app toe via het deelmenu in Safari, open hem vanaf daar en zet hier meldingen aan."
     },
     "password": {
       "title": "Wachtwoord",
@@ -797,7 +844,6 @@
     "addSubtask": "Subtaak toevoegen",
     "notes": "Notities",
     "notesPlaceholder": "Notities toevoegen…",
-    "noReminders": "Geen herinneringen",
     "created": "Gemaakt {time}",
     "edited": "Bewerkt {time}",
     "duplicate": "Dupliceren",
@@ -966,5 +1012,41 @@
     "unsupported": "Alleen deze bestanden kunnen worden toegevoegd: {types}.",
     "tooLarge": "Bestanden mogen maximaal {mb} MB zijn.",
     "unavailable": "Dit bestand staat nog niet op dit apparaat. Maak verbinding met internet om het te downloaden."
+  },
+  "reminders": {
+    "label": "Herinneringen",
+    "add": "Herinnering toevoegen",
+    "custom": "Aangepast…",
+    "remove": "Herinnering verwijderen",
+    "before": {
+      "minutes": "{n} minuut van tevoren | {n} minuten van tevoren",
+      "hours": "{n} uur van tevoren | {n} uur van tevoren",
+      "days": "{n} dag van tevoren | {n} dagen van tevoren"
+    },
+    "sameDay": "Op de dag zelf om {time}",
+    "dayBefore": "De dag ervoor om {time}",
+    "none": "Geen herinneringen",
+    "unit": {
+      "minutes": "minuten",
+      "hours": "uur",
+      "days": "dagen"
+    },
+    "beforeWord": "van tevoren",
+    "at": "om",
+    "atDue": "Op het moment van de deadline",
+    "daysBefore": "{n} dag van tevoren om {time} | {n} dagen van tevoren om {time}",
+    "amount": "Hoe lang van tevoren",
+    "unitLabel": "Eenheid",
+    "daysLabel": "Dagen van tevoren",
+    "daysBeforeAt": "dagen van tevoren, om",
+    "defaultsMenu": "Standaardherinneringen…",
+    "defaultsTitle": "Standaardherinneringen",
+    "defaultsIntro": "Items krijgen deze herinneringen wanneer ze voor het eerst een deadline krijgen. Herinneringen voor een deadline met tijd tellen vanaf die tijd; die voor alleen een datum zijn een tijdstip van de dag.",
+    "withTime": "Deadline met tijd",
+    "withDate": "Deadline zonder tijd"
+  },
+  "zone": {
+    "switch": "{device} gebruiken",
+    "differs": "Dit apparaat bevindt zich in {device}; je profiel gebruikt {profile}."
   }
 }

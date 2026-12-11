@@ -264,6 +264,31 @@ describe('repositories', () => {
     ])
   })
 
+  it("gives an item the dataset's default reminders when it first gets a due date", async () => {
+    const db = testDatabase()
+    const ds = await dataset(db)
+    const due = await prop(db, ds, 'date', 'Due')
+    const defaults = [{ days: 0, at: '09:00' }, { before: 10 }]
+    await update('dataset', ds, { due_property_id: due, default_reminders: defaults }, db)
+
+    const later = await item(db, ds)
+    await update('item', later, { [`value:${due}`]: { start: '2026-12-24' } }, db)
+    expect((await db.items.get(later))?.reminders).toEqual(defaults)
+    const [op] = await db.outbox
+      .filter((o) => o.entityId === later && o.kind === 'upsert')
+      .reverse()
+      .toArray()
+    expect(op?.fields.reminders).toEqual(defaults)
+
+    // Created with a due date, it gets them at once; reminders of its own are kept.
+    const dated = await item(db, ds, { [due]: { start: '2026-12-24T10:00' } })
+    expect((await db.items.get(dated))?.reminders).toEqual(defaults)
+    await update('item', dated, { reminders: [{ before: 30 }] }, db)
+    await update('item', dated, { [`value:${due}`]: null }, db)
+    await update('item', dated, { [`value:${due}`]: { start: '2026-12-25' } }, db)
+    expect((await db.items.get(dated))?.reminders).toEqual([{ before: 30 }])
+  })
+
   it('keeps property and option names unique as the server does', async () => {
     const db = testDatabase()
     const ds = await dataset(db)

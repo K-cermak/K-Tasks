@@ -17,7 +17,9 @@
     "undo": "Deshacer",
     "done": "Hecho",
     "save": "Guardar",
-    "saved": "Cambios guardados"
+    "saved": "Cambios guardados",
+    "noTimezone": "Ninguna zona horaria coincide.",
+    "add": "Añadir"
   },
   "account": {
     "displayName": "Nombre visible",
@@ -42,7 +44,11 @@
     "codeHint": "Introduce el código de 6 dígitos de tu app de autenticación o uno de tus códigos de recuperación.",
     "code": "Código",
     "verify": "Verificar",
-    "invalidCode": "El código no es correcto."
+    "invalidCode": "El código no es correcto.",
+    "forgotLink": "¿Has olvidado la contraseña?",
+    "resetIntro": "Introduce tu correo electrónico. Si pertenece a una cuenta, te enviaremos un enlace para establecer una nueva contraseña.",
+    "resetSent": "Si la dirección tiene una cuenta, el enlace ya está en camino. Es válido durante 24 horas.",
+    "resetSubmit": "Enviar el enlace"
   },
   "register": {
     "title": "Crear una cuenta",
@@ -71,7 +77,8 @@
       "once": "Funciona una sola vez, hasta el {date}.",
       "anyone": "Cualquiera con el enlace",
       "expires": "hasta el {date}",
-      "revoke": "Revocar invitación"
+      "revoke": "Revocar invitación",
+      "emailed": "El enlace también se ha enviado por correo."
     },
     "users": {
       "title": "Usuarios",
@@ -178,6 +185,26 @@
       "mb": "Límite en MB",
       "defaultLabel": "Límite predeterminado por usuario (MB)",
       "defaultHint": "Déjalo vacío para que sea ilimitado. Los administradores nunca tienen límite."
+    },
+    "smtp": {
+      "title": "Correo electrónico",
+      "intro": "El servidor de correo para recordatorios, enlaces de invitación y restablecimiento de contraseñas. Sin él, la app no envía correos.",
+      "host": "Servidor de correo",
+      "hostHint": "Déjalo vacío, junto con la dirección del remitente, para desactivar el correo.",
+      "security": "Seguridad",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Ninguna"
+      },
+      "port": "Puerto",
+      "portHint": "Si está vacío, se usa el puerto habitual para esa seguridad.",
+      "username": "Nombre de usuario",
+      "password": "Contraseña",
+      "passwordKept": "Hay una contraseña guardada. Deja este campo vacío para conservarla.",
+      "from": "Dirección del remitente",
+      "testMail": "Enviar un correo de prueba",
+      "testMailSent": "Se ha enviado un correo de prueba a {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "No se ha podido conectar con el servicio de captcha. Inténtalo de nuevo.",
     "captcha_secret_invalid": "El proveedor del captcha no acepta esta clave secreta.",
     "captcha_site_key_required": "Introduce la clave del sitio.",
-    "captcha_secret_key_required": "Introduce la clave secreta."
+    "captcha_secret_key_required": "Introduce la clave secreta.",
+    "email_failed": "No se ha podido enviar el correo. Comprueba los ajustes de SMTP.",
+    "email_disabled": "El correo electrónico no está configurado en este servidor.",
+    "smtp_incomplete": "Rellena el servidor de correo y la dirección del remitente, o ninguno de los dos.",
+    "smtp_host_invalid": "Introduce el nombre del servidor de correo sin espacios.",
+    "invalid_endpoint": "La dirección de notificaciones de este navegador no está permitida."
   },
   "sync": {
     "idle": "Iniciando",
@@ -282,7 +314,14 @@
       "languageSystem": "El mismo que el dispositivo",
       "timeFormat": "Formato de hora",
       "hours24": "24 horas",
-      "hours12": "12 horas"
+      "hours12": "12 horas",
+      "timezone": "Zona horaria",
+      "weekStart": "La semana empieza el",
+      "monday": "Lunes",
+      "sunday": "Domingo",
+      "emailReminders": "Enviar también los recordatorios por correo",
+      "emailRemindersHint": "A {email}, además de las notificaciones.",
+      "timezoneHint": "Las fechas de vencimiento y los recordatorios usan esta zona."
     },
     "storage": {
       "title": "Almacenamiento",
@@ -302,7 +341,15 @@
         "xl": "Muy grande"
       },
       "files": "Los archivos descargados ocupan {size} en este dispositivo.",
-      "removeFiles": "Quitar los archivos descargados"
+      "removeFiles": "Quitar los archivos descargados",
+      "notifications": "Notificaciones",
+      "notificationsIntro": "Los recordatorios aparecen como notificaciones en todos los dispositivos donde las actives.",
+      "noPush": "Este navegador no admite notificaciones.",
+      "pushDenied": "Las notificaciones están bloqueadas para este sitio. Permítelas en los ajustes del sitio del navegador y vuelve aquí.",
+      "pushOn": "Los recordatorios llegan a este dispositivo.",
+      "pushTurnOn": "Activar notificaciones",
+      "pushTurnOff": "Desactivar notificaciones",
+      "iosPush": "En iPhone y iPad, las notificaciones solo funcionan en la app añadida a la pantalla de inicio. Añádela desde el menú Compartir de Safari, ábrela desde allí y activa aquí las notificaciones."
     },
     "password": {
       "title": "Contraseña",
@@ -797,7 +844,6 @@
     "addSubtask": "Añadir subtarea",
     "notes": "Notas",
     "notesPlaceholder": "Añadir notas…",
-    "noReminders": "Sin recordatorios",
     "created": "Creado {time}",
     "edited": "Editado {time}",
     "duplicate": "Duplicar",
@@ -966,5 +1012,41 @@
     "unsupported": "Solo se pueden adjuntar estos archivos: {types}.",
     "tooLarge": "Los archivos pueden pesar como máximo {mb} MB.",
     "unavailable": "Este archivo aún no está en este dispositivo. Conéctate a internet para descargarlo."
+  },
+  "reminders": {
+    "label": "Recordatorios",
+    "add": "Añadir recordatorio",
+    "custom": "Personalizar…",
+    "remove": "Quitar recordatorio",
+    "before": {
+      "minutes": "{n} minuto antes | {n} minutos antes",
+      "hours": "{n} hora antes | {n} horas antes",
+      "days": "{n} día antes | {n} días antes"
+    },
+    "sameDay": "El mismo día a las {time}",
+    "dayBefore": "El día anterior a las {time}",
+    "none": "Sin recordatorios",
+    "unit": {
+      "minutes": "minutos",
+      "hours": "horas",
+      "days": "días"
+    },
+    "beforeWord": "antes",
+    "at": "a las",
+    "atDue": "A la hora de vencimiento",
+    "daysBefore": "{n} día antes a las {time} | {n} días antes a las {time}",
+    "amount": "Cuánto antes",
+    "unitLabel": "Unidad",
+    "daysLabel": "Días antes",
+    "daysBeforeAt": "días antes, a las",
+    "defaultsMenu": "Recordatorios predeterminados…",
+    "defaultsTitle": "Recordatorios predeterminados",
+    "defaultsIntro": "Los elementos reciben estos recordatorios cuando obtienen una fecha de vencimiento por primera vez. Los recordatorios de una fecha de vencimiento con hora cuentan desde esa hora; los de una fecha sin hora son una hora del día.",
+    "withTime": "Fecha de vencimiento con hora",
+    "withDate": "Fecha de vencimiento sin hora"
+  },
+  "zone": {
+    "switch": "Usar {device}",
+    "differs": "Este dispositivo está en {device}; tu perfil usa {profile}."
   }
 }

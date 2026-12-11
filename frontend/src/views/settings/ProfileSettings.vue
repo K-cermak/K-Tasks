@@ -4,10 +4,13 @@ import { useI18n } from 'vue-i18n'
 import { applyLocale } from '@/i18n'
 import { localeLabel, locales } from '@/locales'
 import type { components } from '@/api/schema'
+import { useInstanceStore } from '@/stores/instance'
 import { useSessionStore } from '@/stores/session'
 import { useSnackbarStore } from '@/stores/snackbar'
 import ThemeSwitch from '@/components/ThemeSwitch.vue'
+import TimezoneSelect from '@/components/TimezoneSelect.vue'
 import UiButton from '@/components/ui/UiButton.vue'
+import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import UiField from '@/components/ui/UiField.vue'
 import UiInput from '@/components/ui/UiInput.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
@@ -16,12 +19,20 @@ type ProfileUpdate = components['schemas']['ProfileUpdate']
 
 const { t } = useI18n()
 const session = useSessionStore()
+const instance = useInstanceStore()
 const snackbar = useSnackbarStore()
 const name = ref(session.user?.display_name ?? '')
 
 const languages = [...locales]
   .sort((a, b) => a.english.localeCompare(b.english, 'en'))
   .map((locale) => ({ value: locale.code, label: localeLabel(locale) }))
+
+const weekStarts = computed(() =>
+  (['monday', 'sunday'] as const).map((value) => ({
+    value,
+    label: t(`settings.profile.${value}`),
+  })),
+)
 
 const timeFormats = computed(() => [
   { value: '24h' as const, label: t('settings.profile.hours24') },
@@ -61,6 +72,19 @@ async function saveName(): Promise<void> {
     <UiField :label="$t('account.email')" for="profile-email">
       <UiInput id="profile-email" :model-value="session.user?.email" disabled />
     </UiField>
+    <UiField
+      :label="$t('settings.profile.timezone')"
+      for="profile-timezone"
+      :hint="$t('settings.profile.timezoneHint')"
+    >
+      <TimezoneSelect
+        id="profile-timezone"
+        :model-value="session.user?.timezone ?? 'UTC'"
+        @update:model-value="
+          (zone) => zone !== session.user?.timezone && update({ timezone: zone })
+        "
+      />
+    </UiField>
     <UiField :label="$t('settings.profile.language')" for="profile-language">
       <select
         id="profile-language"
@@ -82,6 +106,15 @@ async function saveName(): Promise<void> {
       />
     </div>
     <div class="flex flex-col gap-2">
+      <span class="ui-label">{{ $t('settings.profile.weekStart') }}</span>
+      <UiSegmented
+        :model-value="session.user?.week_start ?? 'monday'"
+        :options="weekStarts"
+        :label="$t('settings.profile.weekStart')"
+        @update:model-value="(week_start) => update({ week_start })"
+      />
+    </div>
+    <div class="flex flex-col gap-2">
       <span class="ui-label">{{ $t('settings.profile.timeFormat') }}</span>
       <UiSegmented
         :model-value="session.user?.time_format ?? '24h'"
@@ -90,5 +123,19 @@ async function saveName(): Promise<void> {
         @update:model-value="(format) => update({ time_format: format })"
       />
     </div>
+    <label v-if="instance.config?.email_enabled" class="flex cursor-pointer items-start gap-3">
+      <UiCheckbox
+        :model-value="session.user?.email_reminders_enabled ?? false"
+        class="mt-0.5"
+        data-testid="email-reminders"
+        @update:model-value="update({ email_reminders_enabled: $event === true })"
+      />
+      <span class="flex flex-col">
+        <span>{{ $t('settings.profile.emailReminders') }}</span>
+        <span class="text-label text-muted">
+          {{ $t('settings.profile.emailRemindersHint', { email: session.user?.email }) }}
+        </span>
+      </span>
+    </label>
   </section>
 </template>

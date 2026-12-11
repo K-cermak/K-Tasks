@@ -17,7 +17,9 @@
     "undo": "元に戻す",
     "done": "完了",
     "save": "保存",
-    "saved": "変更を保存しました"
+    "saved": "変更を保存しました",
+    "noTimezone": "一致するタイムゾーンはありません。",
+    "add": "追加"
   },
   "account": {
     "displayName": "表示名",
@@ -42,7 +44,11 @@
     "codeHint": "認証アプリに表示される6桁のコード、またはリカバリーコードのいずれかを入力してください。",
     "code": "コード",
     "verify": "確認",
-    "invalidCode": "コードが正しくありません。"
+    "invalidCode": "コードが正しくありません。",
+    "forgotLink": "パスワードをお忘れですか？",
+    "resetIntro": "メールアドレスを入力してください。そのアドレスのアカウントがあれば、新しいパスワードを設定するためのリンクが送信されます。",
+    "resetSent": "そのアドレスのアカウントがあれば、リンクが送信されます。リンクの有効期間は24時間です。",
+    "resetSubmit": "リンクを送信"
   },
   "register": {
     "title": "アカウントを作成",
@@ -71,7 +77,8 @@
       "once": "1回のみ有効です（{date}まで）。",
       "anyone": "リンクを知っている全員",
       "expires": "{date}まで",
-      "revoke": "招待を取り消す"
+      "revoke": "招待を取り消す",
+      "emailed": "リンクはメールでも送信されました。"
     },
     "users": {
       "title": "ユーザー",
@@ -178,6 +185,26 @@
       "mb": "上限（MB）",
       "defaultLabel": "ユーザーごとのデフォルトの上限（MB）",
       "defaultHint": "空欄にすると無制限になります。管理者には上限はありません。"
+    },
+    "smtp": {
+      "title": "メール",
+      "intro": "リマインダー、招待リンク、パスワードリセットの送信に使うメールサーバーです。設定しない場合、アプリはメールを送信しません。",
+      "host": "メールサーバー",
+      "hostHint": "メールを無効にするには、この欄と送信元アドレスを空欄にしてください。",
+      "security": "セキュリティ",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "なし"
+      },
+      "port": "ポート",
+      "portHint": "空欄の場合、セキュリティの種類に応じた標準のポートを使用します。",
+      "username": "ユーザー名",
+      "password": "パスワード",
+      "passwordKept": "パスワードは保存済みです。変更しない場合は空欄のままにしてください。",
+      "from": "送信元アドレス",
+      "testMail": "テストメールを送信",
+      "testMailSent": "{email} 宛てにテストメールを送信しました。"
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "CAPTCHA サービスに接続できませんでした。もう一度お試しください。",
     "captcha_secret_invalid": "CAPTCHA プロバイダがこのシークレットキーを受け付けません。",
     "captcha_site_key_required": "サイトキーを入力してください。",
-    "captcha_secret_key_required": "シークレットキーを入力してください。"
+    "captcha_secret_key_required": "シークレットキーを入力してください。",
+    "email_failed": "メールを送信できませんでした。SMTP の設定を確認してください。",
+    "email_disabled": "このサーバーではメールが設定されていません。",
+    "smtp_incomplete": "メールサーバーと送信元アドレスは、両方入力するか、両方空欄にしてください。",
+    "smtp_host_invalid": "メールサーバー名はスペースを含めずに入力してください。",
+    "invalid_endpoint": "このブラウザのプッシュ通知用アドレスは許可されていません。"
   },
   "sync": {
     "idle": "開始中",
@@ -282,7 +314,14 @@
       "languageSystem": "デバイスの設定に合わせる",
       "timeFormat": "時刻の形式",
       "hours24": "24時間",
-      "hours12": "12時間"
+      "hours12": "12時間",
+      "timezone": "タイムゾーン",
+      "weekStart": "週の始まり",
+      "monday": "月曜日",
+      "sunday": "日曜日",
+      "emailReminders": "リマインダーをメールでも送信",
+      "emailRemindersHint": "通知に加えて、{email} 宛てに送信します。",
+      "timezoneHint": "期限とリマインダーにはこのタイムゾーンが使われます。"
     },
     "storage": {
       "title": "ストレージ",
@@ -302,7 +341,15 @@
         "xl": "特大"
       },
       "files": "ダウンロードしたファイルがこのデバイスで {size} を使用しています。",
-      "removeFiles": "ダウンロードしたファイルを削除"
+      "removeFiles": "ダウンロードしたファイルを削除",
+      "notifications": "通知",
+      "notificationsIntro": "リマインダーは、通知をオンにしたすべてのデバイスに通知として表示されます。",
+      "noPush": "このブラウザは通知に対応していません。",
+      "pushDenied": "このサイトの通知はブロックされています。ブラウザのサイト設定で通知を許可してから、もう一度開いてください。",
+      "pushOn": "このデバイスにリマインダーが届きます。",
+      "pushTurnOn": "通知をオンにする",
+      "pushTurnOff": "通知をオフにする",
+      "iosPush": "iPhone と iPad では、通知はホーム画面に追加したアプリでのみ動作します。Safari の共有メニューから追加し、そこから開いて、ここで通知をオンにしてください。"
     },
     "password": {
       "title": "パスワード",
@@ -797,7 +844,6 @@
     "addSubtask": "サブタスクを追加",
     "notes": "メモ",
     "notesPlaceholder": "メモを追加…",
-    "noReminders": "リマインダーなし",
     "created": "作成：{time}",
     "edited": "編集：{time}",
     "duplicate": "複製",
@@ -966,5 +1012,41 @@
     "unsupported": "添付できるファイルは次のとおりです: {types}。",
     "tooLarge": "ファイルは最大 {mb} MB までです。",
     "unavailable": "このファイルはまだこのデバイスにありません。ダウンロードするにはインターネットに接続してください。"
+  },
+  "reminders": {
+    "label": "リマインダー",
+    "add": "リマインダーを追加",
+    "custom": "カスタム…",
+    "remove": "リマインダーを削除",
+    "before": {
+      "minutes": "{n}分前",
+      "hours": "{n}時間前",
+      "days": "{n}日前"
+    },
+    "sameDay": "当日 {time}",
+    "dayBefore": "前日 {time}",
+    "none": "リマインダーなし",
+    "unit": {
+      "minutes": "分",
+      "hours": "時間",
+      "days": "日"
+    },
+    "beforeWord": "前",
+    "at": "時刻",
+    "atDue": "期限の時刻に",
+    "daysBefore": "{n}日前の {time}",
+    "amount": "どれだけ前か",
+    "unitLabel": "単位",
+    "daysLabel": "何日前か",
+    "daysBeforeAt": "日前の",
+    "defaultsMenu": "既定のリマインダー…",
+    "defaultsTitle": "既定のリマインダー",
+    "defaultsIntro": "項目に初めて期限が設定されたときに、これらのリマインダーが追加されます。時刻付きの期限のリマインダーはその時刻から数え、日付のみの期限のリマインダーは時刻で指定します。",
+    "withTime": "時刻付きの期限",
+    "withDate": "時刻なしの期限"
+  },
+  "zone": {
+    "switch": "{device} を使用",
+    "differs": "このデバイスは {device} にありますが、プロフィールでは {profile} が使われています。"
   }
 }

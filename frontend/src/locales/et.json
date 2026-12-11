@@ -17,7 +17,9 @@
     "undo": "Võta tagasi",
     "done": "Valmis",
     "save": "Salvesta",
-    "saved": "Muudatused on salvestatud"
+    "saved": "Muudatused on salvestatud",
+    "noTimezone": "Ükski ajavöönd ei sobi.",
+    "add": "Lisa"
   },
   "account": {
     "displayName": "Kuvatav nimi",
@@ -42,7 +44,11 @@
     "codeHint": "Sisesta autentimisrakenduse 6-kohaline kood või üks oma taastekoodidest.",
     "code": "Kood",
     "verify": "Kontrolli",
-    "invalidCode": "Kood on vale."
+    "invalidCode": "Kood on vale.",
+    "forgotLink": "Unustasid parooli?",
+    "resetIntro": "Sisesta oma e-posti aadress. Kui see kuulub mõnele kontole, saadetakse sulle link uue parooli määramiseks.",
+    "resetSent": "Kui aadressiga on seotud konto, on link teel. See töötab 24 tundi.",
+    "resetSubmit": "Saada link"
   },
   "register": {
     "title": "Loo konto",
@@ -71,7 +77,8 @@
       "once": "Töötab ühe korra, kuni {date}.",
       "anyone": "Igaüks, kellel on link",
       "expires": "kuni {date}",
-      "revoke": "Tühista kutse"
+      "revoke": "Tühista kutse",
+      "emailed": "Link saadeti ka e-postiga."
     },
     "users": {
       "title": "Kasutajad",
@@ -178,6 +185,26 @@
       "mb": "Piirang (MB)",
       "defaultLabel": "Vaikepiirang kasutaja kohta (MB)",
       "defaultHint": "Piiramatu ruumi jaoks jäta tühjaks. Administraatoritele piirang ei kehti."
+    },
+    "smtp": {
+      "title": "E-post",
+      "intro": "Meiliserver meeldetuletuste, kutselinkide ja parooli lähtestamise jaoks. Ilma selleta rakendus e-kirju ei saada.",
+      "host": "Meiliserver",
+      "hostHint": "E-posti väljalülitamiseks jäta see ja saatja aadress tühjaks.",
+      "security": "Turvalisus",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Puudub"
+      },
+      "port": "Port",
+      "portHint": "Tühja välja korral kasutatakse valitud turvalisuse tavalist porti.",
+      "username": "Kasutajanimi",
+      "password": "Parool",
+      "passwordKept": "Parool on salvestatud. Selle säilitamiseks jäta väli tühjaks.",
+      "from": "Saatja aadress",
+      "testMail": "Saada testkiri",
+      "testMailSent": "Testkiri on teel aadressile {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Captcha-teenusega ei saadud ühendust. Proovi uuesti.",
     "captcha_secret_invalid": "Captcha pakkuja ei aktsepteeri seda salajast võtit.",
     "captcha_site_key_required": "Sisesta saidi võti.",
-    "captcha_secret_key_required": "Sisesta salajane võti."
+    "captcha_secret_key_required": "Sisesta salajane võti.",
+    "email_failed": "E-kirja ei õnnestunud saata. Kontrolli SMTP-seadeid.",
+    "email_disabled": "Selles serveris pole e-posti seadistatud.",
+    "smtp_incomplete": "Täida nii meiliserver kui ka saatja aadress või jäta mõlemad tühjaks.",
+    "smtp_host_invalid": "Sisesta meiliserveri nimi ilma tühikuteta.",
+    "invalid_endpoint": "Selle brauseri tõukemärguannete aadress pole lubatud."
   },
   "sync": {
     "idle": "Käivitamine",
@@ -282,7 +314,14 @@
       "languageSystem": "Sama mis seadmes",
       "timeFormat": "Kellaaja vorming",
       "hours24": "24-tunnine",
-      "hours12": "12-tunnine"
+      "hours12": "12-tunnine",
+      "timezone": "Ajavöönd",
+      "weekStart": "Nädala esimene päev",
+      "monday": "Esmaspäev",
+      "sunday": "Pühapäev",
+      "emailReminders": "Saada meeldetuletused ka e-postiga",
+      "emailRemindersHint": "Aadressile {email}, lisaks märguannetele.",
+      "timezoneHint": "Tähtajad ja meeldetuletused kasutavad seda ajavööndit."
     },
     "storage": {
       "title": "Salvestusruum",
@@ -302,7 +341,15 @@
         "xl": "Väga suur"
       },
       "files": "Allalaaditud failid võtavad selles seadmes {size}.",
-      "removeFiles": "Eemalda allalaaditud failid"
+      "removeFiles": "Eemalda allalaaditud failid",
+      "notifications": "Märguanded",
+      "notificationsIntro": "Meeldetuletused kuvatakse märguannetena igas seadmes, kus need sisse lülitad.",
+      "noPush": "See brauser ei toeta märguandeid.",
+      "pushDenied": "Märguanded on selle saidi jaoks blokeeritud. Luba need brauseri saidiseadetes ja tule siis tagasi.",
+      "pushOn": "Meeldetuletused jõuavad sellesse seadmesse.",
+      "pushTurnOn": "Lülita märguanded sisse",
+      "pushTurnOff": "Lülita märguanded välja",
+      "iosPush": "iPhone’is ja iPadis töötavad märguanded ainult avakuvale lisatud rakenduses. Lisa see Safari jagamismenüüst, ava sealt ja lülita märguanded siin sisse."
     },
     "password": {
       "title": "Parool",
@@ -797,7 +844,6 @@
     "addSubtask": "Lisa alamülesanne",
     "notes": "Märkmed",
     "notesPlaceholder": "Lisa märkmeid…",
-    "noReminders": "Meeldetuletusi pole",
     "created": "Loodud {time}",
     "edited": "Muudetud {time}",
     "duplicate": "Tee koopia",
@@ -966,5 +1012,41 @@
     "unsupported": "Manustada saab ainult neid faile: {types}.",
     "tooLarge": "Failid võivad olla kuni {mb} MB.",
     "unavailable": "Seda faili ei ole veel selles seadmes. Allalaadimiseks ühendu internetiga."
+  },
+  "reminders": {
+    "label": "Meeldetuletused",
+    "add": "Lisa meeldetuletus",
+    "custom": "Kohandatud…",
+    "remove": "Eemalda meeldetuletus",
+    "before": {
+      "minutes": "{n} minut enne | {n} minutit enne",
+      "hours": "{n} tund enne | {n} tundi enne",
+      "days": "{n} päev enne | {n} päeva enne"
+    },
+    "sameDay": "Samal päeval kell {time}",
+    "dayBefore": "Eelmisel päeval kell {time}",
+    "none": "Meeldetuletusi pole",
+    "unit": {
+      "minutes": "minutit",
+      "hours": "tundi",
+      "days": "päeva"
+    },
+    "beforeWord": "enne",
+    "at": "kell",
+    "atDue": "Tähtaja ajal",
+    "daysBefore": "{n} päev enne kell {time} | {n} päeva enne kell {time}",
+    "amount": "Kui kaua enne",
+    "unitLabel": "Ühik",
+    "daysLabel": "Päevi enne",
+    "daysBeforeAt": "päeva enne, kell",
+    "defaultsMenu": "Vaikimisi meeldetuletused…",
+    "defaultsTitle": "Vaikimisi meeldetuletused",
+    "defaultsIntro": "Kirjed saavad need meeldetuletused, kui nad esimest korda tähtaja saavad. Kellaajaga tähtaja meeldetuletused loetakse sellest ajast; ainult kuupäeva puhul on need kellaaeg.",
+    "withTime": "Tähtaeg kellaajaga",
+    "withDate": "Tähtaeg ilma kellaajata"
+  },
+  "zone": {
+    "switch": "Kasuta ajavööndit {device}",
+    "differs": "See seade asub ajavööndis {device}; sinu profiil kasutab ajavööndit {profile}."
   }
 }

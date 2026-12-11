@@ -17,7 +17,9 @@
     "undo": "Poništi",
     "done": "Gotovo",
     "save": "Spremi",
-    "saved": "Promjene su spremljene"
+    "saved": "Promjene su spremljene",
+    "noTimezone": "Nijedna vremenska zona ne odgovara.",
+    "add": "Dodaj"
   },
   "account": {
     "displayName": "Ime za prikaz",
@@ -42,7 +44,11 @@
     "codeHint": "Unesite 6-znamenkasti kôd iz aplikacije za autentifikaciju ili jedan od svojih pričuvnih kodova.",
     "code": "Kôd",
     "verify": "Potvrdi",
-    "invalidCode": "Kôd nije točan."
+    "invalidCode": "Kôd nije točan.",
+    "forgotLink": "Zaboravili ste zaporku?",
+    "resetIntro": "Unesite svoju adresu e-pošte. Ako pripada nekom računu, na nju stiže poveznica za postavljanje nove zaporke.",
+    "resetSent": "Ako za tu adresu postoji račun, poveznica je na putu. Vrijedi 24 sata.",
+    "resetSubmit": "Pošalji poveznicu"
   },
   "register": {
     "title": "Izradite račun",
@@ -71,7 +77,8 @@
       "once": "Vrijedi jednom, do {date}.",
       "anyone": "Svatko s poveznicom",
       "expires": "do {date}",
-      "revoke": "Opozovi pozivnicu"
+      "revoke": "Opozovi pozivnicu",
+      "emailed": "Poveznica je poslana i e-poštom."
     },
     "users": {
       "title": "Korisnici",
@@ -178,6 +185,26 @@
       "mb": "Ograničenje u MB",
       "defaultLabel": "Zadano ograničenje po korisniku (MB)",
       "defaultHint": "Ostavite prazno za neograničenu pohranu. Administratori nikad nisu ograničeni."
+    },
+    "smtp": {
+      "title": "E-pošta",
+      "intro": "Poslužitelj e-pošte za podsjetnike, pozivne poveznice i ponovno postavljanje zaporki. Bez njega aplikacija ne šalje e-poštu.",
+      "host": "Poslužitelj e-pošte",
+      "hostHint": "Ostavite ovo polje i adresu pošiljatelja prazne da biste isključili e-poštu.",
+      "security": "Sigurnost",
+      "securities": {
+        "starttls": "STARTTLS",
+        "ssl": "SSL/TLS",
+        "none": "Bez zaštite"
+      },
+      "port": "Port",
+      "portHint": "Ako je prazno, upotrebljava se uobičajeni port za odabranu zaštitu.",
+      "username": "Korisničko ime",
+      "password": "Zaporka",
+      "passwordKept": "Zaporka je spremljena. Ostavite ovo polje prazno da biste je zadržali.",
+      "from": "Adresa pošiljatelja",
+      "testMail": "Pošalji probnu e-poruku",
+      "testMailSent": "Probna e-poruka šalje se na {email}."
     }
   },
   "errors": {
@@ -216,7 +243,12 @@
     "captcha_unavailable": "Usluga captcha nije dostupna. Pokušajte ponovno.",
     "captcha_secret_invalid": "Pružatelj usluge captcha ne prihvaća ovaj tajni ključ.",
     "captcha_site_key_required": "Unesite ključ web-mjesta.",
-    "captcha_secret_key_required": "Unesite tajni ključ."
+    "captcha_secret_key_required": "Unesite tajni ključ.",
+    "email_failed": "E-poruku nije bilo moguće poslati. Provjerite postavke SMTP-a.",
+    "email_disabled": "E-pošta nije postavljena na ovom poslužitelju.",
+    "smtp_incomplete": "Ispunite i poslužitelj e-pošte i adresu pošiljatelja ili nijedno od toga.",
+    "smtp_host_invalid": "Unesite naziv poslužitelja e-pošte bez razmaka.",
+    "invalid_endpoint": "Push adresa ovog preglednika nije dopuštena."
   },
   "sync": {
     "idle": "Pokretanje",
@@ -282,7 +314,14 @@
       "languageSystem": "Kao na uređaju",
       "timeFormat": "Format vremena",
       "hours24": "24-satni",
-      "hours12": "12-satni"
+      "hours12": "12-satni",
+      "timezone": "Vremenska zona",
+      "weekStart": "Prvi dan tjedna",
+      "monday": "Ponedjeljak",
+      "sunday": "Nedjelja",
+      "emailReminders": "Šalji podsjetnike i e-poštom",
+      "emailRemindersHint": "Na {email}, uz obavijesti.",
+      "timezoneHint": "Rokovi i podsjetnici koriste ovu zonu."
     },
     "storage": {
       "title": "Pohrana",
@@ -302,7 +341,15 @@
         "xl": "Vrlo velika"
       },
       "files": "Preuzete datoteke zauzimaju {size} na ovom uređaju.",
-      "removeFiles": "Ukloni preuzete datoteke"
+      "removeFiles": "Ukloni preuzete datoteke",
+      "notifications": "Obavijesti",
+      "notificationsIntro": "Podsjetnici se prikazuju kao obavijesti na svakom uređaju na kojem ih uključite.",
+      "noPush": "Ovaj preglednik ne podržava obavijesti.",
+      "pushDenied": "Obavijesti su blokirane za ovo web-mjesto. Dopustite ih u postavkama web-mjesta u pregledniku pa se vratite.",
+      "pushOn": "Podsjetnici stižu na ovaj uređaj.",
+      "pushTurnOn": "Uključi obavijesti",
+      "pushTurnOff": "Isključi obavijesti",
+      "iosPush": "Na iPhoneu i iPadu obavijesti rade samo u aplikaciji dodanoj na početni zaslon. Dodajte je iz izbornika za dijeljenje u Safariju, otvorite je odande i ovdje uključite obavijesti."
     },
     "password": {
       "title": "Zaporka",
@@ -797,7 +844,6 @@
     "addSubtask": "Dodaj podzadatak",
     "notes": "Bilješke",
     "notesPlaceholder": "Dodajte bilješke…",
-    "noReminders": "Nema podsjetnika",
     "created": "Izrađeno {time}",
     "edited": "Uređeno {time}",
     "duplicate": "Dupliciraj",
@@ -966,5 +1012,41 @@
     "unsupported": "Mogu se priložiti samo ove datoteke: {types}.",
     "tooLarge": "Datoteke mogu imati najviše {mb} MB.",
     "unavailable": "Ove datoteke još nema na ovom uređaju. Povežite se s internetom da biste je preuzeli."
+  },
+  "reminders": {
+    "label": "Podsjetnici",
+    "add": "Dodaj podsjetnik",
+    "custom": "Prilagođeno…",
+    "remove": "Ukloni podsjetnik",
+    "before": {
+      "minutes": "{n} minutu prije | {n} minute prije | {n} minuta prije",
+      "hours": "{n} sat prije | {n} sata prije | {n} sati prije",
+      "days": "{n} dan prije | {n} dana prije | {n} dana prije"
+    },
+    "sameDay": "Na dan događaja u {time}",
+    "dayBefore": "Dan prije u {time}",
+    "none": "Nema podsjetnika",
+    "unit": {
+      "minutes": "minuta",
+      "hours": "sati",
+      "days": "dana"
+    },
+    "beforeWord": "prije",
+    "at": "u",
+    "atDue": "U trenutku roka",
+    "daysBefore": "{n} dan prije u {time} | {n} dana prije u {time} | {n} dana prije u {time}",
+    "amount": "Koliko prije",
+    "unitLabel": "Jedinica",
+    "daysLabel": "Dana prije",
+    "daysBeforeAt": "dana prije, u",
+    "defaultsMenu": "Zadani podsjetnici…",
+    "defaultsTitle": "Zadani podsjetnici",
+    "defaultsIntro": "Stavke dobivaju ove podsjetnike kad prvi put dobiju rok. Podsjetnici za rok s vremenom računaju se od tog vremena, a oni za rok samo s datumom su doba dana.",
+    "withTime": "Rok s vremenom",
+    "withDate": "Rok bez vremena"
+  },
+  "zone": {
+    "switch": "Upotrijebi {device}",
+    "differs": "Ovaj uređaj je u zoni {device}, a vaš profil koristi {profile}."
   }
 }
