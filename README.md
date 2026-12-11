@@ -17,7 +17,14 @@
 
 Self-hosted datasets and overview pages: small databases such as a to-do list, a shopping list, books, films, a wishlist, recipes or a project, shown as lists, tables, boards and galleries, and pages that lay them out in rows and columns of blocks. It installs on phones as a web app (PWA), works fully offline and syncs between devices within moments when online. One small server keeps everything in one directory, so a backup is a copy of that directory.
 
-> **Note:** K-Tasks is under construction and has not been released yet. Much of this README describes where it is heading. It is heavily vibe-coded: most of its code is written with an AI assistant and only partly reviewed by a human. Do not rely on it for critical data. Keep backups.
+![The Overview page in the light theme](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-desktop-light.png)
+
+<br>
+
+| ![The Overview page in the dark theme](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-desktop-dark.png) | ![Books as a table grouped by status](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-books-light.png) | ![The Overview page on a phone](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-phone-light.png) |
+| --- | --- | --- |
+
+> **Note:** K-Tasks is in its first pre-release, 0.1.0. It is heavily vibe-coded: most of its code is written with an AI assistant and only partly reviewed by a human. Do not rely on it for critical data. Keep backups.
 
 ## Features
 
@@ -56,7 +63,9 @@ You need Docker with Compose, a domain name pointing at the machine, and a rever
 
 4. Set up the reverse proxy below, open the address in a browser and create the first account, which becomes the administrator.
 
-To add people, open **Administration** from the account menu and create an invite link. The app sends no e-mail, so pass the link on yourself.
+To add people, open **Administration** from the account menu and create an invite link. Until an administrator sets up a mail server under **Administration → E-mail**, the app sends no e-mail, so pass the link on yourself. With one, invite links, password reset links and reminders go by e-mail too.
+
+Reminders arrive as notifications on every device where you turn them on under **Settings → This device**; on an iPhone or iPad only in the app added to the Home Screen.
 
 On a phone, open the address and use **Add to Home Screen** (Safari: Share → Add to Home Screen; Chrome: the install prompt or the menu). On iPhones this also matters for your data: Safari may delete the data of a website that has not been opened for seven days, but not of an app on the home screen.
 
@@ -83,10 +92,12 @@ All settings are environment variables. Only `APP_BASE_URL` is required. The ser
 | `APP_OIDC_CLIENT_SECRET` | | OIDC is on when all three OIDC variables are set |
 | `APP_OIDC_PROVIDER_NAME` | `SSO` | Label of the sign-in button |
 | `APP_OIDC_AUTO_PROVISION` | `false` | Create accounts for people the provider knows but the app does not |
+| `APP_VAPID_PUBLIC_KEY`, `APP_VAPID_PRIVATE_KEY` | generated | The key pair for push notifications. If unset, one is generated on first start and kept in the database; set both or neither |
+| `APP_VAPID_CONTACT` | the sender address, or `APP_BASE_URL` | A `mailto:` or `https:` address push services can reach you at |
 | `APP_TRUSTED_PROXIES` | | Comma-separated addresses or networks of reverse proxies whose `X-Forwarded-For` is believed, for the client address in logs and sign-in throttling |
 | `APP_LOG_LEVEL` | `info` | `debug`, `info`, `warning`, `error` or `critical` |
 
-Open registration, the captcha, storage limits per user, how long items stay in the trash (7 days at first), the largest image (10 MB) and how long a sign-in lasts without use (180 days) are set by an administrator in the app, not here.
+Open registration, the captcha, the mail server, storage limits per user, how long items stay in the trash (7 days at first), the largest image (10 MB) and other file (25 MB), the file types that may be attached, whether web pages may be embedded in pages, and how long a sign-in lasts without use (180 days) are set by an administrator in the app, not here.
 
 ### Single sign-on (OIDC)
 
@@ -114,7 +125,7 @@ The widget runs in a small page of its own, `/captcha.html`, embedded in the for
 The container speaks plain HTTP on port 8000. Put a reverse proxy in front of it that handles HTTPS. Two things matter for the proxy:
 
 - The live updates use Server-Sent Events on `/api/v1/sync/events`, a response that stays open. The proxy must not buffer it and must not close it early.
-- Request bodies up to the image limit (10 MB by default) must get through, and a sync request can carry up to about 1 MB of changes.
+- Request bodies up to the file limit (25 MB by default, images 10 MB) must get through, and a sync request can carry up to about 1 MB of changes.
 
 Run exactly one container. Live updates are passed around inside the server process and SQLite has a single writer, so several copies behind a load balancer would not see each other's changes.
 
@@ -139,8 +150,8 @@ server {
     ssl_certificate     /etc/letsencrypt/live/tasks.example.com/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/tasks.example.com/privkey.pem;
 
-    # Above the largest image set in the administration; raise it if you allow larger images.
-    client_max_body_size 20m;
+    # Above the largest file set in the administration; raise it if you allow larger files.
+    client_max_body_size 30m;
 
     location / {
         proxy_pass http://127.0.0.1:8000;
@@ -166,7 +177,7 @@ If the proxy runs in Docker too, point it at the container by its service name i
 
 ## Backup and restore
 
-Everything lives in the data directory: the SQLite database, the images and the generated secret key.
+Everything lives in the data directory: the SQLite database, the images and files, and the generated secret key.
 
 ```sh
 docker compose stop
@@ -204,7 +215,23 @@ APP_BASE_URL=http://localhost:5173 APP_DATA_DIR=.data uv run python -m app.cli m
 
 ## REST API
 
-Create a token under Settings → API tokens, choosing read or read and write access. The token never reaches account, security or admin settings. The endpoints for datasets and items are still being built; the reference is at `/api/v1/docs` on your instance.
+Create a token under Settings → API tokens, choosing read or read and write access. The token never reaches account, security or admin settings. The full reference is at `/api/v1/docs` on your instance.
+
+| Endpoint | |
+| --- | --- |
+| `GET /api/v1/datasets` | Datasets with their properties and options |
+| `GET /api/v1/datasets/{id}/items` | Items, with `done`, `starred`, `q`, `due_before`, `due_after`, `parent`, `limit` and `offset` |
+| `POST /api/v1/datasets/{id}/items` | Adds an item: `title`, `values`, `due`, `starred`, `notes`, `parent` |
+| `GET`, `PATCH`, `DELETE /api/v1/items/{id}` | Reads, changes or moves an item to the trash |
+
+Values are keyed by property name, and options are given by name; an option that does not exist yet is created. Reading needs a read token, everything else a write token.
+
+```sh
+curl https://tasks.example.com/api/v1/datasets/<books id>/items \
+  -H "Authorization: Bearer tsk_..." \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Dune", "values": {"Author": "Frank Herbert", "Rating": 5, "Genre": ["Science fiction"]}}'
+```
 
 ## Adding a translation
 

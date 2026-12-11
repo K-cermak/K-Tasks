@@ -39,7 +39,6 @@ export const router = createRouter({
           name: 'dataset',
           component: () => import('@/views/DatasetView.vue'),
         },
-        // Pages are built in milestone 5.
         { path: 'page/:id', name: 'page', component: () => import('@/views/PageView.vue') },
         { path: 'search', name: 'search', component: () => import('@/views/SearchView.vue') },
       ],

@@ -52,7 +52,7 @@ const expanded = computed(() => props.compact || open.value || hovered.value)
 const hovered = ref(false)
 let hoverTimer: ReturnType<typeof setTimeout> | null = null
 
-// Pages and datasets go between the two groups; pages come with milestone 5.
+// Pages and datasets go between the two groups.
 const groups = [
   ['today', 'upcoming', 'starred'],
   ['archive', 'trash'],
