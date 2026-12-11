@@ -160,6 +160,67 @@ test('an item goes to the trash with Undo, and comes back from the trash', async
   await expect(row(page, 'Eggs')).toHaveCount(1)
 })
 
+test('offline edits on two devices: a title conflict leaves a copy, and both tags are kept', async ({
+  browser,
+}) => {
+  const user = await newUser(browser)
+  const a = await signedIn(browser, user)
+  await newDataset(a.page, 'books', 'Shelf')
+  await addItems(a.page, 'Dune')
+  await synced(a.page)
+  const b = await signedIn(browser, user)
+  await drawer(b.page)
+  await b.page.getByRole('link', { name: 'Shelf' }).click()
+  await expect(row(b.page, 'Dune')).toHaveCount(1)
+
+  async function edit(page: Page, title: string, genre: string): Promise<void> {
+    await row(page, 'Dune').getByTestId('row-open').click()
+    const detail = page.getByTestId('item-detail')
+    await detail.getByTestId('detail-title').fill(title)
+    await detail.getByTestId('value-Genre').click()
+    await page.getByTestId('option-search').fill(genre)
+    await page.getByTestId('option-search').press('Enter')
+    await page.keyboard.press('Escape')
+    await expect(row(page, title)).toContainText(genre)
+    await detail.getByTestId('detail-close').click()
+  }
+
+  // Offline, the parts of the app loaded on demand come from the service worker's cache, which
+  // a device that has only just opened the app may still be filling.
+  for (const page of [a.page, b.page]) {
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
+  }
+  await a.context.setOffline(true)
+  await b.context.setOffline(true)
+  await edit(a.page, 'Dune (paperback)', 'Sci-fi')
+  await edit(b.page, 'Dune (hardcover)', 'Classics')
+  await a.context.setOffline(false)
+  await synced(a.page)
+  await b.context.setOffline(false)
+  await synced(b.page)
+  await a.page.getByTestId('sync-status').getByRole('button').click()
+  await a.page.getByTestId('sync-now').click()
+  await a.page.keyboard.press('Escape')
+
+  // Both titles survive: one on the item, the other on a copy that says it is one.
+  for (const page of [a.page, b.page]) {
+    await expect(row(page, 'Dune (paperback)')).toHaveCount(1)
+    await expect(row(page, 'Dune (hardcover)')).toHaveCount(1)
+  }
+  const copies: { title: string; copy: boolean }[] = []
+  for (const title of ['Dune (paperback)', 'Dune (hardcover)']) {
+    await row(b.page, title).getByTestId('row-open').click()
+    await expect(b.page.getByTestId('detail-title')).toHaveValue(title)
+    copies.push({ title, copy: (await b.page.getByTestId('conflict').count()) > 0 })
+    await b.page.getByTestId('detail-close').click()
+  }
+  expect(copies.filter((c) => c.copy)).toHaveLength(1)
+  // The tags were set changes, so the item has both, whoever's title it kept.
+  const kept = copies.find((c) => !c.copy)!.title
+  await expect(row(b.page, kept)).toContainText('Sci-fi')
+  await expect(row(b.page, kept)).toContainText('Classics')
+})
+
 test('items added offline reach the server once back online', async ({ browser }) => {
   const user = await newUser(browser)
   const { page, context } = await signedIn(browser, user)

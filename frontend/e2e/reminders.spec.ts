@@ -96,6 +96,8 @@ test('e-mail features appear once an admin sets up a mail server', async ({ brow
   await expect(page.getByTestId('test-mail')).toHaveCount(0)
 
   const form = page.getByTestId('smtp-settings')
+  // Save turns on once the stored settings are in the form, which would replace what was typed.
+  await expect(form.getByRole('button', { name: 'Save' })).toBeEnabled()
   await form.getByLabel('Mail server').fill('smtp.invalid')
   await form.getByLabel('Sender address').fill('tasks@example.com')
   await form.getByRole('button', { name: 'Save' }).click()
