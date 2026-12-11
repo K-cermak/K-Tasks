@@ -173,7 +173,9 @@
       "oidc": "Single sign-on",
       "passwordLogin": "Login med adgangskode",
       "yes": "Til",
-      "no": "Fra"
+      "no": "Fra",
+      "email": "E-mail",
+      "push": "Push-notifikationer"
     },
     "storage": {
       "title": "Lagerplads",

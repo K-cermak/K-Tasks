@@ -173,7 +173,9 @@
       "oidc": "單一登入",
       "passwordLogin": "密碼登入",
       "yes": "開啟",
-      "no": "關閉"
+      "no": "關閉",
+      "email": "電子郵件",
+      "push": "推播通知"
     },
     "storage": {
       "title": "儲存空間",

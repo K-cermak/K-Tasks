@@ -173,7 +173,9 @@
       "oidc": "Jednotné prihlásenie",
       "passwordLogin": "Prihlásenie heslom",
       "yes": "Zapnuté",
-      "no": "Vypnuté"
+      "no": "Vypnuté",
+      "email": "E-mail",
+      "push": "Push upozornenia"
     },
     "storage": {
       "title": "Úložisko",

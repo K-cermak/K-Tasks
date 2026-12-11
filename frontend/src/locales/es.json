@@ -173,7 +173,9 @@
       "oidc": "Inicio de sesión único",
       "passwordLogin": "Inicio de sesión con contraseña",
       "yes": "Activado",
-      "no": "Desactivado"
+      "no": "Desactivado",
+      "email": "Correo electrónico",
+      "push": "Notificaciones push"
     },
     "storage": {
       "title": "Almacenamiento",

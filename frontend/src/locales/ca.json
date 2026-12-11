@@ -173,7 +173,9 @@
       "oidc": "Inici de sessió únic",
       "passwordLogin": "Inici de sessió amb contrasenya",
       "yes": "Sí",
-      "no": "No"
+      "no": "No",
+      "email": "Correu electrònic",
+      "push": "Notificacions push"
     },
     "storage": {
       "title": "Emmagatzematge",

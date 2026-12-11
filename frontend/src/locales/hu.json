@@ -173,7 +173,9 @@
       "oidc": "Egyszeri bejelentkezés",
       "passwordLogin": "Jelszavas bejelentkezés",
       "yes": "Bekapcsolva",
-      "no": "Kikapcsolva"
+      "no": "Kikapcsolva",
+      "email": "E-mail",
+      "push": "Push-értesítések"
     },
     "storage": {
       "title": "Tárhely",

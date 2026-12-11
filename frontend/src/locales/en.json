@@ -173,7 +173,9 @@
       "oidc": "Single sign-on",
       "passwordLogin": "Password sign-in",
       "yes": "On",
-      "no": "Off"
+      "no": "Off",
+      "email": "E-mail",
+      "push": "Push notifications"
     },
     "storage": {
       "title": "Storage",

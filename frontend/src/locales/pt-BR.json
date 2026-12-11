@@ -173,7 +173,9 @@
       "oidc": "Login único",
       "passwordLogin": "Login com senha",
       "yes": "Ativado",
-      "no": "Desativado"
+      "no": "Desativado",
+      "email": "E-mail",
+      "push": "Notificações push"
     },
     "storage": {
       "title": "Armazenamento",

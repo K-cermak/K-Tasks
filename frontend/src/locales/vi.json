@@ -173,7 +173,9 @@
       "oidc": "Đăng nhập một lần",
       "passwordLogin": "Đăng nhập bằng mật khẩu",
       "yes": "Bật",
-      "no": "Tắt"
+      "no": "Tắt",
+      "email": "Email",
+      "push": "Thông báo đẩy"
     },
     "storage": {
       "title": "Bộ nhớ",

@@ -173,7 +173,9 @@
       "oidc": "Ühekordne sisselogimine",
       "passwordLogin": "Parooliga sisselogimine",
       "yes": "Sees",
-      "no": "Väljas"
+      "no": "Väljas",
+      "email": "E-post",
+      "push": "Tõukemärguanded"
     },
     "storage": {
       "title": "Salvestusruum",

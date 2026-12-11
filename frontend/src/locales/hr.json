@@ -173,7 +173,9 @@
       "oidc": "Jedinstvena prijava",
       "passwordLogin": "Prijava zaporkom",
       "yes": "Uključeno",
-      "no": "Isključeno"
+      "no": "Isključeno",
+      "email": "E-pošta",
+      "push": "Push obavijesti"
     },
     "storage": {
       "title": "Pohrana",

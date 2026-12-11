@@ -173,7 +173,9 @@
       "oidc": "Vieningas prisijungimas (SSO)",
       "passwordLogin": "Prisijungimas slaptažodžiu",
       "yes": "Įjungta",
-      "no": "Išjungta"
+      "no": "Išjungta",
+      "email": "El. paštas",
+      "push": "Tiesioginiai pranešimai"
     },
     "storage": {
       "title": "Saugykla",

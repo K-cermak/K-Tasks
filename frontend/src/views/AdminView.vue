@@ -943,6 +943,10 @@ onMounted(refresh)
         <dd>{{ $t(status.oidc_enabled ? 'admin.status.yes' : 'admin.status.no') }}</dd>
         <dt class="text-muted">{{ $t('admin.status.passwordLogin') }}</dt>
         <dd>{{ $t(status.password_login_enabled ? 'admin.status.yes' : 'admin.status.no') }}</dd>
+        <dt class="text-muted">{{ $t('admin.status.email') }}</dt>
+        <dd>{{ $t(status.smtp_configured ? 'admin.status.yes' : 'admin.status.no') }}</dd>
+        <dt class="text-muted">{{ $t('admin.status.push') }}</dt>
+        <dd>{{ $t(status.push_configured ? 'admin.status.yes' : 'admin.status.no') }}</dd>
       </dl>
     </section>
   </main>

@@ -173,7 +173,9 @@
       "oidc": "Autentificare unică",
       "passwordLogin": "Conectare cu parolă",
       "yes": "Activat",
-      "no": "Dezactivat"
+      "no": "Dezactivat",
+      "email": "E-mail",
+      "push": "Notificări push"
     },
     "storage": {
       "title": "Stocare",

@@ -173,7 +173,9 @@
       "oidc": "单点登录",
       "passwordLogin": "密码登录",
       "yes": "开启",
-      "no": "关闭"
+      "no": "关闭",
+      "email": "电子邮件",
+      "push": "推送通知"
     },
     "storage": {
       "title": "存储空间",

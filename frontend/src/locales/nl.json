@@ -173,7 +173,9 @@
       "oidc": "Single sign-on",
       "passwordLogin": "Inloggen met wachtwoord",
       "yes": "Aan",
-      "no": "Uit"
+      "no": "Uit",
+      "email": "E-mail",
+      "push": "Pushmeldingen"
     },
     "storage": {
       "title": "Opslag",

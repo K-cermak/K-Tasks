@@ -173,7 +173,9 @@
       "oidc": "Kertakirjautuminen",
       "passwordLogin": "Salasanakirjautuminen",
       "yes": "Käytössä",
-      "no": "Ei käytössä"
+      "no": "Ei käytössä",
+      "email": "Sähköposti",
+      "push": "Push-ilmoitukset"
     },
     "storage": {
       "title": "Tallennustila",

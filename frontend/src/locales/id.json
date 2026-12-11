@@ -173,7 +173,9 @@
       "oidc": "Single sign-on",
       "passwordLogin": "Login dengan sandi",
       "yes": "Aktif",
-      "no": "Nonaktif"
+      "no": "Nonaktif",
+      "email": "Email",
+      "push": "Notifikasi push"
     },
     "storage": {
       "title": "Penyimpanan",

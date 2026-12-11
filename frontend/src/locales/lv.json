@@ -173,7 +173,9 @@
       "oidc": "Vienotā pierakstīšanās",
       "passwordLogin": "Pierakstīšanās ar paroli",
       "yes": "Ieslēgta",
-      "no": "Izslēgta"
+      "no": "Izslēgta",
+      "email": "E-pasts",
+      "push": "Push paziņojumi"
     },
     "storage": {
       "title": "Krātuve",

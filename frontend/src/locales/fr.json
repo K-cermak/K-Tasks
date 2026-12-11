@@ -173,7 +173,9 @@
       "oidc": "Authentification unique",
       "passwordLogin": "Connexion par mot de passe",
       "yes": "Oui",
-      "no": "Non"
+      "no": "Non",
+      "email": "E-mail",
+      "push": "Notifications push"
     },
     "storage": {
       "title": "Stockage",

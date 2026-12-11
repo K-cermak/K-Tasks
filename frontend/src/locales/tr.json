@@ -173,7 +173,9 @@
       "oidc": "Çoklu oturum açma (SSO)",
       "passwordLogin": "Şifreyle oturum açma",
       "yes": "Açık",
-      "no": "Kapalı"
+      "no": "Kapalı",
+      "email": "E-posta",
+      "push": "Anlık bildirimler"
     },
     "storage": {
       "title": "Depolama alanı",

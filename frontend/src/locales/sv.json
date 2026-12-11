@@ -173,7 +173,9 @@
       "oidc": "Enkel inloggning",
       "passwordLogin": "Inloggning med lösenord",
       "yes": "På",
-      "no": "Av"
+      "no": "Av",
+      "email": "E-post",
+      "push": "Push-aviseringar"
     },
     "storage": {
       "title": "Lagring",

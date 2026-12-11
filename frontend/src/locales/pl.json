@@ -173,7 +173,9 @@
       "oidc": "Logowanie jednokrotne",
       "passwordLogin": "Logowanie hasłem",
       "yes": "Włączone",
-      "no": "Wyłączone"
+      "no": "Wyłączone",
+      "email": "E-mail",
+      "push": "Powiadomienia push"
     },
     "storage": {
       "title": "Miejsce na dane",

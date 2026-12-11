@@ -173,7 +173,9 @@
       "oidc": "Single Sign-On",
       "passwordLogin": "Anmeldung mit Passwort",
       "yes": "An",
-      "no": "Aus"
+      "no": "Aus",
+      "email": "E-Mail",
+      "push": "Push-Benachrichtigungen"
     },
     "storage": {
       "title": "Speicher",

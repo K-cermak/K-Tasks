@@ -173,7 +173,9 @@
       "oidc": "Enotna prijava",
       "passwordLogin": "Prijava z geslom",
       "yes": "Vklopljeno",
-      "no": "Izklopljeno"
+      "no": "Izklopljeno",
+      "email": "E-pošta",
+      "push": "Potisna obvestila"
     },
     "storage": {
       "title": "Shramba",
