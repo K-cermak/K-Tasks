@@ -8,7 +8,7 @@ from pathlib import Path
 from fastapi import FastAPI
 
 from app import scheduler
-from app.api import admin, auth, blobs, me, oidc, public, sync
+from app.api import admin, auth, blobs, me, oidc, public, sync, tasks
 from app.branding import REPO_ROOT, get_branding
 from app.config import Settings, load_settings
 from app.db import Database
@@ -110,6 +110,7 @@ def create_app(settings: Settings | None = None, static_dir: Path | None = None)
         admin.router,
         sync.router,
         blobs.router,
+        tasks.router,
         oidc.router,
     ):
         app.include_router(router, prefix=API_PREFIX)

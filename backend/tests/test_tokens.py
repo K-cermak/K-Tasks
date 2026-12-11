@@ -3,15 +3,14 @@ from typing import Any
 
 import pytest
 from fastapi import FastAPI
-from fastapi.routing import APIRoute
 from fastapi.testclient import TestClient
 
-from app.api.deps import CurrentApiAuth
 from app.services.clock import DAY_MS
 from tests.conftest import FakeClock, user_id
 
-# shortcut: no data endpoint takes tokens until the REST API of SPEC 13; a probe stands in for it.
-PROBE = "/api/v1/probe"
+PROBE = "/api/v1/datasets"
+# A write that passes the scope check and then finds nothing.
+WRITE = "/api/v1/datasets/00000000-0000-4000-8000-000000000000/items"
 
 
 def create_token(client: TestClient, scope: str = "read", **extra: Any) -> dict[str, Any]:
@@ -20,16 +19,10 @@ def create_token(client: TestClient, scope: str = "read", **extra: Any) -> dict[
     return response.json()
 
 
-def _probe(auth: CurrentApiAuth) -> dict[str, str]:
-    return {"user_id": auth.user.id}
-
-
 @pytest.fixture
 def bearer(app: FastAPI, admin: TestClient) -> Callable[[str], TestClient]:
     """A client without cookies that sends the given token. Through admin, the app has started."""
     del admin
-    # In front of the SPA fallback, which would otherwise answer the GET.
-    app.router.routes.insert(0, APIRoute(PROBE, _probe, methods=["GET", "POST"]))
 
     def make(token: str) -> TestClient:
         client = TestClient(app)
@@ -51,10 +44,10 @@ def test_a_token_is_shown_once_and_listed_by_its_prefix(admin: TestClient) -> No
 
 
 def test_a_read_token_reads_and_cannot_write(admin: TestClient, bearer: Callable[[str], TestClient]) -> None:
-    assert bearer(create_token(admin, "write")["token"]).post(PROBE).status_code == 200
+    assert bearer(create_token(admin, "write")["token"]).post(WRITE, json={}).status_code == 404
     read = bearer(create_token(admin, "read")["token"])
-    assert read.get(PROBE).json() == {"user_id": user_id(admin)}
-    refused = read.post(PROBE)
+    assert read.get(PROBE).status_code == 200
+    refused = read.post(WRITE, json={})
     assert (refused.status_code, refused.json()["code"]) == (403, "insufficient_scope")
 
 
@@ -73,6 +66,9 @@ def test_a_read_token_reads_and_cannot_write(admin: TestClient, bearer: Callable
         ("GET", "/api/v1/sync/pull"),
         ("POST", "/api/v1/sync/push"),
         ("POST", "/api/v1/auth/logout"),
+        ("POST", "/api/v1/me/push-subscriptions"),
+        ("GET", "/api/v1/admin/smtp"),
+        ("POST", "/api/v1/admin/test-email"),
     ],
 )
 def test_no_token_reaches_account_security_or_admin_endpoints(
@@ -134,4 +130,7 @@ def test_users_cannot_reach_each_others_tokens(
     assert intruder.delete(f"/api/v1/me/tokens/{owner_token['id']}").status_code == 404
     assert [t["id"] for t in admin.get("/api/v1/me/tokens").json()] == [owner_token["id"]]
     other = bearer(create_token(intruder, "write")["token"])
-    assert other.get(PROBE).json() == {"user_id": user_id(intruder)}
+    own = {d["id"] for d in admin.get(PROBE).json()}
+    seen = {d["id"] for d in other.get(PROBE).json()}
+    assert seen and not seen & own
+    assert user_id(intruder) != user_id(admin)

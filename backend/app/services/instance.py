@@ -84,5 +84,7 @@ def status(settings: Settings, db: Session) -> InstanceStatus:
         version=VERSION,
         oidc_enabled=settings.oidc_enabled,
         password_login_enabled=settings.password_login_enabled,
+        smtp_configured=smtp.enabled(db),
+        push_configured=push.public_key(db, settings) is not None,
         user_count=accounts.user_count(db),
     )

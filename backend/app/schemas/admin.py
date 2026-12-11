@@ -107,6 +107,8 @@ class InstanceStatus(BaseModel):
     version: str
     oidc_enabled: bool
     password_login_enabled: bool
+    smtp_configured: bool
+    push_configured: bool
     user_count: int
 
 

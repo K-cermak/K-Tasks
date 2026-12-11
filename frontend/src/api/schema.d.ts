@@ -829,6 +829,72 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/datasets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Datasets
+         * @description The datasets, without templates, with their properties and options. Needs the read scope.
+         */
+        get: operations["list_datasets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/datasets/{dataset_id}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Items
+         * @description Items that are not in the trash, in the dataset's own order. Needs the read scope.
+         */
+        get: operations["list_items"];
+        put?: never;
+        /**
+         * Create Item
+         * @description Adds an item at the end of the dataset, or of its parent's subtasks. Needs the write scope.
+         */
+        post: operations["create_item"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Item */
+        get: operations["get_item"];
+        put?: never;
+        post?: never;
+        /**
+         * Trash Item
+         * @description Moves the item to the trash, from where it is purged after the trash period.
+         */
+        delete: operations["trash_item"];
+        options?: never;
+        head?: never;
+        /** Update Item */
+        patch: operations["update_item"];
+        trace?: never;
+    };
     "/api/v1/auth/oidc/login": {
         parameters: {
             query?: never;
@@ -933,6 +999,162 @@ export interface components {
             };
             /** Signature */
             signature: string;
+        };
+        /** ApiDataset */
+        ApiDataset: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Icon */
+            icon: string;
+            /** Color */
+            color: string;
+            /** Archived */
+            archived: boolean;
+            /** Trashed */
+            trashed: boolean;
+            /** Properties */
+            properties: components["schemas"]["ApiProperty"][];
+        };
+        /** ApiItem */
+        ApiItem: {
+            /** Id */
+            id: string;
+            /** Dataset Id */
+            dataset_id: string;
+            /** Parent Id */
+            parent_id: string | null;
+            /** Title */
+            title: string;
+            /** Starred */
+            starred: boolean;
+            /** Done */
+            done: boolean;
+            /**
+             * Due
+             * @description The start of the due value: YYYY-MM-DD or YYYY-MM-DDTHH:MM
+             */
+            due: string | null;
+            /**
+             * Values
+             * @description By property name; options by their names, dates as {start, end}
+             */
+            values: {
+                [key: string]: unknown;
+            };
+            /**
+             * Notes
+             * @description The notes as plain text
+             */
+            notes: string;
+            /** Trashed */
+            trashed: boolean;
+            /** Created At */
+            created_at: number;
+            /** Updated At */
+            updated_at: number;
+            /** Completed At */
+            completed_at: number | null;
+        };
+        /** ApiItemCreate */
+        ApiItemCreate: {
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+            /**
+             * Values
+             * @description By property name. Options by name, created when missing; a multi-select takes a list. Dates as YYYY-MM-DD or YYYY-MM-DDTHH:MM, or {start, end}. null clears a value.
+             */
+            values?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Due
+             * @description Sets the due property: YYYY-MM-DD or YYYY-MM-DDTHH:MM
+             */
+            due?: string | null;
+            /**
+             * Starred
+             * @default false
+             */
+            starred: boolean;
+            /**
+             * Notes
+             * @description Plain text
+             */
+            notes?: string | null;
+            /**
+             * Parent
+             * @description Makes it a subtask of this item
+             */
+            parent?: string | null;
+        };
+        /** ApiItemList */
+        ApiItemList: {
+            /** Items */
+            items: components["schemas"]["ApiItem"][];
+            /** Total */
+            total: number;
+        };
+        /**
+         * ApiItemPatch
+         * @description Only the fields sent change. `due` sent as null clears the due date.
+         */
+        ApiItemPatch: {
+            /** Title */
+            title?: string | null;
+            /**
+             * Values
+             * @description By property name. Options by name, created when missing; a multi-select takes a list. Dates as YYYY-MM-DD or YYYY-MM-DDTHH:MM, or {start, end}. null clears a value.
+             */
+            values?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Due
+             * @description Sets the due property: YYYY-MM-DD or YYYY-MM-DDTHH:MM
+             */
+            due?: string | null;
+            /** Starred */
+            starred?: boolean | null;
+            /**
+             * Notes
+             * @description Plain text
+             */
+            notes?: string | null;
+        };
+        /** ApiOption */
+        ApiOption: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Color */
+            color: string;
+            /**
+             * Group
+             * @description todo, progress or done for a status; None otherwise
+             */
+            group: string | null;
+        };
+        /** ApiProperty */
+        ApiProperty: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Type */
+            type: string;
+            /**
+             * Role
+             * @description "done" or "due" when the property has that role
+             */
+            role: string | null;
+            /** Options */
+            options: components["schemas"]["ApiOption"][];
         };
         /** ApiTokenCreate */
         ApiTokenCreate: {
@@ -1346,6 +1568,10 @@ export interface components {
             oidc_enabled: boolean;
             /** Password Login Enabled */
             password_login_enabled: boolean;
+            /** Smtp Configured */
+            smtp_configured: boolean;
+            /** Push Configured */
+            push_configured: boolean;
             /** User Count */
             user_count: number;
         };
@@ -3676,6 +3902,211 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Default Response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_datasets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiDataset"][];
+                };
+            };
+            /** @description Default Response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_items: {
+        parameters: {
+            query?: {
+                done?: boolean | null;
+                starred?: boolean | null;
+                /** @description Words that must all appear */
+                q?: string | null;
+                /** @description Due on or before this day */
+                due_before?: string | null;
+                /** @description Due on or after this day */
+                due_after?: string | null;
+                /** @description The subtasks of this item; top-level items without */
+                parent?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                dataset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiItemList"];
+                };
+            };
+            /** @description Default Response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_item: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dataset_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiItemCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiItem"];
+                };
+            };
+            /** @description Default Response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_item: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiItem"];
+                };
+            };
+            /** @description Default Response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    trash_item: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiItem"];
+                };
+            };
+            /** @description Default Response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    update_item: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ApiItemPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiItem"];
+                };
             };
             /** @description Default Response */
             default: {
