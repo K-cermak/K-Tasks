@@ -165,6 +165,26 @@ def test_auto_provisioning_creates_the_account(tmp_path: Path) -> None:
         assert me["home_page_id"] in device.live("pages")
 
 
+@pytest.mark.parametrize(
+    ("next_path", "location"),
+    [
+        ("/archive?x=1", "/archive?x=1"),
+        ("//evil.test", "/"),
+        ("https://evil.test", "/"),
+        ("/\\evil.test", "/"),
+        ("/\\/evil.test", "/"),
+        ("/\t/evil.test", "/"),
+        ("/\n/evil.test", "/"),
+    ],
+)
+def test_only_a_local_next_is_followed(tmp_path: Path, next_path: str, location: str) -> None:
+    with instance(tmp_path, oidc_auto_provision=True) as (client, provider):
+        setup_admin(client)
+        client.cookies.clear()
+        response = sign_in(client, provider, person(), next=next_path)
+        assert response.headers["location"] == location
+
+
 def test_a_linked_user_is_found_by_subject_even_with_a_new_address(tmp_path: Path) -> None:
     with instance(tmp_path, oidc_auto_provision=True) as (client, provider):
         setup_admin(client)

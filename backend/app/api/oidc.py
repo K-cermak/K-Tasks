@@ -21,7 +21,13 @@ def _client(request: Request, settings: Settings) -> oidc.OidcClient:
 
 
 def _safe_next(value: str | None) -> str:
-    return value if value and value.startswith("/") and not value.startswith("//") else "/"
+    if not value or not value.startswith("/") or value.startswith("//"):
+        return "/"
+    # Browsers read a backslash as a slash and drop tabs and newlines, so "/\evil.test" would
+    # leave the site if it ever reached the Location header without percent-encoding.
+    if any(c == "\\" or c < " " or c == "\x7f" for c in value):
+        return "/"
+    return value
 
 
 def _redirect(url: str) -> RedirectResponse:
