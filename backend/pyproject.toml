@@ -1,6 +1,6 @@
 [project]
 name = "tasks-backend"
-version = "0.1.0"
+version = "1.0.1"
 description = "Backend of the self-hosted datasets and pages app"
 license = "MIT"
 requires-python = ">=3.15,<3.16"
