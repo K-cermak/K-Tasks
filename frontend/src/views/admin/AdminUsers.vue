@@ -241,7 +241,7 @@ onMounted(refresh)
       <li
         v-for="user in users"
         :key="user.id"
-        class="flex items-center gap-3 px-3 py-2.5 not-first:border-t not-first:border-line"
+        class="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2.5 not-first:border-t not-first:border-line"
       >
         <div class="flex min-w-0 flex-1 flex-col">
           <span class="truncate font-medium">{{ user.display_name }}</span>
@@ -255,13 +255,20 @@ onMounted(refresh)
             }}
           </span>
         </div>
-        <span v-if="user.is_admin" class="ui-badge">
-          {{ $t('admin.users.admin') }}
-        </span>
-        <span v-if="!user.is_active" class="ui-badge ui-badge--error">
-          {{ $t('admin.users.inactive') }}
-        </span>
-        <span v-if="user.totp_enabled" class="ui-badge"> 2FA </span>
+        <!-- On a phone the badges get a line of their own, so the e-mail keeps the width. -->
+        <div
+          v-if="user.is_admin || user.totp_enabled || !user.is_active"
+          class="order-last flex basis-full flex-wrap gap-1.5 sm:order-none sm:basis-auto"
+          data-testid="user-badges"
+        >
+          <span v-if="user.is_admin" class="ui-badge">
+            {{ $t('admin.users.admin') }}
+          </span>
+          <span v-if="!user.is_active" class="ui-badge ui-badge--error">
+            {{ $t('admin.users.inactive') }}
+          </span>
+          <span v-if="user.totp_enabled" class="ui-badge"> 2FA </span>
+        </div>
         <DropdownMenuRoot :modal="false">
           <DropdownMenuTrigger
             :class="iconButton"
