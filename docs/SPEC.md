@@ -427,27 +427,29 @@ Below 1024 px of viewport width the columns of each row stack, and on phones eve
 
 ### 7.2 Editing
 
-- **Moving a block.** Every block has a grip (⠿) at the start of its header, shown on hover; on touch screens a long-press on it starts the drag. While dragging, an accent line shows where the block will land:
+A page has two modes. It opens for viewing: the blocks show their content, and working with the data in them (ticking and adding items, opening items, links and web pages) needs no mode. "Edit page" (a button in the page header, in the page menu on phones) switches to editing, which shows every tool of this section at once, without hover: the grips, the gaps between columns, the block heights, the block menus, "Add block", the view tools of dataset blocks (7.3), the page's name and icon as fields, and the heading, text and caption fields. "Done" or Escape goes back to viewing. A page without blocks opens in editing mode. The mode belongs to the screen, is not synced and is not kept. (Decided by the owner on 2026-12-26.)
+
+- **Moving a block.** Every block has a grip (⠿) at the start of its header; on touch screens a long-press on it starts the drag. While dragging, an accent line shows where the block will land:
   - beside a column (near the left or right edge of any block in it): a new column there, unless the row already has four;
   - above or below a block: into that column at that place;
   - in the gap between rows, or along a row's top or bottom edge: a new row.
   A block alone in a single-column row has no "same column": above or below it means a new row.
 - **Widths.** A new column takes half the width of the column it was dropped beside (if that one is narrower than 4/12, half of the widest column instead); the other columns keep theirs. A column that loses its last block disappears and its width goes to the neighbour on its left (or right). Moving a block that is alone in its column within the same row moves the column with its width. Dragging the gap between two columns changes the ratio of those two in twelfths, showing it while dragging ("1 : 2").
 - **Without a pointer.** The block menu offers Move up, Move down and Move to a new row, so the layout can be changed from the keyboard and on touch.
-- **Adding.** "Add block" (in the page header, and at the end of the page) opens a dialog with the seven kinds and the fields of the chosen one; the block goes to a new row at the end of the page. Adding a dataset block offers the existing datasets and "New dataset…".
+- **Adding.** "Add block" (in the page header, and at the end of the page; on an empty page also while viewing, where it switches to editing) opens a dialog with the seven kinds and the fields of the chosen one; the block goes to a new row at the end of the page. Adding a dataset block offers the existing datasets and "New dataset…".
 - **Removing.** "Remove from page" in the block menu, with Undo. It never deletes the dataset.
 
 Layout changes are ops like any other (rows, columns and blocks are synced entities) and work offline.
 
 ### 7.3 Dataset block
 
-Header: grip, the dataset's icon and name (a link to its screen), a short summary of the view (layout, filter, grouping) in `muted`, and on hover the tools: Filter, Sort, Group, Properties and a menu (layout, show done, card size, open the dataset, duplicate the block, move, remove). The tools open popovers on desktop and one bottom sheet on phones. The body is the layout of section 6 with the block's own view settings. Default height: 420 px. The same dataset may appear in any number of blocks, on one page or many, each with its own settings.
+Header: grip, the dataset's icon and name (a link to its screen), and while viewing a short summary of the view (layout, filter, grouping) in `muted`; while editing the tools take its place: Filter, Sort, Group, Properties and a menu (layout, show done, card size, open the dataset, duplicate the block, move, remove). The tools open popovers on desktop and one bottom sheet on phones. The body is the layout of section 6 with the block's own view settings. Default height: 420 px. The same dataset may appear in any number of blocks, on one page or many, each with its own settings.
 
 When the block's dataset is in the trash, the block shows its name with "In the trash" and a Restore action; archived, it shows "Archived" and a link to it.
 
 ### 7.4 Heading and text blocks
 
-A heading (weight 600, one step above body text) and a plain text paragraph with line breaks and clickable URLs, edited in place. No border.
+A heading (weight 600, one step above body text) and a plain text paragraph with line breaks and clickable URLs, edited in place in editing mode and read-only while viewing. No border.
 
 ### 7.5 Link block
 

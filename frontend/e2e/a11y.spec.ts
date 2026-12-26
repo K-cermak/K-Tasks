@@ -152,6 +152,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
       .poll(() => page.getByTestId('drawer').evaluate((el) => el.getBoundingClientRect().width))
       .toBe(72)
     await expectAccessible(page, 'page')
+    await page.getByTestId('edit-page').click()
+    await expectAccessible(page, 'page in editing mode')
     await page.getByTestId('add-block-button').click()
     await expectAccessible(page, 'add block')
     await page.keyboard.press('Escape')

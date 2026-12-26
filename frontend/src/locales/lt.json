@@ -927,6 +927,7 @@
     "home": "Pagrindinis puslapis",
     "setHome": "Padaryti pagrindiniu puslapiu",
     "menu": "Puslapio veiksmai",
+    "edit": "Redaguoti puslapį",
     "addBlock": "Pridėti bloką",
     "addTitle": "Pridėti bloką į {name}",
     "addToEnd": "Pridėti puslapio pabaigoje",

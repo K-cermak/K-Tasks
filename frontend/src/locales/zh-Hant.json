@@ -927,6 +927,7 @@
     "home": "首頁",
     "setHome": "設為首頁",
     "menu": "頁面動作",
+    "edit": "編輯頁面",
     "addBlock": "新增區塊",
     "addTitle": "在 {name} 新增區塊",
     "addToEnd": "新增到頁面末尾",

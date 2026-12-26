@@ -3,7 +3,17 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { DropdownMenuItem, DropdownMenuSeparator } from 'reka-ui'
-import { Archive, ArchiveRestore, Ellipsis, GripVertical, House, Plus, Trash2 } from '@lucide/vue'
+import {
+  Archive,
+  ArchiveRestore,
+  Check,
+  Ellipsis,
+  GripVertical,
+  House,
+  Pencil,
+  Plus,
+  Trash2,
+} from '@lucide/vue'
 import { trashPage, withUndo } from '@/actions'
 import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { useMediaQuery } from '@/composables/useMediaQuery'
@@ -28,6 +38,7 @@ import { useLibraryStore } from '@/stores/library'
 import { useSessionStore } from '@/stores/session'
 import UiMenu from '@/components/ui/UiMenu.vue'
 import { iconButton, menuItem } from '@/components/ui/menu'
+import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 import IconColorPicker from '@/components/datasets/IconColorPicker.vue'
 import AddItemSheet from '@/components/items/AddItemSheet.vue'
 import MoveDialog from '@/components/items/MoveDialog.vue'
@@ -42,7 +53,8 @@ import WebBlock from '@/components/pages/WebBlock.vue'
 /**
  * A page (SPEC 7): rows of up to four columns, each a stack of blocks, rearranged by dragging the
  * grip of a block or the gap between columns, or with the Move commands of the block menu. Below
- * 1024 px the columns stack, and only the commands are offered.
+ * 1024 px the columns stack, and only the commands are offered. The layout tools show only in
+ * editing mode; viewing leaves the data in the blocks to work with.
  */
 const route = useRoute()
 const router = useRouter()
@@ -92,6 +104,28 @@ const color = ref('graphite')
 const adding = ref(false)
 const editingLink = ref<LocalBlock | null>(null)
 const editingOpen = ref(false)
+
+// Viewing unless asked to edit; an empty page has nothing to view, so it opens in editing mode.
+const editing = ref(false)
+watch(
+  () => page.value?.id,
+  (pageId) => {
+    if (pageId) editing.value = model.value.rows.length === 0
+  },
+  { immediate: true },
+)
+function startAdding(): void {
+  editing.value = true
+  adding.value = true
+}
+function onKeydown(event: KeyboardEvent): void {
+  if (event.key !== 'Escape' || !editing.value) return
+  if ((event.target as HTMLElement).closest('input, textarea, [contenteditable]')) return
+  if (document.querySelector('[role=dialog], [role=menu]')) return
+  editing.value = false
+}
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 async function add(fields: Record<string, unknown>): Promise<void> {
   await applyLayout(id.value, addBlock(model.value, fields))
@@ -363,8 +397,18 @@ const label = (block: LocalBlock) =>
 <template>
   <div v-if="page" class="mx-auto flex w-full max-w-[1400px] flex-col" data-testid="page-view">
     <header class="mb-1 flex items-center gap-2.5">
-      <IconColorPicker v-model:icon="icon" v-model:color="color" :with-color="false" bare />
+      <IconColorPicker
+        v-if="editing"
+        v-model:icon="icon"
+        v-model:color="color"
+        :with-color="false"
+        bare
+      />
+      <span v-else class="-ms-1.5 grid size-9 shrink-0 place-items-center">
+        <DatasetIcon :icon="icon" color="graphite" :size="24" />
+      </span>
       <input
+        v-if="editing"
         v-model="name"
         class="min-w-0 flex-1 bg-transparent text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em] outline-none"
         maxlength="200"
@@ -374,20 +418,54 @@ const label = (block: LocalBlock) =>
         @blur="nameSave.flush"
         @keydown.enter.prevent="($event.target as HTMLInputElement).blur()"
       />
+      <h1
+        v-else
+        class="min-w-0 flex-1 truncate text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em]"
+        data-testid="page-title"
+      >
+        {{ page.name }}
+      </h1>
       <span v-if="isHome" class="ui-badge shrink-0">{{ $t('pages.home') }}</span>
       <span v-if="page.archived" class="ui-badge shrink-0">{{ $t('datasets.archivedBadge') }}</span>
+      <template v-if="editing">
+        <button
+          type="button"
+          class="ui-button ui-button--sm shrink-0 max-sm:hidden"
+          data-testid="add-block-button"
+          @click="adding = true"
+        >
+          <Plus :size="16" />{{ $t('pages.addBlock') }}
+        </button>
+        <button
+          type="button"
+          class="ui-button ui-button--sm ui-button--primary shrink-0"
+          data-testid="edit-done"
+          @click="editing = false"
+        >
+          <Check :size="16" />{{ $t('common.done') }}
+        </button>
+      </template>
       <button
+        v-else
         type="button"
         class="ui-button ui-button--sm shrink-0 max-sm:hidden"
-        data-testid="add-block-button"
-        @click="adding = true"
+        data-testid="edit-page"
+        @click="editing = true"
       >
-        <Plus :size="16" />{{ $t('pages.addBlock') }}
+        <Pencil :size="16" />{{ $t('pages.edit') }}
       </button>
       <UiMenu :label="$t('pages.menu')" :trigger-class="iconButton" testid="page-menu">
         <template #trigger><Ellipsis :size="20" /></template>
-        <DropdownMenuItem :class="[menuItem, 'sm:hidden']" @select="adding = true">
+        <DropdownMenuItem v-if="editing" :class="[menuItem, 'sm:hidden']" @select="adding = true">
           <Plus :size="16" />{{ $t('pages.addBlock') }}
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          v-else
+          :class="[menuItem, 'sm:hidden']"
+          data-testid="edit-page-menu"
+          @select="editing = true"
+        >
+          <Pencil :size="16" />{{ $t('pages.edit') }}
         </DropdownMenuItem>
         <DropdownMenuItem
           :class="menuItem"
@@ -423,7 +501,7 @@ const label = (block: LocalBlock) =>
       >
         <template v-for="(column, ci) in row.columns" :key="column.id">
           <div
-            v-if="wide && ci > 0"
+            v-if="wide && editing && ci > 0"
             class="group/gap relative w-4 shrink-0 cursor-col-resize touch-none"
             :aria-label="$t('pages.gap')"
             role="separator"
@@ -434,8 +512,8 @@ const label = (block: LocalBlock) =>
             @pointerup="onGapUp"
           >
             <span
-              class="absolute inset-y-0 start-1/2 w-0.5 -translate-x-1/2 bg-accent opacity-0 group-hover/gap:opacity-100"
-              :class="gap?.right === column.id && 'opacity-100'"
+              class="absolute inset-y-0 start-1/2 w-0.5 -translate-x-1/2"
+              :class="gap?.right === column.id ? 'bg-accent' : 'bg-line group-hover/gap:bg-accent'"
             />
             <span
               v-if="gap?.right === column.id"
@@ -445,6 +523,7 @@ const label = (block: LocalBlock) =>
               {{ ratio(gap.widths[0], gap.widths[1]) }}
             </span>
           </div>
+          <div v-else-if="wide && ci > 0" class="w-4 shrink-0" />
           <div
             class="flex min-w-0 flex-col gap-4"
             :style="wide ? { flex: `${widthOf(column.id, column.width)} 1 0%` } : undefined"
@@ -472,11 +551,12 @@ const label = (block: LocalBlock) =>
                   :block="block"
                   :height="heightOf(block)"
                   :stretch="bi === column.blocks.length - 1 && wide"
+                  :editing="editing"
                 >
                   <template #grip>
                     <span
-                      v-if="wide"
-                      class="ms-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint opacity-0 group-hover/block:opacity-100"
+                      v-if="wide && editing"
+                      class="ms-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint"
                       aria-hidden="true"
                       data-testid="block-grip"
                       @pointerdown="(e) => onGripDown(e, block.id)"
@@ -487,6 +567,7 @@ const label = (block: LocalBlock) =>
                   </template>
                   <template #menu>
                     <BlockMenu
+                      v-if="editing"
                       :label="$t('pages.blockMenu', { name: label(block) })"
                       :can-up="!!commandTarget(model, block.id, 'up')"
                       :can-down="!!commandTarget(model, block.id, 'down')"
@@ -504,10 +585,11 @@ const label = (block: LocalBlock) =>
                   :block="block"
                   :height="heightOf(block)"
                   :stretch="bi === column.blocks.length - 1 && wide"
+                  :editing="editing"
                 >
                   <template #grip>
                     <span
-                      v-if="wide"
+                      v-if="wide && editing"
                       class="grid h-8 w-5 cursor-grab touch-none place-items-center text-muted"
                       aria-hidden="true"
                       data-testid="block-grip"
@@ -518,6 +600,7 @@ const label = (block: LocalBlock) =>
                   </template>
                   <template #menu>
                     <BlockMenu
+                      v-if="editing"
                       :label="$t('pages.blockMenu', { name: label(block) })"
                       :can-up="!!commandTarget(model, block.id, 'up')"
                       :can-down="!!commandTarget(model, block.id, 'down')"
@@ -535,8 +618,8 @@ const label = (block: LocalBlock) =>
                 >
                   <template #grip>
                     <span
-                      v-if="wide"
-                      class="ms-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint opacity-0 group-hover/block:opacity-100"
+                      v-if="wide && editing"
+                      class="ms-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint"
                       aria-hidden="true"
                       data-testid="block-grip"
                       @pointerdown="(e) => onGripDown(e, block.id)"
@@ -547,6 +630,7 @@ const label = (block: LocalBlock) =>
                   </template>
                   <template #menu>
                     <BlockMenu
+                      v-if="editing"
                       :label="$t('pages.blockMenu', { name: label(block) })"
                       :can-up="!!commandTarget(model, block.id, 'up')"
                       :can-down="!!commandTarget(model, block.id, 'down')"
@@ -564,8 +648,8 @@ const label = (block: LocalBlock) =>
                   :class="block.kind === 'divider' && 'items-center'"
                 >
                   <span
-                    v-if="wide"
-                    class="mt-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint opacity-0 group-hover/block:opacity-100"
+                    v-if="wide && editing"
+                    class="mt-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint"
                     aria-hidden="true"
                     data-testid="block-grip"
                     @pointerdown="(e) => onGripDown(e, block.id)"
@@ -576,6 +660,7 @@ const label = (block: LocalBlock) =>
                     <TextBlock
                       v-if="block.kind === 'heading' || block.kind === 'text'"
                       :block="block"
+                      :editing="editing"
                     />
                     <LinkBlock
                       v-else-if="block.kind === 'link' || block.kind === 'web'"
@@ -584,9 +669,7 @@ const label = (block: LocalBlock) =>
                     <hr v-else-if="block.kind === 'divider'" class="my-2 w-full border-line" />
                     <span v-else class="ui-meta">{{ $t('pages.unsupported') }}</span>
                   </div>
-                  <div
-                    class="shrink-0 opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/block:opacity-100 [@media(hover:hover)]:group-hover/block:opacity-100"
-                  >
+                  <div v-if="editing" class="shrink-0">
                     <BlockMenu
                       :label="$t('pages.blockMenu', { name: label(block) })"
                       :can-up="!!commandTarget(model, block.id, 'up')"
@@ -606,7 +689,7 @@ const label = (block: LocalBlock) =>
                   </div>
                 </div>
                 <div
-                  v-if="wide && STRETCH.has(block.kind) && framed(block)"
+                  v-if="wide && editing && STRETCH.has(block.kind) && framed(block)"
                   class="absolute inset-x-0 -bottom-1.5 z-[1] h-3 cursor-row-resize touch-none"
                   aria-hidden="true"
                   @pointerdown="(e) => onResizeDown(e, block)"
@@ -620,10 +703,11 @@ const label = (block: LocalBlock) =>
       </div>
     </div>
     <button
+      v-if="editing || !model.rows.length"
       type="button"
       class="mt-4 flex min-h-11 cursor-pointer items-center justify-center gap-2 border border-dashed border-line-hover text-muted hover:text-ink"
       data-testid="add-block-end"
-      @click="adding = true"
+      @click="startAdding"
     >
       <Plus :size="16" />{{ $t('pages.addBlock') }}
     </button>

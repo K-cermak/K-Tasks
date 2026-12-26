@@ -927,6 +927,7 @@
     "home": "홈",
     "setHome": "홈으로 설정",
     "menu": "페이지 작업",
+    "edit": "페이지 편집",
     "addBlock": "블록 추가",
     "addTitle": "{name} 페이지에 블록 추가",
     "addToEnd": "페이지 끝에 추가",

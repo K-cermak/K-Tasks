@@ -17,7 +17,7 @@ test('first-run setup, the empty shell, invite by link, sign out and sign in', a
   await page.goto('/setup')
   // The first time, the app opens on the home page made for the new account (SPEC 7.8).
   await expect(page).toHaveURL(/\/page\//)
-  await expect(page.getByTestId('page-title')).toHaveValue('Overview')
+  await expect(page.getByTestId('page-title')).toHaveText('Overview')
   for (const name of ['Upcoming', 'Starred', 'Archive', 'Trash', 'Today']) {
     await page.getByTestId('drawer').getByRole('link', { name }).click()
     await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
@@ -42,7 +42,7 @@ test('first-run setup, the empty shell, invite by link, sign out and sign in', a
   await guest.getByLabel('E-mail').fill(friend.email)
   await guest.getByLabel('Password').fill(friend.password)
   await guest.getByRole('button', { name: 'Create account' }).click()
-  await expect(guest.getByTestId('page-title')).toHaveValue('Overview')
+  await expect(guest.getByTestId('page-title')).toHaveText('Overview')
   await guest.getByTestId('account-menu').click()
   await expect(guest.getByRole('menuitem', { name: 'Administration' })).toHaveCount(0)
   await guest.keyboard.press('Escape')
@@ -59,7 +59,7 @@ test('first-run setup, the empty shell, invite by link, sign out and sign in', a
 
   await guest.getByLabel('Password').fill(friend.password)
   await guest.getByRole('button', { name: 'Sign in' }).click()
-  await expect(guest.getByTestId('page-title')).toHaveValue('Overview')
+  await expect(guest.getByTestId('page-title')).toHaveText('Overview')
 
   await guest.goto(new URL(link).pathname)
   await expect(guest.getByRole('alert')).toContainText('already been used')

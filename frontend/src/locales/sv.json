@@ -927,6 +927,7 @@
     "home": "Startsida",
     "setHome": "Gör till startsida",
     "menu": "Åtgärder för sidan",
+    "edit": "Redigera sida",
     "addBlock": "Lägg till block",
     "addTitle": "Lägg till ett block på {name}",
     "addToEnd": "Lägg till längst ned på sidan",

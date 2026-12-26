@@ -927,6 +927,7 @@
     "home": "ホーム",
     "setHome": "ホームに設定",
     "menu": "ページの操作",
+    "edit": "ページを編集",
     "addBlock": "ブロックを追加",
     "addTitle": "{name} にブロックを追加",
     "addToEnd": "ページの末尾に追加",

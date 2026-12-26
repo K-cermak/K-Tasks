@@ -927,6 +927,7 @@
     "home": "Startside",
     "setHome": "Gjør til startside",
     "menu": "Handlinger for siden",
+    "edit": "Rediger siden",
     "addBlock": "Legg til blokk",
     "addTitle": "Legg til en blokk på {name}",
     "addToEnd": "Legg til nederst på siden",

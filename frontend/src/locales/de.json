@@ -927,6 +927,7 @@
     "home": "Startseite",
     "setHome": "Als Startseite festlegen",
     "menu": "Aktionen für die Seite",
+    "edit": "Seite bearbeiten",
     "addBlock": "Block hinzufügen",
     "addTitle": "Block zu {name} hinzufügen",
     "addToEnd": "Am Ende der Seite hinzufügen",

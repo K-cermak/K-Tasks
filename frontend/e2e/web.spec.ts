@@ -82,6 +82,7 @@ test('a web block shows an embedded page, opens a refusing one in a new window, 
     await page.reload()
     await expect(page.getByTestId('link-block')).toHaveAttribute('href', REFUSES)
     await expect(page.getByTestId('web-frame')).toHaveCount(0)
+    await page.getByTestId('edit-page').click()
     await page.getByTestId('add-block-button').click()
     await expect(page.getByTestId('kind-image')).toBeVisible()
     await expect(page.getByTestId('kind-web')).toHaveCount(0)

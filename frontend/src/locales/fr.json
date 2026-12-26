@@ -927,6 +927,7 @@
     "home": "Page d’accueil",
     "setHome": "Définir comme page d’accueil",
     "menu": "Actions de la page",
+    "edit": "Modifier la page",
     "addBlock": "Ajouter un bloc",
     "addTitle": "Ajouter un bloc à {name}",
     "addToEnd": "Ajouter à la fin de la page",

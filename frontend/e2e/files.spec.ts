@@ -89,7 +89,7 @@ test('a photo and a PDF attached offline upload later; another device downloads 
   await drawer(other.page)
   await other.page.getByTestId('nav-page-Shelf').click()
   await expect(other.page.getByTestId('image-block').locator('img')).toBeVisible()
-  await expect(other.page.getByTestId('image-caption')).toHaveValue('The shelf')
+  await expect(other.page.getByTestId('image-caption-text')).toHaveText('The shelf')
 
   // The photo is here at once and covers the book in the gallery; the PDF stays on the server.
   await drawer(other.page)

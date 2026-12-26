@@ -927,6 +927,7 @@
     "home": "Avaleht",
     "setHome": "Tee avaleheks",
     "menu": "Lehe toimingud",
+    "edit": "Muuda lehte",
     "addBlock": "Lisa plokk",
     "addTitle": "Lisa plokk lehele {name}",
     "addToEnd": "Lisa lehe lõppu",

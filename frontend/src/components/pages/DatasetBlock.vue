@@ -16,9 +16,15 @@ import ViewTools from '@/components/views/ViewTools.vue'
 
 /**
  * A dataset shown on a page with the block's own view settings (SPEC 7.3). A trashed dataset shows
- * its name with Restore, an archived one says so with a link.
+ * its name with Restore, an archived one says so with a link. The view tools change the block, so
+ * they show only while the page is edited; otherwise the header summarises the view.
  */
-const props = defineProps<{ block: LocalBlock; height: number; stretch: boolean }>()
+const props = defineProps<{
+  block: LocalBlock
+  height: number
+  stretch: boolean
+  editing: boolean
+}>()
 
 const { t } = useI18n()
 const route = useRoute()
@@ -71,14 +77,12 @@ defineExpose({ dataset })
         >
           {{ dataset.name }}
         </RouterLink>
-        <span
-          class="ui-meta hidden min-w-0 items-center gap-1 truncate sm:flex [@media(hover:hover)]:group-focus-within/block:hidden [@media(hover:hover)]:group-hover/block:hidden"
-        >
+        <span v-if="!editing" class="ui-meta hidden min-w-0 items-center gap-1 truncate sm:flex">
           <component :is="LAYOUT_ICONS[view.layout]" :size="13" class="shrink-0" />{{ summary }}
         </span>
         <div
-          v-if="dataset.trashed_at === null"
-          class="ms-auto flex shrink-0 items-center [@media(hover:hover)]:hidden [@media(hover:hover)]:group-focus-within/block:flex [@media(hover:hover)]:group-hover/block:flex"
+          v-if="editing && dataset.trashed_at === null"
+          class="ms-auto flex shrink-0 items-center"
         >
           <ViewTools
             :data="data"
@@ -91,7 +95,7 @@ defineExpose({ dataset })
         </div>
       </template>
       <span v-else class="ui-meta">{{ $t('pages.missingTarget') }}</span>
-      <div :class="!dataset || dataset.trashed_at !== null ? 'ms-auto' : ''">
+      <div :class="!editing || !dataset || dataset.trashed_at !== null ? 'ms-auto' : ''">
         <slot name="menu" />
       </div>
     </div>

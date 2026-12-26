@@ -927,6 +927,7 @@
     "home": "Aloitussivu",
     "setHome": "Tee aloitussivuksi",
     "menu": "Sivun toiminnot",
+    "edit": "Muokkaa sivua",
     "addBlock": "Lisää lohko",
     "addTitle": "Lisää lohko sivulle {name}",
     "addToEnd": "Lisää sivun loppuun",

@@ -8,9 +8,14 @@ import StoredImage from '@/components/images/StoredImage.vue'
 
 /**
  * An image block (SPEC 7.6): the picture cover-fitted into the block's height, the caption under
- * it, edited in place. Tapping the picture opens the image viewer.
+ * it, edited in place while the page is edited. Tapping the picture opens the image viewer.
  */
-const props = defineProps<{ block: LocalBlock; height: number; stretch: boolean }>()
+const props = defineProps<{
+  block: LocalBlock
+  height: number
+  stretch: boolean
+  editing: boolean
+}>()
 
 const caption = ref(props.block.caption)
 let focused = false
@@ -42,7 +47,8 @@ const image = () => ({
 <template>
   <div class="relative flex min-h-0 flex-1 flex-col">
     <div
-      class="absolute inset-x-0 top-0 z-[1] flex items-center justify-between p-1 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/block:opacity-100 [@media(hover:hover)]:group-hover/block:opacity-100"
+      v-if="editing"
+      class="absolute inset-x-0 top-0 z-[1] flex items-center justify-between p-1"
     >
       <span class="bg-[color-mix(in_srgb,var(--bg)_85%,transparent)]"><slot name="grip" /></span>
       <span class="bg-[color-mix(in_srgb,var(--bg)_85%,transparent)]"><slot name="menu" /></span>
@@ -60,12 +66,9 @@ const image = () => ({
       @open="viewing = 0"
     />
     <input
+      v-if="editing"
       v-model="caption"
       class="ui-meta w-full border-t border-line bg-transparent px-3 py-2 outline-none placeholder:text-faint"
-      :class="
-        !caption &&
-        '[@media(hover:hover)]:hidden [@media(hover:hover)]:group-focus-within/block:block [@media(hover:hover)]:group-hover/block:block'
-      "
       maxlength="500"
       :placeholder="$t('pages.captionPlaceholder')"
       :aria-label="$t('pages.caption')"
@@ -75,6 +78,13 @@ const image = () => ({
       @blur="blur"
       @keydown.enter.prevent="($event.target as HTMLInputElement).blur()"
     />
+    <p
+      v-else-if="block.caption"
+      class="ui-meta border-t border-line px-3 py-2 break-words"
+      data-testid="image-caption-text"
+    >
+      {{ block.caption }}
+    </p>
     <ImageViewer v-model:index="viewing" :images="[image()]" />
   </div>
 </template>

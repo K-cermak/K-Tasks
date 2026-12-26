@@ -927,6 +927,7 @@
     "home": "Domovská stránka",
     "setHome": "Nastaviť ako domovskú stránku",
     "menu": "Akcie stránky",
+    "edit": "Upraviť stránku",
     "addBlock": "Pridať blok",
     "addTitle": "Pridať blok na stránku {name}",
     "addToEnd": "Pridať na koniec stránky",

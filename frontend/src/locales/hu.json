@@ -927,6 +927,7 @@
     "home": "Kezdőlap",
     "setHome": "Beállítás kezdőlapként",
     "menu": "Oldalműveletek",
+    "edit": "Oldal szerkesztése",
     "addBlock": "Blokk hozzáadása",
     "addTitle": "Blokk hozzáadása ide: {name}",
     "addToEnd": "Hozzáadás az oldal végére",

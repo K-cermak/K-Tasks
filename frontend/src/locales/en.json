@@ -927,6 +927,7 @@
     "home": "Home page",
     "setHome": "Make home page",
     "menu": "Page actions",
+    "edit": "Edit page",
     "addBlock": "Add block",
     "addTitle": "Add a block to {name}",
     "addToEnd": "Add to the end of the page",

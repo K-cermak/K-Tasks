@@ -927,6 +927,7 @@
     "home": "Ana sayfa",
     "setHome": "Ana sayfa yap",
     "menu": "Sayfa işlemleri",
+    "edit": "Sayfayı düzenle",
     "addBlock": "Blok ekle",
     "addTitle": "{name} sayfasına blok ekle",
     "addToEnd": "Sayfanın sonuna ekle",

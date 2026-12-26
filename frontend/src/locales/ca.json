@@ -927,6 +927,7 @@
     "home": "Pàgina d’inici",
     "setHome": "Fes-la pàgina d’inici",
     "menu": "Accions de la pàgina",
+    "edit": "Edita la pàgina",
     "addBlock": "Afegeix un bloc",
     "addTitle": "Afegeix un bloc a {name}",
     "addToEnd": "Afegeix al final de la pàgina",

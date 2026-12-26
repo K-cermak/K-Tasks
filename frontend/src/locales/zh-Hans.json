@@ -927,6 +927,7 @@
     "home": "首页",
     "setHome": "设为首页",
     "menu": "页面操作",
+    "edit": "编辑页面",
     "addBlock": "添加块",
     "addTitle": "向 {name} 添加块",
     "addToEnd": "添加到页面末尾",

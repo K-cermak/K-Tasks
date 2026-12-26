@@ -148,6 +148,7 @@ await synced(page)
 // The Overview: Shopping beside My tasks, Books as a board below.
 await drawer(page)
 await page.getByTestId('nav-page-Overview').click()
+await page.getByTestId('edit-page').click()
 for (const [name, layout] of [
   ['Shopping', 'List'],
   ['Books', 'Board'],
@@ -183,6 +184,7 @@ await expect
       .evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.width)),
   )
   .toEqual(['6', '6', '12'])
+await page.getByTestId('edit-done').click()
 await flushed(page)
 const overview = page.url()
 await drawer(page)

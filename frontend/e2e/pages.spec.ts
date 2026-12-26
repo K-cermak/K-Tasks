@@ -17,8 +17,17 @@ async function newDataset(page: Page, template: string, name: string): Promise<v
   await expect(page.getByTestId('dataset-title')).toHaveText(name)
 }
 
+/** Switches the page to editing mode, unless it is there already. */
+async function editPage(page: Page): Promise<void> {
+  await expect(page.getByTestId('page-title')).toBeVisible()
+  const edit = page.getByTestId('edit-page')
+  if (await edit.isVisible()) await edit.click()
+  await expect(page.getByTestId('edit-done')).toBeVisible()
+}
+
 async function addDatasetBlock(page: Page, name: string): Promise<void> {
   const before = await block(page, name).count()
+  await editPage(page)
   await page.getByTestId('add-block-button').click()
   await page.getByTestId(`pick-${name}`).click()
   await page.getByTestId('add-block-submit').click()
@@ -56,8 +65,15 @@ test('the Overview is rebuilt by dragging blocks into columns and rows, and a ph
   // A new account has a home page with My tasks on it.
   await drawer(page)
   await page.getByTestId('nav-page-Overview').click()
-  await expect(page.getByTestId('page-title')).toHaveValue('Overview')
+  await expect(page.getByTestId('page-title')).toHaveText('Overview')
   await expect(block(page, 'My tasks')).toHaveCount(1)
+  // A page with blocks opens for viewing: no layout tools, even under the pointer.
+  await block(page, 'My tasks').hover()
+  await expect(page.getByTestId('block-grip')).toHaveCount(0)
+  await expect(page.getByTestId('block-menu')).toHaveCount(0)
+  await expect(page.getByTestId('add-block-button')).toHaveCount(0)
+  await expect(page.getByTestId('add-block-end')).toHaveCount(0)
+  await expect(block(page, 'My tasks').getByTestId('tool-filter')).toHaveCount(0)
   await newDataset(page, 'shopping', 'Shopping')
   await newDataset(page, 'wishlist', 'Wishlist')
   await page.getByTestId('nav-page-Overview').click()
@@ -96,6 +112,16 @@ test('the Overview is rebuilt by dragging blocks into columns and rows, and a ph
   await page.getByRole('button', { name: 'Undo' }).click()
   await expect(block(page, 'Wishlist')).toHaveCount(1)
 
+  // Done, or Escape, goes back to viewing.
+  await page.getByTestId('edit-done').click()
+  await expect(page.getByTestId('block-menu')).toHaveCount(0)
+  await expect(page.getByTestId('page-title')).toHaveText('Overview')
+  await editPage(page)
+  await expect(page.getByTestId('page-title')).toHaveValue('Overview')
+  await page.locator('body').press('Escape')
+  await expect(page.getByTestId('edit-page')).toBeVisible()
+  await expect(page.locator('[data-testid^=gap-]')).toHaveCount(0)
+
   // On a phone the same page, its columns stacked.
   const phone = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -107,7 +133,7 @@ test('the Overview is rebuilt by dragging blocks into columns and rows, and a ph
   })
   const small = await phone.newPage()
   await small.goto('/')
-  await expect(small.getByTestId('page-title')).toHaveValue('Overview')
+  await expect(small.getByTestId('page-title')).toHaveText('Overview')
   await expect(block(small, 'Wishlist')).toHaveCount(1, { timeout: 15_000 })
   const boxes = await Promise.all(
     ['My tasks', 'Shopping', 'Wishlist'].map((n) => block(small, n).boundingBox()),
@@ -115,6 +141,12 @@ test('the Overview is rebuilt by dragging blocks into columns and rows, and a ph
   for (const box of boxes) expect(Math.round(box!.width)).toBeGreaterThan(340)
   expect(boxes[0]!.y).toBeLessThan(boxes[1]!.y)
   expect(boxes[1]!.y).toBeLessThan(boxes[2]!.y)
+  // On a phone editing is in the page menu, and shows the block menus without hover.
+  await expect(small.getByTestId('block-menu')).toHaveCount(0)
+  await small.getByTestId('page-menu').click()
+  await small.getByTestId('edit-page-menu').click()
+  await expect(small.getByTestId('block-menu')).toHaveCount(3)
+  await expect(small.getByTestId('edit-done')).toBeVisible()
 })
 
 test('the same dataset twice on a page with different filters, and blocks moved offline', async ({
@@ -164,7 +196,7 @@ test('the same dataset twice on a page with different filters, and blocks moved 
   // The app opens where it was left on this device.
   await page.goto('/')
   await expect(page).toHaveURL(/\/page\//)
-  await expect(page.getByTestId('page-title')).toHaveValue('Reading')
+  await expect(page.getByTestId('page-title')).toHaveText('Reading')
 })
 
 test('an item dragged onto a block of another dataset moves there after the confirmation', async ({
@@ -174,6 +206,8 @@ test('an item dragged onto a block of another dataset moves there after the conf
   await newDataset(page, 'books', 'Books')
   await page.getByTestId('nav-page-Overview').click()
   await addDatasetBlock(page, 'Books')
+  // Working with the items needs no editing mode.
+  await page.getByTestId('edit-done').click()
   const tasks = block(page, 'My tasks')
   await tasks.getByTestId('add-row').fill('Read Dune')
   await tasks.getByTestId('add-row').press('Enter')
