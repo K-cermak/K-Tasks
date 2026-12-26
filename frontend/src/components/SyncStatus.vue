@@ -73,9 +73,11 @@ const canSync = computed(() => sync.state !== 'syncing' && sync.state !== 'unaut
           ]"
           aria-hidden="true"
         />
+        <!-- The trim leaves the box only the height of the digits: centring the full line box sets
+           them visibly above the middle of the icon. -->
         <span
           v-if="sync.unsent > 0"
-          class="ui-meta order-first"
+          class="ui-meta order-first [text-box:trim-both_cap_alphabetic]"
           :class="props.keepWidth && 'pointer-events-none absolute end-[calc(50%+14px)]'"
           data-testid="unsent"
           aria-hidden="true"
