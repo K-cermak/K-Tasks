@@ -17,14 +17,13 @@
 
 Self-hosted datasets and overview pages: small databases such as a to-do list, a shopping list, books, films, a wishlist, recipes or a project, shown as lists, tables, boards and galleries, and pages that lay them out in rows and columns of blocks. It installs on phones as a web app (PWA), works fully offline and syncs between devices within moments when online. One small server keeps everything in one directory, so a backup is a copy of that directory.
 
+> **Note:** K-Tasks is heavily vibe-coded: most of its code was written with an AI assistant and only partly reviewed by a human. It is fine for everyday lists and tasks, but it is not recommended for critical systems or anywhere lost or wrong data could cause harm. Keep backups.
+
 ![The Overview page in the light theme](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-desktop-light.png)
 
-<br>
-
-| ![The Overview page in the dark theme](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-desktop-dark.png) | ![Books as a table grouped by status](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-books-light.png) | ![The Overview page on a phone](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-phone-light.png) |
+| Dark theme | Books as a table | On a phone |
 | --- | --- | --- |
-
-> **Note:** K-Tasks is heavily vibe-coded: most of its code was written with an AI assistant and only partly reviewed by a human. It is fine for everyday lists and tasks, but it is not recommended for critical systems or anywhere lost or wrong data could cause harm. Keep backups.
+| ![The Overview page in the dark theme](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-desktop-dark.png) | ![Books as a table grouped by status](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-books-light.png) | ![The Overview page on a phone](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-phone-light.png) |
 
 ## Features
 
@@ -32,6 +31,7 @@ Self-hosted datasets and overview pages: small databases such as a to-do list, a
 - Four layouts with filters, sorts, grouping and calculations: a list in the manner of Google Tasks, a table, a board and a gallery.
 - Pages of rows and columns of blocks: datasets, headings, text, links, images, dividers and embedded web pages.
 - Today, Upcoming and Starred across all datasets; reminders by Web Push and e-mail.
+- Drag to reorder, select several items for bulk actions, archive, trash with Undo, and search across all datasets that ignores case and accents.
 - Works offline: everything you can do with your data online also works without a connection, and changes sync when it comes back. Edits of the same item on two offline devices never overwrite each other silently: the losing version is kept as a conflict copy.
 - Several accounts, each with private data: invite people by link, or open registration.
 - Password login with optional two-step verification (TOTP), optional single sign-on through any OIDC provider.
@@ -217,23 +217,16 @@ APP_BASE_URL=http://localhost:5173 APP_DATA_DIR=.data uv run python -m app.cli m
 
 ## REST API
 
-Create a token under Settings → API tokens, choosing read or read and write access. The token never reaches account, security or admin settings. The full reference is at `/api/v1/docs` on your instance.
-
-| Endpoint | |
-| --- | --- |
-| `GET /api/v1/datasets` | Datasets with their properties and options |
-| `GET /api/v1/datasets/{id}/items` | Items, with `done`, `starred`, `q`, `due_before`, `due_after`, `parent`, `limit` and `offset` |
-| `POST /api/v1/datasets/{id}/items` | Adds an item: `title`, `values`, `due`, `starred`, `notes`, `parent` |
-| `GET`, `PATCH`, `DELETE /api/v1/items/{id}` | Reads, changes or moves an item to the trash |
-
-Values are keyed by property name, and options are given by name; an option that does not exist yet is created. Reading needs a read token, everything else a write token.
+Create a token under Settings → API tokens, choosing read or read and write access. The token works only for datasets and items, never for account, security or admin settings. Values are given by property name and options by name.
 
 ```sh
-curl https://tasks.example.com/api/v1/datasets/<books id>/items \
-  -H "Authorization: Bearer tsk_..." \
-  -H "Content-Type: application/json" \
-  -d '{"title": "Dune", "values": {"Author": "Frank Herbert", "Rating": 5, "Genre": ["Science fiction"]}}'
+curl -H "Authorization: Bearer $TOKEN" https://tasks.example.com/api/v1/datasets
+curl -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+     -d '{"title": "Dune", "values": {"Author": "Frank Herbert", "Rating": 5}}' \
+     https://tasks.example.com/api/v1/datasets/<dataset id>/items
 ```
+
+The full reference is at `/api/v1/docs` on your instance.
 
 ## Adding a translation
 
