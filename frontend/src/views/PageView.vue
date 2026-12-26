@@ -705,12 +705,13 @@ const label = (block: LocalBlock) =>
                 </WebBlock>
                 <div
                   v-else
-                  class="flex items-start gap-1"
-                  :class="block.kind === 'divider' && 'items-center'"
+                  class="flex gap-1"
+                  :class="block.kind === 'divider' ? 'items-center' : 'items-start'"
                 >
                   <span
                     v-if="wide && editing"
-                    class="mt-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint"
+                    class="grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint"
+                    :class="block.kind !== 'divider' && 'mt-1'"
                     aria-hidden="true"
                     data-testid="block-grip"
                     @pointerdown="(e) => onGripDown(e, block.id)"

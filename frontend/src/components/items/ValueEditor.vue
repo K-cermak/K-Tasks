@@ -241,6 +241,7 @@ const input =
     <input
       type="date"
       class="value-date bg-transparent py-1 tabular-nums outline-none"
+      :class="!date && 'text-faint'"
       :value="date?.start.slice(0, 10) ?? ''"
       :readonly="readonly"
       :aria-label="property.name"
