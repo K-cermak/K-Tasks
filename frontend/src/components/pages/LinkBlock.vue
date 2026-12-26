@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { RouterLink } from 'vue-router'
 import { ArrowRight, ExternalLink, Globe, LayoutDashboard } from '@lucide/vue'
 import type { LocalBlock } from '@/db/schema'
 import { iconFor } from '@/icons'
@@ -49,12 +50,13 @@ const to = computed(() =>
 
 <template>
   <component
-    :is="external ? 'a' : to ? 'RouterLink' : 'div'"
+    :is="external ? 'a' : to ? RouterLink : 'div'"
     :href="external ? target.url : undefined"
     :to="to ?? undefined"
     :target="external ? '_blank' : undefined"
     :rel="external ? 'noopener noreferrer' : undefined"
-    class="flex min-h-14 w-full items-center gap-3 border border-line px-3.5 py-2.5 hover:border-line-hover"
+    class="flex min-h-14 w-full items-center gap-3 border border-line px-3.5 py-2.5"
+    :class="(external || to) && 'cursor-pointer hover:border-line-hover'"
     data-testid="link-block"
   >
     <DatasetIcon v-if="dataset" :icon="dataset.icon" :color="dataset.color" :size="18" />

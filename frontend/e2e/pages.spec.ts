@@ -197,6 +197,19 @@ test('the same dataset twice on a page with different filters, and blocks moved 
   await page.goto('/')
   await expect(page).toHaveURL(/\/page\//)
   await expect(page.getByTestId('page-title')).toHaveText('Reading')
+
+  // A link to another page is a real link, with the pointer of one.
+  await editPage(page)
+  await page.getByTestId('add-block-button').click()
+  await page.getByTestId('kind-link').click()
+  await page.getByTestId('link-target').selectOption({ label: 'Overview' })
+  await page.getByTestId('add-block-submit').click()
+  await page.getByTestId('edit-done').click()
+  const link = page.getByTestId('link-block')
+  await expect(link).toHaveAttribute('href', /\/page\//)
+  await expect(link).toHaveCSS('cursor', 'pointer')
+  await link.click()
+  await expect(page.getByTestId('page-title')).toHaveText('Overview')
 })
 
 test('an item dragged onto a block of another dataset moves there after the confirmation', async ({
