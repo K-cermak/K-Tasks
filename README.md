@@ -24,7 +24,7 @@ Self-hosted datasets and overview pages: small databases such as a to-do list, a
 | ![The Overview page in the dark theme](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-desktop-dark.png) | ![Books as a table grouped by status](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-books-light.png) | ![The Overview page on a phone](https://cdn.karlosoft.com/cdn-data/ks/img/ktasks/github-phone-light.png) |
 | --- | --- | --- |
 
-> **Note:** K-Tasks is in its first pre-release, 0.1.0. It is heavily vibe-coded: most of its code is written with an AI assistant and only partly reviewed by a human. Do not rely on it for critical data. Keep backups.
+> **Note:** K-Tasks is heavily vibe-coded: most of its code was written with an AI assistant and only partly reviewed by a human. It is fine for everyday lists and tasks, but it is not recommended for critical systems or anywhere lost or wrong data could cause harm. Keep backups.
 
 ## Features
 
