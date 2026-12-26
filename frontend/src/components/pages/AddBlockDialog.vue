@@ -129,8 +129,8 @@ const forecasts = computed(() => [
 const unit = ref<TemperatureUnit>('c')
 const icons = ref<'plain' | 'colored'>('colored')
 const iconStyles = computed(() => [
-  { value: 'plain' as const, label: t('pages.weather.plain') },
   { value: 'colored' as const, label: t('pages.weather.colored') },
+  { value: 'plain' as const, label: t('pages.weather.plain') },
 ])
 const units = [
   { value: 'c' as const, label: '°C' },
