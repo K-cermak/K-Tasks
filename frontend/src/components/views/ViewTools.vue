@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, type Component } from 'vue'
+import { computed, onMounted, ref, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
 import {
@@ -43,6 +43,10 @@ const emit = defineEmits<{ update: [fields: Record<string, unknown>]; editProper
 
 const { t } = useI18n()
 const phone = useMediaQuery('(max-width: 639px)')
+// The panels stay over the content: a wide filter panel aligned to its button would otherwise reach
+// over the drawer.
+const content = ref<Element | null>(null)
+onMounted(() => (content.value = document.querySelector('main')))
 
 type Tool = 'filter' | 'sort' | 'group' | 'props' | 'options'
 const tools = computed<
@@ -117,6 +121,7 @@ const tool =
             align="end"
             :side-offset="4"
             :collision-padding="12"
+            :collision-boundary="content"
           >
             <FilterPanel v-if="item.key === 'filter'" :data="data" :view="view" @update="update" />
             <SortPanel v-else-if="item.key === 'sort'" :data="data" :view="view" @update="update" />
