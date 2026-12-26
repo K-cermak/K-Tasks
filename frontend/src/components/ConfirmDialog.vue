@@ -24,8 +24,8 @@ useBackDismiss(
     @update:open="(open) => !open && confirm.answer(false)"
   >
     <AlertDialogPortal>
-      <AlertDialogOverlay class="ui-overlay" />
-      <AlertDialogContent v-if="confirm.request" class="ui-dialog">
+      <AlertDialogOverlay class="ui-overlay ui-overlay--alert" />
+      <AlertDialogContent v-if="confirm.request" class="ui-dialog ui-dialog--alert">
         <AlertDialogTitle class="ui-dialog__title">
           {{ confirm.request.title }}
         </AlertDialogTitle>

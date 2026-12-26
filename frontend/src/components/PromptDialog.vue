@@ -31,8 +31,8 @@ function submit(): void {
 <template>
   <DialogRoot :open="prompt.request !== null" @update:open="(open) => !open && prompt.answer(null)">
     <DialogPortal>
-      <DialogOverlay class="ui-overlay" />
-      <DialogContent v-if="prompt.request" class="ui-dialog">
+      <DialogOverlay class="ui-overlay ui-overlay--alert" />
+      <DialogContent v-if="prompt.request" class="ui-dialog ui-dialog--alert">
         <form class="flex flex-col gap-4" @submit.prevent="submit">
           <DialogTitle class="ui-dialog__title">{{ prompt.request.title }}</DialogTitle>
           <DialogDescription class="sr-only">{{ prompt.request.label }}</DialogDescription>

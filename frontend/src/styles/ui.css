@@ -610,6 +610,13 @@
     }
   }
 
+  /* A confirmation asks about what is already open, another dialog included, so it sits above it
+     whatever order they were added to the page in: it is mounted once, before any other dialog. */
+  .ui-overlay--alert,
+  .ui-dialog--alert {
+    z-index: 60;
+  }
+
   .ui-dialog__title {
     font-size: var(--type);
     font-weight: 600;
