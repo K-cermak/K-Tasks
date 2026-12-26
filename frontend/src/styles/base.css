@@ -32,6 +32,16 @@
     letter-spacing: -0.02em;
   }
 
+  /* Windows draws wide scroll bars with arrow buttons; a thin bar in the colour of a hovered
+     hairline sits with the rest. Overlay scroll bars (macOS, phones) keep their own look. */
+  :root {
+    scrollbar-color: var(--line-hover) transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
+  }
+
   /* Thin square icons (Lucide). CSS outranks the presentation attributes Lucide writes. */
   svg.lucide {
     stroke-width: 1.6;
