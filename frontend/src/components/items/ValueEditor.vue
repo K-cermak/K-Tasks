@@ -239,7 +239,8 @@ const input =
 
   <div v-else-if="type === 'date'" class="flex flex-wrap items-center gap-x-2 gap-y-1">
     <!-- Empty, a date field shows the browser's format mask, or nothing at all on iOS; it says
-         Empty like every other value instead, until it has focus. -->
+         Empty like every other value instead, until it has focus. Muted rather than faint: this is
+         text, which needs the contrast a placeholder is not checked for. -->
     <span class="relative inline-grid">
       <input
         type="date"
@@ -256,7 +257,7 @@ const input =
       />
       <span
         v-if="!date"
-        class="pointer-events-none absolute inset-y-0 start-0 flex items-center text-faint peer-focus:hidden"
+        class="pointer-events-none absolute inset-y-0 start-0 flex items-center text-muted peer-focus:hidden"
         aria-hidden="true"
         >{{ $t('values.empty') }}</span
       >
