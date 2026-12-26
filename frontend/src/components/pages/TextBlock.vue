@@ -1,18 +1,21 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { update } from '@/db/repo'
+import { emptyDoc, type RichNode } from '@/db/richtext'
 import type { LocalBlock } from '@/db/schema'
+import NotesEditor from '@/components/items/NotesEditor.vue'
 
 /**
- * A heading or a paragraph of plain text, edited in place while the page is edited (SPEC 7.4).
- * Text shows line breaks and clickable addresses while it is not being typed in.
+ * A heading, or text in the format of the notes, edited in place while the page is edited and
+ * read-only while it is viewed (SPEC 7.4).
  */
 const props = defineProps<{ block: LocalBlock; editing: boolean }>()
+const { t } = useI18n()
 const heading = computed(() => props.block.kind === 'heading')
 const draft = ref(props.block.text)
 const typing = ref(false)
-const field = ref<HTMLTextAreaElement | HTMLInputElement | null>(null)
 
 const save = useDebouncedSave(async () => {
   if (draft.value !== props.block.text) await update('block', props.block.id, { text: draft.value })
@@ -30,31 +33,10 @@ watch(
     if (!value) done()
   },
 )
-
-async function edit(event: MouseEvent): Promise<void> {
-  if (!props.editing || (event.target as HTMLElement).closest('a')) return
-  typing.value = true
-  await nextTick()
-  field.value?.focus()
-}
 function done(): void {
   typing.value = false
   save.flush()
 }
-
-const URL_PATTERN = /\b(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]'])/g
-/** The text in plain runs and addresses, which render as links. */
-const parts = computed(() => {
-  const result: { text: string; url?: boolean }[] = []
-  let last = 0
-  for (const match of props.block.text.matchAll(URL_PATTERN)) {
-    if (match.index > last) result.push({ text: props.block.text.slice(last, match.index) })
-    result.push({ text: match[0], url: true })
-    last = match.index + match[0].length
-  }
-  if (last < props.block.text.length) result.push({ text: props.block.text.slice(last) })
-  return result
-})
 </script>
 
 <template>
@@ -78,36 +60,15 @@ const parts = computed(() => {
   >
     {{ block.text }}
   </h2>
-  <textarea
-    v-else-if="typing"
-    ref="field"
-    v-model="draft"
-    class="field-sizing-content w-full resize-none bg-transparent leading-[1.6] whitespace-pre-wrap outline-none"
-    maxlength="5000"
-    :aria-label="$t('pages.kinds.text')"
-    @input="save.schedule"
-    @blur="done"
-  />
-  <div
+  <NotesEditor
     v-else
-    class="min-h-6 w-full leading-[1.6] break-words whitespace-pre-wrap"
-    :class="[editing && 'cursor-text', editing && !block.text && 'text-faint']"
-    :role="editing ? 'textbox' : undefined"
-    :tabindex="editing ? 0 : undefined"
-    :aria-label="editing ? $t('pages.kinds.text') : undefined"
-    data-testid="text-block"
-    @click="edit"
-    @keydown.enter.prevent="edit($event as unknown as MouseEvent)"
-  >
-    <template v-if="editing && !block.text">{{ $t('pages.textPlaceholder') }}</template>
-    <template v-for="(part, index) in parts" :key="index">
-      <a
-        v-if="part.url"
-        :href="part.text"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-accent underline underline-offset-2"
-        >{{ part.text }}</a><template v-else>{{ part.text }}</template>
-    </template>
-  </div>
+    :id="block.id"
+    entity="block"
+    class="w-full min-w-0"
+    :body="(block.body ?? emptyDoc()) as unknown as RichNode"
+    :readonly="!editing"
+    :label="t('pages.kinds.text')"
+    :placeholder="t('pages.textPlaceholder')"
+    testid="text-block"
+  />
 </template>

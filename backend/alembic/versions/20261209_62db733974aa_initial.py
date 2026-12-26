@@ -139,6 +139,7 @@ def upgrade() -> None:
         sa.Column("height", sa.Integer(), nullable=True),
         sa.Column("dataset_id", sa.String(length=36), nullable=True),
         sa.Column("text", sa.String(), nullable=False),
+        sa.Column("body", sa.JSON(), nullable=False),
         sa.Column("title", sa.String(), nullable=False),
         sa.Column("target", sa.JSON(), nullable=True),
         sa.Column("url", sa.String(), nullable=False),

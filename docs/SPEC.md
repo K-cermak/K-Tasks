@@ -194,7 +194,8 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `height` | int or null | Pixels; null is the default for the kind (section 7) |
 | `dataset_id` | uuid | Dataset blocks; immutable |
 | view fields | | Dataset blocks: section 6.1 |
-| `text` | string | Heading (at most 200 characters) and text blocks (at most 5000) |
+| `text` | string | Heading blocks, at most 200 characters |
+| `body` | JSON | Text blocks: rich text as in item notes (section 4.5), at most 100 000 characters of JSON |
 | `title` | string | Link and web blocks, at most 200 characters; empty means the target's name or the address |
 | `target` | JSON | Link blocks: `{"page": id}`, `{"dataset": id}` or `{"url": "https://…"}` |
 | `url` | string | Web blocks, `https://` only, at most 2048 characters |
@@ -244,7 +245,7 @@ A role pointing at a deleted property is treated as unset and cleared (section 5
 
 ### 4.5 Rich text
 
-`body` is a Tiptap (ProseMirror) JSON document restricted to the K-Notes schema (`doc`, `paragraph`, `heading` level 1 or 2, `text`, `hardBreak`, marks `bold`, `italic`, `underline`) plus `bulletList`, `orderedList` (with `start`) and `listItem` (a paragraph followed by at most one nested list), nested at most three levels. Typing `- `, `* ` or `1. ` at the start of a paragraph starts a list; Tab and Shift+Tab nest and un-nest; Enter on an empty item leaves the list. Links are not stored; URLs are detected at render time. The server validates the document with Pydantic and rejects anything else; the client renders only through Tiptap or a small JSON walker. Never store or render HTML strings. Both sides can turn a document into plain text (search, the REST API).
+`body` (an item's notes, a text block's text) is a Tiptap (ProseMirror) JSON document restricted to the K-Notes schema (`doc`, `paragraph`, `heading` level 1 or 2, `text`, `hardBreak`, marks `bold`, `italic`, `underline`) plus `bulletList`, `orderedList` (with `start`) and `listItem` (a paragraph followed by at most one nested list), nested at most three levels. Typing `- `, `* ` or `1. ` at the start of a paragraph starts a list; Tab and Shift+Tab nest and un-nest; Enter on an empty item leaves the list. Links are not stored; URLs are detected at render time. The server validates the document with Pydantic and rejects anything else; the client renders only through Tiptap or a small JSON walker. Never store or render HTML strings. Both sides can turn a document into plain text (search, the REST API).
 
 ### 4.6 Ordering
 
@@ -449,7 +450,7 @@ When the block's dataset is in the trash, the block shows its name with "In the 
 
 ### 7.4 Heading and text blocks
 
-A heading (weight 600, one step above body text) and a plain text paragraph with line breaks and clickable URLs, edited in place in editing mode and read-only while viewing. No border.
+A heading (weight 600, one step above body text) and a text block in the format and editor of the notes (section 4.5, with its format menu), both edited in place in editing mode and read-only while viewing. No border. (Rich text decided by the owner on 2026-12-26.)
 
 ### 7.5 Link block
 

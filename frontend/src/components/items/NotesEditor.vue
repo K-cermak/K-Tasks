@@ -9,8 +9,22 @@ import { update } from '@/db/repo'
 import { noteExtensions } from '@/editor/extensions'
 import FormatMenu from './FormatMenu.vue'
 
-/** An item's notes in Tiptap (SPEC 4.5), saved as typed; edits from elsewhere show unless typing. */
-const props = defineProps<{ itemId: string; body: RichNode; readonly?: boolean }>()
+/**
+ * Rich text in Tiptap (SPEC 4.5): an item's notes or a text block's body, saved as typed; edits
+ * from elsewhere show unless typing.
+ */
+const props = withDefaults(
+  defineProps<{
+    entity?: 'item' | 'block'
+    id: string
+    body: RichNode
+    readonly?: boolean
+    label?: string
+    placeholder?: string
+    testid?: string
+  }>(),
+  { entity: 'item', label: undefined, placeholder: undefined, testid: 'item-notes' },
+)
 
 const { t } = useI18n()
 let focused = false
@@ -23,7 +37,7 @@ function content(doc: RichNode): JSONContent {
 
 const editor = shallowRef(
   new Editor({
-    extensions: noteExtensions(t('items.notesPlaceholder')),
+    extensions: noteExtensions(props.placeholder ?? t('items.notesPlaceholder')),
     content: content(props.body),
     editable: !props.readonly,
     // Tiptap would add a <style> element, which the Content Security Policy blocks; main.css has the rules.
@@ -34,7 +48,9 @@ const editor = shallowRef(
       focused = false
       flush()
     },
-    editorProps: { attributes: { 'aria-label': t('items.notes'), 'data-testid': 'item-notes' } },
+    editorProps: {
+      attributes: { 'aria-label': props.label ?? t('items.notes'), 'data-testid': props.testid },
+    },
   }),
 )
 
@@ -46,7 +62,7 @@ const { schedule, flush, pending } = useDebouncedSave(async () => {
   const text = JSON.stringify(value)
   if (text === lastSaved) return
   lastSaved = text
-  await update('item', props.itemId, { body: value })
+  await update(props.entity, props.id, { body: value })
 })
 
 watch(

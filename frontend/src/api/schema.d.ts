@@ -1263,6 +1263,10 @@ export interface components {
             dataset_id: string | null;
             /** Text */
             text: string;
+            /** Body */
+            body: {
+                [key: string]: unknown;
+            };
             /** Title */
             title: string;
             /** Target */

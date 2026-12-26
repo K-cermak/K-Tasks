@@ -277,3 +277,32 @@ test('a page is renamed and gets an icon and colour from its menu', async ({ bro
   await expect(icon).toHaveAttribute('style', /--hue-teal/)
   await expect(icon).toHaveClass(/lucide-book-open/)
 })
+
+test('a text block is rich text, formatted while editing and read-only while viewing', async ({
+  browser,
+}) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await drawer(page)
+  await page.getByTestId('nav-page-Overview').click()
+  await editPage(page)
+  await page.getByTestId('add-block-button').click()
+  await page.getByTestId('kind-text').click()
+  await page.getByTestId('add-block-submit').click()
+  const text = page.getByTestId('text-block')
+  await text.click()
+  await page.keyboard.type('- milk')
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('bread')
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('ControlOrMeta+b')
+  await page.keyboard.type('Bold')
+  await expect(text.locator('li')).toHaveCount(2)
+  await expect(text.locator('strong')).toHaveText('Bold')
+
+  await page.getByTestId('edit-done').click()
+  await expect(text).toHaveAttribute('contenteditable', 'false')
+  await expect(page.getByRole('button', { name: 'Format' })).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByTestId('text-block').locator('li')).toHaveCount(2)
+})

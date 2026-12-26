@@ -181,6 +181,8 @@ function fields(): Record<string, unknown> {
       return { kind: 'web', url: url.value.trim(), title: title.value.trim() }
     case 'divider':
       return { kind: 'divider' }
+    case 'text':
+      return { kind: 'text' }
     default:
       return { kind: kind.value, text: text.value.trim() }
   }
@@ -273,23 +275,9 @@ const tile =
         </div>
       </template>
 
-      <label v-else-if="kind === 'heading' || kind === 'text'" class="ui-field">
-        <span class="ui-label">{{ $t(`pages.kinds.${kind}`) }}</span>
-        <input
-          v-if="kind === 'heading'"
-          v-model="text"
-          class="ui-input"
-          maxlength="200"
-          data-testid="block-text"
-        />
-        <textarea
-          v-else
-          v-model="text"
-          class="ui-input"
-          rows="3"
-          maxlength="5000"
-          data-testid="block-text"
-        />
+      <label v-else-if="kind === 'heading'" class="ui-field">
+        <span class="ui-label">{{ $t('pages.kinds.heading') }}</span>
+        <input v-model="text" class="ui-input" maxlength="200" data-testid="block-text" />
       </label>
 
       <template v-else-if="kind === 'link'">

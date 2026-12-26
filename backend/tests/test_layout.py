@@ -78,8 +78,12 @@ def test_block_kinds_check_their_fields(device: Device) -> None:
     template = device.dataset("Template", kind="template")
     assert _block(device, page, column, kind="dataset", dataset_id=dataset, layout="board") == ["applied"]
     assert _block(device, page, column, kind="dataset", dataset_id=template) == ["rejected:invalid_parent"]
-    assert _block(device, page, column, kind="heading", text="x" * 201) == ["rejected:too_large"]
-    assert _block(device, page, column, kind="text", text="x" * 5000) == ["applied"]
+    assert _block(device, page, column, kind="heading", text="x" * 201) == ["rejected:invalid_field"]
+    body = {"type": "doc", "content": [{"type": "paragraph", "content": [{"type": "text", "text": "Hi"}]}]}
+    assert _block(device, page, column, kind="text", body=body) == ["applied"]
+    assert _block(
+        device, page, column, kind="text", body={"type": "doc", "content": [{"type": "image"}]}
+    ) == ["rejected:invalid_content"]
     assert _block(device, page, column, kind="link", target={"url": "https://example.com"}) == ["applied"]
     assert _block(device, page, column, kind="link", target={"url": "javascript:alert(1)"}) == [
         "rejected:invalid_field"

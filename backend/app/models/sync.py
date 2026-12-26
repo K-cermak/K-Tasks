@@ -154,7 +154,7 @@ class Column(Synced, Base):
 
 
 class Block(Synced, ViewFields, Base):
-    """One table for the seven kinds; the fields a kind does not use keep their defaults (SPEC 4.1)."""
+    """One table for the eight kinds; the fields a kind does not use keep their defaults (SPEC 4.1)."""
 
     __tablename__ = "blocks"
     __table_args__ = _indexes("blocks", "page_id", "column_id", "dataset_id")
@@ -166,6 +166,7 @@ class Block(Synced, ViewFields, Base):
     height: Mapped[int | None]
     dataset_id: Mapped[str | None] = mapped_column(String(36))
     text: Mapped[str]
+    body: Mapped[Json] = mapped_column(JSON)
     title: Mapped[str]
     target: Mapped[Json | None] = mapped_column(JSON)
     url: Mapped[str]

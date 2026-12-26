@@ -19,6 +19,7 @@ def used_bytes(db: Session, user: User) -> int:
         func.length(Option.name),
         func.length(Page.name),
         func.length(Block.text)
+        + func.length(cast(Block.body, Text))
         + func.length(Block.title)
         + func.length(Block.caption)
         + func.length(Block.url),

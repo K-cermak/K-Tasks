@@ -365,8 +365,8 @@ function onResizeMove(event: PointerEvent): void {
     <section class="border-t border-line px-5 py-3.5">
       <h3 class="mb-2 text-label font-medium text-muted">{{ $t('items.notes') }}</h3>
       <NotesEditor
+        :id="item.id"
         :key="item.id"
-        :item-id="item.id"
         :body="item.body as unknown as RichNode"
         :readonly="trashed"
       />

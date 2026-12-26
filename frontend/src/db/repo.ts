@@ -121,6 +121,7 @@ function defaults(entity: Entity, now: number): Record<string, unknown> {
         dataset_id: null,
         ...viewDefaults(),
         text: '',
+        body: { type: 'doc', content: [] },
         title: '',
         target: null,
         url: '',

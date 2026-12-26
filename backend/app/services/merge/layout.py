@@ -1,14 +1,18 @@
 """Pages, rows, columns and blocks, with the layout rules of SPEC 5.6."""
 
+from typing import Any
+
 from sqlalchemy import func, select
 
 from app.models import Blob, Block, Column, Dataset, Page, Row
+from app.schemas.richtext import MAX_CONTENT_CHARS
 from app.schemas.sync import BlockFields, ColumnFields, Op, PageFields, RowFields
 from app.services.merge.core import (
     Conflicts,
     OpGoneError,
     OpRejectedError,
     check_uuid,
+    json_size,
     require,
     validate,
 )
@@ -18,7 +22,6 @@ MAX_PAGES = 200
 MAX_BLOCKS_PER_PAGE = 300
 # The interface never makes more than four (SPEC 5.6); the server only refuses the absurd.
 MAX_COLUMNS_PER_ROW = 12
-MAX_HEADING = 200
 
 
 class Layout(Items):
@@ -135,6 +138,7 @@ class Layout(Items):
             )
             if (count or 0) >= MAX_BLOCKS_PER_PAGE:
                 raise OpRejectedError("too_large")
+            self._check_body(values)
             data = {**BlockFields().model_dump(), **values}
             self._check_kind(data)
             row = Block(user_id=self.user.id, id=op.id, deleted=False, **data)
@@ -148,14 +152,16 @@ class Layout(Items):
                 raise OpRejectedError("immutable_field")
         if values.get("column_id", row.column_id) != row.column_id:
             self._column_on(row.page_id, values["column_id"])
-        if "text" in values:
-            self._check_kind({"kind": row.kind, "text": values["text"]})
+        self._check_body(values)
         self.merge(row, values, op, set(), conflicts)
+
+    @staticmethod
+    def _check_body(values: dict[str, Any]) -> None:
+        if "body" in values and json_size(values["body"]) > MAX_CONTENT_CHARS:
+            raise OpRejectedError("too_large")
 
     def _check_kind(self, data: dict[str, object]) -> None:
         kind = data["kind"]
-        if kind == "heading" and len(str(data.get("text", ""))) > MAX_HEADING:
-            raise OpRejectedError("too_large")
         if kind == "dataset" and "dataset_id" in data:
             dataset = self.get(Dataset, str(data["dataset_id"])) if data["dataset_id"] else None
             if dataset is None or dataset.kind != "dataset":
