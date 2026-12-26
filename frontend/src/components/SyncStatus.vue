@@ -52,7 +52,7 @@ const canSync = computed(() => sync.state !== 'syncing' && sync.state !== 'unaut
   <div class="flex shrink-0" data-testid="sync-status" :data-state="sync.state">
     <PopoverRoot v-model:open="open">
       <PopoverTrigger
-        class="flex h-9 cursor-pointer items-center justify-center gap-1.5 px-1.5 text-muted transition-colors duration-150 hover:text-ink data-[state=open]:text-ink pointer-coarse:h-11 pointer-coarse:min-w-11"
+        class="relative flex h-9 min-w-9 cursor-pointer items-center justify-center text-muted transition-colors duration-150 hover:text-ink data-[state=open]:text-ink pointer-coarse:h-11 pointer-coarse:min-w-11"
         :aria-label="label"
         :title="$t(`sync.${sync.state}`)"
       >
@@ -68,8 +68,14 @@ const canSync = computed(() => sync.state !== 'syncing' && sync.state !== 'unaut
           ]"
           aria-hidden="true"
         />
-        <span v-if="sync.unsent > 0" class="ui-meta" data-testid="unsent" aria-hidden="true">
-          {{ sync.unsent }}
+        <!-- Over the icon's corner, so a count never widens the button and moves the search beside it. -->
+        <span
+          v-if="sync.unsent > 0"
+          class="pointer-events-none absolute end-0 top-0.5 min-w-4 bg-ink px-1 text-center text-[10px] leading-4 font-medium text-bg tabular-nums pointer-coarse:end-1 pointer-coarse:top-1.5"
+          data-testid="unsent"
+          aria-hidden="true"
+        >
+          {{ sync.unsent > 99 ? '99+' : sync.unsent }}
         </span>
       </PopoverTrigger>
       <PopoverPortal>
