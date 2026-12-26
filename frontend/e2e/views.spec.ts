@@ -193,6 +193,32 @@ test('several items selected with Ctrl go to the trash at once, and search finds
   await expect(page.getByTestId('search-results')).toContainText('Nothing matches')
 })
 
+test('a right click on an item opens its menu in the list and the table', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await newDataset(page, 'shopping', 'Groceries')
+  await addInList(page, 'Apples', 'Pears')
+  const menu = page.getByTestId('item-context-menu')
+
+  await row(page, 'Apples').click({ button: 'right' })
+  await menu.getByRole('menuitemcheckbox', { name: 'Star' }).click()
+  await expect(menu).toHaveCount(0)
+  await expect(row(page, 'Apples').getByRole('button', { name: 'Star' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+
+  await layout(page, 'Table')
+  await row(page, 'Pears').getByRole('gridcell').nth(1).click({ button: 'right' })
+  await menu.getByRole('menuitem', { name: 'Duplicate' }).click()
+  await expect(row(page, 'Pears')).toHaveCount(2)
+  await row(page, 'Pears').first().click({ button: 'right' })
+  await menu.getByRole('menuitem', { name: 'Open' }).click()
+  await expect(page.getByTestId('item-detail')).toBeVisible()
+  await row(page, 'Apples').click({ button: 'right' })
+  await menu.getByRole('menuitem', { name: 'Move to trash' }).click()
+  await expect(row(page, 'Apples')).toHaveCount(0)
+})
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 

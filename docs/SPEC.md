@@ -512,6 +512,7 @@ The Properties action and the column menus open the property editor: name, type 
 - **Moving** (Move to…, or dragging an item onto a block of another dataset): section 5.5, with a confirmation that names the values that would be dropped.
 - **Duplicate** copies the item with its values, notes, subtasks and attachment references.
 - **Multi-select** in every layout (long-press on touch; Shift-click and Ctrl/Cmd-click on desktop; the rectangle selection of K-Notes in the gallery): a selection bar with the count, Done, Star, Set property…, Move to…, Duplicate, Move to trash.
+- **Context menu.** On desktop a right click on an item, in any layout and on Today, Upcoming and Starred, opens a menu at the pointer with Open, Star, Move to…, Duplicate and Move to trash (Restore in the trash), for that item alone. A field already being written in keeps the browser's menu; touch has none, a long press selects. (Decided by the owner on 2026-12-26.)
 - **Gestures on phones** in the list layout: a swipe right toggles done (when the dataset has a done role), a swipe left moves the item to the trash, with Undo; the row follows the finger over a `success` or `danger` background; a short buzz on Android when the action is passed. Long-press starts selection or dragging as in K-Notes.
 
 ## 9. Images and files

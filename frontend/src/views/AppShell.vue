@@ -14,6 +14,7 @@ import UiNotice from '@/components/ui/UiNotice.vue'
 import NewDatasetDialog from '@/components/datasets/NewDatasetDialog.vue'
 import ItemDetail from '@/components/items/ItemDetail.vue'
 import SelectionBar from '@/components/items/SelectionBar.vue'
+import ItemContextMenu from '@/components/items/ItemContextMenu.vue'
 import { useLibraryStore } from '@/stores/library'
 import { useSyncStore } from '@/stores/sync'
 
@@ -219,5 +220,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   </template>
   <NewDatasetDialog v-model:open="library.creating" />
   <SelectionBar />
+  <ItemContextMenu />
   <PullToSync :disabled="(compact && drawerOpen) || drawerPull !== null" />
 </template>
