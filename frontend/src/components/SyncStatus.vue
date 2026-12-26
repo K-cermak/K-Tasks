@@ -75,7 +75,7 @@ const canSync = computed(() => sync.state !== 'syncing' && sync.state !== 'unaut
         />
         <span
           v-if="sync.unsent > 0"
-          class="ui-meta order-first tabular-nums"
+          class="ui-meta order-first"
           :class="props.keepWidth && 'pointer-events-none absolute end-[calc(50%+14px)]'"
           data-testid="unsent"
           aria-hidden="true"

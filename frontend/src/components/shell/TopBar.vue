@@ -65,8 +65,13 @@ defineExpose({ focusSearch })
         branding.name
       }}</span>
     </RouterLink>
-    <!-- The end margin is the room for the count of unsent changes, up to "99+". -->
-    <SearchField v-if="searching" ref="search" class="ms-1 me-4 sm:mx-4" />
+    <!-- The end margin is the room for the count of unsent changes, up to "99+"; it follows the text
+       size, as the count does. A touch-sized sync button already lends the count some of its width. -->
+    <SearchField
+      v-if="searching"
+      ref="search"
+      class="ms-1 me-[calc(var(--type)+4px)] sm:ms-4 pointer-coarse:me-[var(--type)]"
+    />
     <template v-else>
       <span
         class="min-w-0 flex-1 truncate ps-1.5 text-[calc(var(--type)*1.125)] font-semibold tracking-[-0.02em]"
