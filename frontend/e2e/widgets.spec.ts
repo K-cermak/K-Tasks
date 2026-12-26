@@ -91,7 +91,7 @@ test('a weather block finds its place by name, shows the forecast and keeps the 
     await page.getByTestId(`place-${BRNO.lat},${BRNO.lon}`).click()
     await expect(page.getByTestId('place-input')).toHaveValue('Brno')
     await page.getByRole('radio', { name: 'Now and 5 days' }).click()
-    await page.getByRole('radio', { name: '°C' }).click()
+    await expect(page.getByRole('radio', { name: '°C' })).toHaveAttribute('aria-checked', 'true')
   })
   // Typing waits for a pause instead of asking at every key.
   expect(searches).toEqual(['Brno'])

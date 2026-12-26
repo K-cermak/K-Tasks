@@ -97,15 +97,3 @@ export function temperature(celsius: number, unit: TemperatureUnit, locale: stri
   // Rounding −0.4 gives −0, which would be written "-0".
   return `${new Intl.NumberFormat(locale).format(value === 0 ? 0 : value)}°`
 }
-
-// Regions that measure temperature in Fahrenheit.
-const FAHRENHEIT = new Set(['US', 'LR', 'MM', 'BS', 'BZ', 'KY', 'PW', 'FM', 'MH'])
-
-/** The unit a new block starts in, from the device's region (SPEC 7.11). */
-export function defaultUnit(language = navigator.language): TemperatureUnit {
-  try {
-    return FAHRENHEIT.has(new Intl.Locale(language).maximize().region ?? '') ? 'f' : 'c'
-  } catch {
-    return 'c'
-  }
-}

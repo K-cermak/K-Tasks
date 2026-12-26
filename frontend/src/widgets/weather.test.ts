@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CloudMoon, CloudSun, Sun } from '@lucide/vue'
-import { defaultUnit, temperature, weatherColor, weatherIcon, weatherKind } from './weather'
+import { temperature, weatherColor, weatherIcon, weatherKind } from './weather'
 
 describe('weather', () => {
   it('folds the weather codes into a few kinds', () => {
@@ -35,13 +35,5 @@ describe('weather', () => {
     expect(temperature(-0.4, 'c', 'en')).toBe('0°')
     expect(temperature(-1.6, 'c', 'en')).toBe('-2°')
     expect(temperature(20, 'f', 'en')).toBe('68°')
-  })
-
-  it('starts in Fahrenheit only where people use it', () => {
-    expect(defaultUnit('en-US')).toBe('f')
-    expect(defaultUnit('en')).toBe('f')
-    expect(defaultUnit('en-GB')).toBe('c')
-    expect(defaultUnit('cs-CZ')).toBe('c')
-    expect(defaultUnit('not a locale')).toBe('c')
   })
 })

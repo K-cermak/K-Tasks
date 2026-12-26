@@ -35,7 +35,7 @@ import type { CrossKind } from '@/composables/useCross'
 import { screens } from '@/screens'
 import type { Place } from '@/composables/useWeather'
 import { useSessionStore } from '@/stores/session'
-import { defaultUnit, type TemperatureUnit } from '@/widgets/weather'
+import type { TemperatureUnit } from '@/widgets/weather'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import TimezoneSelect from '@/components/TimezoneSelect.vue'
 import PlaceSearch from './PlaceSearch.vue'
@@ -214,7 +214,7 @@ watch(open, (value) => {
   zone.value = session.user?.timezone || 'UTC'
   place.value = null
   forecast.value = 'now'
-  unit.value = defaultUnit()
+  unit.value = 'c'
   icons.value = 'colored'
   linkKind.value = 'page'
   linkTarget.value = library.pages[0]?.id ?? ''
