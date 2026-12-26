@@ -208,14 +208,20 @@ const followStyle = computed(() =>
     @pointerenter="!compact && enter()"
     @pointerleave="!compact && leave()"
   >
-    <div v-if="compact" class="mb-2 flex h-14 items-center gap-3 px-5">
+    <RouterLink
+      v-if="compact"
+      :to="session.homeRoute"
+      class="mb-2 flex h-14 items-center gap-3 px-5"
+      data-testid="drawer-logo"
+      @click="navigated"
+    >
       <AppLogo />
       <span class="text-[calc(var(--type)*1.0625)] font-semibold tracking-[-0.02em]">{{
         branding.name
       }}</span>
-    </div>
+    </RouterLink>
     <template v-for="(group, index) in groups" :key="index">
-      <div class="flex flex-col py-1.5">
+      <div class="flex flex-col py-1.5" :class="index > 0 && 'mt-4'">
         <RouterLink
           v-for="name in group"
           :key="name"
@@ -285,7 +291,7 @@ const followStyle = computed(() =>
             />
           </RouterLink>
         </VueDraggable>
-        <div class="flex items-center justify-between pe-3" :class="heading">
+        <div class="mt-4 flex items-center justify-between pe-3" :class="heading">
           <h2>{{ $t('nav.datasets') }}</h2>
           <button
             v-if="expanded"

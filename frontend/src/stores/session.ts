@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { api, call, isFailure, type Me } from '@/api/client'
 import type { components } from '@/api/schema'
 import { i18n } from '@/i18n'
@@ -25,6 +25,12 @@ export const useSessionStore = defineStore('session', () => {
   const expired = ref(false)
   /** Started without the server, from the cached profile. */
   const offline = ref(false)
+  /** Where the logo leads: the home page, or Today without one. */
+  const homeRoute = computed(() =>
+    user.value?.home_page_id
+      ? { name: 'page', params: { id: user.value.home_page_id } }
+      : { name: 'today' },
+  )
 
   async function confirmLosingChanges(): Promise<boolean> {
     const count = await unsentCount(db)
@@ -161,6 +167,7 @@ export const useSessionStore = defineStore('session', () => {
     loaded,
     expired,
     offline,
+    homeRoute,
     load,
     start,
     signedIn,

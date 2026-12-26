@@ -27,3 +27,16 @@ test('a click in the drawer opens the page or dataset even when the pointer drif
   await shakyClick(page, drawer.getByRole('link', { name: 'Overview' }))
   await expect(page).toHaveURL(/\/page\//)
 })
+
+test('the logo leads to the home page, or to Today without one', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await page.goto('/today')
+  // A new account has the Overview as its home page.
+  await page.getByTestId('topbar-logo').click()
+  await expect(page.getByTestId('page-title')).toHaveText('Overview')
+  await page.request.patch('/api/v1/me', { data: { home_page_id: null } })
+  await page.reload()
+  await page.getByTestId('drawer').getByRole('link', { name: 'Upcoming' }).click()
+  await page.getByTestId('topbar-logo').click()
+  await expect(page).toHaveURL(/\/today$/)
+})

@@ -467,7 +467,7 @@ Limits accepted by the owner, and said in the dialog that adds the block: many s
 
 ### 7.8 First run
 
-A new account gets, from the server and in the language of its `device_locale` (English without one): a dataset "My tasks" made from the Tasks template, and a page "Overview", set as the home page, with that dataset in a list block. This happens for every way an account is made (setup, registration, invite, OIDC auto-provisioning), through the merge service as the device `server`. The server keeps its own copy of the Tasks template for this; the names come from `backend/app/locales`. The app opens the place last opened on the device; the first time, the home page.
+A new account gets, from the server and in the language of its `device_locale` (English without one): a dataset "My tasks" made from the Tasks template, and a page "Overview", set as the home page, with that dataset in a list block. This happens for every way an account is made (setup, registration, invite, OIDC auto-provisioning), through the merge service as the device `server`. The server keeps its own copy of the Tasks template for this; the names come from `backend/app/locales`. The app opens the place last opened on the device; the first time, the home page. The logo in the top bar and the drawer leads to the home page, or to Today when there is none. (Decided by the owner on 2026-12-26.)
 
 ## 8. Datasets
 

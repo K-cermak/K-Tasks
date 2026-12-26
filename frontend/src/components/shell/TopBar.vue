@@ -7,6 +7,7 @@ import branding from '@branding'
 import { useI18n } from 'vue-i18n'
 import { screens } from '@/screens'
 import { useLibraryStore } from '@/stores/library'
+import { useSessionStore } from '@/stores/session'
 import { iconButton } from '@/components/ui/menu'
 import SyncStatus from '@/components/SyncStatus.vue'
 import AccountMenu from './AccountMenu.vue'
@@ -17,6 +18,7 @@ import SettingsMenu from './SettingsMenu.vue'
 const props = defineProps<{ compact: boolean; phone: boolean; drawerOpen: boolean }>()
 const emit = defineEmits<{ menu: [] }>()
 const route = useRoute()
+const session = useSessionStore()
 const { t } = useI18n()
 const router = useRouter()
 const search = ref<{ focus: () => void } | null>(null)
@@ -52,7 +54,12 @@ defineExpose({ focusSearch })
     >
       <Menu :size="20" />
     </button>
-    <RouterLink v-if="!phone" to="/" class="ms-1 flex w-[200px] shrink-0 items-center gap-2.5 pe-4">
+    <RouterLink
+      v-if="!phone"
+      :to="session.homeRoute"
+      class="ms-1 flex w-[200px] shrink-0 items-center gap-2.5 pe-4"
+      data-testid="topbar-logo"
+    >
       <AppLogo />
       <span class="text-[calc(var(--type)*1.0625)] font-semibold tracking-[-0.02em]">{{
         branding.name
