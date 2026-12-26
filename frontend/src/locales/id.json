@@ -924,6 +924,7 @@
   "pages": {
     "new": "Halaman baru",
     "name": "Nama halaman",
+    "renameTitle": "Ganti nama halaman",
     "home": "Halaman beranda",
     "setHome": "Jadikan halaman beranda",
     "menu": "Tindakan halaman",

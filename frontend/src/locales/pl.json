@@ -924,6 +924,7 @@
   "pages": {
     "new": "Nowa strona",
     "name": "Nazwa strony",
+    "renameTitle": "Zmień nazwę strony",
     "home": "Strona główna",
     "setHome": "Ustaw jako stronę główną",
     "menu": "Działania dla strony",

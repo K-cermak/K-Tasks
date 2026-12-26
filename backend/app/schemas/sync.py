@@ -174,6 +174,7 @@ class AttachmentFields(_Fields):
 class PageFields(_Fields):
     name: Annotated[str, StringConstraints(strip_whitespace=True, max_length=200)] = ""
     icon: Icon = "layout-dashboard"
+    color: Color = "graphite"
     position: Position = ""
     archived: bool = False
     trashed_at: Timestamp | None = None
@@ -305,6 +306,7 @@ class AttachmentRow(_Row):
 class PageRow(_Row):
     name: str
     icon: str
+    color: str
     position: str
     archived: bool
     trashed_at: int | None

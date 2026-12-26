@@ -306,6 +306,7 @@ def upgrade() -> None:
         sa.Column("id", sa.String(length=36), nullable=False),
         sa.Column("name", sa.String(), nullable=False),
         sa.Column("icon", sa.String(length=64), nullable=False),
+        sa.Column("color", sa.String(length=16), nullable=False),
         sa.Column("position", sa.String(length=128), nullable=False),
         sa.Column("archived", sa.Boolean(), nullable=False),
         sa.Column("trashed_at", sa.Integer(), nullable=True),

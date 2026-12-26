@@ -924,6 +924,7 @@
   "pages": {
     "new": "Ny sida",
     "name": "Sidans namn",
+    "renameTitle": "Byt namn på sida",
     "home": "Startsida",
     "setHome": "Gör till startsida",
     "menu": "Åtgärder för sidan",

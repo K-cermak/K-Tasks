@@ -205,7 +205,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   >
     <header class="flex flex-col gap-1">
       <div class="flex items-center gap-2.5">
-        <IconColorPicker v-model:icon="icon" v-model:color="color" v-model:open="picking" bare />
+        <IconColorPicker
+          v-model:icon="icon"
+          v-model:color="color"
+          v-model:open="picking"
+          bare
+          menu-only
+        />
         <h1
           class="min-w-0 truncate text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em]"
           data-testid="dataset-title"

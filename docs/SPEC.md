@@ -176,7 +176,7 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 
 **attachments**: `id`, `item_id` (immutable), `blob_hash` (immutable), `kind` (`image` or `file`), `mime`, `name` (file name, at most 255 characters), `size`, `width` and `height` (images), `position`.
 
-**pages**: `id`, `name` (at most 200 characters), `icon`, `position`, `archived`, `trashed_at`, `created_at`. Which page is the home page is a profile setting (`home_page_id`), so two devices cannot make two pages the home page.
+**pages**: `id`, `name` (at most 200 characters), `icon`, `color` (from the palette, as datasets), `position`, `archived`, `trashed_at`, `created_at`. Which page is the home page is a profile setting (`home_page_id`), so two devices cannot make two pages the home page.
 
 **rows**: `id`, `page_id` (immutable), `position`.
 
@@ -427,7 +427,7 @@ Below 1024 px of viewport width the columns of each row stack, and on phones eve
 
 ### 7.2 Editing
 
-A page has two modes. It opens for viewing: the blocks show their content, and working with the data in them (ticking and adding items, opening items, links and web pages) needs no mode. "Edit page" (a button in the page header, in the page menu on phones) switches to editing, which shows every tool of this section at once, without hover: the grips, the gaps between columns, the block heights, the block menus, "Add block", the view tools of dataset blocks (7.3), the page's name and icon as fields, and the heading, text and caption fields. "Done" or Escape goes back to viewing. A page without blocks opens in editing mode. The mode belongs to the screen, is not synced and is not kept. (Decided by the owner on 2026-12-26.)
+A page has two modes. It opens for viewing: the blocks show their content, and working with the data in them (ticking and adding items, opening items, links and web pages) needs no mode. "Edit page" (a button in the page header, in the page menu on phones) switches to editing, which shows every tool of this section at once, without hover: the grips, the gaps between columns, the block heights, the block menus, "Add block", the view tools of dataset blocks (7.3), and the heading, text and caption fields. "Done" or Escape goes back to viewing. A page without blocks opens in editing mode. The mode belongs to the screen, is not synced and is not kept. The page's name, icon and colour are never edited in place, in either mode: the page menu has Rename and "Icon and colour", as a dataset's menu does, and the icon in a page's or dataset's header only shows. (Decided by the owner on 2026-12-26.)
 
 - **Moving a block.** Every block has a grip (⠿) at the start of its header; on touch screens a long-press on it starts the drag. While dragging, an accent line shows where the block will land:
   - beside a column (near the left or right edge of any block in it): a new column there, unless the row already has four;

@@ -924,6 +924,7 @@
   "pages": {
     "new": "새 페이지",
     "name": "페이지 이름",
+    "renameTitle": "페이지 이름 바꾸기",
     "home": "홈",
     "setHome": "홈으로 설정",
     "menu": "페이지 작업",

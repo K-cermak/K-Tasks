@@ -129,6 +129,7 @@ class Page(Synced, Base):
 
     name: Mapped[str]
     icon: Mapped[str] = mapped_column(String(64))
+    color: Mapped[str] = mapped_column(String(16))
     position: Mapped[str] = mapped_column(String(128))
     archived: Mapped[bool]
     trashed_at: Mapped[int | None]

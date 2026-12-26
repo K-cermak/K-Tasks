@@ -12,7 +12,7 @@ async function newPage(page: Page, name: string): Promise<void> {
   await page.getByTestId('new-page-button').click()
   await page.getByTestId('prompt-input').fill(name)
   await page.getByTestId('prompt-input').press('Enter')
-  await expect(page.getByTestId('page-title')).toHaveValue(name)
+  await expect(page.getByTestId('page-title')).toHaveText(name)
 }
 
 test('a web block shows an embedded page, opens a refusing one in a new window, and is a link offline or when turned off', async ({

@@ -9,7 +9,6 @@ import { House, Plus } from '@lucide/vue'
 import { insertKeys } from '@/db/positions'
 import { create, update } from '@/db/repo'
 import type { LocalDataset, LocalPage } from '@/db/schema'
-import { iconFor } from '@/icons'
 import { usePromptStore } from '@/stores/prompt'
 import { useSessionStore } from '@/stores/session'
 import { useCross } from '@/composables/useCross'
@@ -281,7 +280,7 @@ const followStyle = computed(() =>
             :data-testid="`nav-page-${page.name}`"
             @click="navigated"
           >
-            <component :is="iconFor(page.icon, 'layout-dashboard')" :size="20" class="shrink-0" />
+            <DatasetIcon :icon="page.icon" :color="page.color" fallback="layout-dashboard" />
             <span :class="[label, 'flex-1']">{{ page.name }}</span>
             <House
               v-if="session.user?.home_page_id === page.id"

@@ -924,6 +924,7 @@
   "pages": {
     "new": "Jauna lapa",
     "name": "Lapas nosaukums",
+    "renameTitle": "Pārdēvēt lapu",
     "home": "Sākumlapa",
     "setHome": "Padarīt par sākumlapu",
     "menu": "Lapas darbības",

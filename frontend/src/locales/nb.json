@@ -924,6 +924,7 @@
   "pages": {
     "new": "Ny side",
     "name": "Navn på siden",
+    "renameTitle": "Gi nytt navn til side",
     "home": "Startside",
     "setHome": "Gjør til startside",
     "menu": "Handlinger for siden",

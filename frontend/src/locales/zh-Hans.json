@@ -924,6 +924,7 @@
   "pages": {
     "new": "新建页面",
     "name": "页面名称",
+    "renameTitle": "重命名页面",
     "home": "首页",
     "setHome": "设为首页",
     "menu": "页面操作",

@@ -10,12 +10,13 @@ import {
   Ellipsis,
   GripVertical,
   House,
+  Palette,
   Pencil,
+  SquarePen,
   Plus,
   Trash2,
 } from '@lucide/vue'
 import { trashPage, withUndo } from '@/actions'
-import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { usePage } from '@/composables/usePage'
 import { applyLayout } from '@/db/pages'
@@ -35,10 +36,10 @@ import {
 } from '@/layout/page'
 import { useInstanceStore } from '@/stores/instance'
 import { useLibraryStore } from '@/stores/library'
+import { usePromptStore } from '@/stores/prompt'
 import { useSessionStore } from '@/stores/session'
 import UiMenu from '@/components/ui/UiMenu.vue'
 import { iconButton, menuItem } from '@/components/ui/menu'
-import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 import IconColorPicker from '@/components/datasets/IconColorPicker.vue'
 import AddItemSheet from '@/components/items/AddItemSheet.vue'
 import MoveDialog from '@/components/items/MoveDialog.vue'
@@ -79,27 +80,35 @@ const pageDatasets = computed(() => {
 })
 const isHome = computed(() => session.user?.home_page_id === id.value)
 
-// Name, saved as typed.
-const name = ref('')
-const nameSave = useDebouncedSave(async () => {
-  const value = name.value.trim()
-  if (page.value && value && value !== page.value.name)
-    await update('page', page.value.id, { name: value })
-})
-watch(
-  () => page.value?.name,
-  (value) => {
-    if (!nameSave.pending()) name.value = value ?? ''
-  },
-  { immediate: true },
-)
+// Name, icon and colour change from the page menu, as a dataset's do.
+const prompt = usePromptStore()
+async function rename(): Promise<void> {
+  if (!page.value) return
+  const name = await prompt.ask({
+    title: t('pages.renameTitle'),
+    label: t('pages.name'),
+    value: page.value.name,
+    confirmLabel: t('common.save'),
+  })
+  if (name) await update('page', page.value.id, { name })
+}
 const icon = computed({
   get: () => page.value?.icon ?? 'layout-dashboard',
   set: (value) => {
     if (page.value) void update('page', page.value.id, { icon: value })
   },
 })
-const color = ref('graphite')
+const color = computed({
+  get: () => page.value?.color ?? 'graphite',
+  set: (value) => {
+    if (page.value) void update('page', page.value.id, { color: value })
+  },
+})
+const picking = ref(false)
+// The menu closes and gives focus back to its button first; the picker opens after that.
+function pickIcon(): void {
+  setTimeout(() => (picking.value = true))
+}
 
 const adding = ref(false)
 const editingLink = ref<LocalBlock | null>(null)
@@ -414,28 +423,13 @@ const label = (block: LocalBlock) =>
   <div v-if="page" class="mx-auto flex w-full max-w-[1400px] flex-col" data-testid="page-view">
     <header class="mb-1 flex items-center gap-2.5">
       <IconColorPicker
-        v-if="editing"
         v-model:icon="icon"
         v-model:color="color"
-        :with-color="false"
+        v-model:open="picking"
         bare
-      />
-      <span v-else class="-ms-1.5 grid size-9 shrink-0 place-items-center">
-        <DatasetIcon :icon="icon" color="graphite" :size="24" />
-      </span>
-      <input
-        v-if="editing"
-        v-model="name"
-        class="min-w-0 flex-1 bg-transparent text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em] outline-none"
-        maxlength="200"
-        :aria-label="$t('pages.name')"
-        data-testid="page-title"
-        @input="nameSave.schedule"
-        @blur="nameSave.flush"
-        @keydown.enter.prevent="($event.target as HTMLInputElement).blur()"
+        menu-only
       />
       <h1
-        v-else
         class="min-w-0 flex-1 truncate text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em]"
         data-testid="page-title"
       >
@@ -468,7 +462,7 @@ const label = (block: LocalBlock) =>
         data-testid="edit-page"
         @click="editing = true"
       >
-        <Pencil :size="16" />{{ $t('pages.edit') }}
+        <SquarePen :size="16" />{{ $t('pages.edit') }}
       </button>
       <UiMenu :label="$t('pages.menu')" :trigger-class="iconButton" testid="page-menu">
         <template #trigger><Ellipsis :size="20" /></template>
@@ -481,8 +475,15 @@ const label = (block: LocalBlock) =>
           data-testid="edit-page-menu"
           @select="editing = true"
         >
-          <Pencil :size="16" />{{ $t('pages.edit') }}
+          <SquarePen :size="16" />{{ $t('pages.edit') }}
         </DropdownMenuItem>
+        <DropdownMenuItem :class="menuItem" data-testid="rename-page" @select="rename">
+          <Pencil :size="16" />{{ $t('datasets.rename') }}
+        </DropdownMenuItem>
+        <DropdownMenuItem :class="menuItem" data-testid="page-icon" @select="pickIcon">
+          <Palette :size="16" />{{ $t('datasets.iconAndColor') }}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator class="ui-menu-separator" />
         <DropdownMenuItem
           :class="menuItem"
           :disabled="isHome"

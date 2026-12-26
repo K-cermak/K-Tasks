@@ -924,6 +924,7 @@
   "pages": {
     "new": "Pàgina nova",
     "name": "Nom de la pàgina",
+    "renameTitle": "Canvia el nom de la pàgina",
     "home": "Pàgina d’inici",
     "setHome": "Fes-la pàgina d’inici",
     "menu": "Accions de la pàgina",

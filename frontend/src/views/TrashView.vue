@@ -6,7 +6,6 @@ import { Trash2, Undo2 } from '@lucide/vue'
 import { useLiveQuery } from '@/composables/useLiveQuery'
 import { purge, update } from '@/db/repo'
 import { db, type LocalItem } from '@/db/schema'
-import { iconFor } from '@/icons'
 import { useConfirmStore } from '@/stores/confirm'
 import { useInstanceStore } from '@/stores/instance'
 import { useLibraryStore } from '@/stores/library'
@@ -129,7 +128,7 @@ function open(item: LocalItem): void {
         class="flex min-h-11 items-center gap-3 border-b border-line ps-2"
         :data-testid="`trashed-${page.name}`"
       >
-        <component :is="iconFor(page.icon, 'layout-dashboard')" :size="16" />
+        <DatasetIcon :icon="page.icon" :color="page.color" fallback="layout-dashboard" :size="16" />
         <span class="min-w-0 flex-1 truncate">{{ page.name }}</span>
         <span class="ui-meta">{{ $t('pages.kinds.page') }}</span>
         <button

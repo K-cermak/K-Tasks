@@ -924,6 +924,7 @@
   "pages": {
     "new": "Pagină nouă",
     "name": "Numele paginii",
+    "renameTitle": "Redenumește pagina",
     "home": "Pagina principală",
     "setHome": "Setați ca pagină principală",
     "menu": "Acțiuni pentru pagină",

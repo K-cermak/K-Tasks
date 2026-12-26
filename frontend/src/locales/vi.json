@@ -924,6 +924,7 @@
   "pages": {
     "new": "Trang mới",
     "name": "Tên trang",
+    "renameTitle": "Đổi tên trang",
     "home": "Trang chủ",
     "setHome": "Đặt làm trang chủ",
     "menu": "Thao tác với trang",

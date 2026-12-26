@@ -1766,6 +1766,8 @@ export interface components {
             name: string;
             /** Icon */
             icon: string;
+            /** Color */
+            color: string;
             /** Position */
             position: string;
             /** Archived */

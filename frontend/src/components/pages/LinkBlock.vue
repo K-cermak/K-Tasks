@@ -4,7 +4,6 @@ import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
 import { ArrowRight, ExternalLink, Globe, LayoutDashboard } from '@lucide/vue'
 import type { LocalBlock } from '@/db/schema'
-import { iconFor } from '@/icons'
 import { useLibraryStore } from '@/stores/library'
 import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 
@@ -65,11 +64,12 @@ const linkAttrs = computed(() =>
     data-testid="link-block"
   >
     <DatasetIcon v-if="dataset" :icon="dataset.icon" :color="dataset.color" :size="18" />
-    <component
-      :is="iconFor(page.icon, 'layout-dashboard')"
+    <DatasetIcon
       v-else-if="page"
+      :icon="page.icon"
+      :color="page.color"
+      fallback="layout-dashboard"
       :size="18"
-      class="shrink-0"
     />
     <Globe v-else-if="external" :size="18" class="shrink-0" />
     <LayoutDashboard v-else :size="18" class="shrink-0 text-faint" />

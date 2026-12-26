@@ -924,6 +924,7 @@
   "pages": {
     "new": "Nova stran",
     "name": "Ime strani",
+    "renameTitle": "Preimenuj stran",
     "home": "Domača stran",
     "setHome": "Nastavi kot domačo stran",
     "menu": "Dejanja strani",

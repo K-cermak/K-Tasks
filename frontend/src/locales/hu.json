@@ -924,6 +924,7 @@
   "pages": {
     "new": "Új oldal",
     "name": "Oldal neve",
+    "renameTitle": "Oldal átnevezése",
     "home": "Kezdőlap",
     "setHome": "Beállítás kezdőlapként",
     "menu": "Oldalműveletek",

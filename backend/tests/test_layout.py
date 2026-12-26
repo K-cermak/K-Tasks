@@ -114,3 +114,13 @@ def test_column_widths_are_twelfths_of_at_least_two(device: Device) -> None:
     assert device.push(device.op("column", column, {"width": 13})) == ["rejected:invalid_field"]
     assert device.push(device.op("column", column, {"width": 4})) == ["applied"]
     del row
+
+
+def test_a_page_has_a_colour_from_the_palette(device: Device) -> None:
+    page = device.create("page", {"name": "Page", "position": "a0"})
+    device.pull()
+    assert device.row("pages", page)["color"] == "graphite"
+    assert device.push(device.op("page", page, {"color": "teal"})) == ["applied"]
+    assert device.push(device.op("page", page, {"color": "chartreuse"})) == ["rejected:invalid_field"]
+    device.pull()
+    assert device.row("pages", page)["color"] == "teal"

@@ -924,6 +924,7 @@
   "pages": {
     "new": "Nieuwe pagina",
     "name": "Paginanaam",
+    "renameTitle": "Pagina hernoemen",
     "home": "Startpagina",
     "setHome": "Als startpagina instellen",
     "menu": "Acties voor de pagina",

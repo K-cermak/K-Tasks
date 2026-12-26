@@ -924,6 +924,7 @@
   "pages": {
     "new": "Nová stránka",
     "name": "Název stránky",
+    "renameTitle": "Přejmenovat stránku",
     "home": "Domovská stránka",
     "setHome": "Nastavit jako domovskou",
     "menu": "Akce stránky",

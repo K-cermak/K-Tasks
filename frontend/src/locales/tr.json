@@ -924,6 +924,7 @@
   "pages": {
     "new": "Yeni sayfa",
     "name": "Sayfa adı",
+    "renameTitle": "Sayfayı yeniden adlandır",
     "home": "Ana sayfa",
     "setHome": "Ana sayfa yap",
     "menu": "Sayfa işlemleri",

@@ -924,6 +924,7 @@
   "pages": {
     "new": "Nova página",
     "name": "Nome da página",
+    "renameTitle": "Renomear página",
     "home": "Página inicial",
     "setHome": "Tornar página inicial",
     "menu": "Ações da página",

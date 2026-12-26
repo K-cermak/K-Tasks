@@ -924,6 +924,7 @@
   "pages": {
     "new": "Naujas puslapis",
     "name": "Puslapio pavadinimas",
+    "renameTitle": "Pervadinti puslapį",
     "home": "Pagrindinis puslapis",
     "setHome": "Padaryti pagrindiniu puslapiu",
     "menu": "Puslapio veiksmai",

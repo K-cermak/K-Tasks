@@ -924,6 +924,7 @@
   "pages": {
     "new": "Uusi sivu",
     "name": "Sivun nimi",
+    "renameTitle": "Nimeä sivu uudelleen",
     "home": "Aloitussivu",
     "setHome": "Tee aloitussivuksi",
     "menu": "Sivun toiminnot",

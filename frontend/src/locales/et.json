@@ -924,6 +924,7 @@
   "pages": {
     "new": "Uus leht",
     "name": "Lehe nimi",
+    "renameTitle": "Nimeta leht ümber",
     "home": "Avaleht",
     "setHome": "Tee avaleheks",
     "menu": "Lehe toimingud",

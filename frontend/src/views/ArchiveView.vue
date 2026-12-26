@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 import { Archive, ArchiveRestore } from '@lucide/vue'
 import { update } from '@/db/repo'
-import { iconFor } from '@/icons'
 import { useLibraryStore } from '@/stores/library'
 import EmptyState from '@/components/EmptyState.vue'
 import { iconButton } from '@/components/ui/menu'
@@ -34,7 +33,12 @@ const pages = computed(() => library.pages.filter((p) => p.archived))
           :to="{ name: 'page', params: { id: page.id } }"
           class="flex min-w-0 flex-1 items-center gap-3"
         >
-          <component :is="iconFor(page.icon, 'layout-dashboard')" :size="16" />
+          <DatasetIcon
+            :icon="page.icon"
+            :color="page.color"
+            fallback="layout-dashboard"
+            :size="16"
+          />
           <span class="truncate">{{ page.name }}</span>
         </RouterLink>
         <button

@@ -924,6 +924,7 @@
   "pages": {
     "new": "Nova stranica",
     "name": "Naziv stranice",
+    "renameTitle": "Preimenuj stranicu",
     "home": "Početna stranica",
     "setHome": "Postavi kao početnu",
     "menu": "Radnje stranice",

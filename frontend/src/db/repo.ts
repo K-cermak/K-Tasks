@@ -101,6 +101,7 @@ function defaults(entity: Entity, now: number): Record<string, unknown> {
       return {
         name: '',
         icon: 'layout-dashboard',
+        color: 'graphite',
         position: '',
         archived: false,
         trashed_at: null,

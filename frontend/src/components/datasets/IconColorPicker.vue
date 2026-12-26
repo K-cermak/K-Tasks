@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
+import { PopoverAnchor, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
 import { ICONS } from '@/icons'
 import { PALETTE, colorVar } from '@/palette'
 import { useSheet } from '@/composables/useSheet'
@@ -16,6 +16,8 @@ withDefaults(
     withColor?: boolean
     /** Only the icon, as in a screen's title. */
     bare?: boolean
+    /** The icon only shows; the grid opens from a menu through `open`. */
+    menuOnly?: boolean
   }>(),
   { withColor: true },
 )
@@ -26,7 +28,16 @@ const sheet = useSheet(open)
 
 <template>
   <PopoverRoot v-model:open="open">
+    <PopoverAnchor
+      v-if="menuOnly"
+      class="grid shrink-0 place-items-center"
+      :class="bare ? '-ms-1.5 size-9' : 'size-10 border border-line'"
+      data-testid="icon-picker"
+    >
+      <DatasetIcon :icon="icon" :color="withColor ? color : 'graphite'" :size="bare ? 24 : 20" />
+    </PopoverAnchor>
     <PopoverTrigger
+      v-else
       class="ui-press grid shrink-0 cursor-pointer place-items-center"
       :class="bare ? '-ms-1.5 size-9' : 'size-10 border border-line'"
       :aria-label="$t('datasets.iconAndColor')"
