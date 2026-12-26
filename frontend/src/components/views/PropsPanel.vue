@@ -47,6 +47,7 @@ function write(list: Entry[]): void {
       handle=".drag-handle"
       :animation="150"
       :force-fallback="true"
+      :fallback-tolerance="5"
       @update:model-value="(list: Entry[]) => write(list)"
     >
       <div

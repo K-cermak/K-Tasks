@@ -487,6 +487,7 @@ const cell = 'shrink-0 border-e border-line'
           class="flex"
           :animation="150"
           :force-fallback="true"
+          :fallback-tolerance="5"
           filter=".no-drag"
           ghost-class="opacity-30"
           @end="onReorder"

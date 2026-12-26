@@ -197,6 +197,7 @@ const width = computed(() =>
         group="board"
         :animation="150"
         :force-fallback="true"
+        :fallback-tolerance="5"
         :delay="phone ? 300 : 0"
         :delay-on-touch-only="true"
         ghost-class="opacity-30"

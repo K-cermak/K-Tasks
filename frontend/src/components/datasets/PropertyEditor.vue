@@ -358,6 +358,7 @@ async function remove(): Promise<void> {
           :group="property.id"
           :animation="150"
           :force-fallback="true"
+          :fallback-tolerance="5"
           ghost-class="opacity-30"
           class="min-h-2"
           @update:model-value="(value: LocalOption[]) => (lists[index] = value)"

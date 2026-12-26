@@ -126,6 +126,7 @@ async function add(): Promise<void> {
         handle=".drag-handle"
         :animation="150"
         :force-fallback="true"
+        :fallback-tolerance="5"
         ghost-class="opacity-30"
         @start="dragging = true"
         @end="onDragEnd"

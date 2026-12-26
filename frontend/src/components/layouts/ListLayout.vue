@@ -464,6 +464,7 @@ defineExpose({
           :animation="150"
           :disabled="!draggable"
           :force-fallback="true"
+          :fallback-tolerance="5"
           ghost-class="opacity-30"
           @start="onDragStart"
           @end="(event) => onDragEnd(lists[index]!, event)"

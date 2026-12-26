@@ -41,6 +41,7 @@ const control = 'ui-select h-8 min-h-8 py-0 text-label pointer-coarse:h-11'
       handle=".drag-handle"
       :animation="150"
       :force-fallback="true"
+      :fallback-tolerance="5"
       class="flex flex-col gap-1.5"
       @update:model-value="(value: Sort[]) => write(value)"
     >
