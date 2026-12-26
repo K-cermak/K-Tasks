@@ -4,7 +4,6 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { Archive, LayoutGrid, ListChecks, Sheet, SquareKanban, Trash2 } from '@lucide/vue'
 import { useDataset } from '@/composables/useDataset'
-import { useMediaQuery } from '@/composables/useMediaQuery'
 import { viewOf } from '@/composables/useView'
 import { update } from '@/db/repo'
 import type { LocalBlock } from '@/db/schema'
@@ -29,7 +28,6 @@ const props = defineProps<{
 const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
-const phone = useMediaQuery('(max-width: 639px)')
 const data = useDataset(() => props.block.dataset_id ?? undefined)
 const dataset = computed(() => data.dataset.value)
 const view = computed(() => viewOf(props.block))
@@ -128,17 +126,11 @@ defineExpose({ dataset })
       class="min-h-0 px-3 pt-2"
       :class="[
         view.layout === 'table' ? 'overflow-hidden px-0 pt-0' : 'overflow-auto overscroll-contain',
-        // Room for the drag handle, which sits before each row.
-        view.layout === 'list' && 'ps-8',
-        stretch && !phone ? 'flex-1' : 'shrink-0',
+        // Room for the drag handle, which sits before each row; touch has none.
+        view.layout === 'list' && 'ps-8 pointer-coarse:ps-3',
+        stretch ? 'flex-1' : 'shrink-0',
       ]"
-      :style="
-        phone
-          ? { maxHeight: `${height}px` }
-          : stretch
-            ? { minHeight: `${height}px` }
-            : { height: `${height}px` }
-      "
+      :style="stretch ? { minHeight: `${height}px` } : { height: `${height}px` }"
     >
       <ViewBody
         :data="data"

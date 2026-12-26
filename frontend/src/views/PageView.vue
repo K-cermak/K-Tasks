@@ -8,8 +8,8 @@ import {
   ArchiveRestore,
   Check,
   Ellipsis,
-  GripVertical,
   House,
+  GripVertical,
   Palette,
   Pencil,
   SquarePen,
@@ -458,14 +458,22 @@ const label = (block: LocalBlock) =>
         bare
         menu-only
       />
+      <!-- On a phone the top bar already shows the name. -->
       <h1
-        class="min-w-0 flex-1 truncate text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em]"
+        class="min-w-0 truncate text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em] max-sm:sr-only"
         data-testid="page-title"
       >
         {{ page.name }}
       </h1>
-      <!-- On a phone the name needs the room; the drawer marks the home page too. -->
-      <span v-if="isHome" class="ui-badge shrink-0 max-sm:hidden">{{ $t('pages.home') }}</span>
+      <House
+        v-if="isHome"
+        :size="16"
+        class="shrink-0 text-muted"
+        role="img"
+        :aria-label="$t('pages.home')"
+        data-testid="home-mark"
+      />
+      <span class="flex-1" />
       <span v-if="page.archived" class="ui-badge shrink-0">{{ $t('datasets.archivedBadge') }}</span>
       <template v-if="editing">
         <button

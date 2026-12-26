@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { CrossKind } from '@/composables/useCross'
-import { useMediaQuery } from '@/composables/useMediaQuery'
 import type { LocalBlock } from '@/db/schema'
 import { screens } from '@/screens'
 import CrossList from '@/components/cross/CrossList.vue'
 
 /** Today, Upcoming or Starred in a block on a page (SPEC 7.9), with the screen's own list. */
 const props = defineProps<{ block: LocalBlock; height: number; stretch: boolean }>()
-const phone = useMediaQuery('(max-width: 639px)')
 const kind = computed(() => (props.block.screen ?? 'today') as CrossKind)
 </script>
 
@@ -30,14 +28,8 @@ const kind = computed(() => (props.block.screen ?? 'today') as CrossKind)
     </div>
     <div
       class="min-h-0 overflow-auto overscroll-contain"
-      :class="stretch && !phone ? 'flex-1' : 'shrink-0'"
-      :style="
-        phone
-          ? { maxHeight: `${height}px` }
-          : stretch
-            ? { minHeight: `${height}px` }
-            : { height: `${height}px` }
-      "
+      :class="stretch ? 'flex-1' : 'shrink-0'"
+      :style="stretch ? { minHeight: `${height}px` } : { height: `${height}px` }"
     >
       <CrossList :kind="kind" in-block />
     </div>

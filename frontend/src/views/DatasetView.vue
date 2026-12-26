@@ -212,13 +212,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           bare
           menu-only
         />
+        <!-- On a phone the top bar already shows the name, which leaves room for the counts. -->
         <h1
-          class="min-w-0 truncate text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em]"
+          class="min-w-0 truncate text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em] max-sm:sr-only"
           data-testid="dataset-title"
         >
           {{ dataset.name }}
         </h1>
-        <span class="ui-meta shrink-0 pt-1 tabular-nums max-sm:hidden">
+        <span class="ui-meta shrink-0 pt-1 tabular-nums">
           {{ $t('datasets.itemCount', { count: top.length }, top.length) }}
           <template v-if="hasDone">
             · {{ $t('datasets.doneCount', { count: doneCount }) }}</template

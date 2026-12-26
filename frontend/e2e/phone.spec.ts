@@ -270,7 +270,7 @@ test('the text size is a device setting that enlarges the text, not the layout',
 test.describe('on a phone, in a table and the detail', () => {
   test.use(phone)
 
-  test('rows open by a chevron, an empty date says Empty, and the page name keeps its room', async ({
+  test('rows open by a chevron, an empty date says Empty, and the top bar alone names the screen', async ({
     browser,
   }) => {
     const { page } = await signedIn(browser, await newUser(browser))
@@ -296,8 +296,11 @@ test.describe('on a phone, in a table and the detail', () => {
     await page.goBack()
     await page.getByRole('button', { name: 'Main menu' }).tap()
     await page.getByTestId('nav-page-Overview').tap()
+    // The top bar names the page; the header keeps the home mark, and the blocks their height.
     await expect(page.getByTestId('page-title')).toHaveText('Overview')
-    await expect(page.getByText('Home page', { exact: true })).toBeHidden()
+    await expect(page.getByTestId('page-title')).toHaveCSS('position', 'absolute')
+    await expect(page.getByTestId('home-mark')).toBeVisible()
+    expect((await box(page.locator('[data-kind=dataset]').first())).height).toBeGreaterThan(420)
   })
 })
 

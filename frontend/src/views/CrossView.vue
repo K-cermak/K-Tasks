@@ -30,7 +30,10 @@ const subtitle = computed(() => {
   <div class="mx-auto flex w-full max-w-[760px] flex-col" :data-testid="`cross-${kind}`">
     <header class="mb-4 flex items-center gap-2.5">
       <component :is="screens[kind]!.icon" :size="24" />
-      <h1 class="text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em]">
+      <!-- On a phone the top bar already shows the name. -->
+      <h1
+        class="text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em] max-sm:sr-only"
+      >
         {{ title }}
       </h1>
       <span v-if="subtitle" class="ui-meta pt-1 first-letter:uppercase">{{ subtitle }}</span>
