@@ -986,7 +986,15 @@
       "embedding": "Mange nettsteder tillater ikke innebygging, og nettleseren sier ikke fra om det: blokken forblir tom. «Åpne i et nytt vindu» fungerer alltid.",
       "signIn": "Innlogging i blokken mislykkes vanligvis, fordi nettlesere blokkerer andre nettsteders informasjonskapsler. Tjenester på samme domene som denne appen er unntaket, for eksempel ha.example.com ved siden av tasks.example.com.",
       "offline": "Uten nett viser blokken bare tittelen og lenken."
-    }
+    },
+    "noIcon": "Ingen ikon",
+    "dividerStyle": "Stil",
+    "dividerStyles": {
+      "line": "Linje",
+      "space": "Mellomrom"
+    },
+    "dividerLabel": "Etikett",
+    "editDivider": "Rediger skillelinje"
   },
   "images": {
     "viewer": "Bilde",

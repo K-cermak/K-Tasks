@@ -1267,6 +1267,12 @@ export interface components {
             body: {
                 [key: string]: unknown;
             };
+            /** Icon */
+            icon: string;
+            /** Color */
+            color: string;
+            /** Style */
+            style: string;
             /** Title */
             title: string;
             /** Target */

@@ -986,7 +986,15 @@
       "embedding": "Mange websteder tillader ikke at blive indlejret, og browseren siger det ikke: blokken forbliver tom. »Åbn i et nyt vindue« virker altid.",
       "signIn": "Det fejler som regel at logge ind i blokken, fordi browsere blokerer andre websteders cookies. Tjenester på samme domæne som denne app, f.eks. ha.example.com ved siden af tasks.example.com, er undtagelsen.",
       "offline": "Offline viser blokken kun sin titel og linket."
-    }
+    },
+    "noIcon": "Intet ikon",
+    "dividerStyle": "Stil",
+    "dividerStyles": {
+      "line": "Linje",
+      "space": "Mellemrum"
+    },
+    "dividerLabel": "Etiket",
+    "editDivider": "Rediger skillelinje"
   },
   "images": {
     "viewer": "Billede",

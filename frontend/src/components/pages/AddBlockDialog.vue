@@ -11,8 +11,10 @@ import {
   LayoutGrid,
   Link,
   ListChecks,
+  Minus,
   Plus,
   SeparatorHorizontal,
+  Space,
   Sheet,
   SquareKanban,
   TextAlignStart,
@@ -31,7 +33,7 @@ import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 
 /**
  * Add block (SPEC 7.2): the kinds and the fields of the chosen one; the block goes in a new row at
- * the end of the page. With `editing` it changes a link or web block instead.
+ * the end of the page. With `editing` it changes a link, web or divider block instead.
  */
 const props = defineProps<{ pageName: string; editing?: LocalBlock | null }>()
 const emit = defineEmits<{
@@ -71,6 +73,11 @@ const { pick } = useAttach()
 const picture = ref<Upload | null>(null)
 const preview = ref<string | null>(null)
 const caption = ref('')
+const dividerStyle = ref<'line' | 'space'>('line')
+const dividerStyles = computed(() => [
+  { value: 'line' as const, label: t('pages.dividerStyles.line'), icon: Minus },
+  { value: 'space' as const, label: t('pages.dividerStyles.space'), icon: Space },
+])
 
 function setPicture(upload: Upload | null): void {
   if (preview.value) URL.revokeObjectURL(preview.value)
@@ -88,6 +95,12 @@ watch(open, (value) => {
   setPicture(null)
   caption.value = ''
   const block = props.editing
+  if (block?.kind === 'divider') {
+    kind.value = 'divider'
+    dividerStyle.value = block.style === 'space' ? 'space' : 'line'
+    text.value = block.text
+    return
+  }
   if (block?.kind === 'web') {
     kind.value = 'web'
     url.value = block.url
@@ -107,6 +120,7 @@ watch(open, (value) => {
   datasetId.value = library.active[0]?.id ?? null
   layout.value = 'list'
   text.value = ''
+  dividerStyle.value = 'line'
   linkKind.value = 'page'
   linkTarget.value = library.pages[0]?.id ?? ''
   url.value = 'https://'
@@ -180,7 +194,7 @@ function fields(): Record<string, unknown> {
     case 'web':
       return { kind: 'web', url: url.value.trim(), title: title.value.trim() }
     case 'divider':
-      return { kind: 'divider' }
+      return { kind: 'divider', style: dividerStyle.value, text: text.value.trim() }
     case 'text':
       return { kind: 'text' }
     default:
@@ -213,7 +227,13 @@ const tile =
     v-model:open="open"
     :title="
       editing
-        ? $t(editing.kind === 'web' ? 'pages.editWeb' : 'pages.editLink')
+        ? $t(
+            editing.kind === 'web'
+              ? 'pages.editWeb'
+              : editing.kind === 'divider'
+                ? 'pages.editDivider'
+                : 'pages.editLink',
+          )
         : $t('pages.addTitle', { name: pageName })
     "
   >
@@ -273,6 +293,21 @@ const tile =
           <span class="ui-label">{{ $t('views.layout') }}</span>
           <UiSegmented v-model="layout" :options="layouts" :label="$t('views.layout')" />
         </div>
+      </template>
+
+      <template v-else-if="kind === 'divider'">
+        <div class="ui-field">
+          <span class="ui-label">{{ $t('pages.dividerStyle') }}</span>
+          <UiSegmented
+            v-model="dividerStyle"
+            :options="dividerStyles"
+            :label="$t('pages.dividerStyle')"
+          />
+        </div>
+        <label class="ui-field">
+          <span class="ui-label">{{ $t('pages.dividerLabel') }}</span>
+          <input v-model="text" class="ui-input" maxlength="200" data-testid="divider-label" />
+        </label>
       </template>
 
       <label v-else-if="kind === 'heading'" class="ui-field">

@@ -986,7 +986,15 @@
       "embedding": "Moni sivusto ei salli upottamista, eikä selain kerro siitä: lohko jää tyhjäksi. ”Avaa uudessa ikkunassa” toimii aina.",
       "signIn": "Kirjautuminen lohkon sisällä epäonnistuu yleensä, koska selaimet estävät muiden sivustojen evästeet. Poikkeus ovat palvelut, jotka ovat samalla verkkotunnuksella kuin tämä sovellus, kuten ha.example.com tasks.example.com-osoitteen vieressä.",
       "offline": "Offline-tilassa lohko näyttää vain otsikkonsa ja linkin."
-    }
+    },
+    "noIcon": "Ei kuvaketta",
+    "dividerStyle": "Tyyli",
+    "dividerStyles": {
+      "line": "Viiva",
+      "space": "Väli"
+    },
+    "dividerLabel": "Nimike",
+    "editDivider": "Muokkaa erotinta"
   },
   "images": {
     "viewer": "Kuva",

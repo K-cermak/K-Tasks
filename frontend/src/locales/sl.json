@@ -986,7 +986,15 @@
       "embedding": "Številna spletna mesta vdelave ne dovolijo, brskalnik pa tega ne sporoči: blok ostane prazen. „Odpri v novem oknu“ vedno deluje.",
       "signIn": "Prijava znotraj bloka običajno ne uspe, ker brskalniki blokirajo piškotke drugih spletnih mest. Izjema so storitve v isti domeni kot ta aplikacija, na primer ha.example.com ob tasks.example.com.",
       "offline": "Brez povezave blok prikazuje le naslov in povezavo."
-    }
+    },
+    "noIcon": "Brez ikone",
+    "dividerStyle": "Slog",
+    "dividerStyles": {
+      "line": "Črta",
+      "space": "Presledek"
+    },
+    "dividerLabel": "Oznaka",
+    "editDivider": "Uredi ločilo"
   },
   "images": {
     "viewer": "Slika",

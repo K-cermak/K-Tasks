@@ -986,7 +986,15 @@
       "embedding": "Wiele witryn nie pozwala na osadzenie, a przeglądarka tego nie sygnalizuje: blok pozostaje pusty. Opcja „Otwórz w nowym oknie” zawsze działa.",
       "signIn": "Logowanie wewnątrz bloku zwykle się nie udaje, ponieważ przeglądarki blokują pliki cookie innych witryn. Wyjątkiem są usługi w tej samej domenie co ta aplikacja, na przykład ha.example.com obok tasks.example.com.",
       "offline": "Offline blok pokazuje tylko tytuł i link."
-    }
+    },
+    "noIcon": "Bez ikony",
+    "dividerStyle": "Styl",
+    "dividerStyles": {
+      "line": "Linia",
+      "space": "Odstęp"
+    },
+    "dividerLabel": "Etykieta",
+    "editDivider": "Edytuj separator"
   },
   "images": {
     "viewer": "Obraz",

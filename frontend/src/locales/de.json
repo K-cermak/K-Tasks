@@ -986,7 +986,15 @@
       "embedding": "Viele Websites erlauben das Einbetten nicht, und der Browser meldet das nicht: Der Block bleibt leer. „In neuem Fenster öffnen“ funktioniert immer.",
       "signIn": "Die Anmeldung im Block schlägt meist fehl, weil Browser Cookies anderer Websites blockieren. Ausnahme sind Dienste auf derselben Domain wie diese App, etwa ha.example.com neben tasks.example.com.",
       "offline": "Offline zeigt der Block nur seinen Titel und den Link."
-    }
+    },
+    "noIcon": "Kein Symbol",
+    "dividerStyle": "Stil",
+    "dividerStyles": {
+      "line": "Linie",
+      "space": "Abstand"
+    },
+    "dividerLabel": "Beschriftung",
+    "editDivider": "Trenner bearbeiten"
   },
   "images": {
     "viewer": "Bild",

@@ -986,7 +986,15 @@
       "embedding": "Birçok site gömülmeye izin vermez ve tarayıcı bunu bildirmez: blok boş kalır. “Yeni pencerede aç” her zaman çalışır.",
       "signIn": "Blok içinde oturum açmak genellikle başarısız olur, çünkü tarayıcılar diğer sitelerin çerezlerini engeller. Bu uygulamayla aynı alan adındaki hizmetler, örneğin tasks.example.com yanında ha.example.com, bunun istisnasıdır.",
       "offline": "Çevrimdışıyken blok yalnızca başlığını ve bağlantıyı gösterir."
-    }
+    },
+    "noIcon": "Simge yok",
+    "dividerStyle": "Stil",
+    "dividerStyles": {
+      "line": "Çizgi",
+      "space": "Boşluk"
+    },
+    "dividerLabel": "Etiket",
+    "editDivider": "Ayırıcıyı düzenle"
   },
   "images": {
     "viewer": "Görsel",

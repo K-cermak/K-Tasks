@@ -986,7 +986,15 @@
       "embedding": "Sok webhely nem engedi a beágyazást, és a böngésző ezt nem jelzi: a blokk üres marad. A(z) „Megnyitás új ablakban” mindig működik.",
       "signIn": "A blokkon belüli bejelentkezés általában nem sikerül, mert a böngészők blokkolják más webhelyek sütijeit. Kivételt jelentenek az alkalmazással azonos tartományban lévő szolgáltatások, például a ha.example.com a tasks.example.com mellett.",
       "offline": "Offline állapotban a blokk csak a címét és a hivatkozást mutatja."
-    }
+    },
+    "noIcon": "Nincs ikon",
+    "dividerStyle": "Stílus",
+    "dividerStyles": {
+      "line": "Vonal",
+      "space": "Térköz"
+    },
+    "dividerLabel": "Címke",
+    "editDivider": "Elválasztó szerkesztése"
   },
   "images": {
     "viewer": "Kép",

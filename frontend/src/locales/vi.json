@@ -986,7 +986,15 @@
       "embedding": "Nhiều trang web không cho phép nhúng và trình duyệt không thông báo điều đó: khối sẽ để trống. “Mở trong cửa sổ mới” luôn hoạt động.",
       "signIn": "Đăng nhập bên trong khối thường không thành công vì trình duyệt chặn cookie của các trang web khác. Ngoại lệ là các dịch vụ cùng miền với ứng dụng này, chẳng hạn ha.example.com bên cạnh tasks.example.com.",
       "offline": "Khi ngoại tuyến, khối chỉ hiển thị tiêu đề và liên kết."
-    }
+    },
+    "noIcon": "Không có biểu tượng",
+    "dividerStyle": "Kiểu",
+    "dividerStyles": {
+      "line": "Đường kẻ",
+      "space": "Khoảng trống"
+    },
+    "dividerLabel": "Nhãn",
+    "editDivider": "Sửa đường phân cách"
   },
   "images": {
     "viewer": "Hình ảnh",

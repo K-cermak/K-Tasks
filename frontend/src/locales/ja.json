@@ -986,7 +986,15 @@
       "embedding": "埋め込みを許可しないサイトは多く、ブラウザーも通知しないため、ブロックは空のままになります。「新しいウィンドウで開く」は常に使えます。",
       "signIn": "ブラウザーは他のサイトの Cookie をブロックするため、ブロック内でのログインは通常失敗します。このアプリと同じドメインのサービスは例外です。たとえば tasks.example.com に対する ha.example.com です。",
       "offline": "オフラインでは、ブロックにはタイトルとリンクだけが表示されます。"
-    }
+    },
+    "noIcon": "アイコンなし",
+    "dividerStyle": "スタイル",
+    "dividerStyles": {
+      "line": "線",
+      "space": "余白"
+    },
+    "dividerLabel": "ラベル",
+    "editDivider": "区切りを編集"
   },
   "images": {
     "viewer": "画像",

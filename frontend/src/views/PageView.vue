@@ -689,7 +689,26 @@ const label = (block: LocalBlock) =>
                       v-else-if="block.kind === 'link' || block.kind === 'web'"
                       :block="block"
                     />
-                    <hr v-else-if="block.kind === 'divider'" class="my-2 w-full border-line" />
+                    <div
+                      v-else-if="block.kind === 'divider'"
+                      class="flex w-full items-center gap-3"
+                      :class="[
+                        block.style === 'space' ? 'min-h-8' : 'min-h-4',
+                        editing &&
+                          block.style === 'space' &&
+                          'outline-1 outline-line outline-dashed',
+                      ]"
+                      data-testid="divider-block"
+                    >
+                      <hr v-if="block.style !== 'space'" class="flex-1 border-line" />
+                      <span
+                        v-if="block.text"
+                        class="ui-meta shrink-0"
+                        :class="block.style === 'space' && 'mx-auto'"
+                        >{{ block.text }}</span
+                      >
+                      <hr v-if="block.style !== 'space' && block.text" class="flex-1 border-line" />
+                    </div>
                     <span v-else class="ui-meta">{{ $t('pages.unsupported') }}</span>
                   </div>
                   <div v-if="editing" class="shrink-0">
@@ -703,7 +722,9 @@ const label = (block: LocalBlock) =>
                           ? $t('pages.editLink')
                           : block.kind === 'web'
                             ? $t('pages.editWeb')
-                            : undefined
+                            : block.kind === 'divider'
+                              ? $t('pages.editDivider')
+                              : undefined
                       "
                       @move="(c) => command(block.id, c)"
                       @remove="remove(block)"

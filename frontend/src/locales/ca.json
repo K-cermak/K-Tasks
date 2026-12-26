@@ -986,7 +986,15 @@
       "embedding": "Molts llocs no permeten que se’ls incrusti, i el navegador no ho avisa: el bloc es queda buit. «Obre en una finestra nova» sempre funciona.",
       "signIn": "Iniciar la sessió dins del bloc sol fallar, perquè els navegadors bloquegen les galetes d’altres llocs. Els serveis del mateix domini que aquesta aplicació, com ha.example.com al costat de tasks.example.com, són l’excepció.",
       "offline": "Sense connexió, el bloc només mostra el títol i l’enllaç."
-    }
+    },
+    "noIcon": "Sense icona",
+    "dividerStyle": "Estil",
+    "dividerStyles": {
+      "line": "Línia",
+      "space": "Espai"
+    },
+    "dividerLabel": "Etiqueta",
+    "editDivider": "Edita el separador"
   },
   "images": {
     "viewer": "Imatge",

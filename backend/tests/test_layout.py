@@ -128,3 +128,25 @@ def test_a_page_has_a_colour_from_the_palette(device: Device) -> None:
     assert device.push(device.op("page", page, {"color": "chartreuse"})) == ["rejected:invalid_field"]
     device.pull()
     assert device.row("pages", page)["color"] == "teal"
+
+
+def test_headings_have_an_icon_and_dividers_a_style(device: Device) -> None:
+    page, _, column = _layout(device)
+    heading = device.create(
+        "block",
+        {
+            "page_id": page,
+            "column_id": column,
+            "position": "a0",
+            "kind": "heading",
+            "icon": "star",
+            "color": "red",
+        },
+    )
+    assert device.push(device.op("block", heading, {"icon": ""})) == ["applied"]
+    assert device.push(device.op("block", heading, {"color": "plaid"})) == ["rejected:invalid_field"]
+    assert _block(device, page, column, kind="divider", style="space", text="Later") == ["applied"]
+    assert _block(device, page, column, kind="divider", style="dots") == ["rejected:invalid_field"]
+    device.pull()
+    assert device.row("blocks", heading)["icon"] == ""
+    assert device.row("blocks", heading)["color"] == "red"

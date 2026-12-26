@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { PopoverAnchor, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
+import { Ban, SmilePlus } from '@lucide/vue'
 import { ICONS } from '@/icons'
 import { PALETTE, colorVar } from '@/palette'
 import { useSheet } from '@/composables/useSheet'
@@ -18,6 +19,9 @@ withDefaults(
     bare?: boolean
     /** The icon only shows; the grid opens from a menu through `open`. */
     menuOnly?: boolean
+    /** The icon may be empty, as a heading's. */
+    optional?: boolean
+    small?: boolean
   }>(),
   { withColor: true },
 )
@@ -39,12 +43,18 @@ const sheet = useSheet(open)
     <PopoverTrigger
       v-else
       class="ui-press grid shrink-0 cursor-pointer place-items-center"
-      :class="bare ? '-ms-1.5 size-9' : 'size-10 border border-line'"
+      :class="small ? 'size-8' : bare ? '-ms-1.5 size-9' : 'size-10 border border-line'"
       :aria-label="$t('datasets.iconAndColor')"
       :title="$t('datasets.iconAndColor')"
       data-testid="icon-picker"
     >
-      <DatasetIcon :icon="icon" :color="withColor ? color : 'graphite'" :size="bare ? 24 : 20" />
+      <SmilePlus v-if="optional && !icon" :size="18" class="text-faint" aria-hidden="true" />
+      <DatasetIcon
+        v-else
+        :icon="icon"
+        :color="withColor ? color : 'graphite'"
+        :size="small ? 18 : bare ? 24 : 20"
+      />
     </PopoverTrigger>
     <PopoverPortal>
       <SheetBackdrop v-if="sheet" class="z-50" :open="open" @close="open = false" />
@@ -79,6 +89,19 @@ const sheet = useSheet(open)
             role="radiogroup"
             :aria-label="$t('datasets.icon')"
           >
+            <button
+              v-if="optional"
+              type="button"
+              role="radio"
+              :aria-checked="!icon"
+              :aria-label="$t('pages.noIcon')"
+              :title="$t('pages.noIcon')"
+              class="grid size-9 cursor-pointer place-items-center text-muted hover:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))] aria-checked:bg-[color-mix(in_srgb,var(--ink)_8%,var(--bg))] aria-checked:text-ink"
+              data-testid="no-icon"
+              @click="((icon = ''), (open = false))"
+            >
+              <Ban :size="18" />
+            </button>
             <button
               v-for="(component, key) in ICONS"
               :key="key"

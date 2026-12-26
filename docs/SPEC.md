@@ -194,7 +194,9 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `height` | int or null | Pixels; null is the default for the kind (section 7) |
 | `dataset_id` | uuid | Dataset blocks; immutable |
 | view fields | | Dataset blocks: section 6.1 |
-| `text` | string | Heading blocks, at most 200 characters |
+| `text` | string | Heading blocks and the label of a divider, at most 200 characters |
+| `icon`, `color` | string | Heading blocks: an optional icon (empty for none) in a palette colour |
+| `style` | string | Divider blocks: `line` (a hairline) or `space` (empty space) |
 | `body` | JSON | Text blocks: rich text as in item notes (section 4.5), at most 100 000 characters of JSON |
 | `title` | string | Link and web blocks, at most 200 characters; empty means the target's name or the address |
 | `target` | JSON | Link blocks: `{"page": id}`, `{"dataset": id}` or `{"url": "https://…"}` |
@@ -458,7 +460,7 @@ A tile with an icon, the title and a second line: a page ("Page"), a dataset ("D
 
 ### 7.6 Image block and divider
 
-An image uploaded like an attachment (section 9), cover-fitted into the block's height (default 220 px), with an optional caption under it; tapping it opens the image viewer of K-Notes. A divider is a hairline across the column.
+An image uploaded like an attachment (section 9), cover-fitted into the block's height (default 220 px), with an optional caption under it; tapping it opens the image viewer of K-Notes. A divider is a hairline across the column, or empty space, with an optional short label in the middle; both are chosen when adding it and changed with Edit in its menu. A heading may have an icon in a palette colour before its text, chosen from the icon and colour picker of datasets beside the heading in editing mode. (Decided by the owner on 2026-12-26.)
 
 ### 7.7 Web block
 

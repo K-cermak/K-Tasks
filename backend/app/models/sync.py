@@ -167,6 +167,9 @@ class Block(Synced, ViewFields, Base):
     dataset_id: Mapped[str | None] = mapped_column(String(36))
     text: Mapped[str]
     body: Mapped[Json] = mapped_column(JSON)
+    icon: Mapped[str] = mapped_column(String(64))
+    color: Mapped[str] = mapped_column(String(16))
+    style: Mapped[str] = mapped_column(String(8))
     title: Mapped[str]
     target: Mapped[Json | None] = mapped_column(JSON)
     url: Mapped[str]

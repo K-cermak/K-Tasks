@@ -986,7 +986,15 @@
       "embedding": "De nombreux sites n’autorisent pas l’intégration, et le navigateur ne le signale pas : le bloc reste vide. « Ouvrir dans une nouvelle fenêtre » fonctionne toujours.",
       "signIn": "La connexion à un compte dans le bloc échoue généralement, car les navigateurs bloquent les cookies des autres sites. Les services du même domaine que cette application, comme ha.example.com à côté de tasks.example.com, font exception.",
       "offline": "Hors connexion, le bloc n’affiche que son titre et le lien."
-    }
+    },
+    "noIcon": "Aucune icône",
+    "dividerStyle": "Style",
+    "dividerStyles": {
+      "line": "Ligne",
+      "space": "Espace"
+    },
+    "dividerLabel": "Libellé",
+    "editDivider": "Modifier le séparateur"
   },
   "images": {
     "viewer": "Image",

@@ -986,7 +986,15 @@
       "embedding": "Daug svetainių neleidžia jų įterpti, o naršyklė apie tai nepraneša: blokas lieka tuščias. „Atidaryti naujame lange“ veikia visada.",
       "signIn": "Prisijungimas bloko viduje dažniausiai nepavyksta, nes naršyklės blokuoja kitų svetainių slapukus. Išimtis yra paslaugos tame pačiame domene kaip ši programa, pavyzdžiui, ha.example.com šalia tasks.example.com.",
       "offline": "Be ryšio blokas rodo tik pavadinimą ir nuorodą."
-    }
+    },
+    "noIcon": "Be piktogramos",
+    "dividerStyle": "Stilius",
+    "dividerStyles": {
+      "line": "Linija",
+      "space": "Tarpas"
+    },
+    "dividerLabel": "Etiketė",
+    "editDivider": "Redaguoti skirtuką"
   },
   "images": {
     "viewer": "Vaizdas",

@@ -986,7 +986,15 @@
       "embedding": "Veel sites staan insluiten niet toe en de browser meldt dat niet: het blok blijft leeg. “Openen in een nieuw venster” werkt altijd.",
       "signIn": "Inloggen binnen het blok mislukt meestal, omdat browsers cookies van andere sites blokkeren. Diensten op hetzelfde domein als deze app vormen de uitzondering, zoals ha.example.com naast tasks.example.com.",
       "offline": "Offline toont het blok alleen de titel en de link."
-    }
+    },
+    "noIcon": "Geen pictogram",
+    "dividerStyle": "Stijl",
+    "dividerStyles": {
+      "line": "Lijn",
+      "space": "Ruimte"
+    },
+    "dividerLabel": "Label",
+    "editDivider": "Scheiding bewerken"
   },
   "images": {
     "viewer": "Afbeelding",

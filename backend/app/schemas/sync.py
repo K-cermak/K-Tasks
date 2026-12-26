@@ -213,6 +213,9 @@ class BlockFields(ViewSettings):
     dataset_id: Uuid | None = None
     text: Annotated[str, StringConstraints(max_length=200)] = ""
     body: RichDoc = Field(default_factory=empty_doc)
+    icon: Icon = ""
+    color: Color = "graphite"
+    style: Literal["line", "space"] = "line"
     title: Annotated[str, StringConstraints(max_length=200)] = ""
     target: PageTarget | DatasetTarget | UrlTarget | None = None
     url: Annotated[str, StringConstraints(max_length=2048, pattern=r"^(https://[^\s/?#]+[^\s]*)?$")] = ""
@@ -334,6 +337,9 @@ class BlockRow(_Row, ViewRow):
     dataset_id: str | None
     text: str
     body: dict[str, Any]
+    icon: str
+    color: str
+    style: str
     title: str
     target: dict[str, Any] | None
     url: str

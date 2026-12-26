@@ -986,7 +986,15 @@
       "embedding": "Paljud saidid ei luba end manustada ja brauser sellest ei teata: plokk jääb tühjaks. „Ava uues aknas“ töötab alati.",
       "signIn": "Plokis sisselogimine tavaliselt ebaõnnestub, sest brauserid blokeerivad teiste saitide küpsised. Erandiks on teenused samas domeenis kui see rakendus, näiteks ha.example.com koos tasks.example.com-iga.",
       "offline": "Võrguühenduseta näitab plokk ainult oma pealkirja ja linki."
-    }
+    },
+    "noIcon": "Ikoonita",
+    "dividerStyle": "Stiil",
+    "dividerStyles": {
+      "line": "Joon",
+      "space": "Vahe"
+    },
+    "dividerLabel": "Silt",
+    "editDivider": "Muuda eraldajat"
   },
   "images": {
     "viewer": "Pilt",

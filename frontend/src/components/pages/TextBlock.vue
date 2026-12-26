@@ -6,6 +6,8 @@ import { update } from '@/db/repo'
 import { emptyDoc, type RichNode } from '@/db/richtext'
 import type { LocalBlock } from '@/db/schema'
 import NotesEditor from '@/components/items/NotesEditor.vue'
+import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
+import IconColorPicker from '@/components/datasets/IconColorPicker.vue'
 
 /**
  * A heading, or text in the format of the notes, edited in place while the page is edited and
@@ -37,28 +39,39 @@ function done(): void {
   typing.value = false
   save.flush()
 }
+const icon = computed({
+  get: () => props.block.icon ?? '',
+  set: (value) => void update('block', props.block.id, { icon: value }),
+})
+const color = computed({
+  get: () => props.block.color ?? 'graphite',
+  set: (value) => void update('block', props.block.id, { color: value }),
+})
 </script>
 
 <template>
-  <input
-    v-if="heading && editing"
-    v-model="draft"
-    class="w-full min-w-0 bg-transparent text-[calc(var(--type)*1.0625)] leading-[1.35] font-semibold tracking-[-0.01em] outline-none placeholder:text-faint"
-    maxlength="200"
-    :placeholder="$t('pages.headingPlaceholder')"
-    :aria-label="$t('pages.kinds.heading')"
-    data-testid="heading-block"
-    @input="save.schedule"
-    @focus="typing = true"
-    @blur="done"
-    @keydown.enter.prevent="($event.target as HTMLInputElement).blur()"
-  />
+  <div v-if="heading && editing" class="flex w-full min-w-0 items-center gap-1.5">
+    <IconColorPicker v-model:icon="icon" v-model:color="color" optional small />
+    <input
+      v-model="draft"
+      class="w-full min-w-0 bg-transparent text-[calc(var(--type)*1.0625)] leading-[1.35] font-semibold tracking-[-0.01em] outline-none placeholder:text-faint"
+      maxlength="200"
+      :placeholder="$t('pages.headingPlaceholder')"
+      :aria-label="$t('pages.kinds.heading')"
+      data-testid="heading-block"
+      @input="save.schedule"
+      @focus="typing = true"
+      @blur="done"
+      @keydown.enter.prevent="($event.target as HTMLInputElement).blur()"
+    />
+  </div>
   <h2
     v-else-if="heading"
-    class="min-h-6 w-full min-w-0 text-[calc(var(--type)*1.0625)] leading-[1.35] font-semibold tracking-[-0.01em] break-words"
+    class="flex min-h-6 w-full min-w-0 items-center gap-2 text-[calc(var(--type)*1.0625)] leading-[1.35] font-semibold tracking-[-0.01em] break-words"
     data-testid="heading-block"
   >
-    {{ block.text }}
+    <DatasetIcon v-if="block.icon" :icon="block.icon" :color="block.color" :size="20" />
+    <span class="min-w-0">{{ block.text }}</span>
   </h2>
   <NotesEditor
     v-else

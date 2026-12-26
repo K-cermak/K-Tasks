@@ -986,7 +986,15 @@
       "embedding": "許多網站不允許被嵌入，而且瀏覽器不會提示：區塊會維持空白。「在新視窗中開啟」一律可用。",
       "signIn": "在區塊內登入通常會失敗，因為瀏覽器會封鎖其他網站的 Cookie。與此應用程式位於同一網域下的服務是例外，例如 tasks.example.com 旁邊的 ha.example.com。",
       "offline": "離線時，區塊只會顯示標題和連結。"
-    }
+    },
+    "noIcon": "無圖示",
+    "dividerStyle": "樣式",
+    "dividerStyles": {
+      "line": "線條",
+      "space": "空白"
+    },
+    "dividerLabel": "標籤",
+    "editDivider": "編輯分隔線"
   },
   "images": {
     "viewer": "圖片",

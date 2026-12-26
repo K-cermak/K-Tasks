@@ -986,7 +986,15 @@
       "embedding": "许多网站不允许被嵌入，而且浏览器不会提示：区块会保持空白。“在新窗口中打开”始终可用。",
       "signIn": "在区块内登录通常会失败，因为浏览器会阻止其他网站的 Cookie。与此应用位于同一域名下的服务是例外，例如 tasks.example.com 旁边的 ha.example.com。",
       "offline": "离线时，区块只显示标题和链接。"
-    }
+    },
+    "noIcon": "无图标",
+    "dividerStyle": "样式",
+    "dividerStyles": {
+      "line": "线条",
+      "space": "空白"
+    },
+    "dividerLabel": "标签",
+    "editDivider": "编辑分隔线"
   },
   "images": {
     "viewer": "图片",

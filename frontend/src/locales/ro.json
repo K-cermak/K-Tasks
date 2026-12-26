@@ -986,7 +986,15 @@
       "embedding": "Multe site-uri nu permit încorporarea, iar browserul nu spune acest lucru: blocul rămâne gol. „Deschide într-o fereastră nouă” funcționează întotdeauna.",
       "signIn": "Autentificarea în interiorul blocului eșuează de obicei, deoarece browserele blochează cookie-urile altor site-uri. Excepție fac serviciile de pe același domeniu cu această aplicație, precum ha.example.com alături de tasks.example.com.",
       "offline": "Offline, blocul afișează doar titlul și linkul."
-    }
+    },
+    "noIcon": "Fără pictogramă",
+    "dividerStyle": "Stil",
+    "dividerStyles": {
+      "line": "Linie",
+      "space": "Spațiu"
+    },
+    "dividerLabel": "Etichetă",
+    "editDivider": "Editează separatorul"
   },
   "images": {
     "viewer": "Imagine",

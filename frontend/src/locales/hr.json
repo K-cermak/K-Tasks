@@ -986,7 +986,15 @@
       "embedding": "Mnoge web-stranice ne dopuštaju ugradnju, a preglednik to ne javlja: blok ostaje prazan. „Otvori u novom prozoru” uvijek radi.",
       "signIn": "Prijava unutar bloka obično ne uspijeva jer preglednici blokiraju kolačiće drugih web-mjesta. Iznimka su usluge na istoj domeni kao ova aplikacija, na primjer ha.example.com uz tasks.example.com.",
       "offline": "Izvan mreže blok prikazuje samo naslov i poveznicu."
-    }
+    },
+    "noIcon": "Bez ikone",
+    "dividerStyle": "Stil",
+    "dividerStyles": {
+      "line": "Crta",
+      "space": "Razmak"
+    },
+    "dividerLabel": "Oznaka",
+    "editDivider": "Uredi razdjelnik"
   },
   "images": {
     "viewer": "Slika",

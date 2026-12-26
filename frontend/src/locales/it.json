@@ -986,7 +986,15 @@
       "embedding": "Molti siti non consentono di essere incorporati e il browser non lo segnala: il blocco resta vuoto. «Apri in una nuova finestra» funziona sempre.",
       "signIn": "L'accesso all'interno del blocco di solito non riesce, perché i browser bloccano i cookie di altri siti. Fanno eccezione i servizi sullo stesso dominio di questa app, come ha.example.com accanto a tasks.example.com.",
       "offline": "Offline, il blocco mostra solo il titolo e il link."
-    }
+    },
+    "noIcon": "Nessuna icona",
+    "dividerStyle": "Stile",
+    "dividerStyles": {
+      "line": "Linea",
+      "space": "Spazio"
+    },
+    "dividerLabel": "Etichetta",
+    "editDivider": "Modifica separatore"
   },
   "images": {
     "viewer": "Immagine",

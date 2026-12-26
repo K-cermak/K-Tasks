@@ -986,7 +986,15 @@
       "embedding": "Muitos sites não permitem ser incorporados, e o navegador não avisa: o bloco fica vazio. “Abrir em uma nova janela” sempre funciona.",
       "signIn": "Fazer login dentro do bloco geralmente falha, porque os navegadores bloqueiam cookies de outros sites. Serviços no mesmo domínio deste app são a exceção, como ha.example.com ao lado de tasks.example.com.",
       "offline": "Offline, o bloco mostra apenas o título e o link."
-    }
+    },
+    "noIcon": "Sem ícone",
+    "dividerStyle": "Estilo",
+    "dividerStyles": {
+      "line": "Linha",
+      "space": "Espaço"
+    },
+    "dividerLabel": "Rótulo",
+    "editDivider": "Editar divisor"
   },
   "images": {
     "viewer": "Imagem",

@@ -986,7 +986,15 @@
       "embedding": "Many sites do not allow being embedded, and the browser does not say so: the block stays empty. “Open in a new window” always works.",
       "signIn": "Signing in inside the block usually fails, because browsers block other sites’ cookies. Services on the same domain as this app, such as ha.example.com next to tasks.example.com, are the exception.",
       "offline": "Offline, the block shows only its title and the link."
-    }
+    },
+    "noIcon": "No icon",
+    "dividerStyle": "Style",
+    "dividerStyles": {
+      "line": "Line",
+      "space": "Space"
+    },
+    "dividerLabel": "Label",
+    "editDivider": "Edit divider"
   },
   "images": {
     "viewer": "Image",

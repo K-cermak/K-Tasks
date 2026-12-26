@@ -986,7 +986,15 @@
       "embedding": "Daudzas vietnes neatļauj tās iegult, un pārlūks par to nepaziņo: bloks paliek tukšs. „Atvērt jaunā logā” darbojas vienmēr.",
       "signIn": "Pierakstīšanās blokā parasti neizdodas, jo pārlūki bloķē citu vietņu sīkfailus. Izņēmums ir pakalpojumi tajā pašā domēnā, kur šī lietotne, piemēram, ha.example.com līdzās tasks.example.com.",
       "offline": "Bezsaistē bloks rāda tikai nosaukumu un saiti."
-    }
+    },
+    "noIcon": "Bez ikonas",
+    "dividerStyle": "Stils",
+    "dividerStyles": {
+      "line": "Līnija",
+      "space": "Atstarpe"
+    },
+    "dividerLabel": "Etiķete",
+    "editDivider": "Rediģēt atdalītāju"
   },
   "images": {
     "viewer": "Attēls",

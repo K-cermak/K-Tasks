@@ -986,7 +986,15 @@
       "embedding": "Banyak situs tidak mengizinkan penyematan, dan browser tidak memberi tahu: blok tetap kosong. “Buka di jendela baru” selalu berhasil.",
       "signIn": "Login di dalam blok biasanya gagal karena browser memblokir cookie situs lain. Layanan di domain yang sama dengan aplikasi ini adalah pengecualian, misalnya ha.example.com di samping tasks.example.com.",
       "offline": "Saat offline, blok hanya menampilkan judul dan tautannya."
-    }
+    },
+    "noIcon": "Tanpa ikon",
+    "dividerStyle": "Gaya",
+    "dividerStyles": {
+      "line": "Garis",
+      "space": "Spasi"
+    },
+    "dividerLabel": "Label",
+    "editDivider": "Edit pemisah"
   },
   "images": {
     "viewer": "Gambar",

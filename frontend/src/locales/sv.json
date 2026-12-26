@@ -986,7 +986,15 @@
       "embedding": "Många webbplatser tillåter inte inbäddning, och webbläsaren säger inte till: blocket förblir tomt. ”Öppna i ett nytt fönster” fungerar alltid.",
       "signIn": "Inloggning i blocket misslyckas oftast, eftersom webbläsare blockerar andra webbplatsers cookies. Tjänster på samma domän som den här appen, till exempel ha.example.com bredvid tasks.example.com, är undantaget.",
       "offline": "Offline visar blocket bara sin titel och länken."
-    }
+    },
+    "noIcon": "Ingen ikon",
+    "dividerStyle": "Stil",
+    "dividerStyles": {
+      "line": "Linje",
+      "space": "Mellanrum"
+    },
+    "dividerLabel": "Etikett",
+    "editDivider": "Redigera avdelare"
   },
   "images": {
     "viewer": "Bild",

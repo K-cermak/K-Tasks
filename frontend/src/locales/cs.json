@@ -986,7 +986,15 @@
       "embedding": "Mnoho webů vložení nepovoluje a prohlížeč to nehlásí: blok zůstane prázdný. „Otevřít v novém okně“ funguje vždy.",
       "signIn": "Přihlášení uvnitř bloku obvykle selže, protože prohlížeče blokují cookies jiných webů. Výjimkou jsou služby na stejné doméně jako tato aplikace, například ha.example.com vedle tasks.example.com.",
       "offline": "Offline blok zobrazuje jen svůj název a odkaz."
-    }
+    },
+    "noIcon": "Bez ikony",
+    "dividerStyle": "Styl",
+    "dividerStyles": {
+      "line": "Čára",
+      "space": "Mezera"
+    },
+    "dividerLabel": "Popisek",
+    "editDivider": "Upravit oddělovač"
   },
   "images": {
     "viewer": "Obrázek",
