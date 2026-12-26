@@ -2,7 +2,7 @@
 
 A self-hosted, open-source app for datasets and overview pages: small Notion-like databases (to-do lists, shopping, books, films, a wishlist, recipes, projects) shown as lists, tables, boards and galleries, and pages that lay them out in rows and columns of blocks. Installable on phones as a PWA with full offline editing. It is the third app of the owner's family, after K-Notes (quick notes) and K-Calendar (events in time), and sits between them: longer-running things and overviews. "K-Tasks" is a working name. It lives only in `branding.json`; never hard-code it anywhere else.
 
-Read `docs/SPEC.md` before writing code. It is the product and architecture specification and the source of truth for behaviour, the data model and the sync protocol. The build plan with milestones is `private/PLAN.md`: work through it in order, and stop after each milestone and report.
+Read `docs/SPEC.md` before writing code. It is the product and architecture specification and the source of truth for behaviour, the data model and the sync protocol.
 
 The decisions in the SPEC were made with the project owner. Do not swap out the stack or re-open them (SQLite, SSE, one process, field-level merge with conflict copies, views evaluated in the browser, the page layout of rows, columns and blocks). If the SPEC is silent, wrong, contradicts itself, or cannot work, stop, say so and propose a change to the SPEC before coding around it, however small the deviation. Anything listed under "Out of scope" stays out, even when it looks easy to add.
 
