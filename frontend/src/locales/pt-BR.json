@@ -298,7 +298,8 @@
     "upcoming": "Próximos",
     "starred": "Favoritos",
     "pages": "Páginas",
-    "datasets": "Conjuntos de dados"
+    "datasets": "Conjuntos de dados",
+    "offlineScreen": "Esta tela ainda não pode ser aberta offline."
   },
   "topbar": {
     "menu": "Menu principal",

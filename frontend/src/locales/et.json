@@ -298,7 +298,8 @@
     "upcoming": "Tulemas",
     "starred": "Tärniga",
     "pages": "Lehed",
-    "datasets": "Andmekogumid"
+    "datasets": "Andmekogumid",
+    "offlineScreen": "Seda vaadet ei saa veel võrguühenduseta avada."
   },
   "topbar": {
     "menu": "Peamenüü",

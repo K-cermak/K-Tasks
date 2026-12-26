@@ -56,3 +56,19 @@ test('the count of unsent changes sits on the sync icon without moving the searc
   await context.setOffline(false)
   await expect(page.getByTestId('unsent')).toHaveCount(0)
 })
+
+test('a screen not opened yet still opens offline', async ({ browser }) => {
+  const { context, page } = await signedIn(browser, await newUser(browser))
+  // The screens are fetched once the app is idle after starting.
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        performance.getEntriesByType('resource').some((e) => e.name.includes('TrashView')),
+      ),
+    )
+    .toBe(true)
+  await context.setOffline(true)
+  await page.getByTestId('drawer').getByRole('link', { name: 'Trash' }).click()
+  await expect(page.getByTestId('trash')).toBeVisible()
+  await context.setOffline(false)
+})

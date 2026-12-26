@@ -298,7 +298,8 @@
     "upcoming": "Yaklaşanlar",
     "starred": "Yıldızlılar",
     "pages": "Sayfalar",
-    "datasets": "Veri kümeleri"
+    "datasets": "Veri kümeleri",
+    "offlineScreen": "Bu ekran henüz çevrimdışı açılamıyor."
   },
   "topbar": {
     "menu": "Ana menü",

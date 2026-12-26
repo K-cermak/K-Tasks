@@ -298,7 +298,8 @@
     "upcoming": "Prihajajoče",
     "starred": "Z zvezdico",
     "pages": "Strani",
-    "datasets": "Zbirke podatkov"
+    "datasets": "Zbirke podatkov",
+    "offlineScreen": "Tega zaslona še ni mogoče odpreti brez povezave."
   },
   "topbar": {
     "menu": "Glavni meni",

@@ -298,7 +298,8 @@
     "upcoming": "Nadchodzące",
     "starred": "Z gwiazdką",
     "pages": "Strony",
-    "datasets": "Zbiory danych"
+    "datasets": "Zbiory danych",
+    "offlineScreen": "Tego ekranu nie można jeszcze otworzyć offline."
   },
   "topbar": {
     "menu": "Menu główne",

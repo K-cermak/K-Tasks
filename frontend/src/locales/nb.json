@@ -298,7 +298,8 @@
     "upcoming": "Kommende",
     "starred": "Stjernemerkede",
     "pages": "Sider",
-    "datasets": "Datasett"
+    "datasets": "Datasett",
+    "offlineScreen": "Denne skjermen kan ikke åpnes uten nett ennå."
   },
   "topbar": {
     "menu": "Hovedmeny",

@@ -298,7 +298,8 @@
     "upcoming": "Sắp tới",
     "starred": "Đã gắn sao",
     "pages": "Trang",
-    "datasets": "Bộ dữ liệu"
+    "datasets": "Bộ dữ liệu",
+    "offlineScreen": "Chưa thể mở màn hình này khi ngoại tuyến."
   },
   "topbar": {
     "menu": "Trình đơn chính",

@@ -298,7 +298,8 @@
     "upcoming": "Mendatang",
     "starred": "Berbintang",
     "pages": "Halaman",
-    "datasets": "Dataset"
+    "datasets": "Dataset",
+    "offlineScreen": "Layar ini belum bisa dibuka secara offline."
   },
   "topbar": {
     "menu": "Menu utama",

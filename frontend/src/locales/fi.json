@@ -298,7 +298,8 @@
     "upcoming": "Tulossa",
     "starred": "Tähdellä merkityt",
     "pages": "Sivut",
-    "datasets": "Tietojoukot"
+    "datasets": "Tietojoukot",
+    "offlineScreen": "Tätä näkymää ei voi vielä avata offline-tilassa."
   },
   "topbar": {
     "menu": "Päävalikko",

@@ -298,7 +298,8 @@
     "upcoming": "Properament",
     "starred": "Amb estrella",
     "pages": "Pàgines",
-    "datasets": "Conjunts de dades"
+    "datasets": "Conjunts de dades",
+    "offlineScreen": "Aquesta pantalla encara no es pot obrir sense connexió."
   },
   "topbar": {
     "menu": "Menú principal",

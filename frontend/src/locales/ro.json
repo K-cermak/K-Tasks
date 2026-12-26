@@ -298,7 +298,8 @@
     "upcoming": "Următoarele",
     "starred": "Cu stea",
     "pages": "Pagini",
-    "datasets": "Seturi de date"
+    "datasets": "Seturi de date",
+    "offlineScreen": "Acest ecran nu poate fi deschis încă offline."
   },
   "topbar": {
     "menu": "Meniu principal",

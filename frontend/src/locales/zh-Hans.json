@@ -298,7 +298,8 @@
     "upcoming": "即将到来",
     "starred": "已加星标",
     "pages": "页面",
-    "datasets": "数据集"
+    "datasets": "数据集",
+    "offlineScreen": "此界面暂时无法离线打开。"
   },
   "topbar": {
     "menu": "主菜单",

@@ -298,7 +298,8 @@
     "upcoming": "À venir",
     "starred": "Favoris",
     "pages": "Pages",
-    "datasets": "Jeux de données"
+    "datasets": "Jeux de données",
+    "offlineScreen": "Cet écran ne peut pas encore s'ouvrir hors ligne."
   },
   "topbar": {
     "menu": "Menu principal",

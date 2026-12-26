@@ -298,7 +298,8 @@
     "upcoming": "Gaidāmie",
     "starred": "Ar zvaigznīti",
     "pages": "Lapas",
-    "datasets": "Datu kopas"
+    "datasets": "Datu kopas",
+    "offlineScreen": "Šo ekrānu vēl nevar atvērt bezsaistē."
   },
   "topbar": {
     "menu": "Galvenā izvēlne",

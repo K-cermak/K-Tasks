@@ -298,7 +298,8 @@
     "upcoming": "今後の予定",
     "starred": "スター付き",
     "pages": "ページ",
-    "datasets": "データセット"
+    "datasets": "データセット",
+    "offlineScreen": "この画面はまだオフラインでは開けません。"
   },
   "topbar": {
     "menu": "メインメニュー",

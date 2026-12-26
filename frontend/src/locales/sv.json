@@ -298,7 +298,8 @@
     "upcoming": "Kommande",
     "starred": "Stjärnmärkta",
     "pages": "Sidor",
-    "datasets": "Datamängder"
+    "datasets": "Datamängder",
+    "offlineScreen": "Den här vyn kan inte öppnas offline än."
   },
   "topbar": {
     "menu": "Huvudmeny",

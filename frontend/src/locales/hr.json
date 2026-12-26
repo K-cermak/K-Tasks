@@ -298,7 +298,8 @@
     "upcoming": "Nadolazeće",
     "starred": "Označeno zvjezdicom",
     "pages": "Stranice",
-    "datasets": "Skupovi podataka"
+    "datasets": "Skupovi podataka",
+    "offlineScreen": "Ovaj zaslon još se ne može otvoriti izvan mreže."
   },
   "topbar": {
     "menu": "Glavni izbornik",

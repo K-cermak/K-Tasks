@@ -298,7 +298,8 @@
     "upcoming": "Artėjantys",
     "starred": "Pažymėti žvaigždute",
     "pages": "Puslapiai",
-    "datasets": "Duomenų rinkiniai"
+    "datasets": "Duomenų rinkiniai",
+    "offlineScreen": "Šio ekrano dar negalima atidaryti neprisijungus."
   },
   "topbar": {
     "menu": "Pagrindinis meniu",

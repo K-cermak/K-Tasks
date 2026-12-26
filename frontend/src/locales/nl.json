@@ -298,7 +298,8 @@
     "upcoming": "Binnenkort",
     "starred": "Met ster",
     "pages": "Pagina’s",
-    "datasets": "Datasets"
+    "datasets": "Datasets",
+    "offlineScreen": "Dit scherm kan nog niet offline worden geopend."
   },
   "topbar": {
     "menu": "Hoofdmenu",

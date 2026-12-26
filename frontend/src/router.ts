@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { installLayers, layersSettled } from '@/history'
+import { i18n } from '@/i18n'
+import { useSnackbarStore } from '@/stores/snackbar'
 import { useInstanceStore } from '@/stores/instance'
 import { useSessionStore } from '@/stores/session'
 
@@ -148,6 +150,33 @@ export const router = createRouter({
 })
 
 installLayers(router)
+
+// The screens load on demand. On a first visit the service worker has not cached them yet, so a
+// screen not opened before could not open offline: fetching them once the app is idle keeps them
+// all at hand, and a screen that still fails says why instead of the click doing nothing.
+function prefetchScreens(): void {
+  for (const record of router.getRoutes()) {
+    if (record.meta.public || record.meta.admin) continue
+    const load = record.components?.default
+    // A lazy route's component is a loader without parameters.
+    if (typeof load === 'function' && load.length === 0) {
+      void (load as () => Promise<unknown>)().catch(() => {})
+    }
+  }
+}
+void router.isReady().then(() => {
+  if ('requestIdleCallback' in window) requestIdleCallback(prefetchScreens, { timeout: 5000 })
+  else setTimeout(prefetchScreens, 2000)
+})
+router.onError((error: unknown) => {
+  // The browsers word it differently, but each mentions the module that failed to load.
+  if (error instanceof TypeError && /module/i.test(error.message)) {
+    useSnackbarStore().show(i18n.global.t('nav.offlineScreen'))
+  } else {
+    // With a handler set the router no longer reports errors itself.
+    console.error(error)
+  }
+})
 
 const LAST_PLACE = 'last-place'
 const PLACES = new Set(['today', 'upcoming', 'starred', 'dataset', 'page', 'archive', 'trash'])

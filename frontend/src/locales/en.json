@@ -298,7 +298,8 @@
     "upcoming": "Upcoming",
     "starred": "Starred",
     "pages": "Pages",
-    "datasets": "Datasets"
+    "datasets": "Datasets",
+    "offlineScreen": "This screen can't open offline yet."
   },
   "topbar": {
     "menu": "Main menu",

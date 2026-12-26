@@ -298,7 +298,8 @@
     "upcoming": "Közelgő",
     "starred": "Csillagozott",
     "pages": "Oldalak",
-    "datasets": "Adatkészletek"
+    "datasets": "Adatkészletek",
+    "offlineScreen": "Ez a képernyő még nem nyitható meg offline."
   },
   "topbar": {
     "menu": "Főmenü",

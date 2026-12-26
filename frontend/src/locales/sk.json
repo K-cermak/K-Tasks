@@ -298,7 +298,8 @@
     "upcoming": "Nadchádzajúce",
     "starred": "S hviezdičkou",
     "pages": "Stránky",
-    "datasets": "Množiny údajov"
+    "datasets": "Množiny údajov",
+    "offlineScreen": "Túto obrazovku zatiaľ nemožno otvoriť offline."
   },
   "topbar": {
     "menu": "Hlavná ponuka",

@@ -298,7 +298,8 @@
     "upcoming": "In arrivo",
     "starred": "Preferiti",
     "pages": "Pagine",
-    "datasets": "Dataset"
+    "datasets": "Dataset",
+    "offlineScreen": "Questa schermata non si può ancora aprire offline."
   },
   "topbar": {
     "menu": "Menu principale",

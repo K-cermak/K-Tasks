@@ -298,7 +298,8 @@
     "upcoming": "Kommende",
     "starred": "Med stjerne",
     "pages": "Sider",
-    "datasets": "Datasæt"
+    "datasets": "Datasæt",
+    "offlineScreen": "Denne skærm kan endnu ikke åbnes offline."
   },
   "topbar": {
     "menu": "Hovedmenu",
