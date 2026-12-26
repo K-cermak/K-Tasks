@@ -127,6 +127,11 @@ const forecasts = computed(() => [
   { value: 'days' as const, label: t('pages.weather.days') },
 ])
 const unit = ref<TemperatureUnit>('c')
+const icons = ref<'plain' | 'colored'>('colored')
+const iconStyles = computed(() => [
+  { value: 'plain' as const, label: t('pages.weather.plain') },
+  { value: 'colored' as const, label: t('pages.weather.colored') },
+])
 const units = [
   { value: 'c' as const, label: '°C' },
   { value: 'f' as const, label: '°F' },
@@ -167,6 +172,7 @@ watch(open, (value) => {
     place.value = (block.place ?? null) as Place | null
     forecast.value = block.forecast ? 'days' : 'now'
     unit.value = block.unit === 'f' ? 'f' : 'c'
+    icons.value = block.colored ? 'colored' : 'plain'
     return
   }
   if (block?.kind === 'screen') {
@@ -208,6 +214,7 @@ watch(open, (value) => {
   place.value = null
   forecast.value = 'now'
   unit.value = defaultUnit()
+  icons.value = 'colored'
   linkKind.value = 'page'
   linkTarget.value = library.pages[0]?.id ?? ''
   url.value = 'https://'
@@ -302,6 +309,7 @@ function fields(): Record<string, unknown> {
         place: place.value ? { ...place.value } : null,
         forecast: forecast.value === 'days',
         unit: unit.value,
+        colored: icons.value === 'colored',
       }
     default:
       return { kind: kind.value, text: text.value.trim() }
@@ -470,6 +478,10 @@ const tile =
         <div class="ui-field">
           <span class="ui-label">{{ $t('pages.weather.unit') }}</span>
           <UiSegmented v-model="unit" :options="units" :label="$t('pages.weather.unit')" />
+        </div>
+        <div class="ui-field">
+          <span class="ui-label">{{ $t('pages.weather.icons') }}</span>
+          <UiSegmented v-model="icons" :options="iconStyles" :label="$t('pages.weather.icons')" />
         </div>
       </template>
 

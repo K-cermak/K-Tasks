@@ -189,7 +189,9 @@ def test_a_weather_block_has_a_place_a_forecast_and_a_unit(device: Device) -> No
         "block",
         {"page_id": page, "column_id": column, "position": "a0", "kind": "weather", "place": place},
     )
-    assert device.push(device.op("block", block, {"forecast": True, "unit": "f"})) == ["applied"]
+    assert device.push(device.op("block", block, {"forecast": True, "unit": "f", "colored": True})) == [
+        "applied"
+    ]
     for invalid in (
         {"unit": "k"},
         {"place": {"name": "Brno", "lat": 91, "lon": 0}},
@@ -199,7 +201,7 @@ def test_a_weather_block_has_a_place_a_forecast_and_a_unit(device: Device) -> No
         assert device.push(device.op("block", block, invalid)) == ["rejected:invalid_field"], invalid
     device.pull()
     row = device.row("blocks", block)
-    assert (row["place"], row["forecast"], row["unit"]) == (place, True, "f")
+    assert (row["place"], row["forecast"], row["unit"], row["colored"]) == (place, True, "f", True)
     assert device.push(device.op("block", block, kind="purge")) == ["applied"]
     device.pull()
     assert device.row("blocks", block)["place"] is None

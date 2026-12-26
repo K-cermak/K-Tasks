@@ -96,13 +96,17 @@ test('a weather block finds its place by name, shows the forecast and keeps the 
   await expect(weather.getByTestId('weather-description')).toHaveText('Rain')
   await expect(weather.getByTestId('weather-days').locator('li')).toHaveCount(5)
   await expect(weather.getByTestId('weather-updated')).toContainText('Open-Meteo')
+  // A new block has coloured icons: rain is blue.
+  await expect(weather.getByTestId('weather-icon')).toHaveAttribute('style', /--hue-blue/)
 
   await weather.getByTestId('block-menu').click()
   await page.getByRole('menuitem', { name: 'Edit weather' }).click()
   await page.getByRole('radio', { name: '°F' }).click()
   await page.getByRole('radio', { name: 'Now', exact: true }).click()
+  await page.getByRole('radio', { name: 'Plain' }).click()
   await page.getByTestId('add-block-submit').click()
   await expect(weather.getByTestId('weather-temperature')).toHaveText('38°')
+  await expect(weather.getByTestId('weather-icon')).not.toHaveAttribute('style', /--hue/)
   await expect(weather.getByTestId('weather-days')).toHaveCount(0)
 
   // The service fails: the block keeps what it had.

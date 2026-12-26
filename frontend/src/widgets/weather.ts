@@ -69,6 +69,26 @@ export function weatherIcon(kind: WeatherKind, day = true): Component {
   }
 }
 
+/** The palette hue of a coloured icon (SPEC 7.11). */
+export function weatherColor(kind: WeatherKind, day = true): string {
+  switch (kind) {
+    case 'clear':
+    case 'partly':
+      return day ? 'amber' : 'indigo'
+    case 'drizzle':
+    case 'rain':
+    case 'showers':
+      return 'blue'
+    case 'freezing':
+    case 'snow':
+      return 'cyan'
+    case 'thunder':
+      return 'violet'
+    default:
+      return 'graphite'
+  }
+}
+
 export type TemperatureUnit = 'c' | 'f'
 
 /** A temperature the server gave in °C, rounded to whole degrees in the block's unit. */

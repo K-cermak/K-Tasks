@@ -185,6 +185,7 @@ class Block(Synced, ViewFields, Base):
     place: Mapped[Json | None] = mapped_column(JSON)
     forecast: Mapped[bool]
     unit: Mapped[str] = mapped_column(String(1))
+    colored: Mapped[bool]
 
 
 SYNCED_MODELS = (Dataset, Property, Option, Item, Attachment, Page, Row, Column, Block)

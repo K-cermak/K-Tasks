@@ -158,6 +158,7 @@ def upgrade() -> None:
         sa.Column("place", sa.JSON(), nullable=True),
         sa.Column("forecast", sa.Boolean(), nullable=False),
         sa.Column("unit", sa.String(length=1), nullable=False),
+        sa.Column("colored", sa.Boolean(), nullable=False),
         sa.Column("seq", sa.Integer(), nullable=False),
         sa.Column("field_meta", sa.JSON(), nullable=False),
         sa.Column("deleted", sa.Boolean(), nullable=False),

@@ -1341,6 +1341,8 @@ export interface components {
             forecast: boolean;
             /** Unit */
             unit: string;
+            /** Colored */
+            colored: boolean;
         };
         /** CaptchaSettings */
         CaptchaSettings: {

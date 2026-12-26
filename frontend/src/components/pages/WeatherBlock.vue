@@ -5,7 +5,7 @@ import { CloudSun } from '@lucide/vue'
 import { useWeather, type Place } from '@/composables/useWeather'
 import type { LocalBlock } from '@/db/schema'
 import { formatMoment } from '@/display'
-import { temperature, weatherIcon, weatherKind } from '@/widgets/weather'
+import { temperature, weatherColor, weatherIcon, weatherKind } from '@/widgets/weather'
 import UiSpinner from '@/components/ui/UiSpinner.vue'
 
 /**
@@ -19,12 +19,15 @@ const place = computed(() => (props.block.place ?? null) as Place | null)
 const { weather, failed, loading, enabled } = useWeather(place)
 const unit = computed(() => (props.block.unit === 'f' ? 'f' : 'c'))
 const deg = (celsius: number) => temperature(celsius, unit.value, locale.value)
+const tint = (kind: ReturnType<typeof weatherKind>, day = true) =>
+  props.block.colored ? { color: `var(--hue-${weatherColor(kind, day)})` } : undefined
 
 const now = computed(() => {
   const w = weather.value
   if (!w) return null
   const kind = weatherKind(w.current.code)
-  return { kind, icon: weatherIcon(kind, w.current.is_day), today: w.days[0] }
+  const day = w.current.is_day
+  return { kind, day, icon: weatherIcon(kind, day), today: w.days[0] }
 })
 const days = computed(() =>
   (weather.value?.days ?? []).slice(1, 6).map((day) => {
@@ -51,7 +54,12 @@ const highLow = (high: number, low: number) =>
       :class="enabled && 'border-b border-line'"
     >
       <slot name="grip" />
-      <component :is="now?.icon ?? CloudSun" :size="16" class="shrink-0 text-muted" />
+      <component
+        :is="now?.icon ?? CloudSun"
+        :size="16"
+        class="shrink-0 text-muted"
+        :style="now && tint(now.kind, now.day)"
+      />
       <span class="min-w-0 truncate font-medium" data-testid="weather-place">{{
         place?.name
       }}</span>
@@ -66,8 +74,15 @@ const highLow = (high: number, low: number) =>
       :style="stretch ? { minHeight: `${height}px` } : { height: `${height}px` }"
     >
       <template v-if="now && weather">
-        <div class="flex items-center gap-4 p-4" data-testid="weather-now">
-          <component :is="now.icon" :size="44" :stroke-width="1.5" class="shrink-0" />
+        <div class="flex flex-1 items-center justify-center gap-4 p-4" data-testid="weather-now">
+          <component
+            :is="now.icon"
+            :size="44"
+            :stroke-width="1.5"
+            class="shrink-0"
+            :style="tint(now.kind, now.day)"
+            data-testid="weather-icon"
+          />
           <span
             class="text-[calc(var(--type)*2.75)] leading-none font-semibold tracking-[-0.02em] tabular-nums"
             data-testid="weather-temperature"
@@ -105,13 +120,14 @@ const highLow = (high: number, low: number) =>
               :stroke-width="1.5"
               role="img"
               :aria-label="$t(`pages.weather.kinds.${day.kind}`)"
+              :style="tint(day.kind)"
             />
             <span class="tabular-nums" :aria-label="highLow(day.high, day.low)">
               {{ deg(day.high) }} <span class="text-muted">{{ deg(day.low) }}</span>
             </span>
           </li>
         </ol>
-        <p class="ui-meta mt-auto truncate px-4 pt-1 pb-2" data-testid="weather-updated">
+        <p class="ui-meta truncate px-4 pt-1 pb-2 text-center" data-testid="weather-updated">
           {{ $t('pages.weather.updated', { time: formatMoment(weather.fetched_at) }) }} ·
           <a
             href="https://open-meteo.com/"

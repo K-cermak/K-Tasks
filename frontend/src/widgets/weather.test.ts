@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CloudMoon, CloudSun, Sun } from '@lucide/vue'
-import { defaultUnit, temperature, weatherIcon, weatherKind } from './weather'
+import { defaultUnit, temperature, weatherColor, weatherIcon, weatherKind } from './weather'
 
 describe('weather', () => {
   it('folds the weather codes into a few kinds', () => {
@@ -19,6 +19,15 @@ describe('weather', () => {
     expect(weatherIcon('clear')).toBe(Sun)
     expect(weatherIcon('partly', true)).toBe(CloudSun)
     expect(weatherIcon('partly', false)).toBe(CloudMoon)
+  })
+
+  it('colours the icons by the weather', () => {
+    expect(weatherColor('clear')).toBe('amber')
+    expect(weatherColor('partly', false)).toBe('indigo')
+    expect(weatherColor('showers')).toBe('blue')
+    expect(weatherColor('snow')).toBe('cyan')
+    expect(weatherColor('thunder')).toBe('violet')
+    expect(weatherColor('fog')).toBe('graphite')
   })
 
   it('writes temperatures in the chosen unit', () => {
