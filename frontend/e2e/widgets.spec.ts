@@ -40,11 +40,15 @@ test('a clock block shows the time, digital or analog, with seconds and in anoth
   await page.request.patch('/api/v1/me', { data: { timezone: 'Europe/Prague' } })
   await page.reload()
   await overview(page)
-  await addBlock(page, 'clock', async () => {
-    await page.getByTestId('clock-seconds').click()
-  })
+  await addBlock(page, 'clock', async () => {})
   const clock = page.locator('[data-kind=clock]')
   await expect(clock.getByTestId('clock-label')).toHaveText('Prague')
+  await expect(clock.getByTestId('clock-time')).toHaveText(/^\d{1,2}:\d{2}$/)
+  // Turning the seconds on later starts them at once, not at the next minute.
+  await clock.getByTestId('block-menu').click()
+  await page.getByRole('menuitem', { name: 'Edit clock' }).click()
+  await page.getByTestId('clock-seconds').click()
+  await page.getByTestId('add-block-submit').click()
   await expect(clock.getByTestId('clock-time')).toHaveText(/^\d{1,2}:\d{2}:\d{2}$/)
   const first = await clock.getByTestId('clock-time').textContent()
   await expect(clock.getByTestId('clock-time')).not.toHaveText(first!, { timeout: 3000 })

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Clock } from '@lucide/vue'
 import type { LocalBlock } from '@/db/schema'
@@ -31,6 +31,8 @@ function restart(): void {
   clearTimeout(timer)
   tick()
 }
+// Turning the seconds on must not wait for the minute the clock is asleep for.
+watch(seconds, restart)
 onMounted(() => {
   tick()
   document.addEventListener('visibilitychange', restart)
