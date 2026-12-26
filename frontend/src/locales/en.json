@@ -70,7 +70,8 @@
     "title": "Administration",
     "invite": {
       "title": "Invite people",
-      "description": "The app sends no e-mail. Create a link and pass it on; it works once and expires after 7 days.",
+      "description": "Create a link and pass it on; it works once and expires after 7 days.",
+      "descriptionEmail": "Create a link and pass it on, or enter an e-mail address to send it there too. It works once and expires after 7 days.",
       "email": "E-mail address (optional)",
       "create": "Create invite link",
       "copy": "Copy link",

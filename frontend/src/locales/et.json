@@ -70,7 +70,8 @@
     "title": "Haldus",
     "invite": {
       "title": "Kutsu inimesi",
-      "description": "Rakendus ei saada e-kirju. Loo link ja anna see edasi; see töötab ühe korra ja aegub 7 päeva pärast.",
+      "description": "Loo link ja anna see edasi; see töötab ühe korra ja aegub 7 päeva pärast.",
+      "descriptionEmail": "Loo link ja anna see edasi või sisesta e-posti aadress, et see ka sinna saata. See töötab ühe korra ja aegub 7 päeva pärast.",
       "email": "E-posti aadress (valikuline)",
       "create": "Loo kutselink",
       "copy": "Kopeeri link",

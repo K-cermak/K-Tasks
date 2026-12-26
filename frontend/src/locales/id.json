@@ -70,7 +70,8 @@
     "title": "Administrasi",
     "invite": {
       "title": "Undang orang",
-      "description": "Aplikasi ini tidak mengirim email. Buat link lalu bagikan; link hanya berlaku sekali dan kedaluwarsa setelah 7 hari.",
+      "description": "Buat link lalu bagikan; link hanya berlaku sekali dan kedaluwarsa setelah 7 hari.",
+      "descriptionEmail": "Buat link lalu bagikan, atau masukkan alamat email agar link juga dikirim ke sana. Link hanya berlaku sekali dan kedaluwarsa setelah 7 hari.",
       "email": "Alamat email (opsional)",
       "create": "Buat link undangan",
       "copy": "Salin link",

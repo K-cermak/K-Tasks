@@ -70,7 +70,8 @@
     "title": "Verwaltung",
     "invite": {
       "title": "Personen einladen",
-      "description": "Die App versendet keine E-Mails. Erstelle einen Link und gib ihn weiter; er funktioniert einmal und läuft nach 7 Tagen ab.",
+      "description": "Erstelle einen Link und gib ihn weiter; er funktioniert einmal und läuft nach 7 Tagen ab.",
+      "descriptionEmail": "Erstelle einen Link und gib ihn weiter, oder gib eine E-Mail-Adresse ein, um ihn auch dorthin zu senden. Er funktioniert einmal und läuft nach 7 Tagen ab.",
       "email": "E-Mail-Adresse (optional)",
       "create": "Einladungslink erstellen",
       "copy": "Link kopieren",

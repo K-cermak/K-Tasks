@@ -70,7 +70,8 @@
     "title": "Amministrazione",
     "invite": {
       "title": "Invita persone",
-      "description": "L’app non invia email. Crea un link e condividilo: funziona una sola volta e scade dopo 7 giorni.",
+      "description": "Crea un link e condividilo: funziona una sola volta e scade dopo 7 giorni.",
+      "descriptionEmail": "Crea un link e condividilo, oppure inserisci un indirizzo email per inviarlo anche lì. Funziona una sola volta e scade dopo 7 giorni.",
       "email": "Indirizzo email (facoltativo)",
       "create": "Crea link di invito",
       "copy": "Copia link",

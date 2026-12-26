@@ -70,7 +70,8 @@
     "title": "Ylläpito",
     "invite": {
       "title": "Kutsu käyttäjiä",
-      "description": "Sovellus ei lähetä sähköpostia. Luo linkki ja välitä se eteenpäin. Se toimii kerran ja vanhenee 7 päivän kuluttua.",
+      "description": "Luo linkki ja välitä se eteenpäin. Se toimii kerran ja vanhenee 7 päivän kuluttua.",
+      "descriptionEmail": "Luo linkki ja välitä se eteenpäin tai anna sähköpostiosoite, niin linkki lähetetään myös sinne. Se toimii kerran ja vanhenee 7 päivän kuluttua.",
       "email": "Sähköpostiosoite (valinnainen)",
       "create": "Luo kutsulinkki",
       "copy": "Kopioi linkki",

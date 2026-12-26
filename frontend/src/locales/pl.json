@@ -70,7 +70,8 @@
     "title": "Administracja",
     "invite": {
       "title": "Zaproś osoby",
-      "description": "Aplikacja nie wysyła e-maili. Utwórz link i przekaż go dalej; działa jeden raz i wygasa po 7 dniach.",
+      "description": "Utwórz link i przekaż go dalej; działa jeden raz i wygasa po 7 dniach.",
+      "descriptionEmail": "Utwórz link i przekaż go dalej albo wpisz adres e-mail, aby wysłać go również tam. Działa jeden raz i wygasa po 7 dniach.",
       "email": "Adres e-mail (opcjonalnie)",
       "create": "Utwórz link z zaproszeniem",
       "copy": "Kopiuj link",

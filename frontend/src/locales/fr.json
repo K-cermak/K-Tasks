@@ -70,7 +70,8 @@
     "title": "Administration",
     "invite": {
       "title": "Inviter des personnes",
-      "description": "L’application n’envoie aucun e-mail. Créez un lien et transmettez-le ; il ne fonctionne qu’une fois et expire au bout de 7 jours.",
+      "description": "Créez un lien et transmettez-le ; il ne fonctionne qu’une fois et expire au bout de 7 jours.",
+      "descriptionEmail": "Créez un lien et transmettez-le, ou saisissez une adresse e-mail pour l’y envoyer également. Il ne fonctionne qu’une fois et expire au bout de 7 jours.",
       "email": "Adresse e-mail (facultatif)",
       "create": "Créer un lien d’invitation",
       "copy": "Copier le lien",

@@ -70,7 +70,8 @@
     "title": "Administração",
     "invite": {
       "title": "Convidar pessoas",
-      "description": "A aplicação não envia emails. Crie um link e partilhe-o: funciona uma vez e expira ao fim de 7 dias.",
+      "description": "Crie um link e partilhe-o: funciona uma vez e expira ao fim de 7 dias.",
+      "descriptionEmail": "Crie um link e partilhe-o, ou introduza um endereço de email para o enviar também para lá. Funciona uma vez e expira ao fim de 7 dias.",
       "email": "Endereço de email (opcional)",
       "create": "Criar link de convite",
       "copy": "Copiar link",

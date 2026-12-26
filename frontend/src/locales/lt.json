@@ -70,7 +70,8 @@
     "title": "Administravimas",
     "invite": {
       "title": "Kviesti žmones",
-      "description": "Programa nesiunčia el. laiškų. Sukurkite nuorodą ir perduokite ją; ji veikia vieną kartą ir nustoja galioti po 7 dienų.",
+      "description": "Sukurkite nuorodą ir perduokite ją; ji veikia vieną kartą ir nustoja galioti po 7 dienų.",
+      "descriptionEmail": "Sukurkite nuorodą ir perduokite ją arba įveskite el. pašto adresą, kad ji būtų išsiųsta ir ten. Ji veikia vieną kartą ir nustoja galioti po 7 dienų.",
       "email": "El. pašto adresas (nebūtina)",
       "create": "Sukurti pakvietimo nuorodą",
       "copy": "Kopijuoti nuorodą",

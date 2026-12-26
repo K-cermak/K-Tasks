@@ -70,7 +70,8 @@
     "title": "Adminisztráció",
     "invite": {
       "title": "Felhasználók meghívása",
-      "description": "Az alkalmazás nem küld e-mailt. Hozz létre egy linket, és add tovább; egyszer használható, és 7 nap múlva lejár.",
+      "description": "Hozz létre egy linket, és add tovább; egyszer használható, és 7 nap múlva lejár.",
+      "descriptionEmail": "Hozz létre egy linket, és add tovább, vagy adj meg egy e-mail-címet, hogy oda is elküldjük. Egyszer használható, és 7 nap múlva lejár.",
       "email": "E-mail-cím (nem kötelező)",
       "create": "Meghívólink létrehozása",
       "copy": "Link másolása",

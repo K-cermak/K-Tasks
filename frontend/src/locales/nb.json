@@ -70,7 +70,8 @@
     "title": "Administrasjon",
     "invite": {
       "title": "Inviter personer",
-      "description": "Appen sender ingen e-post. Opprett en lenke og del den videre. Den fungerer én gang og utløper etter 7 dager.",
+      "description": "Opprett en lenke og del den videre. Den fungerer én gang og utløper etter 7 dager.",
+      "descriptionEmail": "Opprett en lenke og del den videre, eller skriv inn en e-postadresse for å sende den dit også. Den fungerer én gang og utløper etter 7 dager.",
       "email": "E-postadresse (valgfritt)",
       "create": "Opprett invitasjonslenke",
       "copy": "Kopier lenken",

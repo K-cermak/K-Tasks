@@ -70,7 +70,8 @@
     "title": "Quản trị",
     "invite": {
       "title": "Mời người khác",
-      "description": "Ứng dụng không gửi email. Hãy tạo đường liên kết rồi chuyển cho người nhận; đường liên kết chỉ dùng được một lần và hết hạn sau 7 ngày.",
+      "description": "Hãy tạo đường liên kết rồi chuyển cho người nhận; đường liên kết chỉ dùng được một lần và hết hạn sau 7 ngày.",
+      "descriptionEmail": "Tạo đường liên kết rồi chuyển cho người khác, hoặc nhập địa chỉ email để gửi đường liên kết đến đó. Đường liên kết chỉ dùng được một lần và hết hạn sau 7 ngày.",
       "email": "Địa chỉ email (không bắt buộc)",
       "create": "Tạo đường liên kết mời",
       "copy": "Sao chép đường liên kết",

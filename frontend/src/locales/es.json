@@ -70,7 +70,8 @@
     "title": "Administración",
     "invite": {
       "title": "Invitar a personas",
-      "description": "La app no envía correos. Crea un enlace y compártelo: funciona una sola vez y caduca a los 7 días.",
+      "description": "Crea un enlace y compártelo: funciona una sola vez y caduca a los 7 días.",
+      "descriptionEmail": "Crea un enlace y compártelo, o introduce un correo electrónico para enviarlo también allí. Funciona una sola vez y caduca a los 7 días.",
       "email": "Correo electrónico (opcional)",
       "create": "Crear enlace de invitación",
       "copy": "Copiar enlace",

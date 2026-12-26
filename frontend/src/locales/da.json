@@ -70,7 +70,8 @@
     "title": "Administration",
     "invite": {
       "title": "Inviter personer",
-      "description": "Appen sender ingen e-mails. Opret et link, og giv det videre; det virker én gang og udløber efter 7 dage.",
+      "description": "Opret et link, og giv det videre; det virker én gang og udløber efter 7 dage.",
+      "descriptionEmail": "Opret et link, og giv det videre, eller indtast en e-mailadresse for også at sende det dertil. Det virker én gang og udløber efter 7 dage.",
       "email": "E-mailadresse (valgfri)",
       "create": "Opret invitationslink",
       "copy": "Kopiér link",

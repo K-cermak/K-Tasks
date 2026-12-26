@@ -15,6 +15,7 @@ import type { components } from '@/api/schema'
 import { useSubmit } from '@/composables/useSubmit'
 import { formatBytes } from '@/format'
 import { useConfirmStore } from '@/stores/confirm'
+import { useInstanceStore } from '@/stores/instance'
 import { useSessionStore } from '@/stores/session'
 import { useSnackbarStore } from '@/stores/snackbar'
 import { iconButton, menuItem, menuPanel } from '@/components/ui/menu'
@@ -28,6 +29,7 @@ const i18n = useI18n()
 const session = useSessionStore()
 const confirm = useConfirmStore()
 const snackbar = useSnackbarStore()
+const instance = useInstanceStore()
 const users = ref<AdminUser[]>([])
 const invites = ref<PendingInvite[]>([])
 const resetLink = ref<{ user: AdminUser; link: CreatedLink } | null>(null)
@@ -187,7 +189,15 @@ onMounted(refresh)
 
   <section class="flex flex-col gap-4">
     <h2 class="ui-section-title">{{ $t('admin.invite.title') }}</h2>
-    <p class="text-muted">{{ $t('admin.invite.description') }}</p>
+    <p class="text-muted">
+      {{
+        $t(
+          instance.config?.email_enabled
+            ? 'admin.invite.descriptionEmail'
+            : 'admin.invite.description',
+        )
+      }}
+    </p>
     <form @submit.prevent="createInvite">
       <UiField :label="$t('admin.invite.email')" for="invite-email">
         <div class="ui-input-row">

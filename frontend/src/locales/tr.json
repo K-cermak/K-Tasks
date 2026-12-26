@@ -70,7 +70,8 @@
     "title": "Yönetim",
     "invite": {
       "title": "Kişileri davet edin",
-      "description": "Uygulama e-posta göndermez. Bir bağlantı oluşturup iletin; bağlantı bir kez çalışır ve 7 gün sonra geçerliliğini yitirir.",
+      "description": "Bir bağlantı oluşturup iletin; bağlantı bir kez çalışır ve 7 gün sonra geçerliliğini yitirir.",
+      "descriptionEmail": "Bir bağlantı oluşturup iletin veya bağlantının oraya da gönderilmesi için bir e-posta adresi girin. Bağlantı bir kez çalışır ve 7 gün sonra geçerliliğini yitirir.",
       "email": "E-posta adresi (isteğe bağlı)",
       "create": "Davet bağlantısı oluştur",
       "copy": "Bağlantıyı kopyala",

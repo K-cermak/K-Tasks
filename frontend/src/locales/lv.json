@@ -70,7 +70,8 @@
     "title": "Administrēšana",
     "invite": {
       "title": "Uzaicināt cilvēkus",
-      "description": "Lietotne nesūta e-pastus. Izveidojiet saiti un nododiet to tālāk; tā darbojas vienu reizi un zaudē derīgumu pēc 7 dienām.",
+      "description": "Izveidojiet saiti un nododiet to tālāk; tā darbojas vienu reizi un zaudē derīgumu pēc 7 dienām.",
+      "descriptionEmail": "Izveidojiet saiti un nododiet to tālāk vai ievadiet e-pasta adresi, lai to nosūtītu arī uz turieni. Tā darbojas vienu reizi un zaudē derīgumu pēc 7 dienām.",
       "email": "E-pasta adrese (nav obligāta)",
       "create": "Izveidot uzaicinājuma saiti",
       "copy": "Kopēt saiti",

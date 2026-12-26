@@ -70,7 +70,8 @@
     "title": "Administració",
     "invite": {
       "title": "Convida persones",
-      "description": "L’aplicació no envia cap correu. Crea un enllaç i passa’l; funciona una sola vegada i caduca al cap de 7 dies.",
+      "description": "Crea un enllaç i passa’l; funciona una sola vegada i caduca al cap de 7 dies.",
+      "descriptionEmail": "Crea un enllaç i passa’l, o introdueix una adreça electrònica per enviar-lo-hi també. Funciona una sola vegada i caduca al cap de 7 dies.",
       "email": "Adreça electrònica (opcional)",
       "create": "Crea un enllaç d’invitació",
       "copy": "Copia l’enllaç",

@@ -70,7 +70,8 @@
     "title": "Administration",
     "invite": {
       "title": "Bjud in personer",
-      "description": "Appen skickar ingen e-post. Skapa en länk och skicka den vidare. Den fungerar en gång och upphör efter 7 dagar.",
+      "description": "Skapa en länk och skicka den vidare. Den fungerar en gång och upphör efter 7 dagar.",
+      "descriptionEmail": "Skapa en länk och skicka den vidare, eller ange en e-postadress för att även skicka den dit. Den fungerar en gång och upphör efter 7 dagar.",
       "email": "E-postadress (valfritt)",
       "create": "Skapa inbjudningslänk",
       "copy": "Kopiera länk",

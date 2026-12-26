@@ -70,7 +70,8 @@
     "title": "Beheer",
     "invite": {
       "title": "Mensen uitnodigen",
-      "description": "De app verstuurt geen e-mail. Maak een link en geef die door; hij werkt één keer en verloopt na 7 dagen.",
+      "description": "Maak een link en geef die door; hij werkt één keer en verloopt na 7 dagen.",
+      "descriptionEmail": "Maak een link en geef die door, of voer een e-mailadres in om hem daar ook naartoe te sturen. Hij werkt één keer en verloopt na 7 dagen.",
       "email": "E-mailadres (optioneel)",
       "create": "Uitnodigingslink maken",
       "copy": "Link kopiëren",

@@ -70,7 +70,8 @@
     "title": "Administracija",
     "invite": {
       "title": "Pozovite osobe",
-      "description": "Aplikacija ne šalje e-poštu. Izradite poveznicu i proslijedite je; vrijedi jednom i istječe nakon 7 dana.",
+      "description": "Izradite poveznicu i proslijedite je; vrijedi jednom i istječe nakon 7 dana.",
+      "descriptionEmail": "Izradite poveznicu i proslijedite je ili unesite adresu e-pošte da bi se poslala i onamo. Vrijedi jednom i istječe nakon 7 dana.",
       "email": "Adresa e-pošte (nije obavezno)",
       "create": "Izradi pozivnu poveznicu",
       "copy": "Kopiraj poveznicu",

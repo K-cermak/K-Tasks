@@ -70,7 +70,8 @@
     "title": "Správa",
     "invite": {
       "title": "Pozvať ľudí",
-      "description": "Aplikácia neposiela e-maily. Vytvorte odkaz a odovzdajte ho ďalej; dá sa použiť raz a o 7 dní vyprší.",
+      "description": "Vytvorte odkaz a odovzdajte ho ďalej; dá sa použiť raz a o 7 dní vyprší.",
+      "descriptionEmail": "Vytvorte odkaz a odovzdajte ho ďalej, alebo zadajte e-mailovú adresu a odkaz sa pošle aj na ňu. Dá sa použiť raz a o 7 dní vyprší.",
       "email": "E-mailová adresa (nepovinné)",
       "create": "Vytvoriť odkaz s pozvánkou",
       "copy": "Kopírovať odkaz",

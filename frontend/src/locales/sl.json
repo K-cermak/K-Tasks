@@ -70,7 +70,8 @@
     "title": "Skrbništvo",
     "invite": {
       "title": "Povabite druge",
-      "description": "Aplikacija ne pošilja e-pošte. Ustvarite povezavo in jo posredujte naprej; deluje enkrat in poteče po 7 dneh.",
+      "description": "Ustvarite povezavo in jo posredujte naprej; deluje enkrat in poteče po 7 dneh.",
+      "descriptionEmail": "Ustvarite povezavo in jo posredujte naprej ali vnesite e-poštni naslov, da jo pošljete tudi tja. Deluje enkrat in poteče po 7 dneh.",
       "email": "E-poštni naslov (neobvezno)",
       "create": "Ustvari povezavo za povabilo",
       "copy": "Kopiraj povezavo",

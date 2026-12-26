@@ -70,7 +70,8 @@
     "title": "Administrare",
     "invite": {
       "title": "Invitați persoane",
-      "description": "Aplicația nu trimite e-mailuri. Creați un link și transmiteți-l; funcționează o singură dată și expiră după 7 zile.",
+      "description": "Creați un link și transmiteți-l; funcționează o singură dată și expiră după 7 zile.",
+      "descriptionEmail": "Creați un link și transmiteți-l sau introduceți o adresă de e-mail pentru a-l trimite și acolo. Funcționează o singură dată și expiră după 7 zile.",
       "email": "Adresă de e-mail (opțional)",
       "create": "Creați un link de invitație",
       "copy": "Copiați linkul",
