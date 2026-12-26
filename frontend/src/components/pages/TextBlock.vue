@@ -83,5 +83,6 @@ const color = computed({
     :label="t('pages.kinds.text')"
     :placeholder="t('pages.textPlaceholder')"
     testid="text-block"
+    format-when-active
   />
 </template>

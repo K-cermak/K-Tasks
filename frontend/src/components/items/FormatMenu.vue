@@ -24,7 +24,7 @@ const props = defineProps<{ editor: Editor | undefined }>()
 // Opened with the mouse, the menu leaves focus (and the selection) in the editor, so typing goes
 // on in the new format. Opened from the keyboard it takes focus as usual.
 const byPointer = ref(false)
-const open = ref(false)
+const open = defineModel<boolean>('open', { default: false })
 // On a phone the choices take the place of a toolbar rather than a sheet: a sheet would take the
 // focus from the text, and the keyboard with it.
 const bar = useSheet(open)

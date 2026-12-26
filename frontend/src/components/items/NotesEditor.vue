@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, shallowRef, watch } from 'vue'
+import { onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { JSONContent } from '@tiptap/core'
 import { Editor, EditorContent } from '@tiptap/vue-3'
@@ -22,12 +22,21 @@ const props = withDefaults(
     label?: string
     placeholder?: string
     testid?: string
+    /** Offers the format menu only while the text has focus, for pages with many text blocks. */
+    formatWhenActive?: boolean
   }>(),
   { entity: 'item', label: undefined, placeholder: undefined, testid: 'item-notes' },
 )
 
 const { t } = useI18n()
 let focused = false
+const within = ref(false)
+const formatOpen = ref(false)
+function leave(event: FocusEvent): void {
+  if (!(event.currentTarget as Element).contains(event.relatedTarget as Node | null)) {
+    within.value = false
+  }
+}
 let lastSaved = JSON.stringify(props.body)
 
 // The editor needs one paragraph to put the cursor in.
@@ -85,8 +94,16 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="flex flex-col gap-1">
+  <div class="flex flex-col gap-1" @focusin="within = true" @focusout="leave">
     <EditorContent :editor="editor" class="notes-editor min-h-12" />
-    <FormatMenu v-if="!readonly" :editor="editor" class="self-start" />
+    <!-- Invisible rather than gone, so the block keeps its height as the focus comes and goes.
+         The menu renders no element of its own to take the classes. -->
+    <div
+      v-if="!readonly"
+      class="flex self-start"
+      :class="formatWhenActive && !within && !formatOpen && 'invisible'"
+    >
+      <FormatMenu v-model:open="formatOpen" :editor="editor" />
+    </div>
   </div>
 </template>

@@ -301,11 +301,23 @@ test('a text block is rich text, formatted while editing and read-only while vie
   await expect(text.locator('li')).toHaveCount(2)
   await expect(text.locator('strong')).toHaveText('Bold')
 
+  // Only the block being written in offers its formats.
+  const format = page
+    .locator('[data-kind=text]')
+    .getByRole('button', { name: 'Format', includeHidden: true })
+  await expect(format).toBeVisible()
+  await page.getByTestId('add-block-button').click()
+  await page.getByTestId('kind-text').click()
+  await page.getByTestId('add-block-submit').click()
+  await expect(text.last()).toBeFocused()
+  await expect(format.first()).toBeHidden()
+  await expect(format.last()).toBeVisible()
+
   await page.getByTestId('edit-done').click()
-  await expect(text).toHaveAttribute('contenteditable', 'false')
+  await expect(text.first()).toHaveAttribute('contenteditable', 'false')
   await expect(page.getByRole('button', { name: 'Format' })).toHaveCount(0)
   await page.reload()
-  await expect(page.getByTestId('text-block').locator('li')).toHaveCount(2)
+  await expect(page.getByTestId('text-block').first().locator('li')).toHaveCount(2)
 })
 
 test('a heading gets an icon, and a divider a style and a label', async ({ browser }) => {
