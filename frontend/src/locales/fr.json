@@ -488,7 +488,6 @@
     "color": "Couleur",
     "iconAndColor": "Icône et couleur",
     "template": "Modèle",
-    "templateHint": "Un modèle ne fait que créer les propriétés. Vous pourrez tout modifier ensuite.",
     "myTemplates": "Mes modèles",
     "templateMenu": "Actions pour {name}",
     "renameTemplate": "Renommer le modèle",
@@ -541,8 +540,7 @@
       "name": "Projet"
     },
     "blank": {
-      "name": "Vide",
-      "description": "Seulement un titre ; ajoutez vos propres propriétés."
+      "name": "Vide"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Terminé",
       "due": "Échéance"
     },
-    "doneHint": "Les éléments cochés, ou dont le statut fait partie du groupe Terminé, sont considérés comme terminés : ils passent dans la section Terminé et quittent Aujourd’hui.",
+    "doneHint": "Les éléments cochés, ou dont le statut fait partie du groupe Terminé, sont considérés comme terminés.",
     "dueHint": "L’échéance place les éléments dans Aujourd’hui et À venir, et les rappels s’y réfèrent.",
     "number": {
       "format": "Format",
@@ -749,8 +747,7 @@
       "desc": "Décroissant",
       "remove": "Supprimer le tri",
       "add": "Ajouter un tri",
-      "doneLast": "Éléments terminés à la fin",
-      "hint": "Sans tri, les éléments restent dans l’ordre où vous les faites glisser."
+      "doneLast": "Éléments terminés à la fin"
     },
     "group": {
       "button": "Grouper",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Masquer les groupes vides",
       "shown": "Groupes affichés",
-      "hint": "Les dates se groupent par jour, semaine, mois ou année ; l’échéance aussi en En retard, Aujourd’hui, Demain, Cette semaine et Plus tard.",
       "toggle": "Réduire ou développer le groupe"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Élément mis à la corbeille | {count} éléments mis à la corbeille",
     "moveTo": "Déplacer vers…",
     "moveTitle": "Déplacer « {title} » vers {name} ?",
-    "moveKeeps": "Le titre, les notes, les sous-tâches et les pièces jointes sont déplacés avec l’élément, ainsi que chaque valeur pour laquelle il existe là-bas une propriété de même nom et de même type.",
     "moveDrops": "{name} n’a pas de propriété de même nom et de même type pour :",
     "move": "Déplacer",
     "moved": "Déplacé vers {name} | {count} éléments déplacés vers {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "En retard",
     "todayEmpty": "Aucune échéance aujourd’hui.",
-    "upcomingHint": "De tous les jeux de données avec une échéance",
     "upcomingEmpty": "Rien à venir.",
-    "starredHint": "Favoris pas encore terminés",
     "starredEmpty": "Aucun favori."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Page web",
       "page": "Page"
     },
-    "kindHints": {
-      "dataset": "Une liste, un tableau, un kanban ou une galerie",
-      "heading": "Un titre pour une partie de la page",
-      "text": "Quelques lignes d’explication",
-      "link": "Vers une page, un jeu de données ou un site web",
-      "image": "Une image avec une légende",
-      "web": "Une page intégrée, par exemple un tableau de bord",
-      "divider": "Une ligne horizontale"
-    },
     "newDataset": "Nouveau jeu de données…",
-    "datasetHint": "Le filtre, le tri et les propriétés visibles se règlent dans le bloc. Le même jeu de données peut figurer plusieurs fois sur une page.",
     "linkTo": "Mène à",
     "address": "Adresse",
     "linkTitle": "Titre (facultatif)",
     "editLink": "Modifier le lien",
-    "dividerHint": "Une fine ligne en travers de la colonne, pour séparer des parties de la page sans titre.",
     "headingPlaceholder": "Titre",
     "textPlaceholder": "Écrivez quelque chose…",
-    "dragHint": "Faites glisser un bloc par sa poignée : à côté d’un bloc pour une nouvelle colonne, au-dessus ou en dessous d’un bloc pour le placer dans sa colonne, entre deux rangées pour une nouvelle rangée. L’espace entre les colonnes change leurs proportions, le bord inférieur d’un bloc sa hauteur.",
     "gap": "Faire glisser pour changer les proportions des colonnes",
     "blockMenu": "Actions pour {name}",
     "openDataset": "Ouvrir le jeu de données",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Pièces jointes",
     "add": "Joindre",
-    "empty": "Des images et des fichiers, comme des PDF.",
     "open": "Télécharger {name}",
     "remove": "Retirer {name}",
     "unsupported": "Seuls ces fichiers peuvent être joints : {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "jours avant, à",
     "defaultsMenu": "Rappels par défaut…",
     "defaultsTitle": "Rappels par défaut",
-    "defaultsIntro": "Les éléments reçoivent ces rappels lorsqu’ils obtiennent une échéance pour la première fois. Les rappels d’une échéance avec heure se comptent à partir de cette heure ; ceux d’une date seule correspondent à une heure de la journée.",
+    "defaultsIntro": "Les éléments reçoivent ces rappels lorsqu’ils obtiennent une échéance pour la première fois.",
     "withTime": "Échéance avec heure",
     "withDate": "Échéance sans heure"
   },

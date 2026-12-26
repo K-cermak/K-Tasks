@@ -488,7 +488,6 @@
     "color": "Cor",
     "iconAndColor": "Ícone e cor",
     "template": "Modelo",
-    "templateHint": "Um modelo apenas configura as propriedades. Você pode mudar tudo depois.",
     "myTemplates": "Meus modelos",
     "templateMenu": "Ações para {name}",
     "renameTemplate": "Renomear modelo",
@@ -541,8 +540,7 @@
       "name": "Projeto"
     },
     "blank": {
-      "name": "Em branco",
-      "description": "Só um título; adicione suas próprias propriedades."
+      "name": "Em branco"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Concluído",
       "due": "Prazo"
     },
-    "doneHint": "Itens marcados, ou cujo status está no grupo Concluído, contam como concluídos: vão para a seção Concluído e saem de Hoje.",
+    "doneHint": "Itens marcados, ou cujo status está no grupo Concluído, contam como concluídos.",
     "dueHint": "O prazo coloca os itens em Hoje e Próximos, e os lembretes se baseiam nele.",
     "number": {
       "format": "Formato",
@@ -749,8 +747,7 @@
       "desc": "Decrescente",
       "remove": "Remover ordenação",
       "add": "Adicionar ordenação",
-      "doneLast": "Itens concluídos por último",
-      "hint": "Sem ordenação, os itens ficam na ordem em que você os arrastar."
+      "doneLast": "Itens concluídos por último"
     },
     "group": {
       "button": "Agrupar",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Ocultar grupos vazios",
       "shown": "Grupos exibidos",
-      "hint": "Datas são agrupadas por dia, semana, mês ou ano; o prazo também em Atrasado, Hoje, Amanhã, Esta semana e Mais tarde.",
       "toggle": "Recolher ou expandir o grupo"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Item movido para a lixeira | {count} itens movidos para a lixeira",
     "moveTo": "Mover para…",
     "moveTitle": "Mover “{title}” para {name}?",
-    "moveKeeps": "O título, as notas, as subtarefas e os anexos vão junto, assim como cada valor que tenha lá uma propriedade com o mesmo nome e tipo.",
     "moveDrops": "{name} não tem propriedade com o mesmo nome e tipo para:",
     "move": "Mover",
     "moved": "Movido para {name} | {count} itens movidos para {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Atrasado",
     "todayEmpty": "Nada vence hoje.",
-    "upcomingHint": "De todos os conjuntos de dados com prazo",
     "upcomingEmpty": "Nada pela frente.",
-    "starredHint": "Itens favoritos ainda não concluídos",
     "starredEmpty": "Nenhum item favorito."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Página web",
       "page": "Página"
     },
-    "kindHints": {
-      "dataset": "Uma lista, tabela, quadro ou galeria",
-      "heading": "Um título para uma parte da página",
-      "text": "Algumas linhas de explicação",
-      "link": "Para uma página, um conjunto de dados ou um site",
-      "image": "Uma imagem com legenda",
-      "web": "Uma página incorporada, como um painel",
-      "divider": "Uma linha horizontal"
-    },
     "newDataset": "Novo conjunto de dados…",
-    "datasetHint": "Filtro, ordenação e propriedades visíveis são definidos no bloco. O mesmo conjunto de dados pode aparecer mais de uma vez em uma página.",
     "linkTo": "Leva a",
     "address": "Endereço",
     "linkTitle": "Título (opcional)",
     "editLink": "Editar link",
-    "dividerHint": "Uma linha fina atravessando a coluna, para separar partes da página sem um título.",
     "headingPlaceholder": "Título",
     "textPlaceholder": "Escreva algo…",
-    "dragHint": "Arraste um bloco pela alça: ao lado de um bloco para uma nova coluna, acima ou abaixo de um bloco para a coluna dele, entre linhas para uma nova linha. O espaço entre as colunas muda a proporção delas, e a borda inferior de um bloco, a altura dele.",
     "gap": "Arraste para mudar a proporção das colunas",
     "blockMenu": "Ações para {name}",
     "openDataset": "Abrir o conjunto de dados",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Anexos",
     "add": "Anexar",
-    "empty": "Imagens e arquivos, como PDFs.",
     "open": "Baixar {name}",
     "remove": "Remover {name}",
     "unsupported": "Só é possível anexar estes arquivos: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "dias antes, às",
     "defaultsMenu": "Lembretes padrão…",
     "defaultsTitle": "Lembretes padrão",
-    "defaultsIntro": "Os itens recebem estes lembretes quando ganham um prazo pela primeira vez. Os lembretes de um prazo com horário contam a partir desse horário; os de um prazo só com data são um horário do dia.",
+    "defaultsIntro": "Os itens recebem estes lembretes quando ganham um prazo pela primeira vez.",
     "withTime": "Prazo com horário",
     "withDate": "Prazo sem horário"
   },

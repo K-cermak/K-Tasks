@@ -488,7 +488,6 @@
     "color": "Farba",
     "iconAndColor": "Ikona a farba",
     "template": "Šablóna",
-    "templateHint": "Šablóna iba pripraví vlastnosti. Všetko môžete neskôr zmeniť.",
     "myTemplates": "Moje šablóny",
     "templateMenu": "Akcie pre šablónu {name}",
     "renameTemplate": "Premenovať šablónu",
@@ -541,8 +540,7 @@
       "name": "Projekt"
     },
     "blank": {
-      "name": "Prázdna",
-      "description": "Iba názov; vlastnosti si pridajte sami."
+      "name": "Prázdna"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Hotovo",
       "due": "Termín"
     },
-    "doneHint": "Položky, ktoré sú začiarknuté alebo ktorých stav patrí do skupiny Hotovo, sa považujú za hotové: presunú sa do sekcie Hotovo a zmiznú z prehľadu Dnes.",
+    "doneHint": "Položky, ktoré sú začiarknuté alebo ktorých stav patrí do skupiny Hotovo, sa považujú za hotové.",
     "dueHint": "Podľa termínu sa položky zobrazia v prehľadoch Dnes a Nadchádzajúce a podľa neho sa posielajú aj pripomienky.",
     "number": {
       "format": "Formát",
@@ -749,8 +747,7 @@
       "desc": "Zostupne",
       "remove": "Odstrániť zoradenie",
       "add": "Pridať zoradenie",
-      "doneLast": "Hotové položky na koniec",
-      "hint": "Bez zoradenia zostanú položky v poradí, do ktorého ich presuniete."
+      "doneLast": "Hotové položky na koniec"
     },
     "group": {
       "button": "Zoskupiť",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Skryť prázdne skupiny",
       "shown": "Zobrazené skupiny",
-      "hint": "Dátumy sa zoskupujú podľa dňa, týždňa, mesiaca alebo roka; termín aj na Po termíne, Dnes, Zajtra, Tento týždeň a Neskôr.",
       "toggle": "Zbaliť alebo rozbaliť skupinu"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Položka bola presunutá do koša | {count} položky boli presunuté do koša | {count} položiek bolo presunutých do koša",
     "moveTo": "Presunúť do…",
     "moveTitle": "Presunúť „{title}“ do {name}?",
-    "moveKeeps": "Názov, poznámky, podúlohy a prílohy sa presunú spolu s ňou, ako aj každá hodnota, pre ktorú tam existuje vlastnosť s rovnakým názvom a typom.",
     "moveDrops": "{name} nemá vlastnosť s rovnakým názvom a typom pre:",
     "move": "Presunúť",
     "moved": "Presunuté do {name} | {count} položky boli presunuté do {name} | {count} položiek bolo presunutých do {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Po termíne",
     "todayEmpty": "Dnes nemá nič termín.",
-    "upcomingHint": "Zo všetkých množín údajov s termínom",
     "upcomingEmpty": "Nič nie je naplánované.",
-    "starredHint": "Položky s hviezdičkou, ktoré ešte nie sú hotové",
     "starredEmpty": "Žiadne položky s hviezdičkou."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Webová stránka",
       "page": "Stránka"
     },
-    "kindHints": {
-      "dataset": "Zoznam, tabuľka, nástenka alebo galéria",
-      "heading": "Nadpis pre časť stránky",
-      "text": "Niekoľko riadkov vysvetlenia",
-      "link": "Na stránku, množinu údajov alebo web",
-      "image": "Obrázok s popisom",
-      "web": "Vložená stránka, napríklad prehľad",
-      "divider": "Vodorovná čiara"
-    },
     "newDataset": "Nová množina údajov…",
-    "datasetHint": "Filter, zoradenie a viditeľné vlastnosti sa nastavujú v bloku. Tá istá množina údajov môže byť na stránke aj viackrát.",
     "linkTo": "Vedie na",
     "address": "Adresa",
     "linkTitle": "Názov (nepovinné)",
     "editLink": "Upraviť odkaz",
-    "dividerHint": "Tenká čiara cez stĺpec, ktorá oddelí časti stránky bez nadpisu.",
     "headingPlaceholder": "Nadpis",
     "textPlaceholder": "Napíšte niečo…",
-    "dragHint": "Blok presúvajte za úchyt: vedľa bloku pre nový stĺpec, nad blok alebo pod neho do jeho stĺpca, medzi riadky pre nový riadok. Medzera medzi stĺpcami mení ich pomer, spodný okraj bloku jeho výšku.",
     "gap": "Potiahnutím zmeníte pomer stĺpcov",
     "blockMenu": "Akcie pre blok {name}",
     "openDataset": "Otvoriť množinu údajov",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Prílohy",
     "add": "Pripojiť",
-    "empty": "Obrázky a súbory, napríklad PDF.",
     "open": "Stiahnuť {name}",
     "remove": "Odstrániť {name}",
     "unsupported": "Pripojiť sa dajú iba tieto súbory: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "dní vopred, o",
     "defaultsMenu": "Predvolené pripomienky…",
     "defaultsTitle": "Predvolené pripomienky",
-    "defaultsIntro": "Položky dostanú tieto pripomienky, keď prvýkrát získajú termín. Pripomienky pre termín s časom sa počítajú od tohto času; pri termíne bez času ide o čas v rámci dňa.",
+    "defaultsIntro": "Položky dostanú tieto pripomienky, keď prvýkrát získajú termín.",
     "withTime": "Termín s časom",
     "withDate": "Termín bez času"
   },

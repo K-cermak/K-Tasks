@@ -488,7 +488,6 @@
     "color": "Värv",
     "iconAndColor": "Ikoon ja värv",
     "template": "Mall",
-    "templateHint": "Mall loob ainult omadused. Hiljem saad kõike muuta.",
     "myTemplates": "Minu mallid",
     "templateMenu": "Toimingud: {name}",
     "renameTemplate": "Nimeta mall ümber",
@@ -541,8 +540,7 @@
       "name": "Projekt"
     },
     "blank": {
-      "name": "Tühi",
-      "description": "Ainult pealkiri; lisa omadused ise."
+      "name": "Tühi"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Tehtud",
       "due": "Tähtaeg"
     },
-    "doneHint": "Kirjed, mis on märgitud või mille olek on grupis Tehtud, loetakse tehtuks: need liiguvad jaotisse Tehtud ja kaovad vaatest Täna.",
+    "doneHint": "Kirjed, mis on märgitud või mille olek on grupis Tehtud, loetakse tehtuks.",
     "dueHint": "Tähtaja järgi jõuavad kirjed vaadetesse Täna ja Tulemas ning selle järgi tulevad ka meeldetuletused.",
     "number": {
       "format": "Vorming",
@@ -749,8 +747,7 @@
       "desc": "Kahanev",
       "remove": "Eemalda sortimine",
       "add": "Lisa sortimine",
-      "doneLast": "Tehtud kirjed lõppu",
-      "hint": "Ilma sortimiseta jäävad kirjed sellesse järjekorda, kuhu sa need lohistad."
+      "doneLast": "Tehtud kirjed lõppu"
     },
     "group": {
       "button": "Grupeeri",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Peida tühjad grupid",
       "shown": "Näidatavad grupid",
-      "hint": "Kuupäevad grupeeritakse päeva, nädala, kuu või aasta järgi, tähtaeg ka gruppidesse Üle tähtaja, Täna, Homme, See nädal ja Hiljem.",
       "toggle": "Ahenda või laienda gruppi"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Kirje tõsteti prügikasti | {count} kirjet tõsteti prügikasti",
     "moveTo": "Teisalda…",
     "moveTitle": "Kas teisaldada „{title}“ andmekogumisse {name}?",
-    "moveKeeps": "Pealkiri, märkmed, alamülesanded ja manused liiguvad kaasa, samuti iga väärtus, millele on seal sama nime ja tüübiga omadus.",
     "moveDrops": "Andmekogumis {name} pole sama nime ja tüübiga omadust järgmistele:",
     "move": "Teisalda",
     "moved": "Teisaldati andmekogumisse {name} | {count} kirjet teisaldati andmekogumisse {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Üle tähtaja",
     "todayEmpty": "Tänaseks pole ühtegi tähtaega.",
-    "upcomingHint": "Kõigist tähtajaga andmekogumitest",
     "upcomingEmpty": "Midagi pole tulemas.",
-    "starredHint": "Tärniga kirjed, mis pole veel tehtud",
     "starredEmpty": "Tärniga kirjeid pole."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Veebileht",
       "page": "Leht"
     },
-    "kindHints": {
-      "dataset": "Loend, tabel, tahvel või galerii",
-      "heading": "Pealkiri lehe ühele osale",
-      "text": "Paar rida selgitust",
-      "link": "Lehele, andmekogumile või veebisaidile",
-      "image": "Pilt allkirjaga",
-      "web": "Manustatud leht, näiteks töölaud",
-      "divider": "Horisontaalne joon"
-    },
     "newDataset": "Uus andmekogum…",
-    "datasetHint": "Filter, sortimine ja nähtavad omadused määratakse plokis. Sama andmekogum võib olla lehel mitu korda.",
     "linkTo": "Sihtkoht",
     "address": "Aadress",
     "linkTitle": "Pealkiri (valikuline)",
     "editLink": "Muuda linki",
-    "dividerHint": "Õhuke joon üle veeru, et eraldada lehe osi ilma pealkirjata.",
     "headingPlaceholder": "Pealkiri",
     "textPlaceholder": "Kirjuta midagi…",
-    "dragHint": "Lohista plokki selle pidemest: ploki kõrvale uue veeru jaoks, ploki kohale või alla selle veergu, ridade vahele uue rea jaoks. Veergude vahe muudab nende suhet, ploki alumine serv selle kõrgust.",
     "gap": "Lohista veergude suhte muutmiseks",
     "blockMenu": "Toimingud: {name}",
     "openDataset": "Ava andmekogum",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Manused",
     "add": "Lisa manus",
-    "empty": "Pildid ja failid, näiteks PDF-id.",
     "open": "Laadi alla {name}",
     "remove": "Eemalda {name}",
     "unsupported": "Manustada saab ainult neid faile: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "päeva enne, kell",
     "defaultsMenu": "Vaikimisi meeldetuletused…",
     "defaultsTitle": "Vaikimisi meeldetuletused",
-    "defaultsIntro": "Kirjed saavad need meeldetuletused, kui nad esimest korda tähtaja saavad. Kellaajaga tähtaja meeldetuletused loetakse sellest ajast; ainult kuupäeva puhul on need kellaaeg.",
+    "defaultsIntro": "Kirjed saavad need meeldetuletused, kui nad esimest korda tähtaja saavad.",
     "withTime": "Tähtaeg kellaajaga",
     "withDate": "Tähtaeg ilma kellaajata"
   },

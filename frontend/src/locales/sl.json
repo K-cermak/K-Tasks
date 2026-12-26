@@ -488,7 +488,6 @@
     "color": "Barva",
     "iconAndColor": "Ikona in barva",
     "template": "Predloga",
-    "templateHint": "Predloga samo pripravi lastnosti. Vse lahko pozneje spremenite.",
     "myTemplates": "Moje predloge",
     "templateMenu": "Dejanja za {name}",
     "renameTemplate": "Preimenuj predlogo",
@@ -541,8 +540,7 @@
       "name": "Projekt"
     },
     "blank": {
-      "name": "Prazno",
-      "description": "Samo naslov; dodajte svoje lastnosti."
+      "name": "Prazno"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Končano",
       "due": "Rok"
     },
-    "doneHint": "Elementi, ki so označeni ali katerih stanje je v skupini Končano, štejejo kot končani: premaknejo se v razdelek Končano in izginejo iz pogleda Danes.",
+    "doneHint": "Elementi, ki so označeni ali katerih stanje je v skupini Končano, štejejo kot končani.",
     "dueHint": "Rok uvrsti elemente v Danes in Prihajajoče, po njem se ravnajo tudi opomniki.",
     "number": {
       "format": "Oblika",
@@ -749,8 +747,7 @@
       "desc": "Padajoče",
       "remove": "Odstrani razvrščanje",
       "add": "Dodaj razvrščanje",
-      "doneLast": "Končani elementi na koncu",
-      "hint": "Brez razvrščanja elementi ostanejo v vrstnem redu, v katerega jih povlečete."
+      "doneLast": "Končani elementi na koncu"
     },
     "group": {
       "button": "Združi",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Skrij prazne skupine",
       "shown": "Prikazane skupine",
-      "hint": "Datumi se združujejo po dnevih, tednih, mesecih ali letih; rok tudi v Zamujeno, Danes, Jutri, Ta teden in Pozneje.",
       "toggle": "Strni ali razširi skupino"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "V koš premaknjen {count} element | V koš premaknjena {count} elementa | V koš premaknjeni {count} elementi | V koš premaknjenih {count} elementov",
     "moveTo": "Premakni v …",
     "moveTitle": "Želite premakniti „{title}“ v {name}?",
-    "moveKeeps": "Z njim se premaknejo naslov, opombe, podopravila in priloge ter vse vrednosti, za katere ima ciljna zbirka lastnost z enakim imenom in vrsto.",
     "moveDrops": "{name} nima lastnosti z enakim imenom in vrsto za:",
     "move": "Premakni",
     "moved": "V {name} premaknjen {count} element | V {name} premaknjena {count} elementa | V {name} premaknjeni {count} elementi | V {name} premaknjenih {count} elementov",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Zamujeno",
     "todayEmpty": "Za danes ni ničesar z rokom.",
-    "upcomingHint": "Iz vseh zbirk podatkov z rokom",
     "upcomingEmpty": "Ni prihajajočih elementov.",
-    "starredHint": "Elementi z zvezdico, ki še niso končani",
     "starredEmpty": "Ni elementov z zvezdico."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Spletna stran",
       "page": "Stran"
     },
-    "kindHints": {
-      "dataset": "Seznam, tabela, tabla ali galerija",
-      "heading": "Naslov za del strani",
-      "text": "Nekaj vrstic pojasnila",
-      "link": "Na stran, zbirko podatkov ali spletno mesto",
-      "image": "Slika z naslovom",
-      "web": "Vdelana stran, na primer nadzorna plošča",
-      "divider": "Vodoravna črta"
-    },
     "newDataset": "Nova zbirka podatkov …",
-    "datasetHint": "Filter, razvrščanje in vidne lastnosti nastavite v bloku. Ista zbirka podatkov je lahko na strani večkrat.",
     "linkTo": "Vodi na",
     "address": "Spletni naslov",
     "linkTitle": "Naslov (neobvezno)",
     "editLink": "Uredi povezavo",
-    "dividerHint": "Tanka črta čez stolpec, ki loči dele strani brez naslova.",
     "headingPlaceholder": "Naslov",
     "textPlaceholder": "Napišite kaj …",
-    "dragHint": "Blok povlecite za ročico: ob blok za nov stolpec, nad blok ali pod njega v njegov stolpec, med vrstice za novo vrstico. Razmik med stolpci spremeni njihovo razmerje, spodnji rob bloka pa njegovo višino.",
     "gap": "Povlecite za spremembo razmerja stolpcev",
     "blockMenu": "Dejanja za {name}",
     "openDataset": "Odpri zbirko podatkov",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Priponke",
     "add": "Pripni",
-    "empty": "Slike in datoteke, na primer PDF-ji.",
     "open": "Prenesi {name}",
     "remove": "Odstrani {name}",
     "unsupported": "Pripnete lahko samo te datoteke: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "dni prej, ob",
     "defaultsMenu": "Privzeti opomniki …",
     "defaultsTitle": "Privzeti opomniki",
-    "defaultsIntro": "Elementi dobijo te opomnike, ko prvič dobijo rok. Opomniki za rok z uro se štejejo od te ure; pri roku brez ure gre za uro v dnevu.",
+    "defaultsIntro": "Elementi dobijo te opomnike, ko prvič dobijo rok.",
     "withTime": "Rok z uro",
     "withDate": "Rok brez ure"
   },

@@ -488,7 +488,6 @@
     "color": "Color",
     "iconAndColor": "Icono y color",
     "template": "Plantilla",
-    "templateHint": "Una plantilla solo configura las propiedades. Puedes cambiarlo todo más tarde.",
     "myTemplates": "Mis plantillas",
     "templateMenu": "Acciones para {name}",
     "renameTemplate": "Cambiar nombre de la plantilla",
@@ -541,8 +540,7 @@
       "name": "Proyecto"
     },
     "blank": {
-      "name": "En blanco",
-      "description": "Solo un título; añade tus propias propiedades."
+      "name": "En blanco"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Hecho",
       "due": "Vencimiento"
     },
-    "doneHint": "Los elementos marcados, o cuyo estado está en el grupo Hecho, cuentan como hechos: pasan a la sección Hecho y salen de Hoy.",
+    "doneHint": "Los elementos marcados, o cuyo estado está en el grupo Hecho, cuentan como hechos.",
     "dueHint": "La fecha de vencimiento muestra los elementos en Hoy y Próximos, y los recordatorios se basan en ella.",
     "number": {
       "format": "Formato",
@@ -749,8 +747,7 @@
       "desc": "Descendente",
       "remove": "Quitar orden",
       "add": "Añadir orden",
-      "doneLast": "Elementos hechos al final",
-      "hint": "Sin ordenación, los elementos se quedan en el orden en que los arrastres."
+      "doneLast": "Elementos hechos al final"
     },
     "group": {
       "button": "Agrupar",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Ocultar grupos vacíos",
       "shown": "Grupos mostrados",
-      "hint": "Las fechas se agrupan por día, semana, mes o año; la fecha de vencimiento, también en Vencido, Hoy, Mañana, Esta semana y Más adelante.",
       "toggle": "Contraer o expandir el grupo"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Elemento movido a la papelera | {count} elementos movidos a la papelera",
     "moveTo": "Mover a…",
     "moveTitle": "¿Mover «{title}» a {name}?",
-    "moveKeeps": "El título, las notas, las subtareas y los adjuntos se mueven con él, junto con cada valor que allí tenga una propiedad con el mismo nombre y tipo.",
     "moveDrops": "{name} no tiene ninguna propiedad con el mismo nombre y tipo para:",
     "move": "Mover",
     "moved": "Movido a {name} | {count} elementos movidos a {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Vencido",
     "todayEmpty": "Nada vence hoy.",
-    "upcomingHint": "De todos los conjuntos de datos con fecha de vencimiento",
     "upcomingEmpty": "No hay nada próximo.",
-    "starredHint": "Elementos destacados que aún no están hechos",
     "starredEmpty": "No hay elementos destacados."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Página web",
       "page": "Página"
     },
-    "kindHints": {
-      "dataset": "Una lista, tabla, tablero o galería",
-      "heading": "Un título para una parte de la página",
-      "text": "Unas líneas de explicación",
-      "link": "A una página, un conjunto de datos o un sitio web",
-      "image": "Una imagen con pie de foto",
-      "web": "Una página incrustada, como un panel",
-      "divider": "Una línea horizontal"
-    },
     "newDataset": "Nuevo conjunto de datos…",
-    "datasetHint": "El filtro, la ordenación y las propiedades visibles se configuran en el bloque. El mismo conjunto de datos puede estar más de una vez en una página.",
     "linkTo": "Lleva a",
     "address": "Dirección",
     "linkTitle": "Título (opcional)",
     "editLink": "Editar enlace",
-    "dividerHint": "Una línea fina a lo ancho de la columna, para separar partes de la página sin un título.",
     "headingPlaceholder": "Título",
     "textPlaceholder": "Escribe algo…",
-    "dragHint": "Arrastra un bloque por su asa: junto a un bloque para una columna nueva, encima o debajo de un bloque para ponerlo en su columna, entre filas para una fila nueva. El espacio entre columnas cambia su proporción; el borde inferior de un bloque, su altura.",
     "gap": "Arrastra para cambiar la proporción de las columnas",
     "blockMenu": "Acciones para {name}",
     "openDataset": "Abrir el conjunto de datos",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Adjuntos",
     "add": "Adjuntar",
-    "empty": "Imágenes y archivos, como PDF.",
     "open": "Descargar {name}",
     "remove": "Quitar {name}",
     "unsupported": "Solo se pueden adjuntar estos archivos: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "días antes, a las",
     "defaultsMenu": "Recordatorios predeterminados…",
     "defaultsTitle": "Recordatorios predeterminados",
-    "defaultsIntro": "Los elementos reciben estos recordatorios cuando obtienen una fecha de vencimiento por primera vez. Los recordatorios de una fecha de vencimiento con hora cuentan desde esa hora; los de una fecha sin hora son una hora del día.",
+    "defaultsIntro": "Los elementos reciben estos recordatorios cuando obtienen una fecha de vencimiento por primera vez.",
     "withTime": "Fecha de vencimiento con hora",
     "withDate": "Fecha de vencimiento sin hora"
   },

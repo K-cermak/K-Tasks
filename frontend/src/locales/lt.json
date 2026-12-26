@@ -488,7 +488,6 @@
     "color": "Spalva",
     "iconAndColor": "Piktograma ir spalva",
     "template": "Šablonas",
-    "templateHint": "Šablonas tik nustato ypatybes. Vėliau viską galėsite pakeisti.",
     "myTemplates": "Mano šablonai",
     "templateMenu": "Veiksmai: {name}",
     "renameTemplate": "Pervardyti šabloną",
@@ -541,8 +540,7 @@
       "name": "Projektas"
     },
     "blank": {
-      "name": "Tuščias",
-      "description": "Tik pavadinimas; ypatybes pridėkite patys."
+      "name": "Tuščias"
     },
     "minutes": "min.",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Atlikta",
       "due": "Terminas"
     },
-    "doneHint": "Pažymėti įrašai arba įrašai, kurių būsena yra grupėje „Atlikta“, laikomi atliktais: jie patenka į skiltį „Atlikta“ ir dingsta iš skilties „Šiandien“.",
+    "doneHint": "Pažymėti įrašai arba įrašai, kurių būsena yra grupėje „Atlikta“, laikomi atliktais.",
     "dueHint": "Pagal terminą įrašai rodomi skiltyse „Šiandien“ ir „Artėjantys“, pagal jį siunčiami ir priminimai.",
     "number": {
       "format": "Formatas",
@@ -749,8 +747,7 @@
       "desc": "Mažėjančiai",
       "remove": "Pašalinti rikiavimą",
       "add": "Pridėti rikiavimą",
-      "doneLast": "Atlikti įrašai pabaigoje",
-      "hint": "Be rikiavimo įrašai lieka ta tvarka, kuria juos nutempiate."
+      "doneLast": "Atlikti įrašai pabaigoje"
     },
     "group": {
       "button": "Grupuoti",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Slėpti tuščias grupes",
       "shown": "Rodomos grupės",
-      "hint": "Datos grupuojamos pagal dieną, savaitę, mėnesį ar metus; terminas dar ir į „Pavėluota“, „Šiandien“, „Rytoj“, „Šią savaitę“ ir „Vėliau“.",
       "toggle": "Suskleisti arba išskleisti grupę"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "{count} įrašas perkeltas į šiukšliadėžę | {count} įrašai perkelti į šiukšliadėžę | {count} įrašų perkelta į šiukšliadėžę",
     "moveTo": "Perkelti į…",
     "moveTitle": "Perkelti „{title}“ į {name}?",
-    "moveKeeps": "Kartu perkeliamas pavadinimas, pastabos, použduotys ir priedai, taip pat kiekviena reikšmė, kuriai ten yra tokio paties pavadinimo ir tipo ypatybė.",
     "moveDrops": "{name} neturi tokio paties pavadinimo ir tipo ypatybės šioms reikšmėms:",
     "move": "Perkelti",
     "moved": "{count} įrašas perkeltas į {name} | {count} įrašai perkelti į {name} | {count} įrašų perkelta į {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Pavėluota",
     "todayEmpty": "Šiandien terminų nėra.",
-    "upcomingHint": "Iš visų duomenų rinkinių su terminu",
     "upcomingEmpty": "Artėjančių įrašų nėra.",
-    "starredHint": "Žvaigždute pažymėti, dar neatlikti įrašai",
     "starredEmpty": "Žvaigždute pažymėtų įrašų nėra."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Tinklalapis",
       "page": "Puslapis"
     },
-    "kindHints": {
-      "dataset": "Sąrašas, lentelė, lenta arba galerija",
-      "heading": "Puslapio dalies pavadinimas",
-      "text": "Kelios paaiškinimo eilutės",
-      "link": "Į puslapį, duomenų rinkinį ar svetainę",
-      "image": "Paveikslėlis su parašu",
-      "web": "Įterptas puslapis, pavyzdžiui, skydelis",
-      "divider": "Horizontali linija"
-    },
     "newDataset": "Naujas duomenų rinkinys…",
-    "datasetHint": "Filtras, rikiavimas ir rodomos ypatybės nustatomi bloke. Tas pats duomenų rinkinys puslapyje gali būti daugiau nei kartą.",
     "linkTo": "Veda į",
     "address": "Adresas",
     "linkTitle": "Pavadinimas (nebūtina)",
     "editLink": "Redaguoti nuorodą",
-    "dividerHint": "Plona linija per visą stulpelį, skirianti puslapio dalis be antraštės.",
     "headingPlaceholder": "Antraštė",
     "textPlaceholder": "Parašykite ką nors…",
-    "dragHint": "Vilkite bloką už rankenėlės: šalia bloko – naujam stulpeliui, virš ar po bloku – į jo stulpelį, tarp eilučių – naujai eilutei. Tarpas tarp stulpelių keičia jų santykį, apatinis bloko kraštas – jo aukštį.",
     "gap": "Vilkite, kad pakeistumėte stulpelių santykį",
     "blockMenu": "Veiksmai: {name}",
     "openDataset": "Atidaryti duomenų rinkinį",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Priedai",
     "add": "Pridėti priedą",
-    "empty": "Vaizdai ir failai, pavyzdžiui, PDF.",
     "open": "Atsisiųsti {name}",
     "remove": "Pašalinti {name}",
     "unsupported": "Galima prisegti tik šiuos failus: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "d. prieš, laiku",
     "defaultsMenu": "Numatytieji priminimai…",
     "defaultsTitle": "Numatytieji priminimai",
-    "defaultsIntro": "Elementai gauna šiuos priminimus, kai pirmą kartą gauna terminą. Termino su laiku priminimai skaičiuojami nuo to laiko, o termino tik su data – paros laikas.",
+    "defaultsIntro": "Elementai gauna šiuos priminimus, kai pirmą kartą gauna terminą.",
     "withTime": "Terminas su laiku",
     "withDate": "Terminas be laiko"
   },

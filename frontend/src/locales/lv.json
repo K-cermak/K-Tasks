@@ -488,7 +488,6 @@
     "color": "Krāsa",
     "iconAndColor": "Ikona un krāsa",
     "template": "Veidne",
-    "templateHint": "Veidne tikai iestata īpašības. Vēlāk visu var mainīt.",
     "myTemplates": "Manas veidnes",
     "templateMenu": "Darbības: {name}",
     "renameTemplate": "Pārdēvēt veidni",
@@ -541,8 +540,7 @@
       "name": "Projekts"
     },
     "blank": {
-      "name": "Tukša",
-      "description": "Tikai virsraksts; pievienojiet savas īpašības."
+      "name": "Tukša"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Pabeigts",
       "due": "Termiņš"
     },
-    "doneHint": "Ieraksti, kas ir atzīmēti vai kuru statuss ir grupā „Pabeigts”, tiek uzskatīti par pabeigtiem: tie nonāk sadaļā „Pabeigts” un pazūd no sadaļas „Šodien”.",
+    "doneHint": "Ieraksti, kas ir atzīmēti vai kuru statuss ir grupā „Pabeigts”, tiek uzskatīti par pabeigtiem.",
     "dueHint": "Pēc termiņa ieraksti parādās sadaļās „Šodien” un „Gaidāmie”, un pēc tā tiek sūtīti atgādinājumi.",
     "number": {
       "format": "Formāts",
@@ -749,8 +747,7 @@
       "desc": "Dilstošā secībā",
       "remove": "Noņemt kārtošanu",
       "add": "Pievienot kārtošanu",
-      "doneLast": "Pabeigtie ieraksti beigās",
-      "hint": "Bez kārtošanas ieraksti paliek tādā secībā, kādā tos ievelkat."
+      "doneLast": "Pabeigtie ieraksti beigās"
     },
     "group": {
       "button": "Grupēt",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Slēpt tukšās grupas",
       "shown": "Rādītās grupas",
-      "hint": "Datumi tiek grupēti pa dienām, nedēļām, mēnešiem vai gadiem; termiņš arī pa „Nokavēts”, „Šodien”, „Rīt”, „Šonedēļ” un „Vēlāk”.",
       "toggle": "Sakļaut vai izvērst grupu"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "{count} ieraksti pārvietoti uz miskasti | {count} ieraksts pārvietots uz miskasti | {count} ieraksti pārvietoti uz miskasti",
     "moveTo": "Pārvietot uz…",
     "moveTitle": "Vai pārvietot „{title}” uz {name}?",
-    "moveKeeps": "Līdzi pārvietojas virsraksts, piezīmes, apakšuzdevumi un pielikumi, kā arī katra vērtība, kurai tur ir īpašība ar tādu pašu nosaukumu un tipu.",
     "moveDrops": "{name} nav īpašības ar tādu pašu nosaukumu un tipu šīm vērtībām:",
     "move": "Pārvietot",
     "moved": "{count} ieraksti pārvietoti uz {name} | {count} ieraksts pārvietots uz {name} | {count} ieraksti pārvietoti uz {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Nokavēts",
     "todayEmpty": "Šodien nekam nav termiņa.",
-    "upcomingHint": "No visām datu kopām ar termiņu",
     "upcomingEmpty": "Nekas nav gaidāms.",
-    "starredHint": "Ar zvaigznīti atzīmēti ieraksti, kas vēl nav pabeigti",
     "starredEmpty": "Nav ierakstu ar zvaigznīti."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Tīmekļa lapa",
       "page": "Lapa"
     },
-    "kindHints": {
-      "dataset": "Saraksts, tabula, dēlis vai galerija",
-      "heading": "Virsraksts lapas daļai",
-      "text": "Dažas paskaidrojuma rindiņas",
-      "link": "Uz lapu, datu kopu vai tīmekļa vietni",
-      "image": "Attēls ar parakstu",
-      "web": "Iegulta lapa, piemēram, informācijas panelis",
-      "divider": "Horizontāla līnija"
-    },
     "newDataset": "Jauna datu kopa…",
-    "datasetHint": "Filtru, kārtošanu un redzamās īpašības iestata blokā. Viena un tā pati datu kopa lapā var būt vairākas reizes.",
     "linkTo": "Ved uz",
     "address": "Adrese",
     "linkTitle": "Nosaukums (nav obligāts)",
     "editLink": "Rediģēt saiti",
-    "dividerHint": "Plāna līnija pāri kolonnai, lai atdalītu lapas daļas bez virsraksta.",
     "headingPlaceholder": "Virsraksts",
     "textPlaceholder": "Uzrakstiet kaut ko…",
-    "dragHint": "Velciet bloku aiz tā roktura: blakus blokam – jaunai kolonnai, virs vai zem bloka – tā kolonnā, starp rindām – jaunai rindai. Atstarpe starp kolonnām maina to attiecību, bloka apakšmala – tā augstumu.",
     "gap": "Velciet, lai mainītu kolonnu attiecību",
     "blockMenu": "Darbības: {name}",
     "openDataset": "Atvērt datu kopu",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Pielikumi",
     "add": "Pievienot",
-    "empty": "Attēli un faili, piemēram, PDF.",
     "open": "Lejupielādēt {name}",
     "remove": "Noņemt {name}",
     "unsupported": "Pievienot var tikai šos failus: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "dienas iepriekš, plkst.",
     "defaultsMenu": "Noklusējuma atgādinājumi…",
     "defaultsTitle": "Noklusējuma atgādinājumi",
-    "defaultsIntro": "Vienumi saņem šos atgādinājumus, kad tiem pirmoreiz tiek piešķirts termiņš. Atgādinājumi termiņam ar laiku tiek skaitīti no šī laika, bet termiņam tikai ar datumu tie ir diennakts laiks.",
+    "defaultsIntro": "Vienumi saņem šos atgādinājumus, kad tiem pirmoreiz tiek piešķirts termiņš.",
     "withTime": "Termiņš ar laiku",
     "withDate": "Termiņš bez laika"
   },

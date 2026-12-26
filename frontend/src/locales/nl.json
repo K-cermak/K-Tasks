@@ -488,7 +488,6 @@
     "color": "Kleur",
     "iconAndColor": "Pictogram en kleur",
     "template": "Sjabloon",
-    "templateHint": "Een sjabloon stelt alleen de eigenschappen in. Je kunt later alles wijzigen.",
     "myTemplates": "Mijn sjablonen",
     "templateMenu": "Acties voor {name}",
     "renameTemplate": "Sjabloon hernoemen",
@@ -541,8 +540,7 @@
       "name": "Project"
     },
     "blank": {
-      "name": "Leeg",
-      "description": "Alleen een titel; voeg zelf eigenschappen toe."
+      "name": "Leeg"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Klaar",
       "due": "Deadline"
     },
-    "doneHint": "Items die zijn aangevinkt of waarvan de status in de groep Klaar valt, gelden als klaar: ze gaan naar de sectie Klaar en verdwijnen uit Vandaag.",
+    "doneHint": "Items die zijn aangevinkt of waarvan de status in de groep Klaar valt, gelden als klaar.",
     "dueHint": "Met de deadline komen items onder Vandaag en Binnenkort te staan, en herinneringen zijn erop gebaseerd.",
     "number": {
       "format": "Notatie",
@@ -749,8 +747,7 @@
       "desc": "Aflopend",
       "remove": "Sortering verwijderen",
       "add": "Sortering toevoegen",
-      "doneLast": "Afgeronde items onderaan",
-      "hint": "Zonder sortering blijven items in de volgorde waarin je ze sleept."
+      "doneLast": "Afgeronde items onderaan"
     },
     "group": {
       "button": "Groeperen",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Lege groepen verbergen",
       "shown": "Getoonde groepen",
-      "hint": "Datums worden gegroepeerd per dag, week, maand of jaar; de deadline ook in Te laat, Vandaag, Morgen, Deze week en Later.",
       "toggle": "Groep in- of uitklappen"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Item naar de prullenbak verplaatst | {count} items naar de prullenbak verplaatst",
     "moveTo": "Verplaatsen naar…",
     "moveTitle": "‘{title}’ naar {name} verplaatsen?",
-    "moveKeeps": "De titel, notities, subtaken en bijlagen gaan mee, en elke waarde waarvoor daar een eigenschap met dezelfde naam en hetzelfde type bestaat.",
     "moveDrops": "{name} heeft geen eigenschap met dezelfde naam en hetzelfde type voor:",
     "move": "Verplaatsen",
     "moved": "Verplaatst naar {name} | {count} items verplaatst naar {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Te laat",
     "todayEmpty": "Vandaag verloopt er niets.",
-    "upcomingHint": "Uit elke dataset met een deadline",
     "upcomingEmpty": "Er komt niets aan.",
-    "starredHint": "Items met ster die nog niet klaar zijn",
     "starredEmpty": "Geen items met ster."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Webpagina",
       "page": "Pagina"
     },
-    "kindHints": {
-      "dataset": "Een lijst, tabel, bord of galerij",
-      "heading": "Een titel voor een deel van de pagina",
-      "text": "Een paar regels uitleg",
-      "link": "Naar een pagina, dataset of website",
-      "image": "Een afbeelding met bijschrift",
-      "web": "Een ingesloten pagina, zoals een dashboard",
-      "divider": "Een horizontale lijn"
-    },
     "newDataset": "Nieuwe dataset…",
-    "datasetHint": "Filter, sortering en zichtbare eigenschappen stel je in het blok in. Dezelfde dataset kan vaker dan één keer op een pagina staan.",
     "linkTo": "Gaat naar",
     "address": "Adres",
     "linkTitle": "Titel (optioneel)",
     "editLink": "Link bewerken",
-    "dividerHint": "Een dunne lijn over de kolom, om delen van de pagina zonder kop te scheiden.",
     "headingPlaceholder": "Kop",
     "textPlaceholder": "Schrijf iets…",
-    "dragHint": "Sleep een blok aan zijn greep: naast een blok voor een nieuwe kolom, boven of onder een blok in diens kolom, tussen rijen voor een nieuwe rij. De ruimte tussen kolommen verandert hun verhouding, de onderrand van een blok de hoogte.",
     "gap": "Sleep om de verhouding van de kolommen te wijzigen",
     "blockMenu": "Acties voor {name}",
     "openDataset": "Dataset openen",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Bijlagen",
     "add": "Toevoegen",
-    "empty": "Afbeeldingen en bestanden, zoals pdf's.",
     "open": "{name} downloaden",
     "remove": "{name} verwijderen",
     "unsupported": "Alleen deze bestanden kunnen worden toegevoegd: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "dagen van tevoren, om",
     "defaultsMenu": "Standaardherinneringen…",
     "defaultsTitle": "Standaardherinneringen",
-    "defaultsIntro": "Items krijgen deze herinneringen wanneer ze voor het eerst een deadline krijgen. Herinneringen voor een deadline met tijd tellen vanaf die tijd; die voor alleen een datum zijn een tijdstip van de dag.",
+    "defaultsIntro": "Items krijgen deze herinneringen wanneer ze voor het eerst een deadline krijgen.",
     "withTime": "Deadline met tijd",
     "withDate": "Deadline zonder tijd"
   },

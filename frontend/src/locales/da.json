@@ -488,7 +488,6 @@
     "color": "Farve",
     "iconAndColor": "Ikon og farve",
     "template": "Skabelon",
-    "templateHint": "En skabelon opretter kun egenskaberne. Du kan ændre alt senere.",
     "myTemplates": "Mine skabeloner",
     "templateMenu": "Handlinger for {name}",
     "renameTemplate": "Omdøb skabelon",
@@ -541,8 +540,7 @@
       "name": "Projekt"
     },
     "blank": {
-      "name": "Tom",
-      "description": "Kun en titel; tilføj dine egne egenskaber."
+      "name": "Tom"
     },
     "minutes": "min.",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Færdig",
       "due": "Forfald"
     },
-    "doneHint": "Elementer, der er afkrydset, eller hvis status er i gruppen Færdig, tæller som færdige: De flyttes til afsnittet Færdig og forsvinder fra I dag.",
+    "doneHint": "Elementer, der er afkrydset, eller hvis status er i gruppen Færdig, tæller som færdige.",
     "dueHint": "Forfaldsdatoen placerer elementer under I dag og Kommende, og påmindelser følger den.",
     "number": {
       "format": "Format",
@@ -749,8 +747,7 @@
       "desc": "Faldende",
       "remove": "Fjern sortering",
       "add": "Tilføj sortering",
-      "doneLast": "Færdige elementer sidst",
-      "hint": "Uden sortering bliver elementerne i den rækkefølge, du trækker dem i."
+      "doneLast": "Færdige elementer sidst"
     },
     "group": {
       "button": "Gruppér",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Skjul tomme grupper",
       "shown": "Viste grupper",
-      "hint": "Datoer grupperes efter dag, uge, måned eller år, og forfaldsdatoen også i Forfalden, I dag, I morgen, Denne uge og Senere.",
       "toggle": "Fold gruppen sammen eller ud"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Elementet er flyttet til papirkurven | {count} elementer er flyttet til papirkurven",
     "moveTo": "Flyt til…",
     "moveTitle": "Vil du flytte »{title}« til {name}?",
-    "moveKeeps": "Titel, noter, delopgaver og vedhæftede filer flyttes med, og det samme gør alle værdier, som har en egenskab med samme navn og type dér.",
     "moveDrops": "{name} har ingen egenskab med samme navn og type til:",
     "move": "Flyt",
     "moved": "Flyttet til {name} | {count} elementer er flyttet til {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Forfalden",
     "todayEmpty": "Intet forfalder i dag.",
-    "upcomingHint": "Fra alle datasæt med en forfaldsdato",
     "upcomingEmpty": "Der er intet på vej.",
-    "starredHint": "Elementer med stjerne, der ikke er færdige endnu",
     "starredEmpty": "Ingen elementer med stjerne."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Webside",
       "page": "Side"
     },
-    "kindHints": {
-      "dataset": "En liste, tabel, tavle eller et galleri",
-      "heading": "En titel til en del af siden",
-      "text": "Et par linjers forklaring",
-      "link": "Til en side, et datasæt eller et websted",
-      "image": "Et billede med billedtekst",
-      "web": "En indlejret side, f.eks. et dashboard",
-      "divider": "En vandret linje"
-    },
     "newDataset": "Nyt datasæt…",
-    "datasetHint": "Filter, sortering og synlige egenskaber indstilles i blokken. Det samme datasæt kan være på en side mere end én gang.",
     "linkTo": "Fører til",
     "address": "Adresse",
     "linkTitle": "Titel (valgfri)",
     "editLink": "Rediger link",
-    "dividerHint": "En tynd linje på tværs af kolonnen, der adskiller dele af siden uden en overskrift.",
     "headingPlaceholder": "Overskrift",
     "textPlaceholder": "Skriv noget…",
-    "dragHint": "Træk en blok i dens greb: ved siden af en blok for en ny kolonne, over eller under en blok for at sætte den i dens kolonne, mellem rækker for en ny række. Mellemrummet mellem kolonner ændrer deres forhold, en bloks nederste kant dens højde.",
     "gap": "Træk for at ændre kolonnernes forhold",
     "blockMenu": "Handlinger for {name}",
     "openDataset": "Åbn datasættet",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Vedhæftede filer",
     "add": "Vedhæft",
-    "empty": "Billeder og filer, f.eks. PDF-filer.",
     "open": "Download {name}",
     "remove": "Fjern {name}",
     "unsupported": "Kun disse filer kan vedhæftes: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "dage før, kl.",
     "defaultsMenu": "Standardpåmindelser…",
     "defaultsTitle": "Standardpåmindelser",
-    "defaultsIntro": "Elementer får disse påmindelser, når de første gang får en forfaldsdato. Påmindelser for en forfaldsdato med klokkeslæt regnes fra det tidspunkt; for en dato alene er de et tidspunkt på dagen.",
+    "defaultsIntro": "Elementer får disse påmindelser, når de første gang får en forfaldsdato.",
     "withTime": "Forfaldsdato med klokkeslæt",
     "withDate": "Forfaldsdato uden klokkeslæt"
   },

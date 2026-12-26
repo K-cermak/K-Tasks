@@ -142,7 +142,6 @@ const removeButton =
         <X :size="16" />
       </button>
     </div>
-    <p v-if="!attachments.length" class="ui-meta">{{ $t('files.empty') }}</p>
     <ImageViewer v-model:index="viewing" :images="images" />
   </section>
 </template>

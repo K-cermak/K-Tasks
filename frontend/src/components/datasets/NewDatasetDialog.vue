@@ -37,9 +37,7 @@ const busy = ref(false)
 
 const templateName = (key: string) => t(`templates.${key}.name`)
 const propertyNames = (template: Template) =>
-  template.properties.length
-    ? template.properties.map((p) => t(`templates.props.${p.key}`)).join(', ')
-    : t('templates.blank.description')
+  template.properties.map((p) => t(`templates.props.${p.key}`)).join(', ')
 
 /** The property names of each saved template, for its tile. */
 const saved = ref(new Map<string, string>())
@@ -179,10 +177,11 @@ const tile =
               <DatasetIcon :icon="template.icon" :color="template.color" :size="18" />
               {{ templateName(template.key) }}
             </span>
-            <span class="text-meta leading-[1.45] text-muted">{{ propertyNames(template) }}</span>
+            <span v-if="template.properties.length" class="text-meta leading-[1.45] text-muted">{{
+              propertyNames(template)
+            }}</span>
           </button>
         </div>
-        <span class="ui-hint">{{ $t('datasets.templateHint') }}</span>
       </div>
       <div v-if="library.templates.length" class="ui-field">
         <span id="saved-label" class="ui-label">{{ $t('datasets.myTemplates') }}</span>

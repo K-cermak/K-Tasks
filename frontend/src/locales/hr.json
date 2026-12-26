@@ -488,7 +488,6 @@
     "color": "Boja",
     "iconAndColor": "Ikona i boja",
     "template": "Predložak",
-    "templateHint": "Predložak samo postavlja svojstva. Sve možete promijeniti kasnije.",
     "myTemplates": "Moji predlošci",
     "templateMenu": "Radnje za {name}",
     "renameTemplate": "Preimenuj predložak",
@@ -541,8 +540,7 @@
       "name": "Projekt"
     },
     "blank": {
-      "name": "Prazno",
-      "description": "Samo naslov; dodajte vlastita svojstva."
+      "name": "Prazno"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Gotovo",
       "due": "Rok"
     },
-    "doneHint": "Stavke koje su označene ili čiji je status u grupi Gotovo smatraju se gotovima: prelaze u odjeljak Gotovo i nestaju iz prikaza Danas.",
+    "doneHint": "Stavke koje su označene ili čiji je status u grupi Gotovo smatraju se gotovima.",
     "dueHint": "Rok smješta stavke u Danas i Nadolazeće, a podsjetnici se ravnaju prema njemu.",
     "number": {
       "format": "Format",
@@ -749,8 +747,7 @@
       "desc": "Silazno",
       "remove": "Ukloni sortiranje",
       "add": "Dodaj sortiranje",
-      "doneLast": "Gotove stavke na kraju",
-      "hint": "Bez sortiranja stavke ostaju redoslijedom u koji ih povučete."
+      "doneLast": "Gotove stavke na kraju"
     },
     "group": {
       "button": "Grupiraj",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Sakrij prazne grupe",
       "shown": "Prikazane grupe",
-      "hint": "Datumi se grupiraju po danu, tjednu, mjesecu ili godini; rok i u Prekoračen rok, Danas, Sutra, Ovaj tjedan i Kasnije.",
       "toggle": "Sažmi ili proširi grupu"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Stavka premještena u otpad | {count} stavke premještene u otpad | {count} stavki premješteno u otpad",
     "moveTo": "Premjesti u…",
     "moveTitle": "Premjestiti „{title}” u {name}?",
-    "moveKeeps": "Naslov, bilješke, podzadaci i privici premještaju se zajedno sa stavkom, kao i svaka vrijednost za koju ondje postoji svojstvo istog naziva i vrste.",
     "moveDrops": "{name} nema svojstvo istog naziva i vrste za:",
     "move": "Premjesti",
     "moved": "Premješteno u {name} | {count} stavke premještene u {name} | {count} stavki premješteno u {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Prekoračen rok",
     "todayEmpty": "Danas ništa ne dospijeva.",
-    "upcomingHint": "Iz svih skupova podataka s rokom",
     "upcomingEmpty": "Ništa nije na redu.",
-    "starredHint": "Stavke označene zvjezdicom koje još nisu gotove",
     "starredEmpty": "Nema stavki označenih zvjezdicom."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Web-stranica",
       "page": "Stranica"
     },
-    "kindHints": {
-      "dataset": "Popis, tablica, ploča ili galerija",
-      "heading": "Naslov za dio stranice",
-      "text": "Nekoliko redaka objašnjenja",
-      "link": "Na stranicu, skup podataka ili web-mjesto",
-      "image": "Slika s opisom",
-      "web": "Ugrađena stranica, na primjer nadzorna ploča",
-      "divider": "Vodoravna crta"
-    },
     "newDataset": "Novi skup podataka…",
-    "datasetHint": "Filtar, sortiranje i vidljiva svojstva postavljaju se u bloku. Isti skup podataka može biti na stranici više puta.",
     "linkTo": "Vodi na",
     "address": "Adresa",
     "linkTitle": "Naslov (neobavezno)",
     "editLink": "Uredi poveznicu",
-    "dividerHint": "Tanka crta preko stupca koja odvaja dijelove stranice bez naslova.",
     "headingPlaceholder": "Naslov",
     "textPlaceholder": "Napišite nešto…",
-    "dragHint": "Povucite blok za ručicu: pokraj bloka za novi stupac, iznad ili ispod bloka u njegov stupac, između redaka za novi redak. Razmak između stupaca mijenja njihov omjer, a donji rub bloka njegovu visinu.",
     "gap": "Povucite za promjenu omjera stupaca",
     "blockMenu": "Radnje za {name}",
     "openDataset": "Otvori skup podataka",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Privici",
     "add": "Priloži",
-    "empty": "Slike i datoteke, na primjer PDF-ovi.",
     "open": "Preuzmi {name}",
     "remove": "Ukloni {name}",
     "unsupported": "Mogu se priložiti samo ove datoteke: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "dana prije, u",
     "defaultsMenu": "Zadani podsjetnici…",
     "defaultsTitle": "Zadani podsjetnici",
-    "defaultsIntro": "Stavke dobivaju ove podsjetnike kad prvi put dobiju rok. Podsjetnici za rok s vremenom računaju se od tog vremena, a oni za rok samo s datumom su doba dana.",
+    "defaultsIntro": "Stavke dobivaju ove podsjetnike kad prvi put dobiju rok.",
     "withTime": "Rok s vremenom",
     "withDate": "Rok bez vremena"
   },

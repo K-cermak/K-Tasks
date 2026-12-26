@@ -123,11 +123,5 @@ const control = 'ui-select h-8 min-h-8 py-0 text-label pointer-coarse:h-11'
         {{ groupLabel(key, grouping!, property, data.optionById.value, today).name }}
       </label>
     </template>
-    <p
-      v-if="!grouping || ['date', 'created', 'edited', 'completed'].includes(property?.type ?? '')"
-      class="ui-hint"
-    >
-      {{ $t('views.group.hint') }}
-    </p>
   </div>
 </template>

@@ -488,7 +488,6 @@
     "color": "顏色",
     "iconAndColor": "圖示和顏色",
     "template": "範本",
-    "templateHint": "範本只會設定屬性。之後你可以變更任何內容。",
     "myTemplates": "我的範本",
     "templateMenu": "{name} 的動作",
     "renameTemplate": "重新命名範本",
@@ -541,8 +540,7 @@
       "name": "專案"
     },
     "blank": {
-      "name": "空白",
-      "description": "只有標題；請自行新增屬性。"
+      "name": "空白"
     },
     "minutes": "分鐘",
     "props": {
@@ -622,7 +620,7 @@
       "done": "完成",
       "due": "到期"
     },
-    "doneHint": "已勾選或狀態屬於「已完成」群組的項目會視為已完成：它們會移到「已完成」區段，並離開「今天」。",
+    "doneHint": "已勾選或狀態屬於「已完成」群組的項目會視為已完成。",
     "dueHint": "到期日決定項目是否出現在「今天」和「即將到來」中，提醒也會依此傳送。",
     "number": {
       "format": "格式",
@@ -749,8 +747,7 @@
       "desc": "遞減",
       "remove": "移除排序",
       "add": "新增排序",
-      "doneLast": "已完成項目排在最後",
-      "hint": "不排序時，項目會維持你拖曳後的順序。"
+      "doneLast": "已完成項目排在最後"
     },
     "group": {
       "button": "分組",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "隱藏空白群組",
       "shown": "顯示的群組",
-      "hint": "日期可按日、週、月或年分組；到期日還可分為已逾期、今天、明天、本週和稍後。",
       "toggle": "收合或展開群組"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "已將 {count} 個項目移到垃圾桶",
     "moveTo": "移到…",
     "moveTitle": "要將「{title}」移到 {name} 嗎？",
-    "moveKeeps": "標題、備註、子任務和附件會一起移動，目標中有同名同類型屬性的每個值也會一起移動。",
     "moveDrops": "{name} 中沒有同名同類型的屬性可存放：",
     "move": "移動",
     "moved": "已將 {count} 個項目移到 {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "已逾期",
     "todayEmpty": "今天沒有到期的事項。",
-    "upcomingHint": "來自所有有到期日的資料集",
     "upcomingEmpty": "沒有即將到來的事項。",
-    "starredHint": "已加星號但尚未完成的項目",
     "starredEmpty": "沒有已加星號的項目。"
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "網頁",
       "page": "頁面"
     },
-    "kindHints": {
-      "dataset": "清單、表格、看板或圖庫",
-      "heading": "頁面中某個部分的標題",
-      "text": "幾行說明文字",
-      "link": "連到頁面、資料集或網站",
-      "image": "附說明文字的圖片",
-      "web": "嵌入的頁面，例如儀表板",
-      "divider": "一條水平線"
-    },
     "newDataset": "新增資料集…",
-    "datasetHint": "篩選、排序和顯示的屬性在區塊中設定。同一個資料集可以在頁面上出現多次。",
     "linkTo": "連到",
     "address": "網址",
     "linkTitle": "標題（選填）",
     "editLink": "編輯連結",
-    "dividerHint": "橫跨整欄的一條細線，不用標題也能分隔頁面的各個部分。",
     "headingPlaceholder": "標題",
     "textPlaceholder": "寫點什麼…",
-    "dragHint": "拖曳區塊的控點：放在區塊旁可新增一欄，放在區塊上方或下方可移入該欄，放在列與列之間可新增一列。拖曳欄間的空隙可調整欄的比例，拖曳區塊的下緣可調整其高度。",
     "gap": "拖曳以變更欄的比例",
     "blockMenu": "{name} 的動作",
     "openDataset": "開啟資料集",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "附件",
     "add": "附加",
-    "empty": "圖片和檔案，例如 PDF。",
     "open": "下載 {name}",
     "remove": "移除 {name}",
     "unsupported": "只能附加這些檔案：{types}。",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "天前，時間",
     "defaultsMenu": "預設提醒…",
     "defaultsTitle": "預設提醒",
-    "defaultsIntro": "項目在首次設定到期日時會獲得這些提醒。含時間的到期日，提醒從該時間起算；只有日期的到期日，提醒則是一天中的某個時間。",
+    "defaultsIntro": "項目在首次設定到期日時會獲得這些提醒。",
     "withTime": "含時間的到期日",
     "withDate": "不含時間的到期日"
   },

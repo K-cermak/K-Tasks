@@ -488,7 +488,6 @@
     "color": "Barva",
     "iconAndColor": "Ikona a barva",
     "template": "Šablona",
-    "templateHint": "Šablona jen nastaví vlastnosti. Vše můžete později změnit.",
     "myTemplates": "Moje šablony",
     "templateMenu": "Akce pro šablonu {name}",
     "renameTemplate": "Přejmenovat šablonu",
@@ -541,8 +540,7 @@
       "name": "Projekt"
     },
     "blank": {
-      "name": "Prázdný",
-      "description": "Jen název; vlastnosti si přidáte sami."
+      "name": "Prázdný"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Hotovo",
       "due": "Termín"
     },
-    "doneHint": "Položky, které jsou zaškrtnuté nebo jejichž stav je ve skupině Hotovo, se počítají jako hotové: přesunou se do sekce Hotovo a zmizí z přehledu Dnes.",
+    "doneHint": "Položky, které jsou zaškrtnuté nebo jejichž stav je ve skupině Hotovo, se počítají jako hotové.",
     "dueHint": "Podle termínu se položky zobrazují v přehledech Dnes a Nadcházející a řídí se jím připomínky.",
     "number": {
       "format": "Formát",
@@ -749,8 +747,7 @@
       "desc": "Sestupně",
       "remove": "Odebrat řazení",
       "add": "Přidat řazení",
-      "doneLast": "Hotové položky na konec",
-      "hint": "Bez řazení zůstávají položky v pořadí, do kterého je přetáhnete."
+      "doneLast": "Hotové položky na konec"
     },
     "group": {
       "button": "Seskupit",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Skrýt prázdné skupiny",
       "shown": "Zobrazené skupiny",
-      "hint": "Data se seskupují po dnech, týdnech, měsících nebo letech, termín navíc do skupin Po termínu, Dnes, Zítra, Tento týden a Později.",
       "toggle": "Sbalit nebo rozbalit skupinu"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Položka byla přesunuta do koše | {count} položky byly přesunuty do koše | {count} položek bylo přesunuto do koše",
     "moveTo": "Přesunout do…",
     "moveTitle": "Přesunout „{title}“ do datasetu {name}?",
-    "moveKeeps": "Přesune se i název, poznámky, podúkoly a přílohy a každá hodnota, pro kterou tam existuje vlastnost se stejným názvem a typem.",
     "moveDrops": "Dataset {name} nemá vlastnost se stejným názvem a typem pro:",
     "move": "Přesunout",
     "moved": "Přesunuto do datasetu {name} | {count} položky přesunuty do datasetu {name} | {count} položek přesunuto do datasetu {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Po termínu",
     "todayEmpty": "Na dnešek nemá termín nic.",
-    "upcomingHint": "Ze všech datasetů s termínem",
     "upcomingEmpty": "Nic nadcházejícího.",
-    "starredHint": "Položky s hvězdičkou, které ještě nejsou hotové",
     "starredEmpty": "Žádné položky s hvězdičkou."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Webová stránka",
       "page": "Stránka"
     },
-    "kindHints": {
-      "dataset": "Seznam, tabulka, nástěnka nebo galerie",
-      "heading": "Název pro část stránky",
-      "text": "Pár řádků vysvětlení",
-      "link": "Na stránku, dataset nebo web",
-      "image": "Obrázek s popiskem",
-      "web": "Vložená stránka, například nástěnka",
-      "divider": "Vodorovná čára"
-    },
     "newDataset": "Nový dataset…",
-    "datasetHint": "Filtr, řazení a zobrazené vlastnosti se nastavují v bloku. Stejný dataset může být na stránce i vícekrát.",
     "linkTo": "Vede na",
     "address": "Adresa",
     "linkTitle": "Název (nepovinný)",
     "editLink": "Upravit odkaz",
-    "dividerHint": "Tenká čára přes sloupec, která oddělí části stránky bez nadpisu.",
     "headingPlaceholder": "Nadpis",
     "textPlaceholder": "Napište něco…",
-    "dragHint": "Blok přetáhněte za úchyt: vedle bloku pro nový sloupec, nad nebo pod blok do jeho sloupce, mezi řádky pro nový řádek. Mezera mezi sloupci mění jejich poměr, spodní okraj bloku jeho výšku.",
     "gap": "Přetažením změníte poměr sloupců",
     "blockMenu": "Akce pro {name}",
     "openDataset": "Otevřít dataset",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Přílohy",
     "add": "Přiložit",
-    "empty": "Obrázky a soubory, například PDF.",
     "open": "Stáhnout {name}",
     "remove": "Odebrat {name}",
     "unsupported": "Přiložit lze jen tyto soubory: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "dnů předem, v",
     "defaultsMenu": "Výchozí připomenutí…",
     "defaultsTitle": "Výchozí připomenutí",
-    "defaultsIntro": "Položky dostanou tato připomenutí, když poprvé získají termín. Připomenutí u termínu s časem se počítají od tohoto času, u termínu bez času jde o denní dobu.",
+    "defaultsIntro": "Položky dostanou tato připomenutí, když poprvé získají termín.",
     "withTime": "Termín s časem",
     "withDate": "Termín bez času"
   },

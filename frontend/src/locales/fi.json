@@ -488,7 +488,6 @@
     "color": "Väri",
     "iconAndColor": "Kuvake ja väri",
     "template": "Malli",
-    "templateHint": "Malli luo vain ominaisuudet. Voit muuttaa kaikkea myöhemmin.",
     "myTemplates": "Omat mallit",
     "templateMenu": "Toiminnot: {name}",
     "renameTemplate": "Nimeä malli uudelleen",
@@ -541,8 +540,7 @@
       "name": "Projekti"
     },
     "blank": {
-      "name": "Tyhjä",
-      "description": "Vain otsikko; lisää omat ominaisuutesi."
+      "name": "Tyhjä"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Valmis",
       "due": "Määräaika"
     },
-    "doneHint": "Kohteet, jotka on valittu tai joiden tila kuuluu Valmis-ryhmään, ovat valmiita: ne siirtyvät Valmis-osioon ja poistuvat Tänään-näkymästä.",
+    "doneHint": "Kohteet, jotka on valittu tai joiden tila kuuluu Valmis-ryhmään, ovat valmiita.",
     "dueHint": "Määräaika tuo kohteet Tänään- ja Tulossa-näkymiin, ja muistutukset perustuvat siihen.",
     "number": {
       "format": "Muoto",
@@ -749,8 +747,7 @@
       "desc": "Laskeva",
       "remove": "Poista lajittelu",
       "add": "Lisää lajittelu",
-      "doneLast": "Valmiit viimeisinä",
-      "hint": "Ilman lajittelua kohteet pysyvät siinä järjestyksessä, johon vedät ne."
+      "doneLast": "Valmiit viimeisinä"
     },
     "group": {
       "button": "Ryhmittele",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Piilota tyhjät ryhmät",
       "shown": "Näytettävät ryhmät",
-      "hint": "Päivämäärät ryhmitellään päivän, viikon, kuukauden tai vuoden mukaan; määräaika myös ryhmiin Myöhässä, Tänään, Huomenna, Tällä viikolla ja Myöhemmin.",
       "toggle": "Tiivistä tai laajenna ryhmä"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Kohde siirretty roskakoriin | {count} kohdetta siirretty roskakoriin",
     "moveTo": "Siirrä…",
     "moveTitle": "Siirretäänkö ”{title}” tietojoukkoon {name}?",
-    "moveKeeps": "Otsikko, muistiinpanot, alitehtävät ja liitteet siirtyvät mukana, samoin jokainen arvo, jolle siellä on samanniminen ja -tyyppinen ominaisuus.",
     "moveDrops": "Tietojoukossa {name} ei ole samannimistä ja -tyyppistä ominaisuutta näille:",
     "move": "Siirrä",
     "moved": "Siirretty tietojoukkoon {name} | {count} kohdetta siirretty tietojoukkoon {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Myöhässä",
     "todayEmpty": "Mikään ei eräänny tänään.",
-    "upcomingHint": "Kaikista tietojoukoista, joissa on määräaika",
     "upcomingEmpty": "Mitään ei ole tulossa.",
-    "starredHint": "Tähdellä merkityt kohteet, jotka eivät ole vielä valmiita",
     "starredEmpty": "Ei tähdellä merkittyjä kohteita."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Verkkosivu",
       "page": "Sivu"
     },
-    "kindHints": {
-      "dataset": "Lista, taulukko, taulu tai galleria",
-      "heading": "Otsikko sivun osalle",
-      "text": "Muutama rivi selitystä",
-      "link": "Sivulle, tietojoukkoon tai verkkosivustolle",
-      "image": "Kuva kuvatekstillä",
-      "web": "Upotettu sivu, esimerkiksi kojelauta",
-      "divider": "Vaakaviiva"
-    },
     "newDataset": "Uusi tietojoukko…",
-    "datasetHint": "Suodatin, lajittelu ja näkyvät ominaisuudet asetetaan lohkossa. Sama tietojoukko voi olla sivulla useammin kuin kerran.",
     "linkTo": "Kohde",
     "address": "Osoite",
     "linkTitle": "Otsikko (valinnainen)",
     "editLink": "Muokkaa linkkiä",
-    "dividerHint": "Ohut viiva sarakkeen poikki erottamaan sivun osia ilman otsikkoa.",
     "headingPlaceholder": "Otsikko",
     "textPlaceholder": "Kirjoita jotain…",
-    "dragHint": "Vedä lohkoa sen kahvasta: lohkon viereen uudeksi sarakkeeksi, lohkon ylä- tai alapuolelle sen sarakkeeseen, rivien väliin uudeksi riviksi. Sarakkeiden väli muuttaa niiden suhdetta, lohkon alareuna sen korkeutta.",
     "gap": "Muuta sarakkeiden suhdetta vetämällä",
     "blockMenu": "Toiminnot: {name}",
     "openDataset": "Avaa tietojoukko",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Liitteet",
     "add": "Liitä",
-    "empty": "Kuvia ja tiedostoja, kuten PDF-tiedostoja.",
     "open": "Lataa {name}",
     "remove": "Poista {name}",
     "unsupported": "Vain nämä tiedostot voi liittää: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "päivää ennen, klo",
     "defaultsMenu": "Oletusmuistutukset…",
     "defaultsTitle": "Oletusmuistutukset",
-    "defaultsIntro": "Kohteet saavat nämä muistutukset, kun ne saavat ensimmäisen kerran eräpäivän. Kellonajallisen eräpäivän muistutukset lasketaan siitä ajasta; pelkän päivämäärän muistutukset ovat kellonaika.",
+    "defaultsIntro": "Kohteet saavat nämä muistutukset, kun ne saavat ensimmäisen kerran eräpäivän.",
     "withTime": "Eräpäivä kellonajalla",
     "withDate": "Eräpäivä ilman kellonaikaa"
   },

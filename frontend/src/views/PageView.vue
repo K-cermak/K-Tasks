@@ -412,7 +412,6 @@ const label = (block: LocalBlock) =>
         </DropdownMenuItem>
       </UiMenu>
     </header>
-    <p v-if="wide && model.rows.length" class="ui-meta mb-4">{{ $t('pages.dragHint') }}</p>
 
     <div ref="pageEl" class="flex flex-col gap-4" :class="!wide && 'mt-3'" data-testid="page-rows">
       <div

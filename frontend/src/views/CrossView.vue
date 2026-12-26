@@ -61,7 +61,7 @@ const groups = computed(() =>
 const title = computed(() => t(screens[kind.value]!.title))
 const icon = computed(() => ({ today: Sun, upcoming: CalendarDays, starred: Star })[kind.value])
 const subtitle = computed(() => {
-  if (kind.value !== 'today') return t(`cross.${kind.value}Hint`)
+  if (kind.value !== 'today') return ''
   const [y, m, d] = today.value.split('-').map(Number) as [number, number, number]
   return new Intl.DateTimeFormat(locale.value, {
     weekday: 'long',
@@ -85,7 +85,7 @@ const checkable = (entry: CrossItem) => !!entry.dataset.done_property_id
       <h1 class="text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em]">
         {{ title }}
       </h1>
-      <span class="ui-meta pt-1 first-letter:uppercase">{{ subtitle }}</span>
+      <span v-if="subtitle" class="ui-meta pt-1 first-letter:uppercase">{{ subtitle }}</span>
     </header>
     <EmptyState v-if="!groups.length" :icon="icon" :text="$t(`cross.${kind}Empty`)" />
     <section

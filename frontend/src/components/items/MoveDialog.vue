@@ -72,7 +72,6 @@ async function move(dataset: LocalDataset): Promise<void> {
     "
   >
     <div v-if="target" class="flex flex-col gap-4" data-testid="move-confirm">
-      <p>{{ $t('items.moveKeeps') }}</p>
       <div class="ui-notice ui-notice--warning">
         <ArrowRightLeft :size="16" class="ui-notice__icon" />
         <div>

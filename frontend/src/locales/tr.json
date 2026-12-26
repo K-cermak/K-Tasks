@@ -488,7 +488,6 @@
     "color": "Renk",
     "iconAndColor": "Simge ve renk",
     "template": "Şablon",
-    "templateHint": "Şablon yalnızca özellikleri hazırlar. Her şeyi daha sonra değiştirebilirsiniz.",
     "myTemplates": "Şablonlarım",
     "templateMenu": "{name} için işlemler",
     "renameTemplate": "Şablonu yeniden adlandır",
@@ -541,8 +540,7 @@
       "name": "Proje"
     },
     "blank": {
-      "name": "Boş",
-      "description": "Yalnızca başlık; kendi özelliklerinizi ekleyin."
+      "name": "Boş"
     },
     "minutes": "dk",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Tamamlandı",
       "due": "Son tarih"
     },
-    "doneHint": "İşaretlenen veya durumu Tamamlandı grubunda olan öğeler tamamlanmış sayılır: Tamamlandı bölümüne geçer ve Bugün listesinden çıkarlar.",
+    "doneHint": "İşaretlenen veya durumu Tamamlandı grubunda olan öğeler tamamlanmış sayılır.",
     "dueHint": "Son tarih, öğeleri Bugün ve Yaklaşanlar listelerine yerleştirir; hatırlatıcılar da buna göre çalışır.",
     "number": {
       "format": "Biçim",
@@ -749,8 +747,7 @@
       "desc": "Azalan",
       "remove": "Sıralamayı kaldır",
       "add": "Sıralama ekle",
-      "doneLast": "Tamamlananlar en sonda",
-      "hint": "Sıralama olmadan öğeler, sürüklediğiniz sırada kalır."
+      "doneLast": "Tamamlananlar en sonda"
     },
     "group": {
       "button": "Grupla",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Boş grupları gizle",
       "shown": "Gösterilen gruplar",
-      "hint": "Tarihler güne, haftaya, aya veya yıla göre gruplanır; son tarih ayrıca Gecikmiş, Bugün, Yarın, Bu hafta ve Daha sonra olarak da gruplanabilir.",
       "toggle": "Grubu daralt veya genişlet"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Öğe çöp kutusuna taşındı | {count} öğe çöp kutusuna taşındı",
     "moveTo": "Şuraya taşı…",
     "moveTitle": "“{title}”, {name} veri kümesine taşınsın mı?",
-    "moveKeeps": "Başlık, notlar, alt görevler ve ekler öğeyle birlikte taşınır; hedefte aynı ad ve türde bir özelliği olan tüm değerler de taşınır.",
     "moveDrops": "{name} veri kümesinde şunlar için aynı ad ve türde özellik yok:",
     "move": "Taşı",
     "moved": "{name} veri kümesine taşındı | {count} öğe {name} veri kümesine taşındı",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Gecikmiş",
     "todayEmpty": "Bugün son tarihi olan bir şey yok.",
-    "upcomingHint": "Son tarihi olan tüm veri kümelerinden",
     "upcomingEmpty": "Yaklaşan bir şey yok.",
-    "starredHint": "Henüz tamamlanmamış yıldızlı öğeler",
     "starredEmpty": "Yıldızlı öğe yok."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Web sayfası",
       "page": "Sayfa"
     },
-    "kindHints": {
-      "dataset": "Liste, tablo, pano veya galeri",
-      "heading": "Sayfanın bir bölümü için başlık",
-      "text": "Birkaç satırlık açıklama",
-      "link": "Bir sayfaya, veri kümesine veya web sitesine",
-      "image": "Alt yazılı bir resim",
-      "web": "Gömülü bir sayfa, örneğin bir pano",
-      "divider": "Yatay bir çizgi"
-    },
     "newDataset": "Yeni veri kümesi…",
-    "datasetHint": "Filtre, sıralama ve görünen özellikler blokta ayarlanır. Aynı veri kümesi bir sayfada birden fazla kez yer alabilir.",
     "linkTo": "Hedef",
     "address": "Adres",
     "linkTitle": "Başlık (isteğe bağlı)",
     "editLink": "Bağlantıyı düzenle",
-    "dividerHint": "Sütun boyunca ince bir çizgi; sayfanın bölümlerini başlık kullanmadan ayırır.",
     "headingPlaceholder": "Başlık",
     "textPlaceholder": "Bir şeyler yazın…",
-    "dragHint": "Bir bloğu tutamacından sürükleyin: yeni sütun için bir bloğun yanına, bir bloğun sütununa eklemek için üstüne veya altına, yeni satır için satırların arasına. Sütunlar arasındaki boşluk sütunların oranını, bloğun alt kenarı ise yüksekliğini değiştirir.",
     "gap": "Sütunların oranını değiştirmek için sürükleyin",
     "blockMenu": "{name} için işlemler",
     "openDataset": "Veri kümesini aç",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Ekler",
     "add": "Ekle",
-    "empty": "Görseller ve PDF gibi dosyalar.",
     "open": "{name} dosyasını indir",
     "remove": "{name} öğesini kaldır",
     "unsupported": "Yalnızca şu dosyalar eklenebilir: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "gün önce, saat",
     "defaultsMenu": "Varsayılan hatırlatıcılar…",
     "defaultsTitle": "Varsayılan hatırlatıcılar",
-    "defaultsIntro": "Öğeler, ilk kez bir bitiş tarihi aldıklarında bu hatırlatıcıları alır. Saatli bir bitiş tarihi için hatırlatıcılar o saatten itibaren sayılır; saatsiz bir tarih için ise günün bir saatidir.",
+    "defaultsIntro": "Öğeler, ilk kez bir bitiş tarihi aldıklarında bu hatırlatıcıları alır.",
     "withTime": "Saatli bitiş tarihi",
     "withDate": "Saatsiz bitiş tarihi"
   },

@@ -488,7 +488,6 @@
     "color": "Färg",
     "iconAndColor": "Ikon och färg",
     "template": "Mall",
-    "templateHint": "En mall skapar bara egenskaperna. Du kan ändra allt senare.",
     "myTemplates": "Mina mallar",
     "templateMenu": "Åtgärder för {name}",
     "renameTemplate": "Byt namn på mall",
@@ -541,8 +540,7 @@
       "name": "Projekt"
     },
     "blank": {
-      "name": "Tom",
-      "description": "Bara en titel; lägg till egna egenskaper."
+      "name": "Tom"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Klar",
       "due": "Förfaller"
     },
-    "doneHint": "Poster som är ikryssade, eller vars status är i gruppen Klar, räknas som klara: de flyttas till avsnittet Klar och försvinner från Idag.",
+    "doneHint": "Poster som är ikryssade, eller vars status är i gruppen Klar, räknas som klara.",
     "dueHint": "Förfallodatumet placerar poster under Idag och Kommande, och påminnelser utgår från det.",
     "number": {
       "format": "Format",
@@ -749,8 +747,7 @@
       "desc": "Fallande",
       "remove": "Ta bort sortering",
       "add": "Lägg till sortering",
-      "doneLast": "Klara poster sist",
-      "hint": "Utan sortering ligger posterna i den ordning du drar dem till."
+      "doneLast": "Klara poster sist"
     },
     "group": {
       "button": "Gruppera",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Dölj tomma grupper",
       "shown": "Visade grupper",
-      "hint": "Datum grupperas per dag, vecka, månad eller år; förfallodatumet även i Försenade, Idag, Imorgon, Den här veckan och Senare.",
       "toggle": "Fäll ihop eller fäll ut gruppen"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Posten har flyttats till papperskorgen | {count} poster har flyttats till papperskorgen",
     "moveTo": "Flytta till…",
     "moveTitle": "Flytta ”{title}” till {name}?",
-    "moveKeeps": "Titeln, anteckningarna, deluppgifterna och bilagorna följer med, liksom alla värden som har en egenskap med samma namn och typ där.",
     "moveDrops": "{name} har ingen egenskap med samma namn och typ för:",
     "move": "Flytta",
     "moved": "Flyttad till {name} | {count} poster har flyttats till {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Försenade",
     "todayEmpty": "Inget förfaller idag.",
-    "upcomingHint": "Från alla datamängder med förfallodatum",
     "upcomingEmpty": "Inget är på gång.",
-    "starredHint": "Stjärnmärkta poster som inte är klara än",
     "starredEmpty": "Inga stjärnmärkta poster."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Webbsida",
       "page": "Sida"
     },
-    "kindHints": {
-      "dataset": "En lista, tabell, tavla eller ett galleri",
-      "heading": "En rubrik för en del av sidan",
-      "text": "Några rader förklaring",
-      "link": "Till en sida, en datamängd eller en webbplats",
-      "image": "En bild med bildtext",
-      "web": "En inbäddad sida, till exempel en instrumentpanel",
-      "divider": "En vågrät linje"
-    },
     "newDataset": "Ny datamängd…",
-    "datasetHint": "Filter, sortering och synliga egenskaper ställs in i blocket. Samma datamängd kan finnas på en sida mer än en gång.",
     "linkTo": "Leder till",
     "address": "Adress",
     "linkTitle": "Titel (valfritt)",
     "editLink": "Redigera länk",
-    "dividerHint": "En tunn linje tvärs över kolumnen som skiljer delar av sidan åt utan rubrik.",
     "headingPlaceholder": "Rubrik",
     "textPlaceholder": "Skriv något…",
-    "dragHint": "Dra ett block i dess handtag: bredvid ett block för en ny kolumn, ovanför eller under ett block in i dess kolumn, mellan rader för en ny rad. Mellanrummet mellan kolumner ändrar deras proportioner, ett blocks nederkant dess höjd.",
     "gap": "Dra för att ändra kolumnernas proportioner",
     "blockMenu": "Åtgärder för {name}",
     "openDataset": "Öppna datamängden",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Bilagor",
     "add": "Bifoga",
-    "empty": "Bilder och filer, till exempel PDF-filer.",
     "open": "Ladda ned {name}",
     "remove": "Ta bort {name}",
     "unsupported": "Bara dessa filer kan bifogas: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "dagar före, kl.",
     "defaultsMenu": "Standardpåminnelser…",
     "defaultsTitle": "Standardpåminnelser",
-    "defaultsIntro": "Objekt får de här påminnelserna när de först får ett förfallodatum. Påminnelser för ett förfallodatum med klockslag räknas från den tiden; för ett datum utan klockslag är det en tid på dagen.",
+    "defaultsIntro": "Objekt får de här påminnelserna när de först får ett förfallodatum.",
     "withTime": "Förfallodatum med klockslag",
     "withDate": "Förfallodatum utan klockslag"
   },

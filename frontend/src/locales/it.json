@@ -488,7 +488,6 @@
     "color": "Colore",
     "iconAndColor": "Icona e colore",
     "template": "Modello",
-    "templateHint": "Un modello imposta solo le proprietà. Puoi cambiare tutto in seguito.",
     "myTemplates": "I miei modelli",
     "templateMenu": "Azioni per {name}",
     "renameTemplate": "Rinomina modello",
@@ -541,8 +540,7 @@
       "name": "Progetto"
     },
     "blank": {
-      "name": "Vuoto",
-      "description": "Solo un titolo; aggiungi le tue proprietà."
+      "name": "Vuoto"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Fatto",
       "due": "Scadenza"
     },
-    "doneHint": "Gli elementi spuntati, o con uno stato del gruppo Fatto, contano come fatti: passano nella sezione Fatti ed escono da Oggi.",
+    "doneHint": "Gli elementi spuntati, o con uno stato del gruppo Fatto, contano come fatti.",
     "dueHint": "La scadenza porta gli elementi in Oggi e In arrivo, e i promemoria si basano su di essa.",
     "number": {
       "format": "Formato",
@@ -749,8 +747,7 @@
       "desc": "Decrescente",
       "remove": "Rimuovi ordinamento",
       "add": "Aggiungi ordinamento",
-      "doneLast": "Elementi fatti in fondo",
-      "hint": "Senza ordinamenti, gli elementi restano nell’ordine in cui li trascini."
+      "doneLast": "Elementi fatti in fondo"
     },
     "group": {
       "button": "Raggruppa",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Nascondi i gruppi vuoti",
       "shown": "Gruppi mostrati",
-      "hint": "Le date si raggruppano per giorno, settimana, mese o anno; la scadenza anche in In ritardo, Oggi, Domani, Questa settimana e Più avanti.",
       "toggle": "Comprimi o espandi il gruppo"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Elemento spostato nel cestino | {count} elementi spostati nel cestino",
     "moveTo": "Sposta in…",
     "moveTitle": "Spostare “{title}” in {name}?",
-    "moveKeeps": "Titolo, note, sottoattività e allegati vengono spostati insieme all’elemento, così come ogni valore per cui lì esiste una proprietà con lo stesso nome e tipo.",
     "moveDrops": "{name} non ha una proprietà con lo stesso nome e tipo per:",
     "move": "Sposta",
     "moved": "Spostato in {name} | {count} elementi spostati in {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "In ritardo",
     "todayEmpty": "Niente in scadenza oggi.",
-    "upcomingHint": "Da ogni dataset con una scadenza",
     "upcomingEmpty": "Niente in arrivo.",
-    "starredHint": "Preferiti non ancora fatti",
     "starredEmpty": "Nessun elemento nei preferiti."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Pagina web",
       "page": "Pagina"
     },
-    "kindHints": {
-      "dataset": "Un elenco, una tabella, una bacheca o una galleria",
-      "heading": "Un titolo per una parte della pagina",
-      "text": "Qualche riga di spiegazione",
-      "link": "A una pagina, un dataset o un sito web",
-      "image": "Un'immagine con didascalia",
-      "web": "Una pagina incorporata, ad esempio una dashboard",
-      "divider": "Una linea orizzontale"
-    },
     "newDataset": "Nuovo dataset…",
-    "datasetHint": "Filtro, ordinamento e proprietà visibili si impostano nel blocco. Lo stesso dataset può comparire più volte in una pagina.",
     "linkTo": "Porta a",
     "address": "Indirizzo",
     "linkTitle": "Titolo (facoltativo)",
     "editLink": "Modifica link",
-    "dividerHint": "Una linea sottile lungo la colonna, per separare parti della pagina senza un titolo.",
     "headingPlaceholder": "Titolo",
     "textPlaceholder": "Scrivi qualcosa…",
-    "dragHint": "Trascina un blocco dalla sua maniglia: accanto a un blocco per una nuova colonna, sopra o sotto un blocco per metterlo nella sua colonna, tra le righe per una nuova riga. Lo spazio tra le colonne ne cambia le proporzioni, il bordo inferiore di un blocco la sua altezza.",
     "gap": "Trascina per cambiare le proporzioni delle colonne",
     "blockMenu": "Azioni per {name}",
     "openDataset": "Apri il dataset",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Allegati",
     "add": "Allega",
-    "empty": "Immagini e file, come i PDF.",
     "open": "Scarica {name}",
     "remove": "Rimuovi {name}",
     "unsupported": "Si possono allegare solo questi file: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "giorni prima, alle",
     "defaultsMenu": "Promemoria predefiniti…",
     "defaultsTitle": "Promemoria predefiniti",
-    "defaultsIntro": "Gli elementi ricevono questi promemoria quando ottengono per la prima volta una scadenza. I promemoria di una scadenza con ora si contano da quell’ora; quelli di una scadenza con sola data sono un’ora del giorno.",
+    "defaultsIntro": "Gli elementi ricevono questi promemoria quando ottengono per la prima volta una scadenza.",
     "withTime": "Scadenza con ora",
     "withDate": "Scadenza senza ora"
   },

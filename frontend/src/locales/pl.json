@@ -488,7 +488,6 @@
     "color": "Kolor",
     "iconAndColor": "Ikona i kolor",
     "template": "Szablon",
-    "templateHint": "Szablon tylko tworzy właściwości. Wszystko możesz później zmienić.",
     "myTemplates": "Moje szablony",
     "templateMenu": "Działania dla szablonu {name}",
     "renameTemplate": "Zmień nazwę szablonu",
@@ -541,8 +540,7 @@
       "name": "Projekt"
     },
     "blank": {
-      "name": "Pusty",
-      "description": "Tylko tytuł; dodaj własne właściwości."
+      "name": "Pusty"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Ukończone",
       "due": "Termin"
     },
-    "doneHint": "Elementy zaznaczone albo ze statusem z grupy Ukończone są uznawane za ukończone: trafiają do sekcji Ukończone i znikają z widoku Dziś.",
+    "doneHint": "Elementy zaznaczone albo ze statusem z grupy Ukończone są uznawane za ukończone.",
     "dueHint": "Termin umieszcza elementy w widokach Dziś i Nadchodzące, a według niego wysyłane są przypomnienia.",
     "number": {
       "format": "Format",
@@ -749,8 +747,7 @@
       "desc": "Malejąco",
       "remove": "Usuń sortowanie",
       "add": "Dodaj sortowanie",
-      "doneLast": "Ukończone na końcu",
-      "hint": "Bez sortowania elementy zostają w kolejności, w jakiej je przeciągniesz."
+      "doneLast": "Ukończone na końcu"
     },
     "group": {
       "button": "Grupuj",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Ukryj puste grupy",
       "shown": "Widoczne grupy",
-      "hint": "Daty grupują się według dnia, tygodnia, miesiąca lub roku; termin także na Zaległe, Dziś, Jutro, W tym tygodniu i Później.",
       "toggle": "Zwiń lub rozwiń grupę"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Przeniesiono element do kosza | Przeniesiono {count} elementy do kosza | Przeniesiono {count} elementów do kosza",
     "moveTo": "Przenieś do…",
     "moveTitle": "Przenieść „{title}” do zbioru {name}?",
-    "moveKeeps": "Tytuł, notatki, podzadania i załączniki zostaną przeniesione razem z nim, a także każda wartość, dla której jest tam właściwość o tej samej nazwie i typie.",
     "moveDrops": "W zbiorze {name} nie ma właściwości o tej samej nazwie i typie dla:",
     "move": "Przenieś",
     "moved": "Przeniesiono do zbioru {name} | Przeniesiono {count} elementy do zbioru {name} | Przeniesiono {count} elementów do zbioru {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Zaległe",
     "todayEmpty": "Nic nie ma terminu na dziś.",
-    "upcomingHint": "Ze wszystkich zbiorów danych z terminem",
     "upcomingEmpty": "Nic nie nadchodzi.",
-    "starredHint": "Elementy z gwiazdką, jeszcze nieukończone",
     "starredEmpty": "Brak elementów z gwiazdką."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Strona internetowa",
       "page": "Strona"
     },
-    "kindHints": {
-      "dataset": "Lista, tabela, tablica lub galeria",
-      "heading": "Tytuł części strony",
-      "text": "Kilka linijek wyjaśnienia",
-      "link": "Do strony, zbioru danych lub witryny",
-      "image": "Obraz z podpisem",
-      "web": "Osadzona strona, na przykład pulpit",
-      "divider": "Pozioma linia"
-    },
     "newDataset": "Nowy zbiór danych…",
-    "datasetHint": "Filtr, sortowanie i widoczne właściwości ustawiasz w bloku. Ten sam zbiór danych może być na stronie więcej niż raz.",
     "linkTo": "Prowadzi do",
     "address": "Adres",
     "linkTitle": "Tytuł (opcjonalnie)",
     "editLink": "Edytuj link",
-    "dividerHint": "Cienka linia w poprzek kolumny, która oddziela części strony bez nagłówka.",
     "headingPlaceholder": "Nagłówek",
     "textPlaceholder": "Napisz coś…",
-    "dragHint": "Przeciągnij blok za uchwyt: obok bloku, by utworzyć nową kolumnę, nad lub pod blok, by trafił do jego kolumny, między wiersze, by utworzyć nowy wiersz. Odstęp między kolumnami zmienia ich proporcje, a dolna krawędź bloku – jego wysokość.",
     "gap": "Przeciągnij, aby zmienić proporcje kolumn",
     "blockMenu": "Działania dla bloku {name}",
     "openDataset": "Otwórz zbiór danych",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Załączniki",
     "add": "Załącz",
-    "empty": "Obrazy i pliki, na przykład PDF-y.",
     "open": "Pobierz {name}",
     "remove": "Usuń {name}",
     "unsupported": "Można załączyć tylko te pliki: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "dni przed, o",
     "defaultsMenu": "Domyślne przypomnienia…",
     "defaultsTitle": "Domyślne przypomnienia",
-    "defaultsIntro": "Elementy dostają te przypomnienia, gdy po raz pierwszy otrzymają termin. Przypomnienia dla terminu z godziną liczą się od tej godziny, a dla terminu samej daty są porą dnia.",
+    "defaultsIntro": "Elementy dostają te przypomnienia, gdy po raz pierwszy otrzymają termin.",
     "withTime": "Termin z godziną",
     "withDate": "Termin bez godziny"
   },

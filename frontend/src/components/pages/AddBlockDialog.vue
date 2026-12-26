@@ -233,10 +233,7 @@ const tile =
           @click="kind = k.kind"
         >
           <component :is="k.icon" :size="16" class="shrink-0 text-muted" />
-          <span class="flex min-w-0 flex-col">
-            <b class="font-medium">{{ $t(`pages.kinds.${k.kind}`) }}</b>
-            <span class="ui-meta">{{ $t(`pages.kindHints.${k.kind}`) }}</span>
-          </span>
+          <b class="min-w-0 font-medium">{{ $t(`pages.kinds.${k.kind}`) }}</b>
         </button>
       </div>
 
@@ -273,7 +270,6 @@ const tile =
         <div class="ui-field">
           <span class="ui-label">{{ $t('views.layout') }}</span>
           <UiSegmented v-model="layout" :options="layouts" :label="$t('views.layout')" />
-          <span class="ui-hint">{{ $t('pages.datasetHint') }}</span>
         </div>
       </template>
 
@@ -360,8 +356,6 @@ const tile =
           <li>{{ $t('pages.webLimits.offline') }}</li>
         </ul>
       </template>
-
-      <p v-else class="ui-hint">{{ $t('pages.dividerHint') }}</p>
 
       <div class="ui-dialog__actions">
         <UiButton @click="open = false">{{ $t('common.cancel') }}</UiButton>

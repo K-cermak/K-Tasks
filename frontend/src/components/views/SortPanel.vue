@@ -116,6 +116,5 @@ const control = 'ui-select h-8 min-h-8 py-0 text-label pointer-coarse:h-11'
       />
       {{ $t('views.sort.doneLast') }}
     </label>
-    <p class="ui-hint">{{ $t('views.sort.hint') }}</p>
   </div>
 </template>

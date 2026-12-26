@@ -488,7 +488,6 @@
     "color": "Culoare",
     "iconAndColor": "Pictogramă și culoare",
     "template": "Șablon",
-    "templateHint": "Un șablon configurează doar proprietățile. Puteți schimba totul mai târziu.",
     "myTemplates": "Șabloanele mele",
     "templateMenu": "Acțiuni pentru {name}",
     "renameTemplate": "Redenumiți șablonul",
@@ -541,8 +540,7 @@
       "name": "Proiect"
     },
     "blank": {
-      "name": "Gol",
-      "description": "Doar un titlu; adăugați propriile proprietăți."
+      "name": "Gol"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Finalizat",
       "due": "Termen"
     },
-    "doneHint": "Elementele bifate sau a căror stare este în grupul Finalizat sunt considerate finalizate: ajung în secțiunea Finalizat și dispar din Astăzi.",
+    "doneHint": "Elementele bifate sau a căror stare este în grupul Finalizat sunt considerate finalizate.",
     "dueHint": "Termenul pune elementele în Astăzi și Următoarele, iar mementourile se trimit după el.",
     "number": {
       "format": "Format",
@@ -749,8 +747,7 @@
       "desc": "Descrescător",
       "remove": "Eliminați sortarea",
       "add": "Adăugați o sortare",
-      "doneLast": "Elementele finalizate la final",
-      "hint": "Fără sortări, elementele rămân în ordinea în care le trageți."
+      "doneLast": "Elementele finalizate la final"
     },
     "group": {
       "button": "Grupare",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Ascundeți grupurile goale",
       "shown": "Grupuri afișate",
-      "hint": "Datele se grupează pe zi, săptămână, lună sau an; termenul și în Restante, Astăzi, Mâine, Săptămâna aceasta și Mai târziu.",
       "toggle": "Restrângeți sau extindeți grupul"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Element mutat în coșul de gunoi | {count} elemente mutate în coșul de gunoi | {count} de elemente mutate în coșul de gunoi",
     "moveTo": "Mutați în…",
     "moveTitle": "Mutați „{title}” în {name}?",
-    "moveKeeps": "Titlul, notele, subsarcinile și atașamentele se mută odată cu el, la fel și fiecare valoare pentru care există acolo o proprietate cu același nume și tip.",
     "moveDrops": "{name} nu are nicio proprietate cu același nume și tip pentru:",
     "move": "Mutați",
     "moved": "Mutat în {name} | {count} elemente mutate în {name} | {count} de elemente mutate în {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Restante",
     "todayEmpty": "Nimic nu are termen astăzi.",
-    "upcomingHint": "Din toate seturile de date cu termen",
     "upcomingEmpty": "Nu urmează nimic.",
-    "starredHint": "Elemente cu stea încă nefinalizate",
     "starredEmpty": "Niciun element cu stea."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Pagină web",
       "page": "Pagină"
     },
-    "kindHints": {
-      "dataset": "O listă, un tabel, un panou sau o galerie",
-      "heading": "Un titlu pentru o parte a paginii",
-      "text": "Câteva rânduri de explicație",
-      "link": "Spre o pagină, un set de date sau un site web",
-      "image": "O imagine cu legendă",
-      "web": "O pagină încorporată, de exemplu un panou de control",
-      "divider": "O linie orizontală"
-    },
     "newDataset": "Set de date nou…",
-    "datasetHint": "Filtrul, sortarea și proprietățile vizibile se setează în bloc. Același set de date poate apărea pe o pagină de mai multe ori.",
     "linkTo": "Duce la",
     "address": "Adresă",
     "linkTitle": "Titlu (opțional)",
     "editLink": "Editați linkul",
-    "dividerHint": "O linie subțire de-a latul coloanei, pentru a separa părți ale paginii fără titlu.",
     "headingPlaceholder": "Titlu",
     "textPlaceholder": "Scrieți ceva…",
-    "dragHint": "Trageți un bloc de mâner: lângă un bloc pentru o coloană nouă, deasupra sau dedesubtul unui bloc în coloana lui, între rânduri pentru un rând nou. Spațiul dintre coloane le schimbă proporția, iar marginea de jos a unui bloc, înălțimea lui.",
     "gap": "Trageți pentru a schimba proporția coloanelor",
     "blockMenu": "Acțiuni pentru {name}",
     "openDataset": "Deschideți setul de date",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Atașamente",
     "add": "Atașează",
-    "empty": "Imagini și fișiere, precum PDF-uri.",
     "open": "Descarcă {name}",
     "remove": "Elimină {name}",
     "unsupported": "Pot fi atașate doar aceste fișiere: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "zile înainte, la ora",
     "defaultsMenu": "Mementouri implicite…",
     "defaultsTitle": "Mementouri implicite",
-    "defaultsIntro": "Elementele primesc aceste mementouri când li se setează prima dată o dată scadentă. Mementourile pentru o dată scadentă cu oră se numără de la acea oră; cele pentru o dată fără oră sunt o oră a zilei.",
+    "defaultsIntro": "Elementele primesc aceste mementouri când li se setează prima dată o dată scadentă.",
     "withTime": "Dată scadentă cu oră",
     "withDate": "Dată scadentă fără oră"
   },

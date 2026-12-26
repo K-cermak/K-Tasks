@@ -488,7 +488,6 @@
     "color": "Color",
     "iconAndColor": "Icona i color",
     "template": "Plantilla",
-    "templateHint": "Una plantilla només configura les propietats. Ho pots canviar tot més endavant.",
     "myTemplates": "Les meves plantilles",
     "templateMenu": "Accions per a {name}",
     "renameTemplate": "Canvia el nom de la plantilla",
@@ -541,8 +540,7 @@
       "name": "Projecte"
     },
     "blank": {
-      "name": "En blanc",
-      "description": "Només un títol; afegeix-hi les teves propietats."
+      "name": "En blanc"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Fet",
       "due": "Venciment"
     },
-    "doneHint": "Els elements marcats, o amb un estat del grup Fet, compten com a fets: passen a la secció Fet i surten d’Avui.",
+    "doneHint": "Els elements marcats, o amb un estat del grup Fet, compten com a fets.",
     "dueHint": "La data de venciment fa que els elements apareguin a Avui i Properament, i els recordatoris s’hi basen.",
     "number": {
       "format": "Format",
@@ -749,8 +747,7 @@
       "desc": "Descendent",
       "remove": "Elimina l’ordenació",
       "add": "Afegeix una ordenació",
-      "doneLast": "Elements fets al final",
-      "hint": "Sense ordenacions, els elements es queden en l’ordre en què els arrossegues."
+      "doneLast": "Elements fets al final"
     },
     "group": {
       "button": "Agrupa",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Amaga els grups buits",
       "shown": "Grups mostrats",
-      "hint": "Les dates s’agrupen per dia, setmana, mes o any; la data de venciment, també en Vençut, Avui, Demà, Aquesta setmana i Més endavant.",
       "toggle": "Replega o desplega el grup"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "S’ha mogut l’element a la paperera | S’han mogut {count} elements a la paperera",
     "moveTo": "Mou a…",
     "moveTitle": "Vols moure «{title}» a {name}?",
-    "moveKeeps": "El títol, les notes, les subtasques i els fitxers adjunts es mouen amb l’element, i també cada valor que allà tingui una propietat amb el mateix nom i tipus.",
     "moveDrops": "{name} no té cap propietat amb el mateix nom i tipus per a:",
     "move": "Mou",
     "moved": "S’ha mogut a {name} | S’han mogut {count} elements a {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Vençut",
     "todayEmpty": "Avui no venç res.",
-    "upcomingHint": "De tots els conjunts de dades amb data de venciment",
     "upcomingEmpty": "No hi ha res properament.",
-    "starredHint": "Elements amb estrella que encara no estan fets",
     "starredEmpty": "Cap element amb estrella."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Pàgina web",
       "page": "Pàgina"
     },
-    "kindHints": {
-      "dataset": "Una llista, taula, tauler o galeria",
-      "heading": "Un títol per a una part de la pàgina",
-      "text": "Unes quantes línies d’explicació",
-      "link": "A una pàgina, un conjunt de dades o un lloc web",
-      "image": "Una imatge amb un peu",
-      "web": "Una pàgina incrustada, com ara un tauler",
-      "divider": "Una línia horitzontal"
-    },
     "newDataset": "Conjunt de dades nou…",
-    "datasetHint": "El filtre, l’ordenació i les propietats visibles es configuren al bloc. El mateix conjunt de dades pot ser més d’una vegada en una pàgina.",
     "linkTo": "Porta a",
     "address": "Adreça",
     "linkTitle": "Títol (opcional)",
     "editLink": "Edita l’enllaç",
-    "dividerHint": "Una línia fina al llarg de la columna, per separar parts de la pàgina sense encapçalament.",
     "headingPlaceholder": "Encapçalament",
     "textPlaceholder": "Escriu alguna cosa…",
-    "dragHint": "Arrossega un bloc per la nansa: al costat d’un bloc per a una columna nova, damunt o sota d’un bloc per posar-lo a la seva columna, entre files per a una fila nova. L’espai entre columnes en canvia la proporció, i la vora inferior d’un bloc, l’alçada.",
     "gap": "Arrossega per canviar la proporció de les columnes",
     "blockMenu": "Accions per a {name}",
     "openDataset": "Obre el conjunt de dades",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Adjunts",
     "add": "Adjunta",
-    "empty": "Imatges i fitxers, com ara PDF.",
     "open": "Baixa {name}",
     "remove": "Elimina {name}",
     "unsupported": "Només es poden adjuntar aquests fitxers: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "dies abans, a les",
     "defaultsMenu": "Recordatoris per defecte…",
     "defaultsTitle": "Recordatoris per defecte",
-    "defaultsIntro": "Els elements reben aquests recordatoris quan se’ls assigna una data de venciment per primera vegada. Els recordatoris d’una data de venciment amb hora es compten des d’aquesta hora; els d’una data sense hora són una hora del dia.",
+    "defaultsIntro": "Els elements reben aquests recordatoris quan se’ls assigna una data de venciment per primera vegada.",
     "withTime": "Data de venciment amb hora",
     "withDate": "Data de venciment sense hora"
   },

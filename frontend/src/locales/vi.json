@@ -488,7 +488,6 @@
     "color": "Màu",
     "iconAndColor": "Biểu tượng và màu",
     "template": "Mẫu",
-    "templateHint": "Mẫu chỉ thiết lập các thuộc tính. Bạn có thể thay đổi mọi thứ sau.",
     "myTemplates": "Mẫu của tôi",
     "templateMenu": "Thao tác cho {name}",
     "renameTemplate": "Đổi tên mẫu",
@@ -541,8 +540,7 @@
       "name": "Dự án"
     },
     "blank": {
-      "name": "Trống",
-      "description": "Chỉ có tiêu đề; hãy tự thêm thuộc tính."
+      "name": "Trống"
     },
     "minutes": "phút",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Xong",
       "due": "Hạn"
     },
-    "doneHint": "Các mục được đánh dấu, hoặc có trạng thái thuộc nhóm Xong, được tính là đã xong: chúng chuyển sang phần Xong và rời khỏi Hôm nay.",
+    "doneHint": "Các mục được đánh dấu, hoặc có trạng thái thuộc nhóm Xong, được tính là đã xong.",
     "dueHint": "Ngày đến hạn đưa các mục vào Hôm nay và Sắp tới, và lời nhắc cũng dựa theo ngày này.",
     "number": {
       "format": "Định dạng",
@@ -749,8 +747,7 @@
       "desc": "Giảm dần",
       "remove": "Xóa sắp xếp",
       "add": "Thêm sắp xếp",
-      "doneLast": "Mục đã xong ở cuối",
-      "hint": "Khi không sắp xếp, các mục giữ nguyên thứ tự bạn kéo thả."
+      "doneLast": "Mục đã xong ở cuối"
     },
     "group": {
       "button": "Nhóm",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Ẩn nhóm trống",
       "shown": "Nhóm hiển thị",
-      "hint": "Ngày được nhóm theo ngày, tuần, tháng hoặc năm; ngày hạn còn được nhóm thành Quá hạn, Hôm nay, Ngày mai, Tuần này và Sau này.",
       "toggle": "Thu gọn hoặc mở rộng nhóm"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Đã chuyển {count} mục vào thùng rác",
     "moveTo": "Chuyển đến…",
     "moveTitle": "Chuyển “{title}” đến {name}?",
-    "moveKeeps": "Tiêu đề, ghi chú, công việc con và tệp đính kèm sẽ được chuyển theo, cùng mọi giá trị có thuộc tính cùng tên và cùng kiểu ở đó.",
     "moveDrops": "{name} không có thuộc tính cùng tên và cùng kiểu cho:",
     "move": "Chuyển",
     "moved": "Đã chuyển {count} mục đến {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Quá hạn",
     "todayEmpty": "Không có gì đến hạn hôm nay.",
-    "upcomingHint": "Từ mọi bộ dữ liệu có ngày hạn",
     "upcomingEmpty": "Không có gì sắp tới.",
-    "starredHint": "Các mục gắn sao chưa xong",
     "starredEmpty": "Không có mục nào được gắn sao."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Trang web",
       "page": "Trang"
     },
-    "kindHints": {
-      "dataset": "Danh sách, bảng, bảng Kanban hoặc thư viện ảnh",
-      "heading": "Tiêu đề cho một phần của trang",
-      "text": "Vài dòng giải thích",
-      "link": "Đến một trang, bộ dữ liệu hoặc trang web",
-      "image": "Một hình ảnh kèm chú thích",
-      "web": "Một trang được nhúng, chẳng hạn như bảng điều khiển",
-      "divider": "Một đường kẻ ngang"
-    },
     "newDataset": "Bộ dữ liệu mới…",
-    "datasetHint": "Bộ lọc, sắp xếp và các thuộc tính hiển thị được thiết lập trong khối. Cùng một bộ dữ liệu có thể xuất hiện nhiều lần trên một trang.",
     "linkTo": "Dẫn đến",
     "address": "Địa chỉ",
     "linkTitle": "Tiêu đề (không bắt buộc)",
     "editLink": "Sửa liên kết",
-    "dividerHint": "Một đường mảnh ngang qua cột, để tách các phần của trang mà không cần tiêu đề.",
     "headingPlaceholder": "Tiêu đề",
     "textPlaceholder": "Viết gì đó…",
-    "dragHint": "Kéo khối bằng tay nắm: thả cạnh một khối để tạo cột mới, phía trên hoặc dưới một khối để vào cột của khối đó, giữa các hàng để tạo hàng mới. Khoảng cách giữa các cột thay đổi tỉ lệ của chúng, cạnh dưới của khối thay đổi chiều cao.",
     "gap": "Kéo để thay đổi tỉ lệ các cột",
     "blockMenu": "Thao tác cho {name}",
     "openDataset": "Mở bộ dữ liệu",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Tệp đính kèm",
     "add": "Đính kèm",
-    "empty": "Hình ảnh và tệp, chẳng hạn như PDF.",
     "open": "Tải xuống {name}",
     "remove": "Xóa {name}",
     "unsupported": "Chỉ có thể đính kèm các tệp sau: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "ngày trước, lúc",
     "defaultsMenu": "Lời nhắc mặc định…",
     "defaultsTitle": "Lời nhắc mặc định",
-    "defaultsIntro": "Các mục nhận những lời nhắc này khi lần đầu có ngày đến hạn. Lời nhắc cho ngày đến hạn có giờ được tính từ giờ đó; với ngày không có giờ thì đó là một thời điểm trong ngày.",
+    "defaultsIntro": "Các mục nhận những lời nhắc này khi lần đầu có ngày đến hạn.",
     "withTime": "Ngày đến hạn có giờ",
     "withDate": "Ngày đến hạn không có giờ"
   },

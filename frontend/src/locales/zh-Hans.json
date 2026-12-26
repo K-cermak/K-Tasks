@@ -488,7 +488,6 @@
     "color": "颜色",
     "iconAndColor": "图标和颜色",
     "template": "模板",
-    "templateHint": "模板只会设置属性。之后你可以更改任何内容。",
     "myTemplates": "我的模板",
     "templateMenu": "{name} 的操作",
     "renameTemplate": "重命名模板",
@@ -541,8 +540,7 @@
       "name": "项目"
     },
     "blank": {
-      "name": "空白",
-      "description": "只有标题；请自行添加属性。"
+      "name": "空白"
     },
     "minutes": "分钟",
     "props": {
@@ -622,7 +620,7 @@
       "done": "完成",
       "due": "截止"
     },
-    "doneHint": "已勾选或状态属于“已完成”组的条目视为已完成：它们会移到“已完成”部分，并离开“今天”。",
+    "doneHint": "已勾选或状态属于“已完成”组的条目视为已完成。",
     "dueHint": "截止日期决定条目是否出现在“今天”和“即将到来”中，提醒也以它为准。",
     "number": {
       "format": "格式",
@@ -749,8 +747,7 @@
       "desc": "降序",
       "remove": "移除排序",
       "add": "添加排序",
-      "doneLast": "已完成条目排在最后",
-      "hint": "不排序时，条目保持你拖动后的顺序。"
+      "doneLast": "已完成条目排在最后"
     },
     "group": {
       "button": "分组",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "隐藏空分组",
       "shown": "显示的分组",
-      "hint": "日期可按日、周、月或年分组；截止日期还可分为已逾期、今天、明天、本周和以后。",
       "toggle": "折叠或展开分组"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "已将 {count} 个条目移到回收站",
     "moveTo": "移动到…",
     "moveTitle": "要将“{title}”移动到 {name} 吗？",
-    "moveKeeps": "标题、备注、子任务和附件会一起移动，目标中有同名同类型属性的每个值也会一起移动。",
     "moveDrops": "{name} 中没有同名同类型的属性来存放：",
     "move": "移动",
     "moved": "已将 {count} 个条目移动到 {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "已逾期",
     "todayEmpty": "今天没有到期的事项。",
-    "upcomingHint": "来自所有带截止日期的数据集",
     "upcomingEmpty": "没有即将到来的事项。",
-    "starredHint": "已加星标但尚未完成的条目",
     "starredEmpty": "没有已加星标的条目。"
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "网页",
       "page": "页面"
     },
-    "kindHints": {
-      "dataset": "列表、表格、看板或画廊",
-      "heading": "页面中某一部分的标题",
-      "text": "几行说明文字",
-      "link": "指向页面、数据集或网站",
-      "image": "带说明文字的图片",
-      "web": "嵌入的页面，例如仪表板",
-      "divider": "一条水平线"
-    },
     "newDataset": "新建数据集…",
-    "datasetHint": "筛选、排序和显示的属性在块中设置。同一个数据集可以在一个页面上出现多次。",
     "linkTo": "指向",
     "address": "网址",
     "linkTitle": "标题（可选）",
     "editLink": "编辑链接",
-    "dividerHint": "横贯整列的一条细线，不用标题也能分隔页面的各个部分。",
     "headingPlaceholder": "标题",
     "textPlaceholder": "写点什么…",
-    "dragHint": "拖动块的手柄：放在块旁边可新建一列，放在块上方或下方可移入其所在列，放在行与行之间可新建一行。拖动列间的空隙可调整列的比例，拖动块的下边缘可调整其高度。",
     "gap": "拖动以更改列的比例",
     "blockMenu": "{name} 的操作",
     "openDataset": "打开数据集",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "附件",
     "add": "附加",
-    "empty": "图片和文件，例如 PDF。",
     "open": "下载 {name}",
     "remove": "移除 {name}",
     "unsupported": "只能附加这些文件：{types}。",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "天前，时间",
     "defaultsMenu": "默认提醒…",
     "defaultsTitle": "默认提醒",
-    "defaultsIntro": "项目在首次设置到期日时会获得这些提醒。带时间的到期日，提醒从该时间起算；只有日期的到期日，提醒则是一天中的某个时间。",
+    "defaultsIntro": "项目在首次设置到期日时会获得这些提醒。",
     "withTime": "带时间的到期日",
     "withDate": "不带时间的到期日"
   },

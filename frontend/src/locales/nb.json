@@ -488,7 +488,6 @@
     "color": "Farge",
     "iconAndColor": "Ikon og farge",
     "template": "Mal",
-    "templateHint": "En mal setter bare opp egenskapene. Du kan endre alt senere.",
     "myTemplates": "Mine maler",
     "templateMenu": "Handlinger for {name}",
     "renameTemplate": "Gi malen nytt navn",
@@ -541,8 +540,7 @@
       "name": "Prosjekt"
     },
     "blank": {
-      "name": "Tom",
-      "description": "Bare en tittel; legg til egne egenskaper."
+      "name": "Tom"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Ferdig",
       "due": "Frist"
     },
-    "doneHint": "Elementer som er avkrysset, eller som har en status i Ferdig-gruppen, regnes som ferdige: de flyttes til Ferdig-delen og forsvinner fra I dag.",
+    "doneHint": "Elementer som er avkrysset, eller som har en status i Ferdig-gruppen, regnes som ferdige.",
     "dueHint": "Fristen plasserer elementer under I dag og Kommende, og påminnelser går etter den.",
     "number": {
       "format": "Format",
@@ -749,8 +747,7 @@
       "desc": "Synkende",
       "remove": "Fjern sortering",
       "add": "Legg til sortering",
-      "doneLast": "Ferdige elementer sist",
-      "hint": "Uten sortering blir elementene liggende i den rekkefølgen du drar dem til."
+      "doneLast": "Ferdige elementer sist"
     },
     "group": {
       "button": "Grupper",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Skjul tomme grupper",
       "shown": "Viste grupper",
-      "hint": "Datoer grupperes etter dag, uke, måned eller år; fristen også i Forfalt, I dag, I morgen, Denne uken og Senere.",
       "toggle": "Skjul eller vis gruppen"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Elementet er flyttet til papirkurven | {count} elementer er flyttet til papirkurven",
     "moveTo": "Flytt til…",
     "moveTitle": "Vil du flytte «{title}» til {name}?",
-    "moveKeeps": "Tittelen, notatene, deloppgavene og vedleggene følger med, og alle verdier som har en egenskap med samme navn og type der.",
     "moveDrops": "{name} har ingen egenskap med samme navn og type for:",
     "move": "Flytt",
     "moved": "Flyttet til {name} | {count} elementer er flyttet til {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Forfalt",
     "todayEmpty": "Ingenting har frist i dag.",
-    "upcomingHint": "Fra alle datasett med frist",
     "upcomingEmpty": "Ingenting kommende.",
-    "starredHint": "Stjernemerkede elementer som ikke er ferdige ennå",
     "starredEmpty": "Ingen stjernemerkede elementer."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Nettside",
       "page": "Side"
     },
-    "kindHints": {
-      "dataset": "En liste, tabell, tavle eller et galleri",
-      "heading": "En tittel for en del av siden",
-      "text": "Noen linjer med forklaring",
-      "link": "Til en side, et datasett eller et nettsted",
-      "image": "Et bilde med bildetekst",
-      "web": "En innebygd side, for eksempel et dashbord",
-      "divider": "En vannrett linje"
-    },
     "newDataset": "Nytt datasett…",
-    "datasetHint": "Filter, sortering og synlige egenskaper stilles inn i blokken. Det samme datasettet kan stå på en side flere ganger.",
     "linkTo": "Fører til",
     "address": "Adresse",
     "linkTitle": "Tittel (valgfritt)",
     "editLink": "Rediger lenken",
-    "dividerHint": "En tynn linje over kolonnen som skiller deler av siden uten overskrift.",
     "headingPlaceholder": "Overskrift",
     "textPlaceholder": "Skriv noe…",
-    "dragHint": "Dra en blokk i håndtaket: ved siden av en blokk for en ny kolonne, over eller under en blokk inn i kolonnen dens, mellom rader for en ny rad. Mellomrommet mellom kolonnene endrer forholdet mellom dem, og nederkanten på en blokk endrer høyden.",
     "gap": "Dra for å endre forholdet mellom kolonnene",
     "blockMenu": "Handlinger for {name}",
     "openDataset": "Åpne datasettet",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Vedlegg",
     "add": "Legg ved",
-    "empty": "Bilder og filer, for eksempel PDF-er.",
     "open": "Last ned {name}",
     "remove": "Fjern {name}",
     "unsupported": "Bare disse filene kan legges ved: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "dager før, kl.",
     "defaultsMenu": "Standardpåminnelser…",
     "defaultsTitle": "Standardpåminnelser",
-    "defaultsIntro": "Oppføringer får disse påminnelsene første gang de får en frist. Påminnelser for en frist med klokkeslett regnes fra det klokkeslettet, mens de for en frist med bare dato er et klokkeslett på dagen.",
+    "defaultsIntro": "Oppføringer får disse påminnelsene første gang de får en frist.",
     "withTime": "Frist med klokkeslett",
     "withDate": "Frist uten klokkeslett"
   },

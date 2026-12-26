@@ -488,7 +488,6 @@
     "color": "Szín",
     "iconAndColor": "Ikon és szín",
     "template": "Sablon",
-    "templateHint": "A sablon csak a tulajdonságokat hozza létre. Később bármit módosíthatsz.",
     "myTemplates": "Saját sablonok",
     "templateMenu": "Műveletek: {name}",
     "renameTemplate": "Sablon átnevezése",
@@ -541,8 +540,7 @@
       "name": "Projekt"
     },
     "blank": {
-      "name": "Üres",
-      "description": "Csak egy cím; add hozzá a saját tulajdonságaidat."
+      "name": "Üres"
     },
     "minutes": "perc",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Kész",
       "due": "Határidő"
     },
-    "doneHint": "A bejelölt elemek, illetve azok, amelyek állapota a Kész csoportba tartozik, késznek számítanak: a Kész szakaszba kerülnek, és eltűnnek a Ma nézetből.",
+    "doneHint": "A bejelölt elemek, illetve azok, amelyek állapota a Kész csoportba tartozik, késznek számítanak.",
     "dueHint": "A határidő alapján kerülnek az elemek a Ma és a Közelgő nézetbe, és az emlékeztetők is ehhez igazodnak.",
     "number": {
       "format": "Formátum",
@@ -749,8 +747,7 @@
       "desc": "Csökkenő",
       "remove": "Rendezés eltávolítása",
       "add": "Rendezés hozzáadása",
-      "doneLast": "Kész elemek a végén",
-      "hint": "Rendezés nélkül az elemek abban a sorrendben maradnak, ahová húzod őket."
+      "doneLast": "Kész elemek a végén"
     },
     "group": {
       "button": "Csoportosítás",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Üres csoportok elrejtése",
       "shown": "Megjelenített csoportok",
-      "hint": "A dátumok nap, hét, hónap vagy év szerint csoportosíthatók; a határidő a Lejárt, Ma, Holnap, Ezen a héten és Később csoportokba is.",
       "toggle": "Csoport összecsukása vagy kibontása"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Az elem a kukába került | {count} elem a kukába került",
     "moveTo": "Áthelyezés ide…",
     "moveTitle": "„{title}” áthelyezése ide: {name}?",
-    "moveKeeps": "A cím, a jegyzetek, a részfeladatok és a mellékletek vele együtt kerülnek át, valamint minden olyan érték, amelyhez ott van azonos nevű és típusú tulajdonság.",
     "moveDrops": "{name}: nincs azonos nevű és típusú tulajdonság ezekhez:",
     "move": "Áthelyezés",
     "moved": "Áthelyezve ide: {name} | {count} elem áthelyezve ide: {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Lejárt",
     "todayEmpty": "Mára nincs esedékes elem.",
-    "upcomingHint": "Minden adatkészletből, amelyben van határidő",
     "upcomingEmpty": "Nincs közelgő elem.",
-    "starredHint": "Csillagozott, még nem kész elemek",
     "starredEmpty": "Nincsenek csillagozott elemek."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Weboldal",
       "page": "Oldal"
     },
-    "kindHints": {
-      "dataset": "Lista, táblázat, tábla vagy galéria",
-      "heading": "Cím az oldal egy részéhez",
-      "text": "Néhány sor magyarázat",
-      "link": "Oldalra, adatkészletre vagy webhelyre",
-      "image": "Kép felirattal",
-      "web": "Beágyazott oldal, például egy irányítópult",
-      "divider": "Vízszintes vonal"
-    },
     "newDataset": "Új adatkészlet…",
-    "datasetHint": "A szűrést, a rendezést és a látható tulajdonságokat a blokkban állíthatod be. Ugyanaz az adatkészlet többször is szerepelhet egy oldalon.",
     "linkTo": "Cél",
     "address": "Webcím",
     "linkTitle": "Cím (nem kötelező)",
     "editLink": "Link szerkesztése",
-    "dividerHint": "Vékony vonal az oszlopon át, amely címsor nélkül választja el az oldal részeit.",
     "headingPlaceholder": "Címsor",
     "textPlaceholder": "Írj valamit…",
-    "dragHint": "Húzz egy blokkot a fogantyújánál: egy blokk mellé új oszlophoz, egy blokk fölé vagy alá annak oszlopába, sorok közé új sorhoz. Az oszlopok közti rés az arányukat, a blokk alsó széle a magasságát módosítja.",
     "gap": "Húzd az oszlopok arányának módosításához",
     "blockMenu": "Műveletek: {name}",
     "openDataset": "Adatkészlet megnyitása",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Mellékletek",
     "add": "Csatolás",
-    "empty": "Képek és fájlok, például PDF-ek.",
     "open": "{name} letöltése",
     "remove": "{name} eltávolítása",
     "unsupported": "Csak ezek a fájlok csatolhatók: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "nappal előtte, ekkor:",
     "defaultsMenu": "Alapértelmezett emlékeztetők…",
     "defaultsTitle": "Alapértelmezett emlékeztetők",
-    "defaultsIntro": "A tételek akkor kapják ezeket az emlékeztetőket, amikor először kapnak határidőt. Az időponttal megadott határidő emlékeztetői ettől az időponttól számítanak, a csak dátumos határidőé pedig napszakot jelent.",
+    "defaultsIntro": "A tételek akkor kapják ezeket az emlékeztetőket, amikor először kapnak határidőt.",
     "withTime": "Határidő időponttal",
     "withDate": "Határidő időpont nélkül"
   },

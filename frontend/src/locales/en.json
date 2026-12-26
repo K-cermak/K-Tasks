@@ -488,7 +488,6 @@
     "color": "Colour",
     "iconAndColor": "Icon and colour",
     "template": "Template",
-    "templateHint": "A template only sets up the properties. You can change everything later.",
     "myTemplates": "My templates",
     "templateMenu": "Actions for {name}",
     "renameTemplate": "Rename template",
@@ -541,8 +540,7 @@
       "name": "Project"
     },
     "blank": {
-      "name": "Blank",
-      "description": "Only a title; add your own properties."
+      "name": "Blank"
     },
     "minutes": "min",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Done",
       "due": "Due"
     },
-    "doneHint": "Items that are checked, or whose status is in the Done group, count as done: they go to the Done section and leave Today.",
+    "doneHint": "Items that are checked, or whose status is in the Done group, count as done.",
     "dueHint": "The due date puts items on Today and Upcoming, and reminders go by it.",
     "number": {
       "format": "Format",
@@ -749,8 +747,7 @@
       "desc": "Descending",
       "remove": "Remove sort",
       "add": "Add sort",
-      "doneLast": "Done items last",
-      "hint": "Without sorts, items stay in the order you drag them to."
+      "doneLast": "Done items last"
     },
     "group": {
       "button": "Group",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Hide empty groups",
       "shown": "Groups shown",
-      "hint": "Dates group by day, week, month or year; the due date also into Overdue, Today, Tomorrow, This week and Later.",
       "toggle": "Collapse or expand the group"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Item moved to the trash | {count} items moved to the trash",
     "moveTo": "Move to…",
     "moveTitle": "Move “{title}” to {name}?",
-    "moveKeeps": "The title, notes, subtasks and attachments move with it, and every value that has a property of the same name and type there.",
     "moveDrops": "{name} has no property of the same name and type for:",
     "move": "Move",
     "moved": "Moved to {name} | {count} items moved to {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Overdue",
     "todayEmpty": "Nothing is due today.",
-    "upcomingHint": "From every dataset with a due date",
     "upcomingEmpty": "Nothing is coming up.",
-    "starredHint": "Starred items not done yet",
     "starredEmpty": "No starred items."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Web page",
       "page": "Page"
     },
-    "kindHints": {
-      "dataset": "A list, table, board or gallery",
-      "heading": "A title for a part of the page",
-      "text": "A few lines of explanation",
-      "link": "To a page, a dataset or a website",
-      "image": "A picture with a caption",
-      "web": "An embedded page, such as a dashboard",
-      "divider": "A horizontal line"
-    },
     "newDataset": "New dataset…",
-    "datasetHint": "Filter, sort and visible properties are set in the block. The same dataset can be on a page more than once.",
     "linkTo": "Leads to",
     "address": "Address",
     "linkTitle": "Title (optional)",
     "editLink": "Edit link",
-    "dividerHint": "A thin line across the column, to separate parts of the page without a heading.",
     "headingPlaceholder": "Heading",
     "textPlaceholder": "Write something…",
-    "dragHint": "Drag a block by its grip: beside a block for a new column, above or below a block into its column, between rows for a new row. The gap between columns changes their ratio, a block’s bottom edge its height.",
     "gap": "Drag to change the ratio of the columns",
     "blockMenu": "Actions for {name}",
     "openDataset": "Open the dataset",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Attachments",
     "add": "Attach",
-    "empty": "Images and files, such as PDFs.",
     "open": "Download {name}",
     "remove": "Remove {name}",
     "unsupported": "Only these files can be attached: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "days before, at",
     "defaultsMenu": "Default reminders…",
     "defaultsTitle": "Default reminders",
-    "defaultsIntro": "Items get these reminders when they first get a due date. Reminders for a due date with a time count from that time; those for a date alone are a time of day.",
+    "defaultsIntro": "Items get these reminders when they first get a due date.",
     "withTime": "Due date with a time",
     "withDate": "Due date without a time"
   },

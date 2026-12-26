@@ -488,7 +488,6 @@
     "color": "Farbe",
     "iconAndColor": "Symbol und Farbe",
     "template": "Vorlage",
-    "templateHint": "Eine Vorlage legt nur die Eigenschaften an. Du kannst später alles ändern.",
     "myTemplates": "Meine Vorlagen",
     "templateMenu": "Aktionen für {name}",
     "renameTemplate": "Vorlage umbenennen",
@@ -541,8 +540,7 @@
       "name": "Projekt"
     },
     "blank": {
-      "name": "Leer",
-      "description": "Nur ein Titel; füge eigene Eigenschaften hinzu."
+      "name": "Leer"
     },
     "minutes": "Min.",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Erledigt",
       "due": "Fällig"
     },
-    "doneHint": "Einträge, die abgehakt sind oder deren Status in der Gruppe Erledigt liegt, gelten als erledigt: Sie kommen in den Bereich Erledigt und verschwinden aus Heute.",
+    "doneHint": "Einträge, die abgehakt sind oder deren Status in der Gruppe Erledigt liegt, gelten als erledigt.",
     "dueHint": "Das Fälligkeitsdatum bringt Einträge in Heute und Anstehend, und Erinnerungen richten sich danach.",
     "number": {
       "format": "Format",
@@ -749,8 +747,7 @@
       "desc": "Absteigend",
       "remove": "Sortierung entfernen",
       "add": "Sortierung hinzufügen",
-      "doneLast": "Erledigte Einträge zuletzt",
-      "hint": "Ohne Sortierung bleiben die Einträge in der Reihenfolge, in die du sie ziehst."
+      "doneLast": "Erledigte Einträge zuletzt"
     },
     "group": {
       "button": "Gruppieren",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Leere Gruppen ausblenden",
       "shown": "Angezeigte Gruppen",
-      "hint": "Datumswerte werden nach Tag, Woche, Monat oder Jahr gruppiert, das Fälligkeitsdatum außerdem nach Überfällig, Heute, Morgen, Diese Woche und Später.",
       "toggle": "Gruppe ein- oder ausklappen"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "Eintrag in den Papierkorb verschoben | {count} Einträge in den Papierkorb verschoben",
     "moveTo": "Verschieben nach…",
     "moveTitle": "„{title}“ nach {name} verschieben?",
-    "moveKeeps": "Titel, Notizen, Unteraufgaben und Anhänge werden mitverschoben, ebenso jeder Wert, für den es dort eine Eigenschaft mit gleichem Namen und Typ gibt.",
     "moveDrops": "{name} hat keine Eigenschaft mit gleichem Namen und Typ für:",
     "move": "Verschieben",
     "moved": "Nach {name} verschoben | {count} Einträge nach {name} verschoben",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Überfällig",
     "todayEmpty": "Heute ist nichts fällig.",
-    "upcomingHint": "Aus allen Datensammlungen mit Fälligkeitsdatum",
     "upcomingEmpty": "Es steht nichts an.",
-    "starredHint": "Mit Stern markierte Einträge, die noch nicht erledigt sind",
     "starredEmpty": "Keine Einträge mit Stern."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Webseite",
       "page": "Seite"
     },
-    "kindHints": {
-      "dataset": "Eine Liste, Tabelle, ein Board oder eine Galerie",
-      "heading": "Ein Titel für einen Teil der Seite",
-      "text": "Ein paar Zeilen Erklärung",
-      "link": "Zu einer Seite, Datensammlung oder Website",
-      "image": "Ein Bild mit Beschriftung",
-      "web": "Eine eingebettete Seite, z. B. ein Dashboard",
-      "divider": "Eine waagerechte Linie"
-    },
     "newDataset": "Neue Datensammlung…",
-    "datasetHint": "Filter, Sortierung und sichtbare Eigenschaften legst du im Block fest. Dieselbe Datensammlung kann mehrmals auf einer Seite stehen.",
     "linkTo": "Führt zu",
     "address": "Adresse",
     "linkTitle": "Titel (optional)",
     "editLink": "Link bearbeiten",
-    "dividerHint": "Eine dünne Linie quer über die Spalte, um Teile der Seite ohne Überschrift zu trennen.",
     "headingPlaceholder": "Überschrift",
     "textPlaceholder": "Schreib etwas…",
-    "dragHint": "Zieh einen Block an seinem Griff: neben einen Block für eine neue Spalte, über oder unter einen Block in dessen Spalte, zwischen Zeilen für eine neue Zeile. Der Abstand zwischen Spalten ändert ihr Verhältnis, die Unterkante eines Blocks seine Höhe.",
     "gap": "Zum Ändern des Spaltenverhältnisses ziehen",
     "blockMenu": "Aktionen für {name}",
     "openDataset": "Datensammlung öffnen",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Anhänge",
     "add": "Anhängen",
-    "empty": "Bilder und Dateien, etwa PDFs.",
     "open": "{name} herunterladen",
     "remove": "{name} entfernen",
     "unsupported": "Nur diese Dateien können angehängt werden: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "Tage vorher, um",
     "defaultsMenu": "Standard-Erinnerungen…",
     "defaultsTitle": "Standard-Erinnerungen",
-    "defaultsIntro": "Einträge erhalten diese Erinnerungen, sobald sie zum ersten Mal ein Fälligkeitsdatum bekommen. Erinnerungen für ein Fälligkeitsdatum mit Uhrzeit zählen ab dieser Uhrzeit; bei einem Datum ohne Uhrzeit sind sie eine Tageszeit.",
+    "defaultsIntro": "Einträge erhalten diese Erinnerungen, sobald sie zum ersten Mal ein Fälligkeitsdatum bekommen.",
     "withTime": "Fälligkeitsdatum mit Uhrzeit",
     "withDate": "Fälligkeitsdatum ohne Uhrzeit"
   },

@@ -488,7 +488,6 @@
     "color": "Warna",
     "iconAndColor": "Ikon dan warna",
     "template": "Templat",
-    "templateHint": "Templat hanya menyiapkan properti. Anda dapat mengubah semuanya nanti.",
     "myTemplates": "Templat saya",
     "templateMenu": "Tindakan untuk {name}",
     "renameTemplate": "Ganti nama templat",
@@ -541,8 +540,7 @@
       "name": "Proyek"
     },
     "blank": {
-      "name": "Kosong",
-      "description": "Hanya judul; tambahkan properti Anda sendiri."
+      "name": "Kosong"
     },
     "minutes": "mnt",
     "props": {
@@ -622,7 +620,7 @@
       "done": "Selesai",
       "due": "Tenggat"
     },
-    "doneHint": "Item yang dicentang, atau yang statusnya ada di grup Selesai, dianggap selesai: item tersebut pindah ke bagian Selesai dan keluar dari Hari ini.",
+    "doneHint": "Item yang dicentang, atau yang statusnya ada di grup Selesai, dianggap selesai.",
     "dueHint": "Tanggal tenggat menampilkan item di Hari ini dan Mendatang, dan pengingat mengikuti tanggal ini.",
     "number": {
       "format": "Format",
@@ -749,8 +747,7 @@
       "desc": "Turun",
       "remove": "Hapus pengurutan",
       "add": "Tambah pengurutan",
-      "doneLast": "Item selesai di akhir",
-      "hint": "Tanpa pengurutan, item tetap di urutan tempat Anda menyeretnya."
+      "doneLast": "Item selesai di akhir"
     },
     "group": {
       "button": "Kelompokkan",
@@ -770,7 +767,6 @@
       },
       "hideEmpty": "Sembunyikan grup kosong",
       "shown": "Grup yang ditampilkan",
-      "hint": "Tanggal dikelompokkan per hari, minggu, bulan, atau tahun; tenggat juga ke Terlambat, Hari ini, Besok, Minggu ini, dan Nanti.",
       "toggle": "Ciutkan atau bentangkan grup"
     },
     "props": {
@@ -857,7 +853,6 @@
     "trashed": "{count} item dipindahkan ke sampah",
     "moveTo": "Pindahkan ke…",
     "moveTitle": "Pindahkan “{title}” ke {name}?",
-    "moveKeeps": "Judul, catatan, subtugas, dan lampiran ikut dipindahkan, begitu pula setiap nilai yang memiliki properti dengan nama dan jenis yang sama di sana.",
     "moveDrops": "{name} tidak memiliki properti dengan nama dan jenis yang sama untuk:",
     "move": "Pindahkan",
     "moved": "{count} item dipindahkan ke {name}",
@@ -915,9 +910,7 @@
   "cross": {
     "overdue": "Terlambat",
     "todayEmpty": "Tidak ada tenggat hari ini.",
-    "upcomingHint": "Dari setiap dataset yang memiliki tanggal tenggat",
     "upcomingEmpty": "Tidak ada yang mendatang.",
-    "starredHint": "Item berbintang yang belum selesai",
     "starredEmpty": "Tidak ada item berbintang."
   },
   "selection": {
@@ -948,25 +941,13 @@
       "web": "Halaman web",
       "page": "Halaman"
     },
-    "kindHints": {
-      "dataset": "Daftar, tabel, papan, atau galeri",
-      "heading": "Judul untuk satu bagian halaman",
-      "text": "Beberapa baris penjelasan",
-      "link": "Ke halaman, dataset, atau situs web",
-      "image": "Gambar dengan keterangan",
-      "web": "Halaman tersemat, misalnya dasbor",
-      "divider": "Garis horizontal"
-    },
     "newDataset": "Dataset baru…",
-    "datasetHint": "Filter, pengurutan, dan properti yang terlihat diatur di dalam blok. Dataset yang sama bisa muncul lebih dari sekali di satu halaman.",
     "linkTo": "Menuju ke",
     "address": "Alamat",
     "linkTitle": "Judul (opsional)",
     "editLink": "Edit tautan",
-    "dividerHint": "Garis tipis melintang kolom, untuk memisahkan bagian halaman tanpa judul.",
     "headingPlaceholder": "Judul",
     "textPlaceholder": "Tulis sesuatu…",
-    "dragHint": "Seret blok dari pegangannya: ke samping blok untuk kolom baru, ke atas atau bawah blok untuk masuk ke kolomnya, ke antara baris untuk baris baru. Celah antarkolom mengubah perbandingannya, tepi bawah blok mengubah tingginya.",
     "gap": "Seret untuk mengubah perbandingan kolom",
     "blockMenu": "Tindakan untuk {name}",
     "openDataset": "Buka dataset",
@@ -1012,7 +993,6 @@
   "files": {
     "title": "Lampiran",
     "add": "Lampirkan",
-    "empty": "Gambar dan berkas, seperti PDF.",
     "open": "Unduh {name}",
     "remove": "Hapus {name}",
     "unsupported": "Hanya berkas ini yang dapat dilampirkan: {types}.",
@@ -1047,7 +1027,7 @@
     "daysBeforeAt": "hari sebelumnya, pukul",
     "defaultsMenu": "Pengingat default…",
     "defaultsTitle": "Pengingat default",
-    "defaultsIntro": "Item mendapat pengingat ini saat pertama kali diberi tenggat. Pengingat untuk tenggat dengan waktu dihitung dari waktu tersebut; untuk tenggat tanpa waktu, pengingat berupa jam dalam sehari.",
+    "defaultsIntro": "Item mendapat pengingat ini saat pertama kali diberi tenggat.",
     "withTime": "Tenggat dengan waktu",
     "withDate": "Tenggat tanpa waktu"
   },
