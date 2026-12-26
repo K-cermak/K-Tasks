@@ -677,6 +677,32 @@
       "to": "rating",
       "value": "4",
       "expect": null
+    },
+    {
+      "from": "text",
+      "to": "created",
+      "value": "2026-01-01",
+      "expect": null
+    },
+    {
+      "from": "number",
+      "to": "edited",
+      "value": 5,
+      "expect": null
+    },
+    {
+      "from": "checkbox",
+      "to": "completed",
+      "value": true,
+      "expect": null
+    },
+    {
+      "from": "date",
+      "to": "created",
+      "value": {
+        "start": "2026-01-01"
+      },
+      "expect": null
     }
   ],
   "coercions": [

@@ -195,11 +195,8 @@ class Catalog(Core):
             raise OpRejectedError("immutable_field")
         old_type = row.type
         new_type = values.get("type", old_type)
-        if new_type != old_type:
-            if {old_type, new_type} & v.READ_ONLY:
-                raise OpRejectedError("invalid_type_change")
-            if "config" not in values:
-                values["config"] = property_config(new_type, {})
+        if new_type != old_type and "config" not in values:
+            values["config"] = property_config(new_type, {})
         if "config" in values:
             values["config"] = property_config(new_type, values["config"])
         applied = self.merge(row, values, op, set(), conflicts)

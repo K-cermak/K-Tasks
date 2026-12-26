@@ -17,7 +17,7 @@ import UiButton from '@/components/ui/UiButton.vue'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
 import ColorSwatch from './ColorSwatch.vue'
-import { PROPERTY_TYPES, SYSTEM_TYPES, TYPE_ICONS } from './propertyTypes'
+import { PROPERTY_TYPES, TYPE_ICONS } from './propertyTypes'
 
 /**
  * One property in the editor (SPEC 8.3): name, type with the count of values a change converts and
@@ -52,7 +52,6 @@ watch(
 // Type: a change first says what it does to the values, unless there are none to touch.
 const pendingType = ref<string | null>(null)
 const preview = ref<{ converted: number; dropped: number } | null>(null)
-const system = computed(() => SYSTEM_TYPES.has(props.property.type))
 
 async function yesWord(): Promise<string> {
   const user = session.user
@@ -229,7 +228,6 @@ async function remove(): Promise<void> {
           type="button"
           role="radio"
           :aria-checked="(pendingType ?? property.type) === type"
-          :disabled="type !== property.type && (system || SYSTEM_TYPES.has(type))"
           class="flex min-h-9 cursor-pointer items-center gap-2 border border-line px-2.5 text-label disabled:cursor-default disabled:opacity-40 aria-checked:border-ink aria-checked:bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))] aria-checked:font-medium pointer-coarse:min-h-11"
           :data-testid="`type-${type}`"
           @click="chooseType(type)"
@@ -245,8 +243,10 @@ async function remove(): Promise<void> {
       >
         <ArrowRightLeft :size="16" class="ui-notice__icon" />
         <div class="flex flex-col gap-2">
-          <span v-if="preview">
-            {{ $t('properties.convertCount', { count: preview.converted }, preview.converted) }}
+          <span>
+            <template v-if="preview.converted">
+              {{ $t('properties.convertCount', { count: preview.converted }, preview.converted) }}
+            </template>
             <template v-if="preview.dropped">
               {{ $t('properties.dropCount', { count: preview.dropped }, preview.dropped) }}
             </template>

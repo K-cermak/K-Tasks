@@ -95,12 +95,17 @@ def test_a_type_change_resets_the_config_and_clears_a_role_it_breaks(device: Dev
     assert device.row("options", values[done])["name"] == "Yes"
 
 
-def test_read_only_types_do_not_convert(device: Device) -> None:
+def test_changing_to_a_read_only_type_drops_the_values_and_back_starts_empty(device: Device) -> None:
     dataset = device.dataset()
     text = device.prop(dataset, "text", "Text")
-    created = device.prop(dataset, "created", "Created")
-    assert device.push(device.op("property", text, {"type": "created"})) == ["rejected:invalid_type_change"]
-    assert device.push(device.op("property", created, {"type": "date"})) == ["rejected:invalid_type_change"]
+    item = device.new_item(dataset, "x", {text: "kept until now"})
+    assert device.push(device.op("property", text, {"type": "created"})) == ["applied"]
+    device.pull()
+    assert text not in device.item(item)["values"]
+    assert device.push(device.op("property", text, {"type": "date"})) == ["applied"]
+    device.pull()
+    assert device.row("properties", text)["type"] == "date"
+    assert text not in device.item(item)["values"]
 
 
 def test_purging_a_property_removes_its_values_options_and_role(device: Device) -> None:

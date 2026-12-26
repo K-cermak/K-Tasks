@@ -54,6 +54,3 @@ export const TYPE_ICONS: Record<string, Component> = {
   edited: ClockArrowUp,
   completed: CircleCheck,
 }
-
-/** Types whose values the system writes; a type change to or from them is not offered (5.5). */
-export const SYSTEM_TYPES: ReadonlySet<string> = new Set(['created', 'edited', 'completed'])

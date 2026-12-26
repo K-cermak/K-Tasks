@@ -84,6 +84,11 @@ test('Books from the template: values, a type change, and the same on a second d
   await page.getByTestId('type-text').click()
   await expect(page.getByTestId('type-text')).toHaveAttribute('aria-checked', 'true')
   await expect(page.getByTestId('type-change')).toHaveCount(0)
+  // A new property can become the creation time of the items.
+  await page.getByTestId('properties-back').click()
+  await page.getByTestId('add-property').click()
+  await page.getByTestId('type-created').click()
+  await expect(page.getByTestId('type-created')).toHaveAttribute('aria-checked', 'true')
   await page.keyboard.press('Escape')
   await synced(page)
 
