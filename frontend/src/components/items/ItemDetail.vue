@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { DropdownMenuItem, DropdownMenuSeparator } from 'reka-ui'
 import { ArrowLeft, Copy, Ellipsis, FolderInput, Plus, Star, Trash2, Undo2, X } from '@lucide/vue'
@@ -11,7 +10,6 @@ import { useLiveQuery } from '@/composables/useLiveQuery'
 import { formatMoment } from '@/display'
 import { addItem, duplicateItem, restoreItem, setDone } from '@/db/items'
 import { update } from '@/db/repo'
-import { addProperty } from '@/db/datasets'
 import type { RichNode } from '@/db/richtext'
 import { db } from '@/db/schema'
 import type { Reminder } from '@/reminders'
@@ -20,7 +18,6 @@ import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import UiMenu from '@/components/ui/UiMenu.vue'
 import { iconButton, menuItem } from '@/components/ui/menu'
 import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
-import PropertiesDialog from '@/components/datasets/PropertiesDialog.vue'
 import { TYPE_ICONS } from '@/components/datasets/propertyTypes'
 import AttachmentList from './AttachmentList.vue'
 import MoveDialog from './MoveDialog.vue'
@@ -37,7 +34,6 @@ import ValueView from './ValueView.vue'
 const props = defineProps<{ itemId: string }>()
 const emit = defineEmits<{ close: [] }>()
 
-const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const sync = useSyncStore()
@@ -109,8 +105,6 @@ function openItem(id: string): void {
 }
 
 const moving = ref(false)
-const editingProperties = ref(false)
-const newProperty = ref<string | null>(null)
 
 async function duplicate(): Promise<void> {
   if (!item.value || !sync.hasRoom()) return
@@ -122,20 +116,6 @@ async function trash(): Promise<void> {
   const id = item.value.id
   emit('close')
   await trashItems([id])
-}
-
-async function addPropertyRow(): Promise<void> {
-  if (!dataset.value) return
-  newProperty.value = await addProperty(
-    dataset.value.id,
-    { name: t('properties.newProperty'), type: 'text' },
-    [
-      t('properties.status.notStarted'),
-      t('properties.status.inProgress'),
-      t('properties.status.done'),
-    ],
-  )
-  editingProperties.value = true
 }
 
 const width = defineModel<number>('width', { default: 420 })
@@ -328,15 +308,6 @@ function onResizeMove(event: PointerEvent): void {
         </dd>
       </template>
     </dl>
-    <button
-      v-if="!trashed"
-      type="button"
-      class="mx-5 -mt-2 mb-3 flex min-h-9 cursor-pointer items-center gap-2 self-start text-label text-muted hover:text-ink"
-      data-testid="detail-add-property"
-      @click="addPropertyRow"
-    >
-      <Plus :size="15" />{{ $t('properties.add') }}
-    </button>
 
     <section v-if="!item.parent_id" class="border-t border-line px-5 py-3.5" data-testid="subtasks">
       <h3 class="mb-2 flex items-center gap-2 text-label font-medium text-muted">
@@ -411,11 +382,5 @@ function onResizeMove(event: PointerEvent): void {
     </p>
 
     <MoveDialog v-model:open="moving" :items="[item]" @moved="emit('close')" />
-    <PropertiesDialog
-      v-if="dataset"
-      v-model:open="editingProperties"
-      v-model:editing="newProperty"
-      :data="data"
-    />
   </aside>
 </template>
