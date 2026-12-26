@@ -12,10 +12,8 @@ import {
   LayoutGrid,
   Link,
   ListChecks,
-  Minus,
   Plus,
   SeparatorHorizontal,
-  Space,
   Sheet,
   SquareKanban,
   TextAlignStart,
@@ -80,15 +78,15 @@ const caption = ref('')
 const screen = ref<CrossKind>('today')
 const SCREENS: CrossKind[] = ['today', 'upcoming', 'starred']
 const screenOptions = computed(() =>
-  SCREENS.map((value) => ({ value, label: t(screens[value]!.title), icon: screens[value]!.icon })),
+  SCREENS.map((value) => ({ value, label: t(screens[value]!.title) })),
 )
 /** The tile of the kind: the screens' own names rather than a word for them. */
 const kindLabel = (k: Kind) =>
   k === 'screen' ? SCREENS.map((s) => t(screens[s]!.title)).join(' · ') : t(`pages.kinds.${k}`)
 const dividerStyle = ref<'line' | 'space'>('line')
 const dividerStyles = computed(() => [
-  { value: 'line' as const, label: t('pages.dividerStyles.line'), icon: Minus },
-  { value: 'space' as const, label: t('pages.dividerStyles.space'), icon: Space },
+  { value: 'line' as const, label: t('pages.dividerStyles.line') },
+  { value: 'space' as const, label: t('pages.dividerStyles.space') },
 ])
 
 function setPicture(upload: Upload | null): void {

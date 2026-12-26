@@ -47,8 +47,8 @@ test('the count of unsent changes sits on the sync icon without moving the searc
   const { context, page } = await signedIn(browser, await newUser(browser))
   const search = page.getByTestId('search')
   const before = (await search.boundingBox())!
-  await context.setOffline(true)
   await page.getByTestId('drawer').getByRole('link', { name: 'My tasks' }).click()
+  await context.setOffline(true)
   await page.getByTestId('add-row').fill('Offline')
   await page.getByTestId('add-row').press('Enter')
   await expect(page.getByTestId('unsent')).toBeVisible()

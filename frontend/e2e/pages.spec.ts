@@ -316,13 +316,15 @@ test('a heading gets an icon, and a divider a style and a label', async ({ brows
   await page.getByTestId('kind-heading').click()
   await page.getByTestId('block-text').fill('Reading')
   await page.getByTestId('add-block-submit').click()
+  // The closing dialog gives focus back to its button, which would close a popover opened sooner.
+  await expect(page.getByTestId('add-block')).toHaveCount(0)
   await page.getByTestId('icon-picker').last().click()
-  await page.getByRole('radio', { name: 'Red' }).click()
+  await page.getByRole('radio', { name: 'Red', exact: true }).click()
   await page.getByRole('radio', { name: 'book-open' }).click()
 
   await page.getByTestId('add-block-button').click()
   await page.getByTestId('kind-divider').click()
-  await page.getByRole('radio', { name: 'Space' }).click()
+  await page.getByRole('radio', { name: 'Space', exact: true }).click()
   await page.getByTestId('divider-label').fill('Later')
   await page.getByTestId('add-block-submit').click()
 
@@ -346,7 +348,7 @@ test('a screen block shows Today, Upcoming or Starred on a page', async ({ brows
   await editPage(page)
   await page.getByTestId('add-block-button').click()
   await page.getByTestId('kind-screen').click()
-  await page.getByRole('radio', { name: 'Starred' }).click()
+  await page.getByRole('radio', { name: 'Starred', exact: true }).click()
   await page.getByTestId('add-block-submit').click()
   await page.getByTestId('edit-done').click()
   const starred = page.locator('[data-kind=screen]')
