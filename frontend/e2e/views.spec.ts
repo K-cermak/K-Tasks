@@ -53,6 +53,18 @@ test('Books as a table grouped by status with calculations, as a board and as a 
   await row(page, 'Emma').getByRole('radio', { name: '2 of 5' }).click()
   await expect(row(page, 'Dune')).toContainText('412')
 
+  // A date cell opens its editor and keeps it, however the click and the focus race; afterwards
+  // the keyboard is back in the table.
+  for (let i = 0; i < 5; i++) {
+    await row(page, 'Emma').getByText('Emma').click()
+    await row(page, 'Dune').getByRole('button', { name: 'Finished' }).click()
+    await page.waitForTimeout(300)
+    await expect(page.getByTestId('date-start')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('date-start')).toHaveCount(0)
+  }
+  await expect(table).toBeFocused()
+
   // Average rating and total pages in the footer.
   await page.getByRole('button', { name: 'Calculation for Rating' }).click()
   await page.getByRole('menuitem', { name: 'Average' }).click()

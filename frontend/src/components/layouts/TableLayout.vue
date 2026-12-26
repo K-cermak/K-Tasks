@@ -347,6 +347,9 @@ watch(rowIds, async (ids) => {
 function onRowClick(event: MouseEvent, item: LocalItem, col: number): void {
   if (clickSelects(event, item.id, rowIds.value, selection)) return
   active.value = { row: item.id, col }
+  // A click that opened a cell's popover leaves the focus to it: taken back here, it would count as
+  // focus moving outside and close the popover again, depending on which comes first.
+  if ((event.target as HTMLElement).closest('[aria-haspopup]')) return
   focusTable()
 }
 

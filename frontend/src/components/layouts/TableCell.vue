@@ -167,6 +167,7 @@ defineExpose({
           :class="sheet ? 'ui-sheet' : [floatingPanel, 'p-3']"
           align="start"
           :side-offset="2"
+          @close-auto-focus.prevent="emit('done', 'none')"
         >
           <SheetHandle v-if="sheet" @close="open = false" />
           <div :class="sheet && 'px-4 pb-4'">
