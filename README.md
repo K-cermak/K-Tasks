@@ -69,6 +69,8 @@ Reminders arrive as notifications on every device where you turn them on under *
 
 On a phone, open the address and use **Add to Home Screen** (Safari: Share → Add to Home Screen; Chrome: the install prompt or the menu). On iPhones this also matters for your data: Safari may delete the data of a website that has not been opened for seven days, but not of an app on the home screen.
 
+On an iPhone with a 120 Hz display, animations run at 60 frames per second, because Safari holds web pages and Home Screen apps to that by default. For smooth motion at 120 Hz, turn off **Prefer Page Rendering Updates near 60fps** under Settings → Apps → Safari → Advanced → Feature Flags. The setting applies to every website.
+
 ### Updating
 
 ```sh
