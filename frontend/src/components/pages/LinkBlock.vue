@@ -46,15 +46,20 @@ const subtitle = computed(() => {
 const to = computed(() =>
   page.value ? `/page/${page.value.id}` : dataset.value ? `/dataset/${dataset.value.id}` : null,
 )
+// Only the attributes of the element in use: an empty href would hide the one RouterLink renders.
+const linkAttrs = computed(() =>
+  external.value
+    ? { href: target.value.url, target: '_blank', rel: 'noopener noreferrer' }
+    : to.value
+      ? { to: to.value }
+      : {},
+)
 </script>
 
 <template>
   <component
     :is="external ? 'a' : to ? RouterLink : 'div'"
-    :href="external ? target.url : undefined"
-    :to="to ?? undefined"
-    :target="external ? '_blank' : undefined"
-    :rel="external ? 'noopener noreferrer' : undefined"
+    v-bind="linkAttrs"
     class="flex min-h-14 w-full items-center gap-3 border border-line px-3.5 py-2.5"
     :class="(external || to) && 'cursor-pointer hover:border-line-hover'"
     data-testid="link-block"
