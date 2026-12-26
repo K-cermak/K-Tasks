@@ -113,6 +113,11 @@
       "label": "Op pagina's ingesloten webpagina's toestaan",
       "hint": "Als dit uit staat, worden bestaande webblokken als links getoond en kunnen er geen nieuwe worden toegevoegd. Ze komen terug zodra dit weer aan staat."
     },
+    "weatherBlocks": {
+      "title": "Weerblokken",
+      "label": "Weerblokken op pagina's toestaan",
+      "hint": "De server vraagt het weer op bij Open-Meteo en stuurt alleen de plaatsen. Uitgeschakeld tonen bestaande weerblokken alleen hun plaats."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Vraag mensen die inloggen of een account maken om te bewijzen dat ze geen bot zijn. Single sign-on valt hier niet onder.",
@@ -942,7 +947,10 @@
       "divider": "Scheidingslijn",
       "image": "Afbeelding",
       "web": "Webpagina",
-      "page": "Pagina"
+      "page": "Pagina",
+      "screen": "Agenda",
+      "clock": "Klok",
+      "weather": "Weer"
     },
     "newDataset": "Nieuwe dataset…",
     "linkTo": "Gaat naar",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Label",
     "editDivider": "Scheiding bewerken",
     "screenLabel": "Tonen",
-    "editList": "Lijst bewerken"
+    "editList": "Lijst bewerken",
+    "editClock": "Klok bewerken",
+    "editWeather": "Weer bewerken",
+    "clock": {
+      "face": "Wijzerplaat",
+      "digital": "Digitaal",
+      "analog": "Analoog",
+      "seconds": "Seconden tonen",
+      "zone": "Tijdzone",
+      "zoneMine": "Mijn",
+      "zoneOther": "Andere"
+    },
+    "weather": {
+      "place": "Plaats",
+      "now": "Nu",
+      "days": "Nu en 5 dagen",
+      "unit": "Eenheid",
+      "feelsLike": "Voelt als {temperature}",
+      "highLow": "Max. {high}, min. {low}",
+      "updated": "Bijgewerkt {time}",
+      "unavailable": "Het weer kan nu niet worden geladen.",
+      "noPlaces": "Geen plaats met die naam.",
+      "searchFailed": "Plaatsen kunnen nu niet worden gezocht.",
+      "kinds": {
+        "clear": "Helder",
+        "partly": "Half bewolkt",
+        "cloudy": "Bewolkt",
+        "fog": "Mist",
+        "drizzle": "Motregen",
+        "rain": "Regen",
+        "freezing": "IJzel",
+        "snow": "Sneeuw",
+        "showers": "Buien",
+        "thunder": "Onweer"
+      }
+    }
   },
   "images": {
     "viewer": "Afbeelding",

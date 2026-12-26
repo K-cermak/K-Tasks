@@ -31,6 +31,7 @@ _CLEARED: dict[str, Any] = {
     "reminders": [],
     "default_reminders": [],
     "target": None,
+    "place": None,
     "filter": None,
     "config": {},
     "blob_hash": "",

@@ -113,6 +113,11 @@
       "label": "Tillat nettsider innebygd på sider",
       "hint": "Når dette er av, vises eksisterende nettblokker som lenker, og nye kan ikke legges til. De kommer tilbake når det slås på igjen."
     },
+    "weatherBlocks": {
+      "title": "Værblokker",
+      "label": "Tillat værblokker på sider",
+      "hint": "Serveren spør Open-Meteo om været og sender bare stedene. Når det er slått av, viser eksisterende værblokker bare stedet sitt."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Be dem som logger inn eller oppretter en konto, om å bevise at de ikke er en bot. Enkel pålogging påvirkes ikke.",
@@ -942,7 +947,10 @@
       "divider": "Skillelinje",
       "image": "Bilde",
       "web": "Nettside",
-      "page": "Side"
+      "page": "Side",
+      "screen": "Agenda",
+      "clock": "Klokke",
+      "weather": "Vær"
     },
     "newDataset": "Nytt datasett…",
     "linkTo": "Fører til",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Etikett",
     "editDivider": "Rediger skillelinje",
     "screenLabel": "Vis",
-    "editList": "Rediger liste"
+    "editList": "Rediger liste",
+    "editClock": "Rediger klokke",
+    "editWeather": "Rediger vær",
+    "clock": {
+      "face": "Urskive",
+      "digital": "Digital",
+      "analog": "Analog",
+      "seconds": "Vis sekunder",
+      "zone": "Tidssone",
+      "zoneMine": "Min",
+      "zoneOther": "En annen"
+    },
+    "weather": {
+      "place": "Sted",
+      "now": "Nå",
+      "days": "Nå og 5 dager",
+      "unit": "Enhet",
+      "feelsLike": "Føles som {temperature}",
+      "highLow": "Høyest {high}, lavest {low}",
+      "updated": "Oppdatert {time}",
+      "unavailable": "Været kan ikke lastes inn nå.",
+      "noPlaces": "Ingen steder med det navnet.",
+      "searchFailed": "Kan ikke søke etter steder nå.",
+      "kinds": {
+        "clear": "Klarvær",
+        "partly": "Delvis skyet",
+        "cloudy": "Skyet",
+        "fog": "Tåke",
+        "drizzle": "Yr",
+        "rain": "Regn",
+        "freezing": "Underkjølt regn",
+        "snow": "Snø",
+        "showers": "Byger",
+        "thunder": "Torden"
+      }
+    }
   },
   "images": {
     "viewer": "Bilde",

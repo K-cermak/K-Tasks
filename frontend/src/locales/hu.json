@@ -113,6 +113,11 @@
       "label": "Oldalakba beágyazott weboldalak engedélyezése",
       "hint": "Kikapcsolt állapotban a meglévő webes blokkok hivatkozásként jelennek meg, újak pedig nem adhatók hozzá. Visszakapcsoláskor újra megjelennek."
     },
+    "weatherBlocks": {
+      "title": "Időjárás-blokkok",
+      "label": "Időjárás-blokkok engedélyezése az oldalakon",
+      "hint": "A szerver az Open-Meteótól kéri le az időjárást, és csak a helyeket küldi el neki. Kikapcsolva a meglévő időjárás-blokkok csak a helyüket mutatják."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Arra kéri a bejelentkező és a fiókot létrehozó felhasználókat, hogy igazolják, nem robotok. Az egyszeri bejelentkezést ez nem érinti.",
@@ -942,7 +947,10 @@
       "divider": "Elválasztó",
       "image": "Kép",
       "web": "Weboldal",
-      "page": "Oldal"
+      "page": "Oldal",
+      "screen": "Napirend",
+      "clock": "Óra",
+      "weather": "Időjárás"
     },
     "newDataset": "Új adatkészlet…",
     "linkTo": "Cél",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Címke",
     "editDivider": "Elválasztó szerkesztése",
     "screenLabel": "Megjelenítés",
-    "editList": "Lista szerkesztése"
+    "editList": "Lista szerkesztése",
+    "editClock": "Óra szerkesztése",
+    "editWeather": "Időjárás szerkesztése",
+    "clock": {
+      "face": "Számlap",
+      "digital": "Digitális",
+      "analog": "Analóg",
+      "seconds": "Másodpercek mutatása",
+      "zone": "Időzóna",
+      "zoneMine": "Saját",
+      "zoneOther": "Másik"
+    },
+    "weather": {
+      "place": "Hely",
+      "now": "Most",
+      "days": "Most és 5 nap",
+      "unit": "Mértékegység",
+      "feelsLike": "Hőérzet {temperature}",
+      "highLow": "Max. {high}, min. {low}",
+      "updated": "Frissítve: {time}",
+      "unavailable": "Az időjárás most nem tölthető be.",
+      "noPlaces": "Nincs ilyen nevű hely.",
+      "searchFailed": "Helyek most nem kereshetők.",
+      "kinds": {
+        "clear": "Derült",
+        "partly": "Részben felhős",
+        "cloudy": "Felhős",
+        "fog": "Köd",
+        "drizzle": "Szitálás",
+        "rain": "Eső",
+        "freezing": "Ónos eső",
+        "snow": "Hó",
+        "showers": "Zápor",
+        "thunder": "Zivatar"
+      }
+    }
   },
   "images": {
     "viewer": "Kép",

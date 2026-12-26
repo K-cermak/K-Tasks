@@ -162,3 +162,44 @@ def test_a_screen_block_shows_today_upcoming_or_starred(device: Device) -> None:
     assert device.push(device.op("block", block, {"screen": "someday"})) == ["rejected:invalid_field"]
     device.pull()
     assert device.row("blocks", block)["screen"] == "starred"
+
+
+def test_a_clock_block_has_a_face_seconds_and_a_zone(device: Device) -> None:
+    page, _, column = _layout(device)
+    block = device.create(
+        "block",
+        {"page_id": page, "column_id": column, "position": "a0", "kind": "clock", "face": "analog"},
+    )
+    assert device.push(device.op("block", block, {"seconds": True, "zone": "America/New_York"})) == [
+        "applied"
+    ]
+    assert device.push(device.op("block", block, {"zone": "Mars/Olympus"})) == ["rejected:invalid_field"]
+    assert device.push(device.op("block", block, {"face": "sundial"})) == ["rejected:invalid_field"]
+    device.pull()
+    row = device.row("blocks", block)
+    assert (row["face"], row["seconds"], row["zone"]) == ("analog", True, "America/New_York")
+    # Empty follows the profile's zone again.
+    assert device.push(device.op("block", block, {"zone": ""})) == ["applied"]
+
+
+def test_a_weather_block_has_a_place_a_forecast_and_a_unit(device: Device) -> None:
+    page, _, column = _layout(device)
+    place = {"name": "Brno", "lat": 49.19522, "lon": 16.60796}
+    block = device.create(
+        "block",
+        {"page_id": page, "column_id": column, "position": "a0", "kind": "weather", "place": place},
+    )
+    assert device.push(device.op("block", block, {"forecast": True, "unit": "f"})) == ["applied"]
+    for invalid in (
+        {"unit": "k"},
+        {"place": {"name": "Brno", "lat": 91, "lon": 0}},
+        {"place": {"name": "", "lat": 0, "lon": 0}},
+        {"place": {"name": "Brno", "lat": 0, "lon": 0, "extra": 1}},
+    ):
+        assert device.push(device.op("block", block, invalid)) == ["rejected:invalid_field"], invalid
+    device.pull()
+    row = device.row("blocks", block)
+    assert (row["place"], row["forecast"], row["unit"]) == (place, True, "f")
+    assert device.push(device.op("block", block, kind="purge")) == ["applied"]
+    device.pull()
+    assert device.row("blocks", block)["place"] is None

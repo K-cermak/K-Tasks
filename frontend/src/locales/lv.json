@@ -113,6 +113,11 @@
       "label": "Atļaut lapās iegultas tīmekļa lapas",
       "hint": "Ja izslēgts, esošie tīmekļa bloki tiek rādīti kā saites, un jaunus pievienot nevar. Tie atgriežas, kad iestatījumu atkal ieslēdz."
     },
+    "weatherBlocks": {
+      "title": "Laikapstākļu bloki",
+      "label": "Atļaut laikapstākļu blokus lapās",
+      "hint": "Serveris jautā laikapstākļus Open-Meteo un nosūta tam tikai vietas. Ja izslēgts, esošie laikapstākļu bloki rāda tikai savu vietu."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Lūgt cilvēkiem, kuri pierakstās vai izveido kontu, pierādīt, ka viņi nav roboti. Uz vienoto pierakstīšanos tas neattiecas.",
@@ -942,7 +947,10 @@
       "divider": "Atdalītājs",
       "image": "Attēls",
       "web": "Tīmekļa lapa",
-      "page": "Lapa"
+      "page": "Lapa",
+      "screen": "Darba kārtība",
+      "clock": "Pulkstenis",
+      "weather": "Laikapstākļi"
     },
     "newDataset": "Jauna datu kopa…",
     "linkTo": "Ved uz",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Etiķete",
     "editDivider": "Rediģēt atdalītāju",
     "screenLabel": "Rādīt",
-    "editList": "Rediģēt sarakstu"
+    "editList": "Rediģēt sarakstu",
+    "editClock": "Rediģēt pulksteni",
+    "editWeather": "Rediģēt laikapstākļus",
+    "clock": {
+      "face": "Ciparnīca",
+      "digital": "Digitāls",
+      "analog": "Analogs",
+      "seconds": "Rādīt sekundes",
+      "zone": "Laika josla",
+      "zoneMine": "Mana",
+      "zoneOther": "Cita"
+    },
+    "weather": {
+      "place": "Vieta",
+      "now": "Tagad",
+      "days": "Tagad un 5 dienas",
+      "unit": "Mērvienība",
+      "feelsLike": "Jūtas kā {temperature}",
+      "highLow": "Maks. {high}, min. {low}",
+      "updated": "Atjaunināts {time}",
+      "unavailable": "Laikapstākļus pašlaik nevar ielādēt.",
+      "noPlaces": "Nav vietas ar šādu nosaukumu.",
+      "searchFailed": "Vietas pašlaik nevar meklēt.",
+      "kinds": {
+        "clear": "Skaidrs",
+        "partly": "Daļēji mākoņains",
+        "cloudy": "Mākoņains",
+        "fog": "Migla",
+        "drizzle": "Smidzināšana",
+        "rain": "Lietus",
+        "freezing": "Salstošs lietus",
+        "snow": "Sniegs",
+        "showers": "Lietusgāzes",
+        "thunder": "Pērkona negaiss"
+      }
+    }
   },
   "images": {
     "viewer": "Attēls",

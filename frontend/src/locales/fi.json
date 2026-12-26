@@ -113,6 +113,11 @@
       "label": "Salli sivuille upotetut verkkosivut",
       "hint": "Kun asetus on pois päältä, olemassa olevat verkkolohkot näkyvät linkkeinä eikä uusia voi lisätä. Ne palaavat, kun asetus kytketään uudelleen päälle."
     },
+    "weatherBlocks": {
+      "title": "Säälohkot",
+      "label": "Salli säälohkot sivuilla",
+      "hint": "Palvelin kysyy säätä Open-Meteolta ja lähettää sille vain paikat. Kun asetus on pois, nykyiset säälohkot näyttävät vain paikkansa."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Pyydä sisäänkirjautujia ja tilin luojia todistamaan, etteivät he ole botteja. Kertakirjautumiseen tämä ei vaikuta.",
@@ -942,7 +947,10 @@
       "divider": "Erotin",
       "image": "Kuva",
       "web": "Verkkosivu",
-      "page": "Sivu"
+      "page": "Sivu",
+      "screen": "Asialista",
+      "clock": "Kello",
+      "weather": "Sää"
     },
     "newDataset": "Uusi tietojoukko…",
     "linkTo": "Kohde",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Nimike",
     "editDivider": "Muokkaa erotinta",
     "screenLabel": "Näytä",
-    "editList": "Muokkaa luetteloa"
+    "editList": "Muokkaa luetteloa",
+    "editClock": "Muokkaa kelloa",
+    "editWeather": "Muokkaa säätä",
+    "clock": {
+      "face": "Kellotaulu",
+      "digital": "Digitaalinen",
+      "analog": "Analoginen",
+      "seconds": "Näytä sekunnit",
+      "zone": "Aikavyöhyke",
+      "zoneMine": "Oma",
+      "zoneOther": "Muu"
+    },
+    "weather": {
+      "place": "Paikka",
+      "now": "Nyt",
+      "days": "Nyt ja 5 päivää",
+      "unit": "Yksikkö",
+      "feelsLike": "Tuntuu kuin {temperature}",
+      "highLow": "Ylin {high}, alin {low}",
+      "updated": "Päivitetty {time}",
+      "unavailable": "Säätä ei voi ladata juuri nyt.",
+      "noPlaces": "Tämännimistä paikkaa ei ole.",
+      "searchFailed": "Paikkoja ei voi hakea juuri nyt.",
+      "kinds": {
+        "clear": "Selkeää",
+        "partly": "Puolipilvistä",
+        "cloudy": "Pilvistä",
+        "fog": "Sumua",
+        "drizzle": "Tihkua",
+        "rain": "Sadetta",
+        "freezing": "Jäätävää sadetta",
+        "snow": "Lunta",
+        "showers": "Sadekuuroja",
+        "thunder": "Ukkosta"
+      }
+    }
   },
   "images": {
     "viewer": "Kuva",

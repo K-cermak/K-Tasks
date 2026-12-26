@@ -113,6 +113,11 @@
       "label": "Leisti puslapiuose įterptus tinklalapius",
       "hint": "Kai išjungta, esami tinklalapių blokai rodomi kaip nuorodos, o naujų pridėti negalima. Jie sugrįžta vėl įjungus."
     },
+    "weatherBlocks": {
+      "title": "Orų blokai",
+      "label": "Leisti orų blokus puslapiuose",
+      "hint": "Serveris orų klausia Open-Meteo ir siunčia jai tik vietas. Išjungus esami orų blokai rodo tik savo vietą."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Prašykite prisijungiančių ar paskyrą kuriančių žmonių įrodyti, kad jie nėra robotai. Prisijungimui per SSO tai netaikoma.",
@@ -942,7 +947,10 @@
       "divider": "Skiriamoji linija",
       "image": "Vaizdas",
       "web": "Tinklalapis",
-      "page": "Puslapis"
+      "page": "Puslapis",
+      "screen": "Darbotvarkė",
+      "clock": "Laikrodis",
+      "weather": "Orai"
     },
     "newDataset": "Naujas duomenų rinkinys…",
     "linkTo": "Veda į",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Etiketė",
     "editDivider": "Redaguoti skirtuką",
     "screenLabel": "Rodyti",
-    "editList": "Redaguoti sąrašą"
+    "editList": "Redaguoti sąrašą",
+    "editClock": "Redaguoti laikrodį",
+    "editWeather": "Redaguoti orus",
+    "clock": {
+      "face": "Ciferblatas",
+      "digital": "Skaitmeninis",
+      "analog": "Analoginis",
+      "seconds": "Rodyti sekundes",
+      "zone": "Laiko juosta",
+      "zoneMine": "Mano",
+      "zoneOther": "Kita"
+    },
+    "weather": {
+      "place": "Vieta",
+      "now": "Dabar",
+      "days": "Dabar ir 5 dienos",
+      "unit": "Vienetai",
+      "feelsLike": "Jutiminė {temperature}",
+      "highLow": "Aukščiausia {high}, žemiausia {low}",
+      "updated": "Atnaujinta {time}",
+      "unavailable": "Orų dabar įkelti nepavyksta.",
+      "noPlaces": "Vietos tokiu pavadinimu nėra.",
+      "searchFailed": "Vietų dabar ieškoti nepavyksta.",
+      "kinds": {
+        "clear": "Giedra",
+        "partly": "Mažai debesuota",
+        "cloudy": "Debesuota",
+        "fog": "Rūkas",
+        "drizzle": "Dulksna",
+        "rain": "Lietus",
+        "freezing": "Lijundra",
+        "snow": "Sniegas",
+        "showers": "Liūtys",
+        "thunder": "Perkūnija"
+      }
+    }
   },
   "images": {
     "viewer": "Vaizdas",

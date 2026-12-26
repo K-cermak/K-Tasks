@@ -113,6 +113,11 @@
       "label": "Permet pàgines web incrustades a les pàgines",
       "hint": "Si està desactivat, els blocs web existents es mostren com a enllaços i no se’n poden afegir de nous. Tornen quan es torna a activar."
     },
+    "weatherBlocks": {
+      "title": "Blocs del temps",
+      "label": "Permet blocs del temps a les pàgines",
+      "hint": "El servidor demana el temps a Open-Meteo i només li envia els llocs. Desactivats, els blocs del temps existents només mostren el seu lloc."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Demana a qui inicia la sessió o crea un compte que demostri que no és un bot. L’inici de sessió únic no es veu afectat.",
@@ -942,7 +947,10 @@
       "divider": "Separador",
       "image": "Imatge",
       "web": "Pàgina web",
-      "page": "Pàgina"
+      "page": "Pàgina",
+      "screen": "Agenda",
+      "clock": "Rellotge",
+      "weather": "Temps"
     },
     "newDataset": "Conjunt de dades nou…",
     "linkTo": "Porta a",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Etiqueta",
     "editDivider": "Edita el separador",
     "screenLabel": "Mostra",
-    "editList": "Edita la llista"
+    "editList": "Edita la llista",
+    "editClock": "Edita el rellotge",
+    "editWeather": "Edita el temps",
+    "clock": {
+      "face": "Esfera",
+      "digital": "Digital",
+      "analog": "Analògic",
+      "seconds": "Mostra els segons",
+      "zone": "Fus horari",
+      "zoneMine": "El meu",
+      "zoneOther": "Un altre"
+    },
+    "weather": {
+      "place": "Lloc",
+      "now": "Ara",
+      "days": "Ara i 5 dies",
+      "unit": "Unitat",
+      "feelsLike": "Sensació de {temperature}",
+      "highLow": "Màx. {high}, mín. {low}",
+      "updated": "Actualitzat {time}",
+      "unavailable": "Ara no es pot carregar el temps.",
+      "noPlaces": "No hi ha cap lloc amb aquest nom.",
+      "searchFailed": "Ara no es poden cercar llocs.",
+      "kinds": {
+        "clear": "Serè",
+        "partly": "Parcialment ennuvolat",
+        "cloudy": "Ennuvolat",
+        "fog": "Boira",
+        "drizzle": "Plugim",
+        "rain": "Pluja",
+        "freezing": "Pluja gelant",
+        "snow": "Neu",
+        "showers": "Xàfecs",
+        "thunder": "Tempesta"
+      }
+    }
   },
   "images": {
     "viewer": "Imatge",

@@ -113,6 +113,11 @@
       "label": "Autoriser les pages web intégrées aux pages",
       "hint": "Lorsque l’option est désactivée, les blocs web existants s’affichent comme des liens et il est impossible d’en ajouter. Ils reviennent dès que l’option est réactivée."
     },
+    "weatherBlocks": {
+      "title": "Blocs météo",
+      "label": "Autoriser les blocs météo sur les pages",
+      "hint": "Le serveur demande la météo à Open-Meteo et ne lui envoie que les lieux. Désactivés, les blocs météo existants n’affichent que leur lieu."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Demandez aux personnes qui se connectent ou créent un compte de prouver qu’elles ne sont pas des robots. L’authentification unique n’est pas concernée.",
@@ -942,7 +947,10 @@
       "divider": "Séparateur",
       "image": "Image",
       "web": "Page web",
-      "page": "Page"
+      "page": "Page",
+      "screen": "Agenda",
+      "clock": "Horloge",
+      "weather": "Météo"
     },
     "newDataset": "Nouveau jeu de données…",
     "linkTo": "Mène à",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Libellé",
     "editDivider": "Modifier le séparateur",
     "screenLabel": "Afficher",
-    "editList": "Modifier la liste"
+    "editList": "Modifier la liste",
+    "editClock": "Modifier l’horloge",
+    "editWeather": "Modifier la météo",
+    "clock": {
+      "face": "Cadran",
+      "digital": "Numérique",
+      "analog": "Analogique",
+      "seconds": "Afficher les secondes",
+      "zone": "Fuseau horaire",
+      "zoneMine": "Le mien",
+      "zoneOther": "Un autre"
+    },
+    "weather": {
+      "place": "Lieu",
+      "now": "Maintenant",
+      "days": "Maintenant et 5 jours",
+      "unit": "Unité",
+      "feelsLike": "Ressenti {temperature}",
+      "highLow": "Max. {high}, min. {low}",
+      "updated": "Mis à jour {time}",
+      "unavailable": "La météo ne peut pas être chargée pour le moment.",
+      "noPlaces": "Aucun lieu de ce nom.",
+      "searchFailed": "Impossible de rechercher des lieux pour le moment.",
+      "kinds": {
+        "clear": "Dégagé",
+        "partly": "Partiellement nuageux",
+        "cloudy": "Nuageux",
+        "fog": "Brouillard",
+        "drizzle": "Bruine",
+        "rain": "Pluie",
+        "freezing": "Pluie verglaçante",
+        "snow": "Neige",
+        "showers": "Averses",
+        "thunder": "Orage"
+      }
+    }
   },
   "images": {
     "viewer": "Image",

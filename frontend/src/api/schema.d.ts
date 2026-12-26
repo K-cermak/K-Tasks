@@ -936,6 +936,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/weather": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Weather */
+        get: operations["get_weather"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/weather/places": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Find Places */
+        get: operations["find_places"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1293,6 +1327,20 @@ export interface components {
             image_height: number | null;
             /** Caption */
             caption: string;
+            /** Face */
+            face: string;
+            /** Seconds */
+            seconds: boolean;
+            /** Zone */
+            zone: string;
+            /** Place */
+            place: {
+                [key: string]: unknown;
+            } | null;
+            /** Forecast */
+            forecast: boolean;
+            /** Unit */
+            unit: string;
         };
         /** CaptchaSettings */
         CaptchaSettings: {
@@ -1452,6 +1500,26 @@ export interface components {
              */
             emailed: boolean;
         };
+        /** CurrentWeather */
+        CurrentWeather: {
+            /**
+             * Temperature
+             * @description °C
+             */
+            temperature: number;
+            /**
+             * Apparent
+             * @description °C
+             */
+            apparent: number;
+            /**
+             * Code
+             * @description WMO weather code
+             */
+            code: number;
+            /** Is Day */
+            is_day: boolean;
+        };
         /** DatasetRow */
         DatasetRow: {
             /** Layout */
@@ -1534,6 +1602,8 @@ export interface components {
             registration_enabled: boolean;
             /** Web Blocks Enabled */
             web_blocks_enabled: boolean;
+            /** Weather Blocks Enabled */
+            weather_blocks_enabled: boolean;
             /**
              * Default Storage Limit Bytes
              * @description None when unlimited
@@ -1559,6 +1629,8 @@ export interface components {
             registration_enabled?: boolean | null;
             /** Web Blocks Enabled */
             web_blocks_enabled?: boolean | null;
+            /** Weather Blocks Enabled */
+            weather_blocks_enabled?: boolean | null;
             /** Default Storage Limit Bytes */
             default_storage_limit_bytes?: number | null;
             /** Trash Retention Days */
@@ -1922,6 +1994,11 @@ export interface components {
              */
             web_blocks_enabled: boolean;
             /**
+             * Weather Blocks Enabled
+             * @description Off leaves weather blocks showing only their place
+             */
+            weather_blocks_enabled: boolean;
+            /**
              * Email Enabled
              * @description Whether a mail server is set up; e-mail features hide without
              */
@@ -2179,6 +2256,48 @@ export interface components {
             enabled: boolean;
             /** Recovery Codes Left */
             recovery_codes_left: number;
+        };
+        /** Weather */
+        Weather: {
+            current: components["schemas"]["CurrentWeather"];
+            /**
+             * Days
+             * @description Today at the place and the next five days
+             */
+            days: components["schemas"]["WeatherDay"][];
+            /**
+             * Fetched At
+             * @description When the server asked the weather service, in ms
+             */
+            fetched_at: number;
+        };
+        /** WeatherDay */
+        WeatherDay: {
+            /**
+             * Date
+             * @description YYYY-MM-DD at the place
+             */
+            date: string;
+            /** Code */
+            code: number;
+            /** Low */
+            low: number;
+            /** High */
+            high: number;
+        };
+        /** WeatherPlace */
+        WeatherPlace: {
+            /** Name */
+            name: string;
+            /**
+             * Region
+             * @description The region and country, to tell places of one name apart
+             */
+            region: string;
+            /** Lat */
+            lat: number;
+            /** Lon */
+            lon: number;
         };
     };
     responses: never;
@@ -4181,6 +4300,70 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Default Response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_weather: {
+        parameters: {
+            query: {
+                lat: number;
+                lon: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Weather"];
+                };
+            };
+            /** @description Default Response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    find_places: {
+        parameters: {
+            query: {
+                q: string;
+                lang?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeatherPlace"][];
+                };
             };
             /** @description Default Response */
             default: {

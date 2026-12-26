@@ -113,6 +113,11 @@
       "label": "Eingebettete Webseiten auf Seiten erlauben",
       "hint": "Wenn aus, werden vorhandene Web-Blöcke als Links angezeigt und neue lassen sich nicht hinzufügen. Sie kehren zurück, sobald die Option wieder eingeschaltet wird."
     },
+    "weatherBlocks": {
+      "title": "Wetterblöcke",
+      "label": "Wetterblöcke auf Seiten erlauben",
+      "hint": "Der Server fragt Open-Meteo nach dem Wetter und sendet nur die Orte. Ausgeschaltet zeigen vorhandene Wetterblöcke nur ihren Ort."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Wer sich anmeldet oder ein Konto erstellt, muss beweisen, kein Bot zu sein. Single Sign-On ist davon nicht betroffen.",
@@ -942,7 +947,10 @@
       "divider": "Trennlinie",
       "image": "Bild",
       "web": "Webseite",
-      "page": "Seite"
+      "page": "Seite",
+      "screen": "Agenda",
+      "clock": "Uhr",
+      "weather": "Wetter"
     },
     "newDataset": "Neue Datensammlung…",
     "linkTo": "Führt zu",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Beschriftung",
     "editDivider": "Trenner bearbeiten",
     "screenLabel": "Anzeigen",
-    "editList": "Liste bearbeiten"
+    "editList": "Liste bearbeiten",
+    "editClock": "Uhr bearbeiten",
+    "editWeather": "Wetter bearbeiten",
+    "clock": {
+      "face": "Zifferblatt",
+      "digital": "Digital",
+      "analog": "Analog",
+      "seconds": "Sekunden anzeigen",
+      "zone": "Zeitzone",
+      "zoneMine": "Meine",
+      "zoneOther": "Andere"
+    },
+    "weather": {
+      "place": "Ort",
+      "now": "Jetzt",
+      "days": "Jetzt und 5 Tage",
+      "unit": "Einheit",
+      "feelsLike": "Gefühlt {temperature}",
+      "highLow": "Höchstens {high}, mindestens {low}",
+      "updated": "Aktualisiert {time}",
+      "unavailable": "Das Wetter kann gerade nicht geladen werden.",
+      "noPlaces": "Kein Ort mit diesem Namen.",
+      "searchFailed": "Orte können gerade nicht gesucht werden.",
+      "kinds": {
+        "clear": "Klar",
+        "partly": "Teilweise bewölkt",
+        "cloudy": "Bewölkt",
+        "fog": "Nebel",
+        "drizzle": "Nieselregen",
+        "rain": "Regen",
+        "freezing": "Gefrierender Regen",
+        "snow": "Schnee",
+        "showers": "Schauer",
+        "thunder": "Gewitter"
+      }
+    }
   },
   "images": {
     "viewer": "Bild",

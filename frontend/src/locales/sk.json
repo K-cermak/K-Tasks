@@ -113,6 +113,11 @@
       "label": "Povoliť webové stránky vložené na stránkach",
       "hint": "Keď je vypnuté, existujúce webové bloky sa zobrazia ako odkazy a nové sa nedajú pridať. Vrátia sa, keď to znova zapnete."
     },
+    "weatherBlocks": {
+      "title": "Bloky počasia",
+      "label": "Povoliť bloky počasia na stránkach",
+      "hint": "Server sa pýta na počasie služby Open-Meteo a posiela jej len miesta. Keď je vypnuté, existujúce bloky počasia ukazujú len svoje miesto."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Pri prihlásení alebo vytvorení účtu overiť, že nejde o robota. Jednotného prihlásenia sa to netýka.",
@@ -942,7 +947,10 @@
       "divider": "Oddeľovač",
       "image": "Obrázok",
       "web": "Webová stránka",
-      "page": "Stránka"
+      "page": "Stránka",
+      "screen": "Agenda",
+      "clock": "Hodiny",
+      "weather": "Počasie"
     },
     "newDataset": "Nová množina údajov…",
     "linkTo": "Vedie na",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Popis",
     "editDivider": "Upraviť oddeľovač",
     "screenLabel": "Zobraziť",
-    "editList": "Upraviť zoznam"
+    "editList": "Upraviť zoznam",
+    "editClock": "Upraviť hodiny",
+    "editWeather": "Upraviť počasie",
+    "clock": {
+      "face": "Ciferník",
+      "digital": "Digitálny",
+      "analog": "Analógový",
+      "seconds": "Zobraziť sekundy",
+      "zone": "Časové pásmo",
+      "zoneMine": "Moje",
+      "zoneOther": "Iné"
+    },
+    "weather": {
+      "place": "Miesto",
+      "now": "Teraz",
+      "days": "Teraz a 5 dní",
+      "unit": "Jednotky",
+      "feelsLike": "Pocitovo {temperature}",
+      "highLow": "Max. {high}, min. {low}",
+      "updated": "Aktualizované {time}",
+      "unavailable": "Počasie sa teraz nedá načítať.",
+      "noPlaces": "Miesto s týmto názvom neexistuje.",
+      "searchFailed": "Miesta sa teraz nedajú vyhľadať.",
+      "kinds": {
+        "clear": "Jasno",
+        "partly": "Polojasno",
+        "cloudy": "Zamračené",
+        "fog": "Hmla",
+        "drizzle": "Mrholenie",
+        "rain": "Dážď",
+        "freezing": "Mrznúci dážď",
+        "snow": "Sneh",
+        "showers": "Prehánky",
+        "thunder": "Búrka"
+      }
+    }
   },
   "images": {
     "viewer": "Obrázok",

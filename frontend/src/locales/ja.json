@@ -113,6 +113,11 @@
       "label": "ページに埋め込まれたウェブページを許可する",
       "hint": "オフにすると、既存のウェブブロックはリンクとして表示され、新しいブロックは追加できません。再びオンにすると元に戻ります。"
     },
+    "weatherBlocks": {
+      "title": "天気ブロック",
+      "label": "ページで天気ブロックを許可",
+      "hint": "サーバーが Open-Meteo に天気を問い合わせ、場所だけを送ります。オフにすると、既存の天気ブロックには場所だけが表示されます。"
+    },
     "captcha": {
       "title": "CAPTCHA",
       "description": "ログインやアカウント作成の際に、ボットでないことの確認を求めます。シングルサインオンには影響しません。",
@@ -942,7 +947,10 @@
       "divider": "区切り線",
       "image": "画像",
       "web": "ウェブページ",
-      "page": "ページ"
+      "page": "ページ",
+      "screen": "予定",
+      "clock": "時計",
+      "weather": "天気"
     },
     "newDataset": "新しいデータセット…",
     "linkTo": "リンク先",
@@ -997,7 +1005,42 @@
     "dividerLabel": "ラベル",
     "editDivider": "区切りを編集",
     "screenLabel": "表示",
-    "editList": "リストを編集"
+    "editList": "リストを編集",
+    "editClock": "時計を編集",
+    "editWeather": "天気を編集",
+    "clock": {
+      "face": "文字盤",
+      "digital": "デジタル",
+      "analog": "アナログ",
+      "seconds": "秒を表示",
+      "zone": "タイムゾーン",
+      "zoneMine": "自分の",
+      "zoneOther": "別の"
+    },
+    "weather": {
+      "place": "場所",
+      "now": "現在",
+      "days": "現在と5日間",
+      "unit": "単位",
+      "feelsLike": "体感 {temperature}",
+      "highLow": "最高 {high}、最低 {low}",
+      "updated": "更新 {time}",
+      "unavailable": "現在、天気を読み込めません。",
+      "noPlaces": "その名前の場所はありません。",
+      "searchFailed": "現在、場所を検索できません。",
+      "kinds": {
+        "clear": "快晴",
+        "partly": "晴れ時々曇り",
+        "cloudy": "曇り",
+        "fog": "霧",
+        "drizzle": "霧雨",
+        "rain": "雨",
+        "freezing": "着氷性の雨",
+        "snow": "雪",
+        "showers": "にわか雨",
+        "thunder": "雷雨"
+      }
+    }
   },
   "images": {
     "viewer": "画像",

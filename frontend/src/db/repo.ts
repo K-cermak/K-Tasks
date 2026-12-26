@@ -134,6 +134,12 @@ function defaults(entity: Entity, now: number): Record<string, unknown> {
         image_width: null,
         image_height: null,
         caption: '',
+        face: 'digital',
+        seconds: false,
+        zone: '',
+        place: null,
+        forecast: false,
+        unit: 'c',
       }
   }
 }

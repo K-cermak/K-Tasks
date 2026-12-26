@@ -113,6 +113,11 @@
       "label": "Permitir páginas web incrustadas en páginas",
       "hint": "Si está desactivado, los bloques web existentes se muestran como enlaces y no se pueden añadir otros nuevos. Vuelven al activarlo de nuevo."
     },
+    "weatherBlocks": {
+      "title": "Bloques del tiempo",
+      "label": "Permitir bloques del tiempo en las páginas",
+      "hint": "El servidor pide el tiempo a Open-Meteo y solo le envía los lugares. Desactivados, los bloques del tiempo existentes solo muestran su lugar."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Pide a quien inicie sesión o cree una cuenta que demuestre que no es un bot. No afecta al inicio de sesión único.",
@@ -942,7 +947,10 @@
       "divider": "Separador",
       "image": "Imagen",
       "web": "Página web",
-      "page": "Página"
+      "page": "Página",
+      "screen": "Agenda",
+      "clock": "Reloj",
+      "weather": "Tiempo"
     },
     "newDataset": "Nuevo conjunto de datos…",
     "linkTo": "Lleva a",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Etiqueta",
     "editDivider": "Editar separador",
     "screenLabel": "Mostrar",
-    "editList": "Editar lista"
+    "editList": "Editar lista",
+    "editClock": "Editar reloj",
+    "editWeather": "Editar tiempo",
+    "clock": {
+      "face": "Esfera",
+      "digital": "Digital",
+      "analog": "Analógico",
+      "seconds": "Mostrar segundos",
+      "zone": "Zona horaria",
+      "zoneMine": "La mía",
+      "zoneOther": "Otra"
+    },
+    "weather": {
+      "place": "Lugar",
+      "now": "Ahora",
+      "days": "Ahora y 5 días",
+      "unit": "Unidad",
+      "feelsLike": "Sensación de {temperature}",
+      "highLow": "Máx. {high}, mín. {low}",
+      "updated": "Actualizado {time}",
+      "unavailable": "No se puede cargar el tiempo ahora.",
+      "noPlaces": "No hay ningún lugar con ese nombre.",
+      "searchFailed": "No se pueden buscar lugares ahora.",
+      "kinds": {
+        "clear": "Despejado",
+        "partly": "Parcialmente nublado",
+        "cloudy": "Nublado",
+        "fog": "Niebla",
+        "drizzle": "Llovizna",
+        "rain": "Lluvia",
+        "freezing": "Lluvia helada",
+        "snow": "Nieve",
+        "showers": "Chubascos",
+        "thunder": "Tormenta"
+      }
+    }
   },
   "images": {
     "viewer": "Imagen",

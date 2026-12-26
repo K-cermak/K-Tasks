@@ -16,6 +16,7 @@ from app.schemas.views import (
     default_card,
 )
 from app.services.positions import InvalidKeyError, validate_key
+from app.services.zones import ZONES
 
 MAX_OPS_PER_PUSH = 200
 MAX_PULL_WINDOW = 1000
@@ -35,6 +36,16 @@ def _check_position(value: str) -> str:
 
 
 Position = Annotated[str, StringConstraints(max_length=128), AfterValidator(_check_position)]
+
+
+def _check_zone(value: str) -> str:
+    if value and value not in ZONES:
+        raise ValueError("unknown time zone")
+    return value
+
+
+# Empty follows the profile's time zone.
+ZoneOrEmpty = Annotated[str, AfterValidator(_check_zone)]
 
 
 class Op(BaseModel):
@@ -80,7 +91,9 @@ PropertyType = Literal[
     "completed",
 ]
 StatusGroup = Literal["todo", "progress", "done"]
-BlockKind = Literal["dataset", "screen", "heading", "text", "link", "image", "divider", "web"]
+BlockKind = Literal[
+    "dataset", "screen", "heading", "text", "link", "image", "divider", "web", "clock", "weather"
+]
 Icon = Annotated[str, StringConstraints(max_length=64, pattern=r"^[a-z0-9-]*$")]
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 BlobHash = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
@@ -204,6 +217,12 @@ class UrlTarget(_Fields):
     url: HttpUrl
 
 
+class Place(_Fields):
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+    lat: Annotated[float, Field(ge=-90, le=90)]
+    lon: Annotated[float, Field(ge=-180, le=180)]
+
+
 class BlockFields(ViewSettings):
     page_id: Uuid = ""
     column_id: Uuid = ""
@@ -225,6 +244,12 @@ class BlockFields(ViewSettings):
     image_width: Pixels | None = None
     image_height: Pixels | None = None
     caption: Annotated[str, StringConstraints(max_length=500)] = ""
+    face: Literal["digital", "analog"] = "digital"
+    seconds: bool = False
+    zone: ZoneOrEmpty = ""
+    place: Place | None = None
+    forecast: bool = False
+    unit: Literal["c", "f"] = "c"
 
 
 # Rows as a pull returns them: every column but the user and the field metadata.
@@ -350,6 +375,12 @@ class BlockRow(_Row, ViewRow):
     image_width: int | None
     image_height: int | None
     caption: str
+    face: str
+    seconds: bool
+    zone: str
+    place: dict[str, Any] | None
+    forecast: bool
+    unit: str
 
 
 class Changes(BaseModel):

@@ -113,6 +113,11 @@
       "label": "允許在頁面中嵌入網頁",
       "hint": "關閉後，現有的網頁區塊會顯示為連結，也無法新增網頁區塊。重新開啟後它們會恢復。"
     },
+    "weatherBlocks": {
+      "title": "天氣區塊",
+      "label": "允許在頁面中使用天氣區塊",
+      "hint": "伺服器向 Open-Meteo 查詢天氣，只傳送地點。關閉後，現有天氣區塊只顯示其地點。"
+    },
     "captcha": {
       "title": "人機驗證",
       "description": "要求登入或建立帳戶的人證明自己不是機器人。單一登入不受影響。",
@@ -942,7 +947,10 @@
       "divider": "分隔線",
       "image": "圖片",
       "web": "網頁",
-      "page": "頁面"
+      "page": "頁面",
+      "screen": "行程",
+      "clock": "時鐘",
+      "weather": "天氣"
     },
     "newDataset": "新增資料集…",
     "linkTo": "連到",
@@ -997,7 +1005,42 @@
     "dividerLabel": "標籤",
     "editDivider": "編輯分隔線",
     "screenLabel": "顯示",
-    "editList": "編輯清單"
+    "editList": "編輯清單",
+    "editClock": "編輯時鐘",
+    "editWeather": "編輯天氣",
+    "clock": {
+      "face": "錶盤",
+      "digital": "數位",
+      "analog": "指針",
+      "seconds": "顯示秒",
+      "zone": "時區",
+      "zoneMine": "我的",
+      "zoneOther": "其他"
+    },
+    "weather": {
+      "place": "地點",
+      "now": "現在",
+      "days": "現在和 5 天",
+      "unit": "單位",
+      "feelsLike": "體感 {temperature}",
+      "highLow": "最高 {high}，最低 {low}",
+      "updated": "更新於 {time}",
+      "unavailable": "目前無法載入天氣。",
+      "noPlaces": "沒有這個名稱的地點。",
+      "searchFailed": "目前無法搜尋地點。",
+      "kinds": {
+        "clear": "晴",
+        "partly": "晴時多雲",
+        "cloudy": "陰",
+        "fog": "霧",
+        "drizzle": "毛毛雨",
+        "rain": "雨",
+        "freezing": "凍雨",
+        "snow": "雪",
+        "showers": "陣雨",
+        "thunder": "雷雨"
+      }
+    }
   },
   "images": {
     "viewer": "圖片",

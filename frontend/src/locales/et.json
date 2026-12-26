@@ -113,6 +113,11 @@
       "label": "Luba lehtedele manustatud veebilehed",
       "hint": "Kui see on välja lülitatud, kuvatakse olemasolevad veebiplokid linkidena ja uusi ei saa lisada. Need tulevad tagasi, kui see uuesti sisse lülitada."
     },
+    "weatherBlocks": {
+      "title": "Ilmaplokid",
+      "label": "Luba ilmaplokid lehtedel",
+      "hint": "Server küsib ilma Open-Meteolt ja saadab sellele ainult kohad. Kui see on väljas, näitavad olemasolevad ilmaplokid ainult oma kohta."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Palu sisselogijatel ja konto loojatel tõestada, et nad pole robotid. Ühekordset sisselogimist see ei mõjuta.",
@@ -942,7 +947,10 @@
       "divider": "Eraldaja",
       "image": "Pilt",
       "web": "Veebileht",
-      "page": "Leht"
+      "page": "Leht",
+      "screen": "Päevakava",
+      "clock": "Kell",
+      "weather": "Ilm"
     },
     "newDataset": "Uus andmekogum…",
     "linkTo": "Sihtkoht",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Silt",
     "editDivider": "Muuda eraldajat",
     "screenLabel": "Näita",
-    "editList": "Muuda loendit"
+    "editList": "Muuda loendit",
+    "editClock": "Muuda kella",
+    "editWeather": "Muuda ilma",
+    "clock": {
+      "face": "Sihverplaat",
+      "digital": "Digitaalne",
+      "analog": "Analoog",
+      "seconds": "Näita sekundeid",
+      "zone": "Ajavöönd",
+      "zoneMine": "Minu",
+      "zoneOther": "Muu"
+    },
+    "weather": {
+      "place": "Koht",
+      "now": "Praegu",
+      "days": "Praegu ja 5 päeva",
+      "unit": "Ühik",
+      "feelsLike": "Tundub nagu {temperature}",
+      "highLow": "Kõrgeim {high}, madalaim {low}",
+      "updated": "Uuendatud {time}",
+      "unavailable": "Ilma ei saa praegu laadida.",
+      "noPlaces": "Sellise nimega kohta pole.",
+      "searchFailed": "Kohti ei saa praegu otsida.",
+      "kinds": {
+        "clear": "Selge",
+        "partly": "Vahelduv pilvisus",
+        "cloudy": "Pilves",
+        "fog": "Udu",
+        "drizzle": "Uduvihm",
+        "rain": "Vihm",
+        "freezing": "Jäävihm",
+        "snow": "Lumi",
+        "showers": "Hoovihm",
+        "thunder": "Äike"
+      }
+    }
   },
   "images": {
     "viewer": "Pilt",

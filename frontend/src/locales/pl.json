@@ -113,6 +113,11 @@
       "label": "Zezwalaj na strony internetowe osadzone na stronach",
       "hint": "Gdy opcja jest wyłączona, istniejące bloki internetowe są pokazywane jako linki, a nowych nie można dodawać. Wracają po ponownym włączeniu."
     },
+    "weatherBlocks": {
+      "title": "Bloki pogody",
+      "label": "Zezwalaj na bloki pogody na stronach",
+      "hint": "Serwer pyta o pogodę Open-Meteo i wysyła mu tylko miejsca. Po wyłączeniu istniejące bloki pogody pokazują tylko swoje miejsce."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Przy logowaniu i tworzeniu konta sprawdzaj, czy użytkownik nie jest botem. Nie dotyczy logowania jednokrotnego.",
@@ -942,7 +947,10 @@
       "divider": "Separator",
       "image": "Obraz",
       "web": "Strona internetowa",
-      "page": "Strona"
+      "page": "Strona",
+      "screen": "Agenda",
+      "clock": "Zegar",
+      "weather": "Pogoda"
     },
     "newDataset": "Nowy zbiór danych…",
     "linkTo": "Prowadzi do",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Etykieta",
     "editDivider": "Edytuj separator",
     "screenLabel": "Pokaż",
-    "editList": "Edytuj listę"
+    "editList": "Edytuj listę",
+    "editClock": "Edytuj zegar",
+    "editWeather": "Edytuj pogodę",
+    "clock": {
+      "face": "Tarcza",
+      "digital": "Cyfrowy",
+      "analog": "Analogowy",
+      "seconds": "Pokazuj sekundy",
+      "zone": "Strefa czasowa",
+      "zoneMine": "Moja",
+      "zoneOther": "Inna"
+    },
+    "weather": {
+      "place": "Miejsce",
+      "now": "Teraz",
+      "days": "Teraz i 5 dni",
+      "unit": "Jednostka",
+      "feelsLike": "Odczuwalna {temperature}",
+      "highLow": "Maks. {high}, min. {low}",
+      "updated": "Zaktualizowano {time}",
+      "unavailable": "Nie można teraz wczytać pogody.",
+      "noPlaces": "Brak miejsca o tej nazwie.",
+      "searchFailed": "Nie można teraz wyszukiwać miejsc.",
+      "kinds": {
+        "clear": "Bezchmurnie",
+        "partly": "Częściowe zachmurzenie",
+        "cloudy": "Pochmurno",
+        "fog": "Mgła",
+        "drizzle": "Mżawka",
+        "rain": "Deszcz",
+        "freezing": "Marznący deszcz",
+        "snow": "Śnieg",
+        "showers": "Przelotne opady",
+        "thunder": "Burza"
+      }
+    }
   },
   "images": {
     "viewer": "Obraz",

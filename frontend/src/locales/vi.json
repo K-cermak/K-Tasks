@@ -113,6 +113,11 @@
       "label": "Cho phép nhúng trang web vào các trang",
       "hint": "Khi tắt, các khối web hiện có hiển thị dưới dạng liên kết và không thể thêm khối mới. Chúng sẽ trở lại khi bật lại."
     },
+    "weatherBlocks": {
+      "title": "Khối thời tiết",
+      "label": "Cho phép khối thời tiết trên trang",
+      "hint": "Máy chủ hỏi Open-Meteo về thời tiết và chỉ gửi các địa điểm. Khi tắt, các khối thời tiết hiện có chỉ hiện địa điểm của chúng."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Yêu cầu người đăng nhập hoặc tạo tài khoản chứng minh họ không phải là bot. Không ảnh hưởng đến đăng nhập một lần.",
@@ -942,7 +947,10 @@
       "divider": "Đường phân cách",
       "image": "Hình ảnh",
       "web": "Trang web",
-      "page": "Trang"
+      "page": "Trang",
+      "screen": "Lịch trình",
+      "clock": "Đồng hồ",
+      "weather": "Thời tiết"
     },
     "newDataset": "Bộ dữ liệu mới…",
     "linkTo": "Dẫn đến",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Nhãn",
     "editDivider": "Sửa đường phân cách",
     "screenLabel": "Hiển thị",
-    "editList": "Sửa danh sách"
+    "editList": "Sửa danh sách",
+    "editClock": "Sửa đồng hồ",
+    "editWeather": "Sửa thời tiết",
+    "clock": {
+      "face": "Mặt đồng hồ",
+      "digital": "Số",
+      "analog": "Kim",
+      "seconds": "Hiện giây",
+      "zone": "Múi giờ",
+      "zoneMine": "Của tôi",
+      "zoneOther": "Khác"
+    },
+    "weather": {
+      "place": "Địa điểm",
+      "now": "Bây giờ",
+      "days": "Bây giờ và 5 ngày",
+      "unit": "Đơn vị",
+      "feelsLike": "Cảm giác như {temperature}",
+      "highLow": "Cao {high}, thấp {low}",
+      "updated": "Cập nhật {time}",
+      "unavailable": "Hiện không tải được thời tiết.",
+      "noPlaces": "Không có địa điểm nào tên này.",
+      "searchFailed": "Hiện không tìm được địa điểm.",
+      "kinds": {
+        "clear": "Quang đãng",
+        "partly": "Có mây rải rác",
+        "cloudy": "Nhiều mây",
+        "fog": "Sương mù",
+        "drizzle": "Mưa phùn",
+        "rain": "Mưa",
+        "freezing": "Mưa băng",
+        "snow": "Tuyết",
+        "showers": "Mưa rào",
+        "thunder": "Dông"
+      }
+    }
   },
   "images": {
     "viewer": "Hình ảnh",

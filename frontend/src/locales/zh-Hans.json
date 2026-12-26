@@ -113,6 +113,11 @@
       "label": "允许在页面中嵌入网页",
       "hint": "关闭后，现有的网页区块会显示为链接，也无法添加新的网页区块。重新开启后它们会恢复。"
     },
+    "weatherBlocks": {
+      "title": "天气块",
+      "label": "允许在页面中使用天气块",
+      "hint": "服务器向 Open-Meteo 查询天气，只发送地点。关闭后，现有天气块只显示其地点。"
+    },
     "captcha": {
       "title": "人机验证",
       "description": "要求登录或创建账号的用户证明自己不是机器人。不影响单点登录。",
@@ -942,7 +947,10 @@
       "divider": "分隔线",
       "image": "图片",
       "web": "网页",
-      "page": "页面"
+      "page": "页面",
+      "screen": "日程",
+      "clock": "时钟",
+      "weather": "天气"
     },
     "newDataset": "新建数据集…",
     "linkTo": "指向",
@@ -997,7 +1005,42 @@
     "dividerLabel": "标签",
     "editDivider": "编辑分隔线",
     "screenLabel": "显示",
-    "editList": "编辑列表"
+    "editList": "编辑列表",
+    "editClock": "编辑时钟",
+    "editWeather": "编辑天气",
+    "clock": {
+      "face": "表盘",
+      "digital": "数字",
+      "analog": "指针",
+      "seconds": "显示秒",
+      "zone": "时区",
+      "zoneMine": "我的",
+      "zoneOther": "其他"
+    },
+    "weather": {
+      "place": "地点",
+      "now": "现在",
+      "days": "现在和 5 天",
+      "unit": "单位",
+      "feelsLike": "体感 {temperature}",
+      "highLow": "最高 {high}，最低 {low}",
+      "updated": "更新于 {time}",
+      "unavailable": "现在无法加载天气。",
+      "noPlaces": "没有这个名称的地点。",
+      "searchFailed": "现在无法搜索地点。",
+      "kinds": {
+        "clear": "晴",
+        "partly": "多云间晴",
+        "cloudy": "阴",
+        "fog": "雾",
+        "drizzle": "毛毛雨",
+        "rain": "雨",
+        "freezing": "冻雨",
+        "snow": "雪",
+        "showers": "阵雨",
+        "thunder": "雷暴"
+      }
+    }
   },
   "images": {
     "viewer": "图片",

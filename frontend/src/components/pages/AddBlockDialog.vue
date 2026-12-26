@@ -4,6 +4,8 @@ import { useI18n } from 'vue-i18n'
 import {
   AppWindow,
   CalendarDays,
+  Clock,
+  CloudSun,
   Globe,
   Heading1,
   ImagePlus,
@@ -31,10 +33,17 @@ import UiSheet from '@/components/ui/UiSheet.vue'
 import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 import type { CrossKind } from '@/composables/useCross'
 import { screens } from '@/screens'
+import type { Place } from '@/composables/useWeather'
+import { useSessionStore } from '@/stores/session'
+import { zoneCity } from '@/widgets/clock'
+import { defaultUnit, type TemperatureUnit } from '@/widgets/weather'
+import UiCheckbox from '@/components/ui/UiCheckbox.vue'
+import TimezoneSelect from '@/components/TimezoneSelect.vue'
+import PlaceSearch from './PlaceSearch.vue'
 
 /**
  * Add block (SPEC 7.2): the kinds and the fields of the chosen one; the block goes in a new row at
- * the end of the page. With `editing` it changes a link, web or divider block instead.
+ * the end of the page. With `editing` it changes the settings of an existing block instead.
  */
 const props = defineProps<{ pageName: string; editing?: LocalBlock | null }>()
 const emit = defineEmits<{
@@ -49,7 +58,17 @@ const { t } = useI18n()
 const instance = useInstanceStore()
 const library = useLibraryStore()
 
-type Kind = 'dataset' | 'screen' | 'heading' | 'text' | 'link' | 'image' | 'web' | 'divider'
+type Kind =
+  | 'dataset'
+  | 'screen'
+  | 'heading'
+  | 'text'
+  | 'link'
+  | 'image'
+  | 'web'
+  | 'divider'
+  | 'clock'
+  | 'weather'
 const ALL_KINDS: { kind: Kind; icon: Component }[] = [
   { kind: 'dataset', icon: Sheet },
   { kind: 'screen', icon: CalendarDays },
@@ -59,10 +78,16 @@ const ALL_KINDS: { kind: Kind; icon: Component }[] = [
   { kind: 'image', icon: ImageIcon },
   { kind: 'web', icon: AppWindow },
   { kind: 'divider', icon: SeparatorHorizontal },
+  { kind: 'clock', icon: Clock },
+  { kind: 'weather', icon: CloudSun },
 ]
-// An admin can turn web blocks off (SPEC 7.7).
+// An admin can turn web and weather blocks off (SPEC 7.7, 7.11).
 const kinds = computed(() =>
-  ALL_KINDS.filter((k) => k.kind !== 'web' || (instance.config?.web_blocks_enabled ?? true)),
+  ALL_KINDS.filter(
+    (k) =>
+      (k.kind !== 'web' || (instance.config?.web_blocks_enabled ?? true)) &&
+      (k.kind !== 'weather' || (instance.config?.weather_blocks_enabled ?? true)),
+  ),
 )
 
 const kind = ref<Kind>('dataset')
@@ -82,9 +107,30 @@ const SCREENS: CrossKind[] = ['today', 'upcoming', 'starred']
 const screenOptions = computed(() =>
   SCREENS.map((value) => ({ value, label: t(screens[value]!.title) })),
 )
-/** The tile of the kind: the screens' own names rather than a word for them. */
-const kindLabel = (k: Kind) =>
-  k === 'screen' ? SCREENS.map((s) => t(screens[s]!.title)).join(' · ') : t(`pages.kinds.${k}`)
+const session = useSessionStore()
+const face = ref<'digital' | 'analog'>('digital')
+const faces = computed(() => [
+  { value: 'digital' as const, label: t('pages.clock.digital') },
+  { value: 'analog' as const, label: t('pages.clock.analog') },
+])
+const seconds = ref(false)
+const zoneMode = ref<'mine' | 'other'>('mine')
+const zoneModes = computed(() => [
+  { value: 'mine' as const, label: t('pages.clock.zoneMine') },
+  { value: 'other' as const, label: t('pages.clock.zoneOther') },
+])
+const zone = ref('UTC')
+const place = ref<Place | null>(null)
+const forecast = ref<'now' | 'days'>('now')
+const forecasts = computed(() => [
+  { value: 'now' as const, label: t('pages.weather.now') },
+  { value: 'days' as const, label: t('pages.weather.days') },
+])
+const unit = ref<TemperatureUnit>('c')
+const units = [
+  { value: 'c' as const, label: '°C' },
+  { value: 'f' as const, label: '°F' },
+]
 const dividerStyle = ref<'line' | 'space'>('line')
 const dividerStyles = computed(() => [
   { value: 'line' as const, label: t('pages.dividerStyles.line') },
@@ -107,6 +153,22 @@ watch(open, (value) => {
   setPicture(null)
   caption.value = ''
   const block = props.editing
+  if (block?.kind === 'clock') {
+    kind.value = 'clock'
+    face.value = block.face === 'analog' ? 'analog' : 'digital'
+    seconds.value = block.seconds
+    zoneMode.value = block.zone ? 'other' : 'mine'
+    zone.value = block.zone || session.user?.timezone || 'UTC'
+    title.value = block.title
+    return
+  }
+  if (block?.kind === 'weather') {
+    kind.value = 'weather'
+    place.value = (block.place ?? null) as Place | null
+    forecast.value = block.forecast ? 'days' : 'now'
+    unit.value = block.unit === 'f' ? 'f' : 'c'
+    return
+  }
   if (block?.kind === 'screen') {
     kind.value = 'screen'
     screen.value = (block.screen ?? 'today') as CrossKind
@@ -139,6 +201,13 @@ watch(open, (value) => {
   text.value = ''
   dividerStyle.value = 'line'
   screen.value = 'today'
+  face.value = 'digital'
+  seconds.value = false
+  zoneMode.value = 'mine'
+  zone.value = session.user?.timezone || 'UTC'
+  place.value = null
+  forecast.value = 'now'
+  unit.value = defaultUnit()
   linkKind.value = 'page'
   linkTarget.value = library.pages[0]?.id ?? ''
   url.value = 'https://'
@@ -171,6 +240,7 @@ const valid = computed(() => {
   if (kind.value === 'link')
     return linkKind.value === 'url' ? validUrl(url.value.trim()) : !!linkTarget.value
   if (kind.value === 'image') return !!picture.value
+  if (kind.value === 'weather') return !!place.value
   // The server accepts only https:// here, which the app's frame policy also requires.
   if (kind.value === 'web')
     return /^https:\/\//.test(url.value.trim()) && validUrl(url.value.trim())
@@ -217,6 +287,22 @@ function fields(): Record<string, unknown> {
       return { kind: 'text' }
     case 'screen':
       return { kind: 'screen', screen: screen.value }
+    case 'clock':
+      return {
+        kind: 'clock',
+        face: face.value,
+        seconds: seconds.value,
+        zone: zoneMode.value === 'other' ? zone.value : '',
+        title: title.value.trim(),
+      }
+    case 'weather':
+      return {
+        kind: 'weather',
+        // A plain copy: IndexedDB cannot store the reactive proxy.
+        place: place.value ? { ...place.value } : null,
+        forecast: forecast.value === 'days',
+        unit: unit.value,
+      }
     default:
       return { kind: kind.value, text: text.value.trim() }
   }
@@ -268,7 +354,11 @@ const tile =
                 ? 'pages.editDivider'
                 : editing.kind === 'screen'
                   ? 'pages.editList'
-                  : 'pages.editLink',
+                  : editing.kind === 'clock'
+                    ? 'pages.editClock'
+                    : editing.kind === 'weather'
+                      ? 'pages.editWeather'
+                      : 'pages.editLink',
           )
         : $t('pages.addTitle', { name: pageName })
     "
@@ -292,7 +382,7 @@ const tile =
           @click="kind = k.kind"
         >
           <component :is="k.icon" :size="16" class="shrink-0 text-muted" />
-          <b class="min-w-0 font-medium">{{ kindLabel(k.kind) }}</b>
+          <b class="min-w-0 font-medium">{{ $t(`pages.kinds.${k.kind}`) }}</b>
         </button>
       </div>
 
@@ -336,6 +426,52 @@ const tile =
         <span class="ui-label">{{ $t('pages.screenLabel') }}</span>
         <UiSegmented v-model="screen" :options="screenOptions" :label="$t('pages.screenLabel')" />
       </div>
+
+      <template v-else-if="kind === 'clock'">
+        <div class="ui-field">
+          <span class="ui-label">{{ $t('pages.clock.face') }}</span>
+          <UiSegmented v-model="face" :options="faces" :label="$t('pages.clock.face')" />
+        </div>
+        <label class="flex cursor-pointer items-center gap-3">
+          <UiCheckbox v-model="seconds" data-testid="clock-seconds" />
+          <span>{{ $t('pages.clock.seconds') }}</span>
+        </label>
+        <div class="ui-field">
+          <span class="ui-label">{{ $t('pages.clock.zone') }}</span>
+          <UiSegmented v-model="zoneMode" :options="zoneModes" :label="$t('pages.clock.zone')" />
+          <TimezoneSelect
+            v-if="zoneMode === 'other'"
+            id="clock-zone"
+            v-model="zone"
+            class="mt-1.5"
+          />
+        </div>
+        <label class="ui-field">
+          <span class="ui-label">{{ $t('pages.linkTitle') }}</span>
+          <input
+            v-model="title"
+            class="ui-input"
+            maxlength="200"
+            :placeholder="zoneCity(zoneMode === 'other' ? zone : session.user?.timezone || 'UTC')"
+            data-testid="clock-title"
+          />
+        </label>
+      </template>
+
+      <template v-else-if="kind === 'weather'">
+        <div class="ui-field">
+          <label class="ui-label" for="weather-place">{{ $t('pages.weather.place') }}</label>
+          <PlaceSearch id="weather-place" v-model="place" />
+        </div>
+        <div class="ui-field">
+          <span class="ui-label">{{ $t('pages.screenLabel') }}</span>
+          <UiSegmented v-model="forecast" :options="forecasts" :label="$t('pages.screenLabel')" />
+        </div>
+        <div class="ui-field">
+          <span class="ui-label">{{ $t('pages.weather.unit') }}</span>
+          <UiSegmented v-model="unit" :options="units" :label="$t('pages.weather.unit')" />
+        </div>
+      </template>
 
       <template v-else-if="kind === 'divider'">
         <div class="ui-field">

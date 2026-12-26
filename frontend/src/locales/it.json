@@ -113,6 +113,11 @@
       "label": "Consenti pagine web incorporate nelle pagine",
       "hint": "Se disattivato, i blocchi web esistenti vengono mostrati come link e non se ne possono aggiungere di nuovi. Tornano quando l'opzione viene riattivata."
     },
+    "weatherBlocks": {
+      "title": "Blocchi meteo",
+      "label": "Consenti i blocchi meteo nelle pagine",
+      "hint": "Il server chiede il meteo a Open-Meteo e gli invia solo i luoghi. Se disattivati, i blocchi meteo esistenti mostrano solo il loro luogo."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Chiedi a chi accede o crea un account di dimostrare di non essere un bot. Il Single Sign-On non è interessato.",
@@ -942,7 +947,10 @@
       "divider": "Separatore",
       "image": "Immagine",
       "web": "Pagina web",
-      "page": "Pagina"
+      "page": "Pagina",
+      "screen": "Agenda",
+      "clock": "Orologio",
+      "weather": "Meteo"
     },
     "newDataset": "Nuovo dataset…",
     "linkTo": "Porta a",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Etichetta",
     "editDivider": "Modifica separatore",
     "screenLabel": "Mostra",
-    "editList": "Modifica elenco"
+    "editList": "Modifica elenco",
+    "editClock": "Modifica orologio",
+    "editWeather": "Modifica meteo",
+    "clock": {
+      "face": "Quadrante",
+      "digital": "Digitale",
+      "analog": "Analogico",
+      "seconds": "Mostra i secondi",
+      "zone": "Fuso orario",
+      "zoneMine": "Il mio",
+      "zoneOther": "Un altro"
+    },
+    "weather": {
+      "place": "Luogo",
+      "now": "Ora",
+      "days": "Ora e 5 giorni",
+      "unit": "Unità",
+      "feelsLike": "Percepita {temperature}",
+      "highLow": "Max {high}, min {low}",
+      "updated": "Aggiornato {time}",
+      "unavailable": "Al momento il meteo non può essere caricato.",
+      "noPlaces": "Nessun luogo con questo nome.",
+      "searchFailed": "Al momento non è possibile cercare luoghi.",
+      "kinds": {
+        "clear": "Sereno",
+        "partly": "Parzialmente nuvoloso",
+        "cloudy": "Nuvoloso",
+        "fog": "Nebbia",
+        "drizzle": "Pioviggine",
+        "rain": "Pioggia",
+        "freezing": "Pioggia gelata",
+        "snow": "Neve",
+        "showers": "Rovesci",
+        "thunder": "Temporale"
+      }
+    }
   },
   "images": {
     "viewer": "Immagine",

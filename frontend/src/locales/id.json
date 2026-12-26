@@ -113,6 +113,11 @@
       "label": "Izinkan halaman web yang disematkan di halaman",
       "hint": "Jika nonaktif, blok web yang ada tampil sebagai tautan dan blok baru tidak dapat ditambahkan. Blok akan kembali saat opsi ini diaktifkan lagi."
     },
+    "weatherBlocks": {
+      "title": "Blok cuaca",
+      "label": "Izinkan blok cuaca di halaman",
+      "hint": "Server meminta cuaca dari Open-Meteo dan hanya mengirim tempatnya. Jika dimatikan, blok cuaca yang ada hanya menampilkan tempatnya."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Minta orang yang login atau membuat akun untuk membuktikan bahwa mereka bukan bot. Single sign-on tidak terpengaruh.",
@@ -942,7 +947,10 @@
       "divider": "Pemisah",
       "image": "Gambar",
       "web": "Halaman web",
-      "page": "Halaman"
+      "page": "Halaman",
+      "screen": "Agenda",
+      "clock": "Jam",
+      "weather": "Cuaca"
     },
     "newDataset": "Dataset baru…",
     "linkTo": "Menuju ke",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Label",
     "editDivider": "Edit pemisah",
     "screenLabel": "Tampilkan",
-    "editList": "Edit daftar"
+    "editList": "Edit daftar",
+    "editClock": "Edit jam",
+    "editWeather": "Edit cuaca",
+    "clock": {
+      "face": "Muka jam",
+      "digital": "Digital",
+      "analog": "Analog",
+      "seconds": "Tampilkan detik",
+      "zone": "Zona waktu",
+      "zoneMine": "Milik saya",
+      "zoneOther": "Lainnya"
+    },
+    "weather": {
+      "place": "Tempat",
+      "now": "Sekarang",
+      "days": "Sekarang dan 5 hari",
+      "unit": "Satuan",
+      "feelsLike": "Terasa seperti {temperature}",
+      "highLow": "Tertinggi {high}, terendah {low}",
+      "updated": "Diperbarui {time}",
+      "unavailable": "Cuaca tidak dapat dimuat sekarang.",
+      "noPlaces": "Tidak ada tempat dengan nama itu.",
+      "searchFailed": "Tempat tidak dapat dicari sekarang.",
+      "kinds": {
+        "clear": "Cerah",
+        "partly": "Cerah berawan",
+        "cloudy": "Berawan",
+        "fog": "Kabut",
+        "drizzle": "Gerimis",
+        "rain": "Hujan",
+        "freezing": "Hujan beku",
+        "snow": "Salju",
+        "showers": "Hujan lebat sesaat",
+        "thunder": "Badai petir"
+      }
+    }
   },
   "images": {
     "viewer": "Gambar",

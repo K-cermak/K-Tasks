@@ -12,6 +12,7 @@ from app.version import VERSION
 
 _REGISTRATION = "registration_enabled"
 _WEB_BLOCKS = "web_blocks_enabled"
+_WEATHER_BLOCKS = "weather_blocks_enabled"
 
 
 def check_database(db: Session) -> None:
@@ -29,6 +30,12 @@ def web_blocks_enabled(db: Session) -> bool:
     return row is None or row.value == "true"
 
 
+def weather_blocks_enabled(db: Session) -> bool:
+    """On unless an admin turned weather blocks off (SPEC 7.11)."""
+    row = db.get(Setting, _WEATHER_BLOCKS)
+    return row is None or row.value == "true"
+
+
 def public_config(settings: Settings, db: Session) -> PublicConfig:
     return PublicConfig(
         app_name=get_branding().name,
@@ -43,6 +50,7 @@ def public_config(settings: Settings, db: Session) -> PublicConfig:
         max_file_mb=limits.max_file_mb(db),
         file_types=limits.file_types(db),
         web_blocks_enabled=web_blocks_enabled(db),
+        weather_blocks_enabled=weather_blocks_enabled(db),
         email_enabled=smtp.enabled(db),
         vapid_public_key=push.public_key(db, settings),
         captcha=captcha.public(db),
@@ -53,6 +61,7 @@ def get_settings(db: Session) -> InstanceSettings:
     return InstanceSettings(
         registration_enabled=registration_enabled(db),
         web_blocks_enabled=web_blocks_enabled(db),
+        weather_blocks_enabled=weather_blocks_enabled(db),
         default_storage_limit_bytes=storage.default_limit(db),
         trash_retention_days=limits.trash_retention_days(db),
         max_image_mb=limits.max_image_mb(db),
@@ -67,6 +76,8 @@ def update_settings(db: Session, update: InstanceSettingsUpdate) -> InstanceSett
         db.merge(Setting(key=_REGISTRATION, value="true" if update.registration_enabled else "false"))
     if update.web_blocks_enabled is not None:
         db.merge(Setting(key=_WEB_BLOCKS, value="true" if update.web_blocks_enabled else "false"))
+    if update.weather_blocks_enabled is not None:
+        db.merge(Setting(key=_WEATHER_BLOCKS, value="true" if update.weather_blocks_enabled else "false"))
     if "default_storage_limit_bytes" in update.model_fields_set:
         storage.set_default_limit(db, update.default_storage_limit_bytes)
     if update.file_types is not None:

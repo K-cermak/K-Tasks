@@ -113,6 +113,11 @@
       "label": "Permitir páginas web incorporadas nas páginas",
       "hint": "Quando desativado, os blocos web existentes aparecem como links e não é possível adicionar novos. Voltam quando for ativado novamente."
     },
+    "weatherBlocks": {
+      "title": "Blocos de meteorologia",
+      "label": "Permitir blocos de meteorologia nas páginas",
+      "hint": "O servidor pede a meteorologia ao Open-Meteo e envia apenas os locais. Desativados, os blocos de meteorologia existentes mostram apenas o seu local."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Peça a quem inicia sessão ou cria uma conta que prove que não é um bot. O início de sessão único não é afetado.",
@@ -942,7 +947,10 @@
       "divider": "Divisória",
       "image": "Imagem",
       "web": "Página web",
-      "page": "Página"
+      "page": "Página",
+      "screen": "Agenda",
+      "clock": "Relógio",
+      "weather": "Meteorologia"
     },
     "newDataset": "Novo conjunto de dados…",
     "linkTo": "Leva a",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Etiqueta",
     "editDivider": "Editar divisor",
     "screenLabel": "Mostrar",
-    "editList": "Editar lista"
+    "editList": "Editar lista",
+    "editClock": "Editar relógio",
+    "editWeather": "Editar meteorologia",
+    "clock": {
+      "face": "Mostrador",
+      "digital": "Digital",
+      "analog": "Analógico",
+      "seconds": "Mostrar segundos",
+      "zone": "Fuso horário",
+      "zoneMine": "O meu",
+      "zoneOther": "Outro"
+    },
+    "weather": {
+      "place": "Local",
+      "now": "Agora",
+      "days": "Agora e 5 dias",
+      "unit": "Unidade",
+      "feelsLike": "Sensação de {temperature}",
+      "highLow": "Máx. {high}, mín. {low}",
+      "updated": "Atualizado {time}",
+      "unavailable": "Não é possível carregar a meteorologia agora.",
+      "noPlaces": "Nenhum local com esse nome.",
+      "searchFailed": "Não é possível pesquisar locais agora.",
+      "kinds": {
+        "clear": "Céu limpo",
+        "partly": "Parcialmente nublado",
+        "cloudy": "Nublado",
+        "fog": "Nevoeiro",
+        "drizzle": "Chuvisco",
+        "rain": "Chuva",
+        "freezing": "Chuva gelada",
+        "snow": "Neve",
+        "showers": "Aguaceiros",
+        "thunder": "Trovoada"
+      }
+    }
   },
   "images": {
     "viewer": "Imagem",

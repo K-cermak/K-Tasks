@@ -113,6 +113,11 @@
       "label": "페이지에 삽입된 웹 페이지 허용",
       "hint": "끄면 기존 웹 블록은 링크로 표시되고 새 블록은 추가할 수 없습니다. 다시 켜면 원래대로 돌아옵니다."
     },
+    "weatherBlocks": {
+      "title": "날씨 블록",
+      "label": "페이지에서 날씨 블록 허용",
+      "hint": "서버가 Open-Meteo에 날씨를 요청하며 장소만 보냅니다. 끄면 기존 날씨 블록에는 장소만 표시됩니다."
+    },
     "captcha": {
       "title": "CAPTCHA",
       "description": "로그인하거나 계정을 만드는 사용자에게 봇이 아님을 증명하도록 요청합니다. 싱글 사인온에는 영향을 주지 않습니다.",
@@ -942,7 +947,10 @@
       "divider": "구분선",
       "image": "이미지",
       "web": "웹 페이지",
-      "page": "페이지"
+      "page": "페이지",
+      "screen": "일정",
+      "clock": "시계",
+      "weather": "날씨"
     },
     "newDataset": "새 데이터셋…",
     "linkTo": "연결 대상",
@@ -997,7 +1005,42 @@
     "dividerLabel": "레이블",
     "editDivider": "구분선 편집",
     "screenLabel": "표시",
-    "editList": "목록 편집"
+    "editList": "목록 편집",
+    "editClock": "시계 편집",
+    "editWeather": "날씨 편집",
+    "clock": {
+      "face": "시계 모양",
+      "digital": "디지털",
+      "analog": "아날로그",
+      "seconds": "초 표시",
+      "zone": "시간대",
+      "zoneMine": "내 시간대",
+      "zoneOther": "다른 시간대"
+    },
+    "weather": {
+      "place": "장소",
+      "now": "지금",
+      "days": "지금과 5일",
+      "unit": "단위",
+      "feelsLike": "체감 {temperature}",
+      "highLow": "최고 {high}, 최저 {low}",
+      "updated": "업데이트 {time}",
+      "unavailable": "지금은 날씨를 불러올 수 없습니다.",
+      "noPlaces": "그 이름의 장소가 없습니다.",
+      "searchFailed": "지금은 장소를 검색할 수 없습니다.",
+      "kinds": {
+        "clear": "맑음",
+        "partly": "구름 조금",
+        "cloudy": "흐림",
+        "fog": "안개",
+        "drizzle": "이슬비",
+        "rain": "비",
+        "freezing": "어는 비",
+        "snow": "눈",
+        "showers": "소나기",
+        "thunder": "뇌우"
+      }
+    }
   },
   "images": {
     "viewer": "이미지",

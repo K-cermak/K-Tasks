@@ -23,6 +23,8 @@ const defaultLimitMb = ref('')
 const defaultLimitSave = useSubmit()
 const webBlocks = ref(true)
 const webToggle = useSubmit()
+const weatherBlocks = ref(true)
+const weatherToggle = useSubmit()
 
 type InstanceSettings = components['schemas']['InstanceSettings']
 const LIMITS = {
@@ -61,6 +63,7 @@ async function refresh(): Promise<void> {
     const s = await call(() => api.GET('/api/v1/admin/settings'))
     defaultLimitMb.value = mbText(s.default_storage_limit_bytes)
     webBlocks.value = s.web_blocks_enabled
+    weatherBlocks.value = s.weather_blocks_enabled
     showLimits(s)
   })
 }
@@ -127,6 +130,17 @@ async function setWebBlocks(value: boolean): Promise<void> {
     await instance.load()
   })
   if (!webToggle.error.value) snackbar.show(i18n.t('common.saved'))
+}
+
+async function setWeatherBlocks(value: boolean): Promise<void> {
+  await weatherToggle.run(async () => {
+    const result = await call(() =>
+      api.PATCH('/api/v1/admin/settings', { body: { weather_blocks_enabled: value } }),
+    )
+    weatherBlocks.value = result.weather_blocks_enabled
+    await instance.load()
+  })
+  if (!weatherToggle.error.value) snackbar.show(i18n.t('common.saved'))
 }
 
 onMounted(refresh)
@@ -211,5 +225,25 @@ onMounted(refresh)
       </span>
     </label>
     <UiNotice v-if="webToggle.error.value" tone="error">{{ webToggle.error.value }}</UiNotice>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="ui-section-title">{{ $t('admin.weatherBlocks.title') }}</h2>
+    <label class="flex cursor-pointer items-start gap-3">
+      <UiCheckbox
+        :model-value="weatherBlocks"
+        :disabled="weatherToggle.pending.value"
+        class="mt-0.5"
+        data-testid="weather-blocks-toggle"
+        @update:model-value="setWeatherBlocks($event === true)"
+      />
+      <span class="flex flex-col">
+        <span>{{ $t('admin.weatherBlocks.label') }}</span>
+        <span class="text-label text-muted">{{ $t('admin.weatherBlocks.hint') }}</span>
+      </span>
+    </label>
+    <UiNotice v-if="weatherToggle.error.value" tone="error">{{
+      weatherToggle.error.value
+    }}</UiNotice>
   </section>
 </template>

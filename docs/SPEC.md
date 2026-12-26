@@ -32,7 +32,7 @@ Do not build these, and do not add hooks or abstractions in anticipation of them
 - Calendar and timeline (Gantt) layouts. Habit tracking.
 - Automation rules, webhooks.
 - Import and export of any kind (CSV, iCalendar, Google Tasks, Notion, backups); backup is copying the data directory.
-- Nested datasets, nested pages. Views across datasets other than Today, Upcoming and Starred. Blocks other than the eight in section 7.
+- Nested datasets, nested pages. Views across datasets other than Today, Upcoming and Starred. Blocks other than the ten in section 7.
 - Charts, number or summary blocks, embeds other than the web block.
 - Version history of items, time tracking.
 - Any AI or LLM feature.
@@ -91,6 +91,7 @@ Base path `/api/v1`, JSON. Errors have one consistent shape with a machine-reada
 | Sync | `POST /sync/push`, `GET /sync/pull`, `GET /sync/events` (section 5) |
 | Blobs | `HEAD`, `PUT` and `GET /blobs/{hash}` (section 9) |
 | REST API for tokens | `/datasets`, `/datasets/{id}/items`, `/items/{id}` (section 13) |
+| Weather | `GET /weather`, `GET /weather/places` (section 7.11) |
 | Admin | `/admin/users`, `/admin/invites`, `/admin/settings`, `/admin/captcha`, `/admin/status`, `/admin/test-email` |
 
 ## 3. Configuration
@@ -120,10 +121,11 @@ Instance settings that an admin changes in the administration, stored in the `se
 | Maximum file size | `25` MB | 1 to 500 | Largest upload of another file type |
 | Allowed file types | see section 9 | list of extensions | Files other than images that may be attached |
 | Web blocks | on | on or off | Off hides the web block and shows existing ones as links (section 7.7) |
+| Weather blocks | on | on or off | Off hides the weather block, stops the server from asking the weather service, and leaves existing ones showing only their place (section 7.11) |
 | Sign people out after inactivity | `180` days | 1 to 3650 | Sliding session lifetime |
 | Registration, captcha, mail server, default storage quota | as in K-Notes and K-Calendar | | |
 
-`GET /api/v1/config` is public and returns what the client needs before login: app name, version, whether first-run setup is still needed, whether registration is open, which login methods are enabled and the OIDC label, the trash period, the image and file limits and the allowed file types, whether web blocks are on, whether e-mail is configured, the VAPID public key, and the captcha (provider, site key, where it applies) or `null`.
+`GET /api/v1/config` is public and returns what the client needs before login: app name, version, whether first-run setup is still needed, whether registration is open, which login methods are enabled and the OIDC label, the trash period, the image and file limits and the allowed file types, whether web and weather blocks are on, whether e-mail is configured, the VAPID public key, and the captcha (provider, site key, where it applies) or `null`.
 
 ## 4. Data model
 
@@ -190,7 +192,7 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `page_id` | uuid | Immutable |
 | `column_id` | uuid | Mutable: moving a block |
 | `position` | string | Order within the column |
-| `kind` | string | Immutable: `dataset`, `screen`, `heading`, `text`, `link`, `image`, `divider`, `web` |
+| `kind` | string | Immutable: `dataset`, `screen`, `heading`, `text`, `link`, `image`, `divider`, `web`, `clock`, `weather` |
 | `height` | int or null | Pixels; null is the default for the kind (section 7) |
 | `dataset_id` | uuid | Dataset blocks; immutable |
 | view fields | | Dataset blocks: section 6.1 |
@@ -199,11 +201,17 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `style` | string | Divider blocks: `line` (a hairline) or `space` (empty space) |
 | `screen` | string | Screen blocks: `today`, `upcoming` or `starred` |
 | `body` | JSON | Text blocks: rich text as in item notes (section 4.5), at most 100 000 characters of JSON |
-| `title` | string | Link and web blocks, at most 200 characters; empty means the target's name or the address |
+| `title` | string | Link, web and clock blocks, at most 200 characters; empty means the target's name, the address or the city of the clock's time zone |
 | `target` | JSON | Link blocks: `{"page": id}`, `{"dataset": id}` or `{"url": "https://…"}` |
 | `url` | string | Web blocks, `https://` only, at most 2048 characters |
 | `blob_hash`, `mime`, `image_width`, `image_height` | | Image blocks: the picture, stored like an attachment (section 9) |
 | `caption` | string | Image blocks, at most 500 characters |
+| `face` | string | Clock blocks: `digital` or `analog` |
+| `seconds` | bool | Clock blocks: whether the seconds show |
+| `zone` | string | Clock blocks: an IANA time zone; empty means the profile's |
+| `place` | JSON or null | Weather blocks: `{"name": "…", "lat": …, "lon": …}`, the name at most 200 characters |
+| `forecast` | bool | Weather blocks: the next five days under the current weather |
+| `unit` | string | Weather blocks: `c` or `f` |
 
 ### 4.2 Non-synced server tables
 
@@ -440,7 +448,7 @@ A page has two modes. It opens for viewing: the blocks show their content, and w
   A block alone in a single-column row has no "same column": above or below it means a new row.
 - **Widths.** A new column takes half the width of the column it was dropped beside (if that one is narrower than 4/12, half of the widest column instead); the other columns keep theirs. A column that loses its last block disappears and its width goes to the neighbour on its left (or right). Moving a block that is alone in its column within the same row moves the column with its width. Dragging the gap between two columns changes the ratio of those two in twelfths, showing it while dragging ("1 : 2").
 - **Without a pointer.** The block menu offers Move up, Move down and Move to a new row, so the layout can be changed from the keyboard and on touch.
-- **Adding.** "Add block" (in the page header, and at the end of the page; on an empty page also while viewing, where it switches to editing) opens a dialog with the eight kinds and the fields of the chosen one; the block goes to a new row at the end of the page. Adding a dataset block offers the existing datasets and "New dataset…".
+- **Adding.** "Add block" (in the page header, and at the end of the page; on an empty page also while viewing, where it switches to editing) opens a dialog with the ten kinds and the fields of the chosen one; the block goes to a new row at the end of the page. Adding a dataset block offers the existing datasets and "New dataset…".
 - **Removing.** "Remove from page" in the block menu, with Undo. It never deletes the dataset.
 
 Layout changes are ops like any other (rows, columns and blocks are synced entities) and work offline.
@@ -475,7 +483,19 @@ A new account gets, from the server and in the language of its `device_locale` (
 
 ### 7.9 Screen block
 
-Today, Upcoming or Starred (section 12) on a page: the screen's list, with its groups, checkboxes, stars and the dataset of each item, in a block with a header (the screen's icon and name, a link to the screen) and its own height (default 420 px). Which of the three it shows is chosen when adding it and changed with Edit in its menu. (Decided by the owner on 2026-12-26.)
+Today, Upcoming or Starred (section 12) on a page, called "Agenda" in the add dialog: the screen's list, with its groups, checkboxes, stars and the dataset of each item, in a block with a header (the screen's icon and name, a link to the screen) and its own height (default 420 px). Which of the three it shows is chosen when adding it and changed with Edit in its menu. (Decided by the owner on 2026-12-26.)
+
+### 7.10 Clock block
+
+The current time, from the device's clock, so it runs offline. Chosen when adding it and changed with Edit in its menu: a digital or an analog face, whether the seconds show, and the time zone (the profile's, or any other, with an optional label). Header: grip, a clock icon, the label (empty means the city of the zone, such as "New York"), menu. A digital face shows the time large, in the profile's time format, with the date under it; an analog face is a round dial with hour marks, the hands in `ink` and the second hand in `accent`, with the time written under it for screen readers. In a zone other than the profile's, the date line also gives the difference ("+6 h"). Default height 220 px. (Decided by the owner on 2026-12-26.)
+
+### 7.11 Weather block
+
+The weather at one place, from Open-Meteo (free, without a key or an account), asked by the server so that the browser talks only to the instance and the app's connection policy stays `self`. The place is found by name: the add dialog searches as the user types (`GET /weather/places?q=…&lang=…`, Open-Meteo's geocoding), and the block keeps the chosen name and coordinates; the device's location is never used. Chosen when adding it and changed with Edit in its menu: the place, "Now" or "Now and 5 days", and °C or °F (a new block starts in °F where the device's region uses it, otherwise °C).
+
+`GET /weather?lat=…&lon=…` returns the current temperature, apparent temperature and weather code, and the date, weather code and lowest and highest temperature of today and the next five days, always in °C; the client converts. The server keeps each answer in memory for 30 minutes per place rounded to 0.01°, sends Open-Meteo nothing but the coordinates or the search text and the language, and answers only signed-in users. When Open-Meteo cannot be reached it answers 502 `weather_unavailable`; when an admin turned weather blocks off, 403 `weather_disabled`.
+
+Header: grip, the icon of the current weather, the place's name, menu. Body: the current temperature large with the icon and a short description of the weather code (clear, partly cloudy, cloudy, fog, drizzle, rain, freezing rain, snow, showers, thunderstorm), "Feels like" and today's high and low; with the forecast, the next five days in a row of weekday, icon, high and low. The client asks again every 30 minutes while the page is open and keeps the last answer on the device, so offline or when the service fails the block shows it with the time it was fetched. A footer line reads "Updated 14:30 · Open-Meteo", the attribution its licence asks for, linking to open-meteo.com. Default height 160 px, with the forecast 240 px. When an admin turns weather blocks off, the add dialog hides them and existing ones show only the place's name. (Decided by the owner on 2026-12-26.)
 
 ## 8. Datasets
 
@@ -541,7 +561,7 @@ Ported from K-Calendar (its sections 8 and 14), adapted to items:
 
 K-Notes section 7 applies unchanged: first-run setup, invites, open registration, OIDC with the same resolution order and the rule against linking unverified e-mail, Argon2id passwords, sessions, CSRF origin check, TOTP with recovery codes, API tokens with `read` and `write` scopes that never reach account, security or admin endpoints, the admin area with its two guards, deleting one's own account, lost passwords and the CLI (`reset-password`, `disable-totp`, `make-admin`, `disable-captcha`), storage quotas, the captcha with its four providers and its same-origin frame, and secrets stored only as hashes. Token prefix: `tsk_`.
 
-Additions: password reset and invites by e-mail when SMTP is configured (K-Calendar); the admin's instance settings of section 3; the instance status shows version and whether OIDC, SMTP and push are configured. Like the settings, the administration is split into tabs, as in K-Notes and K-Calendar: Users (invites and the user list), Sign-in (registration and the captcha), Limits (the default storage quota, the instance limits and web blocks), E-mail (the mail server and the test e-mail) and Instance (the status). (Decided by the owner on 2026-12-26.)
+Additions: password reset and invites by e-mail when SMTP is configured (K-Calendar); the admin's instance settings of section 3; the instance status shows version and whether OIDC, SMTP and push are configured. Like the settings, the administration is split into tabs, as in K-Notes and K-Calendar: Users (invites and the user list), Sign-in (registration and the captcha), Limits (the default storage quota, the instance limits, and web and weather blocks), E-mail (the mail server and the test e-mail) and Instance (the status). (Decided by the owner on 2026-12-26.)
 
 Security headers as in K-Notes: a Content-Security-Policy allowing scripts, styles and connections only from the app's own origin, images from `self`, `blob:` and `data:`, frames from `self` and `https:` (web blocks), `frame-ancestors 'none'`; `X-Content-Type-Options: nosniff`; `Referrer-Policy: no-referrer`. All fonts and icons are bundled. The captcha frame keeps its own policy.
 

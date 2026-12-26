@@ -113,6 +113,11 @@
       "label": "Tillad websider indlejret på sider",
       "hint": "Når det er slået fra, vises eksisterende webblokke som links, og nye kan ikke tilføjes. De vender tilbage, når det slås til igen."
     },
+    "weatherBlocks": {
+      "title": "Vejrblokke",
+      "label": "Tillad vejrblokke på sider",
+      "hint": "Serveren spørger Open-Meteo om vejret og sender kun stederne. Når slået fra, viser eksisterende vejrblokke kun deres sted."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Bed personer, der logger ind eller opretter en konto, om at bevise, at de ikke er en bot. Single sign-on påvirkes ikke.",
@@ -942,7 +947,10 @@
       "divider": "Skillelinje",
       "image": "Billede",
       "web": "Webside",
-      "page": "Side"
+      "page": "Side",
+      "screen": "Dagsorden",
+      "clock": "Ur",
+      "weather": "Vejr"
     },
     "newDataset": "Nyt datasæt…",
     "linkTo": "Fører til",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Etiket",
     "editDivider": "Rediger skillelinje",
     "screenLabel": "Vis",
-    "editList": "Rediger liste"
+    "editList": "Rediger liste",
+    "editClock": "Rediger ur",
+    "editWeather": "Rediger vejr",
+    "clock": {
+      "face": "Urskive",
+      "digital": "Digital",
+      "analog": "Analog",
+      "seconds": "Vis sekunder",
+      "zone": "Tidszone",
+      "zoneMine": "Min",
+      "zoneOther": "En anden"
+    },
+    "weather": {
+      "place": "Sted",
+      "now": "Nu",
+      "days": "Nu og 5 dage",
+      "unit": "Enhed",
+      "feelsLike": "Føles som {temperature}",
+      "highLow": "Højst {high}, lavest {low}",
+      "updated": "Opdateret {time}",
+      "unavailable": "Vejret kan ikke indlæses lige nu.",
+      "noPlaces": "Intet sted med det navn.",
+      "searchFailed": "Steder kan ikke søges lige nu.",
+      "kinds": {
+        "clear": "Klart",
+        "partly": "Delvis skyet",
+        "cloudy": "Skyet",
+        "fog": "Tåge",
+        "drizzle": "Støvregn",
+        "rain": "Regn",
+        "freezing": "Isslag",
+        "snow": "Sne",
+        "showers": "Byger",
+        "thunder": "Torden"
+      }
+    }
   },
   "images": {
     "viewer": "Billede",

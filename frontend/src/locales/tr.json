@@ -113,6 +113,11 @@
       "label": "Sayfalara gömülü web sayfalarına izin ver",
       "hint": "Kapalıyken mevcut web blokları bağlantı olarak görünür ve yenileri eklenemez. Yeniden açıldığında geri gelirler."
     },
+    "weatherBlocks": {
+      "title": "Hava durumu blokları",
+      "label": "Sayfalarda hava durumu bloklarına izin ver",
+      "hint": "Sunucu hava durumunu Open-Meteo'dan ister ve ona yalnızca yerleri gönderir. Kapalıyken mevcut hava durumu blokları yalnızca yerlerini gösterir."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Oturum açan veya hesap oluşturan kişilerden bot olmadıklarını kanıtlamalarını isteyin. SSO ile oturum açma bundan etkilenmez.",
@@ -942,7 +947,10 @@
       "divider": "Ayırıcı",
       "image": "Görsel",
       "web": "Web sayfası",
-      "page": "Sayfa"
+      "page": "Sayfa",
+      "screen": "Ajanda",
+      "clock": "Saat",
+      "weather": "Hava durumu"
     },
     "newDataset": "Yeni veri kümesi…",
     "linkTo": "Hedef",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Etiket",
     "editDivider": "Ayırıcıyı düzenle",
     "screenLabel": "Göster",
-    "editList": "Listeyi düzenle"
+    "editList": "Listeyi düzenle",
+    "editClock": "Saati düzenle",
+    "editWeather": "Hava durumunu düzenle",
+    "clock": {
+      "face": "Kadran",
+      "digital": "Dijital",
+      "analog": "Analog",
+      "seconds": "Saniyeleri göster",
+      "zone": "Saat dilimi",
+      "zoneMine": "Benimki",
+      "zoneOther": "Başka"
+    },
+    "weather": {
+      "place": "Yer",
+      "now": "Şimdi",
+      "days": "Şimdi ve 5 gün",
+      "unit": "Birim",
+      "feelsLike": "Hissedilen {temperature}",
+      "highLow": "En yüksek {high}, en düşük {low}",
+      "updated": "Güncellendi {time}",
+      "unavailable": "Hava durumu şu anda yüklenemiyor.",
+      "noPlaces": "Bu adla bir yer yok.",
+      "searchFailed": "Yerler şu anda aranamıyor.",
+      "kinds": {
+        "clear": "Açık",
+        "partly": "Parçalı bulutlu",
+        "cloudy": "Bulutlu",
+        "fog": "Sis",
+        "drizzle": "Çisenti",
+        "rain": "Yağmur",
+        "freezing": "Donan yağmur",
+        "snow": "Kar",
+        "showers": "Sağanak",
+        "thunder": "Gök gürültülü fırtına"
+      }
+    }
   },
   "images": {
     "viewer": "Görsel",

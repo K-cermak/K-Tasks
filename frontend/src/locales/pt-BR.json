@@ -113,6 +113,11 @@
       "label": "Permitir páginas web incorporadas nas páginas",
       "hint": "Quando desativado, os blocos web existentes aparecem como links e novos não podem ser adicionados. Eles voltam quando a opção é ativada de novo."
     },
+    "weatherBlocks": {
+      "title": "Blocos de clima",
+      "label": "Permitir blocos de clima nas páginas",
+      "hint": "O servidor pede o clima ao Open-Meteo e envia só os locais. Desativados, os blocos de clima existentes mostram só o seu local."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Peça a quem fizer login ou criar uma conta que prove que não é um robô. O login único não é afetado.",
@@ -942,7 +947,10 @@
       "divider": "Divisor",
       "image": "Imagem",
       "web": "Página web",
-      "page": "Página"
+      "page": "Página",
+      "screen": "Agenda",
+      "clock": "Relógio",
+      "weather": "Clima"
     },
     "newDataset": "Novo conjunto de dados…",
     "linkTo": "Leva a",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Rótulo",
     "editDivider": "Editar divisor",
     "screenLabel": "Mostrar",
-    "editList": "Editar lista"
+    "editList": "Editar lista",
+    "editClock": "Editar relógio",
+    "editWeather": "Editar clima",
+    "clock": {
+      "face": "Mostrador",
+      "digital": "Digital",
+      "analog": "Analógico",
+      "seconds": "Mostrar segundos",
+      "zone": "Fuso horário",
+      "zoneMine": "O meu",
+      "zoneOther": "Outro"
+    },
+    "weather": {
+      "place": "Local",
+      "now": "Agora",
+      "days": "Agora e 5 dias",
+      "unit": "Unidade",
+      "feelsLike": "Sensação de {temperature}",
+      "highLow": "Máx. {high}, mín. {low}",
+      "updated": "Atualizado {time}",
+      "unavailable": "Não é possível carregar o clima agora.",
+      "noPlaces": "Nenhum local com esse nome.",
+      "searchFailed": "Não é possível pesquisar locais agora.",
+      "kinds": {
+        "clear": "Céu limpo",
+        "partly": "Parcialmente nublado",
+        "cloudy": "Nublado",
+        "fog": "Neblina",
+        "drizzle": "Garoa",
+        "rain": "Chuva",
+        "freezing": "Chuva congelante",
+        "snow": "Neve",
+        "showers": "Pancadas de chuva",
+        "thunder": "Tempestade"
+      }
+    }
   },
   "images": {
     "viewer": "Imagem",

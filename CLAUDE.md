@@ -54,6 +54,7 @@ frontend/
     query/           filter, sort, group, calculate: pure functions over items
     layout/          page operations: drop targets, columns, widths
     templates/       built-in dataset templates
+    widgets/         time zones and weather codes for the clock and weather blocks
     captcha/         script of captcha.html and its messages to the form
     stores/          Pinia stores
     components/      shell, datasets, items, layouts (list, table, board, gallery), pages, blocks, ui

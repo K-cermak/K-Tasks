@@ -18,6 +18,7 @@ const config: PublicConfig = {
   max_file_mb: 25,
   file_types: ['pdf'],
   web_blocks_enabled: true,
+  weather_blocks_enabled: true,
   email_enabled: false,
   vapid_public_key: null,
   captcha: null,

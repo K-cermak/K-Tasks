@@ -113,6 +113,11 @@
       "label": "Dovoli spletne strani, vdelane na straneh",
       "hint": "Ko je izklopljeno, se obstoječi spletni bloki prikažejo kot povezave, novih pa ni mogoče dodati. Vrnejo se, ko znova vklopite to možnost."
     },
+    "weatherBlocks": {
+      "title": "Vremenski bloki",
+      "label": "Dovoli vremenske bloke na straneh",
+      "hint": "Strežnik vreme pridobi od Open-Meteo in mu pošlje samo kraje. Ko je izklopljeno, obstoječi vremenski bloki prikazujejo samo svoj kraj."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Od oseb, ki se prijavijo ali ustvarijo račun, zahtevajte dokaz, da niso robot. Na enotno prijavo to ne vpliva.",
@@ -942,7 +947,10 @@
       "divider": "Ločilna črta",
       "image": "Slika",
       "web": "Spletna stran",
-      "page": "Stran"
+      "page": "Stran",
+      "screen": "Dnevni red",
+      "clock": "Ura",
+      "weather": "Vreme"
     },
     "newDataset": "Nova zbirka podatkov …",
     "linkTo": "Vodi na",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Oznaka",
     "editDivider": "Uredi ločilo",
     "screenLabel": "Prikaži",
-    "editList": "Uredi seznam"
+    "editList": "Uredi seznam",
+    "editClock": "Uredi uro",
+    "editWeather": "Uredi vreme",
+    "clock": {
+      "face": "Številčnica",
+      "digital": "Digitalna",
+      "analog": "Analogna",
+      "seconds": "Prikaži sekunde",
+      "zone": "Časovni pas",
+      "zoneMine": "Moj",
+      "zoneOther": "Drug"
+    },
+    "weather": {
+      "place": "Kraj",
+      "now": "Zdaj",
+      "days": "Zdaj in 5 dni",
+      "unit": "Enota",
+      "feelsLike": "Občutek {temperature}",
+      "highLow": "Najvišja {high}, najnižja {low}",
+      "updated": "Posodobljeno {time}",
+      "unavailable": "Vremena trenutno ni mogoče naložiti.",
+      "noPlaces": "Kraja s tem imenom ni.",
+      "searchFailed": "Krajev trenutno ni mogoče iskati.",
+      "kinds": {
+        "clear": "Jasno",
+        "partly": "Delno oblačno",
+        "cloudy": "Oblačno",
+        "fog": "Megla",
+        "drizzle": "Pršenje",
+        "rain": "Dež",
+        "freezing": "Ledeni dež",
+        "snow": "Sneg",
+        "showers": "Plohe",
+        "thunder": "Nevihta"
+      }
+    }
   },
   "images": {
     "viewer": "Slika",

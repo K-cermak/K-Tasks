@@ -8,7 +8,7 @@ from pathlib import Path
 from fastapi import FastAPI
 
 from app import scheduler
-from app.api import admin, auth, blobs, me, oidc, public, sync, tasks
+from app.api import admin, auth, blobs, me, oidc, public, sync, tasks, weather
 from app.branding import REPO_ROOT, get_branding
 from app.config import Settings, load_settings
 from app.db import Database
@@ -23,6 +23,7 @@ from app.services.events import EventHub
 from app.services.notify import push
 from app.services.oidc import OidcClient
 from app.services.throttle import LoginThrottle
+from app.services.weather import WeatherClient
 from app.spa import install_spa
 from app.version import VERSION
 
@@ -100,6 +101,7 @@ def create_app(settings: Settings | None = None, static_dir: Path | None = None)
     app.state.events = EventHub()
     app.state.oidc = OidcClient(settings) if settings.oidc_enabled else None
     app.state.captcha = CaptchaVerifier(settings)
+    app.state.weather = WeatherClient()
     install_error_handlers(app)
     install_log_redaction()
     app.add_middleware(SecurityMiddleware, base_url=settings.base_url, docs_path=f"{API_PREFIX}/docs")
@@ -112,6 +114,7 @@ def create_app(settings: Settings | None = None, static_dir: Path | None = None)
         blobs.router,
         tasks.router,
         oidc.router,
+        weather.router,
     ):
         app.include_router(router, prefix=API_PREFIX)
     install_spa(app, static_dir or DEFAULT_STATIC_DIR)

@@ -113,6 +113,11 @@
       "label": "Permite paginile web încorporate în pagini",
       "hint": "Când este dezactivat, blocurile web existente apar ca linkuri, iar altele noi nu pot fi adăugate. Revin când opțiunea este activată din nou."
     },
+    "weatherBlocks": {
+      "title": "Blocuri meteo",
+      "label": "Permite blocuri meteo pe pagini",
+      "hint": "Serverul cere vremea de la Open-Meteo și îi trimite doar locurile. Dezactivate, blocurile meteo existente arată doar locul lor."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Cereți persoanelor care se conectează sau își creează un cont să dovedească faptul că nu sunt roboți. Autentificarea unică nu este afectată.",
@@ -942,7 +947,10 @@
       "divider": "Separator",
       "image": "Imagine",
       "web": "Pagină web",
-      "page": "Pagină"
+      "page": "Pagină",
+      "screen": "Agendă",
+      "clock": "Ceas",
+      "weather": "Vreme"
     },
     "newDataset": "Set de date nou…",
     "linkTo": "Duce la",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Etichetă",
     "editDivider": "Editează separatorul",
     "screenLabel": "Afișează",
-    "editList": "Editează lista"
+    "editList": "Editează lista",
+    "editClock": "Editează ceasul",
+    "editWeather": "Editează vremea",
+    "clock": {
+      "face": "Cadran",
+      "digital": "Digital",
+      "analog": "Analogic",
+      "seconds": "Afișează secundele",
+      "zone": "Fus orar",
+      "zoneMine": "Al meu",
+      "zoneOther": "Altul"
+    },
+    "weather": {
+      "place": "Loc",
+      "now": "Acum",
+      "days": "Acum și 5 zile",
+      "unit": "Unitate",
+      "feelsLike": "Se simte ca {temperature}",
+      "highLow": "Max. {high}, min. {low}",
+      "updated": "Actualizat {time}",
+      "unavailable": "Vremea nu poate fi încărcată acum.",
+      "noPlaces": "Niciun loc cu acest nume.",
+      "searchFailed": "Locurile nu pot fi căutate acum.",
+      "kinds": {
+        "clear": "Senin",
+        "partly": "Parțial noros",
+        "cloudy": "Noros",
+        "fog": "Ceață",
+        "drizzle": "Burniță",
+        "rain": "Ploaie",
+        "freezing": "Ploaie înghețată",
+        "snow": "Ninsoare",
+        "showers": "Averse",
+        "thunder": "Furtună"
+      }
+    }
   },
   "images": {
     "viewer": "Imagine",

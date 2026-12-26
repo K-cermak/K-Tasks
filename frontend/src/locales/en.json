@@ -113,6 +113,11 @@
       "label": "Allow web pages embedded on pages",
       "hint": "When off, existing web blocks show as links and new ones cannot be added. They come back when this is turned on again."
     },
+    "weatherBlocks": {
+      "title": "Weather blocks",
+      "label": "Allow weather blocks on pages",
+      "hint": "The server asks Open-Meteo for the weather and sends it only the places. When off, existing weather blocks show only their place."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Ask people who sign in or create an account to prove they are not a bot. Single sign-on is not affected.",
@@ -942,7 +947,10 @@
       "divider": "Divider",
       "image": "Image",
       "web": "Web page",
-      "page": "Page"
+      "page": "Page",
+      "screen": "Agenda",
+      "clock": "Clock",
+      "weather": "Weather"
     },
     "newDataset": "New dataset…",
     "linkTo": "Leads to",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Label",
     "editDivider": "Edit divider",
     "screenLabel": "Show",
-    "editList": "Edit list"
+    "editList": "Edit list",
+    "editClock": "Edit clock",
+    "editWeather": "Edit weather",
+    "clock": {
+      "face": "Face",
+      "digital": "Digital",
+      "analog": "Analog",
+      "seconds": "Show seconds",
+      "zone": "Time zone",
+      "zoneMine": "Mine",
+      "zoneOther": "Another"
+    },
+    "weather": {
+      "place": "Place",
+      "now": "Now",
+      "days": "Now and 5 days",
+      "unit": "Unit",
+      "feelsLike": "Feels like {temperature}",
+      "highLow": "High {high}, low {low}",
+      "updated": "Updated {time}",
+      "unavailable": "The weather can't be loaded right now.",
+      "noPlaces": "No place of that name.",
+      "searchFailed": "Places can't be searched right now.",
+      "kinds": {
+        "clear": "Clear",
+        "partly": "Partly cloudy",
+        "cloudy": "Cloudy",
+        "fog": "Fog",
+        "drizzle": "Drizzle",
+        "rain": "Rain",
+        "freezing": "Freezing rain",
+        "snow": "Snow",
+        "showers": "Showers",
+        "thunder": "Thunderstorm"
+      }
+    }
   },
   "images": {
     "viewer": "Image",

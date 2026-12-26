@@ -113,6 +113,11 @@
       "label": "Tillåt webbsidor inbäddade på sidor",
       "hint": "När det är av visas befintliga webbblock som länkar och nya går inte att lägga till. De kommer tillbaka när det slås på igen."
     },
+    "weatherBlocks": {
+      "title": "Väderblock",
+      "label": "Tillåt väderblock på sidor",
+      "hint": "Servern frågar Open-Meteo om vädret och skickar bara platserna. Avstängt visar befintliga väderblock bara sin plats."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Be den som loggar in eller skapar ett konto att bevisa att hen inte är en bot. Enkel inloggning påverkas inte.",
@@ -942,7 +947,10 @@
       "divider": "Avdelare",
       "image": "Bild",
       "web": "Webbsida",
-      "page": "Sida"
+      "page": "Sida",
+      "screen": "Agenda",
+      "clock": "Klocka",
+      "weather": "Väder"
     },
     "newDataset": "Ny datamängd…",
     "linkTo": "Leder till",
@@ -997,7 +1005,42 @@
     "dividerLabel": "Etikett",
     "editDivider": "Redigera avdelare",
     "screenLabel": "Visa",
-    "editList": "Redigera lista"
+    "editList": "Redigera lista",
+    "editClock": "Redigera klocka",
+    "editWeather": "Redigera väder",
+    "clock": {
+      "face": "Urtavla",
+      "digital": "Digital",
+      "analog": "Analog",
+      "seconds": "Visa sekunder",
+      "zone": "Tidszon",
+      "zoneMine": "Min",
+      "zoneOther": "En annan"
+    },
+    "weather": {
+      "place": "Plats",
+      "now": "Nu",
+      "days": "Nu och 5 dagar",
+      "unit": "Enhet",
+      "feelsLike": "Känns som {temperature}",
+      "highLow": "Högst {high}, lägst {low}",
+      "updated": "Uppdaterad {time}",
+      "unavailable": "Vädret kan inte läsas in just nu.",
+      "noPlaces": "Ingen plats med det namnet.",
+      "searchFailed": "Det går inte att söka efter platser just nu.",
+      "kinds": {
+        "clear": "Klart",
+        "partly": "Delvis molnigt",
+        "cloudy": "Molnigt",
+        "fog": "Dimma",
+        "drizzle": "Duggregn",
+        "rain": "Regn",
+        "freezing": "Underkylt regn",
+        "snow": "Snö",
+        "showers": "Skurar",
+        "thunder": "Åska"
+      }
+    }
   },
   "images": {
     "viewer": "Bild",

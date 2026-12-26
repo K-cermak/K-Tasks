@@ -52,6 +52,8 @@ import ImageBlock from '@/components/pages/ImageBlock.vue'
 import LinkBlock from '@/components/pages/LinkBlock.vue'
 import TextBlock from '@/components/pages/TextBlock.vue'
 import WebBlock from '@/components/pages/WebBlock.vue'
+import ClockBlock from '@/components/pages/ClockBlock.vue'
+import WeatherBlock from '@/components/pages/WeatherBlock.vue'
 
 /**
  * A page (SPEC 7): rows of up to four columns, each a stack of blocks, rearranged by dragging the
@@ -194,11 +196,21 @@ async function duplicate(block: LocalBlock): Promise<void> {
 }
 
 // Block heights: dragged at the bottom edge, 160 to 1200 px in steps of 8 (SPEC 7.1).
-const DEFAULT_HEIGHT: Record<string, number> = { dataset: 420, image: 220, web: 400, screen: 420 }
+const DEFAULT_HEIGHT: Record<string, number> = {
+  dataset: 420,
+  image: 220,
+  web: 400,
+  screen: 420,
+  clock: 220,
+  weather: 160,
+}
+// The forecast needs room for a row of days under the current weather (SPEC 7.11).
+const defaultHeight = (block: LocalBlock) =>
+  block.kind === 'weather' && block.forecast ? 240 : (DEFAULT_HEIGHT[block.kind] ?? 420)
 const resizing = ref<{ id: string; height: number } | null>(null)
 function heightOf(block: LocalBlock): number {
   if (resizing.value?.id === block.id) return resizing.value.height
-  return block.height ?? DEFAULT_HEIGHT[block.kind] ?? 420
+  return block.height ?? defaultHeight(block)
 }
 let resizeStart = { y: 0, height: 0 }
 function onResizeDown(event: PointerEvent, block: LocalBlock): void {
@@ -220,7 +232,7 @@ const SIZE_SCALE = { small: 0.6, medium: 1, large: 1.5 } as const
 type Size = keyof typeof SIZE_SCALE
 function sizedHeight(block: LocalBlock, size: Size): number | null {
   if (size === 'medium') return null
-  const raw = (DEFAULT_HEIGHT[block.kind] ?? 420) * SIZE_SCALE[size]
+  const raw = defaultHeight(block) * SIZE_SCALE[size]
   return Math.max(160, Math.round(raw / 8) * 8)
 }
 function sizeOf(block: LocalBlock): Size | 'custom' {
@@ -244,10 +256,14 @@ const blocksOf = (list: { id: string }[]) =>
   })
 
 // The last block of a column stretches to the row's height, unless it would only be an empty box.
-const STRETCH = new Set(['dataset', 'image', 'web', 'screen'])
+const STRETCH = new Set(['dataset', 'image', 'web', 'screen', 'clock', 'weather'])
 // With web blocks turned off by an admin, a web block is a link tile (SPEC 7.7).
 const webBlocks = computed(() => instance.config?.web_blocks_enabled ?? true)
 const framed = (block: LocalBlock) => block.kind !== 'web' || webBlocks.value
+// With weather blocks turned off, a weather block is only its header (SPEC 7.11).
+const weatherBlocks = computed(() => instance.config?.weather_blocks_enabled ?? true)
+const stretches = (block: LocalBlock) =>
+  STRETCH.has(block.kind) && framed(block) && (block.kind !== 'weather' || weatherBlocks.value)
 
 // Dragging the gap between two columns changes their ratio in twelfths (SPEC 7.2).
 const gap = ref<{ row: string; left: string; right: string; widths: [number, number] } | null>(null)
@@ -445,7 +461,9 @@ const label = (block: LocalBlock) =>
     ? (library.all.find((d) => d.id === block.dataset_id)?.name ?? t('pages.kinds.dataset'))
     : block.kind === 'screen'
       ? t(screens[block.screen ?? 'today']!.title)
-      : t(`pages.kinds.${block.kind}`)
+      : block.kind === 'weather' && block.place
+        ? (block.place as { name: string }).name
+        : t(`pages.kinds.${block.kind}`)
 </script>
 
 <template>
@@ -590,10 +608,7 @@ const label = (block: LocalBlock) =>
                 class="group/block relative flex min-w-0 flex-col"
                 :class="[
                   STRETCH.has(block.kind) && framed(block) && 'border border-line bg-bg',
-                  bi === column.blocks.length - 1 &&
-                  STRETCH.has(block.kind) &&
-                  framed(block) &&
-                  wide
+                  bi === column.blocks.length - 1 && stretches(block) && wide
                     ? 'flex-1'
                     : 'shrink-0',
                   dragging?.id === block.id && 'opacity-40',
@@ -737,6 +752,74 @@ const label = (block: LocalBlock) =>
                     />
                   </template>
                 </WebBlock>
+                <ClockBlock
+                  v-else-if="block.kind === 'clock'"
+                  :block="block"
+                  :height="heightOf(block)"
+                  :stretch="bi === column.blocks.length - 1 && wide"
+                >
+                  <template #grip>
+                    <span
+                      v-if="wide && editing"
+                      class="ms-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint"
+                      aria-hidden="true"
+                      data-testid="block-grip"
+                      @pointerdown="(e) => onGripDown(e, block.id)"
+                    >
+                      <GripVertical :size="16" />
+                    </span>
+                    <span v-else class="w-2" />
+                  </template>
+                  <template #menu>
+                    <BlockMenu
+                      v-if="editing"
+                      :label="$t('pages.blockMenu', { name: label(block) })"
+                      :can-up="!!commandTarget(model, block.id, 'up')"
+                      :can-down="!!commandTarget(model, block.id, 'down')"
+                      :can-new-row="!!commandTarget(model, block.id, 'newRow')"
+                      :edit-label="$t('pages.editClock')"
+                      :height="sizeOf(block)"
+                      @height="(s) => setSize(block, s)"
+                      @move="(c) => command(block.id, c)"
+                      @remove="remove(block)"
+                      @edit="((editingLink = block), (editingOpen = true))"
+                    />
+                  </template>
+                </ClockBlock>
+                <WeatherBlock
+                  v-else-if="block.kind === 'weather'"
+                  :block="block"
+                  :height="heightOf(block)"
+                  :stretch="bi === column.blocks.length - 1 && wide"
+                >
+                  <template #grip>
+                    <span
+                      v-if="wide && editing"
+                      class="ms-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint"
+                      aria-hidden="true"
+                      data-testid="block-grip"
+                      @pointerdown="(e) => onGripDown(e, block.id)"
+                    >
+                      <GripVertical :size="16" />
+                    </span>
+                    <span v-else class="w-2" />
+                  </template>
+                  <template #menu>
+                    <BlockMenu
+                      v-if="editing"
+                      :label="$t('pages.blockMenu', { name: label(block) })"
+                      :can-up="!!commandTarget(model, block.id, 'up')"
+                      :can-down="!!commandTarget(model, block.id, 'down')"
+                      :can-new-row="!!commandTarget(model, block.id, 'newRow')"
+                      :edit-label="$t('pages.editWeather')"
+                      :height="sizeOf(block)"
+                      @height="(s) => setSize(block, s)"
+                      @move="(c) => command(block.id, c)"
+                      @remove="remove(block)"
+                      @edit="((editingLink = block), (editingOpen = true))"
+                    />
+                  </template>
+                </WeatherBlock>
                 <div
                   v-else
                   class="flex gap-1"
@@ -806,7 +889,7 @@ const label = (block: LocalBlock) =>
                   </div>
                 </div>
                 <div
-                  v-if="wide && editing && STRETCH.has(block.kind) && framed(block)"
+                  v-if="wide && editing && stretches(block)"
                   class="group/resize absolute inset-x-0 -bottom-1.5 z-[1] h-3 cursor-row-resize touch-none"
                   aria-hidden="true"
                   data-testid="block-resize"
