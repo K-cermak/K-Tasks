@@ -425,7 +425,7 @@ const label = (block: LocalBlock) =>
 
 <template>
   <div v-if="page" class="mx-auto flex w-full max-w-[1400px] flex-col" data-testid="page-view">
-    <header class="mb-1 flex items-center gap-2.5">
+    <header class="mb-3 flex items-center gap-2.5">
       <IconColorPicker
         v-model:icon="icon"
         v-model:color="color"
