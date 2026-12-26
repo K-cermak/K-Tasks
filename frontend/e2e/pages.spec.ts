@@ -300,6 +300,10 @@ test('a text block is rich text, formatted while editing and read-only while vie
   await page.keyboard.type('Bold')
   await expect(text.locator('li')).toHaveCount(2)
   await expect(text.locator('strong')).toHaveText('Bold')
+  await page.keyboard.press('ControlOrMeta+b')
+  await page.keyboard.type(' see https://example.com/list.')
+  // A typed address shows as a link, without the full stop after it.
+  await expect(text.locator('a')).toHaveAttribute('href', 'https://example.com/list')
 
   // Only the block being written in offers its formats.
   const format = page
@@ -315,6 +319,10 @@ test('a text block is rich text, formatted while editing and read-only while vie
 
   await page.getByTestId('edit-done').click()
   await expect(text.first()).toHaveAttribute('contenteditable', 'false')
+  const popup = page.context().waitForEvent('page')
+  await text.first().locator('a').click()
+  expect((await popup).url()).toBe('https://example.com/list')
+  await (await popup).close()
   await expect(page.getByRole('button', { name: 'Format' })).toHaveCount(0)
   await page.reload()
   await expect(page.getByTestId('text-block').first().locator('li')).toHaveCount(2)

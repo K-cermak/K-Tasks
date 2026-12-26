@@ -10,6 +10,8 @@ import Text from '@tiptap/extension-text'
 import Underline from '@tiptap/extension-underline'
 import { Placeholder, UndoRedo } from '@tiptap/extensions'
 import type { Node as PmNode } from '@tiptap/pm/model'
+import { Plugin, PluginKey } from '@tiptap/pm/state'
+import { Decoration, DecorationSet } from '@tiptap/pm/view'
 import { MAX_LIST_DEPTH } from '@/db/richtext'
 
 const LISTS = new Set(['bulletList', 'orderedList'])
@@ -50,6 +52,71 @@ const ListDepth = Extension.create({
   },
 })
 
+const URL_PATTERN = /\b(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]'])/g
+
+/** The web addresses in a text, as [start, end) offsets; trailing punctuation stays outside. */
+export function findUrls(text: string): { start: number; end: number; url: string }[] {
+  return [...text.matchAll(URL_PATTERN)].map((match) => ({
+    start: match.index,
+    end: match.index + match[0].length,
+    url: match[0],
+  }))
+}
+
+function linkDecorations(doc: PmNode): DecorationSet {
+  const decorations: Decoration[] = []
+  doc.descendants((node, pos) => {
+    if (!node.isText) return
+    for (const { start, end, url } of findUrls(node.text ?? '')) {
+      decorations.push(
+        Decoration.inline(pos + start, pos + end, {
+          nodeName: 'a',
+          href: url,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          class: 'text-accent underline underline-offset-2',
+        }),
+      )
+    }
+  })
+  return DecorationSet.create(doc, decorations)
+}
+
+/**
+ * Links are not stored; web addresses in the text are shown as links (SPEC 4.5). They open with a
+ * click while reading, and with Ctrl or Cmd held while writing, where a click places the caret.
+ */
+const LinkDetect = Extension.create({
+  name: 'linkDetect',
+  addProseMirrorPlugins() {
+    return [
+      new Plugin({
+        key: new PluginKey('linkDetect'),
+        state: {
+          init: (_, { doc }) => linkDecorations(doc),
+          apply: (tr, old) => (tr.docChanged ? linkDecorations(tr.doc) : old),
+        },
+        props: {
+          decorations(state) {
+            return this.getState(state)
+          },
+          handleDOMEvents: {
+            click(view, event) {
+              const link = (event.target as HTMLElement).closest('a[href]')
+              if (!link) return false
+              // Inside a writable editor the browser does not follow links by itself.
+              if (view.editable && !event.metaKey && !event.ctrlKey) return false
+              event.preventDefault()
+              window.open(link.getAttribute('href')!, '_blank', 'noopener,noreferrer')
+              return true
+            },
+          },
+        },
+      }),
+    ]
+  },
+})
+
 /**
  * Exactly the schema the server accepts (SPEC 4.5): K-Notes' text plus lists whose items are a
  * paragraph and at most one nested list, and ordered lists with only a start. Pasted content
@@ -75,6 +142,7 @@ export function noteExtensions(placeholder: string): Extensions {
     ListItem.extend({ content: 'paragraph (bulletList | orderedList)?' }),
     ListKeymap,
     ListDepth,
+    LinkDetect,
     UndoRedo,
     Placeholder.configure({ placeholder }),
   ]

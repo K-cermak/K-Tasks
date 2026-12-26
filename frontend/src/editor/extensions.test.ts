@@ -1,7 +1,7 @@
 import { Editor } from '@tiptap/core'
 import { afterEach, describe, expect, it } from 'vitest'
 import { limitLists, type RichNode } from '@/db/richtext'
-import { noteExtensions } from './extensions'
+import { findUrls, noteExtensions } from './extensions'
 
 let editor: Editor | null = null
 afterEach(() => editor?.destroy())
@@ -63,6 +63,29 @@ describe('notes editor', () => {
       expect(node.content?.[0]?.type).toBe('paragraph')
       expect(node.content?.slice(1).every((c) => c.type !== 'paragraph')).toBe(true)
     }
+  })
+})
+
+describe('links', () => {
+  it('finds web addresses and leaves trailing punctuation out', () => {
+    expect(findUrls('See https://example.com/a?b=1, or http://x.test.')).toEqual([
+      { start: 4, end: 29, url: 'https://example.com/a?b=1' },
+      { start: 34, end: 47, url: 'http://x.test' },
+    ])
+    expect(findUrls('no link, example.com')).toEqual([])
+  })
+
+  it('shows them as links without storing a mark', () => {
+    const e = make({
+      type: 'doc',
+      content: [
+        { type: 'paragraph', content: [{ type: 'text', text: 'Go to https://example.com now' }] },
+      ],
+    })
+    const link = e.view.dom.querySelector('a')
+    expect(link?.getAttribute('href')).toBe('https://example.com')
+    expect(link?.getAttribute('rel')).toBe('noopener noreferrer')
+    expect(JSON.stringify(e.getJSON())).not.toContain('marks')
   })
 })
 
