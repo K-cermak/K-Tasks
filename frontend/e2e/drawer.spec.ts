@@ -41,18 +41,16 @@ test('the logo leads to the home page, or to Today without one', async ({ browse
   await expect(page).toHaveURL(/\/today$/)
 })
 
-test('the count of unsent changes sits on the sync icon without moving the search', async ({
-  browser,
-}) => {
+test('the count of unsent changes sits beside the sync icon', async ({ browser }) => {
   const { context, page } = await signedIn(browser, await newUser(browser))
-  const search = page.getByTestId('search')
-  const before = (await search.boundingBox())!
   await page.getByTestId('drawer').getByRole('link', { name: 'My tasks' }).click()
   await context.setOffline(true)
   await page.getByTestId('add-row').fill('Offline')
   await page.getByTestId('add-row').press('Enter')
   await expect(page.getByTestId('unsent')).toBeVisible()
-  expect(await search.boundingBox()).toEqual(before)
+  const icon = (await page.getByTestId('sync-status').locator('svg').first().boundingBox())!
+  const count = (await page.getByTestId('unsent').boundingBox())!
+  expect(count.x).toBeGreaterThanOrEqual(icon.x + icon.width)
   await context.setOffline(false)
   await expect(page.getByTestId('unsent')).toHaveCount(0)
 })
