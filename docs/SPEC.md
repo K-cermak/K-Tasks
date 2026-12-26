@@ -32,7 +32,7 @@ Do not build these, and do not add hooks or abstractions in anticipation of them
 - Calendar and timeline (Gantt) layouts. Habit tracking.
 - Automation rules, webhooks.
 - Import and export of any kind (CSV, iCalendar, Google Tasks, Notion, backups); backup is copying the data directory.
-- Nested datasets, nested pages. Views across datasets other than Today, Upcoming and Starred. Blocks other than the seven in section 7.
+- Nested datasets, nested pages. Views across datasets other than Today, Upcoming and Starred. Blocks other than the eight in section 7.
 - Charts, number or summary blocks, embeds other than the web block.
 - Version history of items, time tracking.
 - Any AI or LLM feature.
@@ -190,13 +190,14 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `page_id` | uuid | Immutable |
 | `column_id` | uuid | Mutable: moving a block |
 | `position` | string | Order within the column |
-| `kind` | string | Immutable: `dataset`, `heading`, `text`, `link`, `image`, `divider`, `web` |
+| `kind` | string | Immutable: `dataset`, `screen`, `heading`, `text`, `link`, `image`, `divider`, `web` |
 | `height` | int or null | Pixels; null is the default for the kind (section 7) |
 | `dataset_id` | uuid | Dataset blocks; immutable |
 | view fields | | Dataset blocks: section 6.1 |
 | `text` | string | Heading blocks and the label of a divider, at most 200 characters |
 | `icon`, `color` | string | Heading blocks: an optional icon (empty for none) in a palette colour |
 | `style` | string | Divider blocks: `line` (a hairline) or `space` (empty space) |
+| `screen` | string | Screen blocks: `today`, `upcoming` or `starred` |
 | `body` | JSON | Text blocks: rich text as in item notes (section 4.5), at most 100 000 characters of JSON |
 | `title` | string | Link and web blocks, at most 200 characters; empty means the target's name or the address |
 | `target` | JSON | Link blocks: `{"page": id}`, `{"dataset": id}` or `{"url": "https://…"}` |
@@ -439,7 +440,7 @@ A page has two modes. It opens for viewing: the blocks show their content, and w
   A block alone in a single-column row has no "same column": above or below it means a new row.
 - **Widths.** A new column takes half the width of the column it was dropped beside (if that one is narrower than 4/12, half of the widest column instead); the other columns keep theirs. A column that loses its last block disappears and its width goes to the neighbour on its left (or right). Moving a block that is alone in its column within the same row moves the column with its width. Dragging the gap between two columns changes the ratio of those two in twelfths, showing it while dragging ("1 : 2").
 - **Without a pointer.** The block menu offers Move up, Move down and Move to a new row, so the layout can be changed from the keyboard and on touch.
-- **Adding.** "Add block" (in the page header, and at the end of the page; on an empty page also while viewing, where it switches to editing) opens a dialog with the seven kinds and the fields of the chosen one; the block goes to a new row at the end of the page. Adding a dataset block offers the existing datasets and "New dataset…".
+- **Adding.** "Add block" (in the page header, and at the end of the page; on an empty page also while viewing, where it switches to editing) opens a dialog with the eight kinds and the fields of the chosen one; the block goes to a new row at the end of the page. Adding a dataset block offers the existing datasets and "New dataset…".
 - **Removing.** "Remove from page" in the block menu, with Undo. It never deletes the dataset.
 
 Layout changes are ops like any other (rows, columns and blocks are synced entities) and work offline.
@@ -471,6 +472,10 @@ Limits accepted by the owner, and said in the dialog that adds the block: many s
 ### 7.8 First run
 
 A new account gets, from the server and in the language of its `device_locale` (English without one): a dataset "My tasks" made from the Tasks template, and a page "Overview", set as the home page, with that dataset in a list block. This happens for every way an account is made (setup, registration, invite, OIDC auto-provisioning), through the merge service as the device `server`. The server keeps its own copy of the Tasks template for this; the names come from `backend/app/locales`. The app opens the place last opened on the device; the first time, the home page. The logo in the top bar and the drawer leads to the home page, or to Today when there is none. (Decided by the owner on 2026-12-26.)
+
+### 7.9 Screen block
+
+Today, Upcoming or Starred (section 12) on a page: the screen's list, with its groups, checkboxes, stars and the dataset of each item, in a block with a header (the screen's icon and name, a link to the screen) and its own height (default 420 px). Which of the three it shows is chosen when adding it and changed with Edit in its menu. (Decided by the owner on 2026-12-26.)
 
 ## 8. Datasets
 

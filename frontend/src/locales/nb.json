@@ -994,7 +994,9 @@
       "space": "Mellomrom"
     },
     "dividerLabel": "Etikett",
-    "editDivider": "Rediger skillelinje"
+    "editDivider": "Rediger skillelinje",
+    "screenLabel": "Vis",
+    "editList": "Rediger liste"
   },
   "images": {
     "viewer": "Bilde",

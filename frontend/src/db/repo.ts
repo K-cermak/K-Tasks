@@ -125,6 +125,7 @@ function defaults(entity: Entity, now: number): Record<string, unknown> {
         icon: '',
         color: 'graphite',
         style: 'line',
+        screen: 'today',
         title: '',
         target: null,
         url: '',

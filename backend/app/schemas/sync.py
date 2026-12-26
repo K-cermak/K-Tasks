@@ -80,7 +80,7 @@ PropertyType = Literal[
     "completed",
 ]
 StatusGroup = Literal["todo", "progress", "done"]
-BlockKind = Literal["dataset", "heading", "text", "link", "image", "divider", "web"]
+BlockKind = Literal["dataset", "screen", "heading", "text", "link", "image", "divider", "web"]
 Icon = Annotated[str, StringConstraints(max_length=64, pattern=r"^[a-z0-9-]*$")]
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 BlobHash = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
@@ -216,6 +216,7 @@ class BlockFields(ViewSettings):
     icon: Icon = ""
     color: Color = "graphite"
     style: Literal["line", "space"] = "line"
+    screen: Literal["today", "upcoming", "starred"] = "today"
     title: Annotated[str, StringConstraints(max_length=200)] = ""
     target: PageTarget | DatasetTarget | UrlTarget | None = None
     url: Annotated[str, StringConstraints(max_length=2048, pattern=r"^(https://[^\s/?#]+[^\s]*)?$")] = ""
@@ -340,6 +341,7 @@ class BlockRow(_Row, ViewRow):
     icon: str
     color: str
     style: str
+    screen: str
     title: str
     target: dict[str, Any] | None
     url: str

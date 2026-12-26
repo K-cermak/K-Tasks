@@ -170,6 +170,7 @@ class Block(Synced, ViewFields, Base):
     icon: Mapped[str] = mapped_column(String(64))
     color: Mapped[str] = mapped_column(String(16))
     style: Mapped[str] = mapped_column(String(8))
+    screen: Mapped[str] = mapped_column(String(8))
     title: Mapped[str]
     target: Mapped[Json | None] = mapped_column(JSON)
     url: Mapped[str]

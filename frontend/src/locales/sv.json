@@ -994,7 +994,9 @@
       "space": "Mellanrum"
     },
     "dividerLabel": "Etikett",
-    "editDivider": "Redigera avdelare"
+    "editDivider": "Redigera avdelare",
+    "screenLabel": "Visa",
+    "editList": "Redigera lista"
   },
   "images": {
     "viewer": "Bild",

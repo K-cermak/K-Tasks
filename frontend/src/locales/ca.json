@@ -994,7 +994,9 @@
       "space": "Espai"
     },
     "dividerLabel": "Etiqueta",
-    "editDivider": "Edita el separador"
+    "editDivider": "Edita el separador",
+    "screenLabel": "Mostra",
+    "editList": "Edita la llista"
   },
   "images": {
     "viewer": "Imatge",

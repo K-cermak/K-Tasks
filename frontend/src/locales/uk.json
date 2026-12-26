@@ -994,7 +994,9 @@
       "space": "Відступ"
     },
     "dividerLabel": "Підпис",
-    "editDivider": "Редагувати роздільник"
+    "editDivider": "Редагувати роздільник",
+    "screenLabel": "Показувати",
+    "editList": "Редагувати список"
   },
   "images": {
     "viewer": "Зображення",

@@ -994,7 +994,9 @@
       "space": "Vahe"
     },
     "dividerLabel": "Silt",
-    "editDivider": "Muuda eraldajat"
+    "editDivider": "Muuda eraldajat",
+    "screenLabel": "Näita",
+    "editList": "Muuda loendit"
   },
   "images": {
     "viewer": "Pilt",

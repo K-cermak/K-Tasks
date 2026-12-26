@@ -994,7 +994,9 @@
       "space": "Khoảng trống"
     },
     "dividerLabel": "Nhãn",
-    "editDivider": "Sửa đường phân cách"
+    "editDivider": "Sửa đường phân cách",
+    "screenLabel": "Hiển thị",
+    "editList": "Sửa danh sách"
   },
   "images": {
     "viewer": "Hình ảnh",

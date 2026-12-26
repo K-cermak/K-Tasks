@@ -334,3 +334,27 @@ test('a heading gets an icon, and a divider a style and a label', async ({ brows
   await expect(divider).toHaveText('Later')
   await expect(divider.locator('hr')).toHaveCount(0)
 })
+
+test('a screen block shows Today, Upcoming or Starred on a page', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await drawer(page)
+  await page.getByTestId('nav-page-Overview').click()
+  // A starred item in My tasks.
+  const tasks = block(page, 'My tasks')
+  await tasks.getByTestId('add-row').fill('Call the plumber')
+  await tasks.getByTestId('add-row').press('Enter')
+  await editPage(page)
+  await page.getByTestId('add-block-button').click()
+  await page.getByTestId('kind-screen').click()
+  await page.getByRole('radio', { name: 'Starred' }).click()
+  await page.getByTestId('add-block-submit').click()
+  await page.getByTestId('edit-done').click()
+  const starred = page.locator('[data-kind=screen]')
+  await expect(starred.getByTestId('block-screen-name')).toHaveText('Starred')
+  await expect(starred.locator('[data-title="Call the plumber"]')).toHaveCount(0)
+
+  await tasks.locator('[data-title="Call the plumber"]').getByTestId('row-star').click()
+  await expect(starred.locator('[data-title="Call the plumber"]')).toBeVisible()
+  await starred.getByTestId('block-screen-name').click()
+  await expect(page).toHaveURL(/\/starred$/)
+})

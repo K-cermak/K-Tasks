@@ -994,7 +994,9 @@
       "space": "Spasi"
     },
     "dividerLabel": "Label",
-    "editDivider": "Edit pemisah"
+    "editDivider": "Edit pemisah",
+    "screenLabel": "Tampilkan",
+    "editList": "Edit daftar"
   },
   "images": {
     "viewer": "Gambar",

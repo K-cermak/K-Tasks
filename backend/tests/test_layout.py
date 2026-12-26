@@ -150,3 +150,15 @@ def test_headings_have_an_icon_and_dividers_a_style(device: Device) -> None:
     device.pull()
     assert device.row("blocks", heading)["icon"] == ""
     assert device.row("blocks", heading)["color"] == "red"
+
+
+def test_a_screen_block_shows_today_upcoming_or_starred(device: Device) -> None:
+    page, _, column = _layout(device)
+    block = device.create(
+        "block",
+        {"page_id": page, "column_id": column, "position": "a0", "kind": "screen", "screen": "upcoming"},
+    )
+    assert device.push(device.op("block", block, {"screen": "starred"})) == ["applied"]
+    assert device.push(device.op("block", block, {"screen": "someday"})) == ["rejected:invalid_field"]
+    device.pull()
+    assert device.row("blocks", block)["screen"] == "starred"

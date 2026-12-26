@@ -994,7 +994,9 @@
       "space": "Tarpas"
     },
     "dividerLabel": "Etiketė",
-    "editDivider": "Redaguoti skirtuką"
+    "editDivider": "Redaguoti skirtuką",
+    "screenLabel": "Rodyti",
+    "editList": "Redaguoti sąrašą"
   },
   "images": {
     "viewer": "Vaizdas",

@@ -994,7 +994,9 @@
       "space": "فاصله"
     },
     "dividerLabel": "برچسب",
-    "editDivider": "ویرایش جداکننده"
+    "editDivider": "ویرایش جداکننده",
+    "screenLabel": "نمایش",
+    "editList": "ویرایش فهرست"
   },
   "images": {
     "viewer": "تصویر",

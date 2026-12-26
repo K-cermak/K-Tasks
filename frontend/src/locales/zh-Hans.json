@@ -994,7 +994,9 @@
       "space": "空白"
     },
     "dividerLabel": "标签",
-    "editDivider": "编辑分隔线"
+    "editDivider": "编辑分隔线",
+    "screenLabel": "显示",
+    "editList": "编辑列表"
   },
   "images": {
     "viewer": "图片",

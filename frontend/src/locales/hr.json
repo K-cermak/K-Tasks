@@ -994,7 +994,9 @@
       "space": "Razmak"
     },
     "dividerLabel": "Oznaka",
-    "editDivider": "Uredi razdjelnik"
+    "editDivider": "Uredi razdjelnik",
+    "screenLabel": "Prikaži",
+    "editList": "Uredi popis"
   },
   "images": {
     "viewer": "Slika",

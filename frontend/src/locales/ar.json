@@ -994,7 +994,9 @@
       "space": "مسافة"
     },
     "dividerLabel": "التسمية",
-    "editDivider": "تعديل الفاصل"
+    "editDivider": "تعديل الفاصل",
+    "screenLabel": "عرض",
+    "editList": "تعديل القائمة"
   },
   "images": {
     "viewer": "صورة",

@@ -994,7 +994,9 @@
       "space": "Abstand"
     },
     "dividerLabel": "Beschriftung",
-    "editDivider": "Trenner bearbeiten"
+    "editDivider": "Trenner bearbeiten",
+    "screenLabel": "Anzeigen",
+    "editList": "Liste bearbeiten"
   },
   "images": {
     "viewer": "Bild",

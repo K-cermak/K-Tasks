@@ -994,7 +994,9 @@
       "space": "Space"
     },
     "dividerLabel": "Label",
-    "editDivider": "Edit divider"
+    "editDivider": "Edit divider",
+    "screenLabel": "Show",
+    "editList": "Edit list"
   },
   "images": {
     "viewer": "Image",

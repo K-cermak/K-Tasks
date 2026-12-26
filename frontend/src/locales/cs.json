@@ -994,7 +994,9 @@
       "space": "Mezera"
     },
     "dividerLabel": "Popisek",
-    "editDivider": "Upravit oddělovač"
+    "editDivider": "Upravit oddělovač",
+    "screenLabel": "Zobrazit",
+    "editList": "Upravit seznam"
   },
   "images": {
     "viewer": "Obrázek",

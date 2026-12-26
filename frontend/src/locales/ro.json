@@ -994,7 +994,9 @@
       "space": "Spațiu"
     },
     "dividerLabel": "Etichetă",
-    "editDivider": "Editează separatorul"
+    "editDivider": "Editează separatorul",
+    "screenLabel": "Afișează",
+    "editList": "Editează lista"
   },
   "images": {
     "viewer": "Imagine",

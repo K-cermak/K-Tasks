@@ -994,7 +994,9 @@
       "space": "Väli"
     },
     "dividerLabel": "Nimike",
-    "editDivider": "Muokkaa erotinta"
+    "editDivider": "Muokkaa erotinta",
+    "screenLabel": "Näytä",
+    "editList": "Muokkaa luetteloa"
   },
   "images": {
     "viewer": "Kuva",

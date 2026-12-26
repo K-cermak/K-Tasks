@@ -994,7 +994,9 @@
       "space": "Atstarpe"
     },
     "dividerLabel": "Etiķete",
-    "editDivider": "Rediģēt atdalītāju"
+    "editDivider": "Rediģēt atdalītāju",
+    "screenLabel": "Rādīt",
+    "editList": "Rediģēt sarakstu"
   },
   "images": {
     "viewer": "Attēls",

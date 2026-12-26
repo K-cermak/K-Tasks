@@ -994,7 +994,9 @@
       "space": "Medzera"
     },
     "dividerLabel": "Popis",
-    "editDivider": "Upraviť oddeľovač"
+    "editDivider": "Upraviť oddeľovač",
+    "screenLabel": "Zobraziť",
+    "editList": "Upraviť zoznam"
   },
   "images": {
     "viewer": "Obrázok",

@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref, watch, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   AppWindow,
+  CalendarDays,
   Globe,
   Heading1,
   ImagePlus,
@@ -30,6 +31,8 @@ import UiButton from '@/components/ui/UiButton.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
 import UiSheet from '@/components/ui/UiSheet.vue'
 import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
+import type { CrossKind } from '@/composables/useCross'
+import { screens } from '@/screens'
 
 /**
  * Add block (SPEC 7.2): the kinds and the fields of the chosen one; the block goes in a new row at
@@ -46,9 +49,10 @@ const { t } = useI18n()
 const instance = useInstanceStore()
 const library = useLibraryStore()
 
-type Kind = 'dataset' | 'heading' | 'text' | 'link' | 'image' | 'web' | 'divider'
+type Kind = 'dataset' | 'screen' | 'heading' | 'text' | 'link' | 'image' | 'web' | 'divider'
 const ALL_KINDS: { kind: Kind; icon: Component }[] = [
   { kind: 'dataset', icon: Sheet },
+  { kind: 'screen', icon: CalendarDays },
   { kind: 'heading', icon: Heading1 },
   { kind: 'text', icon: TextAlignStart },
   { kind: 'link', icon: Link },
@@ -73,6 +77,14 @@ const { pick } = useAttach()
 const picture = ref<Upload | null>(null)
 const preview = ref<string | null>(null)
 const caption = ref('')
+const screen = ref<CrossKind>('today')
+const SCREENS: CrossKind[] = ['today', 'upcoming', 'starred']
+const screenOptions = computed(() =>
+  SCREENS.map((value) => ({ value, label: t(screens[value]!.title), icon: screens[value]!.icon })),
+)
+/** The tile of the kind: the screens' own names rather than a word for them. */
+const kindLabel = (k: Kind) =>
+  k === 'screen' ? SCREENS.map((s) => t(screens[s]!.title)).join(' · ') : t(`pages.kinds.${k}`)
 const dividerStyle = ref<'line' | 'space'>('line')
 const dividerStyles = computed(() => [
   { value: 'line' as const, label: t('pages.dividerStyles.line'), icon: Minus },
@@ -95,6 +107,11 @@ watch(open, (value) => {
   setPicture(null)
   caption.value = ''
   const block = props.editing
+  if (block?.kind === 'screen') {
+    kind.value = 'screen'
+    screen.value = (block.screen ?? 'today') as CrossKind
+    return
+  }
   if (block?.kind === 'divider') {
     kind.value = 'divider'
     dividerStyle.value = block.style === 'space' ? 'space' : 'line'
@@ -121,6 +138,7 @@ watch(open, (value) => {
   layout.value = 'list'
   text.value = ''
   dividerStyle.value = 'line'
+  screen.value = 'today'
   linkKind.value = 'page'
   linkTarget.value = library.pages[0]?.id ?? ''
   url.value = 'https://'
@@ -197,6 +215,8 @@ function fields(): Record<string, unknown> {
       return { kind: 'divider', style: dividerStyle.value, text: text.value.trim() }
     case 'text':
       return { kind: 'text' }
+    case 'screen':
+      return { kind: 'screen', screen: screen.value }
     default:
       return { kind: kind.value, text: text.value.trim() }
   }
@@ -232,7 +252,9 @@ const tile =
               ? 'pages.editWeb'
               : editing.kind === 'divider'
                 ? 'pages.editDivider'
-                : 'pages.editLink',
+                : editing.kind === 'screen'
+                  ? 'pages.editList'
+                  : 'pages.editLink',
           )
         : $t('pages.addTitle', { name: pageName })
     "
@@ -255,7 +277,7 @@ const tile =
           @click="kind = k.kind"
         >
           <component :is="k.icon" :size="16" class="shrink-0 text-muted" />
-          <b class="min-w-0 font-medium">{{ $t(`pages.kinds.${k.kind}`) }}</b>
+          <b class="min-w-0 font-medium">{{ kindLabel(k.kind) }}</b>
         </button>
       </div>
 
@@ -294,6 +316,11 @@ const tile =
           <UiSegmented v-model="layout" :options="layouts" :label="$t('views.layout')" />
         </div>
       </template>
+
+      <div v-else-if="kind === 'screen'" class="ui-field">
+        <span class="ui-label">{{ $t('pages.screenLabel') }}</span>
+        <UiSegmented v-model="screen" :options="screenOptions" :label="$t('pages.screenLabel')" />
+      </div>
 
       <template v-else-if="kind === 'divider'">
         <div class="ui-field">

@@ -994,7 +994,9 @@
       "space": "Boşluk"
     },
     "dividerLabel": "Etiket",
-    "editDivider": "Ayırıcıyı düzenle"
+    "editDivider": "Ayırıcıyı düzenle",
+    "screenLabel": "Göster",
+    "editList": "Listeyi düzenle"
   },
   "images": {
     "viewer": "Görsel",

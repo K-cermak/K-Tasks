@@ -994,7 +994,9 @@
       "space": "רווח"
     },
     "dividerLabel": "תווית",
-    "editDivider": "עריכת מפריד"
+    "editDivider": "עריכת מפריד",
+    "screenLabel": "הצגה",
+    "editList": "עריכת רשימה"
   },
   "images": {
     "viewer": "תמונה",

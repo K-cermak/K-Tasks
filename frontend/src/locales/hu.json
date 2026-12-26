@@ -994,7 +994,9 @@
       "space": "Térköz"
     },
     "dividerLabel": "Címke",
-    "editDivider": "Elválasztó szerkesztése"
+    "editDivider": "Elválasztó szerkesztése",
+    "screenLabel": "Megjelenítés",
+    "editList": "Lista szerkesztése"
   },
   "images": {
     "viewer": "Kép",

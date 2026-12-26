@@ -994,7 +994,9 @@
       "space": "Presledek"
     },
     "dividerLabel": "Oznaka",
-    "editDivider": "Uredi ločilo"
+    "editDivider": "Uredi ločilo",
+    "screenLabel": "Prikaži",
+    "editList": "Uredi seznam"
   },
   "images": {
     "viewer": "Slika",

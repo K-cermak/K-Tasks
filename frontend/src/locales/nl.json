@@ -994,7 +994,9 @@
       "space": "Ruimte"
     },
     "dividerLabel": "Label",
-    "editDivider": "Scheiding bewerken"
+    "editDivider": "Scheiding bewerken",
+    "screenLabel": "Tonen",
+    "editList": "Lijst bewerken"
   },
   "images": {
     "viewer": "Afbeelding",

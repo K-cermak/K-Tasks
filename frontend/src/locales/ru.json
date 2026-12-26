@@ -994,7 +994,9 @@
       "space": "Отступ"
     },
     "dividerLabel": "Подпись",
-    "editDivider": "Изменить разделитель"
+    "editDivider": "Изменить разделитель",
+    "screenLabel": "Показывать",
+    "editList": "Изменить список"
   },
   "images": {
     "viewer": "Изображение",

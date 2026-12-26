@@ -994,7 +994,9 @@
       "space": "여백"
     },
     "dividerLabel": "레이블",
-    "editDivider": "구분선 편집"
+    "editDivider": "구분선 편집",
+    "screenLabel": "표시",
+    "editList": "목록 편집"
   },
   "images": {
     "viewer": "이미지",

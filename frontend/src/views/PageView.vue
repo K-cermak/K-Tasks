@@ -46,6 +46,8 @@ import MoveDialog from '@/components/items/MoveDialog.vue'
 import AddBlockDialog from '@/components/pages/AddBlockDialog.vue'
 import BlockMenu from '@/components/pages/BlockMenu.vue'
 import DatasetBlock from '@/components/pages/DatasetBlock.vue'
+import CrossBlock from '@/components/pages/CrossBlock.vue'
+import { screens } from '@/screens'
 import ImageBlock from '@/components/pages/ImageBlock.vue'
 import LinkBlock from '@/components/pages/LinkBlock.vue'
 import TextBlock from '@/components/pages/TextBlock.vue'
@@ -167,7 +169,7 @@ async function duplicate(block: LocalBlock): Promise<void> {
 }
 
 // Block heights: dragged at the bottom edge, 160 to 1200 px in steps of 8 (SPEC 7.1).
-const DEFAULT_HEIGHT: Record<string, number> = { dataset: 420, image: 220, web: 400 }
+const DEFAULT_HEIGHT: Record<string, number> = { dataset: 420, image: 220, web: 400, screen: 420 }
 const resizing = ref<{ id: string; height: number } | null>(null)
 function heightOf(block: LocalBlock): number {
   if (resizing.value?.id === block.id) return resizing.value.height
@@ -217,7 +219,7 @@ const blocksOf = (list: { id: string }[]) =>
   })
 
 // The last block of a column stretches to the row's height, unless it would only be an empty box.
-const STRETCH = new Set(['dataset', 'image', 'web'])
+const STRETCH = new Set(['dataset', 'image', 'web', 'screen'])
 // With web blocks turned off by an admin, a web block is a link tile (SPEC 7.7).
 const webBlocks = computed(() => instance.config?.web_blocks_enabled ?? true)
 const framed = (block: LocalBlock) => block.kind !== 'web' || webBlocks.value
@@ -416,7 +418,9 @@ async function trash(): Promise<void> {
 const label = (block: LocalBlock) =>
   block.kind === 'dataset'
     ? (library.all.find((d) => d.id === block.dataset_id)?.name ?? t('pages.kinds.dataset'))
-    : t(`pages.kinds.${block.kind}`)
+    : block.kind === 'screen'
+      ? t(screens[block.screen ?? 'today']!.title)
+      : t(`pages.kinds.${block.kind}`)
 </script>
 
 <template>
@@ -631,6 +635,40 @@ const label = (block: LocalBlock) =>
                     />
                   </template>
                 </ImageBlock>
+                <CrossBlock
+                  v-else-if="block.kind === 'screen'"
+                  :block="block"
+                  :height="heightOf(block)"
+                  :stretch="bi === column.blocks.length - 1 && wide"
+                >
+                  <template #grip>
+                    <span
+                      v-if="wide && editing"
+                      class="ms-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint"
+                      aria-hidden="true"
+                      data-testid="block-grip"
+                      @pointerdown="(e) => onGripDown(e, block.id)"
+                    >
+                      <GripVertical :size="16" />
+                    </span>
+                    <span v-else class="w-2" />
+                  </template>
+                  <template #menu>
+                    <BlockMenu
+                      v-if="editing"
+                      :label="$t('pages.blockMenu', { name: label(block) })"
+                      :can-up="!!commandTarget(model, block.id, 'up')"
+                      :can-down="!!commandTarget(model, block.id, 'down')"
+                      :can-new-row="!!commandTarget(model, block.id, 'newRow')"
+                      :edit-label="$t('pages.editList')"
+                      :height="sizeOf(block)"
+                      @height="(s) => setSize(block, s)"
+                      @move="(c) => command(block.id, c)"
+                      @remove="remove(block)"
+                      @edit="((editingLink = block), (editingOpen = true))"
+                    />
+                  </template>
+                </CrossBlock>
                 <WebBlock
                   v-else-if="block.kind === 'web' && webBlocks"
                   :block="block"

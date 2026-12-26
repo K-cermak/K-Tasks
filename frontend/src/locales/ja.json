@@ -994,7 +994,9 @@
       "space": "余白"
     },
     "dividerLabel": "ラベル",
-    "editDivider": "区切りを編集"
+    "editDivider": "区切りを編集",
+    "screenLabel": "表示",
+    "editList": "リストを編集"
   },
   "images": {
     "viewer": "画像",

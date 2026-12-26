@@ -143,6 +143,7 @@ def upgrade() -> None:
         sa.Column("icon", sa.String(length=64), nullable=False),
         sa.Column("color", sa.String(length=16), nullable=False),
         sa.Column("style", sa.String(length=8), nullable=False),
+        sa.Column("screen", sa.String(length=8), nullable=False),
         sa.Column("title", sa.String(), nullable=False),
         sa.Column("target", sa.JSON(), nullable=True),
         sa.Column("url", sa.String(), nullable=False),

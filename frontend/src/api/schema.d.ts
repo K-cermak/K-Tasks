@@ -1273,6 +1273,8 @@ export interface components {
             color: string;
             /** Style */
             style: string;
+            /** Screen */
+            screen: string;
             /** Title */
             title: string;
             /** Target */

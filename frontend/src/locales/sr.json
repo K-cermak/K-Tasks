@@ -994,7 +994,9 @@
       "space": "Размак"
     },
     "dividerLabel": "Ознака",
-    "editDivider": "Уреди раздвајач"
+    "editDivider": "Уреди раздвајач",
+    "screenLabel": "Прикажи",
+    "editList": "Уреди листу"
   },
   "images": {
     "viewer": "Слика",

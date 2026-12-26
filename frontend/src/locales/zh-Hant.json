@@ -994,7 +994,9 @@
       "space": "空白"
     },
     "dividerLabel": "標籤",
-    "editDivider": "編輯分隔線"
+    "editDivider": "編輯分隔線",
+    "screenLabel": "顯示",
+    "editList": "編輯清單"
   },
   "images": {
     "viewer": "圖片",

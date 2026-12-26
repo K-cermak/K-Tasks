@@ -994,7 +994,9 @@
       "space": "खाली जगह"
     },
     "dividerLabel": "लेबल",
-    "editDivider": "विभाजक संपादित करें"
+    "editDivider": "विभाजक संपादित करें",
+    "screenLabel": "दिखाएं",
+    "editList": "सूची संपादित करें"
   },
   "images": {
     "viewer": "इमेज",

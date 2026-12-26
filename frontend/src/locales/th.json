@@ -994,7 +994,9 @@
       "space": "ช่องว่าง"
     },
     "dividerLabel": "ป้ายกำกับ",
-    "editDivider": "แก้ไขตัวแบ่ง"
+    "editDivider": "แก้ไขตัวแบ่ง",
+    "screenLabel": "แสดง",
+    "editList": "แก้ไขรายการ"
   },
   "images": {
     "viewer": "รูปภาพ",

@@ -994,7 +994,9 @@
       "space": "Κενό"
     },
     "dividerLabel": "Ετικέτα",
-    "editDivider": "Επεξεργασία διαχωριστικού"
+    "editDivider": "Επεξεργασία διαχωριστικού",
+    "screenLabel": "Εμφάνιση",
+    "editList": "Επεξεργασία λίστας"
   },
   "images": {
     "viewer": "Εικόνα",
