@@ -1015,7 +1015,8 @@
       "seconds": "Mostra els segons",
       "zone": "Fus horari",
       "zoneMine": "El meu",
-      "zoneOther": "Un altre"
+      "zoneOther": "Un altre",
+      "showZone": "Mostra el fus horari"
     },
     "weather": {
       "place": "Lloc",

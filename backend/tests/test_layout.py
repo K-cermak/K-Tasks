@@ -170,14 +170,18 @@ def test_a_clock_block_has_a_face_seconds_and_a_zone(device: Device) -> None:
         "block",
         {"page_id": page, "column_id": column, "position": "a0", "kind": "clock", "face": "analog"},
     )
-    assert device.push(device.op("block", block, {"seconds": True, "zone": "America/New_York"})) == [
-        "applied"
-    ]
+    change = {"seconds": True, "zone": "America/New_York", "show_zone": False}
+    assert device.push(device.op("block", block, change)) == ["applied"]
     assert device.push(device.op("block", block, {"zone": "Mars/Olympus"})) == ["rejected:invalid_field"]
     assert device.push(device.op("block", block, {"face": "sundial"})) == ["rejected:invalid_field"]
     device.pull()
     row = device.row("blocks", block)
-    assert (row["face"], row["seconds"], row["zone"]) == ("analog", True, "America/New_York")
+    assert (row["face"], row["seconds"], row["zone"], row["show_zone"]) == (
+        "analog",
+        True,
+        "America/New_York",
+        False,
+    )
     # Empty follows the profile's zone again.
     assert device.push(device.op("block", block, {"zone": ""})) == ["applied"]
 

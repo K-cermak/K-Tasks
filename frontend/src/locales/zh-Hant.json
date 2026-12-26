@@ -1015,7 +1015,8 @@
       "seconds": "顯示秒",
       "zone": "時區",
       "zoneMine": "我的",
-      "zoneOther": "其他"
+      "zoneOther": "其他",
+      "showZone": "顯示時區"
     },
     "weather": {
       "place": "地點",

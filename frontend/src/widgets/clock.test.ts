@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { handAngles, timeIn, zoneCity, zoneDifference, zoneOffset } from './clock'
+import { handAngles, timeIn, utcOffset, zoneCity, zoneDifference, zoneOffset } from './clock'
 
 const moment = new Date(Date.UTC(2026, 11, 26, 13, 5, 30))
 
@@ -22,6 +22,14 @@ describe('clock', () => {
     expect(zoneDifference(moment, 'America/New_York', 'Europe/Prague', 'en')).toBe('-6 hr')
     expect(zoneDifference(moment, 'Asia/Kolkata', 'Europe/Prague', 'en')).toBe('+4.5 hr')
     expect(zoneDifference(moment, 'Europe/Berlin', 'Europe/Prague', 'en')).toBeNull()
+  })
+
+  it('writes the offset from UTC', () => {
+    expect(utcOffset(moment, 'Europe/Prague', 'en')).toBe('UTC+1')
+    expect(utcOffset(moment, 'America/New_York', 'en')).toBe('UTC-5')
+    expect(utcOffset(moment, 'Asia/Kolkata', 'en')).toBe('UTC+5:30')
+    expect(utcOffset(moment, 'America/St_Johns', 'en')).toBe('UTC-3:30')
+    expect(utcOffset(moment, 'UTC', 'en')).toBe('UTC')
   })
 
   it('turns the hands', () => {

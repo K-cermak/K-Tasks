@@ -1015,7 +1015,8 @@
       "seconds": "Rādīt sekundes",
       "zone": "Laika josla",
       "zoneMine": "Mana",
-      "zoneOther": "Cita"
+      "zoneOther": "Cita",
+      "showZone": "Rādīt laika joslu"
     },
     "weather": {
       "place": "Vieta",

@@ -1015,7 +1015,8 @@
       "seconds": "Afișează secundele",
       "zone": "Fus orar",
       "zoneMine": "Al meu",
-      "zoneOther": "Altul"
+      "zoneOther": "Altul",
+      "showZone": "Afișează fusul orar"
     },
     "weather": {
       "place": "Loc",

@@ -42,7 +42,7 @@ test('a clock block shows the time, digital or analog, with seconds and in anoth
   await overview(page)
   await addBlock(page, 'clock', async () => {})
   const clock = page.locator('[data-kind=clock]')
-  await expect(clock.getByTestId('clock-label')).toHaveText('Prague')
+  await expect(clock.getByTestId('clock-zone')).toHaveText('Prague · UTC+1')
   await expect(clock.getByTestId('clock-time')).toHaveText(/^\d{1,2}:\d{2}$/)
   // Turning the seconds on later starts them at once, not at the next minute.
   await clock.getByTestId('block-menu').click()
@@ -59,14 +59,19 @@ test('a clock block shows the time, digital or analog, with seconds and in anoth
   await page.getByRole('radio', { name: 'Another' }).click()
   await page.getByTestId('timezone-input').fill('new york')
   await page.getByRole('option', { name: 'America/New_York' }).click()
-  await page.getByTestId('clock-title').fill('Office')
   await page.getByTestId('add-block-submit').click()
-  await expect(clock.getByTestId('clock-label')).toHaveText('Office')
   await expect(clock.getByTestId('clock-analog')).toBeVisible()
   await expect(clock.getByTestId('clock-second')).toBeVisible()
-  await expect(clock.getByTestId('clock-date')).toContainText('-6 hr')
+  await expect(clock.getByTestId('clock-zone')).toHaveText('New York · UTC-5 · -6 hr')
   // The time is still there for screen readers.
   await expect(clock.getByTestId('clock-time')).toHaveText(/^\d{1,2}:\d{2}:\d{2}$/)
+
+  await clock.getByTestId('block-menu').click()
+  await page.getByRole('menuitem', { name: 'Edit clock' }).click()
+  await page.getByTestId('clock-show-zone').click()
+  await page.getByTestId('add-block-submit').click()
+  await expect(clock.getByTestId('clock-zone')).toHaveCount(0)
+  await expect(clock.getByTestId('clock-date')).toBeVisible()
 })
 
 test('a weather block finds its place by name, shows the forecast and keeps the last weather', async ({

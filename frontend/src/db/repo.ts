@@ -137,6 +137,7 @@ function defaults(entity: Entity, now: number): Record<string, unknown> {
         face: 'digital',
         seconds: false,
         zone: '',
+        show_zone: true,
         place: null,
         forecast: false,
         unit: 'c',

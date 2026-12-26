@@ -1015,7 +1015,8 @@
       "seconds": "Saniyeleri göster",
       "zone": "Saat dilimi",
       "zoneMine": "Benimki",
-      "zoneOther": "Başka"
+      "zoneOther": "Başka",
+      "showZone": "Saat dilimini göster"
     },
     "weather": {
       "place": "Yer",

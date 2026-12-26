@@ -1015,7 +1015,8 @@
       "seconds": "Show seconds",
       "zone": "Time zone",
       "zoneMine": "Mine",
-      "zoneOther": "Another"
+      "zoneOther": "Another",
+      "showZone": "Show the time zone"
     },
     "weather": {
       "place": "Place",

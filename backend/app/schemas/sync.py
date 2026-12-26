@@ -247,6 +247,7 @@ class BlockFields(ViewSettings):
     face: Literal["digital", "analog"] = "digital"
     seconds: bool = False
     zone: ZoneOrEmpty = ""
+    show_zone: bool = True
     place: Place | None = None
     forecast: bool = False
     unit: Literal["c", "f"] = "c"
@@ -379,6 +380,7 @@ class BlockRow(_Row, ViewRow):
     face: str
     seconds: bool
     zone: str
+    show_zone: bool
     place: dict[str, Any] | None
     forecast: bool
     unit: str

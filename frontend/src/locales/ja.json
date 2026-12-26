@@ -1015,7 +1015,8 @@
       "seconds": "秒を表示",
       "zone": "タイムゾーン",
       "zoneMine": "自分の",
-      "zoneOther": "別の"
+      "zoneOther": "別の",
+      "showZone": "タイムゾーンを表示"
     },
     "weather": {
       "place": "場所",

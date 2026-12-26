@@ -1015,7 +1015,8 @@
       "seconds": "Zobraziť sekundy",
       "zone": "Časové pásmo",
       "zoneMine": "Moje",
-      "zoneOther": "Iné"
+      "zoneOther": "Iné",
+      "showZone": "Zobraziť časové pásmo"
     },
     "weather": {
       "place": "Miesto",

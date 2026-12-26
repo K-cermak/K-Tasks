@@ -1015,7 +1015,8 @@
       "seconds": "הצגת שניות",
       "zone": "אזור זמן",
       "zoneMine": "שלי",
-      "zoneOther": "אחר"
+      "zoneOther": "אחר",
+      "showZone": "הצגת אזור הזמן"
     },
     "weather": {
       "place": "מקום",

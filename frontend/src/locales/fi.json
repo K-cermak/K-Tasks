@@ -1015,7 +1015,8 @@
       "seconds": "Näytä sekunnit",
       "zone": "Aikavyöhyke",
       "zoneMine": "Oma",
-      "zoneOther": "Muu"
+      "zoneOther": "Muu",
+      "showZone": "Näytä aikavyöhyke"
     },
     "weather": {
       "place": "Paikka",

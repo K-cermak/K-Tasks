@@ -1015,7 +1015,8 @@
       "seconds": "Mostrar segundos",
       "zone": "Zona horaria",
       "zoneMine": "La mía",
-      "zoneOther": "Otra"
+      "zoneOther": "Otra",
+      "showZone": "Mostrar la zona horaria"
     },
     "weather": {
       "place": "Lugar",

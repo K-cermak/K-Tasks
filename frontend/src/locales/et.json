@@ -1015,7 +1015,8 @@
       "seconds": "Näita sekundeid",
       "zone": "Ajavöönd",
       "zoneMine": "Minu",
-      "zoneOther": "Muu"
+      "zoneOther": "Muu",
+      "showZone": "Näita ajavööndit"
     },
     "weather": {
       "place": "Koht",

@@ -1015,7 +1015,8 @@
       "seconds": "Másodpercek mutatása",
       "zone": "Időzóna",
       "zoneMine": "Saját",
-      "zoneOther": "Másik"
+      "zoneOther": "Másik",
+      "showZone": "Időzóna mutatása"
     },
     "weather": {
       "place": "Hely",

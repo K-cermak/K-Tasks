@@ -201,7 +201,7 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `style` | string | Divider blocks: `line` (a hairline) or `space` (empty space) |
 | `screen` | string | Screen blocks: `today`, `upcoming` or `starred` |
 | `body` | JSON | Text blocks: rich text as in item notes (section 4.5), at most 100 000 characters of JSON |
-| `title` | string | Link, web and clock blocks, at most 200 characters; empty means the target's name, the address or the city of the clock's time zone |
+| `title` | string | Link and web blocks, at most 200 characters; empty means the target's name or the address |
 | `target` | JSON | Link blocks: `{"page": id}`, `{"dataset": id}` or `{"url": "https://…"}` |
 | `url` | string | Web blocks, `https://` only, at most 2048 characters |
 | `blob_hash`, `mime`, `image_width`, `image_height` | | Image blocks: the picture, stored like an attachment (section 9) |
@@ -209,6 +209,7 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `face` | string | Clock blocks: `digital` or `analog` |
 | `seconds` | bool | Clock blocks: whether the seconds show |
 | `zone` | string | Clock blocks: an IANA time zone; empty means the profile's |
+| `show_zone` | bool | Clock blocks: whether the zone line shows under the time |
 | `place` | JSON or null | Weather blocks: `{"name": "…", "lat": …, "lon": …}`, the name at most 200 characters |
 | `forecast` | bool | Weather blocks: the next five days under the current weather |
 | `unit` | string | Weather blocks: `c` or `f` |
@@ -488,7 +489,7 @@ Today, Upcoming or Starred (section 12) on a page, called "Agenda" in the add di
 
 ### 7.10 Clock block
 
-The current time, from the device's clock, so it runs offline. Chosen when adding it and changed with Edit in its menu: a digital or an analog face, whether the seconds show, and the time zone (the profile's, or any other, with an optional label). Header: grip, a clock icon, the label (empty means the city of the zone, such as "New York"), menu. A digital face shows the time large, in the profile's time format, with the date under it; an analog face is a round dial with hour marks, the hands in `ink` and the second hand in `accent`, with the time written under it for screen readers. In a zone other than the profile's, the date line also gives the difference ("+6 h"). Default height 220 px. (Decided by the owner on 2026-12-26.)
+The current time, from the device's clock, so it runs offline. Chosen when adding it and changed with Edit in its menu: a digital or an analog face, whether the seconds show, the time zone (the profile's or any other) and whether the zone shows. Header: grip, a clock icon, menu. A digital face shows the time large, in the profile's time format; an analog face is a round dial with hour marks, the hands in `ink` and the second hand in `accent`, with the time written under it for screen readers. Under it the date and, unless turned off, the zone line: the city of the zone and its offset ("Prague · UTC+1"), and in a zone other than the profile's also the difference ("New York · UTC-5 · -6 hr"). Default height 220 px. (Decided by the owner on 2026-12-26.)
 
 ### 7.11 Weather block
 

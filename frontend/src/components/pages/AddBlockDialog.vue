@@ -35,7 +35,6 @@ import type { CrossKind } from '@/composables/useCross'
 import { screens } from '@/screens'
 import type { Place } from '@/composables/useWeather'
 import { useSessionStore } from '@/stores/session'
-import { zoneCity } from '@/widgets/clock'
 import { defaultUnit, type TemperatureUnit } from '@/widgets/weather'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import TimezoneSelect from '@/components/TimezoneSelect.vue'
@@ -120,6 +119,7 @@ const zoneModes = computed(() => [
   { value: 'other' as const, label: t('pages.clock.zoneOther') },
 ])
 const zone = ref('UTC')
+const showZone = ref(true)
 const place = ref<Place | null>(null)
 const forecast = ref<'now' | 'days'>('now')
 const forecasts = computed(() => [
@@ -164,7 +164,7 @@ watch(open, (value) => {
     seconds.value = block.seconds
     zoneMode.value = block.zone ? 'other' : 'mine'
     zone.value = block.zone || session.user?.timezone || 'UTC'
-    title.value = block.title
+    showZone.value = block.show_zone !== false
     return
   }
   if (block?.kind === 'weather') {
@@ -209,6 +209,7 @@ watch(open, (value) => {
   screen.value = 'today'
   face.value = 'digital'
   seconds.value = false
+  showZone.value = true
   zoneMode.value = 'mine'
   zone.value = session.user?.timezone || 'UTC'
   place.value = null
@@ -300,7 +301,7 @@ function fields(): Record<string, unknown> {
         face: face.value,
         seconds: seconds.value,
         zone: zoneMode.value === 'other' ? zone.value : '',
-        title: title.value.trim(),
+        show_zone: showZone.value,
       }
     case 'weather':
       return {
@@ -454,15 +455,9 @@ const tile =
             class="mt-1.5"
           />
         </div>
-        <label class="ui-field">
-          <span class="ui-label">{{ $t('pages.linkTitle') }}</span>
-          <input
-            v-model="title"
-            class="ui-input"
-            maxlength="200"
-            :placeholder="zoneCity(zoneMode === 'other' ? zone : session.user?.timezone || 'UTC')"
-            data-testid="clock-title"
-          />
+        <label class="flex cursor-pointer items-center gap-3">
+          <UiCheckbox v-model="showZone" data-testid="clock-show-zone" />
+          <span>{{ $t('pages.clock.showZone') }}</span>
         </label>
       </template>
 

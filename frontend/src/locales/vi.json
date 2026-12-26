@@ -1015,7 +1015,8 @@
       "seconds": "Hiện giây",
       "zone": "Múi giờ",
       "zoneMine": "Của tôi",
-      "zoneOther": "Khác"
+      "zoneOther": "Khác",
+      "showZone": "Hiện múi giờ"
     },
     "weather": {
       "place": "Địa điểm",

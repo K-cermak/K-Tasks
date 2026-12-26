@@ -1015,7 +1015,8 @@
       "seconds": "แสดงวินาที",
       "zone": "เขตเวลา",
       "zoneMine": "ของฉัน",
-      "zoneOther": "อื่น"
+      "zoneOther": "อื่น",
+      "showZone": "แสดงเขตเวลา"
     },
     "weather": {
       "place": "สถานที่",

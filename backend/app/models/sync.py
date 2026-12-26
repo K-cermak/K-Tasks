@@ -182,6 +182,7 @@ class Block(Synced, ViewFields, Base):
     face: Mapped[str] = mapped_column(String(8))
     seconds: Mapped[bool]
     zone: Mapped[str] = mapped_column(String(64))
+    show_zone: Mapped[bool]
     place: Mapped[Json | None] = mapped_column(JSON)
     forecast: Mapped[bool]
     unit: Mapped[str] = mapped_column(String(1))

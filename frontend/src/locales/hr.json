@@ -1015,7 +1015,8 @@
       "seconds": "Prikaži sekunde",
       "zone": "Vremenska zona",
       "zoneMine": "Moja",
-      "zoneOther": "Druga"
+      "zoneOther": "Druga",
+      "showZone": "Prikaži vremensku zonu"
     },
     "weather": {
       "place": "Mjesto",

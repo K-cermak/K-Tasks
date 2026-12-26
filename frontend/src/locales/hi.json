@@ -1015,7 +1015,8 @@
       "seconds": "सेकंड दिखाएँ",
       "zone": "समय क्षेत्र",
       "zoneMine": "मेरा",
-      "zoneOther": "दूसरा"
+      "zoneOther": "दूसरा",
+      "showZone": "समय क्षेत्र दिखाएँ"
     },
     "weather": {
       "place": "स्थान",

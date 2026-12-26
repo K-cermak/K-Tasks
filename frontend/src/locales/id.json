@@ -1015,7 +1015,8 @@
       "seconds": "Tampilkan detik",
       "zone": "Zona waktu",
       "zoneMine": "Milik saya",
-      "zoneOther": "Lainnya"
+      "zoneOther": "Lainnya",
+      "showZone": "Tampilkan zona waktu"
     },
     "weather": {
       "place": "Tempat",

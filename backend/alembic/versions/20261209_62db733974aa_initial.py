@@ -155,6 +155,7 @@ def upgrade() -> None:
         sa.Column("face", sa.String(length=8), nullable=False),
         sa.Column("seconds", sa.Boolean(), nullable=False),
         sa.Column("zone", sa.String(length=64), nullable=False),
+        sa.Column("show_zone", sa.Boolean(), nullable=False),
         sa.Column("place", sa.JSON(), nullable=True),
         sa.Column("forecast", sa.Boolean(), nullable=False),
         sa.Column("unit", sa.String(length=1), nullable=False),

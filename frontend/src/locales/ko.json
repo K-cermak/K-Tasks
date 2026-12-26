@@ -1015,7 +1015,8 @@
       "seconds": "초 표시",
       "zone": "시간대",
       "zoneMine": "내 시간대",
-      "zoneOther": "다른 시간대"
+      "zoneOther": "다른 시간대",
+      "showZone": "시간대 표시"
     },
     "weather": {
       "place": "장소",

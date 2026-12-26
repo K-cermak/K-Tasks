@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { Clock } from '@lucide/vue'
 import type { LocalBlock } from '@/db/schema'
 import { useSessionStore } from '@/stores/session'
-import { handAngles, timeIn, zoneCity, zoneDifference } from '@/widgets/clock'
+import { handAngles, timeIn, utcOffset, zoneCity, zoneDifference } from '@/widgets/clock'
 
 /** The current time in a zone (SPEC 7.10), from the device's clock, so it also runs offline. */
 const props = defineProps<{ block: LocalBlock; height: number; stretch: boolean }>()
@@ -14,7 +14,6 @@ const session = useSessionStore()
 const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone
 const own = computed(() => session.user?.timezone || deviceZone)
 const zone = computed(() => props.block.zone || own.value)
-const label = computed(() => props.block.title || zoneCity(zone.value))
 const seconds = computed(() => !!props.block.seconds)
 const analog = computed(() => props.block.face === 'analog')
 
@@ -60,13 +59,20 @@ const date = computed(() =>
     month: 'long',
   }).format(now.value),
 )
-const difference = computed(() =>
-  zone.value === own.value ? null : zoneDifference(now.value, zone.value, own.value, locale.value),
-)
+// "Prague · UTC+1", and for another zone than the profile's also how far ahead it is.
+const zoneText = computed(() => {
+  if (props.block.show_zone === false) return null
+  const parts = [zoneCity(zone.value), utcOffset(now.value, zone.value, locale.value)]
+  if (zone.value !== own.value) {
+    const difference = zoneDifference(now.value, zone.value, own.value, locale.value)
+    if (difference) parts.push(difference)
+  }
+  return parts.join(' · ')
+})
 const hands = computed(() => handAngles(timeIn(now.value, zone.value)))
 const marks = Array.from({ length: 12 }, (_, i) => i * 30)
-// The dial takes the block's height but the date line under it and the padding.
-const dial = computed(() => Math.max(80, props.height - 64))
+// The dial takes the block's height but the lines under it and the padding.
+const dial = computed(() => Math.max(80, props.height - (zoneText.value ? 84 : 64)))
 </script>
 
 <template>
@@ -74,7 +80,6 @@ const dial = computed(() => Math.max(80, props.height - 64))
     <div class="flex h-11 shrink-0 items-center gap-2 border-b border-line pe-1">
       <slot name="grip" />
       <Clock :size="16" class="shrink-0 text-muted" />
-      <span class="min-w-0 truncate font-medium" data-testid="clock-label">{{ label }}</span>
       <div class="ms-auto">
         <slot name="menu" />
       </div>
@@ -147,9 +152,10 @@ const dial = computed(() => Math.max(80, props.height - 64))
         data-testid="clock-time"
         >{{ time }}</span
       >
-      <span class="ui-meta text-center" data-testid="clock-date">
-        {{ date }}<template v-if="difference"> · {{ difference }}</template>
-      </span>
+      <span class="ui-meta text-center" data-testid="clock-date">{{ date }}</span>
+      <span v-if="zoneText" class="ui-meta text-center" data-testid="clock-zone">{{
+        zoneText
+      }}</span>
     </div>
   </div>
 </template>

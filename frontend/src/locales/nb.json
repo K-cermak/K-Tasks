@@ -1015,7 +1015,8 @@
       "seconds": "Vis sekunder",
       "zone": "Tidssone",
       "zoneMine": "Min",
-      "zoneOther": "En annen"
+      "zoneOther": "En annen",
+      "showZone": "Vis tidssonen"
     },
     "weather": {
       "place": "Sted",

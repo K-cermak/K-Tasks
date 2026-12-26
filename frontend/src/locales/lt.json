@@ -1015,7 +1015,8 @@
       "seconds": "Rodyti sekundes",
       "zone": "Laiko juosta",
       "zoneMine": "Mano",
-      "zoneOther": "Kita"
+      "zoneOther": "Kita",
+      "showZone": "Rodyti laiko juostą"
     },
     "weather": {
       "place": "Vieta",

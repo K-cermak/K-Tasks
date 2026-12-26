@@ -1015,7 +1015,8 @@
       "seconds": "Prikaži sekunde",
       "zone": "Časovni pas",
       "zoneMine": "Moj",
-      "zoneOther": "Drug"
+      "zoneOther": "Drug",
+      "showZone": "Prikaži časovni pas"
     },
     "weather": {
       "place": "Kraj",

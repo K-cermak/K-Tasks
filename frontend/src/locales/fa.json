@@ -1015,7 +1015,8 @@
       "seconds": "نمایش ثانیه‌ها",
       "zone": "منطقهٔ زمانی",
       "zoneMine": "مال من",
-      "zoneOther": "دیگر"
+      "zoneOther": "دیگر",
+      "showZone": "نمایش منطقهٔ زمانی"
     },
     "weather": {
       "place": "مکان",

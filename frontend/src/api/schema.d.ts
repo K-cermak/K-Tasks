@@ -1333,6 +1333,8 @@ export interface components {
             seconds: boolean;
             /** Zone */
             zone: string;
+            /** Show Zone */
+            show_zone: boolean;
             /** Place */
             place: {
                 [key: string]: unknown;

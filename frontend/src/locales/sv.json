@@ -1015,7 +1015,8 @@
       "seconds": "Visa sekunder",
       "zone": "Tidszon",
       "zoneMine": "Min",
-      "zoneOther": "En annan"
+      "zoneOther": "En annan",
+      "showZone": "Visa tidszonen"
     },
     "weather": {
       "place": "Plats",

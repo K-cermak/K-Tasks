@@ -40,6 +40,17 @@ export function zoneOffset(date: Date, zone: string): number {
   return Math.round((wall - Math.floor(date.getTime() / 60_000) * 60_000) / 60_000)
 }
 
+/** The zone's offset from UTC as people write it: "UTC+1", "UTC+5:30", "UTC-5", "UTC". */
+export function utcOffset(date: Date, zone: string, locale: string): string {
+  const minutes = zoneOffset(date, zone)
+  if (minutes === 0) return 'UTC'
+  const hours = new Intl.NumberFormat(locale, { signDisplay: 'always' }).format(
+    Math.trunc(minutes / 60),
+  )
+  const rest = Math.abs(minutes % 60)
+  return `UTC${hours}${rest ? `:${String(rest).padStart(2, '0')}` : ''}`
+}
+
 /** How far `zone` is ahead of `own`, in hours ("+6 hr"), or null when they agree. */
 export function zoneDifference(
   date: Date,

@@ -1015,7 +1015,8 @@
       "seconds": "Pokazuj sekundy",
       "zone": "Strefa czasowa",
       "zoneMine": "Moja",
-      "zoneOther": "Inna"
+      "zoneOther": "Inna",
+      "showZone": "Pokazuj strefę czasową"
     },
     "weather": {
       "place": "Miejsce",

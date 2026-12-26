@@ -1015,7 +1015,8 @@
       "seconds": "Zobrazit sekundy",
       "zone": "Časové pásmo",
       "zoneMine": "Moje",
-      "zoneOther": "Jiné"
+      "zoneOther": "Jiné",
+      "showZone": "Zobrazit časové pásmo"
     },
     "weather": {
       "place": "Místo",
