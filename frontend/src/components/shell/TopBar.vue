@@ -65,7 +65,8 @@ defineExpose({ focusSearch })
         branding.name
       }}</span>
     </RouterLink>
-    <SearchField v-if="searching" ref="search" class="mx-1 sm:mx-4" />
+    <!-- The end margin is the room for the count of unsent changes, up to "99+". -->
+    <SearchField v-if="searching" ref="search" class="ms-1 me-4 sm:mx-4" />
     <template v-else>
       <span
         class="min-w-0 flex-1 truncate ps-1.5 text-[calc(var(--type)*1.125)] font-semibold tracking-[-0.02em]"
@@ -84,7 +85,7 @@ defineExpose({ focusSearch })
       </button>
     </template>
     <div class="hidden flex-1 lg:block" />
-    <SyncStatus />
+    <SyncStatus :keep-width="searching" />
     <SettingsMenu v-if="!phone" />
     <div class="ms-1.5"><AccountMenu :compact="phone" /></div>
   </header>

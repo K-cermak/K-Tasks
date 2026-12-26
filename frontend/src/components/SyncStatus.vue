@@ -10,6 +10,11 @@ import SheetBackdrop from '@/components/ui/SheetBackdrop.vue'
 import SheetHandle from '@/components/ui/SheetHandle.vue'
 import { useSyncStore } from '@/stores/sync'
 
+/**
+ * With keepWidth the count of unsent changes is drawn before the icon, outside the button, in room
+ * the bar keeps free for it, so the search field beside it never changes width.
+ */
+const props = defineProps<{ keepWidth?: boolean }>()
 const sync = useSyncStore()
 const open = ref(false)
 const sheet = useSheet(open)
@@ -52,7 +57,7 @@ const canSync = computed(() => sync.state !== 'syncing' && sync.state !== 'unaut
   <div class="flex shrink-0" data-testid="sync-status" :data-state="sync.state">
     <PopoverRoot v-model:open="open">
       <PopoverTrigger
-        class="flex h-9 cursor-pointer items-center justify-center gap-1.5 px-1.5 text-muted transition-colors duration-150 hover:text-ink data-[state=open]:text-ink pointer-coarse:h-11 pointer-coarse:min-w-11"
+        class="relative flex h-9 cursor-pointer items-center justify-center gap-1.5 px-1.5 text-muted transition-colors duration-150 hover:text-ink data-[state=open]:text-ink pointer-coarse:h-11 pointer-coarse:min-w-11"
         :aria-label="label"
         :title="$t(`sync.${sync.state}`)"
       >
@@ -68,8 +73,14 @@ const canSync = computed(() => sync.state !== 'syncing' && sync.state !== 'unaut
           ]"
           aria-hidden="true"
         />
-        <span v-if="sync.unsent > 0" class="ui-meta" data-testid="unsent" aria-hidden="true">
-          {{ sync.unsent }}
+        <span
+          v-if="sync.unsent > 0"
+          class="ui-meta order-first tabular-nums"
+          :class="props.keepWidth && 'pointer-events-none absolute end-[calc(50%+14px)]'"
+          data-testid="unsent"
+          aria-hidden="true"
+        >
+          {{ sync.unsent > 99 ? '99+' : sync.unsent }}
         </span>
       </PopoverTrigger>
       <PopoverPortal>
