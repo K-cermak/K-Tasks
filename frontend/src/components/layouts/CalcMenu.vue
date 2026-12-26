@@ -35,7 +35,11 @@ const text = computed(() =>
         <span>{{ $t(`views.calcs.${calc}`) }}</span>
         <b class="font-medium text-ink tabular-nums">{{ text }}</b>
       </template>
-      <span v-else class="opacity-0 group-hover/footer:opacity-100">
+      <!-- Offered on hover, so a footer without calculations stays empty; touch has no hover. -->
+      <span
+        v-else
+        class="opacity-0 group-hover/footer:opacity-100 in-focus-visible:opacity-100 pointer-coarse:opacity-100"
+      >
         {{ $t('views.calc.add') }}<ChevronDown :size="12" class="ms-1 inline" />
       </span>
     </template>

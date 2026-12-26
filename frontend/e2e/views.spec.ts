@@ -219,6 +219,23 @@ test('a right click on an item opens its menu in the list and the table', async 
   await expect(row(page, 'Apples')).toHaveCount(0)
 })
 
+test('a table footer without calculations stays empty until the pointer is over it', async ({
+  browser,
+}) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await newDataset(page, 'shopping', 'Groceries')
+  await addInList(page, 'Apples')
+  await layout(page, 'Table')
+  const add = page.getByText('Calculate').first()
+  await expect(add).toHaveCSS('opacity', '0')
+  await expect(add.locator('xpath=ancestor::*[@role="gridcell"]')).toHaveCSS(
+    'border-inline-end-color',
+    'rgba(0, 0, 0, 0)',
+  )
+  await add.hover()
+  await expect(add).toHaveCSS('opacity', '1')
+})
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 

@@ -452,6 +452,8 @@ const label = (key: string) =>
 const propertyOf = (id: string) => props.data.properties.value.find((p) => p.id === id)
 const hasDone = computed(() => !!doneProperty.value)
 const calcResults = computed(() => evaluated.value?.calcs ?? {})
+// Without a calculation the footer draws no column lines, which would make it look like an empty row.
+const footerLines = computed(() => Object.values(props.view.calcs).some(Boolean))
 const cell = 'shrink-0 border-e border-line'
 </script>
 
@@ -733,7 +735,7 @@ const cell = 'shrink-0 border-e border-line'
       >
         <div
           class="sticky start-0 z-[1] bg-bg"
-          :class="cell"
+          :class="[cell, !footerLines && 'border-e-transparent']"
           :style="{ width: `${columns[0]!.width}px` }"
           role="gridcell"
         >
@@ -749,7 +751,7 @@ const cell = 'shrink-0 border-e border-line'
         <div
           v-for="column in propColumns"
           :key="column.id"
-          :class="cell"
+          :class="[cell, !footerLines && 'border-e-transparent']"
           :style="{ width: `${column.width}px` }"
           role="gridcell"
         >
