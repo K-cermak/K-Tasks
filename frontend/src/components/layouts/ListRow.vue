@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import { GripVertical, ListChecks, PanelRightOpen, Star } from '@lucide/vue'
+import { ChevronRight, GripVertical, ListChecks, Star } from '@lucide/vue'
 import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { update } from '@/db/repo'
@@ -263,7 +263,7 @@ defineExpose({
         data-testid="row-open"
         @click="emit('open')"
       >
-        <PanelRightOpen :size="16" />
+        <ChevronRight :size="16" />
       </button>
       <button
         type="button"

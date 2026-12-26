@@ -3,16 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { VueDraggable } from 'vue-draggable-plus'
 import { DropdownMenuItem, DropdownMenuSeparator } from 'reka-ui'
-import {
-  ArrowDown,
-  ArrowUp,
-  ChevronDown,
-  EyeOff,
-  PanelRightOpen,
-  Plus,
-  Settings2,
-  Star,
-} from '@lucide/vue'
+import { ArrowDown, ArrowUp, ChevronDown, EyeOff, Plus, Settings2, Star } from '@lucide/vue'
 import type { DatasetData } from '@/composables/useDataset'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useEvaluated, type ViewSettings } from '@/composables/useView'
@@ -671,13 +662,11 @@ const cell = 'shrink-0 border-e border-line'
                   />
                   <button
                     type="button"
-                    class="ui-icon-button size-7 shrink-0 opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
-                    :aria-label="$t('items.open')"
-                    :title="$t('items.open')"
+                    class="h-6 shrink-0 cursor-pointer border border-line px-1.5 text-meta text-muted opacity-0 group-hover/row:opacity-100 hover:border-line-hover hover:text-ink focus-visible:opacity-100 pointer-coarse:opacity-100"
                     data-testid="row-open"
                     @click.stop="emit('open', entry.item.id)"
                   >
-                    <PanelRightOpen :size="15" />
+                    {{ $t('items.open') }}
                   </button>
                 </div>
                 <div
