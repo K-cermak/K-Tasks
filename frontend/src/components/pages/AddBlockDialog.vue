@@ -40,6 +40,8 @@ const props = defineProps<{ pageName: string; editing?: LocalBlock | null }>()
 const emit = defineEmits<{
   add: [fields: Record<string, unknown>]
   change: [fields: Record<string, unknown>]
+  /** The dialog has closed after adding a block, and the focus is the page's to place. */
+  settled: []
 }>()
 const open = defineModel<boolean>('open', { required: true })
 
@@ -220,6 +222,17 @@ function fields(): Record<string, unknown> {
   }
 }
 
+// Set when a new block was added: the focus then goes to it, not back to the button that opened
+// the dialog. Returned after the closing animation, it would also take the focus from whatever
+// opened meanwhile, such as the new heading's icon picker.
+let added = false
+function onCloseAutoFocus(event: Event): void {
+  if (!added) return
+  added = false
+  event.preventDefault()
+  emit('settled')
+}
+
 async function submit(): Promise<void> {
   if (!valid.value) return
   // The bytes wait on this device for the next sync cycle, like an attachment's (SPEC 7.6).
@@ -227,7 +240,10 @@ async function submit(): Promise<void> {
   if (props.editing) {
     const { kind: _kind, ...rest } = fields()
     emit('change', rest)
-  } else emit('add', fields())
+  } else {
+    added = true
+    emit('add', fields())
+  }
   open.value = false
 }
 
@@ -256,6 +272,7 @@ const tile =
           )
         : $t('pages.addTitle', { name: pageName })
     "
+    @close-auto-focus="onCloseAutoFocus"
   >
     <form class="flex flex-col gap-5" data-testid="add-block" @submit.prevent="submit">
       <div

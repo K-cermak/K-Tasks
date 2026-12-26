@@ -138,8 +138,33 @@ function onKeydown(event: KeyboardEvent): void {
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
+let added: string | undefined
 async function add(fields: Record<string, unknown>): Promise<void> {
-  await applyLayout(id.value, addBlock(model.value, fields))
+  const changes = addBlock(model.value, fields)
+  added = changes.find((c) => c.entity === 'block' && c.kind === 'create')?.id
+  await applyLayout(id.value, changes)
+}
+
+/** Puts the focus in the block just added, so a heading or text can be typed straight away. */
+async function focusAdded(): Promise<void> {
+  const blockId = added
+  added = undefined
+  // The block shows once the local database has answered, which may take a frame or two more.
+  for (let frame = 0; frame < 30 && blockId; frame++) {
+    await new Promise(requestAnimationFrame)
+    // Whatever took the focus from the closing dialog, such as the new heading's icon picker,
+    // keeps it.
+    const active = document.activeElement
+    if (active && active !== document.body && !active.closest('.app-sheet')) return
+    const el = document.querySelector<HTMLElement>(`[data-block="${blockId}"]`)
+    if (el) {
+      const target = el.querySelector<HTMLElement>(
+        'input[data-testid="heading-block"], [contenteditable="true"], [data-testid="block-menu"]',
+      )
+      target?.focus()
+      return
+    }
+  }
 }
 
 async function changeLink(fields: Record<string, unknown>): Promise<void> {
@@ -837,7 +862,7 @@ const label = (block: LocalBlock) =>
         :choices="pageDatasets"
       />
     </template>
-    <AddBlockDialog v-model:open="adding" :page-name="page.name" @add="add" />
+    <AddBlockDialog v-model:open="adding" :page-name="page.name" @add="add" @settled="focusAdded" />
     <AddBlockDialog
       v-model:open="editingOpen"
       :page-name="page.name"

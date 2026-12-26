@@ -289,7 +289,8 @@ test('a text block is rich text, formatted while editing and read-only while vie
   await page.getByTestId('kind-text').click()
   await page.getByTestId('add-block-submit').click()
   const text = page.getByTestId('text-block')
-  await text.click()
+  // The new block takes the focus, ready to type in.
+  await expect(text).toBeFocused()
   await page.keyboard.type('- milk')
   await page.keyboard.press('Enter')
   await page.keyboard.type('bread')
@@ -316,9 +317,8 @@ test('a heading gets an icon, and a divider a style and a label', async ({ brows
   await page.getByTestId('kind-heading').click()
   await page.getByTestId('block-text').fill('Reading')
   await page.getByTestId('add-block-submit').click()
-  // The closing dialog gives focus back to its button, which would close a popover opened sooner.
-  await expect(page.getByTestId('add-block')).toHaveCount(0)
-  await page.getByTestId('icon-picker').last().click()
+  // Opened while the dialog is still closing, the picker keeps the focus.
+  await page.locator('[data-kind=heading]').getByTestId('icon-picker').click()
   await page.getByRole('radio', { name: 'Red', exact: true }).click()
   await page.getByRole('radio', { name: 'book-open' }).click()
 

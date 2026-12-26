@@ -19,6 +19,7 @@ import SheetHandle from './SheetHandle.vue'
  */
 defineProps<{ title: string; hideTitle?: boolean; bare?: boolean }>()
 const open = defineModel<boolean>('open', { required: true })
+const emit = defineEmits<{ closeAutoFocus: [event: Event] }>()
 
 const phone = useMediaQuery('(max-width: 639px)')
 </script>
@@ -28,7 +29,11 @@ const phone = useMediaQuery('(max-width: 639px)')
     <DialogPortal>
       <!-- On a phone level with the drawer (z 50), so a sheet opened from it dims the drawer too. -->
       <DialogOverlay :class="phone ? 'ui-sheet-backdrop z-50' : 'ui-overlay'" />
-      <DialogContent class="ui-sheet app-sheet" @open-auto-focus="focusAutofocusField">
+      <DialogContent
+        class="ui-sheet app-sheet"
+        @open-auto-focus="focusAutofocusField"
+        @close-auto-focus="(event: Event) => emit('closeAutoFocus', event)"
+      >
         <SheetHandle v-if="phone" @close="open = false" />
         <DialogTitle v-if="bare" class="sr-only">{{ title }}</DialogTitle>
         <div v-else class="flex h-12 shrink-0 items-center justify-between ps-4 pe-1">
