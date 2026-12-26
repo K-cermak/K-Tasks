@@ -78,6 +78,12 @@ test('Books from the template: values, a type change, and the same on a second d
   await expect(page.getByTestId('type-change')).toContainText('converts 1 value')
   await page.getByTestId('apply-type').click()
   await expect(page.getByTestId('option-Frank Herbert')).toBeVisible()
+  // Pages has no values yet: the type changes at once, with nothing to confirm.
+  await page.getByTestId('properties-back').click()
+  await page.getByTestId('property-Pages').click()
+  await page.getByTestId('type-text').click()
+  await expect(page.getByTestId('type-text')).toHaveAttribute('aria-checked', 'true')
+  await expect(page.getByTestId('type-change')).toHaveCount(0)
   await page.keyboard.press('Escape')
   await synced(page)
 

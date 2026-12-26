@@ -49,7 +49,7 @@ watch(
   },
 )
 
-// Type: a change first says what it does to the values.
+// Type: a change first says what it does to the values, unless there are none to touch.
 const pendingType = ref<string | null>(null)
 const preview = ref<{ converted: number; dropped: number } | null>(null)
 const system = computed(() => SYSTEM_TYPES.has(props.property.type))
@@ -67,7 +67,11 @@ async function chooseType(type: string): Promise<void> {
   }
   pendingType.value = type
   preview.value = null
-  preview.value = await conversionPreview(props.property, type, await yesWord())
+  const result = await conversionPreview(props.property, type, await yesWord())
+  // Another tile may have been chosen meanwhile.
+  if (pendingType.value !== type) return
+  preview.value = result
+  if (!result.converted && !result.dropped) await applyType()
 }
 
 async function applyType(): Promise<void> {
@@ -234,7 +238,11 @@ async function remove(): Promise<void> {
           {{ $t(`properties.types.${type}`) }}
         </button>
       </div>
-      <div v-if="pendingType" class="ui-notice ui-notice--warning mt-2" data-testid="type-change">
+      <div
+        v-if="pendingType && preview"
+        class="ui-notice ui-notice--warning mt-2"
+        data-testid="type-change"
+      >
         <ArrowRightLeft :size="16" class="ui-notice__icon" />
         <div class="flex flex-col gap-2">
           <span v-if="preview">

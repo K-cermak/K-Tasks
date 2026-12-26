@@ -495,7 +495,7 @@ The currency of the templates follows the device's region where a small table in
 
 ### 8.3 Properties
 
-The Properties action and the column menus open the property editor: name, type (the fourteen types as tiles), role (none, Done for checkbox and status, Due for date), options with drag handles, colours from the palette and, for status, the three groups, and Delete. Changing the type first says how many values will be converted and how many dropped. Deleting a property or an option asks for confirmation and offers Undo.
+The Properties action and the column menus open the property editor: name, type (the fourteen types as tiles), role (none, Done for checkbox and status, Due for date), options with drag handles, colours from the palette and, for status, the three groups, and Delete. Changing the type first says how many values will be converted and how many dropped; a property without values changes at once. (Decided by the owner on 2026-12-26.) Deleting a property or an option asks for confirmation and offers Undo.
 
 ### 8.4 Items
 
