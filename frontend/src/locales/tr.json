@@ -956,6 +956,12 @@
     "moveUp": "Yukarı taşı",
     "moveDown": "Aşağı taşı",
     "moveToNewRow": "Yeni satıra taşı",
+    "height": "Yükseklik",
+    "heights": {
+      "small": "Küçük",
+      "medium": "Orta",
+      "large": "Büyük"
+    },
     "remove": "Sayfadan kaldır",
     "datasetStays": "veri kümesi silinmez",
     "removed": "Blok sayfadan kaldırıldı",

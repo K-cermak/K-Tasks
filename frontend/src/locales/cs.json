@@ -956,6 +956,12 @@
     "moveUp": "Posunout nahoru",
     "moveDown": "Posunout dolů",
     "moveToNewRow": "Přesunout na nový řádek",
+    "height": "Výška",
+    "heights": {
+      "small": "Malá",
+      "medium": "Střední",
+      "large": "Velká"
+    },
     "remove": "Odebrat ze stránky",
     "datasetStays": "dataset zůstane",
     "removed": "Blok odebrán ze stránky",

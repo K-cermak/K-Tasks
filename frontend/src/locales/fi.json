@@ -956,6 +956,12 @@
     "moveUp": "Siirrä ylös",
     "moveDown": "Siirrä alas",
     "moveToNewRow": "Siirrä uudelle riville",
+    "height": "Korkeus",
+    "heights": {
+      "small": "Pieni",
+      "medium": "Keskikokoinen",
+      "large": "Suuri"
+    },
     "remove": "Poista sivulta",
     "datasetStays": "tietojoukko säilyy",
     "removed": "Lohko poistettu sivulta",

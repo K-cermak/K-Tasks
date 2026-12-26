@@ -956,6 +956,12 @@
     "moveUp": "Flytta upp",
     "moveDown": "Flytta ned",
     "moveToNewRow": "Flytta till en ny rad",
+    "height": "Höjd",
+    "heights": {
+      "small": "Liten",
+      "medium": "Mellan",
+      "large": "Stor"
+    },
     "remove": "Ta bort från sidan",
     "datasetStays": "datamängden finns kvar",
     "removed": "Blocket har tagits bort från sidan",

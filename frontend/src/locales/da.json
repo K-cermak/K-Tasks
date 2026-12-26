@@ -956,6 +956,12 @@
     "moveUp": "Flyt op",
     "moveDown": "Flyt ned",
     "moveToNewRow": "Flyt til en ny række",
+    "height": "Højde",
+    "heights": {
+      "small": "Lille",
+      "medium": "Mellem",
+      "large": "Stor"
+    },
     "remove": "Fjern fra side",
     "datasetStays": "datasættet bliver",
     "removed": "Blokken er fjernet fra siden",

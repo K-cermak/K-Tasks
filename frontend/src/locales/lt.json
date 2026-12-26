@@ -956,6 +956,12 @@
     "moveUp": "Perkelti aukštyn",
     "moveDown": "Perkelti žemyn",
     "moveToNewRow": "Perkelti į naują eilutę",
+    "height": "Aukštis",
+    "heights": {
+      "small": "Mažas",
+      "medium": "Vidutinis",
+      "large": "Didelis"
+    },
     "remove": "Pašalinti iš puslapio",
     "datasetStays": "duomenų rinkinys liks",
     "removed": "Blokas pašalintas iš puslapio",

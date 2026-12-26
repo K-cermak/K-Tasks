@@ -956,6 +956,12 @@
     "moveUp": "Omhoog verplaatsen",
     "moveDown": "Omlaag verplaatsen",
     "moveToNewRow": "Naar een nieuwe rij verplaatsen",
+    "height": "Hoogte",
+    "heights": {
+      "small": "Klein",
+      "medium": "Middel",
+      "large": "Groot"
+    },
     "remove": "Van pagina verwijderen",
     "datasetStays": "de dataset blijft bestaan",
     "removed": "Blok van de pagina verwijderd",

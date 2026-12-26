@@ -421,7 +421,7 @@ The exact meaning of view settings, so that every view behaves the same on every
 
 ### 7.1 Layout
 
-A page is a list of rows; a row has one to four columns side by side; a column is a stack of blocks. Column widths are twelfths, at least 2/12. The columns of a row end on one line: the last block of each column stretches to the row's height, unless it is a link, text or divider block, which would only be an empty box when stretched. Each block has its own height (dragged at its bottom edge, 160 to 1200 px in steps of 8; content beyond it scrolls inside the block); null is the default of the kind.
+A page is a list of rows; a row has one to four columns side by side; a column is a stack of blocks. Column widths are twelfths, at least 2/12. The columns of a row end on one line: the last block of each column stretches to the row's height, unless it is a link, text or divider block, which would only be an empty box when stretched. Each block has its own height (dragged at its bottom edge, which shows a handle in editing mode, 160 to 1200 px in steps of 8; or chosen in the block menu as Small, Medium or Large, 0.6, 1 and 1.5 times the default, so it can be set on touch screens too; content beyond it scrolls inside the block); null is the default of the kind.
 
 Below 1024 px of viewport width the columns of each row stack, and on phones every block takes the full width, in reading order: row by row, and within a row column by column from the left. Dragging blocks and column gaps is offered only where columns are side by side; the Move commands of the block menu (7.2) work everywhere.
 

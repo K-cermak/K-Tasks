@@ -956,6 +956,12 @@
     "moveUp": "Monter",
     "moveDown": "Descendre",
     "moveToNewRow": "Déplacer vers une nouvelle rangée",
+    "height": "Hauteur",
+    "heights": {
+      "small": "Petite",
+      "medium": "Moyenne",
+      "large": "Grande"
+    },
     "remove": "Retirer de la page",
     "datasetStays": "le jeu de données est conservé",
     "removed": "Bloc retiré de la page",

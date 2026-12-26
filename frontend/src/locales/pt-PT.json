@@ -956,6 +956,12 @@
     "moveUp": "Mover para cima",
     "moveDown": "Mover para baixo",
     "moveToNewRow": "Mover para uma nova linha",
+    "height": "Altura",
+    "heights": {
+      "small": "Pequena",
+      "medium": "Média",
+      "large": "Grande"
+    },
     "remove": "Remover da página",
     "datasetStays": "o conjunto de dados mantém-se",
     "removed": "Bloco removido da página",

@@ -112,6 +112,15 @@ test('the Overview is rebuilt by dragging blocks into columns and rows, and a ph
   await page.getByRole('button', { name: 'Undo' }).click()
   await expect(block(page, 'Wishlist')).toHaveCount(1)
 
+  // A block's height from its menu, which works on touch screens too.
+  const before = (await block(page, 'Wishlist').boundingBox())!.height
+  await block(page, 'Wishlist').getByTestId('block-menu').click()
+  await page.getByTestId('height-large').click()
+  await expect
+    .poll(async () => (await block(page, 'Wishlist').boundingBox())!.height)
+    .toBeGreaterThan(before + 100)
+  await expect(page.getByTestId('block-resize').first()).toBeVisible()
+
   // Done, or Escape, goes back to viewing.
   await page.getByTestId('edit-done').click()
   await expect(page.getByTestId('block-menu')).toHaveCount(0)

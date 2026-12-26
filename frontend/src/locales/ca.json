@@ -956,6 +956,12 @@
     "moveUp": "Mou amunt",
     "moveDown": "Mou avall",
     "moveToNewRow": "Mou a una fila nova",
+    "height": "Alçada",
+    "heights": {
+      "small": "Petita",
+      "medium": "Mitjana",
+      "large": "Gran"
+    },
     "remove": "Treu de la pàgina",
     "datasetStays": "el conjunt de dades es manté",
     "removed": "S’ha tret el bloc de la pàgina",

@@ -956,6 +956,12 @@
     "moveUp": "Mozgatás felfelé",
     "moveDown": "Mozgatás lefelé",
     "moveToNewRow": "Áthelyezés új sorba",
+    "height": "Magasság",
+    "heights": {
+      "small": "Kicsi",
+      "medium": "Közepes",
+      "large": "Nagy"
+    },
     "remove": "Eltávolítás az oldalról",
     "datasetStays": "az adatkészlet megmarad",
     "removed": "A blokk eltávolítva az oldalról",

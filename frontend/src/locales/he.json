@@ -956,6 +956,12 @@
     "moveUp": "הזזה למעלה",
     "moveDown": "הזזה למטה",
     "moveToNewRow": "העברה לשורה חדשה",
+    "height": "גובה",
+    "heights": {
+      "small": "קטן",
+      "medium": "בינוני",
+      "large": "גדול"
+    },
     "remove": "הסרה מהדף",
     "datasetStays": "מערך הנתונים נשאר",
     "removed": "הבלוק הוסר מהדף",

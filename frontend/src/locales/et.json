@@ -956,6 +956,12 @@
     "moveUp": "Liiguta üles",
     "moveDown": "Liiguta alla",
     "moveToNewRow": "Teisalda uuele reale",
+    "height": "Kõrgus",
+    "heights": {
+      "small": "Väike",
+      "medium": "Keskmine",
+      "large": "Suur"
+    },
     "remove": "Eemalda lehelt",
     "datasetStays": "andmekogum jääb alles",
     "removed": "Plokk eemaldati lehelt",

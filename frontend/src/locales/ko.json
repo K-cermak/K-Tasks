@@ -956,6 +956,12 @@
     "moveUp": "위로 이동",
     "moveDown": "아래로 이동",
     "moveToNewRow": "새 행으로 이동",
+    "height": "높이",
+    "heights": {
+      "small": "작게",
+      "medium": "보통",
+      "large": "크게"
+    },
     "remove": "페이지에서 제거",
     "datasetStays": "데이터셋은 유지됨",
     "removed": "페이지에서 블록을 제거했습니다",

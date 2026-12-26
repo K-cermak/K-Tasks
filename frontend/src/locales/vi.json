@@ -956,6 +956,12 @@
     "moveUp": "Di chuyển lên",
     "moveDown": "Di chuyển xuống",
     "moveToNewRow": "Chuyển sang hàng mới",
+    "height": "Chiều cao",
+    "heights": {
+      "small": "Nhỏ",
+      "medium": "Vừa",
+      "large": "Lớn"
+    },
     "remove": "Gỡ khỏi trang",
     "datasetStays": "bộ dữ liệu vẫn được giữ",
     "removed": "Đã gỡ khối khỏi trang",

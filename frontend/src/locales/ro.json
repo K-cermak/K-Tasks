@@ -956,6 +956,12 @@
     "moveUp": "Mutați în sus",
     "moveDown": "Mutați în jos",
     "moveToNewRow": "Mutați pe un rând nou",
+    "height": "Înălțime",
+    "heights": {
+      "small": "Mică",
+      "medium": "Medie",
+      "large": "Mare"
+    },
     "remove": "Eliminați de pe pagină",
     "datasetStays": "setul de date rămâne",
     "removed": "Blocul a fost eliminat de pe pagină",

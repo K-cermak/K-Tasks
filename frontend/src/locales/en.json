@@ -956,6 +956,12 @@
     "moveUp": "Move up",
     "moveDown": "Move down",
     "moveToNewRow": "Move to a new row",
+    "height": "Height",
+    "heights": {
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large"
+    },
     "remove": "Remove from page",
     "datasetStays": "the dataset stays",
     "removed": "Block removed from the page",

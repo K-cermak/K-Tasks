@@ -956,6 +956,12 @@
     "moveUp": "Pārvietot uz augšu",
     "moveDown": "Pārvietot uz leju",
     "moveToNewRow": "Pārvietot uz jaunu rindu",
+    "height": "Augstums",
+    "heights": {
+      "small": "Mazs",
+      "medium": "Vidējs",
+      "large": "Liels"
+    },
     "remove": "Noņemt no lapas",
     "datasetStays": "datu kopa paliek",
     "removed": "Bloks noņemts no lapas",

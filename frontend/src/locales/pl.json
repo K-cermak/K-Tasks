@@ -956,6 +956,12 @@
     "moveUp": "Przenieś w górę",
     "moveDown": "Przenieś w dół",
     "moveToNewRow": "Przenieś do nowego wiersza",
+    "height": "Wysokość",
+    "heights": {
+      "small": "Mała",
+      "medium": "Średnia",
+      "large": "Duża"
+    },
     "remove": "Usuń ze strony",
     "datasetStays": "zbiór danych pozostanie",
     "removed": "Usunięto blok ze strony",

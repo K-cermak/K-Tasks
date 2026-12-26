@@ -956,6 +956,12 @@
     "moveUp": "上移",
     "moveDown": "下移",
     "moveToNewRow": "移到新的一列",
+    "height": "高度",
+    "heights": {
+      "small": "小",
+      "medium": "中",
+      "large": "大"
+    },
     "remove": "從頁面中移除",
     "datasetStays": "資料集仍會保留",
     "removed": "已從頁面中移除區塊",

@@ -956,6 +956,12 @@
     "moveUp": "Pindahkan ke atas",
     "moveDown": "Pindahkan ke bawah",
     "moveToNewRow": "Pindahkan ke baris baru",
+    "height": "Tinggi",
+    "heights": {
+      "small": "Kecil",
+      "medium": "Sedang",
+      "large": "Besar"
+    },
     "remove": "Hapus dari halaman",
     "datasetStays": "dataset tetap ada",
     "removed": "Blok dihapus dari halaman",

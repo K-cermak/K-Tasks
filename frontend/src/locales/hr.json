@@ -956,6 +956,12 @@
     "moveUp": "Pomakni gore",
     "moveDown": "Pomakni dolje",
     "moveToNewRow": "Premjesti u novi redak",
+    "height": "Visina",
+    "heights": {
+      "small": "Mala",
+      "medium": "Srednja",
+      "large": "Velika"
+    },
     "remove": "Ukloni sa stranice",
     "datasetStays": "skup podataka ostaje",
     "removed": "Blok uklonjen sa stranice",

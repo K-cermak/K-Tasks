@@ -956,6 +956,12 @@
     "moveUp": "ย้ายขึ้น",
     "moveDown": "ย้ายลง",
     "moveToNewRow": "ย้ายไปแถวใหม่",
+    "height": "ความสูง",
+    "heights": {
+      "small": "เล็ก",
+      "medium": "กลาง",
+      "large": "ใหญ่"
+    },
     "remove": "นำออกจากหน้า",
     "datasetStays": "ชุดข้อมูลยังคงอยู่",
     "removed": "นำบล็อกออกจากหน้าแล้ว",

@@ -179,6 +179,22 @@ function onResizeMove(event: PointerEvent): void {
     height: Math.max(160, Math.min(1200, Math.round(raw / 8) * 8)),
   }
 }
+// The sizes of the block menu, as shares of the kind's default height.
+const SIZE_SCALE = { small: 0.6, medium: 1, large: 1.5 } as const
+type Size = keyof typeof SIZE_SCALE
+function sizedHeight(block: LocalBlock, size: Size): number | null {
+  if (size === 'medium') return null
+  const raw = (DEFAULT_HEIGHT[block.kind] ?? 420) * SIZE_SCALE[size]
+  return Math.max(160, Math.round(raw / 8) * 8)
+}
+function sizeOf(block: LocalBlock): Size | 'custom' {
+  const sizes = Object.keys(SIZE_SCALE) as Size[]
+  return sizes.find((s) => sizedHeight(block, s) === (block.height ?? null)) ?? 'custom'
+}
+async function setSize(block: LocalBlock, size: Size): Promise<void> {
+  await update('block', block.id, { height: sizedHeight(block, size) })
+}
+
 async function onResizeUp(): Promise<void> {
   const current = resizing.value
   resizing.value = null
@@ -573,6 +589,8 @@ const label = (block: LocalBlock) =>
                       :can-down="!!commandTarget(model, block.id, 'down')"
                       :can-new-row="!!commandTarget(model, block.id, 'newRow')"
                       dataset
+                      :height="sizeOf(block)"
+                      @height="(s) => setSize(block, s)"
                       @move="(c) => command(block.id, c)"
                       @remove="remove(block)"
                       @open="router.push({ name: 'dataset', params: { id: block.dataset_id } })"
@@ -605,6 +623,8 @@ const label = (block: LocalBlock) =>
                       :can-up="!!commandTarget(model, block.id, 'up')"
                       :can-down="!!commandTarget(model, block.id, 'down')"
                       :can-new-row="!!commandTarget(model, block.id, 'newRow')"
+                      :height="sizeOf(block)"
+                      @height="(s) => setSize(block, s)"
                       @move="(c) => command(block.id, c)"
                       @remove="remove(block)"
                     />
@@ -636,6 +656,8 @@ const label = (block: LocalBlock) =>
                       :can-down="!!commandTarget(model, block.id, 'down')"
                       :can-new-row="!!commandTarget(model, block.id, 'newRow')"
                       :edit-label="$t('pages.editWeb')"
+                      :height="sizeOf(block)"
+                      @height="(s) => setSize(block, s)"
                       @move="(c) => command(block.id, c)"
                       @remove="remove(block)"
                       @edit="((editingLink = block), (editingOpen = true))"
@@ -690,12 +712,18 @@ const label = (block: LocalBlock) =>
                 </div>
                 <div
                   v-if="wide && editing && STRETCH.has(block.kind) && framed(block)"
-                  class="absolute inset-x-0 -bottom-1.5 z-[1] h-3 cursor-row-resize touch-none"
+                  class="group/resize absolute inset-x-0 -bottom-1.5 z-[1] h-3 cursor-row-resize touch-none"
                   aria-hidden="true"
+                  data-testid="block-resize"
                   @pointerdown="(e) => onResizeDown(e, block)"
                   @pointermove="onResizeMove"
                   @pointerup="onResizeUp"
-                />
+                >
+                  <span
+                    class="absolute start-1/2 top-1/2 h-1 w-10 -translate-x-1/2 -translate-y-1/2 bg-line-hover group-hover/resize:bg-accent"
+                    :class="resizing?.id === block.id && 'bg-accent'"
+                  />
+                </div>
               </section>
             </template>
           </div>
