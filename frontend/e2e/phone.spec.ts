@@ -267,6 +267,40 @@ test('the text size is a device setting that enlarges the text, not the layout',
   expect(await fontSize()).toBe('14px')
 })
 
+test.describe('on a phone, in a table and the detail', () => {
+  test.use(phone)
+
+  test('rows open by a chevron, an empty date says Empty, and the page name keeps its room', async ({
+    browser,
+  }) => {
+    const { page } = await signedIn(browser, await newUser(browser))
+    await page.getByRole('button', { name: 'Main menu' }).tap()
+    await page.getByTestId('drawer').getByRole('link', { name: 'My tasks' }).tap()
+    await page.getByTestId('fab').tap()
+    await page.getByTestId('add-item-title').fill('Water the plants')
+    await page.getByTestId('add-item-title').press('Enter')
+    await page.getByRole('button', { name: 'Close', exact: true }).first().tap()
+    await page
+      .getByRole('radiogroup', { name: 'Layout' })
+      .getByRole('radio', { name: 'Table' })
+      .tap()
+    const open = page.getByRole('button', { name: 'Open' }).first()
+    await expect(open).toBeVisible()
+    await expect(open.locator('svg')).toBeVisible()
+    await expect(open.getByText('Open')).toBeHidden()
+    await open.tap()
+    const detail = page.getByTestId('item-detail')
+    await expect(detail.getByText('Empty', { exact: true }).first()).toBeVisible()
+    await expect(detail.getByTestId('date-start')).toHaveCSS('color', 'rgba(0, 0, 0, 0)')
+
+    await page.goBack()
+    await page.getByRole('button', { name: 'Main menu' }).tap()
+    await page.getByTestId('nav-page-Overview').tap()
+    await expect(page.getByTestId('page-title')).toHaveText('Overview')
+    await expect(page.getByText('Home page', { exact: true })).toBeHidden()
+  })
+})
+
 test.describe('under a status bar that lies over the page', () => {
   test.use(phone)
 

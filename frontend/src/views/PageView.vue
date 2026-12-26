@@ -439,7 +439,8 @@ const label = (block: LocalBlock) =>
       >
         {{ page.name }}
       </h1>
-      <span v-if="isHome" class="ui-badge shrink-0">{{ $t('pages.home') }}</span>
+      <!-- On a phone the name needs the room; the drawer marks the home page too. -->
+      <span v-if="isHome" class="ui-badge shrink-0 max-sm:hidden">{{ $t('pages.home') }}</span>
       <span v-if="page.archived" class="ui-badge shrink-0">{{ $t('datasets.archivedBadge') }}</span>
       <template v-if="editing">
         <button

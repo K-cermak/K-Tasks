@@ -201,8 +201,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       data-testid="detail-scrim"
       @click="closeItem"
     />
+    <!-- Its own background: iOS Safari tints the area under its toolbar from a fixed element at the
+         bottom, and a transparent one leaves it white in the dark theme. -->
     <div
-      class="fixed end-0 bottom-0 border-line"
+      class="fixed end-0 bottom-0 border-line bg-bg"
       :class="
         docked
           ? 'top-[calc(64px+env(safe-area-inset-top))] z-20 border-s'

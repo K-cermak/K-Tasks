@@ -238,19 +238,29 @@ const input =
   </div>
 
   <div v-else-if="type === 'date'" class="flex flex-wrap items-center gap-x-2 gap-y-1">
-    <input
-      type="date"
-      class="value-date bg-transparent py-1 tabular-nums outline-none"
-      :class="!date && 'text-faint'"
-      :value="date?.start.slice(0, 10) ?? ''"
-      :readonly="readonly"
-      :aria-label="property.name"
-      data-testid="date-start"
-      @click="openPicker"
-      @change="
-        (e) => setDate('start', (e.target as HTMLInputElement).value, date?.start.slice(11) ?? '')
-      "
-    />
+    <!-- Empty, a date field shows the browser's format mask, or nothing at all on iOS; it says
+         Empty like every other value instead, until it has focus. -->
+    <span class="relative inline-grid">
+      <input
+        type="date"
+        class="value-date peer bg-transparent py-1 tabular-nums outline-none"
+        :class="!date && 'text-transparent focus:text-ink'"
+        :value="date?.start.slice(0, 10) ?? ''"
+        :readonly="readonly"
+        :aria-label="property.name"
+        data-testid="date-start"
+        @click="openPicker"
+        @change="
+          (e) => setDate('start', (e.target as HTMLInputElement).value, date?.start.slice(11) ?? '')
+        "
+      />
+      <span
+        v-if="!date"
+        class="pointer-events-none absolute inset-y-0 start-0 flex items-center text-faint peer-focus:hidden"
+        aria-hidden="true"
+        >{{ $t('values.empty') }}</span
+      >
+    </span>
     <input
       v-if="withTime && date"
       type="time"

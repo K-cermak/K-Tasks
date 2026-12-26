@@ -3,7 +3,16 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { VueDraggable } from 'vue-draggable-plus'
 import { DropdownMenuItem, DropdownMenuSeparator } from 'reka-ui'
-import { ArrowDown, ArrowUp, ChevronDown, EyeOff, Plus, Settings2, Star } from '@lucide/vue'
+import {
+  ArrowDown,
+  ArrowUp,
+  ChevronDown,
+  ChevronRight,
+  EyeOff,
+  Plus,
+  Settings2,
+  Star,
+} from '@lucide/vue'
 import type { DatasetData } from '@/composables/useDataset'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useEvaluated, type ViewSettings } from '@/composables/useView'
@@ -661,13 +670,23 @@ const cell = 'shrink-0 border-e border-line'
                     :size="13"
                     class="shrink-0 fill-current text-muted"
                   />
+                  <!-- A word with a pointer; on touch, where it always shows, a chevron that leaves the
+                       narrow title column its room. -->
                   <button
                     type="button"
-                    class="h-6 shrink-0 cursor-pointer border border-line px-1.5 text-meta text-muted opacity-0 group-hover/row:opacity-100 hover:border-line-hover hover:text-ink focus-visible:opacity-100 pointer-coarse:opacity-100"
+                    class="ui-hit grid h-6 shrink-0 cursor-pointer place-items-center border border-line px-1.5 text-meta text-muted opacity-0 group-hover/row:opacity-100 hover:border-line-hover hover:text-ink focus-visible:opacity-100 pointer-coarse:border-0 pointer-coarse:px-0 pointer-coarse:opacity-100"
+                    :aria-label="$t('items.open')"
                     data-testid="row-open"
                     @click.stop="emit('open', entry.item.id)"
                   >
-                    {{ $t('items.open') }}
+                    <span class="pointer-coarse:hidden" aria-hidden="true">{{
+                      $t('items.open')
+                    }}</span>
+                    <ChevronRight
+                      :size="16"
+                      class="hidden pointer-coarse:block"
+                      aria-hidden="true"
+                    />
                   </button>
                 </div>
                 <div
