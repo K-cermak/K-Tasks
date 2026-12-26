@@ -65,6 +65,14 @@ test('Books as a table grouped by status with calculations, as a board and as a 
   }
   await expect(table).toBeFocused()
 
+  // A click in a title types into it at once; leaving the table clears the marked cell.
+  await row(page, 'Emma').getByRole('gridcell').first().click()
+  await expect(page.getByTestId('table-title-input')).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(table.locator('.outline-accent')).toHaveCount(1)
+  await page.getByTestId('dataset-title').click()
+  await expect(table.locator('.outline-accent')).toHaveCount(0)
+
   // Average rating and total pages in the footer.
   await page.getByRole('button', { name: 'Calculation for Rating' }).click()
   await page.getByRole('menuitem', { name: 'Average' }).click()

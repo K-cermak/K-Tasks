@@ -26,6 +26,17 @@ export function clickSelects(
   return false
 }
 
+/** Focuses a cell's field with the cursor at `caret`, or at the end when it is null. */
+export function placeCaret(field: HTMLInputElement, caret: number | null): void {
+  field.focus()
+  const at = Math.min(caret ?? field.value.length, field.value.length)
+  try {
+    field.setSelectionRange(at, at)
+  } catch {
+    // Some input types (number, e-mail) have no selection to place.
+  }
+}
+
 /** The collapsed groups of one view, kept on this device (SPEC 6.1). */
 export function useCollapsed(viewKey: string) {
   const key = `collapsed:${viewKey}`

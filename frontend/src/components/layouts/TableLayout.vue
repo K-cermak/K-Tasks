@@ -32,7 +32,7 @@ import OptionChip from '@/components/items/OptionChip.vue'
 import CalcMenu from './CalcMenu.vue'
 import TableCell from './TableCell.vue'
 import { groupLabel, groupValues } from './groups'
-import { clickSelects, useCollapsed } from './shared'
+import { clickSelects, placeCaret, useCollapsed } from './shared'
 
 /**
  * The table layout of SPEC 6.3: the header and the title column stay in place, columns resize and
@@ -170,7 +170,8 @@ onBeforeUnmount(() => window.removeEventListener('resize', fit))
 
 // The cell with the keyboard focus, and the one being typed into.
 const active = ref<{ row: string; col: number } | null>(null)
-const editing = ref<{ row: string; col: number; text: string } | null>(null)
+// `caret` is where typing starts, as a click in the text placed it; null puts it at the end.
+const editing = ref<{ row: string; col: number; text: string; caret: number | null } | null>(null)
 const cells = new Map<string, { activate: () => void; kind: string }>()
 const cellKey = (row: string, col: number) => `${row}:${col}`
 function track(row: string, col: number, cell: unknown): void {
@@ -205,14 +206,15 @@ function itemOf(id: string): LocalItem | undefined {
   return e?.kind === 'row' ? e.item : undefined
 }
 
-function startEditing(text?: string): void {
+function startEditing(text?: string, caret: number | null = null): void {
   const current = active.value
   if (!current) return
+  if (editing.value?.row === current.row && editing.value.col === current.col) return
   const column = columns.value[current.col]
   const item = itemOf(current.row)
   if (!column || !item) return
   if (column.id === 'title') {
-    editing.value = { ...current, text: text ?? item.title }
+    editing.value = { ...current, text: text ?? item.title, caret }
     return
   }
   const cell = cells.get(cellKey(current.row, current.col))
@@ -221,8 +223,21 @@ function startEditing(text?: string): void {
     editing.value = {
       ...current,
       text: text ?? (typeof v === 'number' ? numberText(v) : typeof v === 'string' ? v : ''),
+      caret,
     }
   } else if (text === undefined) cell?.activate()
+}
+
+/** The offset in the cell's text under a click, where the browser can tell. */
+function caretAt(event: MouseEvent): number | null {
+  const doc = document as Document & {
+    caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null
+    caretRangeFromPoint?: (x: number, y: number) => Range | null
+  }
+  const position = doc.caretPositionFromPoint?.(event.clientX, event.clientY)
+  if (position) return position.offsetNode.nodeType === Node.TEXT_NODE ? position.offset : null
+  const range = doc.caretRangeFromPoint?.(event.clientX, event.clientY)
+  return range?.startContainer.nodeType === Node.TEXT_NODE ? range.startOffset : null
 }
 
 function onKeydown(event: KeyboardEvent): void {
@@ -274,10 +289,15 @@ async function finishTitle(
   moveTo: 'down' | 'right' | 'none',
 ): Promise<void> {
   if (text !== item.title) await update('item', item.id, { title: text.slice(0, 1000) })
-  doneEditing(moveTo)
+  doneEditing(moveTo, { row: item.id, col: 0 })
 }
 
-function doneEditing(moveTo: 'down' | 'right' | 'none'): void {
+/**
+ * Ends typing in a cell. A save can finish after a click has already started typing in another
+ * cell, which then stays as it is.
+ */
+function doneEditing(moveTo: 'down' | 'right' | 'none', cell: { row: string; col: number }): void {
+  if (editing.value && (editing.value.row !== cell.row || editing.value.col !== cell.col)) return
   editing.value = null
   if (moveTo === 'down') move(1, 0)
   if (moveTo === 'right') move(0, 1)
@@ -296,7 +316,7 @@ function onTitleKeydown(event: KeyboardEvent, item: LocalItem): void {
     void finishTitle(item, text, 'right')
   } else if (event.key === 'Escape') {
     event.preventDefault()
-    doneEditing('none')
+    doneEditing('none', { row: item.id, col: 0 })
   }
 }
 
@@ -341,7 +361,7 @@ watch(rowIds, async (ids) => {
   pendingEdit.value = null
   select(id, 0)
   await nextTick()
-  editing.value = { row: id, col: 0, text: '' }
+  editing.value = { row: id, col: 0, text: '', caret: null }
 })
 
 function onRowClick(event: MouseEvent, item: LocalItem, col: number): void {
@@ -349,8 +369,29 @@ function onRowClick(event: MouseEvent, item: LocalItem, col: number): void {
   active.value = { row: item.id, col }
   // A click that opened a cell's popover leaves the focus to it: taken back here, it would count as
   // focus moving outside and close the popover again, depending on which comes first.
-  if ((event.target as HTMLElement).closest('[aria-haspopup]')) return
+  const target = event.target as HTMLElement
+  if (target.closest('[aria-haspopup]')) return
+  // Text is typed into at the first click, as in the item detail; controls in a cell keep theirs.
+  const typed = col === 0 || cells.get(cellKey(item.id, col))?.kind === 'inline'
+  if (typed && !target.closest('button, input, a, [role=checkbox], [role=radio]')) {
+    startEditing(undefined, item.title || col !== 0 ? caretAt(event) : null)
+    return
+  }
   focusTable()
+}
+
+// The marked cell goes once the focus leaves the table for anything but a cell's own popover.
+function onFocusOut(): void {
+  setTimeout(() => {
+    const focused = document.activeElement
+    if (
+      focused instanceof HTMLElement &&
+      (scroller.value?.contains(focused) ||
+        focused.closest('[data-reka-popper-content-wrapper], [role=dialog]'))
+    )
+      return
+    if (!editing.value) active.value = null
+  })
 }
 
 // Resizing a column by its header's edge; the width is written when the pointer lets go.
@@ -425,6 +466,7 @@ const cell = 'shrink-0 border-e border-line'
     :aria-rowcount="rowIds.length"
     data-testid="table-layout"
     @keydown="onKeydown"
+    @focusout="onFocusOut"
     @paste="onPaste"
   >
     <div class="relative min-w-full" :style="{ width: `${totalWidth + 48}px` }">
@@ -602,7 +644,9 @@ const cell = 'shrink-0 border-e border-line'
                     :aria-label="$t('items.title')"
                     maxlength="1000"
                     data-testid="table-title-input"
-                    @vue:mounted="({ el }: { el: HTMLInputElement }) => el.focus()"
+                    @vue:mounted="
+                      ({ el }: { el: HTMLInputElement }) => placeCaret(el, editing?.caret ?? null)
+                    "
                     @keydown="(e) => onTitleKeydown(e, entry.item)"
                     @blur="
                       (e) =>
@@ -663,7 +707,8 @@ const cell = 'shrink-0 border-e border-line'
                         ? editing.text
                         : null
                     "
-                    @done="doneEditing"
+                    :caret="editing?.caret ?? null"
+                    @done="(m) => doneEditing(m, { row: entry.item.id, col: index + 1 })"
                   />
                 </div>
               </div>

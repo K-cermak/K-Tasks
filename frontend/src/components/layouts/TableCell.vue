@@ -10,6 +10,7 @@ import SheetBackdrop from '@/components/ui/SheetBackdrop.vue'
 import SheetHandle from '@/components/ui/SheetHandle.vue'
 import ValueEditor from '@/components/items/ValueEditor.vue'
 import ValueView from '@/components/items/ValueView.vue'
+import { placeCaret } from './shared'
 
 /**
  * One cell of the table layout (SPEC 6.3). Text and numbers are typed in place; checkboxes,
@@ -24,6 +25,8 @@ const props = defineProps<{
   today: string
   /** Typing in place: the text it starts with, or null when not editing. */
   editing: string | null
+  /** Where the cursor starts in that text; null puts it at the end. */
+  caret?: number | null
 }>()
 const emit = defineEmits<{ done: [move: 'down' | 'right' | 'none'] }>()
 
@@ -46,7 +49,7 @@ watch(
     if (value === null) return
     text.value = value
     await nextTick()
-    input.value?.focus()
+    if (input.value) placeCaret(input.value, props.caret ?? null)
   },
   { immediate: true },
 )

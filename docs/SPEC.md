@@ -394,7 +394,7 @@ Due dates read "Today", "Tomorrow", "Yesterday" or a short date, in `danger` whe
 
 ### 6.3 Table layout
 
-A header row and the title column stay in place while scrolling. Columns can be resized and reordered by dragging; widths are saved in `props`. Cells are edited in place: text and numbers by typing, the other types in a small editor (popover on desktop, bottom sheet on phones). Keyboard: arrow keys move between cells, Enter edits, Escape cancels, Tab moves on, Space toggles a checkbox, typing starts editing. Pasting several lines into the title column creates items. A "New" row at the end of each group; group headers stay in place while their rows scroll; a footer with the calculations. Rows are virtualised (section 14). On phones the table scrolls sideways with the title column fixed.
+A header row and the title column stay in place while scrolling. Columns can be resized and reordered by dragging; widths are saved in `props`. Cells are edited in place: text and numbers by typing, which a click in the cell starts with the cursor where it landed, the other types in a small editor (popover on desktop, bottom sheet on phones). Keyboard: arrow keys move between cells, Enter edits, Escape cancels, Tab moves on, Space toggles a checkbox, typing starts editing. The marked cell is cleared when the focus leaves the table. Pasting several lines into the title column creates items. A "New" row at the end of each group; group headers stay in place while their rows scroll; a footer with the calculations. Rows are virtualised (section 14). On phones the table scrolls sideways with the title column fixed.
 
 ### 6.4 Board layout
 
