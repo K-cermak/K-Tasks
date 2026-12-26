@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { ExternalLink, Star, X } from '@lucide/vue'
+import { Clock, ExternalLink, Star, X } from '@lucide/vue'
 import { formatMoment } from '@/display'
 import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { update } from '@/db/repo'
@@ -137,6 +137,16 @@ function setDate(part: 'start' | 'end', day: string, time: string): void {
   }
   void write(next)
 }
+/** The whole field opens the browser's picker, whose own icon is hidden to leave room. */
+function openPicker(event: MouseEvent): void {
+  const field = event.target as HTMLInputElement
+  if (props.readonly) return
+  try {
+    field.showPicker()
+  } catch {
+    // Not allowed outside a user gesture or in some frames; the field still takes typing.
+  }
+}
 function toggleTime(on: boolean): void {
   withTime.value = on
   const current = date.value
@@ -230,11 +240,12 @@ const input =
   <div v-else-if="type === 'date'" class="flex flex-wrap items-center gap-x-2 gap-y-1">
     <input
       type="date"
-      class="bg-transparent py-1 tabular-nums outline-none"
+      class="value-date bg-transparent py-1 tabular-nums outline-none"
       :value="date?.start.slice(0, 10) ?? ''"
       :readonly="readonly"
       :aria-label="property.name"
       data-testid="date-start"
+      @click="openPicker"
       @change="
         (e) => setDate('start', (e.target as HTMLInputElement).value, date?.start.slice(11) ?? '')
       "
@@ -242,10 +253,11 @@ const input =
     <input
       v-if="withTime && date"
       type="time"
-      class="bg-transparent py-1 tabular-nums outline-none"
+      class="value-date bg-transparent py-1 tabular-nums outline-none"
       :value="date.start.slice(11, 16)"
       :readonly="readonly"
       :aria-label="$t('values.time')"
+      @click="openPicker"
       @change="
         (e) => setDate('start', date!.start.slice(0, 10), (e.target as HTMLInputElement).value)
       "
@@ -254,11 +266,12 @@ const input =
       <span class="text-muted">–</span>
       <input
         type="date"
-        class="bg-transparent py-1 tabular-nums outline-none"
+        class="value-date bg-transparent py-1 tabular-nums outline-none"
         :value="date.end?.slice(0, 10) ?? ''"
         :min="date.start.slice(0, 10)"
         :readonly="readonly"
         :aria-label="$t('values.end')"
+        @click="openPicker"
         @change="
           (e) =>
             setDate(
@@ -271,22 +284,29 @@ const input =
       <input
         v-if="withTime && date.end"
         type="time"
-        class="bg-transparent py-1 tabular-nums outline-none"
+        class="value-date bg-transparent py-1 tabular-nums outline-none"
         :value="date.end.slice(11, 16)"
         :readonly="readonly"
         :aria-label="$t('values.endTime')"
+        @click="openPicker"
         @change="
           (e) => setDate('end', date!.end!.slice(0, 10), (e.target as HTMLInputElement).value)
         "
       />
     </template>
-    <label
+    <button
       v-if="date && !readonly"
-      class="flex cursor-pointer items-center gap-1.5 text-label text-muted"
+      type="button"
+      class="ui-icon-button size-7"
+      :class="withTime ? 'text-ink' : 'text-muted'"
+      :aria-label="$t('values.withTime')"
+      :aria-pressed="withTime"
+      :title="$t('values.withTime')"
+      data-testid="date-time-toggle"
+      @click="toggleTime(!withTime)"
     >
-      <UiCheckbox :model-value="withTime" @update:model-value="(v) => toggleTime(v === true)" />
-      {{ $t('values.withTime') }}
-    </label>
+      <Clock :size="14" />
+    </button>
     <button
       v-if="date && !readonly"
       type="button"

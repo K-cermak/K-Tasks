@@ -46,7 +46,8 @@ test('reminders follow the form of the due date, sync, and new due dates get the
   await expect(detail.getByTestId('reminder')).toHaveText([/3 days before at/, /The day before at/])
 
   // With a time, the minutes-before kind applies; the date-only ones stay stored but hidden.
-  await detail.getByRole('checkbox', { name: 'Time' }).click()
+  await detail.getByTestId('date-time-toggle').click()
+  await expect(detail.getByTestId('date-time-toggle')).toHaveAttribute('aria-pressed', 'true')
   await expect(detail.getByTestId('reminder')).toHaveCount(0)
   await detail.getByTestId('reminder-add').selectOption('{"before":10}')
   await expect(detail.getByTestId('reminder')).toHaveText(['10 minutes before'])

@@ -190,6 +190,12 @@
   }
 }
 
+/* Date and time values open the browser's picker from the whole field (ValueEditor), so its own
+   icon only takes room the time and the end need. */
+.value-date::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
 /* Reka places popovers and menus beside their trigger with a transform on a wrapper; as a bottom
    sheet on a phone (.ui-sheet) the panel places itself, which it can only do against the viewport
    while no transform (or the promise of one) makes the wrapper its frame. */
