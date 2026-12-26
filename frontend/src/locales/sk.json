@@ -99,6 +99,9 @@
       "deleteTitle": "Odstrániť používateľa {name}?",
       "deleteMessage": "Účet, údaje, obrázky a súbory tohto používateľa budú navždy odstránené."
     },
+    "signIn": {
+      "title": "Prihlasovanie"
+    },
     "registration": {
       "title": "Registrácia",
       "label": "Povoliť komukoľvek vytvoriť si účet",

@@ -99,6 +99,9 @@
       "deleteTitle": "Vai dzēst lietotāju {name}?",
       "deleteMessage": "Lietotāja konts, dati, attēli un faili tiks neatgriezeniski dzēsti."
     },
+    "signIn": {
+      "title": "Pieteikšanās"
+    },
     "registration": {
       "title": "Reģistrācija",
       "label": "Ļaut ikvienam izveidot kontu",

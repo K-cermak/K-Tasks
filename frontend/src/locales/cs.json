@@ -99,6 +99,9 @@
       "deleteTitle": "Smazat uživatele {name}?",
       "deleteMessage": "Účet, data, obrázky a soubory tohoto uživatele budou navždy smazány."
     },
+    "signIn": {
+      "title": "Přihlašování"
+    },
     "registration": {
       "title": "Registrace",
       "label": "Povolit komukoli vytvořit si účet",

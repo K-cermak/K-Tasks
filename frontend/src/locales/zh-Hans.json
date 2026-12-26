@@ -99,6 +99,9 @@
       "deleteTitle": "要删除 {name} 吗？",
       "deleteMessage": "其账号、数据、图片和文件将被永久删除。"
     },
+    "signIn": {
+      "title": "登录"
+    },
     "registration": {
       "title": "注册",
       "label": "允许任何人创建账号",

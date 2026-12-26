@@ -99,6 +99,9 @@
       "deleteTitle": "Ștergeți utilizatorul {name}?",
       "deleteMessage": "Contul, datele, imaginile și fișierele acestuia vor fi șterse definitiv."
     },
+    "signIn": {
+      "title": "Autentificare"
+    },
     "registration": {
       "title": "Înregistrare",
       "label": "Permiteți oricui să creeze un cont",

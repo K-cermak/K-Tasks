@@ -99,6 +99,9 @@
       "deleteTitle": "Vols suprimir {name}?",
       "deleteMessage": "El seu compte, dades, imatges i fitxers se suprimiran definitivament."
     },
+    "signIn": {
+      "title": "Inici de sessió"
+    },
     "registration": {
       "title": "Registre",
       "label": "Permet que qualsevol persona creï un compte",

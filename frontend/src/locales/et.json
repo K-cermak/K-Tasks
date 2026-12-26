@@ -99,6 +99,9 @@
       "deleteTitle": "Kas kustutada kasutaja {name}?",
       "deleteMessage": "Tema konto, andmed, pildid ja failid kustutatakse jäädavalt."
     },
+    "signIn": {
+      "title": "Sisselogimine"
+    },
     "registration": {
       "title": "Registreerimine",
       "label": "Luba kõigil konto luua",

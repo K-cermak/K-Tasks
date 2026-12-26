@@ -99,6 +99,9 @@
       "deleteTitle": "Delete {name}?",
       "deleteMessage": "Their account, data, images and files are deleted forever."
     },
+    "signIn": {
+      "title": "Sign-in"
+    },
     "registration": {
       "title": "Registration",
       "label": "Allow anyone to create an account",

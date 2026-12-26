@@ -99,6 +99,9 @@
       "deleteTitle": "Želite izbrisati račun {name}?",
       "deleteMessage": "Njihov račun, podatki, slike in datoteke bodo trajno izbrisani."
     },
+    "signIn": {
+      "title": "Prijava"
+    },
     "registration": {
       "title": "Registracija",
       "label": "Dovoli, da si račun ustvari kdor koli",

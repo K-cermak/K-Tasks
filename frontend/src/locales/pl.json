@@ -99,6 +99,9 @@
       "deleteTitle": "Usunąć użytkownika {name}?",
       "deleteMessage": "Konto, dane, obrazy i pliki tego użytkownika zostaną usunięte na zawsze."
     },
+    "signIn": {
+      "title": "Logowanie"
+    },
     "registration": {
       "title": "Rejestracja",
       "label": "Pozwól każdemu utworzyć konto",

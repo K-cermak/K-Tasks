@@ -89,7 +89,7 @@ test('a device in another time zone offers to switch the profile to it', async (
 })
 
 test('e-mail features appear once an admin sets up a mail server', async ({ browser }) => {
-  const { page } = await adminPage(browser)
+  const { page } = await adminPage(browser, 'email')
   const login = await browser.newPage()
   await login.goto('/login')
   await expect(login.getByText('Ask your administrator for a reset link')).toBeVisible()

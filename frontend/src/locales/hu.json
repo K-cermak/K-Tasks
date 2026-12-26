@@ -99,6 +99,9 @@
       "deleteTitle": "Törlöd ezt a felhasználót: {name}?",
       "deleteMessage": "A fiókja, az adatai, a képei és a fájljai véglegesen törlődnek."
     },
+    "signIn": {
+      "title": "Bejelentkezés"
+    },
     "registration": {
       "title": "Regisztráció",
       "label": "Bárki létrehozhat fiókot",

@@ -99,6 +99,9 @@
       "deleteTitle": "{name} を削除しますか？",
       "deleteMessage": "このユーザーのアカウント、データ、画像、ファイルが完全に削除されます。"
     },
+    "signIn": {
+      "title": "サインイン"
+    },
     "registration": {
       "title": "登録",
       "label": "誰でもアカウントを作成できるようにする",

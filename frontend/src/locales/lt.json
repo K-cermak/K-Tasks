@@ -99,6 +99,9 @@
       "deleteTitle": "Ištrinti naudotoją {name}?",
       "deleteMessage": "Naudotojo paskyra, duomenys, vaizdai ir failai bus ištrinti visam laikui."
     },
+    "signIn": {
+      "title": "Prisijungimas"
+    },
     "registration": {
       "title": "Registracija",
       "label": "Leisti bet kam susikurti paskyrą",

@@ -72,7 +72,7 @@ test('a web block shows an embedded page, opens a refusing one in a new window, 
   await expect(frame).toBeVisible()
 
   // Turned off by the admin: the block is a link, and the dialog no longer offers it.
-  const admin = await adminPage(browser)
+  const admin = await adminPage(browser, 'limits')
   try {
     await admin.page.getByTestId('web-blocks-toggle').click()
     await expect(admin.page.getByTestId('web-blocks-toggle')).toHaveAttribute(

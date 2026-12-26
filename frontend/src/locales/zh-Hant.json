@@ -99,6 +99,9 @@
       "deleteTitle": "要刪除 {name} 嗎？",
       "deleteMessage": "其帳戶、資料、圖片和檔案將遭到永久刪除。"
     },
+    "signIn": {
+      "title": "登入"
+    },
     "registration": {
       "title": "註冊",
       "label": "允許任何人建立帳戶",

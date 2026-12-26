@@ -99,6 +99,9 @@
       "deleteTitle": "Vil du slette {name}?",
       "deleteMessage": "Personens konto, data, billeder og filer slettes permanent."
     },
+    "signIn": {
+      "title": "Login"
+    },
     "registration": {
       "title": "Registrering",
       "label": "Tillad alle at oprette en konto",

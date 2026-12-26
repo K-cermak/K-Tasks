@@ -99,6 +99,9 @@
       "deleteTitle": "Hapus {name}?",
       "deleteMessage": "Akun, data, gambar, dan file milik pengguna ini akan dihapus selamanya."
     },
+    "signIn": {
+      "title": "Masuk"
+    },
     "registration": {
       "title": "Pendaftaran",
       "label": "Izinkan siapa saja membuat akun",

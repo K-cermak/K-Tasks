@@ -99,6 +99,9 @@
       "deleteTitle": "{name} verwijderen?",
       "deleteMessage": "Het account, de gegevens, de afbeeldingen en de bestanden van deze persoon worden definitief verwijderd."
     },
+    "signIn": {
+      "title": "Aanmelden"
+    },
     "registration": {
       "title": "Registratie",
       "label": "Iedereen mag een account maken",

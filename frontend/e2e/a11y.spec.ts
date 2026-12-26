@@ -33,6 +33,33 @@ async function expectAccessible(page: Page, where: string): Promise<void> {
   expect.soft(found, found.join('\n')).toEqual([])
 }
 
+// Each tab of the administration, with what shows that it has loaded: a Save button is disabled
+// until its settings arrive, and axe must not catch it turning on.
+const ADMIN: [string, (page: Page) => Promise<void>][] = [
+  [
+    '/admin/users',
+    (page) => expect(page.getByTestId('users').getByRole('listitem').first()).toBeVisible(),
+  ],
+  [
+    '/admin/sign-in',
+    (page) =>
+      expect(
+        page.getByTestId('captcha-settings').getByRole('button', { name: 'Save' }),
+      ).toBeVisible(),
+  ],
+  [
+    '/admin/limits',
+    (page) =>
+      expect(page.getByTestId('instance-limits').getByRole('textbox').first()).not.toHaveValue(''),
+  ],
+  [
+    '/admin/email',
+    (page) =>
+      expect(page.getByTestId('smtp-settings').getByRole('button', { name: 'Save' })).toBeEnabled(),
+  ],
+  ['/admin/instance', (page) => expect(page.getByTestId('instance-status')).toBeVisible()],
+]
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`the main screens pass an accessibility check in the ${colorScheme} theme`, async ({
     browser,
@@ -71,10 +98,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
       '/settings/tokens',
       '/settings/storage',
       '/settings/device',
-      '/admin',
     ]) {
       await page.goto(path)
       await expect(page.locator('main, [role=main]').first()).toBeVisible()
+      await expectAccessible(page, path)
+    }
+    for (const [path, loaded] of ADMIN) {
+      await page.goto(path)
+      await loaded(page)
       await expectAccessible(page, path)
     }
 

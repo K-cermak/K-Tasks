@@ -12,7 +12,7 @@ async function saveCaptcha(page: Page, provider: string): Promise<void> {
 }
 
 test('with ALTCHA on, signing in needs the solved check', async ({ browser }) => {
-  const { page, context } = await adminPage(browser)
+  const { page, context } = await adminPage(browser, 'sign-in')
   await saveCaptcha(page, 'altcha')
   try {
     const visitor = await browser.newContext()

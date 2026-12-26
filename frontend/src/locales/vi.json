@@ -99,6 +99,9 @@
       "deleteTitle": "Xóa {name}?",
       "deleteMessage": "Tài khoản, dữ liệu, hình ảnh và tệp của họ sẽ bị xóa vĩnh viễn."
     },
+    "signIn": {
+      "title": "Đăng nhập"
+    },
     "registration": {
       "title": "Đăng ký",
       "label": "Cho phép bất kỳ ai tạo tài khoản",
