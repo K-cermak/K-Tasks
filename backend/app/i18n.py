@@ -12,14 +12,14 @@ if TYPE_CHECKING:
     from app.models import User
 
 LOCALES_DIR = Path(__file__).resolve().parent / "locales"
+# The files are looked up by name rather than built from the locale, which comes from the user.
+_FILES = {path.stem: path for path in LOCALES_DIR.glob("*.json")}
 
 
 @cache
 def _messages(locale: str) -> dict[str, Any]:
-    path = LOCALES_DIR / f"{locale}.json"
-    if not path.is_file() or not path.resolve().is_relative_to(LOCALES_DIR):
-        return {}
-    return json.loads(path.read_text())
+    path = _FILES.get(locale)
+    return json.loads(path.read_text()) if path else {}
 
 
 def _lookup(messages: dict[str, Any], key: str) -> str | None:
