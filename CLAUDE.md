@@ -1,6 +1,6 @@
 # K-Tasks
 
-A self-hosted, open-source app for datasets and overview pages: small Notion-like databases (to-do lists, shopping, books, films, a wishlist, recipes, projects) shown as lists, tables, boards and galleries, and pages that lay them out in rows and columns of blocks. Installable on phones as a PWA with full offline editing. It is the third app of the owner's family, after K-Notes (quick notes) and K-Calendar (events in time), and sits between them: longer-running things and overviews. "K-Tasks" is a working name. It lives only in `branding.json`; never hard-code it anywhere else.
+A self-hosted, open-source app for datasets and overview pages: small databases (to-do lists, shopping, books, films, a wishlist, recipes, projects) shown as lists, tables, boards and galleries, and pages that lay them out in rows and columns of blocks. Installable on phones as a PWA with full offline editing. It is the third app of the owner's family, after K-Notes (quick notes) and K-Calendar (events in time), and sits between them: longer-running things and overviews. The app name lives only in `branding.json`; never hard-code it anywhere else.
 
 Read `docs/SPEC.md` before writing code. It is the product and architecture specification and the source of truth for behaviour, the data model and the sync protocol.
 
@@ -8,12 +8,21 @@ The decisions in the SPEC were made with the project owner. Do not swap out the 
 
 ## Sibling projects
 
-K-Tasks starts as a copy of K-Notes 0.4.1 and takes reminders, e-mail and newer UI components from K-Calendar 0.4.1. Both sit next to this repository:
+K-Notes, K-Calendar and K-Tasks are one family of apps by the same owner, built on one shared core. The repositories sit side by side, each with its website next to it:
 
-- `../K-Notes`: the architecture, sync engine, accounts, admin, captcha, PWA, gestures, shared design files. Its `docs/SPEC.md` is the reference wherever this SPEC says "as in K-Notes".
-- `../K-Calendar`: reminders (Web Push, e-mail, the background loop), SMTP in the admin, time zone in the profile, `UiSheet`, `UiMenu`, `focus.ts`, the 13-hue palette, server-side locale files.
+| Directories | What it is |
+| --- | --- |
+| `../K-Notes`, `../K-Notes Web` | quick notes, offline with sync; the shared core started here |
+| `../K-Calendar`, `../K-Calendar Web` | events in time, changed only when online; reminders, e-mail and the background loop started here |
+| `../K-Tasks`, `../K-Tasks Web` | datasets and overview pages, offline with sync; the core of K-Notes with reminders and e-mail from K-Calendar |
 
-Port, don't reinvent. When you change something that also exists in a sibling (the shared CSS files, auth, sheets, gestures), keep the behaviour the same unless the SPEC says otherwise.
+All three share accounts, sign-in, two-step verification, OIDC, invites, API tokens, the administration, the captcha, the PWA shell, gestures, the components in `frontend/src/components/ui`, the design files `tokens.css`, `base.css` and `ui.css`, the `just` recipes, CI, the release process and the structure of the README and the website. K-Notes and K-Tasks also share the offline sync engine (outbox, merge, blobs). K-Calendar and K-Tasks also share reminders, Web Push, SMTP, the time zone in the profile, the 13-hue palette and the server-side locale files.
+
+Port, don't reinvent. When you change something shared, keep the behaviour the same in every sibling that has it, unless a SPEC says otherwise: make the change there too when the owner asks for it, and otherwise say which siblings still need it. Each SPEC stays the source of truth for its own app; where one says "as in K-Notes", the K-Notes SPEC is the reference.
+
+The websites are small PHP pages on the Enplated Framework, with their texts in `lang/en.json`; each has its own git repository on `main`.
+
+Local test ports stay apart so the apps can be tested side by side: K-Notes uses 18000 for Playwright and 18200 for screenshots, K-Calendar 18100 and 18200, K-Tasks 18400, 18450 and 18322 for `just test-sync`. K-Notes and K-Calendar share 18200, so do not render their screenshots at the same time.
 
 ## Stack
 
@@ -30,6 +39,7 @@ Use the current stable release of each dependency and check its documentation ra
 branding.json        app name, short name, description, theme and launch screen colours
 Dockerfile
 docker-compose.yml   example deployment
+SECURITY.md          how to report a vulnerability
 justfile
 backend/
   alembic/
@@ -40,7 +50,7 @@ backend/
     scheduler.py     the background loop: reminders, trash purge, nightly cleanup
     models/          SQLAlchemy models
     schemas/         Pydantic request and response models
-    api/             routers (auth, sync, blobs, admin, tokens, me, push, datasets, items)
+    api/             routers (auth, oidc, me, sync, blobs, tasks, weather, admin, public)
     services/        business logic; merge/ is the single write path (batch, values, conversions,
                      layout), notify/ sends push and e-mail
     locales/         texts written by the server: e-mail, push, the first dataset and page
@@ -67,7 +77,7 @@ frontend/
 shared/fixtures/     test vectors read by both pytest and Vitest (value conversions, moves between datasets)
 docs/                SPEC.md
 Images/              logo artwork, README and website screenshots, published on the CDN; ignored by git
-private/             the owner's notes, the build plan and the mockups; ignored by git, never commit or publish it
+private/             the owner's notes, release notes and the mockups; ignored by git, never commit or publish it
 ```
 
 ## Conventions
@@ -82,10 +92,10 @@ private/             the owner's notes, the build plan and the mockups; ignored 
 - Views are evaluated only in `src/query/`, as pure functions without Vue or Dexie. The server never filters or sorts for the interface.
 - Every database query for user data is scoped to the current user. A resource that belongs to someone else returns 404, not 403. Every new endpoint gets a test where user B tries to reach user A's data.
 - Backend layering: routers in `app/api` stay thin, logic lives in `app/services`, routers do not query the database directly.
-- Migrations: every schema change is an Alembic migration, and a released migration is never edited. Until the first release the app is deployed nowhere, so the existing migrations are changed in place instead of adding new ones.
+- Migrations: every schema change is a new Alembic migration. A released migration is never edited.
 - The frontend never hand-writes API types. They come from `just api-types`.
 - API errors have one shape: a machine-readable code and a message.
-- The look is specified in SPEC section 12 and built into `tokens.css` and `ui.css`, which come from K-Notes and stay plain CSS so they can be kept in step with it. Use the `.ui-*` classes before styling an element by hand. Colours come from the tokens and the palette only, corners are square, and surfaces are separated by hairlines rather than shadows.
+- The look is specified in SPEC section 12 and built into `tokens.css` and `ui.css`, which come from K-Notes and stay plain CSS so they can be kept in step with K-Notes and K-Calendar. Use the `.ui-*` classes before styling an element by hand. Colours come from the tokens and the palette only, corners are square, and surfaces are separated by hairlines rather than shadows.
 - Backend: `ruff` for lint and format, `pyright` for types. Frontend: `eslint`, `prettier`, `vue-tsc`.
 - Commits: small, one logical change each, in the form `type: Message.` with a capital letter after the colon and a full stop at the end, e.g. `feat: Add the board layout.` Types: `feat`, `fix`, `test`, `docs`, `chore`, `ci`. Commit to the active branch, including `main`, unless told otherwise.
 
@@ -108,7 +118,7 @@ just icons            # render the PWA icons in frontend/public and the e-mail l
 just screenshots      # render the README and website screenshots into Images/ from the built image
 ```
 
-Toolchain: Python 3.15 (`backend/.python-version`), Node 26 (`.node-version`), pnpm 12, TypeScript 6. Playwright needs `pnpm exec playwright install chromium` once. Ports: Playwright uses 18400 and the screenshots 18450, so K-Tasks never collides with K-Notes (18000, 18200) or K-Calendar (18100, 18200). The environment gotchas (OneDrive, `python -m uvicorn`, the iOS simulator) are in `private/Notes.md`.
+Toolchain: Python 3.15 (`backend/.python-version`), Node 26 (`.node-version`), pnpm 12, TypeScript 6. Playwright needs `pnpm exec playwright install chromium` once. The environment gotchas (OneDrive, `python -m uvicorn`, the iOS simulator) are in `private/Notes.md`.
 
 ## Releases
 
