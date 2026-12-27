@@ -3,7 +3,7 @@
 # The build output is plain JS and CSS, so it is built once on the native platform, not under emulation.
 FROM --platform=$BUILDPLATFORM node:26-slim AS frontend
 WORKDIR /app/frontend
-RUN npm install -g pnpm@12.28.0
+RUN npm install -g pnpm@12.31.0
 COPY frontend/package.json frontend/pnpm-lock.yaml frontend/pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY branding.json /app/
