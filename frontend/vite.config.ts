@@ -6,7 +6,7 @@ import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite'
 import { VitePWA } from 'vite-plugin-pwa'
-import { thirdPartyNotices } from './scripts/thirdPartyNotices'
+import { thirdPartyNotices } from './scripts/thirdPartyNotices.ts'
 
 const brandingPath = fileURLToPath(new URL('../branding.json', import.meta.url))
 const branding = JSON.parse(readFileSync(brandingPath, 'utf8')) as Record<string, string>
