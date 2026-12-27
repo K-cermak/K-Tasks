@@ -6,6 +6,7 @@ import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { thirdPartyNotices } from './scripts/thirdPartyNotices'
 
 const brandingPath = fileURLToPath(new URL('../branding.json', import.meta.url))
 const branding = JSON.parse(readFileSync(brandingPath, 'utf8')) as Record<string, string>
@@ -25,12 +26,18 @@ function brandingHtml(): Plugin {
   }
 }
 
+const notices = thirdPartyNotices({
+  // vue-draggable-plus is pinned, so the SortableJS it carries stays this version.
+  inlined: { 'vue-draggable-plus': ['scripts/notices/sortablejs.txt'] },
+})
+
 export default defineConfig({
   plugins: [
     vue(),
     tailwindcss(),
     VueI18nPlugin({ include: [fileURLToPath(new URL('./src/locales/*.json', import.meta.url))] }),
     brandingHtml(),
+    notices.app,
     VitePWA({
       // injectManifest: the worker has code of its own, for push notifications (SPEC 15).
       strategies: 'injectManifest',
@@ -66,6 +73,7 @@ export default defineConfig({
         ],
       },
       injectManifest: {
+        buildPlugins: { vite: [notices.serviceWorker] },
         globPatterns: ['**/*.{js,css,html,woff2,png,svg}'],
         // The captcha frame's Content-Security-Policy depends on its query, so it always comes from
         // the server rather than from a cached copy.
@@ -89,11 +97,11 @@ export default defineConfig({
   },
   server: {
     fs: { allow: ['..'] },
-    proxy: { '/api': 'http://localhost:8000' },
+    proxy: { '/api': 'http://localhost:8000', '/third-party-notices.txt': 'http://localhost:8000' },
   },
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
     setupFiles: ['fake-indexeddb/auto'],
   },
 })

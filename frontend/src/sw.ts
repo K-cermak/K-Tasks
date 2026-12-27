@@ -17,7 +17,7 @@ precacheAndRoute(self.__WB_MANIFEST)
 cleanupOutdatedCaches()
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL('/index.html'), {
-    denylist: [/^\/api\//, /^\/captcha\.html/],
+    denylist: [/^\/api\//, /^\/captcha\.html/, /^\/third-party-notices\.txt/],
   }),
 )
 

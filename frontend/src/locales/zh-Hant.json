@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "安全性"
+    },
+    "about": {
+      "title": "關於",
+      "madeBy": "由 {author}（{company}）開發，以 MIT 授權條款作為自由開源軟體發布。",
+      "website": "網站",
+      "source": "GitHub 上的原始碼",
+      "report": "回報問題",
+      "notices": "第三方軟體聲明",
+      "description": "可離線使用、在你的裝置之間同步的自架清單、工作與總覽頁面。",
+      "inspired": "靈感來自 Google Tasks 與 Notion。與 Google 或 Notion Labs 無關聯，也未獲得其認可。"
     }
   },
   "search": {

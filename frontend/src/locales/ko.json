@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "보안"
+    },
+    "about": {
+      "title": "정보",
+      "madeBy": "제작: {author}({company}). MIT 라이선스에 따른 자유 오픈 소스 소프트웨어로 공개되었습니다.",
+      "website": "웹사이트",
+      "source": "GitHub의 소스 코드",
+      "report": "문제 신고",
+      "notices": "타사 소프트웨어 고지",
+      "description": "오프라인에서도 작동하고 기기 간에 동기화되는 자체 호스팅 목록, 작업, 개요 페이지.",
+      "inspired": "Google Tasks와 Notion에서 영감을 받았습니다. Google 또는 Notion Labs와 제휴하거나 그 보증을 받지 않았습니다."
     }
   },
   "search": {

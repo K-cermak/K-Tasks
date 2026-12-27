@@ -2,6 +2,8 @@
   "name": "K-Tasks",
   "short_name": "K-Tasks",
   "description": "Self-hosted datasets, tasks and overview pages with offline sync",
+  "website": "https://k-tasks.karlosoft.com/",
+  "repository": "https://github.com/K-cermak/K-Tasks",
   "theme_color": "#171717",
   "background_color": "#ffffff"
 }

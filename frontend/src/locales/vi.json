@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Bảo mật"
+    },
+    "about": {
+      "title": "Giới thiệu",
+      "madeBy": "Được tạo bởi {author} ({company}) và phát hành dưới dạng phần mềm tự do, mã nguồn mở theo giấy phép MIT.",
+      "website": "Trang web",
+      "source": "Mã nguồn trên GitHub",
+      "report": "Báo cáo sự cố",
+      "notices": "Thông báo về phần mềm bên thứ ba",
+      "description": "Danh sách, công việc và trang tổng quan tự lưu trữ, hoạt động ngoại tuyến và đồng bộ giữa các thiết bị của bạn.",
+      "inspired": "Lấy cảm hứng từ Google Tasks và Notion. Không liên kết với Google hay Notion Labs và không được họ bảo trợ."
     }
   },
   "search": {

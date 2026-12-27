@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Sikkerhet"
+    },
+    "about": {
+      "title": "Om",
+      "madeBy": "Laget av {author} ({company}) og utgitt som fri programvare med åpen kildekode under MIT-lisensen.",
+      "website": "Nettsted",
+      "source": "Kildekode på GitHub",
+      "report": "Rapporter et problem",
+      "notices": "Merknader om tredjepartsprogramvare",
+      "description": "Selvhostede lister, oppgaver og oversiktssider som fungerer frakoblet og synkroniseres mellom enhetene dine.",
+      "inspired": "Inspirert av Google Tasks og Notion. Ikke tilknyttet eller godkjent av Google eller Notion Labs."
     }
   },
   "search": {

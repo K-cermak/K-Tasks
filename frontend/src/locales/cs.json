@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Zabezpečení"
+    },
+    "about": {
+      "title": "O aplikaci",
+      "madeBy": "Vytvořil {author} ({company}). Aplikace je svobodný software s otevřeným zdrojovým kódem pod licencí MIT.",
+      "website": "Web",
+      "source": "Zdrojový kód na GitHubu",
+      "report": "Nahlásit problém",
+      "notices": "Licence softwaru třetích stran",
+      "description": "Seznamy, úkoly a přehledové stránky na vlastním serveru, které fungují offline a synchronizují se mezi vašimi zařízeními.",
+      "inspired": "Inspirováno aplikacemi Google Tasks a Notion. Není nijak spojeno se společnostmi Google ani Notion Labs ani jimi podporováno."
     }
   },
   "search": {

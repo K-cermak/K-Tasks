@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Sauga"
+    },
+    "about": {
+      "title": "Apie",
+      "madeBy": "Sukūrė {author} ({company}). Išleista kaip laisva atvirojo kodo programinė įranga pagal MIT licenciją.",
+      "website": "Svetainė",
+      "source": "Išeitinis kodas „GitHub“ svetainėje",
+      "report": "Pranešti apie problemą",
+      "notices": "Trečiųjų šalių programinės įrangos pranešimai",
+      "description": "Jūsų pačių serveryje laikomi sąrašai, užduotys ir apžvalgos puslapiai, kurie veikia neprisijungus ir sinchronizuojami tarp jūsų įrenginių.",
+      "inspired": "Įkvėpta „Google Tasks“ ir „Notion“. Nesusijusi su „Google“ ar „Notion Labs“ ir jų nepatvirtinta."
     }
   },
   "search": {

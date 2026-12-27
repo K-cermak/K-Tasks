@@ -1,3 +1,4 @@
 from importlib.metadata import version
 
-VERSION = version("tasks-backend")
+PACKAGE = "tasks-backend"
+VERSION = version(PACKAGE)

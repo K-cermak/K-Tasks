@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "安全"
+    },
+    "about": {
+      "title": "关于",
+      "madeBy": "由 {author}（{company}）开发，以 MIT 许可证作为自由开源软件发布。",
+      "website": "网站",
+      "source": "GitHub 上的源代码",
+      "report": "报告问题",
+      "notices": "第三方软件声明",
+      "description": "可离线使用、在你的设备之间同步的自托管列表、任务和概览页。",
+      "inspired": "灵感来自 Google Tasks 和 Notion。与 Google 或 Notion Labs 无关联，也未获得其认可。"
     }
   },
   "search": {

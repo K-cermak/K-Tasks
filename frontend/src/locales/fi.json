@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Suojaus"
+    },
+    "about": {
+      "title": "Tietoja",
+      "madeBy": "Tekijä: {author} ({company}). Julkaistu vapaana avoimen lähdekoodin ohjelmistona MIT-lisenssillä.",
+      "website": "Verkkosivusto",
+      "source": "Lähdekoodi GitHubissa",
+      "report": "Ilmoita ongelmasta",
+      "notices": "Kolmansien osapuolten ohjelmistojen ilmoitukset",
+      "description": "Omalla palvelimella toimivat listat, tehtävät ja yleiskatsaussivut, jotka toimivat offline-tilassa ja synkronoituvat laitteidesi välillä.",
+      "inspired": "Google Tasksin ja Notionin inspiroima. Ei yhteydessä Googleen tai Notion Labsiin eikä niiden hyväksymä."
     }
   },
   "search": {

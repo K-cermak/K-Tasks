@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Security"
+    },
+    "about": {
+      "title": "About",
+      "madeBy": "Made by {author} ({company}) and released as free, open-source software under the MIT license.",
+      "website": "Website",
+      "source": "Source code on GitHub",
+      "report": "Report a problem",
+      "notices": "Third-party notices",
+      "description": "Self-hosted lists, tasks and overview pages that work offline and sync between your devices.",
+      "inspired": "Inspired by Google Tasks and Notion. Not affiliated with or endorsed by Google or Notion Labs."
     }
   },
   "search": {

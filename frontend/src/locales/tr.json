@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Güvenlik"
+    },
+    "about": {
+      "title": "Hakkında",
+      "madeBy": "{author} ({company}) tarafından geliştirildi ve MIT lisansıyla özgür, açık kaynaklı yazılım olarak yayımlandı.",
+      "website": "Web sitesi",
+      "source": "GitHub’daki kaynak kodu",
+      "report": "Sorun bildir",
+      "notices": "Üçüncü taraf yazılım bildirimleri",
+      "description": "Kendi sunucunuzda barındırılan, çevrimdışı çalışan ve cihazlarınız arasında eşitlenen listeler, görevler ve genel bakış sayfaları.",
+      "inspired": "Google Tasks ve Notion’dan esinlenmiştir. Google veya Notion Labs ile bağlantılı değildir ve onlar tarafından desteklenmemektedir."
     }
   },
   "search": {

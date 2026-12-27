@@ -105,6 +105,11 @@ export const router = createRouter({
           name: 'settings-device',
           component: () => import('@/views/settings/DeviceSettings.vue'),
         },
+        {
+          path: 'about',
+          name: 'settings-about',
+          component: () => import('@/views/settings/AboutSettings.vue'),
+        },
       ],
     },
     {

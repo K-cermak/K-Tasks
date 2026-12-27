@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Keamanan"
+    },
+    "about": {
+      "title": "Tentang",
+      "madeBy": "Dibuat oleh {author} ({company}) dan dirilis sebagai perangkat lunak bebas dan sumber terbuka dengan lisensi MIT.",
+      "website": "Situs web",
+      "source": "Kode sumber di GitHub",
+      "report": "Laporkan masalah",
+      "notices": "Pemberitahuan perangkat lunak pihak ketiga",
+      "description": "Daftar, tugas, dan halaman ringkasan yang di-host sendiri, berfungsi secara offline, dan tersinkron di antara perangkat Anda.",
+      "inspired": "Terinspirasi oleh Google Tasks dan Notion. Tidak berafiliasi dengan atau didukung oleh Google maupun Notion Labs."
     }
   },
   "search": {

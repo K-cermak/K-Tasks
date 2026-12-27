@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Seguretat"
+    },
+    "about": {
+      "title": "Quant a",
+      "madeBy": "Creat per {author} ({company}) i publicat com a programari lliure i de codi obert amb la llicència MIT.",
+      "website": "Lloc web",
+      "source": "Codi font a GitHub",
+      "report": "Informa d’un problema",
+      "notices": "Avisos de programari de tercers",
+      "description": "Llistes, tasques i pàgines de resum autoallotjades que funcionen sense connexió i se sincronitzen entre els teus dispositius.",
+      "inspired": "Inspirat en Google Tasks i Notion. Sense cap relació amb Google ni Notion Labs ni avalat per ells."
     }
   },
   "search": {

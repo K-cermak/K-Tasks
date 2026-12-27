@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Sécurité"
+    },
+    "about": {
+      "title": "À propos",
+      "madeBy": "Créé par {author} ({company}) et publié en tant que logiciel libre et open source sous licence MIT.",
+      "website": "Site web",
+      "source": "Code source sur GitHub",
+      "report": "Signaler un problème",
+      "notices": "Mentions des logiciels tiers",
+      "description": "Des listes, des tâches et des pages de synthèse auto-hébergées qui fonctionnent hors ligne et se synchronisent entre vos appareils.",
+      "inspired": "Inspiré de Google Tasks et de Notion. Sans lien avec Google ni Notion Labs et non approuvé par eux."
     }
   },
   "search": {

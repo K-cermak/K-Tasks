@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Drošība"
+    },
+    "about": {
+      "title": "Par lietotni",
+      "madeBy": "Izstrādājis {author} ({company}). Publicēta kā brīva atvērtā koda programmatūra ar MIT licenci.",
+      "website": "Tīmekļa vietne",
+      "source": "Pirmkods vietnē GitHub",
+      "report": "Ziņot par problēmu",
+      "notices": "Trešo pušu programmatūras paziņojumi",
+      "description": "Saraksti, uzdevumi un pārskata lapas jūsu pašu serverī, kas darbojas bezsaistē un tiek sinhronizētas starp jūsu ierīcēm.",
+      "inspired": "Iedvesmojusies no Google Tasks un Notion. Nav saistīta ar Google vai Notion Labs, un tie to neatbalsta."
     }
   },
   "search": {

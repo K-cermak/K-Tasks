@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Varnost"
+    },
+    "about": {
+      "title": "O aplikaciji",
+      "madeBy": "Avtor: {author} ({company}). Izdano kot prosto odprtokodno programje z licenco MIT.",
+      "website": "Spletno mesto",
+      "source": "Izvorna koda na GitHubu",
+      "report": "Prijavite težavo",
+      "notices": "Obvestila o programski opremi tretjih oseb",
+      "description": "Seznami, opravila in pregledne strani na lastnem strežniku, ki delujejo brez povezave in se sinhronizirajo med vašimi napravami.",
+      "inspired": "Navdih sta Google Tasks in Notion. Ni povezano z Googlom ali Notion Labs in ga ta podjetja ne podpirajo."
     }
   },
   "search": {

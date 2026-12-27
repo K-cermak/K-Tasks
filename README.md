@@ -259,6 +259,10 @@ Open http://localhost:5173 exactly: `127.0.0.1` is a different address to the br
 
 How it is built and why is described in [docs/SPEC.md](docs/SPEC.md). See [CONTRIBUTING.md](CONTRIBUTING.md) before sending changes.
 
+## Third-party software
+
+K-Tasks is built on open-source libraries and the Geist typeface. Their licenses and copyright notices are listed in the app under Settings → About → Third-party notices, and at `/third-party-notices.txt` on every instance. The list is generated when the image is built.
+
 ## Security
 
 Please report vulnerabilities privately, not in public issues. How to do it is described in [SECURITY.md](SECURITY.md).

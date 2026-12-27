@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Seguridad"
+    },
+    "about": {
+      "title": "Acerca de",
+      "madeBy": "Creado por {author} ({company}) y publicado como software libre y de código abierto con la licencia MIT.",
+      "website": "Sitio web",
+      "source": "Código fuente en GitHub",
+      "report": "Informar de un problema",
+      "notices": "Avisos de software de terceros",
+      "description": "Listas, tareas y páginas de resumen autoalojadas que funcionan sin conexión y se sincronizan entre tus dispositivos.",
+      "inspired": "Inspirado en Google Tasks y Notion. Sin relación con Google ni Notion Labs ni respaldado por ellos."
     }
   },
   "search": {

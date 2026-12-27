@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Beveiliging"
+    },
+    "about": {
+      "title": "Over",
+      "madeBy": "Gemaakt door {author} ({company}) en uitgebracht als vrije, opensourcesoftware onder de MIT-licentie.",
+      "website": "Website",
+      "source": "Broncode op GitHub",
+      "report": "Een probleem melden",
+      "notices": "Kennisgevingen voor software van derden",
+      "description": "Zelfgehoste lijsten, taken en overzichtspagina’s die offline werken en tussen je apparaten synchroniseren.",
+      "inspired": "Geïnspireerd door Google Tasks en Notion. Niet verbonden aan of goedgekeurd door Google of Notion Labs."
     }
   },
   "search": {

@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Securitate"
+    },
+    "about": {
+      "title": "Despre",
+      "madeBy": "Creat de {author} ({company}) și publicat ca software liber și open source sub licența MIT.",
+      "website": "Site web",
+      "source": "Cod sursă pe GitHub",
+      "report": "Raportați o problemă",
+      "notices": "Notificări privind software-ul terț",
+      "description": "Liste, sarcini și pagini de ansamblu găzduite pe propriul server, care funcționează offline și se sincronizează între dispozitivele dvs.",
+      "inspired": "Inspirat de Google Tasks și Notion. Nu este afiliat cu Google sau Notion Labs și nu este susținut de acestea."
     }
   },
   "search": {

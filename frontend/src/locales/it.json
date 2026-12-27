@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Sicurezza"
+    },
+    "about": {
+      "title": "Informazioni",
+      "madeBy": "Creato da {author} ({company}) e rilasciato come software libero e open source con licenza MIT.",
+      "website": "Sito web",
+      "source": "Codice sorgente su GitHub",
+      "report": "Segnala un problema",
+      "notices": "Avvisi sul software di terze parti",
+      "description": "Liste, attività e pagine di riepilogo in self-hosting che funzionano offline e si sincronizzano tra i tuoi dispositivi.",
+      "inspired": "Ispirato a Google Tasks e Notion. Non affiliato né approvato da Google o Notion Labs."
     }
   },
   "search": {

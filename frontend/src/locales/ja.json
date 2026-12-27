@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "セキュリティ"
+    },
+    "about": {
+      "title": "このアプリについて",
+      "madeBy": "制作：{author}（{company}）。MIT ライセンスの自由なオープンソースソフトウェアとして公開されています。",
+      "website": "ウェブサイト",
+      "source": "GitHub のソースコード",
+      "report": "問題を報告",
+      "notices": "サードパーティソフトウェアに関する通知",
+      "description": "オフラインでも使え、デバイス間で同期される、セルフホスト型のリスト、タスク、概要ページ。",
+      "inspired": "Google Tasks と Notion に着想を得ています。Google や Notion Labs とは提携しておらず、その承認も受けていません。"
     }
   },
   "search": {

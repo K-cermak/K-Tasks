@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Sikkerhed"
+    },
+    "about": {
+      "title": "Om",
+      "madeBy": "Lavet af {author} ({company}) og udgivet som fri, open source-software under MIT-licensen.",
+      "website": "Websted",
+      "source": "Kildekode på GitHub",
+      "report": "Rapportér et problem",
+      "notices": "Meddelelser om tredjepartssoftware",
+      "description": "Selvhostede lister, opgaver og oversigtssider, der virker offline og synkroniseres mellem dine enheder.",
+      "inspired": "Inspireret af Google Tasks og Notion. Ikke tilknyttet eller godkendt af Google eller Notion Labs."
     }
   },
   "search": {

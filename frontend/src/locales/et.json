@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Turvalisus"
+    },
+    "about": {
+      "title": "Teave",
+      "madeBy": "Autor {author} ({company}). Avaldatud vaba avatud lähtekoodiga tarkvarana MIT-litsentsi all.",
+      "website": "Veebisait",
+      "source": "Lähtekood GitHubis",
+      "report": "Teata probleemist",
+      "notices": "Kolmandate osapoolte tarkvara teatised",
+      "description": "Oma serveris majutatud loendid, ülesanded ja ülevaatelehed, mis töötavad võrguta ja sünkroonitakse sinu seadmete vahel.",
+      "inspired": "Inspireeritud Google Tasksist ja Notionist. Ei ole seotud Google’i ega Notion Labsiga ega nende heaks kiidetud."
     }
   },
   "search": {

@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Biztonság"
+    },
+    "about": {
+      "title": "Névjegy",
+      "madeBy": "Készítette: {author} ({company}). Szabad, nyílt forráskódú szoftverként jelent meg MIT-licenc alatt.",
+      "website": "Weboldal",
+      "source": "Forráskód a GitHubon",
+      "report": "Probléma jelentése",
+      "notices": "Harmadik féltől származó szoftverek közleményei",
+      "description": "Saját szerveren futó listák, feladatok és áttekintő oldalak, amelyek offline is működnek, és szinkronizálódnak az eszközeid között.",
+      "inspired": "A Google Tasks és a Notion ihlette. Nem kapcsolódik a Google-höz vagy a Notion Labshoz, és ők nem támogatják."
     }
   },
   "search": {

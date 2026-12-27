@@ -434,6 +434,16 @@
     },
     "security": {
       "title": "Sigurnost"
+    },
+    "about": {
+      "title": "O aplikaciji",
+      "madeBy": "Autor: {author} ({company}). Objavljeno kao slobodni softver otvorenog koda pod licencom MIT.",
+      "website": "Web-stranica",
+      "source": "Izvorni kod na GitHubu",
+      "report": "Prijavite problem",
+      "notices": "Obavijesti o softveru trećih strana",
+      "description": "Popisi, zadaci i pregledne stranice na vlastitom poslužitelju koji rade izvanmrežno i sinkroniziraju se između vaših uređaja.",
+      "inspired": "Inspirirano aplikacijama Google Tasks i Notion. Nije povezano s Googleom ni Notion Labsom niti ga oni podržavaju."
     }
   },
   "search": {
