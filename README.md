@@ -28,7 +28,7 @@ Self-hosted datasets and overview pages: small databases such as a to-do list, a
 ## Features
 
 - Datasets with the properties you choose: text, number, checkbox, date, select, multi-select, status, rating, link, e-mail, phone, and the created, edited and completed times. Items have notes, subtasks, images and files.
-- Four layouts with filters, sorts, grouping and calculations: a list in the manner of Google Tasks, a table, a board and a gallery.
+- Four layouts with filters, sorts, grouping and calculations: a list inspired by Google Tasks, a table, a board and a gallery.
 - Pages of rows and columns of blocks: datasets, Today, Upcoming and Starred, headings, text, links, images, dividers, embedded web pages, clocks and the weather (from [Open-Meteo](https://open-meteo.com/), asked by the server).
 - Today, Upcoming and Starred across all datasets; reminders by Web Push and e-mail.
 - Drag to reorder, select several items for bulk actions, archive, trash with Undo, and search across all datasets that ignores case and accents.
@@ -267,3 +267,6 @@ Please report vulnerabilities privately, not in public issues. How to do it is d
 
 MIT, see [LICENSE.md](LICENSE.md).
 
+<br>
+
+<sub>K-Tasks is an independent project inspired by Google Tasks and Notion. It is not affiliated with, endorsed by or sponsored by Google or Notion Labs. Google Tasks is a trademark of Google LLC; Notion is a trademark of Notion Labs, Inc.</sub>

@@ -12,7 +12,7 @@ K-Tasks is built from a copy of K-Notes 0.4.1 and keeps its architecture, sync p
 
 - Datasets: flat databases (no nesting), created empty or from a template, with user-defined properties of the types in section 4.3. Every item has a title and a star; one property can mark items as done and one date property can be their due date (section 4.4).
 - Items with notes (rich text with lists), one level of subtasks, images and files.
-- Four layouts for showing a dataset: list (in the manner of Google Tasks), table, board and gallery, each with filters, sorts, grouping, visible properties and calculations.
+- Four layouts for showing a dataset: list (inspired by Google Tasks), table, board and gallery, each with filters, sorts, grouping, visible properties and calculations.
 - Pages: rows of up to four columns, each column a stack of blocks, rearranged by dragging. Block kinds: dataset, heading, text, link, image, divider, web page.
 - A dataset library: every dataset can also be opened on a screen of its own.
 - Three fixed screens across all datasets: Today, Upcoming and Starred.
@@ -40,7 +40,7 @@ Do not build these, and do not add hooks or abstractions in anticipation of them
 
 ### Look and feel
 
-The same visual design as K-Notes and K-Calendar (section 12, Visual design). Behaviour models: the list layout and the item checkbox follow Google Tasks; datasets, properties, view settings, tables, boards and galleries follow Notion's databases; pages follow Notion's columns; the shell, the gallery, sheets and gestures follow K-Notes. Do not use Google's or Notion's names, logos or typefaces.
+The same visual design as K-Notes and K-Calendar (section 12, Visual design). The behaviour is inspired by familiar apps: the list layout and the item checkbox by Google Tasks; datasets, properties, view settings, tables, boards and galleries by Notion's databases; pages by Notion's columns. The shell, the gallery, sheets and gestures follow K-Notes. Do not use Google's or Notion's names, logos or typefaces.
 
 The name lives only in `branding.json` at the repository root (app name, short name, description, theme colour, and the background colour of the launch screen); the backend, the frontend and the web manifest read it from there. The icon is the mark from the owner's logo, kept in `frontend/public/icon.svg` as the favicon, the source of the PWA icons and the e-mail logo, and the logo in the top bar and drawer; the app shows it next to the name rather than using the wordmark. As a picture the icon is exempt from the colour rules of section 12. The source artwork and the wordmark versions are kept outside the repository and published on a CDN for the README and the website.
 
