@@ -99,7 +99,7 @@ Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max
 BlobHash = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 Mime = Annotated[str, StringConstraints(max_length=128, pattern=r"^[a-z0-9.+-]+/[a-z0-9.+-]+$")]
 Pixels = Annotated[int, Field(ge=1, le=100_000)]
-HttpUrl = Annotated[str, StringConstraints(max_length=2048, pattern=r"^https?://[^\s/?#]+[^\s]*$")]
+HttpUrl = Annotated[str, StringConstraints(max_length=2048, pattern=r"^https?://[^\s/?#]\S*$")]
 
 
 # The fields a client may set on each entity. A field left out of an op is not in model_fields_set;

@@ -51,7 +51,9 @@ class OptionSink(Protocol):
 
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _DATE_TIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$")
-_URL = re.compile(r"^https?://[^\s/?#]+\S*$")
+# One host character is enough: with `+` it would overlap with \S*, and a long string that does not
+# match would take quadratic time.
+_URL = re.compile(r"^https?://[^\s/?#]\S*$")
 _EMAIL = re.compile(r"^[^\s@]+@[^\s@]+$")
 _PHONE = re.compile(r"^[0-9 +\-()./]+$")
 _NUMBER = re.compile(r"^[+-]?[0-9]+([.,][0-9]+)?$")

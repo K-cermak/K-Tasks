@@ -51,7 +51,9 @@ export interface OptionSink {
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 const DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/
-const URL_PATTERN = /^https?:\/\/[^\s/?#]+\S*$/
+// One host character is enough: with `+` it would overlap with \S*, and a long string that does not
+// match would take quadratic time.
+const URL_PATTERN = /^https?:\/\/[^\s/?#]\S*$/
 const EMAIL = /^[^\s@]+@[^\s@]+$/
 const PHONE = /^[0-9 +\-().\/]+$/
 const NUMBER = /^[+-]?[0-9]+([.,][0-9]+)?$/
