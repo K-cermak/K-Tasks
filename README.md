@@ -259,6 +259,11 @@ Open http://localhost:5173 exactly: `127.0.0.1` is a different address to the br
 
 How it is built and why is described in [docs/SPEC.md](docs/SPEC.md). See [CONTRIBUTING.md](CONTRIBUTING.md) before sending changes.
 
+## Security
+
+Please report vulnerabilities privately, not in public issues. How to do it is described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT, see [LICENSE.md](LICENSE.md).
+
