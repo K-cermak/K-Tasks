@@ -44,23 +44,33 @@ export const useSessionStore = defineStore('session', () => {
     })
   }
 
+  // The steps that read the profile and write it back run one after another: a change made between
+  // the two would be lost.
+  let turn: Promise<unknown> = Promise.resolve()
+  function inTurn<T>(step: () => Promise<T>): Promise<T> {
+    const result = turn.then(step)
+    turn = result.catch(() => undefined)
+    return result
+  }
   // What was changed here since the profile was last asked for.
   let changed: ProfileUpdate = {}
 
   /**
-   * The server's profile under the changes made here: those still waiting to be sent, and those
-   * sent while the answer was on its way, which it may not have yet.
+   * Adopts the server's profile under the changes made here: those still waiting to be sent, and
+   * those sent while the answer was on its way, which it may not have yet.
    */
-  async function fetchProfile(): Promise<Me> {
+  async function adoptProfile(): Promise<void> {
     changed = {}
     const me = await call(() => api.GET('/api/v1/me'))
-    const pending = (await getMeta<ProfileUpdate>(db, PENDING_PROFILE)) ?? {}
-    return { ...me, ...pending, ...changed } as Me
+    await inTurn(async () => {
+      const pending = (await getMeta<ProfileUpdate>(db, PENDING_PROFILE)) ?? {}
+      if (!(await signedIn({ ...me, ...pending, ...changed } as Me))) user.value = null
+    })
   }
 
   async function load(): Promise<void> {
     try {
-      if (!(await signedIn(await fetchProfile()))) user.value = null
+      await adoptProfile()
       offline.value = false
     } catch (e) {
       if (!isFailure(e)) throw e
@@ -91,7 +101,7 @@ export const useSessionStore = defineStore('session', () => {
 
   async function verify(): Promise<void> {
     try {
-      if (!(await signedIn(await fetchProfile()))) user.value = null
+      await adoptProfile()
       offline.value = false
     } catch (e) {
       if (!isFailure(e)) throw e
@@ -148,28 +158,49 @@ export const useSessionStore = defineStore('session', () => {
    * database and goes out with the next successful sync (SPEC 9, Visual design).
    */
   async function updateProfile(patch: ProfileUpdate): Promise<void> {
-    if (!user.value) return
-    changed = { ...changed, ...patch }
-    // Stored before it is shown, so a reload right after the change cannot lose it.
-    const pending = { ...((await getMeta<ProfileUpdate>(db, PENDING_PROFILE)) ?? {}), ...patch }
-    await setMeta(db, PENDING_PROFILE, pending)
-    // Plain all the way down: IndexedDB cannot store Vue's reactive proxies.
-    const next = { ...toRaw(user.value), ...patch } as Me
-    await rememberUser(db, next)
-    user.value = next
+    await inTurn(async () => {
+      if (!user.value) return
+      changed = { ...changed, ...patch }
+      // Stored before it is shown, so a reload right after the change cannot lose it.
+      const pending = { ...((await getMeta<ProfileUpdate>(db, PENDING_PROFILE)) ?? {}), ...patch }
+      await setMeta(db, PENDING_PROFILE, pending)
+      // Plain all the way down: IndexedDB cannot store Vue's reactive proxies.
+      const next = { ...toRaw(user.value), ...patch } as Me
+      await rememberUser(db, next)
+      user.value = next
+    })
     await sendProfile()
   }
 
-  async function sendProfile(): Promise<void> {
+  /** Drops the changes just sent, unless more have joined them meanwhile. */
+  function forgetPending(sent: ProfileUpdate): Promise<void> {
+    return inTurn(async () => {
+      const pending = await getMeta<ProfileUpdate>(db, PENDING_PROFILE)
+      if (JSON.stringify(pending) === JSON.stringify(sent)) await db.meta.delete(PENDING_PROFILE)
+    })
+  }
+
+  /**
+   * Sends the waiting changes, one request at a time: both a change and the next sync ask for it,
+   * and a request overtaken by a newer one would put the old value back.
+   */
+  let sending: Promise<void> = Promise.resolve()
+  function sendProfile(): Promise<void> {
+    const result = sending.then(sendPending)
+    sending = result.catch(() => undefined)
+    return result
+  }
+
+  async function sendPending(): Promise<void> {
     const pending = await getMeta<ProfileUpdate>(db, PENDING_PROFILE)
     if (!pending) return
     try {
       await call(() => api.PATCH('/api/v1/me', { body: pending }))
-      await db.meta.delete(PENDING_PROFILE)
+      await forgetPending(pending)
     } catch (e) {
       if (!isFailure(e)) throw e
       // Kept for the next attempt; a refused value is dropped so it does not block later changes.
-      if (e.status !== null && e.status !== 401) await db.meta.delete(PENDING_PROFILE)
+      if (e.status !== null && e.status !== 401) await forgetPending(pending)
     }
   }
 

@@ -68,7 +68,7 @@ describe('session start', () => {
   it('keeps a change made while the profile was being fetched', async () => {
     await rememberUser(db, me)
     let answer: (value: unknown) => void = () => {}
-    vi.spyOn(api, 'GET').mockReturnValue(new Promise((resolve) => (answer = resolve)) as never)
+    vi.spyOn(api, 'GET').mockReturnValue(new Promise((resolve) => (answer = resolve)))
     vi.spyOn(api, 'PATCH').mockResolvedValue(respond(200, me) as never)
     const session = useSessionStore()
     await session.start()
@@ -78,6 +78,33 @@ describe('session start', () => {
     answer(respond(200, me))
     await vi.waitFor(() => expect(session.offline).toBe(false))
     expect(session.user).toMatchObject({ hidden_screens: ['today'], theme: 'dark' })
+  })
+
+  it('sends profile changes one request at a time', async () => {
+    await rememberUser(db, me)
+    vi.spyOn(api, 'GET').mockReturnValue(new Promise(() => {}))
+    const answers: (() => void)[] = []
+    const patch = vi.spyOn(api, 'PATCH').mockImplementation((() => {
+      return new Promise((resolve) => answers.push(() => resolve(respond(200, me))))
+    }) as never)
+    const session = useSessionStore()
+    await session.start()
+    const first = session.updateProfile({ hidden_screens: ['today'] })
+    await vi.waitFor(() => expect(patch).toHaveBeenCalledTimes(1))
+    // The sync finishing asks for the same change again, and another one is made.
+    const again = session.sendProfile()
+    const second = session.updateProfile({ hidden_screens: ['today', 'starred'] })
+    await vi.waitFor(() => expect(session.user?.hidden_screens).toHaveLength(2))
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    expect(patch).toHaveBeenCalledTimes(1)
+    answers[0]!()
+    await vi.waitFor(() => expect(patch).toHaveBeenCalledTimes(2))
+    expect(patch.mock.calls[1]![1]).toMatchObject({
+      body: { hidden_screens: ['today', 'starred'] },
+    })
+    answers[1]!()
+    await Promise.all([first, again, second])
+    expect(patch).toHaveBeenCalledTimes(2)
   })
 
   it('waits for the server when nothing is cached', async () => {
