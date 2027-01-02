@@ -56,6 +56,53 @@ def test_rejects_everything_else(bad: dict[str, Any]) -> None:
         RichDoc.model_validate(bad)
 
 
+def _marked(*marks: dict[str, Any]) -> dict[str, Any]:
+    text = {"type": "text", "text": "x", "marks": list(marks)}
+    return {"type": "doc", "content": [{"type": "paragraph", "content": [text]}]}
+
+
+def test_accepts_colours_strikethrough_and_links() -> None:
+    doc = _marked(
+        {"type": "strike"},
+        {"type": "textColor", "attrs": {"color": "red"}},
+        {"type": "highlight", "attrs": {"color": "amber"}},
+        {"type": "link", "attrs": {"href": "https://example.com/a?b=1"}},
+    )
+    assert RichDoc.model_validate(doc).model_dump(exclude_none=True) == doc
+
+
+@pytest.mark.parametrize(
+    "mark",
+    [
+        {"type": "textColor", "attrs": {"color": "#ff0000"}},
+        {"type": "highlight"},
+        {"type": "link", "attrs": {"href": "javascript:alert(1)"}},
+        {"type": "link", "attrs": {"href": "https://example.com/" + "a" * 2048}},
+        {"type": "link", "attrs": {"href": "https://example.com", "target": "_top"}},
+    ],
+)
+def test_rejects_other_colours_and_addresses(mark: dict[str, Any]) -> None:
+    with pytest.raises(ValidationError):
+        RichDoc.model_validate(_marked(mark))
+
+
+def test_checklists_nest_with_other_lists() -> None:
+    def item(kind: str, text: str, *nested: dict[str, Any], **attrs: Any) -> dict[str, Any]:
+        paragraph = {"type": "paragraph", "content": [{"type": "text", "text": text}]}
+        return {"type": kind, "content": [paragraph, *nested], **({"attrs": attrs} if attrs else {})}
+
+    bullets = {"type": "bulletList", "content": [item("listItem", "whole")]}
+    tasks = {
+        "type": "taskList",
+        "content": [item("taskItem", "milk", bullets, checked=True), item("taskItem", "tea", checked=False)],
+    }
+    doc = RichDoc.model_validate({"type": "doc", "content": [tasks]})
+    assert doc.model_dump(exclude_none=True)["content"] == [tasks]
+    assert plain_text(doc) == "- [x] milk\n  - whole\n- [ ] tea"
+    with pytest.raises(ValidationError):
+        RichDoc.model_validate({"type": "doc", "content": [{**tasks, "content": [item("listItem", "x")]}]})
+
+
 def test_plain_text_round_trip() -> None:
     assert plain_text(from_plain_text("one\n\ntwo")) == "one\n\ntwo"
     assert from_plain_text("").content == []

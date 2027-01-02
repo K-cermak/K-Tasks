@@ -5,13 +5,14 @@ import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { update } from '@/db/repo'
 import { emptyDoc, type RichNode } from '@/db/richtext'
 import type { LocalBlock } from '@/db/schema'
+import { colorVar } from '@/palette'
 import NotesEditor from '@/components/items/NotesEditor.vue'
 import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 import IconColorPicker from '@/components/datasets/IconColorPicker.vue'
 
 /**
- * A heading, or text in the format of the notes, edited in place while the page is edited and
- * read-only while it is viewed (SPEC 7.4).
+ * A heading, or text in the format of the notes, edited in place while the page is edited. While
+ * it is viewed they are read-only, except a text set to stay editable (SPEC 7.4).
  */
 const props = defineProps<{ block: LocalBlock; editing: boolean }>()
 const { t } = useI18n()
@@ -47,6 +48,17 @@ const color = computed({
   get: () => props.block.color ?? 'graphite',
   set: (value) => void update('block', props.block.id, { color: value }),
 })
+
+const readonly = computed(() => !props.editing && !props.block.always_edit)
+const tint = computed(() =>
+  props.block.background
+    ? {
+        background: `color-mix(in srgb, ${colorVar(props.block.background)} 14%, var(--bg))`,
+        // On the tint the accent alone would be too faint to read.
+        '--link': 'color-mix(in srgb, var(--accent) 60%, var(--ink))',
+      }
+    : undefined,
+)
 </script>
 
 <template>
@@ -78,8 +90,11 @@ const color = computed({
     :id="block.id"
     entity="block"
     class="w-full min-w-0"
+    :class="block.background && ['px-3 pt-3', readonly && 'pb-3']"
+    :style="tint"
     :body="(block.body ?? emptyDoc()) as unknown as RichNode"
-    :readonly="!editing"
+    :readonly="readonly"
+    tickable
     :label="t('pages.kinds.text')"
     :placeholder="t('pages.textPlaceholder')"
     testid="text-block"

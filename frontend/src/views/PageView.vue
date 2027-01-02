@@ -942,7 +942,9 @@ const label = (block: LocalBlock) =>
                             ? $t('pages.editWeb')
                             : block.kind === 'divider'
                               ? $t('pages.editDivider')
-                              : undefined
+                              : block.kind === 'text'
+                                ? $t('pages.editText')
+                                : undefined
                       "
                       @move="(c) => command(block.id, c)"
                       @remove="remove(block)"

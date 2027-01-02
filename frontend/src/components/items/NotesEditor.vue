@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, shallowRef, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { JSONContent } from '@tiptap/core'
 import { Editor, EditorContent } from '@tiptap/vue-3'
+import { ExternalLink, Pencil } from '@lucide/vue'
 import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { limitLists, type RichNode } from '@/db/richtext'
 import { update } from '@/db/repo'
-import { noteExtensions } from '@/editor/extensions'
+import { linkAtCaret, noteExtensions } from '@/editor/extensions'
 import FormatMenu from './FormatMenu.vue'
+import LinkDialog from './LinkDialog.vue'
 
 /**
  * Rich text in Tiptap (SPEC 4.5): an item's notes or a text block's body, saved as typed; edits
@@ -19,6 +21,8 @@ const props = withDefaults(
     id: string
     body: RichNode
     readonly?: boolean
+    /** Whether a checklist can be ticked while the text is read-only. */
+    tickable?: boolean
     label?: string
     placeholder?: string
     testid?: string
@@ -46,12 +50,19 @@ function content(doc: RichNode): JSONContent {
 
 const editor = shallowRef(
   new Editor({
-    extensions: noteExtensions(props.placeholder ?? t('items.notesPlaceholder')),
+    extensions: noteExtensions(props.placeholder ?? t('items.notesPlaceholder'), {
+      label: t('items.done'),
+      tickable: () => props.tickable,
+    }),
     content: content(props.body),
     editable: !props.readonly,
     // Tiptap would add a <style> element, which the Content Security Policy blocks; main.css has the rules.
     injectCSS: false,
-    onUpdate: () => schedule(),
+    onUpdate: ({ editor: current }) => {
+      schedule()
+      // Ticked while reading: one click rather than typing, so nothing more is worth waiting for.
+      if (!current.isEditable) flush()
+    },
     onFocus: () => (focused = true),
     onBlur: () => {
       focused = false
@@ -91,6 +102,10 @@ onBeforeUnmount(() => {
   flush()
   editor.value.destroy()
 })
+
+const linking = ref(false)
+// A click in a text being written places the caret, so the link there is offered beside the formats.
+const link = computed(() => (props.readonly ? null : linkAtCaret(editor.value)))
 </script>
 
 <template>
@@ -100,10 +115,34 @@ onBeforeUnmount(() => {
          The menu renders no element of its own to take the classes. -->
     <div
       v-if="!readonly"
-      class="flex self-start"
+      class="flex max-w-full items-center gap-1 self-start"
       :class="formatWhenActive && !within && !formatOpen && 'invisible'"
     >
-      <FormatMenu v-model:open="formatOpen" :editor="editor" />
+      <FormatMenu v-model:open="formatOpen" :editor="editor" @link="linking = true" />
+      <template v-if="link && within">
+        <a
+          :href="link.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex min-h-9 min-w-0 items-center gap-1.5 text-label text-muted hover:text-ink"
+          data-testid="link-open"
+        >
+          <ExternalLink :size="14" class="shrink-0" />
+          <span class="truncate">{{ link.href }}</span>
+        </a>
+        <button
+          v-if="link.own"
+          type="button"
+          class="ui-icon-button size-8"
+          :aria-label="$t('pages.editLink')"
+          :title="$t('pages.editLink')"
+          data-testid="link-edit"
+          @click="linking = true"
+        >
+          <Pencil :size="14" />
+        </button>
+      </template>
     </div>
+    <LinkDialog v-if="!readonly" v-model:open="linking" :editor="editor" />
   </div>
 </template>

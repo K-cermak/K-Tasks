@@ -219,6 +219,8 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `precision` | string | Countdown blocks: `days`, `minutes` or `seconds` |
 | `yearly` | bool | Countdown blocks: whether the date comes back every year |
 | `show_date` | bool | Countdown blocks: whether the date shows under the count; default true |
+| `background` | string | Text blocks: a palette key, or empty for none |
+| `always_edit` | bool | Text blocks: whether the text is edited while viewing too; default false |
 
 ### 4.2 Non-synced server tables
 
@@ -265,7 +267,7 @@ A role pointing at a deleted property is treated as unset and cleared (section 5
 
 ### 4.5 Rich text
 
-`body` (an item's notes, a text block's text) is a Tiptap (ProseMirror) JSON document restricted to the K-Notes schema (`doc`, `paragraph`, `heading` level 1 or 2, `text`, `hardBreak`, marks `bold`, `italic`, `underline`) plus `bulletList`, `orderedList` (with `start`) and `listItem` (a paragraph followed by at most one nested list), nested at most three levels. Typing `- `, `* ` or `1. ` at the start of a paragraph starts a list; Tab and Shift+Tab nest and un-nest; Enter on an empty item leaves the list. Links are not stored; URLs are detected at render time. The server validates the document with Pydantic and rejects anything else; the client renders only through Tiptap or a small JSON walker. Never store or render HTML strings. Both sides can turn a document into plain text (search, the REST API).
+`body` (an item's notes, a text block's text) is a Tiptap (ProseMirror) JSON document restricted to the K-Notes schema (`doc`, `paragraph`, `heading` level 1 or 2, `text`, `hardBreak`, marks `bold`, `italic`, `underline`) plus the marks `strike`, `textColor` and `highlight` (each with `color`, a palette key) and `link` (with `href`, an `http` or `https` address of at most 2048 characters), and the nodes `bulletList`, `orderedList` (with `start`), `listItem`, `taskList` and `taskItem` (with `checked`). An item of any list is a paragraph followed by at most one nested list of any kind; lists nest at most three levels. Typing `- `, `* `, `1. ` or `[ ] ` at the start of a paragraph starts a list; Tab and Shift+Tab nest and un-nest; Enter on an empty item leaves the list. Backspace at the start of a paragraph below a list joins it to the last item, an empty one just goes, and two lists of one kind that meet this way become one. A link has its own text and is made from the format menu, which adds a missing `https://`; an address written in the text (`http://`, `https://` or `www.`) shows as a link without being stored as one. A link opens with a click while reading and with Ctrl or Cmd and a click while writing, where the link at the caret is also offered under the text. (Colours, strikethrough, links and checklists decided by the owner on 2027-01-02.) The server validates the document with Pydantic and rejects anything else; the client renders only through Tiptap or a small JSON walker. Never store or render HTML strings. Both sides can turn a document into plain text (search, the REST API).
 
 ### 4.6 Ordering
 
@@ -471,7 +473,7 @@ When the block's dataset is in the trash, the block shows its name with "In the 
 
 ### 7.4 Heading and text blocks
 
-A heading (weight 600, one step above body text) and a text block in the format and editor of the notes (section 4.5, with its format menu), both edited in place in editing mode and read-only while viewing. No border. (Rich text decided by the owner on 2026-12-26.)
+A heading (weight 600, one step above body text) and a text block in the format and editor of the notes (section 4.5, with its format menu), both edited in place in editing mode and read-only while viewing; the checkboxes of a checklist work in both. No border. A text block may have a background (`background`, a palette key shown as a light tint) and may stay editable while viewing (`always_edit`, off by default); both are chosen when adding it and changed with Edit in its menu. (Rich text decided by the owner on 2026-12-26, the background and editing while viewing on 2027-01-02.)
 
 ### 7.5 Link block
 

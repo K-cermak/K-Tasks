@@ -192,6 +192,8 @@ class Block(Synced, ViewFields, Base):
     precision: Mapped[str] = mapped_column(String(8))
     yearly: Mapped[bool]
     show_date: Mapped[bool]
+    background: Mapped[str] = mapped_column(String(16))
+    always_edit: Mapped[bool]
 
 
 SYNCED_MODELS = (Dataset, Property, Option, Item, Attachment, Page, Row, Column, Block)

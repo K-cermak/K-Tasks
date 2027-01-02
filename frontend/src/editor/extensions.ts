@@ -1,22 +1,24 @@
-import { Extension, type Extensions } from '@tiptap/core'
+import { Extension, getMarkRange, type Editor, type Extensions } from '@tiptap/core'
 import Bold from '@tiptap/extension-bold'
 import Document from '@tiptap/extension-document'
 import HardBreak from '@tiptap/extension-hard-break'
 import Heading from '@tiptap/extension-heading'
 import Italic from '@tiptap/extension-italic'
-import { BulletList, ListItem, ListKeymap, OrderedList } from '@tiptap/extension-list'
+import { BulletList, ListItem, ListKeymap, OrderedList, TaskList } from '@tiptap/extension-list'
 import Paragraph from '@tiptap/extension-paragraph'
 import Text from '@tiptap/extension-text'
 import Underline from '@tiptap/extension-underline'
 import { Placeholder, UndoRedo } from '@tiptap/extensions'
-import type { Node as PmNode } from '@tiptap/pm/model'
+import type { Mark as PmMark, Node as PmNode } from '@tiptap/pm/model'
 import { isHistoryTransaction as isHistory } from '@tiptap/pm/history'
 import { Plugin, PluginKey, TextSelection } from '@tiptap/pm/state'
 import { Mapping } from '@tiptap/pm/transform'
 import { Decoration, DecorationSet } from '@tiptap/pm/view'
-import { MAX_LIST_DEPTH } from '@/db/richtext'
+import { LISTS, MAX_LIST_DEPTH } from '@/db/richtext'
+import { Highlight, Link, Strike, TextColor } from './marks'
+import { TaskItem } from './tasks'
 
-const LISTS = new Set(['bulletList', 'orderedList'])
+const ITEMS = new Set(['listItem', 'taskItem'])
 
 /** How many lists deep a node's own content goes. */
 function nestedDepth(node: PmNode): number {
@@ -41,12 +43,12 @@ const ListDepth = Extension.create({
         for (let d = $from.depth; d > 0; d--) {
           const node = $from.node(d)
           if (LISTS.has(node.type.name)) lists += 1
-          if (!item && node.type.name === 'listItem') item = node
+          if (!item && ITEMS.has(node.type.name)) item = node
         }
         if (!item) return false
         // Swallowed rather than passed on, so Tab never leaves the notes for the next field.
         return lists + 1 + nestedDepth(item) > MAX_LIST_DEPTH ||
-          !editor.can().sinkListItem('listItem')
+          !editor.can().sinkListItem(item.type.name)
           ? true
           : false
       },
@@ -123,21 +125,23 @@ const ListJoin = Extension.create({
   },
 })
 
-const URL_PATTERN = /\b(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]'])/g
+const isLink = (mark: PmMark) => mark.type.name === 'link'
+
+const URL_PATTERN = /\b((?:https?:\/\/|www\.)[^\s<>"]+[^\s<>".,;:!?)\]'])/g
 
 /** The web addresses in a text, as [start, end) offsets; trailing punctuation stays outside. */
 export function findUrls(text: string): { start: number; end: number; url: string }[] {
   return [...text.matchAll(URL_PATTERN)].map((match) => ({
     start: match.index,
     end: match.index + match[0].length,
-    url: match[0],
+    url: match[0].startsWith('www.') ? `https://${match[0]}` : match[0],
   }))
 }
 
 function linkDecorations(doc: PmNode): DecorationSet {
   const decorations: Decoration[] = []
   doc.descendants((node, pos) => {
-    if (!node.isText) return
+    if (!node.isText || node.marks.some(isLink)) return
     for (const { start, end, url } of findUrls(node.text ?? '')) {
       decorations.push(
         Decoration.inline(pos + start, pos + end, {
@@ -145,7 +149,7 @@ function linkDecorations(doc: PmNode): DecorationSet {
           href: url,
           target: '_blank',
           rel: 'noopener noreferrer',
-          class: 'text-accent underline underline-offset-2',
+          class: 'rich-link',
         }),
       )
     }
@@ -153,8 +157,25 @@ function linkDecorations(doc: PmNode): DecorationSet {
   return DecorationSet.create(doc, decorations)
 }
 
+/** The link the caret is in: one with its own text, or an address in the text. */
+export function linkAtCaret(
+  editor: Editor,
+): { href: string; own?: { from: number; to: number } } | null {
+  const { $from, empty } = editor.state.selection
+  // Also right after a link, where typing goes on without it and the mark is not active.
+  const range = getMarkRange($from, editor.schema.marks.link!)
+  const mark = range && editor.state.doc.nodeAt(range.from)?.marks.find(isLink)
+  if (mark) return { href: mark.attrs.href as string, own: range }
+  if (!empty || !$from.parent.isTextblock) return null
+  const text = $from.parent.textBetween(0, $from.parent.content.size, undefined, '\ufffc')
+  const found = findUrls(text).find(
+    ({ start, end }) => start <= $from.parentOffset && $from.parentOffset <= end,
+  )
+  return found ? { href: found.url } : null
+}
+
 /**
- * Links are not stored; web addresses in the text are shown as links (SPEC 4.5). They open with a
+ * Web addresses in the text are shown as links without storing one (SPEC 4.5). All links open with a
  * click while reading, and with Ctrl or Cmd held while writing, where a click places the caret.
  */
 const LinkDetect = Extension.create({
@@ -189,11 +210,15 @@ const LinkDetect = Extension.create({
 })
 
 /**
- * Exactly the schema the server accepts (SPEC 4.5): K-Notes' text plus lists whose items are a
- * paragraph and at most one nested list, and ordered lists with only a start. Pasted content
+ * Exactly the schema the server accepts (SPEC 4.5): K-Notes' text plus the marks of
+ * marks.ts and lists whose items are a paragraph and at most one nested list. Pasted content
  * outside it is reduced to these nodes by ProseMirror's schema.
  */
-export function noteExtensions(placeholder: string): Extensions {
+export function noteExtensions(
+  placeholder: string,
+  /** The label of an empty checklist item, and whether items can be ticked while only reading. */
+  tasks: { label: string; tickable: () => boolean } = { label: '', tickable: () => true },
+): Extensions {
   return [
     Document,
     Paragraph,
@@ -203,6 +228,10 @@ export function noteExtensions(placeholder: string): Extensions {
     Bold,
     Italic,
     Underline,
+    Strike,
+    TextColor,
+    Highlight,
+    Link,
     BulletList,
     OrderedList.extend({
       addAttributes() {
@@ -210,7 +239,9 @@ export function noteExtensions(placeholder: string): Extensions {
         return { start: parent?.start ?? { default: 1 } }
       },
     }),
-    ListItem.extend({ content: 'paragraph (bulletList | orderedList)?' }),
+    ListItem.extend({ content: 'paragraph (bulletList | orderedList | taskList)?' }),
+    TaskList,
+    TaskItem.configure({ label: tasks.label, tickable: tasks.tickable }),
     ListKeymap,
     ListDepth,
     ListJoin,

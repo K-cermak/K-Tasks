@@ -272,6 +272,8 @@ class BlockFields(ViewSettings):
     precision: Literal["days", "minutes", "seconds"] = "days"
     yearly: bool = False
     show_date: bool = True
+    background: Color | Literal[""] = ""
+    always_edit: bool = False
 
 
 # Rows as a pull returns them: every column but the user and the field metadata.
@@ -410,6 +412,8 @@ class BlockRow(_Row, ViewRow):
     precision: str
     yearly: bool
     show_date: bool
+    background: str
+    always_edit: bool
 
 
 class Changes(BaseModel):

@@ -365,6 +365,7 @@ function onResizeMove(event: PointerEvent): void {
         :key="item.id"
         :body="item.body as unknown as RichNode"
         :readonly="trashed"
+        :tickable="!trashed"
       />
     </section>
 

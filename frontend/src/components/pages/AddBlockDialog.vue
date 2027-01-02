@@ -39,6 +39,7 @@ import type { Place } from '@/composables/useWeather'
 import { useSessionStore } from '@/stores/session'
 import type { TemperatureUnit } from '@/widgets/weather'
 import type { Precision } from '@/widgets/countdown'
+import HueRadio from '@/components/ui/HueRadio.vue'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import TimezoneSelect from '@/components/TimezoneSelect.vue'
 import PlaceSearch from './PlaceSearch.vue'
@@ -153,6 +154,8 @@ const yearly = ref(false)
 const showDate = ref(true)
 const icon = ref('hourglass')
 const color = ref('graphite')
+const background = ref('')
+const alwaysEdit = ref(false)
 const dividerStyle = ref<'line' | 'space'>('line')
 const dividerStyles = computed(() => [
   { value: 'line' as const, label: t('pages.dividerStyles.line') },
@@ -204,6 +207,13 @@ watch(open, (value) => {
     color.value = block.color
     return
   }
+  if (block?.kind === 'text') {
+    kind.value = 'text'
+    // A block saved here before these settings has neither.
+    background.value = block.background ?? ''
+    alwaysEdit.value = block.always_edit ?? false
+    return
+  }
   if (block?.kind === 'screen') {
     kind.value = 'screen'
     screen.value = (block.screen ?? 'today') as CrossKind
@@ -252,6 +262,8 @@ watch(open, (value) => {
   showDate.value = true
   icon.value = 'hourglass'
   color.value = 'graphite'
+  background.value = ''
+  alwaysEdit.value = false
   linkKind.value = 'page'
   linkTarget.value = library.pages[0]?.id ?? ''
   url.value = 'https://'
@@ -330,7 +342,7 @@ function fields(): Record<string, unknown> {
     case 'divider':
       return { kind: 'divider', style: dividerStyle.value, text: text.value.trim() }
     case 'text':
-      return { kind: 'text' }
+      return { kind: 'text', background: background.value, always_edit: alwaysEdit.value }
     case 'screen':
       return { kind: 'screen', screen: screen.value }
     case 'clock':
@@ -418,7 +430,9 @@ const tile =
                       ? 'pages.editWeather'
                       : editing.kind === 'countdown'
                         ? 'pages.editCountdown'
-                        : 'pages.editLink',
+                        : editing.kind === 'text'
+                          ? 'pages.editText'
+                          : 'pages.editLink',
           )
         : $t('pages.addTitle', { name: pageName })
     "
@@ -595,6 +609,17 @@ const tile =
         <span class="ui-label">{{ $t('pages.kinds.heading') }}</span>
         <input v-model="text" class="ui-input" maxlength="200" data-testid="block-text" />
       </label>
+
+      <template v-else-if="kind === 'text'">
+        <div class="ui-field">
+          <span class="ui-label">{{ $t('pages.background') }}</span>
+          <HueRadio v-model="background" class="flex-wrap" :label="$t('pages.background')" />
+        </div>
+        <label class="flex cursor-pointer items-center gap-3">
+          <UiCheckbox v-model="alwaysEdit" data-testid="always-edit" />
+          <span>{{ $t('pages.editWhileViewing') }}</span>
+        </label>
+      </template>
 
       <template v-else-if="kind === 'link'">
         <div class="ui-field">

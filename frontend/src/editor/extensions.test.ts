@@ -1,7 +1,7 @@
 import { Editor } from '@tiptap/core'
 import { afterEach, describe, expect, it } from 'vitest'
-import { limitLists, type RichNode } from '@/db/richtext'
-import { findUrls, noteExtensions } from './extensions'
+import { limitLists, plainText, type RichNode } from '@/db/richtext'
+import { findUrls, linkAtCaret, noteExtensions } from './extensions'
 
 let editor: Editor | null = null
 afterEach(() => editor?.destroy())
@@ -126,6 +126,9 @@ describe('links', () => {
       { start: 34, end: 47, url: 'http://x.test' },
     ])
     expect(findUrls('no link, example.com')).toEqual([])
+    expect(findUrls('www.example.com, www.')).toEqual([
+      { start: 0, end: 15, url: 'https://www.example.com' },
+    ])
   })
 
   it('shows them as links without storing a mark', () => {
@@ -139,6 +142,88 @@ describe('links', () => {
     expect(link?.getAttribute('href')).toBe('https://example.com')
     expect(link?.getAttribute('rel')).toBe('noopener noreferrer')
     expect(JSON.stringify(e.getJSON())).not.toContain('marks')
+  })
+})
+
+describe('marks', () => {
+  const marked = (type: string, attrs: Record<string, unknown>): RichNode => ({
+    type: 'doc',
+    content: [
+      { type: 'paragraph', content: [{ type: 'text', text: 'word', marks: [{ type, attrs }] }] },
+    ],
+  })
+
+  it('keeps a link with its own text, and says where the caret is', () => {
+    const doc = marked('link', { href: 'https://example.com' })
+    const e = make(doc)
+    expect(e.getJSON()).toEqual(doc)
+    expect(linkAtCaret(e)).toEqual({
+      href: 'https://example.com',
+      own: { from: 1, to: 5 },
+    })
+    e.commands.setContent('<p>see www.example.com</p>')
+    e.commands.setTextSelection(8)
+    expect(linkAtCaret(e)).toEqual({ href: 'https://www.example.com' })
+    e.commands.setTextSelection(2)
+    expect(linkAtCaret(e)).toBeNull()
+  })
+
+  it('takes only what the server accepts from pasted text', () => {
+    const e = make()
+    e.commands.setContent(
+      '<p><a href="javascript:alert(1)">a</a><a href="/b">b</a>' +
+        '<span data-span="url(x)">c</span><span style="color: red">d</span></p>',
+    )
+    expect(JSON.stringify(e.getJSON())).not.toContain('marks')
+    e.commands.setContent(
+      '<p><a href="https://example.com/x">a</a><mark data-mark="lime">b</mark></p>',
+    )
+    expect(e.getJSON().content?.[0]?.content?.map((n) => n.marks)).toEqual([
+      [{ type: 'link', attrs: { href: 'https://example.com/x' } }],
+      [{ type: 'highlight', attrs: { color: 'lime' } }],
+    ])
+  })
+})
+
+describe('checklists', () => {
+  const task = (text: string, checked: boolean, nested?: RichNode): RichNode => ({
+    ...item(text, nested),
+    type: 'taskItem',
+    attrs: { checked },
+  })
+  const tasks = (...items: RichNode[]): RichNode => ({ type: 'taskList', content: items })
+
+  it('start from "[ ] " and nest with Tab', () => {
+    const e = make()
+    type(e, '[ ] a')
+    key(e, 'Enter')
+    type(e, 'b')
+    expect(key(e, 'Tab')).toBe(true)
+    expect(e.getJSON().content?.[0]).toEqual(tasks(task('a', false, tasks(task('b', false)))))
+  })
+
+  it('tick while the text is read-only, unless they may not', () => {
+    for (const allowed of [true, false]) {
+      editor = new Editor({
+        extensions: noteExtensions('', { label: 'Done', tickable: () => allowed }),
+        content: { type: 'doc', content: [tasks(task('a', false))] },
+        editable: false,
+      })
+      const box = editor.view.dom.querySelector('input')!
+      expect(box.getAttribute('aria-label')).toBe('a')
+      // Not a click, which the editor would look up by its place on the screen.
+      box.checked = true
+      box.dispatchEvent(new Event('change'))
+      expect(box.checked).toBe(allowed)
+      expect(editor.getJSON().content?.[0]).toEqual(tasks(task('a', allowed)))
+    }
+  })
+
+  it('read as text with their boxes, and change kind when moved up into another list', () => {
+    const deep = tasks(task('c', true))
+    const doc = { type: 'doc', content: [bullets(item('a', tasks(task('b', false, deep))))] }
+    expect(plainText(doc)).toBe('- a\n  - [ ] b\n    - [x] c')
+    expect(limitLists(doc, 1).content).toEqual([bullets(item('a'), item('b'), item('c'))])
   })
 })
 

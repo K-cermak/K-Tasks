@@ -197,6 +197,16 @@ def test_a_block_shows_its_header_unless_told_otherwise(device: Device) -> None:
     assert device.row("blocks", block)["show_header"] is False
 
 
+def test_a_text_block_has_a_background_and_can_stay_editable(device: Device) -> None:
+    page, _, column = _layout(device)
+    block = device.create("block", {"page_id": page, "column_id": column, "position": "a0", "kind": "text"})
+    change = {"background": "amber", "always_edit": True}
+    assert device.push(device.op("block", block, change)) == ["applied"]
+    assert device.push(device.op("block", block, {"background": "#ffcc00"})) == ["rejected:invalid_field"]
+    device.pull()
+    assert {key: device.row("blocks", block)[key] for key in change} == change
+
+
 def test_a_countdown_block_has_a_date_and_how_it_counts(device: Device) -> None:
     page, _, column = _layout(device)
     block = device.create(

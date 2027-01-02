@@ -1355,6 +1355,10 @@ export interface components {
             yearly: boolean;
             /** Show Date */
             show_date: boolean;
+            /** Background */
+            background: string;
+            /** Always Edit */
+            always_edit: boolean;
         };
         /** CaptchaSettings */
         CaptchaSettings: {
