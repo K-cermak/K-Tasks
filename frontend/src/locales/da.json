@@ -343,6 +343,9 @@
       "emailRemindersHint": "Til {email} ud over notifikationerne.",
       "timezoneHint": "Forfaldsdatoer og påmindelser bruger denne zone."
     },
+    "preferences": {
+      "title": "Præferencer"
+    },
     "storage": {
       "title": "Lagerplads",
       "intro": "Teksten i dine datasæt og sider, dine billeder og dine filer, inklusive papirkurven."

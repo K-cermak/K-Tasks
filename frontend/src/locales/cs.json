@@ -343,6 +343,9 @@
       "emailRemindersHint": "Na adresu {email}, navíc k oznámením.",
       "timezoneHint": "Termíny a připomenutí používají toto časové pásmo."
     },
+    "preferences": {
+      "title": "Předvolby"
+    },
     "storage": {
       "title": "Úložiště",
       "intro": "Text vašich datasetů a stránek, vaše obrázky a soubory, včetně koše."

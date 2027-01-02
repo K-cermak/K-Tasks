@@ -94,6 +94,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       '/trash',
       '/search?q=accessible',
       '/settings/profile',
+      '/settings/preferences',
       '/settings/security',
       '/settings/tokens',
       '/settings/storage',

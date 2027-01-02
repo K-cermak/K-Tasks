@@ -343,6 +343,9 @@
       "emailRemindersHint": "A {email}, a més de les notificacions.",
       "timezoneHint": "Les dates de venciment i els recordatoris fan servir aquesta zona."
     },
+    "preferences": {
+      "title": "Preferències"
+    },
     "storage": {
       "title": "Emmagatzematge",
       "intro": "El text dels teus conjunts de dades i pàgines, les imatges i els fitxers, inclòs el que hi ha a la paperera."

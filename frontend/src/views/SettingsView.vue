@@ -5,10 +5,12 @@ import TabbedPage from '@/components/TabbedPage.vue'
 
 const { t } = useI18n()
 const tabs = computed(() =>
-  (['profile', 'security', 'tokens', 'storage', 'device', 'about'] as const).map((path) => ({
-    path,
-    label: t(`settings.${path}.title`),
-  })),
+  (['profile', 'preferences', 'security', 'tokens', 'storage', 'device', 'about'] as const).map(
+    (path) => ({
+      path,
+      label: t(`settings.${path}.title`),
+    }),
+  ),
 )
 </script>
 

@@ -343,6 +343,9 @@
       "emailRemindersHint": "Aadressile {email}, lisaks märguannetele.",
       "timezoneHint": "Tähtajad ja meeldetuletused kasutavad seda ajavööndit."
     },
+    "preferences": {
+      "title": "Eelistused"
+    },
     "storage": {
       "title": "Salvestusruum",
       "intro": "Sinu andmekogumite ja lehtede tekst, sinu pildid ja failid, sh prügikastis olevad."

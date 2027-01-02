@@ -343,6 +343,9 @@
       "emailRemindersHint": "Til {email}, i tillegg til varslene.",
       "timezoneHint": "Frister og påminnelser bruker denne sonen."
     },
+    "preferences": {
+      "title": "Preferanser"
+    },
     "storage": {
       "title": "Lagring",
       "intro": "Teksten i datasettene og sidene dine, bildene og filene dine, inkludert det som ligger i papirkurven."

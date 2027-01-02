@@ -343,6 +343,9 @@
       "emailRemindersHint": "Ke {email}, selain notifikasi.",
       "timezoneHint": "Tenggat dan pengingat memakai zona ini."
     },
+    "preferences": {
+      "title": "Preferensi"
+    },
     "storage": {
       "title": "Penyimpanan",
       "intro": "Teks dataset dan halaman Anda, gambar, serta file Anda, termasuk yang ada di sampah."

@@ -343,6 +343,9 @@
       "emailRemindersHint": "通知に加えて、{email} 宛てに送信します。",
       "timezoneHint": "期限とリマインダーにはこのタイムゾーンが使われます。"
     },
+    "preferences": {
+      "title": "環境設定"
+    },
     "storage": {
       "title": "ストレージ",
       "intro": "データセットとページのテキスト、画像、ファイルの合計です（ゴミ箱内のものを含みます）。"

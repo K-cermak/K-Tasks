@@ -343,6 +343,9 @@
       "emailRemindersHint": "Para {email}, além das notificações.",
       "timezoneHint": "Prazos e lembretes usam este fuso."
     },
+    "preferences": {
+      "title": "Preferências"
+    },
     "storage": {
       "title": "Armazenamento",
       "intro": "O texto dos seus conjuntos de dados e páginas, suas imagens e seus arquivos, incluindo o que está na lixeira."

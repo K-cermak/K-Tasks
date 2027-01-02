@@ -343,6 +343,9 @@
       "emailRemindersHint": "Đến {email}, ngoài thông báo.",
       "timezoneHint": "Ngày đến hạn và lời nhắc dùng múi giờ này."
     },
+    "preferences": {
+      "title": "Tùy chọn"
+    },
     "storage": {
       "title": "Bộ nhớ",
       "intro": "Nội dung văn bản của các bộ dữ liệu và trang, hình ảnh và tệp của bạn, bao gồm cả thùng rác."

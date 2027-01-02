@@ -343,6 +343,9 @@
       "emailRemindersHint": "La {email}, pe lângă notificări.",
       "timezoneHint": "Datele scadente și mementourile folosesc acest fus orar."
     },
+    "preferences": {
+      "title": "Preferințe"
+    },
     "storage": {
       "title": "Stocare",
       "intro": "Textul seturilor de date și al paginilor, imaginile și fișierele, inclusiv cele din coșul de gunoi."

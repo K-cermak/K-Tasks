@@ -343,6 +343,9 @@
       "emailRemindersHint": "Para {email}, além das notificações.",
       "timezoneHint": "As datas de vencimento e os lembretes usam este fuso horário."
     },
+    "preferences": {
+      "title": "Preferências"
+    },
     "storage": {
       "title": "Armazenamento",
       "intro": "O texto dos seus conjuntos de dados e páginas, as suas imagens e os seus ficheiros, incluindo o que está no lixo."

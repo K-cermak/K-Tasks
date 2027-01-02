@@ -343,6 +343,9 @@
       "emailRemindersHint": "Osoitteeseen {email} ilmoitusten lisäksi.",
       "timezoneHint": "Eräpäivät ja muistutukset käyttävät tätä aikavyöhykettä."
     },
+    "preferences": {
+      "title": "Mukautus"
+    },
     "storage": {
       "title": "Tallennustila",
       "intro": "Tietojoukkojesi ja sivujesi teksti, kuvasi ja tiedostosi, myös roskakorissa olevat."

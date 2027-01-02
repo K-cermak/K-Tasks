@@ -343,6 +343,9 @@
       "emailRemindersHint": "A {email}, oltre alle notifiche.",
       "timezoneHint": "Scadenze e promemoria usano questo fuso orario."
     },
+    "preferences": {
+      "title": "Preferenze"
+    },
     "storage": {
       "title": "Spazio di archiviazione",
       "intro": "Il testo dei tuoi dataset e delle tue pagine, le tue immagini e i tuoi file, compreso il contenuto del cestino."

@@ -343,6 +343,9 @@
       "emailRemindersHint": "Na {email}, uz obavijesti.",
       "timezoneHint": "Rokovi i podsjetnici koriste ovu zonu."
     },
+    "preferences": {
+      "title": "Prilagodba"
+    },
     "storage": {
       "title": "Pohrana",
       "intro": "Tekst vaših skupova podataka i stranica, slike i datoteke, uključujući sadržaj otpada."

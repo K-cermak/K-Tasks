@@ -343,6 +343,9 @@
       "emailRemindersHint": "À {email}, en plus des notifications.",
       "timezoneHint": "Les échéances et les rappels utilisent ce fuseau."
     },
+    "preferences": {
+      "title": "Préférences"
+    },
     "storage": {
       "title": "Stockage",
       "intro": "Le texte de vos jeux de données et de vos pages, vos images et vos fichiers, corbeille comprise."

@@ -343,6 +343,9 @@
       "emailRemindersHint": "Na adres {email}, oprócz powiadomień.",
       "timezoneHint": "Terminy i przypomnienia używają tej strefy."
     },
+    "preferences": {
+      "title": "Preferencje"
+    },
     "storage": {
       "title": "Miejsce na dane",
       "intro": "Tekst twoich zbiorów danych i stron, twoje obrazy i pliki, łącznie z zawartością kosza."

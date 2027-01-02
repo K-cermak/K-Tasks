@@ -86,6 +86,11 @@ export const router = createRouter({
           component: () => import('@/views/settings/ProfileSettings.vue'),
         },
         {
+          path: 'preferences',
+          name: 'settings-preferences',
+          component: () => import('@/views/settings/PreferencesSettings.vue'),
+        },
+        {
           path: 'security',
           name: 'settings-security',
           component: () => import('@/views/settings/SecuritySettings.vue'),

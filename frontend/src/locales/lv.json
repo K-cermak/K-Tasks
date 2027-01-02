@@ -343,6 +343,9 @@
       "emailRemindersHint": "Uz {email}, papildus paziņojumiem.",
       "timezoneHint": "Termiņiem un atgādinājumiem tiek izmantota šī josla."
     },
+    "preferences": {
+      "title": "Preferences"
+    },
     "storage": {
       "title": "Krātuve",
       "intro": "Jūsu datu kopu un lapu teksts, attēli un faili, ieskaitot miskastē esošos."

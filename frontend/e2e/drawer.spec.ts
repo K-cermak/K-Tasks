@@ -48,7 +48,7 @@ test('the app opens with what the profile says', async ({ browser }) => {
     await expect(page).toHaveURL(url)
   }
   const choose = async (value: string) => {
-    await page.goto('/settings/profile')
+    await page.goto('/settings/preferences')
     const saved = page.waitForResponse(
       (r) => r.url().endsWith('/api/v1/me') && r.request().method() === 'PATCH',
     )
@@ -81,7 +81,7 @@ test('Today, Upcoming and Starred can be left out of the drawer, on every device
     page.waitForResponse(
       (r) => r.url().endsWith('/api/v1/me') && r.request().method() === 'PATCH' && r.ok(),
     )
-  await page.goto('/settings/profile')
+  await page.goto('/settings/preferences')
   for (const screen of ['today', 'starred']) {
     const done = saved()
     await page.getByTestId(`show-${screen}`).click()

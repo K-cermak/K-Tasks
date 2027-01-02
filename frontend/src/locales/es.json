@@ -343,6 +343,9 @@
       "emailRemindersHint": "A {email}, además de las notificaciones.",
       "timezoneHint": "Las fechas de vencimiento y los recordatorios usan esta zona."
     },
+    "preferences": {
+      "title": "Preferencias"
+    },
     "storage": {
       "title": "Almacenamiento",
       "intro": "El texto de tus conjuntos de datos y páginas, tus imágenes y tus archivos, incluida la papelera."

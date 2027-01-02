@@ -343,6 +343,9 @@
       "emailRemindersHint": "알림과 함께 {email}(으)로 보냅니다.",
       "timezoneHint": "마감일과 리마인더에는 이 시간대가 사용됩니다."
     },
+    "preferences": {
+      "title": "환경설정"
+    },
     "storage": {
       "title": "저장용량",
       "intro": "데이터셋과 페이지의 텍스트, 이미지, 파일을 합한 용량이며, 휴지통에 있는 것도 포함됩니다."

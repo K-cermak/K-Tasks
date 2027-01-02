@@ -343,6 +343,9 @@
       "emailRemindersHint": "Na {email}, poleg obvestil.",
       "timezoneHint": "Roki in opomniki uporabljajo ta časovni pas."
     },
+    "preferences": {
+      "title": "Prilagoditev"
+    },
     "storage": {
       "title": "Shramba",
       "intro": "Besedilo vaših zbirk podatkov in strani, vaše slike in datoteke, vključno s košem."

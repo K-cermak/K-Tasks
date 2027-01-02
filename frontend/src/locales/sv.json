@@ -343,6 +343,9 @@
       "emailRemindersHint": "Till {email}, utöver aviseringarna.",
       "timezoneHint": "Förfallodatum och påminnelser använder den här tidszonen."
     },
+    "preferences": {
+      "title": "Anpassning"
+    },
     "storage": {
       "title": "Lagring",
       "intro": "Texten i dina datamängder och sidor, dina bilder och dina filer, papperskorgen inräknad."

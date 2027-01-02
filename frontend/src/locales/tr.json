@@ -343,6 +343,9 @@
       "emailRemindersHint": "Bildirimlere ek olarak {email} adresine.",
       "timezoneHint": "Bitiş tarihleri ve hatırlatıcılar bu saat dilimini kullanır."
     },
+    "preferences": {
+      "title": "Tercihler"
+    },
     "storage": {
       "title": "Depolama alanı",
       "intro": "Veri kümelerinizin ve sayfalarınızın metni, görselleriniz ve dosyalarınız; çöp kutusu dahil."

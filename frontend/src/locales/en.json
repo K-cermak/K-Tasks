@@ -343,6 +343,9 @@
       "emailRemindersHint": "To {email}, in addition to notifications.",
       "timezoneHint": "Due dates and reminders use this zone."
     },
+    "preferences": {
+      "title": "Preferences"
+    },
     "storage": {
       "title": "Storage",
       "intro": "The text of your datasets and pages, your images and your files, the trash included."

@@ -343,6 +343,9 @@
       "emailRemindersHint": "Ide: {email}, az értesítések mellett.",
       "timezoneHint": "A határidők és az emlékeztetők ezt az időzónát használják."
     },
+    "preferences": {
+      "title": "Testreszabás"
+    },
     "storage": {
       "title": "Tárhely",
       "intro": "Az adatkészleteid és oldalaid szövege, a képeid és a fájljaid, a kukában lévőkkel együtt."

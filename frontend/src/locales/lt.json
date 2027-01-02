@@ -343,6 +343,9 @@
       "emailRemindersHint": "Adresu {email}, be pranešimų.",
       "timezoneHint": "Terminams ir priminimams naudojama ši juosta."
     },
+    "preferences": {
+      "title": "Nuostatos"
+    },
     "storage": {
       "title": "Saugykla",
       "intro": "Jūsų duomenų rinkinių ir puslapių tekstas, vaizdai ir failai, įskaitant šiukšliadėžėje esančius."

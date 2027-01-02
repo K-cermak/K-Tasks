@@ -343,6 +343,9 @@
       "emailRemindersHint": "除通知外，还会发送到 {email}。",
       "timezoneHint": "到期日和提醒使用此时区。"
     },
+    "preferences": {
+      "title": "偏好设置"
+    },
     "storage": {
       "title": "存储空间",
       "intro": "你的数据集和页面中的文本、图片和文件，包括回收站中的内容。"

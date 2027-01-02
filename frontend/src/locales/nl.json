@@ -343,6 +343,9 @@
       "emailRemindersHint": "Naar {email}, naast de meldingen.",
       "timezoneHint": "Deadlines en herinneringen gebruiken deze zone."
     },
+    "preferences": {
+      "title": "Voorkeuren"
+    },
     "storage": {
       "title": "Opslag",
       "intro": "De tekst van je datasets en pagina’s, je afbeeldingen en je bestanden, inclusief de prullenbak."

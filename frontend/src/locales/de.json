@@ -343,6 +343,9 @@
       "emailRemindersHint": "An {email}, zusätzlich zu den Benachrichtigungen.",
       "timezoneHint": "Fälligkeitsdaten und Erinnerungen verwenden diese Zeitzone."
     },
+    "preferences": {
+      "title": "Präferenzen"
+    },
     "storage": {
       "title": "Speicher",
       "intro": "Der Text deiner Datensammlungen und Seiten, deine Bilder und deine Dateien, einschließlich des Papierkorbs."

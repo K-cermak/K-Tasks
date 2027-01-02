@@ -343,6 +343,9 @@
       "emailRemindersHint": "除了通知之外，也會寄到 {email}。",
       "timezoneHint": "到期日和提醒使用此時區。"
     },
+    "preferences": {
+      "title": "偏好設定"
+    },
     "storage": {
       "title": "儲存空間",
       "intro": "你的資料集和頁面中的文字、圖片和檔案，包括垃圾桶中的內容。"
