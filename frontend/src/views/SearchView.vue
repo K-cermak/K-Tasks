@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { LayoutDashboard, Search } from '@lucide/vue'
 import { useLiveQuery } from '@/composables/useLiveQuery'
+import { useTitle } from '@/composables/useTitle'
 import { db, type LocalItem } from '@/db/schema'
 import { fold, matches } from '@/db/search'
 import { useLibraryStore } from '@/stores/library'
@@ -17,6 +19,8 @@ import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 const route = useRoute()
 const router = useRouter()
 const library = useLibraryStore()
+const { t } = useI18n()
+useTitle(() => t('search.title'))
 const query = computed(() => String(route.query.q ?? '').trim())
 const LIMIT = 50
 

@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import branding from '@branding'
+import { useTitle } from '@/composables/useTitle'
 import { useInstanceStore } from '@/stores/instance'
 
-defineProps<{ title: string; description?: string }>()
+const props = defineProps<{ title: string; description?: string }>()
+
+// The set-up's title already has the app's name.
+useTitle(() => (props.title.includes(branding.name) ? undefined : props.title))
 
 const instance = useInstanceStore()
 </script>

@@ -23,6 +23,7 @@ import {
 import { trashDataset } from '@/actions'
 import { useDataset } from '@/composables/useDataset'
 import { useMediaQuery } from '@/composables/useMediaQuery'
+import { useTitle } from '@/composables/useTitle'
 import { viewOf, type Layout } from '@/composables/useView'
 import { addToPage } from '@/db/pages'
 import { saveAsTemplate } from '@/db/datasets'
@@ -57,6 +58,7 @@ const phone = useMediaQuery('(max-width: 639px)')
 const id = computed(() => String(route.params.id))
 const data = useDataset(() => id.value)
 const dataset = computed(() => data.dataset.value)
+useTitle(() => dataset.value?.name)
 const view = computed(() => (dataset.value ? viewOf(dataset.value) : undefined))
 
 const top = computed(() => data.items.value.filter((i) => !i.parent_id && i.trashed_at === null))

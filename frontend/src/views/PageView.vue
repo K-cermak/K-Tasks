@@ -19,6 +19,7 @@ import {
 import { trashPage, withUndo } from '@/actions'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { usePage } from '@/composables/usePage'
+import { useTitle } from '@/composables/useTitle'
 import { applyLayout } from '@/db/pages'
 import { update } from '@/db/repo'
 import { db, type LocalBlock, type LocalDataset, type LocalItem } from '@/db/schema'
@@ -74,6 +75,7 @@ const addingItem = ref(false)
 
 const id = computed(() => String(route.params.id))
 const { page, model, blocks } = usePage(() => id.value)
+useTitle(() => page.value?.name)
 /** The live datasets the page shows, for adding items on a phone. */
 const pageDatasets = computed(() => {
   const ids = new Set(

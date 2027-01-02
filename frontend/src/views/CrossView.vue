@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import type { CrossKind } from '@/composables/useCross'
 import { useToday } from '@/composables/useDataset'
+import { useTitle } from '@/composables/useTitle'
 import { screens } from '@/screens'
 import CrossList from '@/components/cross/CrossList.vue'
 
@@ -14,6 +15,7 @@ const kind = computed(() => String(route.name) as CrossKind)
 const today = useToday()
 
 const title = computed(() => t(screens[kind.value]!.title))
+useTitle(title)
 const subtitle = computed(() => {
   if (kind.value !== 'today') return ''
   const [y, m, d] = today.value.split('-').map(Number) as [number, number, number]

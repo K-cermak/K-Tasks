@@ -591,6 +591,7 @@ Vue components styled with Tailwind; dialogs, popovers, menus and selects on Rek
 - **Search** runs locally over titles, text values, option names, notes, and dataset and page names, ignoring case and diacritics as in K-Notes. Results group by dataset; archived ones apart; trash excluded.
 - **Archive** holds archived datasets and pages; **Trash** holds trashed items, datasets and pages, with Restore, Delete forever, Empty trash and the notice of the trash period. Trashing a dataset or page, removing a block, deleting a property or option, moving items and the swipe actions offer Undo in the snackbar.
 - **Settings**: as in K-Notes, plus time zone, week start, the notifications section of K-Calendar (push per device, e-mail reminders), the home page, and on the device the downloaded files.
+- **Browser tab**: its title is the name of the screen, page or dataset, then the app's name ("Overview | <app name>").
 - **Keyboard**: `/` search, `n` new item in the focused block or dataset, `Esc` closes the topmost layer, plus the layout keys of section 6.
 
 ### Visual design

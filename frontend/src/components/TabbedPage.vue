@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { ArrowLeft } from '@lucide/vue'
 import { useEdgeBack } from '@/composables/useEdgeBack'
+import { useTitle } from '@/composables/useTitle'
 import { goBack } from '@/router'
 
 /** A page of tabs, one child route each, as the settings and the administration are laid out. */
@@ -14,6 +15,8 @@ const props = defineProps<{
   /** Prefix of the test ids: `${testid}-tabs` for the strip, `${testid}-${tab.path}` per tab. */
   testid: string
 }>()
+
+useTitle(() => props.title)
 
 useEdgeBack(
   () => true,

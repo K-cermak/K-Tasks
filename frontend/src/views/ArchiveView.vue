@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { Archive, ArchiveRestore } from '@lucide/vue'
+import { useTitle } from '@/composables/useTitle'
 import { update } from '@/db/repo'
 import { useLibraryStore } from '@/stores/library'
 import EmptyState from '@/components/EmptyState.vue'
@@ -8,6 +10,8 @@ import { iconButton } from '@/components/ui/menu'
 import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 
 /** Archived datasets and pages, each with Unarchive (SPEC 12). */
+const { t } = useI18n()
+useTitle(() => t('nav.archive'))
 const library = useLibraryStore()
 const archived = computed(() => library.datasets.filter((d) => d.archived))
 const pages = computed(() => library.pages.filter((p) => p.archived))

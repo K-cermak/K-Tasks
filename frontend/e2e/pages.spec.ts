@@ -473,6 +473,21 @@ test('the wheel over a long list in a block scrolls the page', async ({ browser 
     await add.press('Enter')
   }
   await expect.poll(() => page.getByTestId('row-title').count()).toBeLessThan(60)
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
-  await expect(page.getByTestId('row-title').last()).toBeInViewport()
+  // The last rows may still be on their way, so the end moves.
+  await expect(async () => {
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+    await expect(page.getByTestId('row-title').last()).toBeInViewport({ timeout: 1000 })
+  }).toPass()
+})
+
+test('the browser tab carries the name of the screen', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await expect(page).toHaveTitle(/^Today \| .+/)
+  const links = page.getByTestId('drawer')
+  await links.getByRole('link', { name: 'Overview' }).click()
+  await expect(page).toHaveTitle(/^Overview \| .+/)
+  await links.getByRole('link', { name: 'My tasks' }).click()
+  await expect(page).toHaveTitle(/^My tasks \| .+/)
+  await page.goto('/settings')
+  await expect(page).toHaveTitle(/^Settings \| .+/)
 })

@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { Trash2, Undo2 } from '@lucide/vue'
 import { useLiveQuery } from '@/composables/useLiveQuery'
+import { useTitle } from '@/composables/useTitle'
 import { purge, update } from '@/db/repo'
 import { db, type LocalItem } from '@/db/schema'
 import { useConfirmStore } from '@/stores/confirm'
@@ -16,6 +17,7 @@ import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 
 /** Trashed items, datasets and pages, with Restore, Delete forever and Empty trash (SPEC 12). */
 const { t } = useI18n()
+useTitle(() => t('nav.trash'))
 const route = useRoute()
 const router = useRouter()
 const confirm = useConfirmStore()
