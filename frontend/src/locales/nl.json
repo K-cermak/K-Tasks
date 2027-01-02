@@ -929,6 +929,9 @@
     "clear": "Opmaak wissen"
   },
   "trash": {
+    "moveTitle": "‘{name}’ naar de prullenbak verplaatsen?",
+    "moveDataset": "De items gaan mee. Je kunt alles terugzetten vanuit de prullenbak.",
+    "movePage": "De datasets die erop staan blijven. Je kunt de pagina terugzetten vanuit de prullenbak.",
     "restore": "Terugzetten",
     "delete": "Definitief verwijderen",
     "deleteTitle": "‘{name}’ definitief verwijderen?",

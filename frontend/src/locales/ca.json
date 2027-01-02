@@ -929,6 +929,9 @@
     "clear": "Esborra el format"
   },
   "trash": {
+    "moveTitle": "Vols moure «{name}» a la paperera?",
+    "moveDataset": "Els seus elements també s’hi mouen. El pots restaurar des de la paperera.",
+    "movePage": "Els conjunts de dades que mostra es conserven. La pots restaurar des de la paperera.",
     "restore": "Restaura",
     "delete": "Suprimeix definitivament",
     "deleteTitle": "Vols suprimir «{name}» definitivament?",

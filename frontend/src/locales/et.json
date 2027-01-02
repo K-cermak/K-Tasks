@@ -929,6 +929,9 @@
     "clear": "Eemalda vorming"
   },
   "trash": {
+    "moveTitle": "Kas viia „{name}“ prügikasti?",
+    "moveDataset": "Selle kirjed lähevad kaasa. Saad selle prügikastist taastada.",
+    "movePage": "Sellel näidatud andmekogumid jäävad alles. Saad selle prügikastist taastada.",
     "restore": "Taasta",
     "delete": "Kustuta jäädavalt",
     "deleteTitle": "Kas kustutada „{name}“ jäädavalt?",

@@ -929,6 +929,9 @@
     "clear": "Ryd formatering"
   },
   "trash": {
+    "moveTitle": "Vil du flytte »{name}« til papirkurven?",
+    "moveDataset": "Elementerne følger med. Du kan gendanne det fra papirkurven.",
+    "movePage": "Datasættene på siden bliver. Du kan gendanne den fra papirkurven.",
     "restore": "Gendan",
     "delete": "Slet permanent",
     "deleteTitle": "Vil du slette »{name}« permanent?",

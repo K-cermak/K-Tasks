@@ -929,6 +929,9 @@
     "clear": "Formázás törlése"
   },
   "trash": {
+    "moveTitle": "Áthelyezed a kukába: „{name}”?",
+    "moveDataset": "Az elemei is vele mennek. A kukából visszaállíthatod.",
+    "movePage": "A rajta látható adatkészletek megmaradnak. A kukából visszaállíthatod.",
     "restore": "Visszaállítás",
     "delete": "Végleges törlés",
     "deleteTitle": "Véglegesen törlöd ezt: „{name}”?",

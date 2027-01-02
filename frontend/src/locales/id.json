@@ -929,6 +929,9 @@
     "clear": "Hapus format"
   },
   "trash": {
+    "moveTitle": "Pindahkan “{name}” ke sampah?",
+    "moveDataset": "Item di dalamnya ikut dipindahkan. Anda dapat memulihkannya dari sampah.",
+    "movePage": "Dataset yang ditampilkan di sana tetap ada. Anda dapat memulihkannya dari sampah.",
     "restore": "Pulihkan",
     "delete": "Hapus selamanya",
     "deleteTitle": "Hapus “{name}” selamanya?",

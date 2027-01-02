@@ -7,6 +7,7 @@ import { moveItem, trashItem } from '@/db/items'
 import { purge, update } from '@/db/repo'
 import type { LocalDataset, LocalOption, LocalPage, LocalProperty } from '@/db/schema'
 import { undoable } from '@/db/undo'
+import { useConfirmStore } from '@/stores/confirm'
 import { useSnackbarStore } from '@/stores/snackbar'
 
 /** Runs an action whose ops wait while the snackbar offers Undo. */
@@ -37,6 +38,17 @@ export function moveItems(ids: string[], target: LocalDataset): Promise<void> {
       for (const id of ids) await moveItem(id, target.id)
     },
   )
+}
+
+/** Asked before a whole dataset or page goes to the trash; items go without asking (SPEC 12). */
+export function confirmTrash(kind: 'dataset' | 'page', name: string): Promise<boolean> {
+  const { t } = i18n.global
+  return useConfirmStore().ask({
+    title: t('trash.moveTitle', { name }),
+    message: t(kind === 'dataset' ? 'trash.moveDataset' : 'trash.movePage'),
+    confirmLabel: t('datasets.moveToTrash'),
+    danger: true,
+  })
 }
 
 export function trashDataset(dataset: LocalDataset): Promise<void> {

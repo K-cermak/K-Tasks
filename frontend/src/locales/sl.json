@@ -929,6 +929,9 @@
     "clear": "Počisti oblikovanje"
   },
   "trash": {
+    "moveTitle": "Želite premakniti „{name}“ v koš?",
+    "moveDataset": "Z njim gredo tudi njegovi elementi. Iz koša ga lahko obnovite.",
+    "movePage": "Zbirke podatkov na njej ostanejo. Iz koša jo lahko obnovite.",
     "restore": "Obnovi",
     "delete": "Trajno izbriši",
     "deleteTitle": "Želite trajno izbrisati „{name}“?",

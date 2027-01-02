@@ -929,6 +929,9 @@
     "clear": "Vymazat formátování"
   },
   "trash": {
+    "moveTitle": "Přesunout „{name}“ do koše?",
+    "moveDataset": "Přesunou se s ním i jeho položky. Z koše ho můžete obnovit.",
+    "movePage": "Datasety, které jsou na ní, zůstanou. Z koše ji můžete obnovit.",
     "restore": "Obnovit",
     "delete": "Smazat navždy",
     "deleteTitle": "Navždy smazat „{name}“?",

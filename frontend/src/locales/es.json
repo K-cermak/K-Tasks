@@ -929,6 +929,9 @@
     "clear": "Borrar formato"
   },
   "trash": {
+    "moveTitle": "¿Mover «{name}» a la papelera?",
+    "moveDataset": "Sus elementos van con él. Puedes restaurarlo desde la papelera.",
+    "movePage": "Los conjuntos de datos que muestra se conservan. Puedes restaurarla desde la papelera.",
     "restore": "Restaurar",
     "delete": "Eliminar definitivamente",
     "deleteTitle": "¿Eliminar «{name}» definitivamente?",

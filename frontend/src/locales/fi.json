@@ -929,6 +929,9 @@
     "clear": "Poista muotoilu"
   },
   "trash": {
+    "moveTitle": "Siirretäänkö ”{name}” roskakoriin?",
+    "moveDataset": "Sen kohteet siirtyvät mukana. Voit palauttaa sen roskakorista.",
+    "movePage": "Sillä näkyvät tietojoukot säilyvät. Voit palauttaa sen roskakorista.",
     "restore": "Palauta",
     "delete": "Poista pysyvästi",
     "deleteTitle": "Poistetaanko ”{name}” pysyvästi?",

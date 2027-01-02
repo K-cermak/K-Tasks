@@ -929,6 +929,9 @@
     "clear": "Rensa formatering"
   },
   "trash": {
+    "moveTitle": "Flytta ”{name}” till papperskorgen?",
+    "moveDataset": "Posterna följer med. Du kan återställa allt från papperskorgen.",
+    "movePage": "Datamängderna på sidan finns kvar. Du kan återställa den från papperskorgen.",
     "restore": "Återställ",
     "delete": "Radera permanent",
     "deleteTitle": "Radera ”{name}” permanent?",

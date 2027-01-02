@@ -929,6 +929,9 @@
     "clear": "Effacer la mise en forme"
   },
   "trash": {
+    "moveTitle": "Mettre « {name} » à la corbeille ?",
+    "moveDataset": "Ses éléments partent avec lui. Vous pouvez le restaurer depuis la corbeille.",
+    "movePage": "Les jeux de données qu’elle affiche sont conservés. Vous pouvez la restaurer depuis la corbeille.",
     "restore": "Restaurer",
     "delete": "Supprimer définitivement",
     "deleteTitle": "Supprimer définitivement « {name} » ?",

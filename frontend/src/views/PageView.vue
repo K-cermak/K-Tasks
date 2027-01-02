@@ -16,7 +16,7 @@ import {
   Plus,
   Trash2,
 } from '@lucide/vue'
-import { trashPage, withUndo } from '@/actions'
+import { confirmTrash, trashPage, withUndo } from '@/actions'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { usePage } from '@/composables/usePage'
 import { useTitle } from '@/composables/useTitle'
@@ -458,7 +458,7 @@ async function archive(value: boolean): Promise<void> {
 }
 async function trash(): Promise<void> {
   const current = page.value
-  if (!current) return
+  if (!current || !(await confirmTrash('page', current.name))) return
   await router.replace({ name: 'today' })
   await trashPage(current)
 }

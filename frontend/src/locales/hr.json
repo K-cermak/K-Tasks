@@ -929,6 +929,9 @@
     "clear": "Ukloni oblikovanje"
   },
   "trash": {
+    "moveTitle": "Premjestiti „{name}” u otpad?",
+    "moveDataset": "Njegove stavke idu s njim. Možete ga vratiti iz otpada.",
+    "movePage": "Skupovi podataka prikazani na njoj ostaju. Možete je vratiti iz otpada.",
     "restore": "Vrati",
     "delete": "Trajno izbriši",
     "deleteTitle": "Trajno izbrisati „{name}”?",

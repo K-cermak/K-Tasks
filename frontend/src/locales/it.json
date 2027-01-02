@@ -929,6 +929,9 @@
     "clear": "Cancella formattazione"
   },
   "trash": {
+    "moveTitle": "Spostare “{name}” nel cestino?",
+    "moveDataset": "I suoi elementi vengono spostati insieme. Puoi ripristinarlo dal cestino.",
+    "movePage": "I dataset che mostra restano. Puoi ripristinarla dal cestino.",
     "restore": "Ripristina",
     "delete": "Elimina definitivamente",
     "deleteTitle": "Eliminare definitivamente “{name}”?",

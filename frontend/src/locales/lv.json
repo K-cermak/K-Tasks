@@ -929,6 +929,9 @@
     "clear": "Notīrīt formatējumu"
   },
   "trash": {
+    "moveTitle": "Vai pārvietot “{name}” uz miskasti?",
+    "moveDataset": "Tā ieraksti tiek pārvietoti līdzi. To var atjaunot no miskastes.",
+    "movePage": "Tajā rādītās datu kopas paliek. To var atjaunot no miskastes.",
     "restore": "Atjaunot",
     "delete": "Dzēst neatgriezeniski",
     "deleteTitle": "Vai neatgriezeniski dzēst „{name}”?",

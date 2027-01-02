@@ -20,7 +20,7 @@ import {
   SquareKanban,
   Trash2,
 } from '@lucide/vue'
-import { trashDataset } from '@/actions'
+import { confirmTrash, trashDataset } from '@/actions'
 import { useDataset } from '@/composables/useDataset'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useOpenItem } from '@/composables/useOpenItem'
@@ -164,6 +164,7 @@ async function archive(value: boolean): Promise<void> {
 async function trash(): Promise<void> {
   if (!dataset.value) return
   const row = dataset.value
+  if (!(await confirmTrash('dataset', row.name))) return
   await router.replace({ name: 'today' })
   await trashDataset(row)
 }

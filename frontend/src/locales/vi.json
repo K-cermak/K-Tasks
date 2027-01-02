@@ -929,6 +929,9 @@
     "clear": "Xóa định dạng"
   },
   "trash": {
+    "moveTitle": "Chuyển “{name}” vào thùng rác?",
+    "moveDataset": "Các mục trong đó cũng được chuyển theo. Bạn có thể khôi phục từ thùng rác.",
+    "movePage": "Các bộ dữ liệu hiển thị trên đó vẫn được giữ lại. Bạn có thể khôi phục từ thùng rác.",
     "restore": "Khôi phục",
     "delete": "Xóa vĩnh viễn",
     "deleteTitle": "Xóa vĩnh viễn “{name}”?",

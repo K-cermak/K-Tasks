@@ -929,6 +929,9 @@
     "clear": "Biçimlendirmeyi temizle"
   },
   "trash": {
+    "moveTitle": "“{name}” çöp kutusuna taşınsın mı?",
+    "moveDataset": "Öğeleri de onunla birlikte taşınır. Çöp kutusundan geri yükleyebilirsiniz.",
+    "movePage": "Üzerinde gösterilen veri kümeleri kalır. Çöp kutusundan geri yükleyebilirsiniz.",
     "restore": "Geri yükle",
     "delete": "Kalıcı olarak sil",
     "deleteTitle": "“{name}” kalıcı olarak silinsin mi?",

@@ -929,6 +929,9 @@
     "clear": "Limpar formatação"
   },
   "trash": {
+    "moveTitle": "Mover «{name}» para o lixo?",
+    "moveDataset": "Os itens vão com ele. Pode restaurá-lo a partir do lixo.",
+    "movePage": "Os conjuntos de dados que mostra mantêm-se. Pode restaurá-la a partir do lixo.",
     "restore": "Restaurar",
     "delete": "Eliminar definitivamente",
     "deleteTitle": "Eliminar «{name}» definitivamente?",

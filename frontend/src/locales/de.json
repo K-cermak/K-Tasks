@@ -929,6 +929,9 @@
     "clear": "Formatierung entfernen"
   },
   "trash": {
+    "moveTitle": "„{name}“ in den Papierkorb verschieben?",
+    "moveDataset": "Ihre Einträge werden mit verschoben. Im Papierkorb lässt sich alles wiederherstellen.",
+    "movePage": "Die darauf gezeigten Datensammlungen bleiben. Im Papierkorb lässt sich die Seite wiederherstellen.",
     "restore": "Wiederherstellen",
     "delete": "Endgültig löschen",
     "deleteTitle": "„{name}“ endgültig löschen?",

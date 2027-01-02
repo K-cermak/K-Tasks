@@ -285,6 +285,32 @@ test('a page is renamed and gets an icon and colour from its menu', async ({ bro
   await expect(found.locator('svg')).toHaveClass(/lucide-book-open/)
 })
 
+test('a page and a dataset go to the trash only after a confirmation', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  const dialog = page.getByRole('alertdialog')
+  const trash = async (menu: string) => {
+    await page.getByTestId(menu).click()
+    await page.getByRole('menuitem', { name: 'Move to trash' }).click()
+  }
+  for (const [name, title, menu] of [
+    ['Overview', 'page-title', 'page-menu'],
+    ['My tasks', 'dataset-title', 'dataset-menu'],
+  ] as const) {
+    const link = page.getByTestId('drawer').getByRole('link', { name })
+    await link.click()
+    await trash(menu)
+    await expect(dialog).toContainText(`Move “${name}” to the trash?`)
+    await dialog.getByRole('button', { name: 'Cancel' }).click()
+    await expect(dialog).toHaveCount(0)
+    await expect(page.getByTestId(title)).toHaveText(name)
+
+    await trash(menu)
+    await dialog.getByRole('button', { name: 'Move to trash' }).click()
+    await expect(page).toHaveURL(/\/today$/)
+    await expect(link).toHaveCount(0)
+  }
+})
+
 test('a text block is rich text, formatted while editing and read-only while viewing', async ({
   browser,
 }) => {

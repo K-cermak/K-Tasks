@@ -929,6 +929,9 @@
     "clear": "Wyczyść formatowanie"
   },
   "trash": {
+    "moveTitle": "Przenieść „{name}” do kosza?",
+    "moveDataset": "Jego elementy trafią tam razem z nim. Możesz go przywrócić z kosza.",
+    "movePage": "Pokazane na niej zbiory danych zostaną. Możesz ją przywrócić z kosza.",
     "restore": "Przywróć",
     "delete": "Usuń na zawsze",
     "deleteTitle": "Usunąć „{name}” na zawsze?",

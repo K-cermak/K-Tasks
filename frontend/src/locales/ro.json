@@ -929,6 +929,9 @@
     "clear": "Ștergeți formatarea"
   },
   "trash": {
+    "moveTitle": "Mutați „{name}” în coșul de gunoi?",
+    "moveDataset": "Elementele sale merg împreună cu el. Îl puteți restaura din coș.",
+    "movePage": "Seturile de date afișate pe ea rămân. O puteți restaura din coș.",
     "restore": "Restaurați",
     "delete": "Ștergeți definitiv",
     "deleteTitle": "Ștergeți definitiv „{name}”?",

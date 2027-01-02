@@ -929,6 +929,9 @@
     "clear": "Clear formatting"
   },
   "trash": {
+    "moveTitle": "Move “{name}” to the trash?",
+    "moveDataset": "Its items go with it. You can restore it from the trash.",
+    "movePage": "The datasets shown on it stay. You can restore it from the trash.",
     "restore": "Restore",
     "delete": "Delete forever",
     "deleteTitle": "Delete “{name}” forever?",

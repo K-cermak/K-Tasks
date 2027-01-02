@@ -929,6 +929,9 @@
     "clear": "清除格式"
   },
   "trash": {
+    "moveTitle": "要將「{name}」移到垃圾桶嗎？",
+    "moveDataset": "其中的項目會一併移走。你可以從垃圾桶還原。",
+    "movePage": "其中顯示的資料集會保留。你可以從垃圾桶還原。",
     "restore": "還原",
     "delete": "永久刪除",
     "deleteTitle": "要永久刪除「{name}」嗎？",

@@ -929,6 +929,9 @@
     "clear": "Išvalyti formatavimą"
   },
   "trash": {
+    "moveTitle": "Perkelti „{name}“ į šiukšliadėžę?",
+    "moveDataset": "Kartu perkeliami ir jo įrašai. Galėsite atkurti iš šiukšliadėžės.",
+    "movePage": "Jame rodomi duomenų rinkiniai lieka. Galėsite atkurti iš šiukšliadėžės.",
     "restore": "Atkurti",
     "delete": "Ištrinti visam laikui",
     "deleteTitle": "Ištrinti „{name}“ visam laikui?",
