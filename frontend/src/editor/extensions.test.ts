@@ -66,6 +66,59 @@ describe('notes editor', () => {
   })
 })
 
+describe('text around lists', () => {
+  const text = (value: string): RichNode => ({
+    type: 'paragraph',
+    ...(value && { content: [{ type: 'text', text: value }] }),
+  })
+  const numbers = (...items: RichNode[]): RichNode => ({
+    type: 'orderedList',
+    attrs: { start: 1 },
+    content: items,
+  })
+  const doc = (...content: RichNode[]): RichNode => ({ type: 'doc', content })
+  /** Puts the caret at the start of the nth block of the document. */
+  const caretIn = (e: Editor, index: number) => {
+    let pos = 0
+    for (let i = 0; i < index; i++) pos += e.state.doc.child(i).nodeSize
+    e.commands.setTextSelection(pos + 1)
+  }
+
+  it('removes an empty line between two lists, which become one', () => {
+    const e = make(doc(numbers(item('a')), text(''), numbers(item('b'))))
+    caretIn(e, 1)
+    expect(key(e, 'Backspace')).toBe(true)
+    expect(e.getJSON()).toEqual(doc(numbers(item('a'), item('b'))))
+    e.commands.undo()
+    expect(e.state.doc.childCount).toBe(3)
+    e.commands.redo()
+    type(e, 'x')
+    expect(e.getJSON()).toEqual(doc(numbers(item('ax'), item('b'))))
+  })
+
+  it('joins a text to the last item above it, at any depth', () => {
+    const e = make(doc(bullets(item('a', bullets(item('b')))), text('c'), text('d')))
+    caretIn(e, 1)
+    expect(key(e, 'Backspace')).toBe(true)
+    expect(e.getJSON()).toEqual(doc(bullets(item('a', bullets(item('bc')))), text('d')))
+  })
+
+  it('leaves lists of different kinds, and lists that were side by side, apart', () => {
+    const e = make(doc(numbers(item('a')), text(''), bullets(item('b'))))
+    caretIn(e, 1)
+    key(e, 'Backspace')
+    expect(e.getJSON()).toEqual(doc(numbers(item('a')), bullets(item('b'))))
+    const f = make(doc(numbers(item('a')), numbers(item('b'))))
+    f.commands.setTextSelection(f.state.doc.content.size - 2)
+    type(f, 'x')
+    expect(f.state.doc.childCount).toBe(2)
+    f.commands.setContent(doc(numbers(item('c')), numbers(item('d'))), {
+      emitUpdate: false,
+    })
+    expect(f.state.doc.childCount).toBe(2)
+  })
+})
+
 describe('links', () => {
   it('finds web addresses and leaves trailing punctuation out', () => {
     expect(findUrls('See https://example.com/a?b=1, or http://x.test.')).toEqual([

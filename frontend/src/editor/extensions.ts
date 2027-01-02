@@ -10,7 +10,9 @@ import Text from '@tiptap/extension-text'
 import Underline from '@tiptap/extension-underline'
 import { Placeholder, UndoRedo } from '@tiptap/extensions'
 import type { Node as PmNode } from '@tiptap/pm/model'
-import { Plugin, PluginKey } from '@tiptap/pm/state'
+import { isHistoryTransaction as isHistory } from '@tiptap/pm/history'
+import { Plugin, PluginKey, TextSelection } from '@tiptap/pm/state'
+import { Mapping } from '@tiptap/pm/transform'
 import { Decoration, DecorationSet } from '@tiptap/pm/view'
 import { MAX_LIST_DEPTH } from '@/db/richtext'
 
@@ -49,6 +51,75 @@ const ListDepth = Extension.create({
           : false
       },
     }
+  },
+})
+
+/** The end of the text of a list's last item, at any depth. */
+function lastItemEnd(doc: PmNode, listEnd: number): number {
+  // From the end of the list inwards: the last item closes with its paragraph or a nested list.
+  let pos = listEnd - 1
+  while (!doc.resolve(pos).parent.isTextblock) pos -= 1
+  return pos
+}
+
+/**
+ * Backspace at the start of a text below a list joins it to the last item, and an empty line just
+ * goes. Tiptap's own list keymap puts the line back, as an item here holds only one paragraph.
+ * Lists that meet once the text between them is gone become one, so the numbers go on.
+ */
+const ListJoin = Extension.create({
+  name: 'listJoin',
+  // Ahead of the list keymap.
+  priority: 1000,
+  addKeyboardShortcuts() {
+    return {
+      Backspace: ({ editor }) => {
+        const { $from, empty } = editor.state.selection
+        if (!empty || $from.parentOffset > 0 || $from.depth !== 1) return false
+        const start = $from.before()
+        const before = editor.state.doc.resolve(start).nodeBefore
+        if (!before || !LISTS.has(before.type.name)) return false
+        // A list just made by typing "1. " is undone first.
+        if (editor.commands.undoInputRule()) return true
+        return editor.commands.command(({ tr }) => {
+          const end = lastItemEnd(tr.doc, start)
+          const text = $from.parent.content
+          tr.delete(start, $from.after())
+          tr.insert(end, text)
+          tr.setSelection(TextSelection.create(tr.doc, end)).scrollIntoView()
+          return true
+        })
+      },
+    }
+  },
+  addProseMirrorPlugins() {
+    return [
+      new Plugin({
+        key: new PluginKey('listJoin'),
+        appendTransaction(transactions, before, after) {
+          const edits = transactions.filter((tr) => tr.docChanged)
+          // Undo brings back what was there, and a document from another device stays as it is.
+          if (!edits.length || edits.some((tr) => tr.getMeta('preventUpdate') || isHistory(tr)))
+            return null
+          const mapping = new Mapping(edits.flatMap((tr) => tr.mapping.maps)).invert()
+          const joins: number[] = []
+          after.doc.forEach((node, pos) => {
+            const previous = after.doc.resolve(pos).nodeBefore
+            if (!previous || !LISTS.has(node.type.name) || previous.type !== node.type) return
+            const from = mapping.map(pos, -1)
+            const to = mapping.map(pos, 1)
+            if (from >= to) return
+            const list = before.doc.resolve(from).nodeBefore
+            const next = before.doc.resolve(to).nodeAfter
+            if (list?.type === node.type && next?.type === node.type) joins.push(pos)
+          })
+          if (!joins.length) return null
+          const tr = after.tr
+          for (const pos of joins.reverse()) tr.join(pos)
+          return tr
+        },
+      }),
+    ]
   },
 })
 
@@ -142,6 +213,7 @@ export function noteExtensions(placeholder: string): Extensions {
     ListItem.extend({ content: 'paragraph (bulletList | orderedList)?' }),
     ListKeymap,
     ListDepth,
+    ListJoin,
     LinkDetect,
     UndoRedo,
     Placeholder.configure({ placeholder }),
