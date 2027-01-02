@@ -592,6 +592,65 @@ test('the header of a block hides while viewing, on every device, and shows whil
   await expect(dataset.getByTestId('block-dataset-name')).toBeVisible()
 })
 
+test('a dataset block in a narrow column keeps its tools and its menu within reach', async ({
+  browser,
+}) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  const pulled = (await (await page.request.get('/api/v1/sync/pull?since=0')).json()) as {
+    changes: { pages: { id: string }[]; datasets: { id: string }[] }
+  }
+  const page_id = pulled.changes.pages[0].id
+  const dataset_id = pulled.changes.datasets[0].id
+  const op = (entity: string, id: string, fields: object) => ({
+    op_id: crypto.randomUUID(),
+    entity,
+    id,
+    kind: 'upsert',
+    fields,
+    base_seq: 0,
+    edited_at: Date.now(),
+  })
+  const row_id = crypto.randomUUID()
+  const ops = [op('row', row_id, { page_id, position: 'a5' })]
+  for (const position of ['a0', 'a1', 'a2', 'a3']) {
+    const column_id = crypto.randomUUID()
+    ops.push(
+      op('column', column_id, { row_id, position, width: 3 }),
+      op('block', crypto.randomUUID(), {
+        page_id,
+        column_id,
+        position: 'a0',
+        kind: 'dataset',
+        dataset_id,
+      }),
+    )
+  }
+  const pushed = await page.request.post('/api/v1/sync/push', {
+    data: { device_id: crypto.randomUUID(), ops },
+  })
+  const { results } = (await pushed.json()) as { results: { status: string }[] }
+  expect(results.every((r) => r.status === 'applied')).toBe(true)
+
+  await page.getByTestId('drawer').getByRole('link', { name: 'Overview' }).click()
+  await editPage(page)
+  const blocks = page.locator('[data-kind=dataset]')
+  await expect(blocks).toHaveCount(5)
+  await expect(blocks.first().getByTestId('tool-filter')).toBeVisible()
+  const narrow = blocks.nth(1)
+  await expect(narrow.getByTestId('tool-filter')).toHaveCount(0)
+
+  await narrow.getByTestId('view-settings').click()
+  await page.getByRole('dialog').getByRole('radio', { name: 'Table' }).click()
+  await page.keyboard.press('Escape')
+  await expect(narrow.getByRole('grid')).toBeVisible()
+  await expect(blocks.nth(2).getByRole('grid')).toHaveCount(0)
+
+  await narrow.getByTestId('block-menu').click()
+  await page.getByTestId('show-header').click()
+  await narrow.getByTestId('header-hidden').click()
+  await expect(narrow.getByTestId('header-hidden')).toHaveCount(0)
+})
+
 test('the wheel over a long list in a block scrolls the page', async ({ browser }) => {
   const { page } = await signedIn(browser, await newUser(browser))
   await page.setViewportSize({ width: 1200, height: 800 })

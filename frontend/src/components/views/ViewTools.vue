@@ -27,7 +27,7 @@ import SortPanel from './SortPanel.vue'
 
 /**
  * The tools of a view (SPEC 6.1, 7.3): Filter, Sort, Group, Properties and the other options,
- * each in a popover beside its button on a desktop, all in one sheet on a phone.
+ * each in a popover beside its button on a desktop, all in one sheet on a phone or in a narrow block.
  */
 const props = defineProps<{
   data: DatasetData
@@ -38,11 +38,14 @@ const props = defineProps<{
   withLayout?: boolean
   /** Tighter, as in a block's header. */
   compact?: boolean
+  /** One button for all of them, where they would not fit side by side. */
+  narrow?: boolean
 }>()
 const emit = defineEmits<{ update: [fields: Record<string, unknown>]; editProperties: [] }>()
 
 const { t } = useI18n()
 const phone = useMediaQuery('(max-width: 639px)')
+const single = computed(() => phone.value || props.narrow)
 // The panels stay over the content: a wide filter panel aligned to its button would otherwise reach
 // over the drawer.
 const content = ref<Element | null>(null)
@@ -97,7 +100,7 @@ const tool =
 
 <template>
   <div class="flex items-center gap-0.5" data-testid="view-tools">
-    <template v-if="!phone">
+    <template v-if="!single">
       <PopoverRoot
         v-for="item in tools"
         :key="item.key"
@@ -156,7 +159,7 @@ const tool =
     <template v-else>
       <button
         type="button"
-        :class="tool"
+        :class="[tool, narrow && 'px-1.5']"
         :aria-pressed="tools.some((t) => t.active)"
         :aria-label="$t('views.settings')"
         data-testid="view-settings"

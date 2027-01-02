@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { Archive, LayoutGrid, ListChecks, Sheet, SquareKanban, Trash2 } from '@lucide/vue'
@@ -34,6 +34,7 @@ const data = useDataset(() => props.block.dataset_id ?? undefined)
 const dataset = computed(() => data.dataset.value)
 const view = computed(() => viewOf(props.block))
 const body = ref<HTMLElement | null>(null)
+const root = ref<HTMLElement | null>(null)
 const editingProperties = ref(false)
 const editingProperty = ref<string | null>(null)
 
@@ -59,11 +60,20 @@ function editProperty(id: string | null): void {
   editingProperties.value = true
 }
 
+// Below this width the tools, with the counts they may show, would push the block's menu out.
+const TOOLS_WIDTH = 400
+const narrow = ref(false)
+const resize = new ResizeObserver(([entry]) => {
+  if (entry) narrow.value = entry.contentRect.width < TOOLS_WIDTH
+})
+onMounted(() => resize.observe(root.value!))
+onBeforeUnmount(() => resize.disconnect())
+
 defineExpose({ dataset })
 </script>
 
 <template>
-  <div class="flex min-h-0 flex-1 flex-col" :data-drop-dataset="dataset?.id">
+  <div ref="root" class="flex min-h-0 flex-1 flex-col" :data-drop-dataset="dataset?.id">
     <!-- Without its dataset the block has nothing but the header to show. -->
     <div
       v-if="header || !dataset"
@@ -93,6 +103,7 @@ defineExpose({ dataset })
             :view="view"
             with-layout
             compact
+            :narrow="narrow"
             @update="updateView"
             @edit-properties="editProperty(null)"
           />
