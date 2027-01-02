@@ -78,19 +78,20 @@ type Kind =
   | 'weather'
   | 'countdown'
   | 'calendar'
+// In threes, as the rows of the dialog: own data, content, links and division, widgets.
 const ALL_KINDS: { kind: Kind; icon: Component }[] = [
   { kind: 'dataset', icon: Sheet },
   { kind: 'screen', icon: CalendarDays },
-  { kind: 'heading', icon: Heading1 },
+  { kind: 'calendar', icon: Calendar },
   { kind: 'text', icon: TextAlignStart },
-  { kind: 'link', icon: Link },
+  { kind: 'heading', icon: Heading1 },
   { kind: 'image', icon: ImageIcon },
+  { kind: 'link', icon: Link },
   { kind: 'web', icon: AppWindow },
   { kind: 'divider', icon: SeparatorHorizontal },
   { kind: 'clock', icon: Clock },
-  { kind: 'weather', icon: CloudSun },
   { kind: 'countdown', icon: Hourglass },
-  { kind: 'calendar', icon: Calendar },
+  { kind: 'weather', icon: CloudSun },
 ]
 // An admin can turn web, weather and calendar blocks off (SPEC 7.7, 7.11, 7.13).
 const kinds = computed(() =>
