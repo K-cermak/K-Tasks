@@ -1028,6 +1028,7 @@
     "moveDown": "Mou avall",
     "moveToNewRow": "Mou a una fila nova",
     "showHeader": "Mostra la capçalera",
+    "headerHidden": "Amagada durant la visualització",
     "height": "Alçada",
     "heights": {
       "small": "Petita",

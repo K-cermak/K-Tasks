@@ -1028,6 +1028,7 @@
     "moveDown": "Di chuyển xuống",
     "moveToNewRow": "Chuyển sang hàng mới",
     "showHeader": "Hiện phần đầu",
+    "headerHidden": "Ẩn khi đang xem",
     "height": "Chiều cao",
     "heights": {
       "small": "Nhỏ",

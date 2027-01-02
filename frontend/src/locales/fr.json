@@ -1028,6 +1028,7 @@
     "moveDown": "Descendre",
     "moveToNewRow": "Déplacer vers une nouvelle rangée",
     "showHeader": "Afficher l’en-tête",
+    "headerHidden": "Masqué en consultation",
     "height": "Hauteur",
     "heights": {
       "small": "Petite",

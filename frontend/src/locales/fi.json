@@ -1028,6 +1028,7 @@
     "moveDown": "Siirrä alas",
     "moveToNewRow": "Siirrä uudelle riville",
     "showHeader": "Näytä otsikkorivi",
+    "headerHidden": "Piilossa katseltaessa",
     "height": "Korkeus",
     "heights": {
       "small": "Pieni",

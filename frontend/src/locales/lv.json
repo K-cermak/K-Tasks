@@ -1028,6 +1028,7 @@
     "moveDown": "Pārvietot uz leju",
     "moveToNewRow": "Pārvietot uz jaunu rindu",
     "showHeader": "Rādīt galveni",
+    "headerHidden": "Paslēpta skatoties",
     "height": "Augstums",
     "heights": {
       "small": "Mazs",

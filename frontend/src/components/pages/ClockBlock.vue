@@ -6,6 +6,7 @@ import { useNow } from '@/composables/useNow'
 import type { LocalBlock } from '@/db/schema'
 import { useSessionStore } from '@/stores/session'
 import { handAngles, timeIn, utcOffset, zoneCity, zoneDifference } from '@/widgets/clock'
+import BlockTitle from './BlockTitle.vue'
 
 /** The current time in a zone (SPEC 7.10), from the device's clock, so it also runs offline. */
 const props = defineProps<{
@@ -63,7 +64,9 @@ const dial = computed(() => Math.max(80, props.height - (zoneText.value ? 84 : 6
   <div class="flex min-h-0 flex-1 flex-col">
     <div v-if="header" class="flex h-11 shrink-0 items-center gap-2 border-b border-line pe-1">
       <slot name="grip" />
-      <Clock :size="16" class="shrink-0 text-muted" />
+      <BlockTitle :block="block">
+        <Clock :size="16" class="shrink-0 text-muted" />
+      </BlockTitle>
       <div class="ms-auto">
         <slot name="menu" />
       </div>

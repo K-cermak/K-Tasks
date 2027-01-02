@@ -1028,6 +1028,7 @@
     "moveDown": "Mozgatás lefelé",
     "moveToNewRow": "Áthelyezés új sorba",
     "showHeader": "Fejléc mutatása",
+    "headerHidden": "Megtekintés közben rejtve",
     "height": "Magasság",
     "heights": {
       "small": "Kicsi",

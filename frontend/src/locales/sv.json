@@ -1028,6 +1028,7 @@
     "moveDown": "Flytta ned",
     "moveToNewRow": "Flytta till en ny rad",
     "showHeader": "Visa sidhuvudet",
+    "headerHidden": "Dolt vid visning",
     "height": "Höjd",
     "heights": {
       "small": "Liten",

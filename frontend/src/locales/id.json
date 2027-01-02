@@ -1028,6 +1028,7 @@
     "moveDown": "Pindahkan ke bawah",
     "moveToNewRow": "Pindahkan ke baris baru",
     "showHeader": "Tampilkan header",
+    "headerHidden": "Tersembunyi saat melihat",
     "height": "Tinggi",
     "heights": {
       "small": "Kecil",

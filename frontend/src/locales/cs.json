@@ -1028,6 +1028,7 @@
     "moveDown": "Posunout dolů",
     "moveToNewRow": "Přesunout na nový řádek",
     "showHeader": "Zobrazit hlavičku",
+    "headerHidden": "Skryté při prohlížení",
     "height": "Výška",
     "heights": {
       "small": "Malá",

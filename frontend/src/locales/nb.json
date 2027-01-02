@@ -1028,6 +1028,7 @@
     "moveDown": "Flytt ned",
     "moveToNewRow": "Flytt til en ny rad",
     "showHeader": "Vis topplinjen",
+    "headerHidden": "Skjult under visning",
     "height": "Høyde",
     "heights": {
       "small": "Liten",

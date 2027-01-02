@@ -1028,6 +1028,7 @@
     "moveDown": "下へ移動",
     "moveToNewRow": "新しい行へ移動",
     "showHeader": "ヘッダーを表示",
+    "headerHidden": "表示中は非表示",
     "height": "高さ",
     "heights": {
       "small": "小",

@@ -1028,6 +1028,7 @@
     "moveDown": "Move down",
     "moveToNewRow": "Move to a new row",
     "showHeader": "Show header",
+    "headerHidden": "Hidden while viewing",
     "height": "Height",
     "heights": {
       "small": "Small",

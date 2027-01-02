@@ -22,6 +22,7 @@ import {
 import { wallClock } from '@/widgets/clock'
 import UiSheet from '@/components/ui/UiSheet.vue'
 import UiSpinner from '@/components/ui/UiSpinner.vue'
+import BlockTitle from './BlockTitle.vue'
 
 /**
  * The next days of calendars given by their addresses (SPEC 7.13), fetched by the server and only
@@ -101,10 +102,12 @@ function when(event: CalendarEvent): string {
       :class="enabled && 'border-b border-line'"
     >
       <slot name="grip" />
-      <Calendar :size="16" class="shrink-0 text-muted" />
-      <span class="min-w-0 truncate font-medium" data-testid="calendar-title">{{
-        calendarTitle(sources, $t('pages.kinds.calendar'))
-      }}</span>
+      <BlockTitle :block="block" :always="!enabled">
+        <Calendar :size="16" class="shrink-0 text-muted" />
+        <span class="min-w-0 truncate font-medium" data-testid="calendar-title">{{
+          calendarTitle(sources, $t('pages.kinds.calendar'))
+        }}</span>
+      </BlockTitle>
       <div class="ms-auto">
         <slot name="menu" />
       </div>

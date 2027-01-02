@@ -1028,6 +1028,7 @@
     "moveDown": "Nach unten",
     "moveToNewRow": "In eine neue Zeile",
     "showHeader": "Kopfzeile anzeigen",
+    "headerHidden": "Beim Ansehen ausgeblendet",
     "height": "Höhe",
     "heights": {
       "small": "Klein",

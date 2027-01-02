@@ -1028,6 +1028,7 @@
     "moveDown": "Liiguta alla",
     "moveToNewRow": "Teisalda uuele reale",
     "showHeader": "Näita päist",
+    "headerHidden": "Vaatamise ajal peidetud",
     "height": "Kõrgus",
     "heights": {
       "small": "Väike",

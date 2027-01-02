@@ -1028,6 +1028,7 @@
     "moveDown": "Omlaag verplaatsen",
     "moveToNewRow": "Naar een nieuwe rij verplaatsen",
     "showHeader": "Koptekst tonen",
+    "headerHidden": "Verborgen tijdens het bekijken",
     "height": "Hoogte",
     "heights": {
       "small": "Klein",

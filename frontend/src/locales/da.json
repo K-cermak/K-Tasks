@@ -1028,6 +1028,7 @@
     "moveDown": "Flyt ned",
     "moveToNewRow": "Flyt til en ny række",
     "showHeader": "Vis sidehoved",
+    "headerHidden": "Skjult under visning",
     "height": "Højde",
     "heights": {
       "small": "Lille",

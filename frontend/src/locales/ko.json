@@ -1028,6 +1028,7 @@
     "moveDown": "아래로 이동",
     "moveToNewRow": "새 행으로 이동",
     "showHeader": "헤더 표시",
+    "headerHidden": "보는 중에는 숨김",
     "height": "높이",
     "heights": {
       "small": "작게",

@@ -570,8 +570,10 @@ test('the header of a block hides while viewing, on every device, and shows whil
   const dataset = page.locator('[data-kind=dataset]')
   await dataset.getByTestId('block-menu').click()
   await page.getByTestId('show-header').click()
-  // Editing needs the header for its tools.
+  // Editing needs the header for its tools, so there it only says that it is hidden.
   await expect(dataset.getByTestId('block-dataset-name')).toBeVisible()
+  const hidden = dataset.getByTestId('header-hidden')
+  await expect(hidden).toHaveAttribute('title', 'Hidden while viewing')
   await page.getByTestId('edit-done').click()
   await expect(dataset.getByTestId('block-dataset-name')).toHaveCount(0)
   await expect(page.getByRole('region', { name: 'My tasks' })).toBeVisible()
@@ -583,8 +585,8 @@ test('the header of a block hides while viewing, on every device, and shows whil
   await expect(same).toBeVisible()
   await expect(same.getByTestId('block-dataset-name')).toHaveCount(0)
   await editPage(other.page)
-  await same.getByTestId('block-menu').click()
-  await other.page.getByTestId('show-header').click()
+  await same.getByTestId('header-hidden').click()
+  await expect(same.getByTestId('header-hidden')).toHaveCount(0)
   await other.page.getByTestId('edit-done').click()
   await expect(same.getByTestId('block-dataset-name')).toBeVisible()
   await expect(dataset.getByTestId('block-dataset-name')).toBeVisible()

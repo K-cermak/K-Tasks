@@ -7,6 +7,7 @@ import type { LocalBlock } from '@/db/schema'
 import { formatMoment } from '@/display'
 import { temperature, weatherColor, weatherIcon, weatherKind } from '@/widgets/weather'
 import UiSpinner from '@/components/ui/UiSpinner.vue'
+import BlockTitle from './BlockTitle.vue'
 
 /**
  * The weather at a place (SPEC 7.11), from Open-Meteo through the server. Turned off by an admin,
@@ -60,15 +61,17 @@ const highLow = (high: number, low: number) =>
       :class="enabled && 'border-b border-line'"
     >
       <slot name="grip" />
-      <component
-        :is="now?.icon ?? CloudSun"
-        :size="16"
-        class="shrink-0 text-muted"
-        :style="now && tint(now.kind, now.day)"
-      />
-      <span class="min-w-0 truncate font-medium" data-testid="weather-place">{{
-        place?.name
-      }}</span>
+      <BlockTitle :block="block" :always="!enabled">
+        <component
+          :is="now?.icon ?? CloudSun"
+          :size="16"
+          class="shrink-0 text-muted"
+          :style="now && tint(now.kind, now.day)"
+        />
+        <span class="min-w-0 truncate font-medium" data-testid="weather-place">{{
+          place?.name
+        }}</span>
+      </BlockTitle>
       <div class="ms-auto">
         <slot name="menu" />
       </div>

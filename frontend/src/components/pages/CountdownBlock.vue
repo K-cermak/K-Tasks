@@ -7,6 +7,7 @@ import { formatClock } from '@/display'
 import { useSessionStore } from '@/stores/session'
 import { countTo, daysFigure, occurrence, unitFigures, type Precision } from '@/widgets/countdown'
 import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
+import BlockTitle from './BlockTitle.vue'
 
 /** The time left until a date, or since it (SPEC 7.12), from the device's clock. */
 const props = defineProps<{
@@ -60,10 +61,12 @@ const large = 'leading-none font-semibold tracking-[-0.02em] tabular-nums'
   <div class="flex min-h-0 flex-1 flex-col">
     <div v-if="header" class="flex h-11 shrink-0 items-center gap-2 border-b border-line pe-1">
       <slot name="grip" />
-      <DatasetIcon :icon="block.icon" :color="block.color" fallback="hourglass" :size="16" />
-      <span class="min-w-0 truncate font-medium" data-testid="countdown-title">{{
-        block.title || $t('pages.kinds.countdown')
-      }}</span>
+      <BlockTitle :block="block">
+        <DatasetIcon :icon="block.icon" :color="block.color" fallback="hourglass" :size="16" />
+        <span class="min-w-0 truncate font-medium" data-testid="countdown-title">{{
+          block.title || $t('pages.kinds.countdown')
+        }}</span>
+      </BlockTitle>
       <div class="ms-auto">
         <slot name="menu" />
       </div>

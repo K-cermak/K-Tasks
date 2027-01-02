@@ -1028,6 +1028,7 @@
     "moveDown": "Aşağı taşı",
     "moveToNewRow": "Yeni satıra taşı",
     "showHeader": "Başlığı göster",
+    "headerHidden": "Görüntülerken gizli",
     "height": "Yükseklik",
     "heights": {
       "small": "Küçük",

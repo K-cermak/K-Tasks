@@ -1028,6 +1028,7 @@
     "moveDown": "Μετακίνηση κάτω",
     "moveToNewRow": "Μετακίνηση σε νέα σειρά",
     "showHeader": "Εμφάνιση κεφαλίδας",
+    "headerHidden": "Κρυφή κατά την προβολή",
     "height": "Ύψος",
     "heights": {
       "small": "Μικρό",

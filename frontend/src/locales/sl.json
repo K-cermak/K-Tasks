@@ -1028,6 +1028,7 @@
     "moveDown": "Premakni dol",
     "moveToNewRow": "Premakni v novo vrstico",
     "showHeader": "Prikaži glavo",
+    "headerHidden": "Skrito med ogledom",
     "height": "Višina",
     "heights": {
       "small": "Majhna",

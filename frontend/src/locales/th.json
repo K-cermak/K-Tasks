@@ -1028,6 +1028,7 @@
     "moveDown": "ย้ายลง",
     "moveToNewRow": "ย้ายไปแถวใหม่",
     "showHeader": "แสดงส่วนหัว",
+    "headerHidden": "ซ่อนขณะดู",
     "height": "ความสูง",
     "heights": {
       "small": "เล็ก",

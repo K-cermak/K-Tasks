@@ -1028,6 +1028,7 @@
     "moveDown": "Помери надоле",
     "moveToNewRow": "Премести у нови ред",
     "showHeader": "Прикажи заглавље",
+    "headerHidden": "Скривено током прегледа",
     "height": "Висина",
     "heights": {
       "small": "Мала",

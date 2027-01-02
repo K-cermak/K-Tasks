@@ -1028,6 +1028,7 @@
     "moveDown": "انتقال به پایین",
     "moveToNewRow": "انتقال به ردیف جدید",
     "showHeader": "نمایش سربرگ",
+    "headerHidden": "پنهان هنگام مشاهده",
     "height": "ارتفاع",
     "heights": {
       "small": "کوچک",

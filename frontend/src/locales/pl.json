@@ -1028,6 +1028,7 @@
     "moveDown": "Przenieś w dół",
     "moveToNewRow": "Przenieś do nowego wiersza",
     "showHeader": "Pokazuj nagłówek",
+    "headerHidden": "Ukryty podczas przeglądania",
     "height": "Wysokość",
     "heights": {
       "small": "Mała",

@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { AppWindow, ExternalLink, RotateCw, WifiOff } from '@lucide/vue'
 import { useOnline } from '@/composables/useOnline'
 import type { LocalBlock } from '@/db/schema'
+import BlockTitle from './BlockTitle.vue'
 
 /**
  * An embedded web page (SPEC 7.7). The frame may never navigate the app, and many sites refuse to
@@ -44,9 +45,11 @@ const headerButton =
     >
       <template v-if="header">
         <slot name="grip" />
-        <AppWindow :size="16" class="shrink-0 text-muted" />
-        <span class="min-w-0 truncate font-medium" data-testid="web-title">{{ title }}</span>
-        <span class="ui-meta hidden min-w-0 truncate sm:inline">{{ host }}</span>
+        <BlockTitle :block="block">
+          <AppWindow :size="16" class="shrink-0 text-muted" />
+          <span class="min-w-0 truncate font-medium" data-testid="web-title">{{ title }}</span>
+          <span class="ui-meta hidden min-w-0 truncate sm:inline">{{ host }}</span>
+        </BlockTitle>
       </template>
       <div class="ms-auto flex shrink-0 items-center">
         <a

@@ -1028,6 +1028,7 @@
     "moveDown": "下移",
     "moveToNewRow": "移到新的一行",
     "showHeader": "显示标题栏",
+    "headerHidden": "查看时隐藏",
     "height": "高度",
     "heights": {
       "small": "小",

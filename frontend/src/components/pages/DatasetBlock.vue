@@ -13,6 +13,7 @@ import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 import PropertiesDialog from '@/components/datasets/PropertiesDialog.vue'
 import ViewBody from '@/components/layouts/ViewBody.vue'
 import ViewTools from '@/components/views/ViewTools.vue'
+import BlockTitle from './BlockTitle.vue'
 
 /**
  * A dataset shown on a page with the block's own view settings (SPEC 7.3). A trashed dataset shows
@@ -70,14 +71,16 @@ defineExpose({ dataset })
     >
       <slot name="grip" />
       <template v-if="dataset">
-        <DatasetIcon :icon="dataset.icon" :color="dataset.color" :size="16" />
-        <RouterLink
-          :to="{ name: 'dataset', params: { id: dataset.id } }"
-          class="min-w-12 truncate font-medium hover:underline"
-          data-testid="block-dataset-name"
-        >
-          {{ dataset.name }}
-        </RouterLink>
+        <BlockTitle :block="block">
+          <DatasetIcon :icon="dataset.icon" :color="dataset.color" :size="16" />
+          <RouterLink
+            :to="{ name: 'dataset', params: { id: dataset.id } }"
+            class="min-w-12 truncate font-medium hover:underline"
+            data-testid="block-dataset-name"
+          >
+            {{ dataset.name }}
+          </RouterLink>
+        </BlockTitle>
         <span v-if="!editing" class="ui-meta hidden min-w-0 items-center gap-1 truncate sm:flex">
           <component :is="LAYOUT_ICONS[view.layout]" :size="13" class="shrink-0" />{{ summary }}
         </span>

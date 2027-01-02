@@ -1028,6 +1028,7 @@
     "moveDown": "Sposta giù",
     "moveToNewRow": "Sposta in una nuova riga",
     "showHeader": "Mostra l’intestazione",
+    "headerHidden": "Nascosta in visualizzazione",
     "height": "Altezza",
     "heights": {
       "small": "Piccola",

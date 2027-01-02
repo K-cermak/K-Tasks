@@ -1028,6 +1028,7 @@
     "moveDown": "Mover para baixo",
     "moveToNewRow": "Mover para uma nova linha",
     "showHeader": "Mostrar o cabeçalho",
+    "headerHidden": "Oculto ao visualizar",
     "height": "Altura",
     "heights": {
       "small": "Pequena",
