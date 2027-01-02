@@ -33,6 +33,8 @@ async function addDatasetBlock(page: Page, name: string): Promise<void> {
   await page.getByTestId(`pick-${name}`).click()
   await page.getByTestId('add-block-submit').click()
   await expect(block(page, name)).toHaveCount(before + 1)
+  // The page scrolls to the new block with the focus; until then a measured position does not last.
+  await expect(page.locator('[data-block]').getByTestId('block-menu').last()).toBeFocused()
 }
 
 const block = (page: Page, name: string) =>
