@@ -461,7 +461,7 @@ const cell = 'shrink-0 border-e border-line'
 <template>
   <div
     ref="scroller"
-    class="relative overflow-auto overscroll-contain border-y border-line outline-none focus-visible:ring-1 focus-visible:ring-ring"
+    class="relative overflow-auto overscroll-x-contain border-y border-line outline-none focus-visible:ring-1 focus-visible:ring-ring"
     :style="{ height: `${height ?? fitted}px` }"
     tabindex="0"
     role="grid"

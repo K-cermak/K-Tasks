@@ -130,7 +130,9 @@ defineExpose({ dataset })
       ref="body"
       class="min-h-0 px-3 pt-2"
       :class="[
-        view.layout === 'table' ? 'overflow-hidden px-0 pt-0' : 'overflow-auto overscroll-contain',
+        view.layout === 'table'
+          ? 'overflow-hidden px-0 pt-0'
+          : 'overflow-auto overscroll-x-contain',
         // Room for the drag handle, which sits before each row; touch has none.
         view.layout === 'list' && 'ps-8 pointer-coarse:ps-3',
         stretch ? 'flex-1' : 'shrink-0',

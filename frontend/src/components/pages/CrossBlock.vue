@@ -32,7 +32,7 @@ const kind = computed(() => (props.block.screen ?? 'today') as CrossKind)
       </div>
     </div>
     <div
-      class="min-h-0 overflow-auto overscroll-contain"
+      class="min-h-0 overflow-auto overscroll-x-contain"
       :class="stretch ? 'flex-1' : 'shrink-0'"
       :style="stretch ? { minHeight: `${height}px` } : { height: `${height}px` }"
     >

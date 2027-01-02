@@ -75,7 +75,7 @@ const highLow = (high: number, low: number) =>
     </div>
     <div
       v-if="enabled"
-      class="flex min-h-0 flex-col overflow-auto overscroll-contain"
+      class="flex min-h-0 flex-col overflow-auto overscroll-x-contain"
       :class="stretch ? 'flex-1' : 'shrink-0'"
       :style="stretch ? { minHeight: `${height}px` } : { height: `${height}px` }"
     >

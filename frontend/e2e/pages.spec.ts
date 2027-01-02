@@ -451,3 +451,18 @@ test('the header of a block hides while viewing, on every device, and shows whil
   await expect(same.getByTestId('block-dataset-name')).toBeVisible()
   await expect(dataset.getByTestId('block-dataset-name')).toBeVisible()
 })
+
+test('the wheel over a long list in a block scrolls the page', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await page.setViewportSize({ width: 1200, height: 800 })
+  await page.getByTestId('drawer').getByRole('link', { name: 'Overview' }).click()
+  const add = page.getByTestId('add-row')
+  for (let i = 1; i <= 30; i++) {
+    await add.fill(`Item ${i}`)
+    await add.press('Enter')
+  }
+  await expect(page.getByTestId('row-title')).toHaveCount(30)
+  await page.getByTestId('row-title').nth(5).hover()
+  await page.mouse.wheel(0, 300)
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200)
+})
