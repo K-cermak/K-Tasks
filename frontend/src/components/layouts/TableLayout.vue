@@ -611,8 +611,10 @@ const cell = 'shrink-0 border-e border-line'
                 :key="entry.item.id"
                 class="group/row flex border-b border-line"
                 :class="[
-                  (openId === entry.item.id || selection.has(entry.item.id)) &&
-                    'bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))]',
+                  // Never transparent: the title cell inherits it and covers the scrolled columns.
+                  openId === entry.item.id || selection.has(entry.item.id)
+                    ? 'bg-[color-mix(in_srgb,var(--ink)_5%,var(--bg))]'
+                    : 'bg-bg',
                   selection.has(entry.item.id) &&
                     'outline outline-1 -outline-offset-1 outline-accent',
                 ]"
@@ -625,7 +627,6 @@ const cell = 'shrink-0 border-e border-line'
                   :class="[
                     cell,
                     entry.sub ? 'ps-8' : 'ps-2.5',
-                    'bg-bg',
                     active?.row === entry.item.id &&
                       active.col === 0 &&
                       'outline-2 -outline-offset-2 outline-accent',
