@@ -32,7 +32,7 @@ Do not build these, and do not add hooks or abstractions in anticipation of them
 - Calendar and timeline (Gantt) layouts. Habit tracking.
 - Automation rules, webhooks.
 - Import and export of any kind (CSV, iCalendar, Google Tasks, Notion, backups); backup is copying the data directory.
-- Nested datasets, nested pages. Views across datasets other than Today, Upcoming and Starred. Blocks other than the ten in section 7.
+- Nested datasets, nested pages. Views across datasets other than Today, Upcoming and Starred. Blocks other than the eleven in section 7.
 - Charts, number or summary blocks, embeds other than the web block.
 - Version history of items, time tracking.
 - Any AI or LLM feature.
