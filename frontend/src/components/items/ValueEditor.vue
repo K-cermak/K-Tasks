@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { Clock, ExternalLink, Star, X } from '@lucide/vue'
-import { formatMoment } from '@/display'
+import { formatMoment, type NumberConfig } from '@/display'
 import { useDebouncedSave } from '@/composables/useDebouncedSave'
 import { update } from '@/db/repo'
 import type { LocalItem, LocalOption, LocalProperty } from '@/db/schema'
@@ -14,6 +14,7 @@ import {
   type DateValue,
 } from '@/db/values'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
+import NumberGauge from './NumberGauge.vue'
 import OptionChip from './OptionChip.vue'
 import OptionPicker from './OptionPicker.vue'
 
@@ -224,6 +225,14 @@ const input =
             : config.unit
       }}
     </span>
+    <NumberGauge
+      v-if="
+        type === 'number' && typeof value === 'number' && (config.display ?? 'number') !== 'number'
+      "
+      :value="value"
+      :config="config as NumberConfig"
+      :class="config.display === 'bar' && 'w-24'"
+    />
     <a
       v-if="link"
       :href="link"

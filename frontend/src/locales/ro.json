@@ -671,6 +671,13 @@
       "asEntered": "Ca la introducere",
       "currencyCode": "Codul monedei",
       "unit": "Unitate",
+      "display": "Afișează ca",
+      "bar": "Bară",
+      "ring": "Inel",
+      "max": "Maxim",
+      "showNumber": "Afișează numărul",
+      "greenRed": "De la verde la roșu",
+      "redGreen": "De la roșu la verde",
       "grouping": "Separați miile"
     },
     "range": "Cu dată de sfârșit",

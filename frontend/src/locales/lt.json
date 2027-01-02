@@ -671,6 +671,13 @@
       "asEntered": "Kaip įvesta",
       "currencyCode": "Valiutos kodas",
       "unit": "Vienetas",
+      "display": "Rodyti kaip",
+      "bar": "Juosta",
+      "ring": "Žiedas",
+      "max": "Maksimumas",
+      "showNumber": "Rodyti skaičių",
+      "greenRed": "Nuo žalios iki raudonos",
+      "redGreen": "Nuo raudonos iki žalios",
       "grouping": "Grupuoti tūkstančius"
     },
     "range": "Su pabaigos data",

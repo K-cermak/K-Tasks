@@ -671,6 +671,13 @@
       "asEntered": "Como digitado",
       "currencyCode": "Código da moeda",
       "unit": "Unidade",
+      "display": "Mostrar como",
+      "bar": "Barra",
+      "ring": "Anel",
+      "max": "Máximo",
+      "showNumber": "Mostrar o número",
+      "greenRed": "Do verde ao vermelho",
+      "redGreen": "Do vermelho ao verde",
       "grouping": "Separar milhares"
     },
     "range": "Com data de término",

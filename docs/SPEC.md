@@ -231,7 +231,7 @@ As in K-Calendar, first-run setup, registration and accepting an invite send the
 | Type | Value | `config` | Notes |
 | --- | --- | --- | --- |
 | `text` | string, at most 10 000 characters | | Plain; URLs in it are clickable at render time |
-| `number` | finite number | `format` (`number`, `percent`, `currency`), `decimals` (0 to 6, or null for as entered), `currency` (ISO 4217), `unit` (at most 10 characters), `grouping` (bool, default true; off for years) | A percent of 50 is stored as 50 |
+| `number` | finite number | `format` (`number`, `percent`, `currency`), `decimals` (0 to 6, or null for as entered), `currency` (ISO 4217), `unit` (at most 10 characters), `grouping` (bool, default true; off for years), `display` (`number`, `bar`, `ring`), `max` (greater than 0, at most 10^15, default 100), `show_number` (bool, default true), `color` (a palette key, default `graphite`, or a scale: `green_red`, `red_green`) | A percent of 50 is stored as 50 |
 | `checkbox` | bool | | A missing value is false |
 | `date` | `{"start": d, "end": d}` where `d` is `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`; `end` optional | `range` (bool: whether an end may be set) | Floating: no zone. Time is optional per value |
 | `select` | option id | | |
@@ -253,6 +253,8 @@ A valid value also meets these rules; anything else is not a value of the type (
 - `phone`: at least one digit, and only digits, spaces and `+ - ( ) . /`.
 - `number`: integers are stored without a fraction (`5`, not `5.0`).
 - A property's `config` holds only the keys of its type; a type change resets it to the defaults of the new type unless the same op sets it.
+
+A number shows as a number, or as a bar or a ring filled up to `max`, with the number beside it unless `show_number` is off; a value outside 0 to `max` fills none or all of it. A palette colour paints the bar or the ring, or the number when it stands alone (`graphite` leaves it in the colour of the text). A scale picks the colour by the value, in five equal steps up to `max`: `green`, `lime`, `amber`, `orange`, `red`, or the other way round, so a difficulty of 1 to 5 with the maximum 5 has one colour per step. Editing always works with the number. (Decided by the owner on 2027-01-02.)
 
 ### 4.4 Roles
 

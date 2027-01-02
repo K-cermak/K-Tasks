@@ -154,7 +154,17 @@ function defaults(entity: Entity, now: number): Record<string, unknown> {
 /** The config a type starts with (SPEC 4.3). */
 export function defaultConfig(type: string): Record<string, unknown> {
   if (type === 'number') {
-    return { format: 'number', decimals: null, currency: 'EUR', unit: '', grouping: true }
+    return {
+      format: 'number',
+      decimals: null,
+      currency: 'EUR',
+      unit: '',
+      grouping: true,
+      display: 'number',
+      max: 100,
+      show_number: true,
+      color: 'graphite',
+    }
   }
   return type === 'date' ? { range: false } : {}
 }

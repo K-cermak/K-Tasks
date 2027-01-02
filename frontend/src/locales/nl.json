@@ -671,6 +671,13 @@
       "asEntered": "Zoals ingevoerd",
       "currencyCode": "Valutacode",
       "unit": "Eenheid",
+      "display": "Weergeven als",
+      "bar": "Balk",
+      "ring": "Ring",
+      "max": "Maximum",
+      "showNumber": "Getal tonen",
+      "greenRed": "Van groen naar rood",
+      "redGreen": "Van rood naar groen",
       "grouping": "Duizendtallen scheiden"
     },
     "range": "Met een einddatum",

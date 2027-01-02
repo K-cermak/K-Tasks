@@ -9,7 +9,8 @@ import type { DatasetData } from '@/composables/useDataset'
 import { addOption, conversionPreview } from '@/db/datasets'
 import { insertKeys } from '@/db/positions'
 import { update } from '@/db/repo'
-import type { LocalOption, LocalProperty } from '@/db/schema'
+import type { NumberConfig } from '@/display'
+import { db, type LocalOption, type LocalProperty } from '@/db/schema'
 import { useConfirmStore } from '@/stores/confirm'
 import { textIn } from '@/i18n'
 import { useSessionStore } from '@/stores/session'
@@ -17,6 +18,7 @@ import UiButton from '@/components/ui/UiButton.vue'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
 import ColorSwatch from './ColorSwatch.vue'
+import NumberLook from './NumberLook.vue'
 import { PROPERTY_TYPES, TYPE_ICONS } from './propertyTypes'
 
 /**
@@ -112,8 +114,15 @@ const roleHint = computed(() =>
 
 // Number and date settings.
 const config = computed(() => props.property.config as Record<string, unknown>)
+// The config is saved whole, so changes wait for each other and start from the stored one: leaving
+// a field and choosing a colour with the same click are two changes, and both must stay.
+let saving: Promise<unknown> = Promise.resolve()
 function setConfig(patch: Record<string, unknown>): void {
-  void update('property', props.property.id, { config: { ...config.value, ...patch } })
+  const id = props.property.id
+  saving = saving.then(async () => {
+    const row = await db.properties.get(id)
+    if (row) await update('property', id, { config: { ...row.config, ...patch } })
+  })
 }
 const formats = computed(() => [
   { value: 'number', label: t('properties.number.number') },
@@ -333,6 +342,7 @@ async function remove(): Promise<void> {
         />
         <span>{{ $t('properties.number.grouping') }}</span>
       </label>
+      <NumberLook :config="config as NumberConfig" @change="(patch) => setConfig({ ...patch })" />
     </template>
 
     <label v-if="property.type === 'date'" class="flex min-h-9 cursor-pointer items-center gap-3">

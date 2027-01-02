@@ -671,6 +671,13 @@
       "asEntered": "Sesuai yang dimasukkan",
       "currencyCode": "Kode mata uang",
       "unit": "Satuan",
+      "display": "Tampilkan sebagai",
+      "bar": "Batang",
+      "ring": "Cincin",
+      "max": "Maksimum",
+      "showNumber": "Tampilkan angka",
+      "greenRed": "Dari hijau ke merah",
+      "redGreen": "Dari merah ke hijau",
       "grouping": "Pisahkan ribuan"
     },
     "range": "Dengan tanggal akhir",

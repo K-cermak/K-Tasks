@@ -671,6 +671,13 @@
       "asEntered": "Kot je vneseno",
       "currencyCode": "Koda valute",
       "unit": "Enota",
+      "display": "Prikaži kot",
+      "bar": "Vrstica",
+      "ring": "Obroč",
+      "max": "Največja vrednost",
+      "showNumber": "Prikaži število",
+      "greenRed": "Od zelene do rdeče",
+      "redGreen": "Od rdeče do zelene",
       "grouping": "Ločilo tisočic"
     },
     "range": "S končnim datumom",

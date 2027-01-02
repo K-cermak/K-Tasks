@@ -671,6 +671,13 @@
       "asEntered": "Som indtastet",
       "currencyCode": "Valutakode",
       "unit": "Enhed",
+      "display": "Vis som",
+      "bar": "Bjælke",
+      "ring": "Ring",
+      "max": "Maksimum",
+      "showNumber": "Vis tallet",
+      "greenRed": "Fra grøn til rød",
+      "redGreen": "Fra rød til grøn",
       "grouping": "Tusindtalsseparator"
     },
     "range": "Med slutdato",

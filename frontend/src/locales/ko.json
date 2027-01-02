@@ -671,6 +671,13 @@
       "asEntered": "입력한 그대로",
       "currencyCode": "통화 코드",
       "unit": "단위",
+      "display": "표시 방식",
+      "bar": "막대",
+      "ring": "고리",
+      "max": "최댓값",
+      "showNumber": "숫자 표시",
+      "greenRed": "초록에서 빨강으로",
+      "redGreen": "빨강에서 초록으로",
       "grouping": "천 단위 구분"
     },
     "range": "종료일 포함",

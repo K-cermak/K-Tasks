@@ -279,3 +279,42 @@ test.describe('on a phone', () => {
     await expect(row(page, 'Call mum')).toHaveCount(1)
   })
 })
+
+test('a number shows as a bar or a ring, coloured by a scale', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await newDataset(page, 'books', 'Books')
+  await addInList(page, 'Dune', 'Emma')
+  await layout(page, 'Table')
+  await typeInCell(page, 'Dune', 6, '5')
+  await typeInCell(page, 'Emma', 6, '1')
+
+  await page.getByTestId('properties-button').click()
+  await page.getByTestId('property-Pages').click()
+  await page.getByTestId('display-bar').click()
+  await page.getByTestId('color-green_red').click()
+  await page.getByTestId('number-max').fill('5')
+  await page.getByTestId('number-max').press('Enter')
+  await page.keyboard.press('Escape')
+  const bar = (title: string) => row(page, title).getByTestId('number-bar').locator('span span')
+  await expect(bar('Dune')).toHaveAttribute('style', /width: 100%.*--hue-red/)
+  await expect(bar('Emma')).toHaveAttribute('style', /width: 20%.*--hue-green/)
+  await expect(row(page, 'Emma').getByRole('gridcell').nth(6)).toHaveText('1')
+
+  // Without its number, the ring says it to screen readers.
+  await page.getByTestId('properties-button').click()
+  await page.getByTestId('property-Pages').click()
+  await page.getByTestId('display-ring').click()
+  await page.getByTestId('show-number').click()
+  await page.keyboard.press('Escape')
+  await expect(row(page, 'Emma').getByRole('gridcell').nth(6)).toHaveText('')
+  await expect(row(page, 'Emma').getByRole('meter', { name: 'Pages' })).toHaveAttribute(
+    'aria-valuetext',
+    '1',
+  )
+  // The cell still takes a number.
+  await row(page, 'Emma').getByRole('gridcell').nth(6).click()
+  await page.keyboard.press('ControlOrMeta+a')
+  await page.keyboard.type('4')
+  await page.keyboard.press('Enter')
+  await expect(row(page, 'Emma').getByRole('meter')).toHaveAttribute('aria-valuenow', '80')
+})

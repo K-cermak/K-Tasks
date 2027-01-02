@@ -671,6 +671,13 @@
       "asEntered": "As entered",
       "currencyCode": "Currency code",
       "unit": "Unit",
+      "display": "Show as",
+      "bar": "Bar",
+      "ring": "Ring",
+      "max": "Maximum",
+      "showNumber": "Show the number",
+      "greenRed": "From green to red",
+      "redGreen": "From red to green",
       "grouping": "Group thousands"
     },
     "range": "With an end date",

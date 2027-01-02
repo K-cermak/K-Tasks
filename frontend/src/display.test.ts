@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dueState, formatCalc, formatDate, formatNumber } from './display'
+import { dueState, formatCalc, formatDate, formatNumber, numberColor, numberShare } from './display'
 
 describe('value display', () => {
   it('formats numbers by their property settings', () => {
@@ -12,6 +12,29 @@ describe('value display', () => {
       /1\s250,00\sKč/,
     )
     expect(formatNumber(5, { format: 'currency', currency: 'nope' }, 'en')).toBe('5')
+  })
+
+  it('colours numbers by a palette colour or a scale of five steps', () => {
+    const scale = { color: 'green_red', max: 5 }
+    expect([0, 1, 2, 3, 4, 5, 9].map((n) => numberColor(n, scale))).toEqual([
+      'green',
+      'green',
+      'lime',
+      'amber',
+      'orange',
+      'red',
+      'red',
+    ])
+    expect(numberColor(-1, { color: 'red_green' })).toBe('red')
+    expect(numberColor(100, { color: 'red_green' })).toBe('green')
+    expect(numberColor(3, { color: 'teal' })).toBe('teal')
+    // A property saved before numbers had a colour.
+    expect(numberColor(3, {})).toBe('graphite')
+  })
+
+  it('fills a bar up to the maximum and no further', () => {
+    expect([-5, 0, 25, 50, 70].map((n) => numberShare(n, { max: 50 }))).toEqual([0, 0, 0.5, 1, 1])
+    expect(numberShare(42, {})).toBe(0.42)
   })
 
   it('reads dates relative to today, with the year only when it differs', () => {

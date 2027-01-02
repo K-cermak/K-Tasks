@@ -384,7 +384,17 @@ def test_property_config_is_checked_and_filled(device: Device) -> None:
         "currency": "CZK",
         "unit": "",
         "grouping": True,
+        "display": "number",
+        "max": 100,
+        "show_number": True,
+        "color": "graphite",
     }
+    gauge = {"display": "bar", "max": 5, "show_number": False, "color": "green_red"}
+    assert device.push(device.op("property", price, {"config": gauge})) == ["applied"]
+    device.pull()
+    assert device.row("properties", price)["config"].items() >= gauge.items()
+    for wrong in ({"max": 0}, {"display": "pie"}, {"color": "#ff0000"}):
+        assert device.push(device.op("property", price, {"config": wrong})) == ["rejected:invalid_field"]
     assert device.push(
         device.op(
             "property",

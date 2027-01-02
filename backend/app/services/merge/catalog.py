@@ -8,6 +8,7 @@ from sqlalchemy import func, select
 from app.i18n import message_locale, t
 from app.models import Block, Dataset, Item, Option, Property
 from app.schemas.sync import DatasetFields, Op, OptionFields, PropertyFields
+from app.schemas.views import Color
 from app.services.merge import values as v
 from app.services.merge.core import (
     Conflicts,
@@ -37,6 +38,10 @@ class NumberConfig(_Config):
     currency: Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")] = "EUR"
     unit: Annotated[str, StringConstraints(max_length=10)] = ""
     grouping: bool = True
+    display: Literal["number", "bar", "ring"] = "number"
+    max: Annotated[int | float, Field(gt=0, le=1_000_000_000_000_000)] = 100
+    show_number: bool = True
+    color: Color | Literal["green_red", "red_green"] = "graphite"
 
 
 class DateConfig(_Config):

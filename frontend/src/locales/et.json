@@ -671,6 +671,13 @@
       "asEntered": "Nagu sisestatud",
       "currencyCode": "Valuutakood",
       "unit": "Ühik",
+      "display": "Kuva kujul",
+      "bar": "Riba",
+      "ring": "Rõngas",
+      "max": "Maksimum",
+      "showNumber": "Kuva arv",
+      "greenRed": "Rohelisest punaseni",
+      "redGreen": "Punasest roheliseni",
       "grouping": "Rühmita tuhanded"
     },
     "range": "Lõppkuupäevaga",

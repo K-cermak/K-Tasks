@@ -190,6 +190,7 @@ defineExpose({
         :options="optionById"
         :due="due"
         :today="today"
+        cell
       />
     </div>
   </div>

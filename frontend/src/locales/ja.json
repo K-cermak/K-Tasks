@@ -671,6 +671,13 @@
       "asEntered": "入力どおり",
       "currencyCode": "通貨コード",
       "unit": "単位",
+      "display": "表示形式",
+      "bar": "バー",
+      "ring": "リング",
+      "max": "最大値",
+      "showNumber": "数値を表示",
+      "greenRed": "緑から赤",
+      "redGreen": "赤から緑",
       "grouping": "3桁区切り"
     },
     "range": "終了日あり",

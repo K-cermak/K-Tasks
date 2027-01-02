@@ -671,6 +671,13 @@
       "asEntered": "Tal com s’ha introduït",
       "currencyCode": "Codi de moneda",
       "unit": "Unitat",
+      "display": "Mostra com a",
+      "bar": "Barra",
+      "ring": "Anell",
+      "max": "Màxim",
+      "showNumber": "Mostra el número",
+      "greenRed": "Del verd al vermell",
+      "redGreen": "Del vermell al verd",
       "grouping": "Separa els milers"
     },
     "range": "Amb data de finalització",

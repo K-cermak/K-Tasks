@@ -671,6 +671,13 @@
       "asEntered": "Ako je zadané",
       "currencyCode": "Kód meny",
       "unit": "Jednotka",
+      "display": "Zobraziť ako",
+      "bar": "Pruh",
+      "ring": "Krúžok",
+      "max": "Maximum",
+      "showNumber": "Zobraziť číslo",
+      "greenRed": "Od zelenej k červenej",
+      "redGreen": "Od červenej k zelenej",
       "grouping": "Oddeľovať tisíce"
     },
     "range": "S dátumom konca",

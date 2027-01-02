@@ -671,6 +671,13 @@
       "asEntered": "Ahogy beírtad",
       "currencyCode": "Pénznemkód",
       "unit": "Mértékegység",
+      "display": "Megjelenítés",
+      "bar": "Sáv",
+      "ring": "Gyűrű",
+      "max": "Maximum",
+      "showNumber": "Szám megjelenítése",
+      "greenRed": "Zöldtől pirosig",
+      "redGreen": "Pirostól zöldig",
       "grouping": "Ezres tagolás"
     },
     "range": "Záró dátummal",

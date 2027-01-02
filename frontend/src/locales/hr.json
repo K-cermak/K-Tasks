@@ -671,6 +671,13 @@
       "asEntered": "Kako je uneseno",
       "currencyCode": "Kôd valute",
       "unit": "Jedinica",
+      "display": "Prikaži kao",
+      "bar": "Traka",
+      "ring": "Prsten",
+      "max": "Maksimum",
+      "showNumber": "Prikaži broj",
+      "greenRed": "Od zelene do crvene",
+      "redGreen": "Od crvene do zelene",
       "grouping": "Grupiraj tisuće"
     },
     "range": "S datumom završetka",

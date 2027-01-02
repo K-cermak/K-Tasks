@@ -2,9 +2,18 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Calendar, Check, Link } from '@lucide/vue'
-import { dueState, formatDateValue, formatMoment, formatNumber, type NumberConfig } from '@/display'
+import {
+  dueState,
+  formatDateValue,
+  formatMoment,
+  formatNumber,
+  numberColor,
+  type NumberConfig,
+} from '@/display'
+import { textColor } from '@/palette'
 import type { LocalItem, LocalOption, LocalProperty } from '@/db/schema'
 import type { DateValue } from '@/db/values'
+import NumberGauge from './NumberGauge.vue'
 import OptionChip from './OptionChip.vue'
 import RatingStars from './RatingStars.vue'
 
@@ -19,6 +28,8 @@ const props = defineProps<{
   due?: boolean
   /** The label of a checked checkbox, which on its own would say nothing. */
   named?: boolean
+  /** In a table cell, where a bar takes the width the number leaves. */
+  cell?: boolean
   today: string
 }>()
 
@@ -35,6 +46,13 @@ const chosen = computed(() => {
   return ids.flatMap((id) => props.options.get(id) ?? [])
 })
 const state = computed(() => (props.due && value.value ? dueState(value.value as DateValue) : null))
+const number = computed(() => props.property.config as NumberConfig)
+const gauge = computed(() => number.value.display === 'bar' || number.value.display === 'ring')
+/** The number's own colour; beside a bar or a ring, which has it, the number stays plain. */
+const numberStyle = computed(() => {
+  const color = numberColor(value.value as number, number.value)
+  return gauge.value || color === 'graphite' ? undefined : { color: textColor(color) }
+})
 </script>
 
 <template>
@@ -68,8 +86,22 @@ const state = computed(() => (props.due && value.value ? dueState(value.value as
     />
   </span>
   <RatingStars v-else-if="property.type === 'rating'" :value="value as number" />
-  <span v-else-if="property.type === 'number'" class="tabular-nums">
-    {{ formatNumber(value as number, property.config as NumberConfig) }}
+  <span
+    v-else-if="property.type === 'number'"
+    class="inline-flex items-center gap-2 tabular-nums"
+    :class="cell && number.display === 'bar' && 'min-w-0 flex-1'"
+    :style="numberStyle"
+  >
+    <NumberGauge
+      v-if="gauge"
+      :value="value as number"
+      :config="number"
+      :label="number.show_number === false ? property.name : undefined"
+      :class="number.display === 'bar' && (cell ? 'min-w-4 flex-1' : 'w-16')"
+    />
+    <template v-if="!gauge || number.show_number !== false">{{
+      formatNumber(value as number, number)
+    }}</template>
   </span>
   <span
     v-else-if="property.type === 'url'"

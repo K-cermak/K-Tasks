@@ -671,6 +671,13 @@
       "asEntered": "Girildiği gibi",
       "currencyCode": "Para birimi kodu",
       "unit": "Birim",
+      "display": "Gösterim",
+      "bar": "Çubuk",
+      "ring": "Halka",
+      "max": "En yüksek değer",
+      "showNumber": "Sayıyı göster",
+      "greenRed": "Yeşilden kırmızıya",
+      "redGreen": "Kırmızıdan yeşile",
       "grouping": "Binlik ayırıcı"
     },
     "range": "Bitiş tarihiyle",

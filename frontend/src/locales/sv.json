@@ -671,6 +671,13 @@
       "asEntered": "Som angivet",
       "currencyCode": "Valutakod",
       "unit": "Enhet",
+      "display": "Visa som",
+      "bar": "Stapel",
+      "ring": "Ring",
+      "max": "Maximum",
+      "showNumber": "Visa talet",
+      "greenRed": "Från grönt till rött",
+      "redGreen": "Från rött till grönt",
       "grouping": "Gruppera tusental"
     },
     "range": "Med slutdatum",

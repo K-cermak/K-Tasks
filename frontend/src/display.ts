@@ -12,6 +12,29 @@ export interface NumberConfig {
   currency?: string
   unit?: string
   grouping?: boolean
+  display?: 'number' | 'bar' | 'ring'
+  /** The number that fills the bar or the ring, and ends the colour scale. */
+  max?: number
+  show_number?: boolean
+  color?: string
+}
+
+/** The steps of the colour scales of numbers, from the palette (SPEC 4.3). */
+export const SCALE = ['green', 'lime', 'amber', 'orange', 'red'] as const
+
+/** How much of its maximum a number is, from 0 to 1. */
+export function numberShare(value: number, config: NumberConfig): number {
+  return Math.min(1, Math.max(0, value / (config.max || 100)))
+}
+
+/** The palette colour of a number: the one chosen, or the step of a scale it falls into. */
+export function numberColor(value: number, config: NumberConfig): string {
+  const color = config.color ?? 'graphite'
+  if (color !== 'green_red' && color !== 'red_green') return color
+  // Multiplied before it is divided, so that 3 of 5 is exactly the third step.
+  const step = Math.ceil((value * SCALE.length) / (config.max || 100)) - 1
+  const index = Math.min(SCALE.length - 1, Math.max(0, step))
+  return SCALE[color === 'green_red' ? index : SCALE.length - 1 - index]!
 }
 
 const locale = () => i18n.global.locale.value

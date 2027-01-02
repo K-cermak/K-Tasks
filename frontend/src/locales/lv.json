@@ -671,6 +671,13 @@
       "asEntered": "Kā ievadīts",
       "currencyCode": "Valūtas kods",
       "unit": "Mērvienība",
+      "display": "Rādīt kā",
+      "bar": "Josla",
+      "ring": "Gredzens",
+      "max": "Maksimums",
+      "showNumber": "Rādīt skaitli",
+      "greenRed": "No zaļa uz sarkanu",
+      "redGreen": "No sarkana uz zaļu",
       "grouping": "Grupēt tūkstošus"
     },
     "range": "Ar beigu datumu",

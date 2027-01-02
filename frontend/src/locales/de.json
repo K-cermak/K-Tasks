@@ -671,6 +671,13 @@
       "asEntered": "Wie eingegeben",
       "currencyCode": "Währungscode",
       "unit": "Einheit",
+      "display": "Anzeigen als",
+      "bar": "Balken",
+      "ring": "Ring",
+      "max": "Maximum",
+      "showNumber": "Zahl anzeigen",
+      "greenRed": "Von Grün nach Rot",
+      "redGreen": "Von Rot nach Grün",
       "grouping": "Tausendertrennzeichen"
     },
     "range": "Mit Enddatum",

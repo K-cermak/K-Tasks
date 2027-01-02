@@ -671,6 +671,13 @@
       "asEntered": "Kuten syötetty",
       "currencyCode": "Valuuttakoodi",
       "unit": "Yksikkö",
+      "display": "Näytä muodossa",
+      "bar": "Palkki",
+      "ring": "Rengas",
+      "max": "Enimmäisarvo",
+      "showNumber": "Näytä luku",
+      "greenRed": "Vihreästä punaiseen",
+      "redGreen": "Punaisesta vihreään",
       "grouping": "Ryhmittele tuhannet"
     },
     "range": "Päättymispäivän kanssa",

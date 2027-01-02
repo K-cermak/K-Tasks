@@ -671,6 +671,13 @@
       "asEntered": "Như đã nhập",
       "currencyCode": "Mã tiền tệ",
       "unit": "Đơn vị",
+      "display": "Hiển thị dạng",
+      "bar": "Thanh",
+      "ring": "Vòng",
+      "max": "Tối đa",
+      "showNumber": "Hiển thị số",
+      "greenRed": "Từ xanh lá đến đỏ",
+      "redGreen": "Từ đỏ đến xanh lá",
       "grouping": "Phân tách hàng nghìn"
     },
     "range": "Có ngày kết thúc",

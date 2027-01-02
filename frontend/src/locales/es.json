@@ -671,6 +671,13 @@
       "asEntered": "Tal como se introdujo",
       "currencyCode": "Código de moneda",
       "unit": "Unidad",
+      "display": "Mostrar como",
+      "bar": "Barra",
+      "ring": "Anillo",
+      "max": "Máximo",
+      "showNumber": "Mostrar el número",
+      "greenRed": "De verde a rojo",
+      "redGreen": "De rojo a verde",
       "grouping": "Separar los miles"
     },
     "range": "Con fecha de fin",

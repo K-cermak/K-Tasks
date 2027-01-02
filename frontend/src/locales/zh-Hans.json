@@ -671,6 +671,13 @@
       "asEntered": "按输入显示",
       "currencyCode": "货币代码",
       "unit": "单位",
+      "display": "显示为",
+      "bar": "条形",
+      "ring": "环形",
+      "max": "最大值",
+      "showNumber": "显示数字",
+      "greenRed": "从绿到红",
+      "redGreen": "从红到绿",
       "grouping": "千位分隔"
     },
     "range": "包含结束日期",
