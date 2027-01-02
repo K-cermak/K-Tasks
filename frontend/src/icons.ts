@@ -1,8 +1,9 @@
 /**
- * The icons a dataset or page can have (SPEC 4.1): a curated part of Lucide, keyed by Lucide's name.
- * Stored keys outside this set (from a newer version) show the fallback.
+ * The icons a dataset, page or heading can have (SPEC 4.1): all of Lucide, keyed by Lucide's name.
+ * The basic ones are part of the app; the full set (src/iconSet.json) loads once the picker opens
+ * or an icon outside the basic ones is shown. Unknown keys (from a newer version) show the fallback.
  */
-import type { Component } from 'vue'
+import { shallowRef, type Component } from 'vue'
 import {
   Anchor,
   Apple,
@@ -55,7 +56,7 @@ import {
   ListChecks,
   ListTodo,
   Mail,
-  Map,
+  Map as MapIcon,
   MessageCircle,
   Moon,
   Mountain,
@@ -98,6 +99,7 @@ import {
   Wine,
   Wrench,
   Zap,
+  createLucideIcon,
 } from '@lucide/vue'
 
 export const ICONS: Record<string, Component> = {
@@ -176,7 +178,7 @@ export const ICONS: Record<string, Component> = {
   ship: Ship,
   anchor: Anchor,
   fuel: Fuel,
-  map: Map,
+  map: MapIcon,
   globe: Globe,
   mountain: Mountain,
   tent: Tent,
@@ -197,6 +199,74 @@ export const ICONS: Record<string, Component> = {
   'square-dashed': SquareDashed,
 }
 
+/** The categories of the picker, in its order; scripts/iconSet.ts sorts Lucide's own into them. */
+export const ICON_CATEGORIES = [
+  'home',
+  'food',
+  'shopping',
+  'travel',
+  'sports',
+  'nature',
+  'health',
+  'science',
+  'people',
+  'communication',
+  'time',
+  'media',
+  'files',
+  'technology',
+  'text',
+  'shapes',
+] as const
+export type IconCategory = (typeof ICON_CATEGORIES)[number]
+
+export interface IconEntry {
+  key: string
+  component: Component
+  categories: IconCategory[]
+  /** English keywords, separated by spaces. */
+  tags: string
+}
+
+type IconSet = Record<
+  string,
+  Pick<IconEntry, 'categories' | 'tags'> & { node: [string, Record<string, string>][] }
+>
+
+/** Every icon by its key, or null until the full set has loaded. */
+export const allIcons = shallowRef<Map<string, IconEntry> | null>(null)
+const failed = shallowRef(false)
+let loading: Promise<void> | null = null
+
+/** Loads the full set; after a failure, such as offline without the app installed, it may be called again. */
+export function loadIcons(): Promise<void> {
+  // As raw text: TypeScript would otherwise infer a type with thousands of members from the JSON.
+  loading ??= import('./iconSet.json?raw').then(
+    ({ default: text }) => {
+      allIcons.value = new Map(
+        Object.entries(JSON.parse(text) as IconSet).map(([key, { categories, tags, node }]) => [
+          key,
+          { key, categories, tags, component: ICONS[key] ?? createLucideIcon(key, node) },
+        ]),
+      )
+    },
+    () => {
+      loading = null
+      failed.value = true
+    },
+  )
+  return loading
+}
+
+/** Holds the place of an icon that is still loading, so the fallback does not flash before it. */
+const Blank = createLucideIcon('blank', [])
+
 export function iconFor(key: string, fallback = 'list-checks'): Component {
-  return ICONS[key] ?? ICONS[fallback]!
+  const basic = ICONS[key]
+  if (basic) return basic
+  if (key && !allIcons.value && !failed.value) {
+    void loadIcons()
+    return Blank
+  }
+  return allIcons.value?.get(key)?.component ?? ICONS[fallback]!
 }

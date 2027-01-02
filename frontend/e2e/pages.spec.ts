@@ -271,7 +271,8 @@ test('a page is renamed and gets an icon and colour from its menu', async ({ bro
   await page.getByTestId('page-menu').click()
   await page.getByTestId('page-icon').click()
   await page.getByRole('radio', { name: 'Teal' }).click()
-  await page.getByRole('radio', { name: 'book-open' }).click()
+  await page.getByRole('radio', { name: 'book open', exact: true }).click()
+  await page.keyboard.press('Escape')
   await drawer(page)
   const icon = page.getByTestId('nav-page-Home').locator('svg').first()
   await expect(icon).toHaveAttribute('style', /--hue-teal/)
@@ -340,7 +341,8 @@ test('a heading gets an icon, and a divider a style and a label', async ({ brows
   // Opened while the dialog is still closing, the picker keeps the focus.
   await page.locator('[data-kind=heading]').getByTestId('icon-picker').click()
   await page.getByRole('radio', { name: 'Red', exact: true }).click()
-  await page.getByRole('radio', { name: 'book-open' }).click()
+  await page.getByRole('radio', { name: 'book open', exact: true }).click()
+  await page.keyboard.press('Escape')
 
   await page.getByTestId('add-block-button').click()
   await page.getByTestId('kind-divider').click()
@@ -379,4 +381,42 @@ test('a screen block shows Today, Upcoming or Starred on a page', async ({ brows
   await expect(starred.locator('[data-title="Call the plumber"]')).toBeVisible()
   await starred.getByTestId('block-screen-name').click()
   await expect(page).toHaveURL(/\/starred$/)
+})
+
+test('the icon picker stays open, finds icons by keyword and category, and works offline', async ({
+  browser,
+}) => {
+  const { context, page } = await signedIn(browser, await newUser(browser))
+  await drawer(page)
+  await page.getByTestId('nav-page-Overview').click()
+  const title = page.getByTestId('icon-picker').locator('svg')
+  const navIcon = page.getByTestId('nav-page-Overview').locator('svg').first()
+  // The app and its full icon set are kept on the device once the service worker is in charge.
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload()
+  await context.setOffline(true)
+  await page.getByTestId('page-menu').click()
+  await page.getByTestId('page-icon').click()
+
+  const search = page.getByTestId('icon-search')
+  await expect(search).toBeFocused()
+  await page.getByRole('radio', { name: 'rocket', exact: true }).click()
+  await expect(title).toHaveClass(/lucide-rocket/)
+  await page.getByTestId('icons-food').click()
+  await page.getByRole('radio', { name: 'croissant', exact: true }).click()
+  await expect(title).toHaveClass(/lucide-croissant/)
+
+  await search.fill('kniha')
+  await expect(page.getByTestId('no-icons')).toHaveText('Nothing matches “kniha”.')
+  await search.fill('transport')
+  await expect(page.getByRole('radio', { name: 'car front', exact: true })).toBeVisible()
+  await search.fill('morning')
+  await page.getByRole('radio', { name: 'alarm clock', exact: true }).click()
+  await page.keyboard.press('Escape')
+  await expect(page.getByTestId('icon-list')).toHaveCount(0)
+  await expect(navIcon).toHaveClass(/lucide-alarm-clock/)
+
+  // An icon outside the basic ones is there again after a start without a network.
+  await page.reload()
+  await expect(navIcon).toHaveClass(/lucide-alarm-clock/)
 })

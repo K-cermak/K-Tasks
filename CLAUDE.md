@@ -115,6 +115,7 @@ just api-types        # regenerate frontend/src/api/schema.d.ts from the OpenAPI
 just api-types-check  # fail if the generated API types are out of date (runs in CI)
 just docker           # build the production image locally
 just icons            # render the PWA icons in frontend/public and the e-mail logo from icon.svg
+just icon-set         # regenerate frontend/src/iconSet.json after updating @lucide/vue
 just screenshots      # render the README and website screenshots into Images/ from the built image
 ```
 

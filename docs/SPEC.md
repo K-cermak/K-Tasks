@@ -142,7 +142,7 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `id` | uuid | |
 | `kind` | `dataset` or `template` | Immutable. A template is a user's saved template (section 8.2): properties, options, roles and view, never items (an item for one is `rejected` with `invalid_parent`), never shown in the library |
 | `name` | string | At most 200 characters |
-| `icon` | string | Key of an icon from the curated Lucide set in `frontend/src/icons.ts` |
+| `icon` | string | Key of a Lucide icon; an unknown key shows the fallback |
 | `color` | string | Palette key (section 12) |
 | `title_name` | string | The label of the title column, at most 100 characters; empty means the localised "Name" |
 | `done_property_id` | uuid or null | The property with the done role (section 4.4) |
@@ -588,7 +588,7 @@ K-Notes section 9 "Visual design" applies unchanged: the tokens of `tokens.css` 
 Colour belongs to the user's data:
 
 - **Palette.** The 13 hues of K-Calendar (`red`, `orange`, `amber`, `lime`, `green`, `teal`, `cyan`, `blue`, `indigo`, `violet`, `pink`, `brown`, `graphite`), in `palette.css`, serve dataset colours and option colours. A new option gets the hue least used among the property's options.
-- **Datasets** show their colour on their Lucide icon only.
+- **Datasets** show their colour on their Lucide icon only. The icon and colour picker offers all Lucide icons in categories, the basic ones first. Its search ignores case and diacritics and covers the English names and keywords of the icons and the category names in the interface language. Icon names are not translated; when nothing is found in another language, a quiet note suggests searching in English. The full set loads separately and works offline. Choosing an icon or a colour applies at once and leaves the picker open.
 - **Chips** for select, multi-select and status values are a small square of the option's colour and its name inside a hairline box, as tags in K-Calendar.
 - **Items** have no colour. Ratings are five small stars, filled in `ink`. The star is drawn filled when set (it shows the state).
 - **Blocks** are hairline boxes on `bg`; headings, text and dividers have no box. The drop line while dragging and the gap handle are `accent`.

@@ -44,6 +44,10 @@ fmt:
 icons:
     cd frontend && node scripts/icons.ts
 
+# Regenerate the icons of the picker in frontend/src/iconSet.json, after updating @lucide/vue
+icon-set:
+    cd frontend && node scripts/iconSet.ts
+
 # Render the README and website screenshots in Images from a fresh container of the built image
 screenshots:
     #!/usr/bin/env bash
