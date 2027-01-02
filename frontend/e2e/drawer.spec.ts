@@ -76,3 +76,33 @@ test('a screen not opened yet still opens offline', async ({ browser }) => {
   await expect(page.getByTestId('trash')).toBeVisible()
   await context.setOffline(false)
 })
+
+test('the sections of the drawer collapse, stay so after a reload and open for a new dataset', async ({
+  browser,
+}) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await page.getByRole('button', { name: 'Main menu' }).click()
+  const drawer = page.getByTestId('drawer')
+  const dataset = drawer.getByRole('link', { name: 'My tasks' })
+  const overview = drawer.getByRole('link', { name: 'Overview' })
+  await expect(dataset).toBeVisible()
+
+  await page.getByTestId('toggle-datasets').click()
+  await expect(dataset).toHaveCount(0)
+  await expect(overview).toBeVisible()
+  await page.getByTestId('toggle-pages').click()
+  await expect(overview).toHaveCount(0)
+
+  await page.reload()
+  await expect(page.getByTestId('toggle-datasets')).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByTestId('toggle-pages')).toHaveAttribute('aria-expanded', 'false')
+  await expect(dataset).toHaveCount(0)
+
+  await page.getByTestId('new-dataset-button').click()
+  await page.getByTestId('template-books').click()
+  await page.getByTestId('dataset-name').fill('Books')
+  await page.getByTestId('create-dataset').click()
+  await expect(drawer.getByRole('link', { name: 'Books' })).toBeVisible()
+  await expect(dataset).toBeVisible()
+  await expect(overview).toHaveCount(0)
+})

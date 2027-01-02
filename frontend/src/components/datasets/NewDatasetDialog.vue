@@ -108,6 +108,7 @@ async function submit(): Promise<void> {
       },
       structure,
     )
+    library.sections.expand('datasets')
     open.value = false
     await router.push({ name: 'dataset', params: { id } })
   } finally {

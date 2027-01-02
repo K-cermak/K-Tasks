@@ -13,6 +13,7 @@ import {
   Settings2,
   Star,
 } from '@lucide/vue'
+import { useCollapsed } from '@/composables/useCollapsed'
 import type { DatasetData } from '@/composables/useDataset'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { useEvaluated, type ViewSettings } from '@/composables/useView'
@@ -32,7 +33,7 @@ import OptionChip from '@/components/items/OptionChip.vue'
 import CalcMenu from './CalcMenu.vue'
 import TableCell from './TableCell.vue'
 import { groupLabel, groupValues } from './groups'
-import { clickSelects, placeCaret, useCollapsed } from './shared'
+import { clickSelects, placeCaret } from './shared'
 
 /**
  * The table layout of SPEC 6.3: the header and the title column stay in place, columns resize and

@@ -1,5 +1,4 @@
-/** Behaviour every layout shares: clicks that select, groups collapsed on this device, covers. */
-import { reactive } from 'vue'
+/** Behaviour every layout shares: clicks that select, moves between blocks, covers. */
 import { useLiveQuery } from '@/composables/useLiveQuery'
 import type { DatasetData } from '@/composables/useDataset'
 import { db, type LocalAttachment } from '@/db/schema'
@@ -34,30 +33,6 @@ export function placeCaret(field: HTMLInputElement, caret: number | null): void 
     field.setSelectionRange(at, at)
   } catch {
     // Some input types (number, e-mail) have no selection to place.
-  }
-}
-
-/** The collapsed groups of one view, kept on this device (SPEC 6.1). */
-export function useCollapsed(viewKey: string) {
-  const key = `collapsed:${viewKey}`
-  let stored: string[] = []
-  try {
-    stored = JSON.parse(localStorage.getItem(key) ?? '[]') as string[]
-  } catch {
-    // Unreadable or unavailable storage: every group starts open.
-  }
-  const set = reactive(new Set<string>(stored))
-  return {
-    has: (group: string) => set.has(group),
-    toggle(group: string): void {
-      if (set.has(group)) set.delete(group)
-      else set.add(group)
-      try {
-        localStorage.setItem(key, JSON.stringify([...set]))
-      } catch {
-        // Only means the choice is not remembered.
-      }
-    },
   }
 }
 

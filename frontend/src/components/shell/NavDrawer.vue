@@ -5,7 +5,7 @@ import { inlineEnd, reducedMotion, useSwipe } from '@/composables/useSwipe'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { VueDraggable } from 'vue-draggable-plus'
-import { House, Plus } from '@lucide/vue'
+import { ChevronDown, House, Plus } from '@lucide/vue'
 import { insertKeys } from '@/db/positions'
 import { create, update } from '@/db/repo'
 import type { LocalDataset, LocalPage } from '@/db/schema'
@@ -120,6 +120,7 @@ async function createPage(): Promise<void> {
   if (!name) return
   const positions = library.pages.map((p) => p.position).sort()
   const id = await create('page', { name, position: insertKeys(positions, positions.length)[0] })
+  library.sections.expand('pages')
   await router.push({ name: 'page', params: { id } })
 }
 
@@ -247,7 +248,20 @@ const followStyle = computed(() =>
       </div>
       <div v-if="index === 0" class="flex flex-col py-1.5">
         <div class="flex items-center justify-between pe-3" :class="heading">
-          <h2>{{ $t('nav.pages') }}</h2>
+          <h2>
+            <!-- Disabled in the rail, where the heading is invisible and must not take focus. -->
+            <button
+              type="button"
+              class="ui-disclosure ui-hit uppercase"
+              :aria-expanded="!library.sections.has('pages')"
+              :disabled="!expanded"
+              data-testid="toggle-pages"
+              @click="library.sections.toggle('pages')"
+            >
+              <ChevronDown class="ui-disclosure__icon" />
+              {{ $t('nav.pages') }}
+            </button>
+          </h2>
           <!-- Only while expanded: focus coming back to it in the rail would scroll the rail sideways. -->
           <button
             v-if="expanded"
@@ -262,6 +276,7 @@ const followStyle = computed(() =>
           </button>
         </div>
         <VueDraggable
+          v-if="!library.sections.has('pages')"
           v-model="pageList"
           :animation="150"
           :force-fallback="true"
@@ -291,7 +306,20 @@ const followStyle = computed(() =>
           </RouterLink>
         </VueDraggable>
         <div class="mt-4 flex items-center justify-between pe-3" :class="heading">
-          <h2>{{ $t('nav.datasets') }}</h2>
+          <h2>
+            <!-- Disabled in the rail, where the heading is invisible and must not take focus. -->
+            <button
+              type="button"
+              class="ui-disclosure ui-hit uppercase"
+              :aria-expanded="!library.sections.has('datasets')"
+              :disabled="!expanded"
+              data-testid="toggle-datasets"
+              @click="library.sections.toggle('datasets')"
+            >
+              <ChevronDown class="ui-disclosure__icon" />
+              {{ $t('nav.datasets') }}
+            </button>
+          </h2>
           <button
             v-if="expanded"
             type="button"
@@ -305,6 +333,7 @@ const followStyle = computed(() =>
           </button>
         </div>
         <VueDraggable
+          v-if="!library.sections.has('datasets')"
           v-model="datasetList"
           :animation="150"
           :force-fallback="true"

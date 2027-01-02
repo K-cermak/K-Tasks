@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
+import { useCollapsed } from '@/composables/useCollapsed'
 import { useLiveQuery } from '@/composables/useLiveQuery'
 import { db, type LocalDataset } from '@/db/schema'
 
@@ -25,6 +26,18 @@ export const useLibraryStore = defineStore('library', () => {
 
   /** The New dataset dialog, opened from the drawer and elsewhere. */
   const creating = ref(false)
+  /** The drawer's sections, `pages` and `datasets`; adding to one from anywhere expands it. */
+  const sections = useCollapsed('drawer')
 
-  return { all, datasets, active, templates, pages: livePages, allPages: pages, open, creating }
+  return {
+    all,
+    datasets,
+    active,
+    templates,
+    pages: livePages,
+    allPages: pages,
+    open,
+    creating,
+    sections,
+  }
 })
