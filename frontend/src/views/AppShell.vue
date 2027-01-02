@@ -146,13 +146,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <TopBar
-    ref="topBar"
-    :compact="compact"
-    :phone="phone"
-    :drawer-open="drawerOpen"
-    @menu="drawerOpen = !drawerOpen"
-  />
+  <TopBar ref="topBar" :phone="phone" :drawer-open="drawerOpen" @menu="drawerOpen = !drawerOpen" />
   <NavDrawer v-model:open="drawerOpen" :compact="compact" :pull="drawerPull" />
   <main
     class="flex flex-col gap-6 px-4 pt-6 pb-28 transition-[margin] duration-200 ease-out motion-reduce:transition-none sm:px-6"

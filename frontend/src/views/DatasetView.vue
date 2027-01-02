@@ -64,7 +64,12 @@ const view = computed(() => (dataset.value ? viewOf(dataset.value) : undefined))
 
 const top = computed(() => data.items.value.filter((i) => !i.parent_id && i.trashed_at === null))
 const doneCount = computed(() => top.value.filter((i) => i.done === 1).length)
-const hasDone = computed(() => !!dataset.value?.done_property_id)
+const counts = computed(() => {
+  const all = t('datasets.itemCount', { count: top.value.length }, top.value.length)
+  return dataset.value?.done_property_id
+    ? `${all} · ${t('datasets.doneCount', { count: doneCount.value })}`
+    : all
+})
 
 /** The pages that show this dataset in a block. */
 const pages = useLiveQuery(
@@ -214,19 +219,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           bare
           menu-only
         />
-        <!-- On a phone the top bar already shows the name, which leaves room for the counts. -->
         <h1
-          class="min-w-0 truncate text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em] max-sm:sr-only"
+          class="min-w-0 truncate text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em]"
           data-testid="dataset-title"
         >
           {{ dataset.name }}
         </h1>
-        <span class="ui-meta shrink-0 pt-1 tabular-nums">
-          {{ $t('datasets.itemCount', { count: top.length }, top.length) }}
-          <template v-if="hasDone">
-            · {{ $t('datasets.doneCount', { count: doneCount }) }}</template
-          >
-        </span>
+        <span v-if="!phone" class="ui-meta shrink-0 pt-1 tabular-nums">{{ counts }}</span>
         <span v-if="dataset.archived" class="ui-badge">{{ $t('datasets.archivedBadge') }}</span>
         <div class="ms-auto flex shrink-0 items-center gap-1">
           <button
@@ -293,6 +292,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
           </UiMenu>
         </div>
       </div>
+      <p v-if="phone" class="ui-meta tabular-nums">{{ counts }}</p>
       <p class="ui-meta" data-testid="on-pages">
         <template v-if="pages.length">
           {{ $t('datasets.onPages') }}

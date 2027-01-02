@@ -160,23 +160,31 @@ test.describe('on a phone', () => {
     await expect(page).toHaveURL('about:blank')
   })
 
-  test('the top bar shows the screen title, and search takes its place', async ({ browser }) => {
+  test('the top bar holds the search field, and the name stands beside the icon', async ({
+    browser,
+  }) => {
     const { page } = await signedIn(browser, await newUser(browser))
-    await expect(page.getByTestId('screen-title')).toHaveText('Today')
-    await expect(page.getByTestId('search')).toHaveCount(0)
-    await page.getByTestId('search-button').click()
-    await expect(page).toHaveURL(/\/search$/)
+    await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
+    await page.getByTestId('search').tap()
+    await expect(page).toHaveURL(/\/today$/)
+    await page.keyboard.type('over')
+    await expect(page).toHaveURL(/\/search\?q=over$/)
     await expect(page.getByTestId('search')).toBeFocused()
     await page.keyboard.press('Escape')
     await expect(page).toHaveURL(/\/today$/)
-    await expect(page.getByTestId('screen-title')).toHaveText('Today')
+
+    const me = (await (await page.request.get('/api/v1/me')).json()) as { home_page_id: string }
+    await page.goto(`/page/${me.home_page_id}`)
+    const title = await box(page.getByTestId('page-title'))
+    const menu = await box(page.getByTestId('page-menu'))
+    expect(Math.abs(title.y + title.height / 2 - (menu.y + menu.height / 2))).toBeLessThan(3)
   })
 
   test('the top bar takes taps over 44 px', async ({ browser }) => {
     const { page } = await signedIn(browser, await newUser(browser))
     for (const control of [
       page.getByRole('button', { name: 'Main menu' }),
-      page.getByTestId('search-button'),
+      page.getByRole('search'),
       page.getByTestId('sync-status').getByRole('button'),
       page.getByTestId('account-menu'),
     ]) {
@@ -296,9 +304,9 @@ test.describe('on a phone, in a table and the detail', () => {
     await page.goBack()
     await page.getByRole('button', { name: 'Main menu' }).tap()
     await page.getByTestId('nav-page-Overview').tap()
-    // The top bar names the page; the header keeps the home mark, and the blocks their height.
+    // The header names the page and keeps the home mark, and the blocks keep their height.
     await expect(page.getByTestId('page-title')).toHaveText('Overview')
-    await expect(page.getByTestId('page-title')).toHaveCSS('position', 'absolute')
+    await expect(page.getByTestId('page-title')).toBeInViewport()
     await expect(page.getByTestId('home-mark')).toBeVisible()
     expect((await box(page.locator('[data-kind=dataset]').first())).height).toBeGreaterThan(420)
   })

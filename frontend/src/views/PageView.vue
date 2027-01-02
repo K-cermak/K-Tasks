@@ -508,9 +508,8 @@ const label = (block: LocalBlock) =>
         bare
         menu-only
       />
-      <!-- On a phone the top bar already shows the name. -->
       <h1
-        class="min-w-0 truncate text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em] max-sm:sr-only"
+        class="min-w-0 truncate text-[calc(var(--type)*1.375)] leading-[1.3] font-semibold tracking-[-0.02em]"
         data-testid="page-title"
       >
         {{ page.name }}

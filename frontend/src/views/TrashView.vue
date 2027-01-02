@@ -73,9 +73,7 @@ const open = (item: LocalItem) => openItem(item.id)
 <template>
   <div class="mx-auto flex w-full max-w-[760px] flex-col gap-4" data-testid="trash">
     <div class="flex items-center gap-3">
-      <h1
-        class="flex-1 text-[calc(var(--type)*1.375)] font-semibold tracking-[-0.02em] max-sm:sr-only"
-      >
+      <h1 class="flex-1 text-[calc(var(--type)*1.375)] font-semibold tracking-[-0.02em]">
         {{ $t('nav.trash') }}
       </h1>
       <UiButton
