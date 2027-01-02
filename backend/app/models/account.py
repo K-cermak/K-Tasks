@@ -28,6 +28,7 @@ class User(Base):
     device_locale: Mapped[str | None] = mapped_column(String(16))
     email_reminders_enabled: Mapped[bool] = mapped_column(default=False)
     home_page_id: Mapped[str | None] = mapped_column(String(36))
+    start_screen: Mapped[str] = mapped_column(String(8), default="last")
     seq: Mapped[int] = mapped_column(default=0)
     created_at: Mapped[int]
     # None follows the instance default, -1 is unlimited, anything else a limit in bytes.

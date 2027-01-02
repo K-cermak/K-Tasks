@@ -1789,6 +1789,11 @@ export interface components {
             email_reminders_enabled: boolean;
             /** Home Page Id */
             home_page_id: string | null;
+            /**
+             * Start Screen
+             * @enum {string}
+             */
+            start_screen: "last" | "home" | "today" | "upcoming" | "starred";
             /** Totp Enabled */
             totp_enabled: boolean;
             /** Has Password */
@@ -1936,6 +1941,8 @@ export interface components {
              * @description Sent as null to clear it
              */
             home_page_id?: string | null;
+            /** Start Screen */
+            start_screen?: ("last" | "home" | "today" | "upcoming" | "starred") | null;
         };
         /** PropertyRow */
         PropertyRow: {

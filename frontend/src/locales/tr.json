@@ -328,6 +328,8 @@
       "hours24": "24 saat",
       "hours12": "12 saat",
       "timezone": "Saat dilimi",
+      "startScreen": "Uygulama açıldığında göster",
+      "startLast": "Son açılan yer",
       "weekStart": "Haftanın ilk günü",
       "monday": "Pazartesi",
       "sunday": "Pazar",

@@ -328,6 +328,8 @@
       "hours24": "24-godzinny",
       "hours12": "12-godzinny",
       "timezone": "Strefa czasowa",
+      "startScreen": "Po otwarciu aplikacji pokaż",
+      "startLast": "Ostatnio otwarte miejsce",
       "weekStart": "Pierwszy dzień tygodnia",
       "monday": "Poniedziałek",
       "sunday": "Niedziela",

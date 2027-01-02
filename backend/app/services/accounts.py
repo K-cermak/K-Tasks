@@ -128,6 +128,7 @@ def to_me(user: User) -> Me:
         device_locale=user.device_locale,
         email_reminders_enabled=user.email_reminders_enabled,
         home_page_id=user.home_page_id,
+        start_screen=user.start_screen,  # pyright: ignore[reportArgumentType]
         totp_enabled=user.totp_enabled,
         has_password=user.password_hash is not None,
         oidc_linked=user.oidc_subject is not None,
@@ -163,6 +164,8 @@ def update_profile(db: Session, user: User, update: ProfileUpdate) -> User:
         user.email_reminders_enabled = update.email_reminders_enabled
     if "home_page_id" in update.model_fields_set:
         user.home_page_id = _live_page(db, user, update.home_page_id)
+    if update.start_screen is not None:
+        user.start_screen = update.start_screen
     db.commit()
     return user
 

@@ -328,6 +328,8 @@
       "hours24": "24-timmars",
       "hours12": "12-timmars",
       "timezone": "Tidszon",
+      "startScreen": "Visa när appen öppnas",
+      "startLast": "Senast öppnade plats",
       "weekStart": "Veckan börjar på",
       "monday": "Måndag",
       "sunday": "Söndag",

@@ -328,6 +328,8 @@
       "hours24": "24-uurs",
       "hours12": "12-uurs",
       "timezone": "Tijdzone",
+      "startScreen": "Bij het openen van de app tonen",
+      "startLast": "Laatst geopende plek",
       "weekStart": "Week begint op",
       "monday": "Maandag",
       "sunday": "Zondag",

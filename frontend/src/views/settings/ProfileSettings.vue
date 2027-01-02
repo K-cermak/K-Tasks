@@ -34,6 +34,14 @@ const weekStarts = computed(() =>
   })),
 )
 
+const startScreens = computed(() => [
+  { value: 'last', label: t('settings.profile.startLast') },
+  { value: 'home', label: t('pages.home') },
+  { value: 'today', label: t('nav.today') },
+  { value: 'upcoming', label: t('nav.upcoming') },
+  { value: 'starred', label: t('nav.starred') },
+])
+
 const timeFormats = computed(() => [
   { value: '24h' as const, label: t('settings.profile.hours24') },
   { value: '12h' as const, label: t('settings.profile.hours12') },
@@ -94,6 +102,24 @@ async function saveName(): Promise<void> {
       >
         <option value="system">{{ $t('settings.profile.languageSystem') }}</option>
         <option v-for="{ value, label } in languages" :key="value" :value="value">
+          {{ label }}
+        </option>
+      </select>
+    </UiField>
+    <UiField :label="$t('settings.profile.startScreen')" for="profile-start">
+      <select
+        id="profile-start"
+        class="ui-select"
+        data-testid="start-screen"
+        :value="session.user?.start_screen ?? 'last'"
+        @change="
+          update({
+            start_screen: ($event.target as HTMLSelectElement)
+              .value as ProfileUpdate['start_screen'],
+          })
+        "
+      >
+        <option v-for="{ value, label } in startScreens" :key="value" :value="value">
           {{ label }}
         </option>
       </select>

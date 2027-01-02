@@ -328,6 +328,8 @@
       "hours24": "24시간",
       "hours12": "12시간",
       "timezone": "시간대",
+      "startScreen": "앱을 열 때 표시",
+      "startLast": "마지막으로 연 위치",
       "weekStart": "한 주의 시작",
       "monday": "월요일",
       "sunday": "일요일",

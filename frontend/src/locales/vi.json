@@ -328,6 +328,8 @@
       "hours24": "24 giờ",
       "hours12": "12 giờ",
       "timezone": "Múi giờ",
+      "startScreen": "Khi mở ứng dụng, hiển thị",
+      "startLast": "Nơi mở gần nhất",
       "weekStart": "Tuần bắt đầu vào",
       "monday": "Thứ Hai",
       "sunday": "Chủ Nhật",

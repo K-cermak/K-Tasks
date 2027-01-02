@@ -328,6 +328,8 @@
       "hours24": "24 小時制",
       "hours12": "12 小時制",
       "timezone": "時區",
+      "startScreen": "開啟應用程式時顯示",
+      "startLast": "上次開啟的位置",
       "weekStart": "每週起始日",
       "monday": "星期一",
       "sunday": "星期日",

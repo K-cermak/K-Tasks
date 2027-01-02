@@ -328,6 +328,8 @@
       "hours24": "24 órás",
       "hours12": "12 órás",
       "timezone": "Időzóna",
+      "startScreen": "Az alkalmazás megnyitásakor jelenjen meg",
+      "startLast": "A legutóbb megnyitott hely",
       "weekStart": "A hét első napja",
       "monday": "Hétfő",
       "sunday": "Vasárnap",

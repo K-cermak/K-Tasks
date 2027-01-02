@@ -328,6 +328,8 @@
       "hours24": "24 stundu",
       "hours12": "12 stundu",
       "timezone": "Laika josla",
+      "startScreen": "Atverot lietotni, rādīt",
+      "startLast": "Pēdējo atvērto vietu",
       "weekStart": "Nedēļas pirmā diena",
       "monday": "Pirmdiena",
       "sunday": "Svētdiena",

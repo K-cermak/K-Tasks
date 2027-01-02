@@ -328,6 +328,8 @@
       "hours24": "24-tunnine",
       "hours12": "12-tunnine",
       "timezone": "Ajavöönd",
+      "startScreen": "Rakenduse avamisel kuva",
+      "startLast": "Viimati avatud koht",
       "weekStart": "Nädala esimene päev",
       "monday": "Esmaspäev",
       "sunday": "Pühapäev",

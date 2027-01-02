@@ -328,6 +328,8 @@
       "hours24": "24 hores",
       "hours12": "12 hores",
       "timezone": "Zona horària",
+      "startScreen": "En obrir l'aplicació, mostra",
+      "startLast": "L'últim lloc obert",
       "weekStart": "La setmana comença el",
       "monday": "Dilluns",
       "sunday": "Diumenge",

@@ -328,6 +328,8 @@
       "hours24": "24 tuntia",
       "hours12": "12 tuntia",
       "timezone": "Aikavyöhyke",
+      "startScreen": "Näytä, kun sovellus avataan",
+      "startLast": "Viimeksi avattu paikka",
       "weekStart": "Viikon ensimmäinen päivä",
       "monday": "Maanantai",
       "sunday": "Sunnuntai",

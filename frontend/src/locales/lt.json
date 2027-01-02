@@ -328,6 +328,8 @@
       "hours24": "24 valandų",
       "hours12": "12 valandų",
       "timezone": "Laiko juosta",
+      "startScreen": "Atidarius programėlę rodyti",
+      "startLast": "Paskutinę atidarytą vietą",
       "weekStart": "Savaitės pradžia",
       "monday": "Pirmadienis",
       "sunday": "Sekmadienis",

@@ -328,6 +328,8 @@
       "hours24": "24-hodinový",
       "hours12": "12-hodinový",
       "timezone": "Časové pásmo",
+      "startScreen": "Po otvorení aplikácie zobraziť",
+      "startLast": "Naposledy otvorené miesto",
       "weekStart": "Prvý deň týždňa",
       "monday": "Pondelok",
       "sunday": "Nedeľa",

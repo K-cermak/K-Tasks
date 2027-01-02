@@ -328,6 +328,8 @@
       "hours24": "24 de ore",
       "hours12": "12 ore",
       "timezone": "Fus orar",
+      "startScreen": "La deschiderea aplicației, afișează",
+      "startLast": "Ultimul loc deschis",
       "weekStart": "Prima zi a săptămânii",
       "monday": "Luni",
       "sunday": "Duminică",

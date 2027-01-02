@@ -23,7 +23,7 @@ export const router = createRouter({
       path: '/',
       component: () => import('@/views/AppShell.vue'),
       children: [
-        // The place last opened on this device; the first time the home page (SPEC 7.8).
+        // What the profile says to start with, by default the place last opened (SPEC 7.8).
         // Decided once the session is known, after the guard below has loaded it.
         {
           path: '',
@@ -187,13 +187,18 @@ const LAST_PLACE = 'last-place'
 const PLACES = new Set(['today', 'upcoming', 'starred', 'dataset', 'page', 'archive', 'trash'])
 
 function startPlace(): string {
-  try {
-    const last = localStorage.getItem(LAST_PLACE)
-    if (last) return last
-  } catch {
-    // Unavailable storage: the home page then.
-  }
-  const home = useSessionStore().user?.home_page_id
+  const user = useSessionStore().user
+  // A profile cached before the setting existed has none.
+  const start = user?.start_screen ?? 'last'
+  if (start === 'last') {
+    try {
+      const last = localStorage.getItem(LAST_PLACE)
+      if (last) return last
+    } catch {
+      // Unavailable storage: the home page then.
+    }
+  } else if (start !== 'home') return `/${start}`
+  const home = user?.home_page_id
   return home ? `/page/${home}` : '/today'
 }
 

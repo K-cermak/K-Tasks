@@ -328,6 +328,8 @@
       "hours24": "24 jam",
       "hours12": "12 jam",
       "timezone": "Zona waktu",
+      "startScreen": "Saat aplikasi dibuka, tampilkan",
+      "startLast": "Tempat yang terakhir dibuka",
       "weekStart": "Minggu dimulai pada",
       "monday": "Senin",
       "sunday": "Minggu",

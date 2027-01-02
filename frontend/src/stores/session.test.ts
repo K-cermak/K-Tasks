@@ -18,6 +18,7 @@ const me: Me = {
   device_locale: 'en',
   email_reminders_enabled: false,
   home_page_id: null,
+  start_screen: 'last',
   totp_enabled: false,
   has_password: true,
   oidc_linked: false,

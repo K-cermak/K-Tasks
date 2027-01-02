@@ -222,7 +222,7 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 
 ### 4.2 Non-synced server tables
 
-As in K-Notes: `users`, `sessions`, `api_tokens`, `invites` (with `purpose`), `recovery_codes`, `blobs` (now with `kind`), `applied_ops`, `settings`. Users gain the profile fields of K-Calendar that K-Tasks needs: `timezone` (IANA name), `week_start` (monday or sunday), `device_locale`, `email_reminders_enabled`, plus `home_page_id`; `default_view` of K-Notes goes. From K-Calendar: `push_subscriptions`, `notification_log`, and a reminder schedule table (section 10).
+As in K-Notes: `users`, `sessions`, `api_tokens`, `invites` (with `purpose`), `recovery_codes`, `blobs` (now with `kind`), `applied_ops`, `settings`. Users gain the profile fields of K-Calendar that K-Tasks needs: `timezone` (IANA name), `week_start` (monday or sunday), `device_locale`, `email_reminders_enabled`, plus `home_page_id` and `start_screen` (`last`, `home`, `today`, `upcoming` or `starred`; default `last`); `default_view` of K-Notes goes. From K-Calendar: `push_subscriptions`, `notification_log`, and a reminder schedule table (section 10).
 
 As in K-Calendar, first-run setup, registration and accepting an invite send the device's time zone and interface language, which become `timezone` (UTC when missing or unknown) and `device_locale`; a profile update may send `device_locale` again. An account made by OIDC auto-provisioning starts with UTC and no `device_locale`. `home_page_id` is null or a live page of the user; purging that page clears it.
 
@@ -487,7 +487,7 @@ Limits accepted by the owner, and said in the dialog that adds the block: many s
 
 ### 7.8 First run
 
-A new account gets, from the server and in the language of its `device_locale` (English without one): a dataset "My tasks" made from the Tasks template, and a page "Overview", set as the home page, with that dataset in a list block. This happens for every way an account is made (setup, registration, invite, OIDC auto-provisioning), through the merge service as the device `server`. The server keeps its own copy of the Tasks template for this; the names come from `backend/app/locales`. The app opens the place last opened on the device; the first time, the home page. The logo in the top bar and the drawer leads to the home page, or to Today when there is none. (Decided by the owner on 2026-12-26.)
+A new account gets, from the server and in the language of its `device_locale` (English without one): a dataset "My tasks" made from the Tasks template, and a page "Overview", set as the home page, with that dataset in a list block. This happens for every way an account is made (setup, registration, invite, OIDC auto-provisioning), through the merge service as the device `server`. The server keeps its own copy of the Tasks template for this; the names come from `backend/app/locales`. The app opens the place last opened on the device; the first time, the home page. The profile setting `start_screen` can make it always open the home page (Today when there is none), Today, Upcoming or Starred instead (decided by the owner on 2027-01-02). The logo in the top bar and the drawer leads to the home page, or to Today when there is none. (Decided by the owner on 2026-12-26.)
 
 ### 7.9 Screen block
 
@@ -590,7 +590,7 @@ Vue components styled with Tailwind; dialogs, popovers, menus and selects on Rek
 - **Today** groups items due today or earlier and not done into "Overdue" and "Today"; **Upcoming** shows items due later, by day for the next 7 days and by month after that; **Starred** shows starred items not done, grouped by dataset. Each row shows its dataset. Items from archived or trashed datasets do not appear.
 - **Search** runs locally over titles, text values, option names, notes, and dataset and page names, ignoring case and diacritics as in K-Notes. Results group by dataset; archived ones apart; trash excluded.
 - **Archive** holds archived datasets and pages; **Trash** holds trashed items, datasets and pages, with Restore, Delete forever, Empty trash and the notice of the trash period. Trashing a dataset or page, removing a block, deleting a property or option, moving items and the swipe actions offer Undo in the snackbar.
-- **Settings**: as in K-Notes, plus time zone, week start, the notifications section of K-Calendar (push per device, e-mail reminders), the home page, and on the device the downloaded files.
+- **Settings**: as in K-Notes, plus time zone, week start, the notifications section of K-Calendar (push per device, e-mail reminders), what the app opens with, and on the device the downloaded files.
 - **Browser tab**: its title is the name of the screen, page or dataset, then the app's name ("Overview | <app name>").
 - **Keyboard**: `/` search, `n` new item in the focused block or dataset, `Esc` closes the topmost layer, plus the layout keys of section 6.
 

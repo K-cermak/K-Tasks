@@ -328,6 +328,8 @@
       "hours24": "24-satni",
       "hours12": "12-satni",
       "timezone": "Vremenska zona",
+      "startScreen": "Pri otvaranju aplikacije prikaži",
+      "startLast": "Posljednje otvoreno mjesto",
       "weekStart": "Prvi dan tjedna",
       "monday": "Ponedjeljak",
       "sunday": "Nedjelja",

@@ -41,6 +41,37 @@ test('the logo leads to the home page, or to Today without one', async ({ browse
   await expect(page).toHaveURL(/\/today$/)
 })
 
+test('the app opens with what the profile says', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  const opensOn = async (url: RegExp) => {
+    await page.goto('/')
+    await expect(page).toHaveURL(url)
+  }
+  const choose = async (value: string) => {
+    await page.goto('/settings/profile')
+    const saved = page.waitForResponse(
+      (r) => r.url().endsWith('/api/v1/me') && r.request().method() === 'PATCH',
+    )
+    await page.getByTestId('start-screen').selectOption(value)
+    await saved
+    // Somewhere else, so that the last place is not the one expected.
+    await page.goto('/archive')
+    await expect(page.getByTestId('archive')).toBeVisible()
+  }
+  await page.goto('/trash')
+  await expect(page.getByTestId('trash')).toBeVisible()
+  await opensOn(/\/trash$/)
+  for (const screen of ['today', 'upcoming', 'starred']) {
+    await choose(screen)
+    await opensOn(new RegExp(`/${screen}$`))
+  }
+  await choose('home')
+  await opensOn(/\/page\//)
+  await expect(page.getByTestId('page-title')).toHaveText('Overview')
+  await choose('last')
+  await opensOn(/\/archive$/)
+})
+
 test('the count of unsent changes sits before the sync icon without moving the search', async ({
   browser,
 }) => {
