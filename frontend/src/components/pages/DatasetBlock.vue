@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { Archive, LayoutGrid, ListChecks, Sheet, SquareKanban, Trash2 } from '@lucide/vue'
 import { useDataset } from '@/composables/useDataset'
+import { useOpenItem } from '@/composables/useOpenItem'
 import { viewOf } from '@/composables/useView'
 import { update } from '@/db/repo'
 import type { LocalBlock } from '@/db/schema'
@@ -28,7 +29,6 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const route = useRoute()
-const router = useRouter()
 const data = useDataset(() => props.block.dataset_id ?? undefined)
 const dataset = computed(() => data.dataset.value)
 const view = computed(() => viewOf(props.block))
@@ -51,9 +51,7 @@ function updateView(fields: Record<string, unknown>): void {
   void update('block', props.block.id, fields)
 }
 
-function open(id: string): void {
-  void router.push({ query: { ...route.query, item: id } })
-}
+const open = useOpenItem()
 
 function editProperty(id: string | null): void {
   editingProperty.value = id

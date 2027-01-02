@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useOpenItem } from '@/composables/useOpenItem'
 import { DropdownMenuItem, DropdownMenuSeparator } from 'reka-ui'
 import { ArrowLeft, Copy, Ellipsis, FolderInput, Plus, Star, Trash2, Undo2, X } from '@lucide/vue'
 import { trashItems } from '@/actions'
@@ -34,8 +34,6 @@ import ValueView from './ValueView.vue'
 const props = defineProps<{ itemId: string }>()
 const emit = defineEmits<{ close: [] }>()
 
-const route = useRoute()
-const router = useRouter()
 const sync = useSyncStore()
 const today = useToday()
 
@@ -100,9 +98,7 @@ async function addSubtask(): Promise<void> {
   await addItem(item.value.dataset_id, { title: text, parentId: item.value.id })
 }
 
-function openItem(id: string): void {
-  void router.push({ query: { ...route.query, item: id } })
-}
+const openItem = useOpenItem()
 
 const moving = ref(false)
 

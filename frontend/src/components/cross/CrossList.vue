@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute, useRouter } from 'vue-router'
+import { useOpenItem } from '@/composables/useOpenItem'
 import { Star } from '@lucide/vue'
 import { crossGroups, useCross, type CrossItem, type CrossKind } from '@/composables/useCross'
 import { formatDate } from '@/display'
@@ -20,8 +20,6 @@ import ValueView from '@/components/items/ValueView.vue'
  * context. On its screen, or in a block on a page (SPEC 7.9).
  */
 const props = defineProps<{ kind: CrossKind; inBlock?: boolean }>()
-const route = useRoute()
-const router = useRouter()
 const { t, locale } = useI18n()
 const library = useLibraryStore()
 const kind = computed(() => props.kind)
@@ -62,9 +60,8 @@ const groups = computed(() =>
 
 const icon = computed(() => screens[kind.value]!.icon)
 
-function open(entry: CrossItem): void {
-  void router.push({ query: { ...route.query, item: entry.item.id } })
-}
+const openItem = useOpenItem()
+const open = (entry: CrossItem) => openItem(entry.item.id)
 
 const checkable = (entry: CrossItem) => !!entry.dataset.done_property_id
 </script>

@@ -23,6 +23,7 @@ import {
 import { trashDataset } from '@/actions'
 import { useDataset } from '@/composables/useDataset'
 import { useMediaQuery } from '@/composables/useMediaQuery'
+import { useOpenItem } from '@/composables/useOpenItem'
 import { useTitle } from '@/composables/useTitle'
 import { viewOf, type Layout } from '@/composables/useView'
 import { addToPage } from '@/db/pages'
@@ -126,9 +127,7 @@ async function newItem(): Promise<void> {
 }
 const adding = ref(false)
 
-function openItem(itemId: string): void {
-  void router.push({ query: { ...route.query, item: itemId } })
-}
+const openItem = useOpenItem()
 
 async function rename(): Promise<void> {
   if (!dataset.value) return

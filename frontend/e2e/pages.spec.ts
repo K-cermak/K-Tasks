@@ -491,3 +491,33 @@ test('the browser tab carries the name of the screen', async ({ browser }) => {
   await page.goto('/settings')
   await expect(page).toHaveTitle(/^Settings \| .+/)
 })
+
+test('a second item takes the place of the open one, and closing once closes the panel', async ({
+  browser,
+}) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await newDataset(page, 'books', 'Books')
+  const table = page.getByRole('radiogroup', { name: 'Layout' })
+  await table.getByRole('radio', { name: 'List' }).click()
+  for (const title of ['One', 'Two', 'Three']) {
+    await page.getByTestId('add-row').fill(title)
+    await page.getByTestId('add-row').press('Enter')
+    await expect(page.locator(`[data-item][data-title="${title}"]`)).toHaveCount(1)
+  }
+  await table.getByRole('radio', { name: 'Gallery' }).click()
+  const detail = page.getByTestId('item-detail')
+  const open = async (title: string) => {
+    await page.getByTestId('gallery-layout').getByText(title, { exact: true }).click()
+    await expect(detail.getByTestId('detail-title')).toHaveValue(title)
+  }
+  for (const title of ['One', 'Two', 'Three']) await open(title)
+  await page.getByTestId('detail-close').click()
+  await expect(detail).toHaveCount(0)
+  await expect(page.getByTestId('dataset-title')).toHaveText('Books')
+
+  await open('One')
+  await open('Two')
+  await page.goBack()
+  await expect(detail).toHaveCount(0)
+  await expect(page.getByTestId('dataset-title')).toHaveText('Books')
+})

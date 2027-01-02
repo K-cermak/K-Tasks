@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute, useRouter } from 'vue-router'
 import { Trash2, Undo2 } from '@lucide/vue'
 import { useLiveQuery } from '@/composables/useLiveQuery'
+import { useOpenItem } from '@/composables/useOpenItem'
 import { useTitle } from '@/composables/useTitle'
 import { purge, update } from '@/db/repo'
 import { db, type LocalItem } from '@/db/schema'
@@ -18,8 +18,6 @@ import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
 /** Trashed items, datasets and pages, with Restore, Delete forever and Empty trash (SPEC 12). */
 const { t } = useI18n()
 useTitle(() => t('nav.trash'))
-const route = useRoute()
-const router = useRouter()
 const confirm = useConfirmStore()
 const instance = useInstanceStore()
 const library = useLibraryStore()
@@ -68,9 +66,8 @@ async function emptyTrash(): Promise<void> {
   for (const page of pages.value) await purge('page', page.id)
 }
 
-function open(item: LocalItem): void {
-  void router.push({ query: { ...route.query, item: item.id } })
-}
+const openItem = useOpenItem()
+const open = (item: LocalItem) => openItem(item.id)
 </script>
 
 <template>

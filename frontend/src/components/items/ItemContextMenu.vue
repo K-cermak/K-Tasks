@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useOpenItem } from '@/composables/useOpenItem'
 import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
@@ -73,8 +74,9 @@ onBeforeUnmount(() => {
   document.removeEventListener('contextmenu', listener)
 })
 
+const openInPanel = useOpenItem()
 function openItem(): void {
-  if (item.value) void router.push({ query: { ...route.query, item: item.value.id } })
+  if (item.value) openInPanel(item.value.id)
 }
 
 async function duplicate(): Promise<void> {
