@@ -352,7 +352,8 @@ test('a number shows as a bar or a ring, coloured by a scale', async ({ browser 
     'aria-valuetext',
     '1',
   )
-  // The cell still takes a number.
+  // The cell still takes a number, once the closed dialog has given the focus back.
+  await expect(page.getByTestId('properties-button')).toBeFocused()
   await row(page, 'Emma').getByRole('gridcell').nth(6).click()
   await page.keyboard.press('ControlOrMeta+a')
   await page.keyboard.type('4')
