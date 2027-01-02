@@ -330,6 +330,7 @@
       "timezone": "시간대",
       "startScreen": "앱을 열 때 표시",
       "startLast": "마지막으로 연 위치",
+      "shownScreens": "사이드 패널에 표시",
       "weekStart": "한 주의 시작",
       "monday": "월요일",
       "sunday": "일요일",

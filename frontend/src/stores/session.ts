@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { computed, ref, toRaw } from 'vue'
 import { api, call, isFailure, type Me } from '@/api/client'
 import type { components } from '@/api/schema'
 import { i18n } from '@/i18n'
@@ -142,8 +142,8 @@ export const useSessionStore = defineStore('session', () => {
     // Stored before it is shown, so a reload right after the change cannot lose it.
     const pending = { ...((await getMeta<ProfileUpdate>(db, PENDING_PROFILE)) ?? {}), ...patch }
     await setMeta(db, PENDING_PROFILE, pending)
-    // A plain object: IndexedDB cannot store Vue's reactive proxy.
-    const next = { ...user.value, ...patch } as Me
+    // Plain all the way down: IndexedDB cannot store Vue's reactive proxies.
+    const next = { ...toRaw(user.value), ...patch } as Me
     await rememberUser(db, next)
     user.value = next
     await sendProfile()

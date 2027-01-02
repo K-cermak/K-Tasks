@@ -330,6 +330,7 @@
       "timezone": "Zona horària",
       "startScreen": "En obrir l'aplicació, mostra",
       "startLast": "L'últim lloc obert",
+      "shownScreens": "Mostra al tauler lateral",
       "weekStart": "La setmana comença el",
       "monday": "Dilluns",
       "sunday": "Diumenge",

@@ -72,6 +72,39 @@ test('the app opens with what the profile says', async ({ browser }) => {
   await opensOn(/\/archive$/)
 })
 
+test('Today, Upcoming and Starred can be left out of the drawer, on every device', async ({
+  browser,
+}) => {
+  const { context, page } = await signedIn(browser, await newUser(browser))
+  const other = await context.newPage()
+  const saved = () =>
+    page.waitForResponse(
+      (r) => r.url().endsWith('/api/v1/me') && r.request().method() === 'PATCH' && r.ok(),
+    )
+  await page.goto('/settings/profile')
+  for (const screen of ['today', 'starred']) {
+    const done = saved()
+    await page.getByTestId(`show-${screen}`).click()
+    await done
+  }
+  await other.goto('/today')
+  const drawer = other.getByTestId('drawer')
+  // The screen itself still opens.
+  await expect(other.getByTestId('cross-today')).toBeVisible()
+  await expect(drawer.getByTestId('nav-upcoming')).toBeVisible()
+  await expect(drawer.getByTestId('nav-today')).toHaveCount(0)
+  await expect(drawer.getByTestId('nav-starred')).toHaveCount(0)
+
+  await page.reload()
+  await expect(page.getByTestId('show-today')).not.toBeChecked()
+  const done = saved()
+  await page.getByTestId('show-today').click()
+  await done
+  await other.reload()
+  await expect(drawer.getByTestId('nav-today')).toBeVisible()
+  await expect(drawer.getByTestId('nav-starred')).toHaveCount(0)
+})
+
 test('the count of unsent changes sits before the sync icon without moving the search', async ({
   browser,
 }) => {

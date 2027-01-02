@@ -330,6 +330,7 @@
       "timezone": "Časové pásmo",
       "startScreen": "Po otevření aplikace zobrazit",
       "startLast": "Naposledy otevřené místo",
+      "shownScreens": "Zobrazit v levém panelu",
       "weekStart": "První den týdne",
       "monday": "Pondělí",
       "sunday": "Neděle",

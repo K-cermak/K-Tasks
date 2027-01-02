@@ -129,6 +129,7 @@ def to_me(user: User) -> Me:
         email_reminders_enabled=user.email_reminders_enabled,
         home_page_id=user.home_page_id,
         start_screen=user.start_screen,  # pyright: ignore[reportArgumentType]
+        hidden_screens=user.hidden_screens,  # pyright: ignore[reportArgumentType]
         totp_enabled=user.totp_enabled,
         has_password=user.password_hash is not None,
         oidc_linked=user.oidc_subject is not None,
@@ -166,6 +167,8 @@ def update_profile(db: Session, user: User, update: ProfileUpdate) -> User:
         user.home_page_id = _live_page(db, user, update.home_page_id)
     if update.start_screen is not None:
         user.start_screen = update.start_screen
+    if update.hidden_screens is not None:
+        user.hidden_screens = sorted(set(update.hidden_screens))
     db.commit()
     return user
 

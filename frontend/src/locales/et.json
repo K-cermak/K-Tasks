@@ -330,6 +330,7 @@
       "timezone": "Ajavöönd",
       "startScreen": "Rakenduse avamisel kuva",
       "startLast": "Viimati avatud koht",
+      "shownScreens": "Näita külgpaneelil",
       "weekStart": "Nädala esimene päev",
       "monday": "Esmaspäev",
       "sunday": "Pühapäev",

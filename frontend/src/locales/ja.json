@@ -330,6 +330,7 @@
       "timezone": "タイムゾーン",
       "startScreen": "アプリを開いたときに表示",
       "startLast": "最後に開いた場所",
+      "shownScreens": "サイドパネルに表示",
       "weekStart": "週の始まり",
       "monday": "月曜日",
       "sunday": "日曜日",

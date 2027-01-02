@@ -1,4 +1,4 @@
-from sqlalchemy import BigInteger, ForeignKey, String, UniqueConstraint
+from sqlalchemy import JSON, BigInteger, ForeignKey, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
@@ -29,6 +29,8 @@ class User(Base):
     email_reminders_enabled: Mapped[bool] = mapped_column(default=False)
     home_page_id: Mapped[str | None] = mapped_column(String(36))
     start_screen: Mapped[str] = mapped_column(String(8), default="last")
+    # Today, Upcoming and Starred left out of the drawer.
+    hidden_screens: Mapped[list[str]] = mapped_column(JSON, default=list)
     seq: Mapped[int] = mapped_column(default=0)
     created_at: Mapped[int]
     # None follows the instance default, -1 is unlimited, anything else a limit in bytes.

@@ -330,6 +330,7 @@
       "timezone": "时区",
       "startScreen": "打开应用时显示",
       "startLast": "上次打开的位置",
+      "shownScreens": "在侧边栏中显示",
       "weekStart": "每周开始于",
       "monday": "星期一",
       "sunday": "星期日",

@@ -330,6 +330,7 @@
       "timezone": "Time zone",
       "startScreen": "When the app opens, show",
       "startLast": "Last opened place",
+      "shownScreens": "Show in the side panel",
       "weekStart": "Week starts on",
       "monday": "Monday",
       "sunday": "Sunday",

@@ -330,6 +330,7 @@
       "timezone": "Saat dilimi",
       "startScreen": "Uygulama açıldığında göster",
       "startLast": "Son açılan yer",
+      "shownScreens": "Yan panelde göster",
       "weekStart": "Haftanın ilk günü",
       "monday": "Pazartesi",
       "sunday": "Pazar",

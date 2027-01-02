@@ -330,6 +330,7 @@
       "timezone": "Zona waktu",
       "startScreen": "Saat aplikasi dibuka, tampilkan",
       "startLast": "Tempat yang terakhir dibuka",
+      "shownScreens": "Tampilkan di panel samping",
       "weekStart": "Minggu dimulai pada",
       "monday": "Senin",
       "sunday": "Minggu",

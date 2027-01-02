@@ -330,6 +330,7 @@
       "timezone": "Aikavyöhyke",
       "startScreen": "Näytä, kun sovellus avataan",
       "startLast": "Viimeksi avattu paikka",
+      "shownScreens": "Näytä sivupaneelissa",
       "weekStart": "Viikon ensimmäinen päivä",
       "monday": "Maanantai",
       "sunday": "Sunnuntai",

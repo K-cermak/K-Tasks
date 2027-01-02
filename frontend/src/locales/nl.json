@@ -330,6 +330,7 @@
       "timezone": "Tijdzone",
       "startScreen": "Bij het openen van de app tonen",
       "startLast": "Laatst geopende plek",
+      "shownScreens": "Tonen in het zijpaneel",
       "weekStart": "Week begint op",
       "monday": "Maandag",
       "sunday": "Zondag",

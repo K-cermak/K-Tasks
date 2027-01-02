@@ -330,6 +330,7 @@
       "timezone": "Időzóna",
       "startScreen": "Az alkalmazás megnyitásakor jelenjen meg",
       "startLast": "A legutóbb megnyitott hely",
+      "shownScreens": "Megjelenítés az oldalsó panelen",
       "weekStart": "A hét első napja",
       "monday": "Hétfő",
       "sunday": "Vasárnap",

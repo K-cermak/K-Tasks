@@ -42,6 +42,14 @@ const startScreens = computed(() => [
   { value: 'starred', label: t('nav.starred') },
 ])
 
+const SCREENS = ['today', 'upcoming', 'starred'] as const
+type Screen = (typeof SCREENS)[number]
+const hidden = computed<Screen[]>(() => session.user?.hidden_screens ?? [])
+function showScreen(screen: Screen, shown: boolean): void {
+  const others = hidden.value.filter((name) => name !== screen)
+  void update({ hidden_screens: shown ? others : [...others, screen] })
+}
+
 const timeFormats = computed(() => [
   { value: '24h' as const, label: t('settings.profile.hours24') },
   { value: '12h' as const, label: t('settings.profile.hours12') },
@@ -124,6 +132,21 @@ async function saveName(): Promise<void> {
         </option>
       </select>
     </UiField>
+    <div class="flex flex-col gap-2" role="group" :aria-label="$t('settings.profile.shownScreens')">
+      <span class="ui-label">{{ $t('settings.profile.shownScreens') }}</span>
+      <label
+        v-for="screen in SCREENS"
+        :key="screen"
+        class="flex min-h-8 cursor-pointer items-center gap-3 self-start"
+      >
+        <UiCheckbox
+          :model-value="!hidden.includes(screen)"
+          :data-testid="`show-${screen}`"
+          @update:model-value="showScreen(screen, $event === true)"
+        />
+        <span>{{ $t(`nav.${screen}`) }}</span>
+      </label>
+    </div>
     <div class="flex flex-col gap-2">
       <span class="ui-label">{{ $t('theme.label') }}</span>
       <ThemeSwitch

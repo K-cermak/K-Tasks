@@ -8,6 +8,7 @@ Theme = Literal["system", "light", "dark"]
 TimeFormat = Literal["24h", "12h"]
 WeekStart = Literal["monday", "sunday"]
 StartScreen = Literal["last", "home", "today", "upcoming", "starred"]
+CrossScreen = Literal["today", "upcoming", "starred"]
 LANGUAGE_TAG = r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
 TIMEZONE = Field(default=None, max_length=64, description="IANA time zone name, such as Europe/Prague")
 DEVICE_LOCALE = Field(
@@ -58,6 +59,7 @@ class Me(BaseModel):
     email_reminders_enabled: bool
     home_page_id: str | None
     start_screen: StartScreen
+    hidden_screens: list[CrossScreen]
     totp_enabled: bool
     has_password: bool
     oidc_linked: bool
@@ -75,6 +77,9 @@ class ProfileUpdate(BaseModel):
     email_reminders_enabled: bool | None = None
     home_page_id: str | None = Field(default=None, max_length=36, description="Sent as null to clear it")
     start_screen: StartScreen | None = None
+    hidden_screens: list[CrossScreen] | None = Field(
+        default=None, max_length=3, description="Left out of the side panel"
+    )
 
 
 class AccountDelete(BaseModel):

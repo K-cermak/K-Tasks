@@ -51,11 +51,14 @@ const expanded = computed(() => props.compact || open.value || hovered.value)
 const hovered = ref(false)
 let hoverTimer: ReturnType<typeof setTimeout> | null = null
 
-// Pages and datasets go between the two groups.
-const groups = [
-  ['today', 'upcoming', 'starred'],
+// Pages and datasets go between the two groups. The profile can leave out screens of the first one
+// (SPEC 12); a profile cached before that setting existed has no list.
+const groups = computed(() => [
+  (['today', 'upcoming', 'starred'] as const).filter(
+    (name) => !session.user?.hidden_screens?.includes(name),
+  ),
   ['archive', 'trash'],
-] as const
+])
 
 function createDataset(): void {
   navigated()
@@ -221,7 +224,7 @@ const followStyle = computed(() =>
       }}</span>
     </RouterLink>
     <template v-for="(group, index) in groups" :key="index">
-      <div class="flex flex-col py-1.5" :class="index > 0 && 'mt-4'">
+      <div v-if="group.length" class="flex flex-col py-1.5" :class="index > 0 && 'mt-4'">
         <RouterLink
           v-for="name in group"
           :key="name"

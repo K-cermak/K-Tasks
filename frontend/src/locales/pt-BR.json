@@ -330,6 +330,7 @@
       "timezone": "Fuso horário",
       "startScreen": "Ao abrir o aplicativo, mostrar",
       "startLast": "O último lugar aberto",
+      "shownScreens": "Mostrar no painel lateral",
       "weekStart": "Início da semana",
       "monday": "Segunda-feira",
       "sunday": "Domingo",

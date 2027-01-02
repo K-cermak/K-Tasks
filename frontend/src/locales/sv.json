@@ -330,6 +330,7 @@
       "timezone": "Tidszon",
       "startScreen": "Visa när appen öppnas",
       "startLast": "Senast öppnade plats",
+      "shownScreens": "Visa i sidopanelen",
       "weekStart": "Veckan börjar på",
       "monday": "Måndag",
       "sunday": "Söndag",

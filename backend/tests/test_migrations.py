@@ -23,3 +23,14 @@ def test_blocks_from_before_the_setting_keep_their_header(tmp_path: Path) -> Non
         connection.execute(blocks.insert().values({c.name: 0 for c in blocks.c if not c.nullable}))
         _upgrade(connection, "head")
         assert connection.execute(text("SELECT show_header FROM blocks")).scalars().all() == [1]
+
+
+def test_users_from_before_the_setting_see_every_screen(tmp_path: Path) -> None:
+    engine = create_engine(f"sqlite:///{tmp_path / 'app.db'}")
+    with engine.begin() as connection:
+        _upgrade(connection, "62db733974aa")
+        users = Table("users", MetaData(), autoload_with=connection)
+        connection.execute(users.insert().values({c.name: 0 for c in users.c if not c.nullable}))
+        _upgrade(connection, "head")
+        row = connection.execute(text("SELECT start_screen, hidden_screens FROM users")).one()
+        assert tuple(row) == ("last", "[]")

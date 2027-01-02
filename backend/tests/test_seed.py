@@ -74,12 +74,14 @@ def test_invited_and_registered_accounts_are_seeded_too(
 
 
 def test_profile_fields(admin: TestClient) -> None:
-    assert admin.get("/api/v1/me").json()["start_screen"] == "last"
+    before = admin.get("/api/v1/me").json()
+    assert (before["start_screen"], before["hidden_screens"]) == ("last", [])
     update = {
         "timezone": "America/New_York",
         "week_start": "sunday",
         "email_reminders_enabled": True,
         "start_screen": "upcoming",
+        "hidden_screens": ["starred", "today"],
     }
     me = admin.patch("/api/v1/me", json=update).json()
     assert {k: me[k] for k in update} == update
@@ -87,6 +89,8 @@ def test_profile_fields(admin: TestClient) -> None:
     assert (bad.status_code, bad.json()["code"]) == (422, "invalid_timezone")
     assert admin.patch("/api/v1/me", json={"week_start": "friday"}).status_code == 422
     assert admin.patch("/api/v1/me", json={"start_screen": "trash"}).status_code == 422
+    assert admin.patch("/api/v1/me", json={"hidden_screens": ["trash"]}).status_code == 422
+    assert admin.patch("/api/v1/me", json={"hidden_screens": []}).json()["hidden_screens"] == []
     assert admin.patch("/api/v1/me", json={"device_locale": "fr"}).json()["device_locale"] == "fr"
 
 

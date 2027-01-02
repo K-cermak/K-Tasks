@@ -1794,6 +1794,8 @@ export interface components {
              * @enum {string}
              */
             start_screen: "last" | "home" | "today" | "upcoming" | "starred";
+            /** Hidden Screens */
+            hidden_screens: ("today" | "upcoming" | "starred")[];
             /** Totp Enabled */
             totp_enabled: boolean;
             /** Has Password */
@@ -1943,6 +1945,11 @@ export interface components {
             home_page_id?: string | null;
             /** Start Screen */
             start_screen?: ("last" | "home" | "today" | "upcoming" | "starred") | null;
+            /**
+             * Hidden Screens
+             * @description Left out of the side panel
+             */
+            hidden_screens?: ("today" | "upcoming" | "starred")[] | null;
         };
         /** PropertyRow */
         PropertyRow: {

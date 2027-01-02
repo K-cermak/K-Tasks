@@ -19,6 +19,7 @@ const me: Me = {
   email_reminders_enabled: false,
   home_page_id: null,
   start_screen: 'last',
+  hidden_screens: ['starred'],
   totp_enabled: false,
   has_password: true,
   oidc_linked: false,

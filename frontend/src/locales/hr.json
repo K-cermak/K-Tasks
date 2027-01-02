@@ -330,6 +330,7 @@
       "timezone": "Vremenska zona",
       "startScreen": "Pri otvaranju aplikacije prikaži",
       "startLast": "Posljednje otvoreno mjesto",
+      "shownScreens": "Prikaži na bočnoj ploči",
       "weekStart": "Prvi dan tjedna",
       "monday": "Ponedjeljak",
       "sunday": "Nedjelja",
