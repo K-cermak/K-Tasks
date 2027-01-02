@@ -40,11 +40,12 @@ import type { Place } from '@/composables/useWeather'
 import { useSessionStore } from '@/stores/session'
 import type { TemperatureUnit } from '@/widgets/weather'
 import type { Precision } from '@/widgets/countdown'
-import { calendarUrl, type CalendarSource } from '@/widgets/calendar'
+import { calendarUrl, splitTags, type CalendarSource } from '@/widgets/calendar'
 import HueRadio from '@/components/ui/HueRadio.vue'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import TimezoneSelect from '@/components/TimezoneSelect.vue'
 import CalendarSources from './CalendarSources.vue'
+import CalendarTags from './CalendarTags.vue'
 import PlaceSearch from './PlaceSearch.vue'
 
 /**
@@ -171,6 +172,8 @@ const ranges = computed(() =>
   })),
 )
 const showLocation = ref(true)
+const showTags = ref(true)
+const onlyTags = ref('')
 const dividerStyle = ref<'line' | 'space'>('line')
 const dividerStyles = computed(() => [
   { value: 'line' as const, label: t('pages.dividerStyles.line') },
@@ -227,6 +230,9 @@ watch(open, (value) => {
     calendars.value = (block.calendars as CalendarSource[]).map((s) => ({ ...s }))
     days.value = String(block.days)
     showLocation.value = block.show_location
+    // A block saved here before these settings has neither.
+    showTags.value = block.show_tags ?? true
+    onlyTags.value = (block.only_tags ?? []).join(', ')
     return
   }
   if (block?.kind === 'text') {
@@ -287,6 +293,8 @@ watch(open, (value) => {
   calendars.value = [{ name: '', url: '', color: 'blue' }]
   days.value = '7'
   showLocation.value = true
+  showTags.value = true
+  onlyTags.value = ''
   background.value = ''
   alwaysEdit.value = false
   linkKind.value = 'page'
@@ -417,6 +425,10 @@ function fields(): Record<string, unknown> {
         })),
         days: Number(days.value),
         show_location: showLocation.value,
+        show_tags: showTags.value,
+        only_tags: splitTags(onlyTags.value)
+          .slice(0, 20)
+          .map((name) => name.slice(0, 100)),
       }
     default:
       return { kind: kind.value, text: text.value.trim() }
@@ -647,6 +659,11 @@ const tile =
           <UiCheckbox v-model="showLocation" data-testid="calendar-show-location" />
           <span>{{ $t('pages.calendar.showLocation') }}</span>
         </label>
+        <label class="flex cursor-pointer items-center gap-3">
+          <UiCheckbox v-model="showTags" data-testid="calendar-show-tags" />
+          <span>{{ $t('pages.calendar.showTags') }}</span>
+        </label>
+        <CalendarTags v-model="onlyTags" :block-id="editing?.id" />
       </template>
 
       <template v-else-if="kind === 'divider'">

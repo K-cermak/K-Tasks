@@ -21,6 +21,7 @@ from icalendar.timezone.windows_to_olson import WINDOWS_TO_OLSON
 from app.services import zones
 
 MAX_EVENTS = 500
+MAX_TAGS = 20
 # dateutil walks a rule from its first occurrence, even to reach a range years later. These bound
 # that walk, for one series and for the whole calendar.
 MAX_SCAN = 100_000
@@ -48,6 +49,7 @@ class Event:
     title: str
     description: str
     location: str
+    tags: list[str]
     all_day: bool
     start: datetime  # wall-clock time in zone, or midnight for all-day events
     end: datetime
@@ -127,6 +129,14 @@ def _text(component: Any, name: str, limit: int) -> str:
     return str(value).strip()[:limit] if value is not None else ""
 
 
+def _tags(component: Any) -> list[str]:
+    """The names in CATEGORIES, which may come as one property or several."""
+    raw = component.get("CATEGORIES") or []
+    groups = raw if isinstance(raw, list) else [raw]
+    names = [str(name).strip()[:100] for group in groups for name in getattr(group, "cats", [group])]
+    return list(dict.fromkeys(name for name in names if name))[:MAX_TAGS]
+
+
 def _rule(text: str, *, all_day: bool, zone: str | None) -> str:
     """A rule with UNTIL as wall-clock time, in which the series is expanded."""
     parts = dict(part.strip().upper().split("=", 1) for part in text.split(";") if part.strip())
@@ -175,6 +185,7 @@ def _parse_event(component: Any, default_zone: str) -> Event:
         title=_text(component, "SUMMARY", 500),
         description=_text(component, "DESCRIPTION", 5_000),
         location=_text(component, "LOCATION", 500),
+        tags=_tags(component),
         all_day=all_day,
         start=start_local,
         end=end_local,

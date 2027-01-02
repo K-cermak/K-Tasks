@@ -5,12 +5,14 @@ import {
   calendarUrl,
   linkParts,
   plainText,
+  splitTags,
+  withTags,
   type CalendarEvent,
 } from './calendar'
 
 const source = { name: 'Family', url: 'https://example.com/a.ics', color: 'blue' }
 function event(title: string, start: string, end: string, all_day = false): CalendarEvent {
-  return { title, start, end, all_day, location: '', description: '' }
+  return { title, start, end, all_day, location: '', description: '', tags: [] }
 }
 function read(events: CalendarEvent[], now = '2027-01-04T10:00', days = 7) {
   return agenda([{ source, events }], now, days).map((day) => [
@@ -60,6 +62,31 @@ describe('the days of a calendar block', () => {
       agenda([{ source, events: [event('A', '2027-01-04T08:00', '2027-01-04T09:00')] }], now, 1)[0]!
         .events[0]!.over
     expect([over('2027-01-04T08:30'), over('2027-01-04T09:00')]).toEqual([false, true])
+  })
+})
+
+describe('the tags of a calendar block', () => {
+  const tagged = (title: string, ...tags: string[]) => ({
+    ...event(title, '2027-01-04T08:00', '2027-01-04T09:00'),
+    tags,
+  })
+  const events = [tagged('Exam', 'Škola', 'Brno'), tagged('Shift', 'work'), tagged('Dentist')]
+
+  it('limit it to the events with any of them, whatever their case', () => {
+    const titles = (only: string[]) => withTags(events, only).map((e) => e.title)
+    expect(titles([])).toEqual(['Exam', 'Shift', 'Dentist'])
+    expect(titles(['škola'])).toEqual(['Exam'])
+    expect(titles(['brno', 'Work'])).toEqual(['Exam', 'Shift'])
+    expect(titles(['holiday'])).toEqual([])
+  })
+  it('find nothing in events kept from before they had tags', () => {
+    const old = { ...events[0]!, tags: undefined } as unknown as CalendarEvent
+    expect(withTags([old], ['škola'])).toEqual([])
+  })
+  it('are written with commas between them', () => {
+    expect(splitTags(' škola, ,Práce,ŠKOLA ')).toEqual(['ŠKOLA', 'Práce'])
+    expect(splitTags('مدرسة، عمل')).toEqual(['مدرسة', 'عمل'])
+    expect(splitTags('')).toEqual([])
   })
 })
 

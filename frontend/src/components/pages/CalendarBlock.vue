@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Calendar, Clock, MapPin } from '@lucide/vue'
+import { Calendar, Clock, MapPin, Tag } from '@lucide/vue'
 import { useCalendars } from '@/composables/useCalendars'
 import { useNow } from '@/composables/useNow'
 import type { LocalBlock } from '@/db/schema'
@@ -15,6 +15,7 @@ import {
   linkParts,
   plainText,
   sourceName,
+  withTags,
   type CalendarEvent,
   type CalendarSource,
   type DayEvent,
@@ -47,11 +48,17 @@ const wall = computed(() => new Date(wallClock(now.value, zone.value)).toISOStri
 const today = computed(() => wall.value.slice(0, 10))
 const days = computed(() =>
   agenda(
-    sources.value.map((source) => ({ source, events: answers.value[source.url]?.events ?? [] })),
+    sources.value.map((source) => ({
+      source,
+      events: withTags(answers.value[source.url]?.events ?? [], props.block.only_tags ?? []),
+    })),
     wall.value,
     props.block.days ?? 7,
   ),
 )
+
+const MAX_TAGS = 3
+const tagsOf = (event: CalendarEvent) => (props.block.show_tags === false ? [] : (event.tags ?? []))
 
 /** Why a calendar is missing; without a connection, only when there is nothing older to show. */
 const problems = computed(() =>
@@ -143,6 +150,21 @@ function when(event: CalendarEvent): string {
                     · {{ item.event.location }}</template
                   >
                 </span>
+                <span
+                  v-if="tagsOf(item.event).length"
+                  class="flex flex-wrap items-center gap-1 pt-1"
+                  data-testid="calendar-tags"
+                >
+                  <span
+                    v-for="name in tagsOf(item.event).slice(0, MAX_TAGS)"
+                    :key="name"
+                    class="ui-badge max-w-full"
+                    ><span class="truncate">{{ name }}</span></span
+                  >
+                  <span v-if="tagsOf(item.event).length > MAX_TAGS" class="ui-meta"
+                    >+{{ tagsOf(item.event).length - MAX_TAGS }}</span
+                  >
+                </span>
               </span>
             </button>
           </li>
@@ -200,6 +222,14 @@ function when(event: CalendarEvent): string {
             <span class="truncate">{{ sourceName(shown.source) }}</span>
           </span>
         </p>
+        <div v-if="shown.event.tags?.length" class="flex gap-2.5">
+          <Tag :size="16" class="mt-1 shrink-0 text-muted" />
+          <ul class="flex min-w-0 flex-wrap items-center gap-1" data-testid="calendar-detail-tags">
+            <li v-for="name in shown.event.tags" :key="name" class="ui-badge max-w-full">
+              <span class="truncate">{{ name }}</span>
+            </li>
+          </ul>
+        </div>
         <!-- prettier-ignore -->
         <p
           v-if="shown.event.description"

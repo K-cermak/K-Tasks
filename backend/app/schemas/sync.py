@@ -250,6 +250,9 @@ class Place(_Fields):
     lon: Annotated[float, Field(ge=-180, le=180)]
 
 
+TagName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
+
+
 class CalendarSource(_Fields):
     name: Annotated[str, StringConstraints(strip_whitespace=True, max_length=100)] = ""
     url: HttpUrl
@@ -295,6 +298,8 @@ class BlockFields(ViewSettings):
     calendars: Annotated[list[CalendarSource], Field(max_length=5)] = []
     days: Literal[1, 7, 14, 30] = 7
     show_location: bool = True
+    show_tags: bool = True
+    only_tags: Annotated[list[TagName], Field(max_length=20)] = []
 
 
 # Rows as a pull returns them: every column but the user and the field metadata.
@@ -439,6 +444,8 @@ class BlockRow(_Row, ViewRow):
     calendars: list[Any]
     days: int
     show_location: bool
+    show_tags: bool
+    only_tags: list[str]
 
 
 class Changes(BaseModel):

@@ -198,6 +198,8 @@ class Block(Synced, ViewFields, Base):
     calendars: Mapped[list[Any]] = mapped_column(JSON)
     days: Mapped[int]
     show_location: Mapped[bool]
+    show_tags: Mapped[bool]
+    only_tags: Mapped[list[Any]] = mapped_column(JSON)
 
 
 SYNCED_MODELS = (Dataset, Property, Option, Item, Attachment, Page, Row, Column, Block)

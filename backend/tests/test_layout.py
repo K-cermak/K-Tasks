@@ -238,13 +238,22 @@ def test_a_calendar_block_has_up_to_five_calendars(device: Device) -> None:
     device.pull()
     row = device.row("blocks", block)
     assert (row["calendars"], row["days"], row["show_location"]) == ([source], 7, True)
-    change = {"calendars": [source] * 5, "days": 30, "show_location": False}
+    assert (row["show_tags"], row["only_tags"]) == (True, [])
+    change = {
+        "calendars": [source] * 5,
+        "days": 30,
+        "show_location": False,
+        "show_tags": False,
+        "only_tags": ["school"],
+    }
     assert device.push(device.op("block", block, change)) == ["applied"]
     for invalid in (
         {"calendars": [source] * 6},
         {"calendars": [{**source, "url": "file:///etc/passwd"}]},
         {"calendars": [{**source, "color": "plaid"}]},
         {"days": 5},
+        {"only_tags": [""]},
+        {"only_tags": ["x"] * 21},
     ):
         assert device.push(device.op("block", block, invalid)) == ["rejected:invalid_field"]
     device.pull()

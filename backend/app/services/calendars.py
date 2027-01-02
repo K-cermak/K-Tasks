@@ -155,6 +155,7 @@ class CalendarClient:
                     title=o.event.title,
                     location=o.event.location,
                     description=o.event.description,
+                    tags=o.event.tags,
                     all_day=o.event.all_day,
                     start=_text(o.start),
                     end=_text(o.end),

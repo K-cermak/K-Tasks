@@ -153,6 +153,8 @@ function defaults(entity: Entity, now: number): Record<string, unknown> {
         calendars: [],
         days: 7,
         show_location: true,
+        show_tags: true,
+        only_tags: [],
       }
   }
 }

@@ -73,6 +73,23 @@ export function agenda(
   })
 }
 
+/** Tags are compared as K-Calendar compares them, without regard to case. */
+export const tagKey = (name: string) => name.trim().toLowerCase()
+
+/** The names written in the field of the block's settings. */
+export function splitTags(text: string): string[] {
+  const names = text.split(/[,،、，]/).flatMap((name) => name.trim() || [])
+  return [...new Map(names.map((name) => [tagKey(name), name])).values()]
+}
+
+/** The events with any of the tags; without tags to look for, all of them. */
+export function withTags(events: CalendarEvent[], only: string[]): CalendarEvent[] {
+  if (!only.length) return events
+  const keys = new Set(only.map(tagKey))
+  // An answer kept on the device from before events had tags has none.
+  return events.filter((e) => (e.tags ?? []).some((name) => keys.has(tagKey(name))))
+}
+
 /** Google writes descriptions as HTML; only its text and the addresses of its links are kept. */
 export function plainText(text: string): string {
   if (!/<\/?[a-z][^>]*>/i.test(text)) return text

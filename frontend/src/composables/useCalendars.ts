@@ -3,12 +3,20 @@ import { api, call, isFailure } from '@/api/client'
 import { db } from '@/db/schema'
 import { getMeta, setMeta } from '@/db/meta'
 import { useInstanceStore } from '@/stores/instance'
-import type { CalendarEvents, CalendarSource } from '@/widgets/calendar'
+import type { CalendarEvent, CalendarEvents, CalendarSource } from '@/widgets/calendar'
 import { useRefresh } from './useRefresh'
 
 interface Stored {
   zone: string
   answers: Record<string, CalendarEvents>
+}
+
+const keyOf = (blockId: string) => `calendar:${blockId}`
+
+/** The events a calendar block last showed on this device. */
+export async function storedEvents(blockId: string): Promise<CalendarEvent[]> {
+  const stored = await getMeta<Stored>(db, keyOf(blockId))
+  return Object.values(stored?.answers ?? {}).flatMap((answer) => answer.events)
 }
 
 /**
@@ -22,7 +30,7 @@ export function useCalendars(blockId: string, sources: Ref<CalendarSource[]>, zo
   /** The code of the failure, by address. */
   const errors = shallowRef<Record<string, string>>({})
   const loading = ref(false)
-  const storeKey = `calendar:${blockId}`
+  const storeKey = keyOf(blockId)
   const urls = computed(() => [...new Set(sources.value.map((s) => s.url))])
   let run = 0
 

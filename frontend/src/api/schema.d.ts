@@ -1384,6 +1384,10 @@ export interface components {
             days: number;
             /** Show Location */
             show_location: boolean;
+            /** Show Tags */
+            show_tags: boolean;
+            /** Only Tags */
+            only_tags: string[];
         };
         /** CalendarEvent */
         CalendarEvent: {
@@ -1393,6 +1397,11 @@ export interface components {
             location: string;
             /** Description */
             description: string;
+            /**
+             * Tags
+             * @description The names in CATEGORIES, at most 20
+             */
+            tags: string[];
             /** All Day */
             all_day: boolean;
             /**

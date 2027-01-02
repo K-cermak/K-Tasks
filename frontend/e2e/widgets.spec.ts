@@ -298,6 +298,78 @@ test('a calendar block lists the days of its calendars and shows an event, also 
   await context.close()
 })
 
+test('a calendar block shows the tags of events and can be limited to some of them', async ({
+  browser,
+}) => {
+  const { page, context } = await signedIn(browser, await newUser(browser))
+  const today = new Date().toISOString().slice(0, 10)
+  const event = (title: string, ...tags: string[]) => ({
+    title,
+    tags,
+    start: `${today}T00:00`,
+    end: `${today}T23:59`,
+    all_day: false,
+    location: '',
+    description: '',
+  })
+  const events = [
+    event('Exam', 'Škola', 'Brno', 'Maths', 'Winter', 'Oral'),
+    event('Lecture', 'škola'),
+    event('Shift', 'Work'),
+    event('Dentist'),
+  ]
+  await context.route('**/api/v1/calendar/events', (route: Route) =>
+    route.fulfill({ json: { events, fetched_at: Date.now() } }),
+  )
+  await overview(page)
+  await addBlock(page, 'calendar', async () => {
+    await page.getByTestId('calendar-url').fill('https://example.com/a.ics')
+    await expect(page.getByTestId('calendar-tag-offer')).toHaveCount(0)
+  })
+  const block = page.locator('[data-kind=calendar]')
+  const shown = block.getByTestId('calendar-event')
+  await expect(shown).toHaveCount(4)
+  const exam = shown.filter({ hasText: 'Exam' })
+  await expect(exam.getByTestId('calendar-tags')).toHaveText(/Škola\s*Brno\s*Maths\s*\+2/)
+  await expect(shown.filter({ hasText: 'Dentist' }).getByTestId('calendar-tags')).toHaveCount(0)
+  await exam.click()
+  await expect(page.getByTestId('calendar-detail-tags').getByRole('listitem')).toHaveText([
+    'Škola',
+    'Brno',
+    'Maths',
+    'Winter',
+    'Oral',
+  ])
+  await page.keyboard.press('Escape')
+  await expect(page.getByTestId('calendar-detail')).toHaveCount(0)
+
+  const edit = async (change: () => Promise<void>) => {
+    await block.getByTestId('block-menu').click()
+    await page.getByRole('menuitem', { name: 'Edit calendar' }).click()
+    await change()
+    await page.getByTestId('add-block-submit').click()
+  }
+  const only = page.getByTestId('calendar-only-tags')
+  await edit(() => only.fill('ŠKOLA'))
+  await expect(shown).toHaveText([/Exam/, /Lecture/])
+  // The tags that the calendars have are offered, but not those already chosen.
+  await edit(async () => {
+    await expect(only).toHaveValue('ŠKOLA')
+    const offers = page.getByTestId('calendar-tag-offer')
+    await expect(offers).toHaveText(['Brno', 'Maths', 'Oral', 'Winter', 'Work'])
+    await offers.filter({ hasText: 'Work' }).click()
+    await expect(only).toHaveValue('ŠKOLA, Work')
+    await page.getByTestId('calendar-show-tags').click()
+  })
+  await expect(shown).toHaveText([/Exam/, /Lecture/, /Shift/])
+  await expect(block.getByTestId('calendar-tags')).toHaveCount(0)
+
+  await expect(page.getByTestId('sync-status')).toHaveAttribute('data-state', 'synced')
+  await page.reload()
+  await expect(shown).toHaveCount(3)
+  await context.close()
+})
+
 test('a calendar on an internal network is refused, and an admin can turn the blocks off', async ({
   browser,
 }) => {

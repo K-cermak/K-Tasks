@@ -87,6 +87,18 @@ def test_one_broken_event_does_not_hide_the_others() -> None:
     assert [(o.event.title, o.end) for o in found] == [("Fine", datetime(2027, 1, 4, 9))]
 
 
+def test_tags_come_from_one_property_or_several() -> None:
+    data = _calendar(
+        "UID:1\nDTSTART:20270104T080000\nCATEGORIES:School, Exams\\, oral ,,School\nCATEGORIES:Brno",
+        "UID:2\nDTSTART:20270104T080000\nCATEGORIES:",
+        "UID:3\nDTSTART:20270104T080000\nCATEGORIES:" + ",".join(f"T{i}" for i in range(50)),
+    )
+    first, second, third = ics.parse(data, "UTC")
+    assert first.tags == ["School", "Exams, oral", "Brno"]
+    assert second.tags == []
+    assert len(third.tags) == ics.MAX_TAGS
+
+
 def test_a_series_shifts_with_the_clocks_of_its_own_zone() -> None:
     data = _calendar(
         "UID:1\nSUMMARY:Call\nDTSTART;TZID=America/New_York:20270308T090000\nRRULE:FREQ=WEEKLY;COUNT=3"
@@ -155,7 +167,7 @@ def test_the_events_come_in_the_time_zone_of_the_user_and_are_kept(
     tomorrow = today + timedelta(days=1)
     feed.body = _calendar(
         f"UID:1\nSUMMARY:Trip\nDTSTART;VALUE=DATE:{today:%Y%m%d}",
-        f"UID:2\nSUMMARY:Dentist\nLOCATION:Main Street 5\nDESCRIPTION:Floor 2\n"
+        f"UID:2\nSUMMARY:Dentist\nLOCATION:Main Street 5\nDESCRIPTION:Floor 2\nCATEGORIES:Health,Kids\n"
         f"DTSTART;TZID=Europe/Prague:{tomorrow:%Y%m%d}T093000\nDURATION:PT45M",
         f"UID:3\nSUMMARY:Last year\nDTSTART;VALUE=DATE:{today - timedelta(days=365):%Y%m%d}",
     )
@@ -167,6 +179,7 @@ def test_the_events_come_in_the_time_zone_of_the_user_and_are_kept(
             "title": "Trip",
             "location": "",
             "description": "",
+            "tags": [],
             "all_day": True,
             "start": f"{today:%Y-%m-%d}T00:00",
             "end": f"{tomorrow:%Y-%m-%d}T00:00",
@@ -175,6 +188,7 @@ def test_the_events_come_in_the_time_zone_of_the_user_and_are_kept(
             "title": "Dentist",
             "location": "Main Street 5",
             "description": "Floor 2",
+            "tags": ["Health", "Kids"],
             "all_day": False,
             "start": f"{tomorrow:%Y-%m-%d}T09:30",
             "end": f"{tomorrow:%Y-%m-%d}T10:15",

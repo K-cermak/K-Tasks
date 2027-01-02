@@ -11,6 +11,7 @@ class CalendarEvent(BaseModel):
     title: str
     location: str
     description: str
+    tags: list[str] = Field(description="The names in CATEGORIES, at most 20")
     all_day: bool
     start: str = Field(description="YYYY-MM-DDTHH:MM in the user's time zone")
     end: str = Field(description="As start; not part of the event any more")
