@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import { LayoutDashboard, Search } from '@lucide/vue'
+import { Search } from '@lucide/vue'
 import { useLiveQuery } from '@/composables/useLiveQuery'
 import { useTitle } from '@/composables/useTitle'
 import { db, type LocalItem } from '@/db/schema'
@@ -95,7 +95,12 @@ function open(item: LocalItem): void {
         :to="`/page/${page.id}`"
         class="flex min-h-11 items-center gap-3 border-b border-line px-2"
       >
-        <LayoutDashboard :size="16" />{{ page.name }}
+        <DatasetIcon
+          :icon="page.icon"
+          :color="page.color"
+          fallback="layout-dashboard"
+          :size="16"
+        />{{ page.name }}
       </RouterLink>
     </section>
     <section

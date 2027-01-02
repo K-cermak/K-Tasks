@@ -278,6 +278,11 @@ test('a page is renamed and gets an icon and colour from its menu', async ({ bro
   const icon = page.getByTestId('nav-page-Home').locator('svg').first()
   await expect(icon).toHaveAttribute('style', /--hue-teal/)
   await expect(icon).toHaveClass(/lucide-book-open/)
+
+  await page.getByTestId('search').fill('home')
+  const found = page.getByTestId('search-results').getByRole('link', { name: 'Home' })
+  await expect(found.locator('svg')).toHaveAttribute('style', /--hue-teal/)
+  await expect(found.locator('svg')).toHaveClass(/lucide-book-open/)
 })
 
 test('a text block is rich text, formatted while editing and read-only while viewing', async ({
