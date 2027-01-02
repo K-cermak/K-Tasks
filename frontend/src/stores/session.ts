@@ -44,11 +44,23 @@ export const useSessionStore = defineStore('session', () => {
     })
   }
 
+  // What was changed here since the profile was last asked for.
+  let changed: ProfileUpdate = {}
+
+  /**
+   * The server's profile under the changes made here: those still waiting to be sent, and those
+   * sent while the answer was on its way, which it may not have yet.
+   */
+  async function fetchProfile(): Promise<Me> {
+    changed = {}
+    const me = await call(() => api.GET('/api/v1/me'))
+    const pending = (await getMeta<ProfileUpdate>(db, PENDING_PROFILE)) ?? {}
+    return { ...me, ...pending, ...changed } as Me
+  }
+
   async function load(): Promise<void> {
     try {
-      const me = await call(() => api.GET('/api/v1/me'))
-      const pending = (await getMeta<ProfileUpdate>(db, PENDING_PROFILE)) ?? {}
-      if (!(await signedIn({ ...me, ...pending } as Me))) user.value = null
+      if (!(await signedIn(await fetchProfile()))) user.value = null
       offline.value = false
     } catch (e) {
       if (!isFailure(e)) throw e
@@ -79,9 +91,7 @@ export const useSessionStore = defineStore('session', () => {
 
   async function verify(): Promise<void> {
     try {
-      const me = await call(() => api.GET('/api/v1/me'))
-      const pending = (await getMeta<ProfileUpdate>(db, PENDING_PROFILE)) ?? {}
-      if (!(await signedIn({ ...me, ...pending } as Me))) user.value = null
+      if (!(await signedIn(await fetchProfile()))) user.value = null
       offline.value = false
     } catch (e) {
       if (!isFailure(e)) throw e
@@ -139,6 +149,7 @@ export const useSessionStore = defineStore('session', () => {
    */
   async function updateProfile(patch: ProfileUpdate): Promise<void> {
     if (!user.value) return
+    changed = { ...changed, ...patch }
     // Stored before it is shown, so a reload right after the change cannot lose it.
     const pending = { ...((await getMeta<ProfileUpdate>(db, PENDING_PROFILE)) ?? {}), ...patch }
     await setMeta(db, PENDING_PROFILE, pending)

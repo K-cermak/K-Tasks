@@ -65,6 +65,21 @@ describe('session start', () => {
     expect(session.user?.display_name).toBe('Ada L.')
   })
 
+  it('keeps a change made while the profile was being fetched', async () => {
+    await rememberUser(db, me)
+    let answer: (value: unknown) => void = () => {}
+    vi.spyOn(api, 'GET').mockReturnValue(new Promise((resolve) => (answer = resolve)) as never)
+    vi.spyOn(api, 'PATCH').mockResolvedValue(respond(200, me) as never)
+    const session = useSessionStore()
+    await session.start()
+    await session.updateProfile({ hidden_screens: ['today'] })
+    await session.updateProfile({ theme: 'dark' })
+    // The profile as it was before the changes.
+    answer(respond(200, me))
+    await vi.waitFor(() => expect(session.offline).toBe(false))
+    expect(session.user).toMatchObject({ hidden_screens: ['today'], theme: 'dark' })
+  })
+
   it('waits for the server when nothing is cached', async () => {
     vi.spyOn(api, 'GET').mockResolvedValue(respond(401, { code: 'unauthorized', message: '' }))
     const session = useSessionStore()
