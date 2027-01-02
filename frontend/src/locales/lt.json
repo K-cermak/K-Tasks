@@ -344,7 +344,9 @@
       "timezoneHint": "Terminams ir priminimams naudojama ši juosta."
     },
     "preferences": {
-      "title": "Nuostatos"
+      "title": "Nuostatos",
+      "newDatasets": "Nauji duomenų rinkiniai",
+      "newBlocks": "Nauji blokai"
     },
     "storage": {
       "title": "Saugykla",
@@ -560,6 +562,7 @@
     "onPages": "Puslapiuose:",
     "onNoPage": "Dar nėra jokiame puslapyje",
     "itemCount": "{count} įrašas | {count} įrašai | {count} įrašų",
+    "showCount": "Rodyti skaičių šoniniame skydelyje",
     "doneCount": "atlikta: {count}"
   },
   "templates": {

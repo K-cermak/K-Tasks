@@ -344,7 +344,9 @@
       "timezoneHint": "Eräpäivät ja muistutukset käyttävät tätä aikavyöhykettä."
     },
     "preferences": {
-      "title": "Mukautus"
+      "title": "Mukautus",
+      "newDatasets": "Uudet tietojoukot",
+      "newBlocks": "Uudet lohkot"
     },
     "storage": {
       "title": "Tallennustila",
@@ -560,6 +562,7 @@
     "onPages": "Sivuilla:",
     "onNoPage": "Ei vielä millään sivulla",
     "itemCount": "{count} kohde | {count} kohdetta",
+    "showCount": "Näytä määrä sivupaneelissa",
     "doneCount": "{count} valmiina"
   },
   "templates": {

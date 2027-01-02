@@ -61,6 +61,7 @@ class Dataset(Synced, ViewFields, Base):
     done_property_id: Mapped[str | None] = mapped_column(String(36))
     due_property_id: Mapped[str | None] = mapped_column(String(36))
     default_reminders: Mapped[list[Any]] = mapped_column(JSON)
+    show_count: Mapped[bool]
     position: Mapped[str] = mapped_column(String(128))
     archived: Mapped[bool]
     trashed_at: Mapped[int | None]

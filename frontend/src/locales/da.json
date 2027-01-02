@@ -344,7 +344,9 @@
       "timezoneHint": "Forfaldsdatoer og påmindelser bruger denne zone."
     },
     "preferences": {
-      "title": "Præferencer"
+      "title": "Præferencer",
+      "newDatasets": "Nye datasæt",
+      "newBlocks": "Nye blokke"
     },
     "storage": {
       "title": "Lagerplads",
@@ -560,6 +562,7 @@
     "onPages": "På sider:",
     "onNoPage": "Er endnu ikke på nogen side",
     "itemCount": "{count} element | {count} elementer",
+    "showCount": "Vis antal i sidepanelet",
     "doneCount": "Færdige: {count}"
   },
   "templates": {

@@ -344,7 +344,9 @@
       "timezoneHint": "Termiņiem un atgādinājumiem tiek izmantota šī josla."
     },
     "preferences": {
-      "title": "Preferences"
+      "title": "Preferences",
+      "newDatasets": "Jaunas datu kopas",
+      "newBlocks": "Jauni bloki"
     },
     "storage": {
       "title": "Krātuve",
@@ -560,6 +562,7 @@
     "onPages": "Lapās:",
     "onNoPage": "Vēl nav nevienā lapā",
     "itemCount": "{count} ieraksti | {count} ieraksts | {count} ieraksti",
+    "showCount": "Rādīt skaitu sānu panelī",
     "doneCount": "pabeigti: {count}"
   },
   "templates": {

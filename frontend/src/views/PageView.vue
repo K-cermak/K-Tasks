@@ -146,9 +146,15 @@ function onKeydown(event: KeyboardEvent): void {
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
+/** The kinds with a header that can be hidden (SPEC 7.2). */
+const HEADED = new Set(['dataset', 'web', 'screen', 'clock', 'weather', 'countdown', 'calendar'])
+
 let added: string | undefined
 async function add(fields: Record<string, unknown>): Promise<void> {
-  const changes = addBlock(model.value, fields)
+  const header = HEADED.has(String(fields.kind))
+    ? { show_header: session.user?.new_block_header ?? true }
+    : {}
+  const changes = addBlock(model.value, { ...header, ...fields })
   added = changes.find((c) => c.entity === 'block' && c.kind === 'create')?.id
   await applyLayout(id.value, changes)
 }
@@ -267,16 +273,7 @@ const blocksOf = (list: { id: string }[]) =>
   })
 
 // The last block of a column stretches to the row's height, unless it would only be an empty box.
-const STRETCH = new Set([
-  'dataset',
-  'image',
-  'web',
-  'screen',
-  'clock',
-  'weather',
-  'countdown',
-  'calendar',
-])
+const STRETCH = new Set([...HEADED, 'image'])
 // With web blocks turned off by an admin, a web block is a link tile (SPEC 7.7).
 const webBlocks = computed(() => instance.config?.web_blocks_enabled ?? true)
 const framed = (block: LocalBlock) => block.kind !== 'web' || webBlocks.value

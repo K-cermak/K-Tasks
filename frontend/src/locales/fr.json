@@ -344,7 +344,9 @@
       "timezoneHint": "Les échéances et les rappels utilisent ce fuseau."
     },
     "preferences": {
-      "title": "Préférences"
+      "title": "Préférences",
+      "newDatasets": "Nouveaux jeux de données",
+      "newBlocks": "Nouveaux blocs"
     },
     "storage": {
       "title": "Stockage",
@@ -560,6 +562,7 @@
     "onPages": "Sur les pages :",
     "onNoPage": "Sur aucune page pour l’instant",
     "itemCount": "{count} élément | {count} éléments",
+    "showCount": "Afficher le nombre dans le panneau latéral",
     "doneCount": "Terminés : {count}"
   },
   "templates": {

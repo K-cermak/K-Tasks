@@ -344,7 +344,9 @@
       "timezoneHint": "期限とリマインダーにはこのタイムゾーンが使われます。"
     },
     "preferences": {
-      "title": "環境設定"
+      "title": "環境設定",
+      "newDatasets": "新しいデータセット",
+      "newBlocks": "新しいブロック"
     },
     "storage": {
       "title": "ストレージ",
@@ -560,6 +562,7 @@
     "onPages": "掲載ページ：",
     "onNoPage": "まだどのページにもありません",
     "itemCount": "{count}件",
+    "showCount": "サイドパネルに件数を表示",
     "doneCount": "完了 {count}件"
   },
   "templates": {

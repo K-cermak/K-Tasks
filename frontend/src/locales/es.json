@@ -344,7 +344,9 @@
       "timezoneHint": "Las fechas de vencimiento y los recordatorios usan esta zona."
     },
     "preferences": {
-      "title": "Preferencias"
+      "title": "Preferencias",
+      "newDatasets": "Conjuntos de datos nuevos",
+      "newBlocks": "Bloques nuevos"
     },
     "storage": {
       "title": "Almacenamiento",
@@ -560,6 +562,7 @@
     "onPages": "En las páginas:",
     "onNoPage": "Aún no está en ninguna página",
     "itemCount": "{count} elemento | {count} elementos",
+    "showCount": "Mostrar el recuento en el panel lateral",
     "doneCount": "Hechos: {count}"
   },
   "templates": {

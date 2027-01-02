@@ -344,7 +344,9 @@
       "timezoneHint": "Frister og påminnelser bruker denne sonen."
     },
     "preferences": {
-      "title": "Preferanser"
+      "title": "Preferanser",
+      "newDatasets": "Nye datasett",
+      "newBlocks": "Nye blokker"
     },
     "storage": {
       "title": "Lagring",
@@ -560,6 +562,7 @@
     "onPages": "På sidene:",
     "onNoPage": "Ikke på noen side ennå",
     "itemCount": "{count} element | {count} elementer",
+    "showCount": "Vis antall i sidepanelet",
     "doneCount": "{count} ferdig"
   },
   "templates": {

@@ -344,7 +344,9 @@
       "timezoneHint": "Deadlines en herinneringen gebruiken deze zone."
     },
     "preferences": {
-      "title": "Voorkeuren"
+      "title": "Voorkeuren",
+      "newDatasets": "Nieuwe datasets",
+      "newBlocks": "Nieuwe blokken"
     },
     "storage": {
       "title": "Opslag",
@@ -560,6 +562,7 @@
     "onPages": "Op pagina’s:",
     "onNoPage": "Nog op geen enkele pagina",
     "itemCount": "{count} item | {count} items",
+    "showCount": "Aantal tonen in het zijpaneel",
     "doneCount": "{count} klaar"
   },
   "templates": {

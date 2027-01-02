@@ -20,6 +20,8 @@ const me: Me = {
   home_page_id: null,
   start_screen: 'last',
   hidden_screens: ['starred'],
+  new_dataset_count: true,
+  new_block_header: true,
   totp_enabled: false,
   has_password: true,
   oidc_linked: false,

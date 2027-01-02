@@ -344,7 +344,9 @@
       "timezoneHint": "Due dates and reminders use this zone."
     },
     "preferences": {
-      "title": "Preferences"
+      "title": "Preferences",
+      "newDatasets": "New datasets",
+      "newBlocks": "New blocks"
     },
     "storage": {
       "title": "Storage",
@@ -560,6 +562,7 @@
     "onPages": "On pages:",
     "onNoPage": "Not on any page yet",
     "itemCount": "{count} item | {count} items",
+    "showCount": "Show count in the side panel",
     "doneCount": "{count} done"
   },
   "templates": {

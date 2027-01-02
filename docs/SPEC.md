@@ -151,6 +151,7 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `done_property_id` | uuid or null | The property with the done role (section 4.4) |
 | `due_property_id` | uuid or null | The property with the due role |
 | `default_reminders` | JSON list | Reminders given to a new item when it gets a due date (section 10) |
+| `show_count` | bool | Whether the drawer shows the count of items not done beside the dataset; default true, for a new dataset what the profile's `new_dataset_count` says |
 | view fields | | The settings of the dataset's own screen (section 6.1) |
 | `position` | string | Order in the library |
 | `archived` | bool | |
@@ -217,7 +218,7 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `forecast` | bool | Weather blocks: the next five days under the current weather |
 | `unit` | string | Weather blocks: `c` or `f` |
 | `colored` | bool | Weather blocks: icons in palette colours rather than in `ink` |
-| `show_header` | bool | Dataset, screen, clock, weather, web, countdown and calendar blocks: whether the header shows while viewing; default true |
+| `show_header` | bool | Dataset, screen, clock, weather, web, countdown and calendar blocks: whether the header shows while viewing; default true, for a new block what the profile's `new_block_header` says |
 | `date` | string | Countdown blocks: `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`, floating; empty before one is chosen |
 | `precision` | string | Countdown blocks: `days`, `minutes` or `seconds` |
 | `yearly` | bool | Countdown blocks: whether the date comes back every year |
@@ -232,7 +233,7 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 
 ### 4.2 Non-synced server tables
 
-As in K-Notes: `users`, `sessions`, `api_tokens`, `invites` (with `purpose`), `recovery_codes`, `blobs` (now with `kind`), `applied_ops`, `settings`. Users gain the profile fields of K-Calendar that K-Tasks needs: `timezone` (IANA name), `week_start` (monday or sunday), `device_locale`, `email_reminders_enabled`, plus `home_page_id` and `start_screen` (`last`, `home`, `today`, `upcoming` or `starred`; default `last`) and `hidden_screens` (a list of `today`, `upcoming` and `starred`, empty by default); `default_view` of K-Notes goes. From K-Calendar: `push_subscriptions`, `notification_log`, and a reminder schedule table (section 10).
+As in K-Notes: `users`, `sessions`, `api_tokens`, `invites` (with `purpose`), `recovery_codes`, `blobs` (now with `kind`), `applied_ops`, `settings`. Users gain the profile fields of K-Calendar that K-Tasks needs: `timezone` (IANA name), `week_start` (monday or sunday), `device_locale`, `email_reminders_enabled`, plus `home_page_id` and `start_screen` (`last`, `home`, `today`, `upcoming` or `starred`; default `last`) and `hidden_screens` (a list of `today`, `upcoming` and `starred`, empty by default), and `new_dataset_count` and `new_block_header` (what the app gives to `show_count` and `show_header` when it creates a dataset or a block; default true, and changing them leaves existing ones alone); `default_view` of K-Notes goes. From K-Calendar: `push_subscriptions`, `notification_log`, and a reminder schedule table (section 10).
 
 As in K-Calendar, first-run setup, registration and accepting an invite send the device's time zone and interface language, which become `timezone` (UTC when missing or unknown) and `device_locale`; a profile update may send `device_locale` again. An account made by OIDC auto-provisioning starts with UTC and no `device_locale`. `home_page_id` is null or a live page of the user; purging that page clears it.
 
@@ -538,7 +539,7 @@ Header: grip, icon, the calendar's name when there is only one and "Calendar" ot
 
 ### 8.1 Library and dataset screen
 
-The drawer lists the datasets (icon in the dataset's colour, name, the count of items not done) in manual order. A dataset's screen shows: the dataset name and counts; "On pages: …" with links; the actions Properties, Add to page and a menu (rename, icon and colour, save as template, archive, move to trash); a segmented layout switch; the tools of section 6; the dataset in its own view, which is saved on the dataset and so follows the user across devices.
+The drawer lists the datasets (icon in the dataset's colour, name, and the count of items not done unless `show_count` is off) in manual order. A dataset's screen shows: the dataset name and counts; "On pages: …" with links; the actions Properties, Add to page and a menu (rename, icon and colour, show count in the side panel, save as template, archive, move to trash); a segmented layout switch; the tools of section 6; the dataset in its own view, which is saved on the dataset and so follows the user across devices.
 
 ### 8.2 Templates
 
@@ -613,7 +614,7 @@ Vue components styled with Tailwind; dialogs, popovers, menus and selects on Rek
 - **Today** groups items due today or earlier and not done into "Overdue" and "Today", where a range stays until it ends; **Upcoming** shows items due later, by day for the next 7 days and by month after that; **Starred** shows starred items not done, grouped by dataset. Each row shows its dataset. Items from archived or trashed datasets do not appear.
 - **Search** runs locally over titles, text values, option names, notes, and dataset and page names, ignoring case and diacritics as in K-Notes. Results group by dataset; archived ones apart; trash excluded.
 - **Archive** holds archived datasets and pages; **Trash** holds trashed items, datasets and pages, with Restore, Delete forever, Empty trash and the notice of the trash period. Trashing a dataset or a page asks for confirmation first, trashing items does not (decided by the owner on 2027-01-02). Trashing a dataset or page, removing a block, deleting a property or option, moving items and the swipe actions offer Undo in the snackbar.
-- **Settings**: as in K-Notes, plus time zone, week start, the notifications section of K-Calendar (push per device, e-mail reminders) and on the device the downloaded files. The profile is in two tabs: **Profile** (name, e-mail, time zone, language, time format, week start, e-mail reminders) and **Preferences** (theme, what the app opens with, which of Today, Upcoming and Starred the drawer shows). (Decided by the owner on 2027-01-02.)
+- **Settings**: as in K-Notes, plus time zone, week start, the notifications section of K-Calendar (push per device, e-mail reminders) and on the device the downloaded files. The profile is in two tabs: **Profile** (name, e-mail, time zone, language, time format, week start, e-mail reminders) and **Preferences** (theme, what the app opens with, which of Today, Upcoming and Starred the drawer shows, whether new datasets show their count and new blocks their header). (Decided by the owner on 2027-01-02.)
 - **Browser tab**: its title is the name of the screen, page or dataset, then the app's name ("Overview | <app name>").
 - **Keyboard**: `/` search, `n` new item in the focused block or dataset, `Esc` closes the topmost layer, plus the layout keys of section 6.
 

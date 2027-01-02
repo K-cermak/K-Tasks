@@ -59,6 +59,7 @@ function defaults(entity: Entity, now: number): Record<string, unknown> {
         done_property_id: null,
         due_property_id: null,
         default_reminders: [],
+        show_count: true,
         ...viewDefaults(),
         position: '',
         archived: false,

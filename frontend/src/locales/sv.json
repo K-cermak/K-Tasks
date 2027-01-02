@@ -344,7 +344,9 @@
       "timezoneHint": "Förfallodatum och påminnelser använder den här tidszonen."
     },
     "preferences": {
-      "title": "Anpassning"
+      "title": "Anpassning",
+      "newDatasets": "Nya datamängder",
+      "newBlocks": "Nya block"
     },
     "storage": {
       "title": "Lagring",
@@ -560,6 +562,7 @@
     "onPages": "På sidor:",
     "onNoPage": "Inte på någon sida än",
     "itemCount": "{count} post | {count} poster",
+    "showCount": "Visa antal i sidopanelen",
     "doneCount": "{count} klara"
   },
   "templates": {

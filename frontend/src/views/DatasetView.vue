@@ -2,11 +2,17 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import { DropdownMenuItem, DropdownMenuSeparator } from 'reka-ui'
+import {
+  DropdownMenuCheckboxItem,
+  DropdownMenuItem,
+  DropdownMenuItemIndicator,
+  DropdownMenuSeparator,
+} from 'reka-ui'
 import {
   Archive,
   ArchiveRestore,
   Bell,
+  Check,
   Ellipsis,
   LayoutDashboard,
   LayoutGrid,
@@ -33,6 +39,7 @@ import { db } from '@/db/schema'
 import { useLiveQuery } from '@/composables/useLiveQuery'
 import { useLibraryStore } from '@/stores/library'
 import { usePromptStore } from '@/stores/prompt'
+import { useSessionStore } from '@/stores/session'
 import { useSnackbarStore } from '@/stores/snackbar'
 import { useSyncStore } from '@/stores/sync'
 import UiMenu from '@/components/ui/UiMenu.vue'
@@ -52,6 +59,7 @@ const router = useRouter()
 const { t } = useI18n()
 const library = useLibraryStore()
 const prompt = usePromptStore()
+const session = useSessionStore()
 const snackbar = useSnackbarStore()
 const sync = useSyncStore()
 const phone = useMediaQuery('(max-width: 639px)')
@@ -176,7 +184,10 @@ async function trash(): Promise<void> {
 
 async function addTo(pageId: string, pageName: string): Promise<void> {
   if (!dataset.value) return
-  await addToPage(pageId, dataset.value.id, viewOf(dataset.value))
+  await addToPage(pageId, dataset.value.id, {
+    ...viewOf(dataset.value),
+    show_header: session.user?.new_block_header ?? true,
+  })
   snackbar.show(t('datasets.addedToPage', { name: pageName }))
 }
 
@@ -273,6 +284,19 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             >
               <Bell :size="16" />{{ $t('reminders.defaultsMenu') }}
             </DropdownMenuItem>
+            <DropdownMenuCheckboxItem
+              :model-value="dataset.show_count !== false"
+              :class="menuItem"
+              data-testid="show-count"
+              @update:model-value="
+                (value) => update('dataset', dataset!.id, { show_count: value === true })
+              "
+            >
+              <span class="grid size-4 place-items-center">
+                <DropdownMenuItemIndicator><Check :size="16" /></DropdownMenuItemIndicator>
+              </span>
+              {{ $t('datasets.showCount') }}
+            </DropdownMenuCheckboxItem>
             <DropdownMenuItem :class="menuItem" @select="saveTemplate">
               <Save :size="16" />{{ $t('datasets.saveAsTemplate') }}
             </DropdownMenuItem>

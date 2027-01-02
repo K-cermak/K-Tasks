@@ -344,7 +344,9 @@
       "timezoneHint": "Ngày đến hạn và lời nhắc dùng múi giờ này."
     },
     "preferences": {
-      "title": "Tùy chọn"
+      "title": "Tùy chọn",
+      "newDatasets": "Bộ dữ liệu mới",
+      "newBlocks": "Khối mới"
     },
     "storage": {
       "title": "Bộ nhớ",
@@ -560,6 +562,7 @@
     "onPages": "Trên các trang:",
     "onNoPage": "Chưa có trên trang nào",
     "itemCount": "{count} mục",
+    "showCount": "Hiển thị số lượng trong bảng bên",
     "doneCount": "{count} đã xong"
   },
   "templates": {

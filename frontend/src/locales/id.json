@@ -344,7 +344,9 @@
       "timezoneHint": "Tenggat dan pengingat memakai zona ini."
     },
     "preferences": {
-      "title": "Preferensi"
+      "title": "Preferensi",
+      "newDatasets": "Dataset baru",
+      "newBlocks": "Blok baru"
     },
     "storage": {
       "title": "Penyimpanan",
@@ -560,6 +562,7 @@
     "onPages": "Di halaman:",
     "onNoPage": "Belum ada di halaman mana pun",
     "itemCount": "{count} item",
+    "showCount": "Tampilkan jumlah di panel samping",
     "doneCount": "{count} selesai"
   },
   "templates": {

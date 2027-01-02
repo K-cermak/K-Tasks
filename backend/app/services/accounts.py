@@ -130,6 +130,8 @@ def to_me(user: User) -> Me:
         home_page_id=user.home_page_id,
         start_screen=user.start_screen,  # pyright: ignore[reportArgumentType]
         hidden_screens=user.hidden_screens,  # pyright: ignore[reportArgumentType]
+        new_dataset_count=user.new_dataset_count,
+        new_block_header=user.new_block_header,
         totp_enabled=user.totp_enabled,
         has_password=user.password_hash is not None,
         oidc_linked=user.oidc_subject is not None,
@@ -169,6 +171,10 @@ def update_profile(db: Session, user: User, update: ProfileUpdate) -> User:
         user.start_screen = update.start_screen
     if update.hidden_screens is not None:
         user.hidden_screens = sorted(set(update.hidden_screens))
+    if update.new_dataset_count is not None:
+        user.new_dataset_count = update.new_dataset_count
+    if update.new_block_header is not None:
+        user.new_block_header = update.new_block_header
     db.commit()
     return user
 

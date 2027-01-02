@@ -161,6 +161,7 @@ class DatasetFields(ViewSettings):
     done_property_id: Uuid | None = None
     due_property_id: Uuid | None = None
     default_reminders: Reminders = []
+    show_count: bool = True
     position: Position = ""
     archived: bool = False
     trashed_at: Timestamp | None = None
@@ -333,6 +334,7 @@ class DatasetRow(_Row, ViewRow):
     done_property_id: str | None
     due_property_id: str | None
     default_reminders: list[Any]
+    show_count: bool
     position: str
     archived: bool
     trashed_at: int | None

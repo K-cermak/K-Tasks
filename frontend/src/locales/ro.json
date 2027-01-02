@@ -344,7 +344,9 @@
       "timezoneHint": "Datele scadente și mementourile folosesc acest fus orar."
     },
     "preferences": {
-      "title": "Preferințe"
+      "title": "Preferințe",
+      "newDatasets": "Seturi de date noi",
+      "newBlocks": "Blocuri noi"
     },
     "storage": {
       "title": "Stocare",
@@ -560,6 +562,7 @@
     "onPages": "Pe paginile:",
     "onNoPage": "Nu este încă pe nicio pagină",
     "itemCount": "{count} element | {count} elemente | {count} de elemente",
+    "showCount": "Afișează numărul în panoul lateral",
     "doneCount": "finalizate: {count}"
   },
   "templates": {

@@ -344,7 +344,9 @@
       "timezoneHint": "नियत तारीख और रिमाइंडर इसी टाइम ज़ोन का उपयोग करते हैं।"
     },
     "preferences": {
-      "title": "प्राथमिकताएँ"
+      "title": "प्राथमिकताएँ",
+      "newDatasets": "नए डेटासेट",
+      "newBlocks": "नए ब्लॉक"
     },
     "storage": {
       "title": "स्टोरेज",
@@ -560,6 +562,7 @@
     "onPages": "इन पेज पर:",
     "onNoPage": "अभी किसी पेज पर नहीं",
     "itemCount": "{count} आइटम | {count} आइटम",
+    "showCount": "साइड पैनल में संख्या दिखाएँ",
     "doneCount": "{count} पूरे"
   },
   "templates": {

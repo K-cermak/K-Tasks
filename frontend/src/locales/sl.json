@@ -344,7 +344,9 @@
       "timezoneHint": "Roki in opomniki uporabljajo ta časovni pas."
     },
     "preferences": {
-      "title": "Prilagoditev"
+      "title": "Prilagoditev",
+      "newDatasets": "Nove zbirke podatkov",
+      "newBlocks": "Novi bloki"
     },
     "storage": {
       "title": "Shramba",
@@ -560,6 +562,7 @@
     "onPages": "Na straneh:",
     "onNoPage": "Še ni na nobeni strani",
     "itemCount": "{count} element | {count} elementa | {count} elementi | {count} elementov",
+    "showCount": "Prikaži število v stranski plošči",
     "doneCount": "Končano: {count}"
   },
   "templates": {

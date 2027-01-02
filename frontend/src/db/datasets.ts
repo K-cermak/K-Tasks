@@ -112,6 +112,7 @@ export interface NewDataset {
   kind?: 'dataset' | 'template'
   title_name?: string
   default_reminders?: unknown[]
+  show_count?: boolean
 }
 
 /** Writes a new dataset with the structure of a plan, at the end of the library. */

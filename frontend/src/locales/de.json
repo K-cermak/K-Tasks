@@ -344,7 +344,9 @@
       "timezoneHint": "Fälligkeitsdaten und Erinnerungen verwenden diese Zeitzone."
     },
     "preferences": {
-      "title": "Präferenzen"
+      "title": "Präferenzen",
+      "newDatasets": "Neue Datensammlungen",
+      "newBlocks": "Neue Blöcke"
     },
     "storage": {
       "title": "Speicher",
@@ -560,6 +562,7 @@
     "onPages": "Auf Seiten:",
     "onNoPage": "Noch auf keiner Seite",
     "itemCount": "{count} Eintrag | {count} Einträge",
+    "showCount": "Anzahl in der Seitenleiste anzeigen",
     "doneCount": "{count} erledigt"
   },
   "templates": {

@@ -71,5 +71,35 @@ function showScreen(screen: Screen, shown: boolean): void {
         <span>{{ $t(`nav.${screen}`) }}</span>
       </label>
     </div>
+    <div
+      class="flex flex-col gap-2"
+      role="group"
+      :aria-label="$t('settings.preferences.newDatasets')"
+    >
+      <span class="ui-label">{{ $t('settings.preferences.newDatasets') }}</span>
+      <label class="flex min-h-8 cursor-pointer items-center gap-3 self-start">
+        <UiCheckbox
+          :model-value="session.user?.new_dataset_count ?? true"
+          data-testid="new-dataset-count"
+          @update:model-value="update({ new_dataset_count: $event === true })"
+        />
+        <span>{{ $t('datasets.showCount') }}</span>
+      </label>
+    </div>
+    <div
+      class="flex flex-col gap-2"
+      role="group"
+      :aria-label="$t('settings.preferences.newBlocks')"
+    >
+      <span class="ui-label">{{ $t('settings.preferences.newBlocks') }}</span>
+      <label class="flex min-h-8 cursor-pointer items-center gap-3 self-start">
+        <UiCheckbox
+          :model-value="session.user?.new_block_header ?? true"
+          data-testid="new-block-header"
+          @update:model-value="update({ new_block_header: $event === true })"
+        />
+        <span>{{ $t('pages.showHeader') }}</span>
+      </label>
+    </div>
   </section>
 </template>

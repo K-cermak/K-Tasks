@@ -358,8 +358,9 @@ const followStyle = computed(() =>
             <DatasetIcon :icon="dataset.icon" :color="dataset.color" />
             <span :class="[label, 'flex-1']">{{ dataset.name }}</span>
             <span
-              v-if="library.open.get(dataset.id)"
+              v-if="dataset.show_count !== false && library.open.get(dataset.id)"
               :class="[label, 'flex-none text-meta text-muted tabular-nums']"
+              data-testid="dataset-count"
             >
               {{ library.open.get(dataset.id) }}
             </span>

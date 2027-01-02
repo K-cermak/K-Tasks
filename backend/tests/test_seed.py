@@ -76,12 +76,15 @@ def test_invited_and_registered_accounts_are_seeded_too(
 def test_profile_fields(admin: TestClient) -> None:
     before = admin.get("/api/v1/me").json()
     assert (before["start_screen"], before["hidden_screens"]) == ("last", [])
+    assert (before["new_dataset_count"], before["new_block_header"]) == (True, True)
     update = {
         "timezone": "America/New_York",
         "week_start": "sunday",
         "email_reminders_enabled": True,
         "start_screen": "upcoming",
         "hidden_screens": ["starred", "today"],
+        "new_dataset_count": False,
+        "new_block_header": False,
     }
     me = admin.patch("/api/v1/me", json=update).json()
     assert {k: me[k] for k in update} == update

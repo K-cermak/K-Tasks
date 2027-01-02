@@ -60,6 +60,8 @@ class Me(BaseModel):
     home_page_id: str | None
     start_screen: StartScreen
     hidden_screens: list[CrossScreen]
+    new_dataset_count: bool
+    new_block_header: bool
     totp_enabled: bool
     has_password: bool
     oidc_linked: bool
@@ -80,6 +82,10 @@ class ProfileUpdate(BaseModel):
     hidden_screens: list[CrossScreen] | None = Field(
         default=None, max_length=3, description="Left out of the side panel"
     )
+    new_dataset_count: bool | None = Field(
+        default=None, description="Whether new datasets show their count in the side panel"
+    )
+    new_block_header: bool | None = Field(default=None, description="Whether new blocks show their header")
 
 
 class AccountDelete(BaseModel):

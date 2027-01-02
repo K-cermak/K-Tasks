@@ -344,7 +344,9 @@
       "timezoneHint": "A határidők és az emlékeztetők ezt az időzónát használják."
     },
     "preferences": {
-      "title": "Testreszabás"
+      "title": "Testreszabás",
+      "newDatasets": "Új adatkészletek",
+      "newBlocks": "Új blokkok"
     },
     "storage": {
       "title": "Tárhely",
@@ -560,6 +562,7 @@
     "onPages": "Oldalakon:",
     "onNoPage": "Még egyik oldalon sem szerepel",
     "itemCount": "{count} elem | {count} elem",
+    "showCount": "Darabszám megjelenítése az oldalsó panelen",
     "doneCount": "{count} kész"
   },
   "templates": {

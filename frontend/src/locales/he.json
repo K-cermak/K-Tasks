@@ -344,7 +344,9 @@
       "timezoneHint": "תאריכי יעד ותזכורות משתמשים באזור הזמן הזה."
     },
     "preferences": {
-      "title": "העדפות"
+      "title": "העדפות",
+      "newDatasets": "מערכי נתונים חדשים",
+      "newBlocks": "בלוקים חדשים"
     },
     "storage": {
       "title": "אחסון",
@@ -560,6 +562,7 @@
     "onPages": "בדפים:",
     "onNoPage": "עדיין לא נמצא באף דף",
     "itemCount": "פריט אחד | שני פריטים | {count} פריטים",
+    "showCount": "הצגת המספר בחלונית הצדדית",
     "doneCount": "{count} בוצעו"
   },
   "templates": {

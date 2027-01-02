@@ -344,7 +344,9 @@
       "timezoneHint": "Les dates de venciment i els recordatoris fan servir aquesta zona."
     },
     "preferences": {
-      "title": "Preferències"
+      "title": "Preferències",
+      "newDatasets": "Conjunts de dades nous",
+      "newBlocks": "Blocs nous"
     },
     "storage": {
       "title": "Emmagatzematge",
@@ -560,6 +562,7 @@
     "onPages": "A les pàgines:",
     "onNoPage": "Encara no és a cap pàgina",
     "itemCount": "{count} element | {count} elements",
+    "showCount": "Mostra el recompte al tauler lateral",
     "doneCount": "Fets: {count}"
   },
   "templates": {

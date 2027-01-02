@@ -11,6 +11,7 @@ import { TEMPLATES, currencyFor, plan, type Template } from '@/templates'
 import { useConfirmStore } from '@/stores/confirm'
 import { useLibraryStore } from '@/stores/library'
 import { usePromptStore } from '@/stores/prompt'
+import { useSessionStore } from '@/stores/session'
 import { useSyncStore } from '@/stores/sync'
 import UiButton from '@/components/ui/UiButton.vue'
 import UiMenu from '@/components/ui/UiMenu.vue'
@@ -27,6 +28,7 @@ const router = useRouter()
 const library = useLibraryStore()
 const confirm = useConfirmStore()
 const prompt = usePromptStore()
+const session = useSessionStore()
 const sync = useSyncStore()
 
 const chosen = ref<string>('tasks')
@@ -105,6 +107,7 @@ async function submit(): Promise<void> {
         color: color.value,
         title_name: source?.title_name ?? '',
         default_reminders: source?.default_reminders ?? [],
+        show_count: session.user?.new_dataset_count ?? true,
       },
       structure,
     )

@@ -344,7 +344,9 @@
       "timezoneHint": "วันครบกำหนดและการเตือนใช้เขตเวลานี้"
     },
     "preferences": {
-      "title": "ค่ากำหนด"
+      "title": "ค่ากำหนด",
+      "newDatasets": "ชุดข้อมูลใหม่",
+      "newBlocks": "บล็อกใหม่"
     },
     "storage": {
       "title": "พื้นที่เก็บข้อมูล",
@@ -560,6 +562,7 @@
     "onPages": "อยู่ในหน้า:",
     "onNoPage": "ยังไม่อยู่ในหน้าใด",
     "itemCount": "{count} รายการ",
+    "showCount": "แสดงจำนวนในแผงด้านข้าง",
     "doneCount": "เสร็จแล้ว {count}"
   },
   "templates": {

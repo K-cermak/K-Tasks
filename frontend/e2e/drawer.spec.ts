@@ -170,3 +170,48 @@ test('the sections of the drawer collapse, stay so after a reload and open for a
   await expect(dataset).toBeVisible()
   await expect(overview).toHaveCount(0)
 })
+
+test('a dataset can hide its count, and the preferences say what new ones start with', async ({
+  browser,
+}) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  const entry = (name: string) => page.getByTestId('drawer').getByRole('link', { name })
+  const count = (name: string) => entry(name).getByTestId('dataset-count')
+  const addItem = async () => {
+    await page.getByTestId('add-row').fill('One')
+    await page.getByTestId('add-row').press('Enter')
+  }
+  const create = async (name: string) => {
+    const menu = page.getByRole('button', { name: 'Main menu' })
+    if ((await menu.getAttribute('aria-expanded')) !== 'true') await menu.click()
+    await page.getByTestId('new-dataset-button').click()
+    await page.getByTestId('dataset-name').fill(name)
+    await page.getByTestId('create-dataset').click()
+    await expect(page.getByTestId('dataset-title')).toHaveText(name)
+    await addItem()
+  }
+  await entry('My tasks').click()
+  await addItem()
+  await expect(count('My tasks')).toHaveText('1')
+  await page.getByTestId('dataset-menu').click()
+  await page.getByTestId('show-count').click()
+  await expect(count('My tasks')).toHaveCount(0)
+  await create('Errands')
+  await expect(count('Errands')).toHaveText('1')
+
+  await page.goto('/settings/preferences')
+  const saved = page.waitForResponse(
+    (r) => r.url().endsWith('/api/v1/me') && r.request().method() === 'PATCH' && r.ok(),
+  )
+  await page.getByTestId('new-dataset-count').click()
+  await saved
+  await page.goto('/today')
+  await create('Books')
+  await expect(page.locator('[data-item][data-title="One"]')).toBeVisible()
+  await expect(count('Books')).toHaveCount(0)
+  // Existing datasets stay as they are.
+  await expect(count('Errands')).toHaveText('1')
+  await page.getByTestId('dataset-menu').click()
+  await page.getByTestId('show-count').click()
+  await expect(count('Books')).toHaveText('1')
+})

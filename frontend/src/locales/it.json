@@ -344,7 +344,9 @@
       "timezoneHint": "Scadenze e promemoria usano questo fuso orario."
     },
     "preferences": {
-      "title": "Preferenze"
+      "title": "Preferenze",
+      "newDatasets": "Nuovi dataset",
+      "newBlocks": "Nuovi blocchi"
     },
     "storage": {
       "title": "Spazio di archiviazione",
@@ -560,6 +562,7 @@
     "onPages": "Nelle pagine:",
     "onNoPage": "Non è ancora in nessuna pagina",
     "itemCount": "{count} elemento | {count} elementi",
+    "showCount": "Mostra il conteggio nel pannello laterale",
     "doneCount": "Fatti: {count}"
   },
   "templates": {

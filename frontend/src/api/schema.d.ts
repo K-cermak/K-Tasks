@@ -1666,6 +1666,8 @@ export interface components {
             due_property_id: string | null;
             /** Default Reminders */
             default_reminders: unknown[];
+            /** Show Count */
+            show_count: boolean;
             /** Position */
             position: string;
             /** Archived */
@@ -1882,6 +1884,10 @@ export interface components {
             start_screen: "last" | "home" | "today" | "upcoming" | "starred";
             /** Hidden Screens */
             hidden_screens: ("today" | "upcoming" | "starred")[];
+            /** New Dataset Count */
+            new_dataset_count: boolean;
+            /** New Block Header */
+            new_block_header: boolean;
             /** Totp Enabled */
             totp_enabled: boolean;
             /** Has Password */
@@ -2036,6 +2042,16 @@ export interface components {
              * @description Left out of the side panel
              */
             hidden_screens?: ("today" | "upcoming" | "starred")[] | null;
+            /**
+             * New Dataset Count
+             * @description Whether new datasets show their count in the side panel
+             */
+            new_dataset_count?: boolean | null;
+            /**
+             * New Block Header
+             * @description Whether new blocks show their header
+             */
+            new_block_header?: boolean | null;
         };
         /** PropertyRow */
         PropertyRow: {

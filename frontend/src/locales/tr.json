@@ -344,7 +344,9 @@
       "timezoneHint": "Bitiş tarihleri ve hatırlatıcılar bu saat dilimini kullanır."
     },
     "preferences": {
-      "title": "Tercihler"
+      "title": "Tercihler",
+      "newDatasets": "Yeni veri kümeleri",
+      "newBlocks": "Yeni bloklar"
     },
     "storage": {
       "title": "Depolama alanı",
@@ -560,6 +562,7 @@
     "onPages": "Bulunduğu sayfalar:",
     "onNoPage": "Henüz hiçbir sayfada değil",
     "itemCount": "{count} öğe | {count} öğe",
+    "showCount": "Sayıyı yan panelde göster",
     "doneCount": "{count} tamamlandı"
   },
   "templates": {

@@ -344,7 +344,9 @@
       "timezoneHint": "Terminy i przypomnienia używają tej strefy."
     },
     "preferences": {
-      "title": "Preferencje"
+      "title": "Preferencje",
+      "newDatasets": "Nowe zbiory danych",
+      "newBlocks": "Nowe bloki"
     },
     "storage": {
       "title": "Miejsce na dane",
@@ -560,6 +562,7 @@
     "onPages": "Na stronach:",
     "onNoPage": "Nie jest jeszcze na żadnej stronie",
     "itemCount": "{count} element | {count} elementy | {count} elementów",
+    "showCount": "Pokaż liczbę w panelu bocznym",
     "doneCount": "ukończone: {count}"
   },
   "templates": {

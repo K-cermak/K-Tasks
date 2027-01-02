@@ -344,7 +344,9 @@
       "timezoneHint": "Prazos e lembretes usam este fuso."
     },
     "preferences": {
-      "title": "Preferências"
+      "title": "Preferências",
+      "newDatasets": "Novos conjuntos de dados",
+      "newBlocks": "Novos blocos"
     },
     "storage": {
       "title": "Armazenamento",
@@ -560,6 +562,7 @@
     "onPages": "Nas páginas:",
     "onNoPage": "Ainda não está em nenhuma página",
     "itemCount": "{count} item | {count} itens",
+    "showCount": "Mostrar a contagem no painel lateral",
     "doneCount": "concluídos: {count}"
   },
   "templates": {

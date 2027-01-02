@@ -344,7 +344,9 @@
       "timezoneHint": "마감일과 리마인더에는 이 시간대가 사용됩니다."
     },
     "preferences": {
-      "title": "환경설정"
+      "title": "환경설정",
+      "newDatasets": "새 데이터셋",
+      "newBlocks": "새 블록"
     },
     "storage": {
       "title": "저장용량",
@@ -560,6 +562,7 @@
     "onPages": "포함된 페이지:",
     "onNoPage": "아직 어떤 페이지에도 없음",
     "itemCount": "항목 {count}개",
+    "showCount": "사이드 패널에 개수 표시",
     "doneCount": "완료 {count}개"
   },
   "templates": {

@@ -344,7 +344,9 @@
       "timezoneHint": "Termíny a pripomienky používajú toto časové pásmo."
     },
     "preferences": {
-      "title": "Predvoľby"
+      "title": "Predvoľby",
+      "newDatasets": "Nové množiny údajov",
+      "newBlocks": "Nové bloky"
     },
     "storage": {
       "title": "Úložisko",
@@ -560,6 +562,7 @@
     "onPages": "Na stránkach:",
     "onNoPage": "Zatiaľ nie je na žiadnej stránke",
     "itemCount": "{count} položka | {count} položky | {count} položiek",
+    "showCount": "Zobraziť počet v ľavom paneli",
     "doneCount": "hotovo: {count}"
   },
   "templates": {

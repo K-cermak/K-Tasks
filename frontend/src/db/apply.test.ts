@@ -32,6 +32,7 @@ const VIEW = {
   show_done: true,
   done_last: true,
   freeze_title: true,
+  show_count: true,
   card: { size: 'medium', cover: true },
 }
 

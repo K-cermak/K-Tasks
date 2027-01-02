@@ -31,6 +31,9 @@ class User(Base):
     start_screen: Mapped[str] = mapped_column(String(8), default="last")
     # Today, Upcoming and Starred left out of the drawer.
     hidden_screens: Mapped[list[str]] = mapped_column(JSON, default=list)
+    # What new datasets and blocks start with; the app reads them when it creates one.
+    new_dataset_count: Mapped[bool] = mapped_column(default=True)
+    new_block_header: Mapped[bool] = mapped_column(default=True)
     seq: Mapped[int] = mapped_column(default=0)
     created_at: Mapped[int]
     # None follows the instance default, -1 is unlimited, anything else a limit in bytes.

@@ -344,7 +344,9 @@
       "timezoneHint": "Rokovi i podsjetnici koriste ovu zonu."
     },
     "preferences": {
-      "title": "Prilagodba"
+      "title": "Prilagodba",
+      "newDatasets": "Novi skupovi podataka",
+      "newBlocks": "Novi blokovi"
     },
     "storage": {
       "title": "Pohrana",
@@ -560,6 +562,7 @@
     "onPages": "Na stranicama:",
     "onNoPage": "Još nije ni na jednoj stranici",
     "itemCount": "{count} stavka | {count} stavke | {count} stavki",
+    "showCount": "Prikaži broj na bočnoj ploči",
     "doneCount": "Gotovo: {count}"
   },
   "templates": {

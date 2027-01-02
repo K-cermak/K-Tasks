@@ -653,6 +653,36 @@ test('a dataset block in a narrow column keeps its tools and its menu within rea
   await expect(narrow.getByTestId('header-hidden')).toHaveCount(0)
 })
 
+test('the preferences say whether new blocks show their header', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await page.goto('/settings/preferences')
+  const saved = page.waitForResponse(
+    (r) => r.url().endsWith('/api/v1/me') && r.request().method() === 'PATCH' && r.ok(),
+  )
+  await page.getByTestId('new-block-header').click()
+  await saved
+  await page.goto('/today')
+  await page.getByTestId('drawer').getByRole('link', { name: 'Overview' }).click()
+  await editPage(page)
+  await page.getByTestId('add-block-button').click()
+  await page.getByTestId('kind-clock').click()
+  await page.getByTestId('add-block-submit').click()
+  const clock = page.locator('[data-kind=clock]')
+  await expect(clock.getByTestId('header-hidden')).toBeVisible()
+  // The block that was there keeps its header.
+  await expect(page.locator('[data-kind=dataset]')).toHaveCount(1)
+  await expect(page.locator('[data-kind=dataset]').getByTestId('header-hidden')).toHaveCount(0)
+
+  // A block added from the screen of its dataset follows the preference too.
+  await page.getByTestId('drawer').getByRole('link', { name: 'My tasks' }).click()
+  await page.getByTestId('add-to-page').click()
+  await page.getByRole('menuitem', { name: 'Overview' }).click()
+  await page.getByTestId('drawer').getByRole('link', { name: 'Overview' }).click()
+  await editPage(page)
+  await expect(page.locator('[data-kind=dataset]')).toHaveCount(2)
+  await expect(page.locator('[data-kind=dataset]').getByTestId('header-hidden')).toHaveCount(1)
+})
+
 test('removing a text block asks first, unless it is empty', async ({ browser }) => {
   const { page } = await signedIn(browser, await newUser(browser))
   await page.getByTestId('drawer').getByRole('link', { name: 'Overview' }).click()

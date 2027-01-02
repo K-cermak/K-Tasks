@@ -344,7 +344,9 @@
       "timezoneHint": "Tähtajad ja meeldetuletused kasutavad seda ajavööndit."
     },
     "preferences": {
-      "title": "Eelistused"
+      "title": "Eelistused",
+      "newDatasets": "Uued andmekogumid",
+      "newBlocks": "Uued plokid"
     },
     "storage": {
       "title": "Salvestusruum",
@@ -560,6 +562,7 @@
     "onPages": "Lehtedel:",
     "onNoPage": "Pole veel ühelgi lehel",
     "itemCount": "{count} kirje | {count} kirjet",
+    "showCount": "Näita arvu külgpaneelil",
     "doneCount": "{count} tehtud"
   },
   "templates": {

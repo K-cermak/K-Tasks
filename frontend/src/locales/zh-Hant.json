@@ -344,7 +344,9 @@
       "timezoneHint": "到期日和提醒使用此時區。"
     },
     "preferences": {
-      "title": "偏好設定"
+      "title": "偏好設定",
+      "newDatasets": "新資料集",
+      "newBlocks": "新區塊"
     },
     "storage": {
       "title": "儲存空間",
@@ -560,6 +562,7 @@
     "onPages": "所在頁面：",
     "onNoPage": "尚未加入任何頁面",
     "itemCount": "{count} 個項目",
+    "showCount": "在側邊欄中顯示數量",
     "doneCount": "已完成 {count} 個"
   },
   "templates": {
