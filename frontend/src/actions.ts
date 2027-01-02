@@ -51,6 +51,17 @@ export function confirmTrash(kind: 'dataset' | 'page', name: string): Promise<bo
   })
 }
 
+/** Asked before a text block with something in it is removed, as no trash keeps blocks (SPEC 7.2). */
+export function confirmRemoveText(): Promise<boolean> {
+  const { t } = i18n.global
+  return useConfirmStore().ask({
+    title: t('pages.removeTextTitle'),
+    message: t('pages.removeTextMessage'),
+    confirmLabel: t('pages.remove'),
+    danger: true,
+  })
+}
+
 export function trashDataset(dataset: LocalDataset): Promise<void> {
   const { t } = i18n.global
   return withUndo(t('datasets.trashed', { name: dataset.name }), () =>

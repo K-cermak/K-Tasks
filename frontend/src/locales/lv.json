@@ -1036,6 +1036,8 @@
       "large": "Liels"
     },
     "remove": "Noņemt no lapas",
+    "removeTextTitle": "Vai noņemt tekstu no lapas?",
+    "removeTextMessage": "Tā saturs tiks neatgriezeniski dzēsts.",
     "datasetStays": "datu kopa paliek",
     "removed": "Bloks noņemts no lapas",
     "trashed": "„{name}” pārvietota uz miskasti",

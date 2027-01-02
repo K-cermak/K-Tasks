@@ -1036,6 +1036,8 @@
       "large": "Duża"
     },
     "remove": "Usuń ze strony",
+    "removeTextTitle": "Usunąć tekst ze strony?",
+    "removeTextMessage": "Jego treść zostanie trwale usunięta.",
     "datasetStays": "zbiór danych pozostanie",
     "removed": "Usunięto blok ze strony",
     "trashed": "Przeniesiono „{name}” do kosza",

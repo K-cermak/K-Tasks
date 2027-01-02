@@ -1036,6 +1036,8 @@
       "large": "Large"
     },
     "remove": "Remove from page",
+    "removeTextTitle": "Remove the text from the page?",
+    "removeTextMessage": "What is written in it will be deleted forever.",
     "datasetStays": "the dataset stays",
     "removed": "Block removed from the page",
     "trashed": "“{name}” moved to the trash",

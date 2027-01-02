@@ -1036,6 +1036,8 @@
       "large": "Büyük"
     },
     "remove": "Sayfadan kaldır",
+    "removeTextTitle": "Metin sayfadan kaldırılsın mı?",
+    "removeTextMessage": "İçeriği kalıcı olarak silinecek.",
     "datasetStays": "veri kümesi silinmez",
     "removed": "Blok sayfadan kaldırıldı",
     "trashed": "“{name}” çöp kutusuna taşındı",

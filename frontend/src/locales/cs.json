@@ -1036,6 +1036,8 @@
       "large": "Velká"
     },
     "remove": "Odebrat ze stránky",
+    "removeTextTitle": "Odebrat text ze stránky?",
+    "removeTextMessage": "Jeho obsah bude navždy smazán.",
     "datasetStays": "dataset zůstane",
     "removed": "Blok odebrán ze stránky",
     "trashed": "Stránka „{name}“ přesunuta do koše",

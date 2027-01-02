@@ -1036,6 +1036,8 @@
       "large": "大"
     },
     "remove": "從頁面中移除",
+    "removeTextTitle": "要從頁面中移除文字嗎？",
+    "removeTextMessage": "其中的內容將永久刪除。",
     "datasetStays": "資料集仍會保留",
     "removed": "已從頁面中移除區塊",
     "trashed": "已將「{name}」移到垃圾桶",

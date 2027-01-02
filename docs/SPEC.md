@@ -470,7 +470,7 @@ A page has two modes. It opens for viewing: the blocks show their content, and w
 - **Without a pointer.** The block menu offers Move up, Move down and Move to a new row, so the layout can be changed from the keyboard and on touch.
 - **Adding.** "Add block" (in the page header, and at the end of the page; on an empty page also while viewing, where it switches to editing) opens a dialog with the twelve kinds and the fields of the chosen one; the block goes to a new row at the end of the page. Adding a dataset block offers the existing datasets and "New dataset…".
 - **Header.** "Show header" in the menu of a dataset, screen, clock, weather, web, countdown or calendar block hides its header while viewing. Editing always shows it, for the grip, the menu and the tools, but with the icon and the name muted and a crossed-out eye after them ("Hidden while viewing") that turns the header on again. A block whose header is all it has to show (a missing dataset, weather or calendars turned off by an admin) always shows it, never muted.
-- **Removing.** "Remove from page" in the block menu, with Undo. It never deletes the dataset.
+- **Removing.** "Remove from page" in the block menu, with Undo. It never deletes the dataset. A text block with something written in it asks for confirmation first, because no trash keeps it.
 
 Layout changes are ops like any other (rows, columns and blocks are synced entities) and work offline.
 

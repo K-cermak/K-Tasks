@@ -1036,6 +1036,8 @@
       "large": "Grande"
     },
     "remove": "Quitar de la página",
+    "removeTextTitle": "¿Quitar el texto de la página?",
+    "removeTextMessage": "Su contenido se eliminará para siempre.",
     "datasetStays": "el conjunto de datos se conserva",
     "removed": "Bloque quitado de la página",
     "trashed": "«{name}» se ha movido a la papelera",

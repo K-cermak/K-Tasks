@@ -1036,6 +1036,8 @@
       "large": "Stor"
     },
     "remove": "Ta bort från sidan",
+    "removeTextTitle": "Ta bort texten från sidan?",
+    "removeTextMessage": "Innehållet raderas för alltid.",
     "datasetStays": "datamängden finns kvar",
     "removed": "Blocket har tagits bort från sidan",
     "trashed": "”{name}” har flyttats till papperskorgen",

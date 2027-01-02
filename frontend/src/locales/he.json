@@ -1036,6 +1036,8 @@
       "large": "גדול"
     },
     "remove": "הסרה מהדף",
+    "removeTextTitle": "להסיר את הטקסט מהדף?",
+    "removeTextMessage": "התוכן שלו יימחק לצמיתות.",
     "datasetStays": "מערך הנתונים נשאר",
     "removed": "הבלוק הוסר מהדף",
     "trashed": "“{name}” הועבר לאשפה",

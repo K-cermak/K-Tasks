@@ -1036,6 +1036,8 @@
       "large": "Nagy"
     },
     "remove": "Eltávolítás az oldalról",
+    "removeTextTitle": "Eltávolítja a szöveget az oldalról?",
+    "removeTextMessage": "A tartalma véglegesen törlődik.",
     "datasetStays": "az adatkészlet megmarad",
     "removed": "A blokk eltávolítva az oldalról",
     "trashed": "„{name}” a kukába került",

@@ -1036,6 +1036,8 @@
       "large": "Grande"
     },
     "remove": "Retirer de la page",
+    "removeTextTitle": "Retirer le texte de la page ?",
+    "removeTextMessage": "Son contenu sera supprimé définitivement.",
     "datasetStays": "le jeu de données est conservé",
     "removed": "Bloc retiré de la page",
     "trashed": "Page « {name} » mise à la corbeille",

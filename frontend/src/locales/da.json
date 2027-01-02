@@ -1036,6 +1036,8 @@
       "large": "Stor"
     },
     "remove": "Fjern fra side",
+    "removeTextTitle": "Fjern teksten fra siden?",
+    "removeTextMessage": "Indholdet slettes for altid.",
     "datasetStays": "datasættet bliver",
     "removed": "Blokken er fjernet fra siden",
     "trashed": "»{name}« er flyttet til papirkurven",

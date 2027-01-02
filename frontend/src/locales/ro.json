@@ -1036,6 +1036,8 @@
       "large": "Mare"
     },
     "remove": "Eliminați de pe pagină",
+    "removeTextTitle": "Eliminați textul de pe pagină?",
+    "removeTextMessage": "Conținutul lui va fi șters definitiv.",
     "datasetStays": "setul de date rămâne",
     "removed": "Blocul a fost eliminat de pe pagină",
     "trashed": "„{name}” a fost mutat în coșul de gunoi",

@@ -16,7 +16,8 @@ import {
   Plus,
   Trash2,
 } from '@lucide/vue'
-import { confirmTrash, trashPage, withUndo } from '@/actions'
+import { confirmRemoveText, confirmTrash, trashPage, withUndo } from '@/actions'
+import { plainText, type RichNode } from '@/db/richtext'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { usePage } from '@/composables/usePage'
 import { useTitle } from '@/composables/useTitle'
@@ -184,6 +185,9 @@ async function command(blockId: string, which: 'up' | 'down' | 'newRow'): Promis
 }
 
 async function remove(block: LocalBlock): Promise<void> {
+  const body = block.kind === 'text' && (block.body as unknown as RichNode | null)
+  const written = !!body && plainText(body).trim() !== ''
+  if (written && !(await confirmRemoveText())) return
   const changes = removeBlock(model.value, block.id)
   await withUndo(t('pages.removed'), () => applyLayout(id.value, changes))
 }

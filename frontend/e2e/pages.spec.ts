@@ -651,6 +651,37 @@ test('a dataset block in a narrow column keeps its tools and its menu within rea
   await expect(narrow.getByTestId('header-hidden')).toHaveCount(0)
 })
 
+test('removing a text block asks first, unless it is empty', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await page.getByTestId('drawer').getByRole('link', { name: 'Overview' }).click()
+  await editPage(page)
+  const blocks = page.locator('[data-kind=text]')
+  const addText = async () => {
+    await page.getByTestId('add-block-button').click()
+    await page.getByTestId('kind-text').click()
+    await page.getByTestId('add-block-submit').click()
+    await expect(blocks).toHaveCount(1)
+  }
+  const remove = async () => {
+    await blocks.getByTestId('block-menu').click()
+    await page.getByTestId('remove-block').click()
+  }
+  await addText()
+  await remove()
+  await expect(blocks).toHaveCount(0)
+
+  await addText()
+  await blocks.locator('[contenteditable=true]').click()
+  await page.keyboard.type('The code of the gate is 42')
+  await remove()
+  const dialog = page.getByRole('alertdialog')
+  await dialog.getByRole('button', { name: 'Cancel' }).click()
+  await expect(blocks).toContainText('The code of the gate')
+  await remove()
+  await dialog.getByRole('button', { name: 'Remove from page' }).click()
+  await expect(blocks).toHaveCount(0)
+})
+
 test('the wheel over a long list in a block scrolls the page', async ({ browser }) => {
   const { page } = await signedIn(browser, await newUser(browser))
   await page.setViewportSize({ width: 1200, height: 800 })

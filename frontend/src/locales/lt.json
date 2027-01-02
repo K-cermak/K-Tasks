@@ -1036,6 +1036,8 @@
       "large": "Didelis"
     },
     "remove": "Pašalinti iš puslapio",
+    "removeTextTitle": "Pašalinti tekstą iš puslapio?",
+    "removeTextMessage": "Jo turinys bus ištrintas visam laikui.",
     "datasetStays": "duomenų rinkinys liks",
     "removed": "Blokas pašalintas iš puslapio",
     "trashed": "„{name}“ perkeltas į šiukšliadėžę",

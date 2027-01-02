@@ -1036,6 +1036,8 @@
       "large": "大"
     },
     "remove": "从页面中移除",
+    "removeTextTitle": "从页面中移除文本？",
+    "removeTextMessage": "其中的内容将被永久删除。",
     "datasetStays": "数据集仍会保留",
     "removed": "已从页面中移除块",
     "trashed": "已将“{name}”移到回收站",

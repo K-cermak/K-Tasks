@@ -1036,6 +1036,8 @@
       "large": "Besar"
     },
     "remove": "Hapus dari halaman",
+    "removeTextTitle": "Hapus teks dari halaman?",
+    "removeTextMessage": "Isinya akan dihapus selamanya.",
     "datasetStays": "dataset tetap ada",
     "removed": "Blok dihapus dari halaman",
     "trashed": "“{name}” dipindahkan ke sampah",

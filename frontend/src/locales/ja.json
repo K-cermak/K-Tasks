@@ -1036,6 +1036,8 @@
       "large": "大"
     },
     "remove": "ページから外す",
+    "removeTextTitle": "テキストをページから外しますか？",
+    "removeTextMessage": "書かれた内容は完全に削除されます。",
     "datasetStays": "データセットは残ります",
     "removed": "ブロックをページから外しました",
     "trashed": "「{name}」をゴミ箱に移動しました",

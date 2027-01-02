@@ -1036,6 +1036,8 @@
       "large": "Groot"
     },
     "remove": "Van pagina verwijderen",
+    "removeTextTitle": "Tekst van de pagina verwijderen?",
+    "removeTextMessage": "De inhoud wordt voorgoed verwijderd.",
     "datasetStays": "de dataset blijft bestaan",
     "removed": "Blok van de pagina verwijderd",
     "trashed": "‘{name}’ naar de prullenbak verplaatst",

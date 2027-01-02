@@ -1036,6 +1036,8 @@
       "large": "Gran"
     },
     "remove": "Treu de la pàgina",
+    "removeTextTitle": "Voleu treure el text de la pàgina?",
+    "removeTextMessage": "El seu contingut se suprimirà per sempre.",
     "datasetStays": "el conjunt de dades es manté",
     "removed": "S’ha tret el bloc de la pàgina",
     "trashed": "S’ha mogut «{name}» a la paperera",

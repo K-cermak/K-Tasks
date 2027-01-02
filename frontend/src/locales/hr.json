@@ -1036,6 +1036,8 @@
       "large": "Velika"
     },
     "remove": "Ukloni sa stranice",
+    "removeTextTitle": "Ukloniti tekst sa stranice?",
+    "removeTextMessage": "Njegov će sadržaj biti trajno izbrisan.",
     "datasetStays": "skup podataka ostaje",
     "removed": "Blok uklonjen sa stranice",
     "trashed": "Stranica „{name}” premještena u otpad",

@@ -1036,6 +1036,8 @@
       "large": "Lớn"
     },
     "remove": "Gỡ khỏi trang",
+    "removeTextTitle": "Gỡ văn bản khỏi trang?",
+    "removeTextMessage": "Nội dung của nó sẽ bị xóa vĩnh viễn.",
     "datasetStays": "bộ dữ liệu vẫn được giữ",
     "removed": "Đã gỡ khối khỏi trang",
     "trashed": "Đã chuyển “{name}” vào thùng rác",

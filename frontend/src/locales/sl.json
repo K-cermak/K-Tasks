@@ -1036,6 +1036,8 @@
       "large": "Velika"
     },
     "remove": "Odstrani s strani",
+    "removeTextTitle": "Želite odstraniti besedilo s strani?",
+    "removeTextMessage": "Njegova vsebina bo trajno izbrisana.",
     "datasetStays": "zbirka podatkov ostane",
     "removed": "Blok je odstranjen s strani",
     "trashed": "„{name}“ je zdaj v košu",

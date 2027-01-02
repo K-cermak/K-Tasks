@@ -1036,6 +1036,8 @@
       "large": "Suur"
     },
     "remove": "Eemalda lehelt",
+    "removeTextTitle": "Kas eemaldada tekst lehelt?",
+    "removeTextMessage": "Selle sisu kustutatakse jäädavalt.",
     "datasetStays": "andmekogum jääb alles",
     "removed": "Plokk eemaldati lehelt",
     "trashed": "„{name}“ tõsteti prügikasti",

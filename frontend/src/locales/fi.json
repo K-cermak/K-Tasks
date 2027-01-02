@@ -1036,6 +1036,8 @@
       "large": "Suuri"
     },
     "remove": "Poista sivulta",
+    "removeTextTitle": "Poistetaanko teksti sivulta?",
+    "removeTextMessage": "Sen sisältö poistetaan pysyvästi.",
     "datasetStays": "tietojoukko säilyy",
     "removed": "Lohko poistettu sivulta",
     "trashed": "”{name}” siirretty roskakoriin",
