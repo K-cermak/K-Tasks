@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { generateNKeysBetween } from 'fractional-indexing'
 import { newUser, signedIn } from './helpers'
 
 test.use({ viewport: { width: 1400, height: 1500 } })
@@ -456,27 +457,40 @@ test('the wheel over a long list in a block scrolls the page', async ({ browser 
   const { page } = await signedIn(browser, await newUser(browser))
   await page.setViewportSize({ width: 1200, height: 800 })
   await page.getByTestId('drawer').getByRole('link', { name: 'Overview' }).click()
-  const add = page.getByTestId('add-row')
-  for (let i = 1; i <= 30; i++) {
-    await add.fill(`Item ${i}`)
-    await add.press('Enter')
+  // Pushed in one batch: typing this many rows takes a slow machine longer than a test may.
+  const datasets = (await (await page.request.get('/api/v1/datasets')).json()) as { id: string }[]
+  const keys = generateNKeysBetween(null, null, 210)
+  const add = async (from: number, to: number) => {
+    const ops = keys.slice(from - 1, to).map((position, i) => ({
+      op_id: crypto.randomUUID(),
+      entity: 'item',
+      id: crypto.randomUUID(),
+      kind: 'upsert',
+      fields: { dataset_id: datasets[0].id, title: `Item ${from + i}`, position },
+      base_seq: 0,
+      edited_at: Date.now(),
+    }))
+    const pushed = await page.request.post('/api/v1/sync/push', {
+      data: { device_id: crypto.randomUUID(), ops },
+    })
+    const { results } = (await pushed.json()) as { results: { status: string }[] }
+    expect(results.every((r) => r.status === 'applied')).toBe(true)
   }
-  await expect(page.getByTestId('row-title')).toHaveCount(30)
-  await page.getByTestId('row-title').nth(5).hover()
+  const rows = page.getByTestId('row-title')
+  await add(1, 30)
+  await expect(rows).toHaveCount(30)
+  await rows.nth(5).hover()
   await page.mouse.wheel(0, 300)
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200)
 
   // A long one has only the rows near the screen in the page, and its end is there when reached.
   await page.evaluate(() => window.scrollTo(0, 0))
-  for (let i = 31; i <= 210; i++) {
-    await add.fill(`Item ${i}`)
-    await add.press('Enter')
-  }
-  await expect.poll(() => page.getByTestId('row-title').count()).toBeLessThan(60)
-  // The last rows may still be on their way, so the end moves.
+  await add(31, 210)
+  await expect.poll(() => rows.count()).toBeLessThan(30)
   await expect(async () => {
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
-    await expect(page.getByTestId('row-title').last()).toBeInViewport({ timeout: 1000 })
+    await expect(rows.last()).toHaveValue('Item 210', { timeout: 1000 })
+    await expect(rows.last()).toBeInViewport({ timeout: 1000 })
   }).toPass()
 })
 
