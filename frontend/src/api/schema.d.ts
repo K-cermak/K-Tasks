@@ -1345,6 +1345,8 @@ export interface components {
             unit: string;
             /** Colored */
             colored: boolean;
+            /** Show Header */
+            show_header: boolean;
         };
         /** CaptchaSettings */
         CaptchaSettings: {

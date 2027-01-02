@@ -997,6 +997,7 @@
     "moveUp": "Pārvietot uz augšu",
     "moveDown": "Pārvietot uz leju",
     "moveToNewRow": "Pārvietot uz jaunu rindu",
+    "showHeader": "Rādīt galveni",
     "height": "Augstums",
     "heights": {
       "small": "Mazs",

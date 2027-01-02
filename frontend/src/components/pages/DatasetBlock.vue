@@ -23,6 +23,7 @@ const props = defineProps<{
   height: number
   stretch: boolean
   editing: boolean
+  header: boolean
 }>()
 
 const { t } = useI18n()
@@ -64,7 +65,11 @@ defineExpose({ dataset })
 
 <template>
   <div class="flex min-h-0 flex-1 flex-col" :data-drop-dataset="dataset?.id">
-    <div class="flex h-11 shrink-0 items-center gap-2 border-b border-line pe-1">
+    <!-- Without its dataset the block has nothing but the header to show. -->
+    <div
+      v-if="header || !dataset"
+      class="flex h-11 shrink-0 items-center gap-2 border-b border-line pe-1"
+    >
       <slot name="grip" />
       <template v-if="dataset">
         <DatasetIcon :icon="dataset.icon" :color="dataset.color" :size="16" />

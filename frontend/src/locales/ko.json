@@ -997,6 +997,7 @@
     "moveUp": "위로 이동",
     "moveDown": "아래로 이동",
     "moveToNewRow": "새 행으로 이동",
+    "showHeader": "헤더 표시",
     "height": "높이",
     "heights": {
       "small": "작게",

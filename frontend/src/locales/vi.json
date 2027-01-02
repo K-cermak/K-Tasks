@@ -997,6 +997,7 @@
     "moveUp": "Di chuyển lên",
     "moveDown": "Di chuyển xuống",
     "moveToNewRow": "Chuyển sang hàng mới",
+    "showHeader": "Hiện phần đầu",
     "height": "Chiều cao",
     "heights": {
       "small": "Nhỏ",

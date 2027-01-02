@@ -7,7 +7,12 @@ import { useSessionStore } from '@/stores/session'
 import { handAngles, timeIn, utcOffset, zoneCity, zoneDifference } from '@/widgets/clock'
 
 /** The current time in a zone (SPEC 7.10), from the device's clock, so it also runs offline. */
-const props = defineProps<{ block: LocalBlock; height: number; stretch: boolean }>()
+const props = defineProps<{
+  block: LocalBlock
+  height: number
+  stretch: boolean
+  header: boolean
+}>()
 
 const { locale } = useI18n()
 const session = useSessionStore()
@@ -77,7 +82,7 @@ const dial = computed(() => Math.max(80, props.height - (zoneText.value ? 84 : 6
 
 <template>
   <div class="flex min-h-0 flex-1 flex-col">
-    <div class="flex h-11 shrink-0 items-center gap-2 border-b border-line pe-1">
+    <div v-if="header" class="flex h-11 shrink-0 items-center gap-2 border-b border-line pe-1">
       <slot name="grip" />
       <Clock :size="16" class="shrink-0 text-muted" />
       <div class="ms-auto">

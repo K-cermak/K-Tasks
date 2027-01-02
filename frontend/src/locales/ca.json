@@ -997,6 +997,7 @@
     "moveUp": "Mou amunt",
     "moveDown": "Mou avall",
     "moveToNewRow": "Mou a una fila nova",
+    "showHeader": "Mostra la capçalera",
     "height": "Alçada",
     "heights": {
       "small": "Petita",

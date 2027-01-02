@@ -997,6 +997,7 @@
     "moveUp": "Omhoog verplaatsen",
     "moveDown": "Omlaag verplaatsen",
     "moveToNewRow": "Naar een nieuwe rij verplaatsen",
+    "showHeader": "Koptekst tonen",
     "height": "Hoogte",
     "heights": {
       "small": "Klein",

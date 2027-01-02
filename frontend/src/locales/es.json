@@ -997,6 +997,7 @@
     "moveUp": "Subir",
     "moveDown": "Bajar",
     "moveToNewRow": "Mover a una fila nueva",
+    "showHeader": "Mostrar la cabecera",
     "height": "Altura",
     "heights": {
       "small": "Pequeña",

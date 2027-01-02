@@ -252,6 +252,7 @@ class BlockFields(ViewSettings):
     forecast: bool = False
     unit: Literal["c", "f"] = "c"
     colored: bool = False
+    show_header: bool = True
 
 
 # Rows as a pull returns them: every column but the user and the field metadata.
@@ -385,6 +386,7 @@ class BlockRow(_Row, ViewRow):
     forecast: bool
     unit: str
     colored: bool
+    show_header: bool
 
 
 class Changes(BaseModel):

@@ -997,6 +997,7 @@
     "moveUp": "Flytta upp",
     "moveDown": "Flytta ned",
     "moveToNewRow": "Flytta till en ny rad",
+    "showHeader": "Visa sidhuvudet",
     "height": "Höjd",
     "heights": {
       "small": "Liten",

@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { DropdownMenuItem, DropdownMenuSeparator } from 'reka-ui'
+import {
+  DropdownMenuCheckboxItem,
+  DropdownMenuItem,
+  DropdownMenuItemIndicator,
+  DropdownMenuSeparator,
+} from 'reka-ui'
 import { ArrowDown, ArrowUp, Check, Copy, Ellipsis, Maximize2, Pencil, Rows3, X } from '@lucide/vue'
 import UiMenu from '@/components/ui/UiMenu.vue'
 import { iconButton, menuItem } from '@/components/ui/menu'
@@ -8,17 +13,22 @@ import { iconButton, menuItem } from '@/components/ui/menu'
  * The menu of a block (SPEC 7.2, 7.3): the Move commands that work without a pointer, the block's
  * own actions, and Remove from page, which never deletes the dataset.
  */
-defineProps<{
-  label: string
-  canUp: boolean
-  canDown: boolean
-  canNewRow: boolean
-  dataset?: boolean
-  /** Offers Edit with this label, for link and web blocks. */
-  editLabel?: string
-  /** The block's height among the sizes, for the blocks that have one; custom when dragged. */
-  height?: 'small' | 'medium' | 'large' | 'custom'
-}>()
+withDefaults(
+  defineProps<{
+    label: string
+    canUp: boolean
+    canDown: boolean
+    canNewRow: boolean
+    dataset?: boolean
+    /** Offers Edit with this label, for link and web blocks. */
+    editLabel?: string
+    /** The block's height among the sizes, for the blocks that have one; custom when dragged. */
+    height?: 'small' | 'medium' | 'large' | 'custom'
+    /** Whether the header shows while viewing, for the blocks that have one. */
+    header?: boolean
+  }>(),
+  { editLabel: undefined, height: undefined, header: undefined },
+)
 const emit = defineEmits<{
   move: [command: 'up' | 'down' | 'newRow']
   remove: []
@@ -26,6 +36,7 @@ const emit = defineEmits<{
   duplicate: []
   edit: []
   height: [size: 'small' | 'medium' | 'large']
+  header: [show: boolean]
 }>()
 const SIZES = ['small', 'medium', 'large'] as const
 </script>
@@ -86,6 +97,20 @@ const SIZES = ['small', 'medium', 'large'] as const
           $t(`pages.heights.${size}`)
         }}
       </DropdownMenuItem>
+    </template>
+    <template v-if="header !== undefined">
+      <DropdownMenuSeparator class="ui-menu-separator" />
+      <DropdownMenuCheckboxItem
+        :model-value="header"
+        :class="menuItem"
+        data-testid="show-header"
+        @update:model-value="(value) => emit('header', value === true)"
+      >
+        <span class="grid size-4 place-items-center">
+          <DropdownMenuItemIndicator><Check :size="16" /></DropdownMenuItemIndicator>
+        </span>
+        {{ $t('pages.showHeader') }}
+      </DropdownMenuCheckboxItem>
     </template>
     <DropdownMenuSeparator class="ui-menu-separator" />
     <DropdownMenuItem

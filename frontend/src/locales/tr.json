@@ -997,6 +997,7 @@
     "moveUp": "Yukarı taşı",
     "moveDown": "Aşağı taşı",
     "moveToNewRow": "Yeni satıra taşı",
+    "showHeader": "Başlığı göster",
     "height": "Yükseklik",
     "heights": {
       "small": "Küçük",

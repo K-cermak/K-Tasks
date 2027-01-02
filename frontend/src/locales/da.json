@@ -997,6 +997,7 @@
     "moveUp": "Flyt op",
     "moveDown": "Flyt ned",
     "moveToNewRow": "Flyt til en ny række",
+    "showHeader": "Vis sidehoved",
     "height": "Højde",
     "heights": {
       "small": "Lille",

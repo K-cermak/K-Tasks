@@ -997,6 +997,7 @@
     "moveUp": "Flytt opp",
     "moveDown": "Flytt ned",
     "moveToNewRow": "Flytt til en ny rad",
+    "showHeader": "Vis topplinjen",
     "height": "Høyde",
     "heights": {
       "small": "Liten",

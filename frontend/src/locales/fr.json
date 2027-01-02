@@ -997,6 +997,7 @@
     "moveUp": "Monter",
     "moveDown": "Descendre",
     "moveToNewRow": "Déplacer vers une nouvelle rangée",
+    "showHeader": "Afficher l’en-tête",
     "height": "Hauteur",
     "heights": {
       "small": "Petite",

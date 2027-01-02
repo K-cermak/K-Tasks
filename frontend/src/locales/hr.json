@@ -997,6 +997,7 @@
     "moveUp": "Pomakni gore",
     "moveDown": "Pomakni dolje",
     "moveToNewRow": "Premjesti u novi redak",
+    "showHeader": "Prikaži zaglavlje",
     "height": "Visina",
     "heights": {
       "small": "Mala",

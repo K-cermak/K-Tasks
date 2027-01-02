@@ -997,6 +997,7 @@
     "moveUp": "Move up",
     "moveDown": "Move down",
     "moveToNewRow": "Move to a new row",
+    "showHeader": "Show header",
     "height": "Height",
     "heights": {
       "small": "Small",

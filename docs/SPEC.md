@@ -214,6 +214,7 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `forecast` | bool | Weather blocks: the next five days under the current weather |
 | `unit` | string | Weather blocks: `c` or `f` |
 | `colored` | bool | Weather blocks: icons in palette colours rather than in `ink` |
+| `show_header` | bool | Dataset, screen, clock, weather and web blocks: whether the header shows while viewing; default true |
 
 ### 4.2 Non-synced server tables
 
@@ -451,6 +452,7 @@ A page has two modes. It opens for viewing: the blocks show their content, and w
 - **Widths.** A new column takes half the width of the column it was dropped beside (if that one is narrower than 4/12, half of the widest column instead); the other columns keep theirs. A column that loses its last block disappears and its width goes to the neighbour on its left (or right). Moving a block that is alone in its column within the same row moves the column with its width. Dragging the gap between two columns changes the ratio of those two in twelfths, showing it while dragging ("1 : 2").
 - **Without a pointer.** The block menu offers Move up, Move down and Move to a new row, so the layout can be changed from the keyboard and on touch.
 - **Adding.** "Add block" (in the page header, and at the end of the page; on an empty page also while viewing, where it switches to editing) opens a dialog with the ten kinds and the fields of the chosen one; the block goes to a new row at the end of the page. Adding a dataset block offers the existing datasets and "New dataset…".
+- **Header.** "Show header" in the menu of a dataset, screen, clock, weather or web block hides its header while viewing. Editing always shows it, and so does a block whose header is all it has to show (a missing dataset, weather turned off by an admin).
 - **Removing.** "Remove from page" in the block menu, with Undo. It never deletes the dataset.
 
 Layout changes are ops like any other (rows, columns and blocks are synced entities) and work offline.
@@ -475,7 +477,7 @@ An image uploaded like an attachment (section 9), cover-fitted into the block's 
 
 ### 7.7 Web block
 
-An embedded web page: an `iframe` with `sandbox="allow-scripts allow-same-origin allow-forms allow-popups"` (never top navigation), `referrerpolicy="no-referrer"` and `loading="lazy"`. Header: grip, title, address, "Open in a new window", "Reload", menu. Default height 400 px.
+An embedded web page: an `iframe` with `sandbox="allow-scripts allow-same-origin allow-forms allow-popups"` (never top navigation), `referrerpolicy="no-referrer"` and `loading="lazy"`. Header: grip, title, address, "Open in a new window", "Reload", menu. With the header hidden, "Open in a new window" and "Reload" lie over the top corner of the page instead: on hover or keyboard focus with a mouse, always on touch screens. Default height 400 px.
 
 Limits accepted by the owner, and said in the dialog that adds the block: many sites forbid being embedded, and the browser does not tell the page, so "Open in a new window" is always there; signing in inside the frame usually fails because browsers block third-party cookies, except for services on the same site as the instance (such as `ha.example.com` next to `tasks.example.com`); offline, the block shows only its title and the link. The app's own Content-Security-Policy allows `frame-src 'self' https:` at all times, because the service worker keeps `index.html` with the headers it was first fetched with (the captcha lesson of K-Notes). When an admin turns web blocks off, clients hide "Web" in the add dialog and show existing web blocks as link tiles; the server keeps the rows.
 

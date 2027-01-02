@@ -997,6 +997,7 @@
     "moveUp": "نقل لأعلى",
     "moveDown": "نقل لأسفل",
     "moveToNewRow": "نقل إلى صف جديد",
+    "showHeader": "إظهار الترويسة",
     "height": "الارتفاع",
     "heights": {
       "small": "صغير",

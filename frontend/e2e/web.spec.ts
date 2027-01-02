@@ -71,6 +71,21 @@ test('a web block shows an embedded page, opens a refusing one in a new window, 
   await context.setOffline(false)
   await expect(frame).toBeVisible()
 
+  // Without its header the block keeps its buttons over the corner of the page.
+  await page.locator('[data-kind=web]').getByTestId('block-menu').click()
+  await page.getByTestId('show-header').click()
+  await expect(page.getByTestId('web-title')).toBeVisible()
+  await page.getByTestId('edit-done').click()
+  await expect(page.getByTestId('web-title')).toHaveCount(0)
+  await page.mouse.move(0, 0)
+  await expect(page.getByTestId('web-corner')).toHaveCSS('opacity', '0')
+  await frame.hover()
+  await expect(page.getByTestId('web-corner')).toHaveCSS('opacity', '1')
+  await expect(page.getByTestId('web-reload')).toBeVisible()
+  const again = context.waitForEvent('page')
+  await page.getByTestId('web-open').click()
+  await (await again).close()
+
   // Turned off by the admin: the block is a link, and the dialog no longer offers it.
   const admin = await adminPage(browser, 'limits')
   try {

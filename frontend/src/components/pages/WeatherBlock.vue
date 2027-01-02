@@ -12,7 +12,12 @@ import UiSpinner from '@/components/ui/UiSpinner.vue'
  * The weather at a place (SPEC 7.11), from Open-Meteo through the server. Turned off by an admin,
  * the block shows only its place.
  */
-const props = defineProps<{ block: LocalBlock; height: number; stretch: boolean }>()
+const props = defineProps<{
+  block: LocalBlock
+  height: number
+  stretch: boolean
+  header: boolean
+}>()
 
 const { t, locale } = useI18n()
 const place = computed(() => (props.block.place ?? null) as Place | null)
@@ -50,6 +55,7 @@ const highLow = (high: number, low: number) =>
 <template>
   <div class="flex min-h-0 flex-1 flex-col">
     <div
+      v-if="header || !enabled"
       class="flex h-11 shrink-0 items-center gap-2 pe-1"
       :class="enabled && 'border-b border-line'"
     >

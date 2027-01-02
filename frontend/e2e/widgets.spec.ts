@@ -136,6 +136,11 @@ test('turned off by an admin, a weather block shows only its place', async ({ br
     await page.getByTestId(`place-${BRNO.lat},${BRNO.lon}`).click()
   })
   await expect(page.getByTestId('weather-now')).toBeVisible()
+  // The header hides, but comes back below, where it is all the block has to show.
+  await page.locator('[data-kind=weather]').getByTestId('block-menu').click()
+  await page.getByTestId('show-header').click()
+  await page.getByTestId('edit-done').click()
+  await expect(page.getByTestId('weather-place')).toHaveCount(0)
 
   const admin = await adminPage(browser, 'limits')
   try {

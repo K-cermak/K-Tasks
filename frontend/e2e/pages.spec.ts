@@ -420,3 +420,34 @@ test('the icon picker stays open, finds icons by keyword and category, and works
   await page.reload()
   await expect(navIcon).toHaveClass(/lucide-alarm-clock/)
 })
+
+test('the header of a block hides while viewing, on every device, and shows while editing', async ({
+  browser,
+}) => {
+  const user = await newUser(browser)
+  const { page } = await signedIn(browser, user)
+  await drawer(page)
+  await page.getByTestId('nav-page-Overview').click()
+  await editPage(page)
+  const dataset = page.locator('[data-kind=dataset]')
+  await dataset.getByTestId('block-menu').click()
+  await page.getByTestId('show-header').click()
+  // Editing needs the header for its tools.
+  await expect(dataset.getByTestId('block-dataset-name')).toBeVisible()
+  await page.getByTestId('edit-done').click()
+  await expect(dataset.getByTestId('block-dataset-name')).toHaveCount(0)
+  await expect(page.getByRole('region', { name: 'My tasks' })).toBeVisible()
+
+  const other = await signedIn(browser, user)
+  await drawer(other.page)
+  await other.page.getByTestId('nav-page-Overview').click()
+  const same = other.page.locator('[data-kind=dataset]')
+  await expect(same).toBeVisible()
+  await expect(same.getByTestId('block-dataset-name')).toHaveCount(0)
+  await editPage(other.page)
+  await same.getByTestId('block-menu').click()
+  await other.page.getByTestId('show-header').click()
+  await other.page.getByTestId('edit-done').click()
+  await expect(same.getByTestId('block-dataset-name')).toBeVisible()
+  await expect(dataset.getByTestId('block-dataset-name')).toBeVisible()
+})

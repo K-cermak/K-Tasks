@@ -186,6 +186,17 @@ def test_a_clock_block_has_a_face_seconds_and_a_zone(device: Device) -> None:
     assert device.push(device.op("block", block, {"zone": ""})) == ["applied"]
 
 
+def test_a_block_shows_its_header_unless_told_otherwise(device: Device) -> None:
+    page, _, column = _layout(device)
+    block = device.create("block", {"page_id": page, "column_id": column, "position": "a0", "kind": "clock"})
+    device.pull()
+    assert device.row("blocks", block)["show_header"] is True
+    assert device.push(device.op("block", block, {"show_header": False})) == ["applied"]
+    assert device.push(device.op("block", block, {"show_header": "no"})) == ["rejected:invalid_field"]
+    device.pull()
+    assert device.row("blocks", block)["show_header"] is False
+
+
 def test_a_weather_block_has_a_place_a_forecast_and_a_unit(device: Device) -> None:
     page, _, column = _layout(device)
     place = {"name": "Brno", "lat": 49.19522, "lon": 16.60796}

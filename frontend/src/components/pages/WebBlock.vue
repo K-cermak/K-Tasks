@@ -7,9 +7,15 @@ import type { LocalBlock } from '@/db/schema'
 /**
  * An embedded web page (SPEC 7.7). The frame may never navigate the app, and many sites refuse to
  * be embedded without the page being told, so "Open in a new window" is always in the header.
- * Offline, the block shows only its title and the link.
+ * Without the header, its buttons lie over the corner of the page. Offline, the block shows only its
+ * title and the link.
  */
-const props = defineProps<{ block: LocalBlock; height: number; stretch: boolean }>()
+const props = defineProps<{
+  block: LocalBlock
+  height: number
+  stretch: boolean
+  header: boolean
+}>()
 
 const online = useOnline()
 const reloads = ref(0)
@@ -27,11 +33,21 @@ const headerButton =
 
 <template>
   <div class="flex min-h-0 flex-1 flex-col">
-    <div class="flex h-11 shrink-0 items-center gap-2 border-b border-line pe-1">
-      <slot name="grip" />
-      <AppWindow :size="16" class="shrink-0 text-muted" />
-      <span class="min-w-0 truncate font-medium" data-testid="web-title">{{ title }}</span>
-      <span class="ui-meta hidden min-w-0 truncate sm:inline">{{ host }}</span>
+    <div
+      v-if="header || online"
+      :class="
+        header
+          ? 'flex h-11 shrink-0 items-center gap-2 border-b border-line pe-1'
+          : 'absolute end-1 top-1 z-[1] border border-line bg-bg opacity-0 transition-opacity duration-150 group-hover/block:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100'
+      "
+      :data-testid="header ? undefined : 'web-corner'"
+    >
+      <template v-if="header">
+        <slot name="grip" />
+        <AppWindow :size="16" class="shrink-0 text-muted" />
+        <span class="min-w-0 truncate font-medium" data-testid="web-title">{{ title }}</span>
+        <span class="ui-meta hidden min-w-0 truncate sm:inline">{{ host }}</span>
+      </template>
       <div class="ms-auto flex shrink-0 items-center">
         <a
           :href="block.url"

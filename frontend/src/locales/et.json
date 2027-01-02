@@ -997,6 +997,7 @@
     "moveUp": "Liiguta üles",
     "moveDown": "Liiguta alla",
     "moveToNewRow": "Teisalda uuele reale",
+    "showHeader": "Näita päist",
     "height": "Kõrgus",
     "heights": {
       "small": "Väike",

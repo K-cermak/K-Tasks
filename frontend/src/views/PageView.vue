@@ -265,6 +265,9 @@ const weatherBlocks = computed(() => instance.config?.weather_blocks_enabled ?? 
 const stretches = (block: LocalBlock) =>
   STRETCH.has(block.kind) && framed(block) && (block.kind !== 'weather' || weatherBlocks.value)
 
+// Blocks synced before the setting existed do not have the field and keep their header (SPEC 7.2).
+const showsHeader = (block: LocalBlock) => block.show_header !== false
+
 // Dragging the gap between two columns changes their ratio in twelfths (SPEC 7.2).
 const gap = ref<{ row: string; left: string; right: string; widths: [number, number] } | null>(null)
 let gapStart = { x: 0, unit: 1, left: 0, right: 0 }
@@ -615,12 +618,14 @@ const label = (block: LocalBlock) =>
                 ]"
                 :data-block="block.id"
                 :data-kind="block.kind"
+                :aria-label="showsHeader(block) ? undefined : label(block)"
               >
                 <DatasetBlock
                   v-if="block.kind === 'dataset'"
                   :block="block"
                   :height="heightOf(block)"
                   :stretch="bi === column.blocks.length - 1 && wide"
+                  :header="editing || showsHeader(block)"
                   :editing="editing"
                 >
                   <template #grip>
@@ -644,7 +649,9 @@ const label = (block: LocalBlock) =>
                       :can-new-row="!!commandTarget(model, block.id, 'newRow')"
                       dataset
                       :height="sizeOf(block)"
+                      :header="showsHeader(block)"
                       @height="(s) => setSize(block, s)"
+                      @header="(show) => update('block', block.id, { show_header: show })"
                       @move="(c) => command(block.id, c)"
                       @remove="remove(block)"
                       @open="router.push({ name: 'dataset', params: { id: block.dataset_id } })"
@@ -689,6 +696,7 @@ const label = (block: LocalBlock) =>
                   :block="block"
                   :height="heightOf(block)"
                   :stretch="bi === column.blocks.length - 1 && wide"
+                  :header="editing || showsHeader(block)"
                 >
                   <template #grip>
                     <span
@@ -711,7 +719,9 @@ const label = (block: LocalBlock) =>
                       :can-new-row="!!commandTarget(model, block.id, 'newRow')"
                       :edit-label="$t('pages.editList')"
                       :height="sizeOf(block)"
+                      :header="showsHeader(block)"
                       @height="(s) => setSize(block, s)"
+                      @header="(show) => update('block', block.id, { show_header: show })"
                       @move="(c) => command(block.id, c)"
                       @remove="remove(block)"
                       @edit="((editingLink = block), (editingOpen = true))"
@@ -723,6 +733,7 @@ const label = (block: LocalBlock) =>
                   :block="block"
                   :height="heightOf(block)"
                   :stretch="bi === column.blocks.length - 1 && wide"
+                  :header="editing || showsHeader(block)"
                 >
                   <template #grip>
                     <span
@@ -745,7 +756,9 @@ const label = (block: LocalBlock) =>
                       :can-new-row="!!commandTarget(model, block.id, 'newRow')"
                       :edit-label="$t('pages.editWeb')"
                       :height="sizeOf(block)"
+                      :header="showsHeader(block)"
                       @height="(s) => setSize(block, s)"
+                      @header="(show) => update('block', block.id, { show_header: show })"
                       @move="(c) => command(block.id, c)"
                       @remove="remove(block)"
                       @edit="((editingLink = block), (editingOpen = true))"
@@ -757,6 +770,7 @@ const label = (block: LocalBlock) =>
                   :block="block"
                   :height="heightOf(block)"
                   :stretch="bi === column.blocks.length - 1 && wide"
+                  :header="editing || showsHeader(block)"
                 >
                   <template #grip>
                     <span
@@ -779,7 +793,9 @@ const label = (block: LocalBlock) =>
                       :can-new-row="!!commandTarget(model, block.id, 'newRow')"
                       :edit-label="$t('pages.editClock')"
                       :height="sizeOf(block)"
+                      :header="showsHeader(block)"
                       @height="(s) => setSize(block, s)"
+                      @header="(show) => update('block', block.id, { show_header: show })"
                       @move="(c) => command(block.id, c)"
                       @remove="remove(block)"
                       @edit="((editingLink = block), (editingOpen = true))"
@@ -791,6 +807,7 @@ const label = (block: LocalBlock) =>
                   :block="block"
                   :height="heightOf(block)"
                   :stretch="bi === column.blocks.length - 1 && wide"
+                  :header="editing || showsHeader(block)"
                 >
                   <template #grip>
                     <span
@@ -813,7 +830,9 @@ const label = (block: LocalBlock) =>
                       :can-new-row="!!commandTarget(model, block.id, 'newRow')"
                       :edit-label="$t('pages.editWeather')"
                       :height="sizeOf(block)"
+                      :header="showsHeader(block)"
                       @height="(s) => setSize(block, s)"
+                      @header="(show) => update('block', block.id, { show_header: show })"
                       @move="(c) => command(block.id, c)"
                       @remove="remove(block)"
                       @edit="((editingLink = block), (editingOpen = true))"

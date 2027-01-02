@@ -997,6 +997,7 @@
     "moveUp": "Perkelti aukštyn",
     "moveDown": "Perkelti žemyn",
     "moveToNewRow": "Perkelti į naują eilutę",
+    "showHeader": "Rodyti antraštę",
     "height": "Aukštis",
     "heights": {
       "small": "Mažas",

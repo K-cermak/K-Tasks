@@ -142,6 +142,7 @@ function defaults(entity: Entity, now: number): Record<string, unknown> {
         forecast: false,
         unit: 'c',
         colored: false,
+        show_header: true,
       }
   }
 }
