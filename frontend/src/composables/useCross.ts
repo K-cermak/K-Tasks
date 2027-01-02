@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { db, type LocalDataset, type LocalItem, type LocalProperty } from '@/db/schema'
-import { addDays } from '@/query/dates'
+import { addDays, dueDay } from '@/query/dates'
 import { useLibraryStore } from '@/stores/library'
 import { useToday } from './useDataset'
 import { useLiveQuery } from './useLiveQuery'
@@ -68,10 +68,19 @@ export function useCross(kind: () => CrossKind) {
 
 /** When an item is due, date and time, for ordering; empty without a due date. */
 export function dueOf(entry: CrossItem): string {
-  const value = entry.due
-    ? (entry.item.values[entry.due.id] as { start?: string } | undefined)
+  return dueValue(entry)?.start ?? ''
+}
+
+function dueValue(entry: CrossItem): { start: string; end?: string } | undefined {
+  return entry.due
+    ? (entry.item.values[entry.due.id] as { start: string; end?: string } | undefined)
     : undefined
-  return value?.start ?? ''
+}
+
+/** Whether an item is past due: a range only once its end has passed. */
+export function isOverdue(entry: CrossItem, today: string): boolean {
+  const value = dueValue(entry)
+  return !!value && dueDay(value, today) < today
 }
 
 export interface CrossGroup {
@@ -109,7 +118,7 @@ export function crossGroups(
   for (const entry of sorted) {
     const date = entry.item.dueDate
     if (kind === 'today') {
-      if (date < today)
+      if (isOverdue(entry, today))
         into('overdue', () => ({ key: 'overdue', label: labels.overdue, danger: true }), entry)
       else into('today', () => ({ key: 'today', label: labels.today }), entry)
     } else if (kind === 'upcoming') {

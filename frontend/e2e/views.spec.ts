@@ -360,3 +360,54 @@ test('a number shows as a bar or a ring, coloured by a scale', async ({ browser 
   await page.keyboard.press('Enter')
   await expect(row(page, 'Emma').getByRole('meter')).toHaveAttribute('aria-valuenow', '80')
 })
+
+test('a due date with a range is overdue only after its end', async ({ browser }) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  const pulled = (await (await page.request.get('/api/v1/sync/pull?since=0')).json()) as {
+    changes: { datasets: { id: string; due_property_id: string }[] }
+  }
+  const { id: dataset_id, due_property_id: due } = pulled.changes.datasets[0]
+  const day = (n: number) =>
+    page.evaluate((days) => {
+      const d = new Date()
+      d.setDate(d.getDate() + days)
+      const pad = (v: number) => String(v).padStart(2, '0')
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+    }, n)
+  const op = (entity: string, id: string, fields: object) => ({
+    op_id: crypto.randomUUID(),
+    entity,
+    id,
+    kind: 'upsert',
+    fields,
+    base_seq: 0,
+    edited_at: Date.now(),
+  })
+  const item = async (title: string, position: string, start: number, end: number) =>
+    op('item', crypto.randomUUID(), {
+      dataset_id,
+      title,
+      position,
+      [`value:${due}`]: { start: await day(start), end: await day(end) },
+    })
+  const push = async (ops: object[]) => {
+    const pushed = await page.request.post('/api/v1/sync/push', {
+      data: { device_id: crypto.randomUUID(), ops },
+    })
+    const { results } = (await pushed.json()) as { results: { status: string }[] }
+    expect(results.every((r) => r.status === 'applied')).toBe(true)
+  }
+  await push([
+    op('property', due, { config: { range: true } }),
+    await item('Exam period', 'a5', -3, 2),
+  ])
+  await page.getByTestId('drawer').getByRole('link', { name: 'Today' }).click()
+  const main = page.getByRole('main')
+  await expect(main.getByText('Exam period')).toBeVisible()
+  await expect(main.getByText('Overdue')).toHaveCount(0)
+  await expect(main.locator('.text-danger')).toHaveCount(0)
+
+  await push([await item('Old trip', 'a6', -3, -1)])
+  await expect(main.getByText('Old trip')).toBeVisible()
+  await expect(main.getByText('Overdue')).toHaveCount(1)
+})

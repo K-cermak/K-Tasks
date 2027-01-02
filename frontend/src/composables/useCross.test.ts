@@ -5,12 +5,12 @@ import { crossGroups, type CrossItem } from './useCross'
 const due = { id: 'due', type: 'date' } as LocalProperty
 const books = { id: 'b', name: 'Books' } as LocalDataset
 const tasks = { id: 't', name: 'Tasks' } as LocalDataset
-const entry = (title: string, start: string, dataset = tasks): CrossItem => ({
+const entry = (title: string, start: string, dataset = tasks, end?: string): CrossItem => ({
   item: {
     id: title,
     title,
     dueDate: start.slice(0, 10),
-    values: { due: { start } },
+    values: { due: { start, end } },
   } as unknown as LocalItem,
   dataset,
   due,
@@ -38,6 +38,24 @@ describe('Today, Upcoming and Starred groups', () => {
     expect(groups.map((g) => [g.label, g.items.map((e) => e.item.title)])).toEqual([
       ['Overdue', ['old']],
       ['Today', ['early', 'later']],
+    ])
+  })
+
+  it('keeps a range in Today until it has ended', () => {
+    const groups = crossGroups(
+      'today',
+      [
+        entry('ended', '2026-12-07', tasks, '2026-12-09'),
+        entry('last day', '2026-12-08', tasks, '2026-12-10'),
+        entry('under way', '2026-12-09', tasks, '2026-12-12'),
+      ],
+      '2026-12-10',
+      labels,
+      [],
+    )
+    expect(groups.map((g) => [g.label, g.items.map((e) => e.item.title)])).toEqual([
+      ['Overdue', ['ended']],
+      ['Today', ['last day', 'under way']],
     ])
   })
 

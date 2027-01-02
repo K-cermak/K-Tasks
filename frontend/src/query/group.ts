@@ -1,6 +1,6 @@
 import { DATE_TYPES, dateOf, isEmpty, valueOf } from './context'
 import type { QueryContext, QueryItem } from './context'
-import { DUE_BUCKETS, bucketOf, dueBucket } from './dates'
+import { DUE_BUCKETS, bucketOf, dueBucket, dueDay } from './dates'
 
 export interface Grouping {
   prop: string
@@ -39,7 +39,10 @@ function keysOf(item: QueryItem, grouping: Grouping, type: string, ctx: QueryCon
   if (DATE_TYPES.has(type)) {
     const date = dateOf(value)
     if (!date) return [NO_VALUE]
-    if (grouping.by === 'due') return [dueBucket(date, ctx.today, ctx.weekStart)]
+    if (grouping.by === 'due') {
+      const day = dueDay(value as { start: string; end?: string }, ctx.today)
+      return [dueBucket(day, ctx.today, ctx.weekStart)]
+    }
     const by = grouping.by === 'option' || grouping.by === 'status_group' ? 'day' : grouping.by
     return [bucketOf(date, by, ctx.weekStart)]
   }

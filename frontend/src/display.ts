@@ -3,7 +3,7 @@
  * today, and whether a due date is past. In the interface language through Intl.
  */
 import { i18n } from '@/i18n'
-import { addDays, localDate } from '@/query/dates'
+import { addDays, dueDay, localDate } from '@/query/dates'
 import type { DateValue } from '@/db/values'
 
 export interface NumberConfig {
@@ -103,15 +103,19 @@ export function formatDateValue(value: DateValue, today?: string, relative = tru
   return value.end ? `${start} – ${formatDate(value.end, today, relative)}` : start
 }
 
-/** Whether a due value is past (for a date-time, once its time has passed) or today (6.2). */
+/**
+ * Whether a due value is past (for a date-time, once its time has passed) or today (6.2). A range
+ * is today until its end has passed.
+ */
 export function dueState(value: DateValue, now = new Date()): 'past' | 'today' | null {
   const today = localDate(now.getTime())
-  const date = value.start.slice(0, 10)
+  const date = dueDay(value, today)
   if (date < today) return 'past'
   if (date > today) return null
-  if (value.start.length > 10) {
+  const last = value.end ?? value.start
+  if (last.length > 10 && last.slice(0, 10) === today) {
     const pad = (n: number) => String(n).padStart(2, '0')
-    if (value.start.slice(11, 16) < `${pad(now.getHours())}:${pad(now.getMinutes())}`) return 'past'
+    if (last.slice(11, 16) < `${pad(now.getHours())}:${pad(now.getMinutes())}`) return 'past'
   }
   return 'today'
 }

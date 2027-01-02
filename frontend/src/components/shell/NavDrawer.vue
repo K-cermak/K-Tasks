@@ -11,7 +11,7 @@ import { create, update } from '@/db/repo'
 import type { LocalDataset, LocalPage } from '@/db/schema'
 import { usePromptStore } from '@/stores/prompt'
 import { useSessionStore } from '@/stores/session'
-import { useCross } from '@/composables/useCross'
+import { isOverdue, useCross } from '@/composables/useCross'
 import { screens } from '@/screens'
 import { useLibraryStore } from '@/stores/library'
 import { useSyncStore } from '@/stores/sync'
@@ -41,7 +41,7 @@ const { t } = useI18n()
 // Today counts what is due today or earlier, in danger when any of it is overdue (SPEC 12).
 const due = useCross(() => 'today')
 const starred = useCross(() => 'starred')
-const overdue = computed(() => due.items.value.some((e) => e.item.dueDate < due.today.value))
+const overdue = computed(() => due.items.value.some((e) => isOverdue(e, due.today.value)))
 const counts = computed<Record<string, number>>(() => ({
   today: due.items.value.length,
   starred: starred.items.value.length,

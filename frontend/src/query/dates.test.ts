@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, daysBetween, dueBucket, relativeRange, startOfWeek } from './dates'
+import { addDays, daysBetween, dueBucket, dueDay, relativeRange, startOfWeek } from './dates'
 
 describe('dates', () => {
   it('starts weeks on the profile week start, across a year end', () => {
@@ -41,5 +41,17 @@ describe('dates', () => {
     expect(dueBucket('2026-01-04', t, 'sunday')).toBe('later')
     expect(addDays('2024-02-28', 1)).toBe('2024-02-29')
     expect(daysBetween('2025-12-30', '2026-01-02')).toBe(3)
+  })
+})
+
+describe('the day a due value counts for', () => {
+  const day = (start: string, end?: string) => dueDay({ start, end }, '2026-01-07')
+  it('is its start, but today while its range is under way', () => {
+    expect(day('2026-01-05')).toBe('2026-01-05')
+    expect(day('2026-01-05', '2026-01-06')).toBe('2026-01-05')
+    expect(day('2026-01-05', '2026-01-07')).toBe('2026-01-07')
+    expect(day('2026-01-05T09:00', '2026-01-09T17:00')).toBe('2026-01-07')
+    expect(day('2026-01-07', '2026-01-09')).toBe('2026-01-07')
+    expect(day('2026-01-08', '2026-01-09')).toBe('2026-01-08')
   })
 })

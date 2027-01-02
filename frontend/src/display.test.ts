@@ -53,6 +53,12 @@ describe('value display', () => {
     expect(dueState({ start: '2026-12-09T10:59' }, now)).toBe('past')
     expect(dueState({ start: '2026-12-09T11:30' }, now)).toBe('today')
     expect(dueState({ start: '2026-12-10' }, now)).toBeNull()
+    // A range lasts until its end.
+    expect(dueState({ start: '2026-12-07', end: '2026-12-08' }, now)).toBe('past')
+    expect(dueState({ start: '2026-12-07', end: '2026-12-09' }, now)).toBe('today')
+    expect(dueState({ start: '2026-12-07T08:00', end: '2026-12-09T10:59' }, now)).toBe('past')
+    expect(dueState({ start: '2026-12-09T08:00', end: '2026-12-09T11:30' }, now)).toBe('today')
+    expect(dueState({ start: '2026-12-09T08:00', end: '2026-12-10T08:00' }, now)).toBe('today')
   })
 
   it('formats calculation results by kind', () => {

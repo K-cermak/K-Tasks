@@ -121,6 +121,12 @@ export function bucketOf(
   return date.slice(0, 4)
 }
 
+/** The day a due value counts for: where it starts, or today while its range is under way. */
+export function dueDay(value: { start: string; end?: string | null }, today: string): string {
+  const start = value.start.slice(0, 10)
+  return start < today && value.end && value.end.slice(0, 10) >= today ? today : start
+}
+
 export type DueBucket = 'overdue' | 'today' | 'tomorrow' | 'this_week' | 'later'
 export const DUE_BUCKETS: DueBucket[] = ['overdue', 'today', 'tomorrow', 'this_week', 'later']
 
