@@ -132,7 +132,9 @@ defineExpose({ dataset })
       :class="[
         view.layout === 'table'
           ? 'overflow-hidden px-0 pt-0'
-          : 'overflow-auto overscroll-x-contain',
+          : stretch
+            ? 'overflow-x-clip'
+            : 'overflow-auto overscroll-x-contain',
         // Room for the drag handle, which sits before each row; touch has none.
         view.layout === 'list' && 'ps-8 pointer-coarse:ps-3',
         stretch ? 'flex-1' : 'shrink-0',
@@ -145,7 +147,7 @@ defineExpose({ dataset })
         :view-key="`block:${block.id}`"
         :open-id="(route.query.item as string | undefined) ?? null"
         :height="height"
-        :scroller="body"
+        :scroller="stretch ? null : body"
         @open="open"
         @update="updateView"
         @edit-property="editProperty"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import type { DatasetData } from '@/composables/useDataset'
 import { useMarqueeSelection } from '@/composables/useMarqueeSelection'
 import { useMediaQuery } from '@/composables/useMediaQuery'
@@ -98,15 +98,22 @@ function track(id: string, element: unknown): void {
   } else observed.delete(id)
 }
 
+// The block hands over its element only after the gallery is mounted.
+watch(
+  () => props.scroller ?? window,
+  (target, _, onCleanup) => {
+    target.addEventListener('scroll', measureWindow, { passive: true })
+    onCleanup(() => target.removeEventListener('scroll', measureWindow))
+    measureWindow()
+  },
+  { immediate: true, flush: 'post' },
+)
 onMounted(() => {
   if (container.value) resize.observe(container.value)
-  ;(props.scroller ?? window).addEventListener('scroll', measureWindow, { passive: true })
-  measureWindow()
 })
 onBeforeUnmount(() => {
   resize.disconnect()
   cards.disconnect()
-  ;(props.scroller ?? window).removeEventListener('scroll', measureWindow)
 })
 
 const marquee = useMarqueeSelection(container, () => true)

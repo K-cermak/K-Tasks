@@ -465,4 +465,14 @@ test('the wheel over a long list in a block scrolls the page', async ({ browser 
   await page.getByTestId('row-title').nth(5).hover()
   await page.mouse.wheel(0, 300)
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(200)
+
+  // A long one has only the rows near the screen in the page, and its end is there when reached.
+  await page.evaluate(() => window.scrollTo(0, 0))
+  for (let i = 31; i <= 210; i++) {
+    await add.fill(`Item ${i}`)
+    await add.press('Enter')
+  }
+  await expect.poll(() => page.getByTestId('row-title').count()).toBeLessThan(60)
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await expect(page.getByTestId('row-title').last()).toBeInViewport()
 })

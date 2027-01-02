@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { VueDraggable } from 'vue-draggable-plus'
 import { useVirtualizer, useWindowVirtualizer } from '@tanstack/vue-virtual'
 import { ChevronDown, Plus } from '@lucide/vue'
@@ -404,16 +404,24 @@ const inWindow = useWindowVirtualizer(options(false))
 const inBlock = useVirtualizer(
   computed(() => ({ ...options(true).value, getScrollElement: () => props.scroller ?? null })),
 )
-const virtualizer = computed(() => (props.scroller ? inBlock.value : inWindow.value))
-watch(virtualBox, (el) => {
-  if (!el) return
-  const box = el.getBoundingClientRect().top
+const virtualizer = () => (props.scroller ? inBlock.value : inWindow.value)
+// Scrolling changes the virtualizer in place, so a computed holding the virtualizer itself would
+// never count as changed; what is read from it does.
+const virtualRows = computed(() => virtualizer().getVirtualItems())
+const virtualSize = computed(() => virtualizer().getTotalSize())
+function measureMargin(): void {
+  if (!virtualBox.value) return
+  const box = virtualBox.value.getBoundingClientRect().top
   scrollMargin.value = props.scroller
     ? box - props.scroller.getBoundingClientRect().top + props.scroller.scrollTop
     : box + window.scrollY
-})
+}
+watch([virtualBox, () => props.scroller], measureMargin, { flush: 'post' })
+// On a page, the blocks above can change their height at any time and push the list down.
+onMounted(() => window.addEventListener('scroll', measureMargin, { passive: true }))
+onBeforeUnmount(() => window.removeEventListener('scroll', measureMargin))
 function measure(el: unknown): void {
-  if (el instanceof Element) virtualizer.value.measureElement(el)
+  if (el instanceof Element) virtualizer().measureElement(el)
 }
 
 defineExpose({
@@ -501,19 +509,14 @@ defineExpose({
       </template>
     </template>
     <!-- A long list: only the rows near the screen are in the page, and dragging is off. -->
-    <div
-      v-else
-      ref="virtualBox"
-      class="relative"
-      :style="{ height: `${virtualizer.getTotalSize()}px` }"
-    >
+    <div v-else ref="virtualBox" class="relative" :style="{ height: `${virtualSize}px` }">
       <div
-        v-for="v in virtualizer.getVirtualItems()"
+        v-for="v in virtualRows"
         :key="String(v.key)"
         :ref="(el) => measure(el)"
         :data-index="v.index"
         class="absolute inset-x-0 top-0"
-        :style="{ transform: `translateY(${v.start - virtualizer.options.scrollMargin}px)` }"
+        :style="{ transform: `translateY(${v.start - scrollMargin}px)` }"
       >
         <template v-for="entry in [flat[v.index]!]" :key="entry.key">
           <h3
