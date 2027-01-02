@@ -198,14 +198,26 @@ export class SyncEngine {
     return batch
   }
 
+  /**
+   * Marks ops as on their way and returns them as they are at that moment. Read before, one could
+   * get a newer write merged into it, which would then never be sent, or be withdrawn by Undo.
+   */
+  private take(keys: number[]): Promise<OutboxEntry[]> {
+    return this.db.transaction('rw', this.db.outbox, async () => {
+      await this.db.outbox.where('seq').anyOf(keys).modify({ inFlight: 1 })
+      return (await this.db.outbox.bulkGet(keys)).filter((entry) => entry !== undefined)
+    })
+  }
+
   private async push(): Promise<void> {
     const skip = new Set<string>()
     let resync = false
     for (;;) {
-      const batch = await this.nextBatch(skip)
-      if (batch.length === 0) return
+      const ready = await this.nextBatch(skip)
+      if (ready.length === 0) return
+      const batch = await this.take(ready.map((e) => e.seq!))
+      if (batch.length === 0) continue
       const keys = batch.map((e) => e.seq!)
-      await this.db.outbox.where('seq').anyOf(keys).modify({ inFlight: 1 })
       let response: PushResponse
       try {
         response = await this.transport.push({
@@ -257,7 +269,12 @@ export class SyncEngine {
             if (row?.serverSeq === 0)
               await table.update(entry.entityId, { serverSeq: response.seq })
           }
-          await this.db.outbox.delete(entry.seq)
+          // An op changed since it was sent has a new op_id and is still to be sent.
+          await this.db.outbox
+            .where('seq')
+            .equals(entry.seq!)
+            .and((e) => e.opId === entry.opId)
+            .delete()
         }
       })
       for (const entry of missing) {

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Failure } from '@/api/client'
 import { getMeta } from '@/db/meta'
+import { enqueueUpsert } from '@/db/outbox'
 import { testDatabase } from '@/db/testing'
 import type { AppDatabase } from '@/db/schema'
 import {
@@ -230,6 +231,66 @@ describe('sync cycle', () => {
     await engine.start()
     expect(server.pushes.flatMap((p) => p.ops.map((o) => o.fields.title))).toEqual(['go'])
     expect(await db.outbox.count()).toBe(1)
+  })
+
+  it('sends a change made while the batch is being put together', async () => {
+    const db = testDatabase()
+    const server = new FakeServer()
+    await enqueueUpsert(db, 'item', 'a', { title: 'Old' }, 1)
+    let changed = false
+    const blobs: BlobTransfer = {
+      upload: () => Promise.resolve(),
+      download: () => Promise.resolve(),
+      // Runs after the outbox was read and before its ops are marked as on their way.
+      holdsBack: async () => {
+        if (!changed) await enqueueUpsert(db, 'item', 'a', { title: 'New', starred: true }, 1)
+        changed = true
+        return false
+      },
+      missing: () => Promise.resolve(false),
+    }
+    const { engine } = makeEngine(db, server, { blobs })
+    await engine.start()
+    const sent = Object.assign({}, ...server.pushes.flatMap((p) => p.ops.map((o) => o.fields)))
+    expect(sent).toEqual({ title: 'New', starred: true })
+    expect(await db.outbox.count()).toBe(0)
+  })
+
+  it('does not send an op withdrawn while the batch is being put together', async () => {
+    const db = testDatabase()
+    const server = new FakeServer()
+    await queue(db, { title: 'Withdrawn' })
+    const blobs: BlobTransfer = {
+      upload: () => Promise.resolve(),
+      download: () => Promise.resolve(),
+      holdsBack: async () => {
+        await db.outbox.clear()
+        return false
+      },
+      missing: () => Promise.resolve(false),
+    }
+    const { engine } = makeEngine(db, server, { blobs })
+    await engine.start()
+    expect(server.pushes).toEqual([])
+  })
+
+  it('keeps an op that was changed while its older form was on the way', async () => {
+    const db = testDatabase()
+    const server = new FakeServer()
+    await enqueueUpsert(db, 'item', 'a', { title: 'Old' }, 1)
+    const { engine } = makeEngine(db, {
+      pull: server.pull,
+      push: async (body) => {
+        if (!server.pushes.length) {
+          // Another tab that starts takes every op for one left behind.
+          await db.outbox.toCollection().modify({ inFlight: 0 })
+          await enqueueUpsert(db, 'item', 'a', { title: 'New' }, 1)
+        }
+        return server.push(body)
+      },
+    } as FakeServer)
+    await engine.start()
+    expect(server.pushes.map((p) => p.ops[0]!.fields.title)).toEqual(['Old', 'New'])
   })
 
   it('waits with ops held for Undo, and with the ops after them, until the hold ends', async () => {
