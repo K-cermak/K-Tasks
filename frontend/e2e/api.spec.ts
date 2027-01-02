@@ -27,7 +27,6 @@ test('a write token adds a book by names, which the app shows; a read token cann
   await page.getByTestId('create-dataset').click()
   await expect(page.getByTestId('dataset-title')).toHaveText('Books')
   const datasetUrl = page.url()
-  await expect(page.getByTestId('sync-status')).toHaveAttribute('data-state', 'synced')
 
   const write = await createToken(page, 'Importer', 'Read and write')
   const read = await createToken(page, 'Reader', 'Read')
@@ -35,12 +34,17 @@ test('a write token adds a book by names, which the app shows; a read token cann
   // A bare client, as curl would be: no cookies, only the token.
   const curl = (await browser.newContext()).request
   const as = (token: string) => ({ Authorization: `Bearer ${token}` })
-  const datasets = (await (await curl.get('/api/v1/datasets', { headers: as(read) })).json()) as {
-    id: string
-    name: string
-  }[]
-  const books = datasets.find((d) => d.name === 'Books')!
-  const created = await curl.post(`/api/v1/datasets/${books.id}/items`, {
+  // The sync status still reads "synced" in the moment before a change is sent, so this waits for
+  // the dataset itself.
+  const findBooks = async () => {
+    const response = await curl.get('/api/v1/datasets', { headers: as(read) })
+    return ((await response.json()) as { id: string; name: string }[]).find(
+      (d) => d.name === 'Books',
+    )
+  }
+  await expect.poll(findBooks).toBeTruthy()
+  const books = await findBooks()
+  const created = await curl.post(`/api/v1/datasets/${books!.id}/items`, {
     headers: as(write),
     data: {
       title: 'Dune',
