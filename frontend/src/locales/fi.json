@@ -981,6 +981,7 @@
       "page": "Sivu",
       "screen": "Asialista",
       "clock": "Kello",
+      "countdown": "Lähtölaskenta",
       "weather": "Sää"
     },
     "newDataset": "Uusi tietojoukko…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Näytä",
     "editList": "Muokkaa luetteloa",
     "editClock": "Muokkaa kelloa",
+    "editCountdown": "Muokkaa lähtölaskentaa",
     "editWeather": "Muokkaa säätä",
     "clock": {
       "face": "Kellotaulu",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Oma",
       "zoneOther": "Muu",
       "showZone": "Näytä aikavyöhyke"
+    },
+    "countdown": {
+      "days": "Vain päivät",
+      "minutes": "Myös tunnit ja minuutit",
+      "seconds": "Myös sekunnit",
+      "yearly": "Toista joka vuosi",
+      "showDate": "Näytä päivämäärä",
+      "passed": "Kulunut"
     },
     "weather": {
       "place": "Paikka",

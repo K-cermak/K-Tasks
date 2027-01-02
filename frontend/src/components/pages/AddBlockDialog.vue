@@ -8,6 +8,7 @@ import {
   CloudSun,
   Globe,
   Heading1,
+  Hourglass,
   ImagePlus,
   Image as ImageIcon,
   LayoutDashboard,
@@ -31,11 +32,13 @@ import UiButton from '@/components/ui/UiButton.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
 import UiSheet from '@/components/ui/UiSheet.vue'
 import DatasetIcon from '@/components/datasets/DatasetIcon.vue'
+import IconColorPicker from '@/components/datasets/IconColorPicker.vue'
 import type { CrossKind } from '@/composables/useCross'
 import { screens } from '@/screens'
 import type { Place } from '@/composables/useWeather'
 import { useSessionStore } from '@/stores/session'
 import type { TemperatureUnit } from '@/widgets/weather'
+import type { Precision } from '@/widgets/countdown'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import TimezoneSelect from '@/components/TimezoneSelect.vue'
 import PlaceSearch from './PlaceSearch.vue'
@@ -68,6 +71,7 @@ type Kind =
   | 'divider'
   | 'clock'
   | 'weather'
+  | 'countdown'
 const ALL_KINDS: { kind: Kind; icon: Component }[] = [
   { kind: 'dataset', icon: Sheet },
   { kind: 'screen', icon: CalendarDays },
@@ -79,6 +83,7 @@ const ALL_KINDS: { kind: Kind; icon: Component }[] = [
   { kind: 'divider', icon: SeparatorHorizontal },
   { kind: 'clock', icon: Clock },
   { kind: 'weather', icon: CloudSun },
+  { kind: 'countdown', icon: Hourglass },
 ]
 // An admin can turn web and weather blocks off (SPEC 7.7, 7.11).
 const kinds = computed(() =>
@@ -136,6 +141,18 @@ const units = [
   { value: 'c' as const, label: '°C' },
   { value: 'f' as const, label: '°F' },
 ]
+const date = ref('')
+const time = ref('')
+const precision = ref<Precision>('days')
+const precisions = computed(() => [
+  { value: 'days' as const, label: t('pages.countdown.days') },
+  { value: 'minutes' as const, label: t('pages.countdown.minutes') },
+  { value: 'seconds' as const, label: t('pages.countdown.seconds') },
+])
+const yearly = ref(false)
+const showDate = ref(true)
+const icon = ref('hourglass')
+const color = ref('graphite')
 const dividerStyle = ref<'line' | 'space'>('line')
 const dividerStyles = computed(() => [
   { value: 'line' as const, label: t('pages.dividerStyles.line') },
@@ -173,6 +190,18 @@ watch(open, (value) => {
     forecast.value = block.forecast ? 'days' : 'now'
     unit.value = block.unit === 'f' ? 'f' : 'c'
     icons.value = block.colored ? 'colored' : 'plain'
+    return
+  }
+  if (block?.kind === 'countdown') {
+    kind.value = 'countdown'
+    title.value = block.title
+    date.value = block.date.slice(0, 10)
+    time.value = block.date.slice(11)
+    precision.value = block.precision as Precision
+    yearly.value = block.yearly
+    showDate.value = block.show_date
+    icon.value = block.icon
+    color.value = block.color
     return
   }
   if (block?.kind === 'screen') {
@@ -216,6 +245,13 @@ watch(open, (value) => {
   forecast.value = 'now'
   unit.value = 'c'
   icons.value = 'colored'
+  date.value = ''
+  time.value = ''
+  precision.value = 'days'
+  yearly.value = false
+  showDate.value = true
+  icon.value = 'hourglass'
+  color.value = 'graphite'
   linkKind.value = 'page'
   linkTarget.value = library.pages[0]?.id ?? ''
   url.value = 'https://'
@@ -249,6 +285,8 @@ const valid = computed(() => {
     return linkKind.value === 'url' ? validUrl(url.value.trim()) : !!linkTarget.value
   if (kind.value === 'image') return !!picture.value
   if (kind.value === 'weather') return !!place.value
+  // A year half typed is a valid date of the first centuries.
+  if (kind.value === 'countdown') return /^[1-9]\d{3}-/.test(date.value)
   // The server accepts only https:// here, which the app's frame policy also requires.
   if (kind.value === 'web')
     return /^https:\/\//.test(url.value.trim()) && validUrl(url.value.trim())
@@ -312,6 +350,17 @@ function fields(): Record<string, unknown> {
         unit: unit.value,
         colored: icons.value === 'colored',
       }
+    case 'countdown':
+      return {
+        kind: 'countdown',
+        title: title.value.trim(),
+        date: time.value ? `${date.value}T${time.value.slice(0, 5)}` : date.value,
+        precision: precision.value,
+        yearly: yearly.value,
+        show_date: showDate.value,
+        icon: icon.value,
+        color: color.value,
+      }
     default:
       return { kind: kind.value, text: text.value.trim() }
   }
@@ -367,7 +416,9 @@ const tile =
                     ? 'pages.editClock'
                     : editing.kind === 'weather'
                       ? 'pages.editWeather'
-                      : 'pages.editLink',
+                      : editing.kind === 'countdown'
+                        ? 'pages.editCountdown'
+                        : 'pages.editLink',
           )
         : $t('pages.addTitle', { name: pageName })
     "
@@ -478,6 +529,51 @@ const tile =
           <span class="ui-label">{{ $t('pages.weather.icons') }}</span>
           <UiSegmented v-model="icons" :options="iconStyles" :label="$t('pages.weather.icons')" />
         </div>
+      </template>
+
+      <template v-else-if="kind === 'countdown'">
+        <div class="ui-field">
+          <label class="ui-label" for="countdown-title">{{ $t('pages.linkTitle') }}</label>
+          <div class="flex gap-2">
+            <IconColorPicker v-model:icon="icon" v-model:color="color" />
+            <input
+              id="countdown-title"
+              v-model="title"
+              class="ui-input flex-1"
+              maxlength="200"
+              data-testid="countdown-title-input"
+            />
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <label class="ui-field flex-1">
+            <span class="ui-label">{{ $t('properties.types.date') }}</span>
+            <input
+              v-model="date"
+              class="ui-input"
+              type="date"
+              max="9999-12-31"
+              required
+              data-testid="countdown-date-input"
+            />
+          </label>
+          <label class="ui-field flex-1">
+            <span class="ui-label">{{ $t('values.time') }}</span>
+            <input v-model="time" class="ui-input" type="time" data-testid="countdown-time-input" />
+          </label>
+        </div>
+        <div class="ui-field">
+          <span class="ui-label">{{ $t('pages.screenLabel') }}</span>
+          <UiSegmented v-model="precision" :options="precisions" :label="$t('pages.screenLabel')" />
+        </div>
+        <label class="flex cursor-pointer items-center gap-3">
+          <UiCheckbox v-model="yearly" data-testid="countdown-yearly" />
+          <span>{{ $t('pages.countdown.yearly') }}</span>
+        </label>
+        <label class="flex cursor-pointer items-center gap-3">
+          <UiCheckbox v-model="showDate" data-testid="countdown-show-date" />
+          <span>{{ $t('pages.countdown.showDate') }}</span>
+        </label>
       </template>
 
       <template v-else-if="kind === 'divider'">

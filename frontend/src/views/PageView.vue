@@ -53,6 +53,7 @@ import LinkBlock from '@/components/pages/LinkBlock.vue'
 import TextBlock from '@/components/pages/TextBlock.vue'
 import WebBlock from '@/components/pages/WebBlock.vue'
 import ClockBlock from '@/components/pages/ClockBlock.vue'
+import CountdownBlock from '@/components/pages/CountdownBlock.vue'
 import WeatherBlock from '@/components/pages/WeatherBlock.vue'
 
 /**
@@ -202,6 +203,7 @@ const DEFAULT_HEIGHT: Record<string, number> = {
   web: 400,
   screen: 420,
   clock: 220,
+  countdown: 220,
   weather: 160,
 }
 // The forecast needs room for a row of days under the current weather (SPEC 7.11).
@@ -256,7 +258,7 @@ const blocksOf = (list: { id: string }[]) =>
   })
 
 // The last block of a column stretches to the row's height, unless it would only be an empty box.
-const STRETCH = new Set(['dataset', 'image', 'web', 'screen', 'clock', 'weather'])
+const STRETCH = new Set(['dataset', 'image', 'web', 'screen', 'clock', 'weather', 'countdown'])
 // With web blocks turned off by an admin, a web block is a link tile (SPEC 7.7).
 const webBlocks = computed(() => instance.config?.web_blocks_enabled ?? true)
 const framed = (block: LocalBlock) => block.kind !== 'web' || webBlocks.value
@@ -466,7 +468,9 @@ const label = (block: LocalBlock) =>
       ? t(screens[block.screen ?? 'today']!.title)
       : block.kind === 'weather' && block.place
         ? (block.place as { name: string }).name
-        : t(`pages.kinds.${block.kind}`)
+        : block.kind === 'countdown' && block.title
+          ? block.title
+          : t(`pages.kinds.${block.kind}`)
 </script>
 
 <template>
@@ -802,6 +806,43 @@ const label = (block: LocalBlock) =>
                     />
                   </template>
                 </ClockBlock>
+                <CountdownBlock
+                  v-else-if="block.kind === 'countdown'"
+                  :block="block"
+                  :height="heightOf(block)"
+                  :stretch="bi === column.blocks.length - 1 && wide"
+                  :header="editing || showsHeader(block)"
+                >
+                  <template #grip>
+                    <span
+                      v-if="wide && editing"
+                      class="ms-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint"
+                      aria-hidden="true"
+                      data-testid="block-grip"
+                      @pointerdown="(e) => onGripDown(e, block.id)"
+                    >
+                      <GripVertical :size="16" />
+                    </span>
+                    <span v-else class="w-2" />
+                  </template>
+                  <template #menu>
+                    <BlockMenu
+                      v-if="editing"
+                      :label="$t('pages.blockMenu', { name: label(block) })"
+                      :can-up="!!commandTarget(model, block.id, 'up')"
+                      :can-down="!!commandTarget(model, block.id, 'down')"
+                      :can-new-row="!!commandTarget(model, block.id, 'newRow')"
+                      :edit-label="$t('pages.editCountdown')"
+                      :height="sizeOf(block)"
+                      :header="showsHeader(block)"
+                      @height="(s) => setSize(block, s)"
+                      @header="(show) => update('block', block.id, { show_header: show })"
+                      @move="(c) => command(block.id, c)"
+                      @remove="remove(block)"
+                      @edit="((editingLink = block), (editingOpen = true))"
+                    />
+                  </template>
+                </CountdownBlock>
                 <WeatherBlock
                   v-else-if="block.kind === 'weather'"
                   :block="block"

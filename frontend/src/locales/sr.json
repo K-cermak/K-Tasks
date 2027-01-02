@@ -981,6 +981,7 @@
       "page": "Страница",
       "screen": "Дневни ред",
       "clock": "Сат",
+      "countdown": "Одбројавање",
       "weather": "Време"
     },
     "newDataset": "Нови скуп података…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Прикажи",
     "editList": "Уреди листу",
     "editClock": "Уреди сат",
+    "editCountdown": "Измени одбројавање",
     "editWeather": "Уреди време",
     "clock": {
       "face": "Бројчаник",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Моја",
       "zoneOther": "Друга",
       "showZone": "Прикажи временску зону"
+    },
+    "countdown": {
+      "days": "Само дани",
+      "minutes": "И сати и минути",
+      "seconds": "И секунде",
+      "yearly": "Понављај сваке године",
+      "showDate": "Прикажи датум",
+      "passed": "Протекло"
     },
     "weather": {
       "place": "Место",

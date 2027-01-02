@@ -981,6 +981,7 @@
       "page": "Trang",
       "screen": "Lịch trình",
       "clock": "Đồng hồ",
+      "countdown": "Đếm ngược",
       "weather": "Thời tiết"
     },
     "newDataset": "Bộ dữ liệu mới…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Hiển thị",
     "editList": "Sửa danh sách",
     "editClock": "Sửa đồng hồ",
+    "editCountdown": "Sửa đếm ngược",
     "editWeather": "Sửa thời tiết",
     "clock": {
       "face": "Mặt đồng hồ",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Của tôi",
       "zoneOther": "Khác",
       "showZone": "Hiện múi giờ"
+    },
+    "countdown": {
+      "days": "Chỉ ngày",
+      "minutes": "Cả giờ và phút",
+      "seconds": "Cả giây",
+      "yearly": "Lặp lại hằng năm",
+      "showDate": "Hiện ngày",
+      "passed": "Đã trôi qua"
     },
     "weather": {
       "place": "Địa điểm",

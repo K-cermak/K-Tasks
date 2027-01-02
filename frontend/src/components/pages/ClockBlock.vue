@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Clock } from '@lucide/vue'
+import { useNow } from '@/composables/useNow'
 import type { LocalBlock } from '@/db/schema'
 import { useSessionStore } from '@/stores/session'
 import { handAngles, timeIn, utcOffset, zoneCity, zoneDifference } from '@/widgets/clock'
@@ -22,29 +23,7 @@ const zone = computed(() => props.block.zone || own.value)
 const seconds = computed(() => !!props.block.seconds)
 const analog = computed(() => props.block.face === 'analog')
 
-const now = ref(new Date())
-let timer: ReturnType<typeof setTimeout> | undefined
-// Wakes at the next whole second, or minute when nothing shows seconds, so the time never lags.
-function tick(): void {
-  now.value = new Date()
-  const ms = now.value.getTime()
-  const step = seconds.value ? 1000 : 60_000
-  timer = setTimeout(tick, step - (ms % step) + 5)
-}
-function restart(): void {
-  clearTimeout(timer)
-  tick()
-}
-// Turning the seconds on must not wait for the minute the clock is asleep for.
-watch(seconds, restart)
-onMounted(() => {
-  tick()
-  document.addEventListener('visibilitychange', restart)
-})
-onBeforeUnmount(() => {
-  clearTimeout(timer)
-  document.removeEventListener('visibilitychange', restart)
-})
+const now = useNow(() => seconds.value)
 
 const hourCycle = computed(() => (session.user?.time_format === '12h' ? 'h12' : 'h23'))
 const time = computed(() =>

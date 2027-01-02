@@ -981,6 +981,7 @@
       "page": "Sayfa",
       "screen": "Ajanda",
       "clock": "Saat",
+      "countdown": "Geri sayım",
       "weather": "Hava durumu"
     },
     "newDataset": "Yeni veri kümesi…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Göster",
     "editList": "Listeyi düzenle",
     "editClock": "Saati düzenle",
+    "editCountdown": "Geri sayımı düzenle",
     "editWeather": "Hava durumunu düzenle",
     "clock": {
       "face": "Kadran",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Benimki",
       "zoneOther": "Başka",
       "showZone": "Saat dilimini göster"
+    },
+    "countdown": {
+      "days": "Yalnızca günler",
+      "minutes": "Saat ve dakika da",
+      "seconds": "Saniye de",
+      "yearly": "Her yıl tekrarla",
+      "showDate": "Tarihi göster",
+      "passed": "Geçen süre"
     },
     "weather": {
       "place": "Yer",

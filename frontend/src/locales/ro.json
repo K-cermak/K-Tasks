@@ -981,6 +981,7 @@
       "page": "Pagină",
       "screen": "Agendă",
       "clock": "Ceas",
+      "countdown": "Numărătoare inversă",
       "weather": "Vreme"
     },
     "newDataset": "Set de date nou…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Afișează",
     "editList": "Editează lista",
     "editClock": "Editează ceasul",
+    "editCountdown": "Editați numărătoarea inversă",
     "editWeather": "Editează vremea",
     "clock": {
       "face": "Cadran",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Al meu",
       "zoneOther": "Altul",
       "showZone": "Afișează fusul orar"
+    },
+    "countdown": {
+      "days": "Doar zile",
+      "minutes": "Și ore și minute",
+      "seconds": "Și secunde",
+      "yearly": "Repetă în fiecare an",
+      "showDate": "Afișează data",
+      "passed": "Timp scurs"
     },
     "weather": {
       "place": "Loc",

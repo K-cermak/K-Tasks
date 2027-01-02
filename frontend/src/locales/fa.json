@@ -981,6 +981,7 @@
       "page": "صفحه",
       "screen": "دستور کار",
       "clock": "ساعت",
+      "countdown": "شمارش معکوس",
       "weather": "آب‌وهوا"
     },
     "newDataset": "مجموعه‌داده جدید…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "نمایش",
     "editList": "ویرایش فهرست",
     "editClock": "ویرایش ساعت",
+    "editCountdown": "ویرایش شمارش معکوس",
     "editWeather": "ویرایش آب‌وهوا",
     "clock": {
       "face": "صفحه",
@@ -1049,6 +1051,14 @@
       "zoneMine": "مال من",
       "zoneOther": "دیگر",
       "showZone": "نمایش منطقهٔ زمانی"
+    },
+    "countdown": {
+      "days": "فقط روز",
+      "minutes": "ساعت و دقیقه هم",
+      "seconds": "ثانیه هم",
+      "yearly": "تکرار هر سال",
+      "showDate": "نمایش تاریخ",
+      "passed": "سپری‌شده"
     },
     "weather": {
       "place": "مکان",

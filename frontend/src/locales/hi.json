@@ -981,6 +981,7 @@
       "page": "पेज",
       "screen": "एजेंडा",
       "clock": "घड़ी",
+      "countdown": "काउंटडाउन",
       "weather": "मौसम"
     },
     "newDataset": "नया डेटासेट…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "दिखाएं",
     "editList": "सूची संपादित करें",
     "editClock": "घड़ी संपादित करें",
+    "editCountdown": "काउंटडाउन संपादित करें",
     "editWeather": "मौसम संपादित करें",
     "clock": {
       "face": "डायल",
@@ -1049,6 +1051,14 @@
       "zoneMine": "मेरा",
       "zoneOther": "दूसरा",
       "showZone": "समय क्षेत्र दिखाएँ"
+    },
+    "countdown": {
+      "days": "सिर्फ़ दिन",
+      "minutes": "घंटे और मिनट भी",
+      "seconds": "सेकंड भी",
+      "yearly": "हर साल दोहराएँ",
+      "showDate": "तारीख दिखाएँ",
+      "passed": "बीता समय"
     },
     "weather": {
       "place": "स्थान",

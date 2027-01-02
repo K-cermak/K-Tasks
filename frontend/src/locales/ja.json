@@ -981,6 +981,7 @@
       "page": "ページ",
       "screen": "予定",
       "clock": "時計",
+      "countdown": "カウントダウン",
       "weather": "天気"
     },
     "newDataset": "新しいデータセット…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "表示",
     "editList": "リストを編集",
     "editClock": "時計を編集",
+    "editCountdown": "カウントダウンを編集",
     "editWeather": "天気を編集",
     "clock": {
       "face": "文字盤",
@@ -1049,6 +1051,14 @@
       "zoneMine": "自分の",
       "zoneOther": "別の",
       "showZone": "タイムゾーンを表示"
+    },
+    "countdown": {
+      "days": "日数のみ",
+      "minutes": "時間と分も",
+      "seconds": "秒も",
+      "yearly": "毎年繰り返す",
+      "showDate": "日付を表示",
+      "passed": "経過"
     },
     "weather": {
       "place": "場所",

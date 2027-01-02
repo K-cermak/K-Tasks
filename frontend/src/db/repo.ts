@@ -143,6 +143,10 @@ function defaults(entity: Entity, now: number): Record<string, unknown> {
         unit: 'c',
         colored: false,
         show_header: true,
+        date: '',
+        precision: 'days',
+        yearly: false,
+        show_date: true,
       }
   }
 }

@@ -981,6 +981,7 @@
       "page": "Stran",
       "screen": "Dnevni red",
       "clock": "Ura",
+      "countdown": "Odštevanje",
       "weather": "Vreme"
     },
     "newDataset": "Nova zbirka podatkov …",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Prikaži",
     "editList": "Uredi seznam",
     "editClock": "Uredi uro",
+    "editCountdown": "Uredi odštevanje",
     "editWeather": "Uredi vreme",
     "clock": {
       "face": "Številčnica",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Moj",
       "zoneOther": "Drug",
       "showZone": "Prikaži časovni pas"
+    },
+    "countdown": {
+      "days": "Samo dnevi",
+      "minutes": "Tudi ure in minute",
+      "seconds": "Tudi sekunde",
+      "yearly": "Ponavljaj vsako leto",
+      "showDate": "Prikaži datum",
+      "passed": "Preteklo"
     },
     "weather": {
       "place": "Kraj",

@@ -981,6 +981,7 @@
       "page": "页面",
       "screen": "日程",
       "clock": "时钟",
+      "countdown": "倒计时",
       "weather": "天气"
     },
     "newDataset": "新建数据集…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "显示",
     "editList": "编辑列表",
     "editClock": "编辑时钟",
+    "editCountdown": "编辑倒计时",
     "editWeather": "编辑天气",
     "clock": {
       "face": "表盘",
@@ -1049,6 +1051,14 @@
       "zoneMine": "我的",
       "zoneOther": "其他",
       "showZone": "显示时区"
+    },
+    "countdown": {
+      "days": "仅天数",
+      "minutes": "包括小时和分钟",
+      "seconds": "包括秒",
+      "yearly": "每年重复",
+      "showDate": "显示日期",
+      "passed": "已过去"
     },
     "weather": {
       "place": "地点",

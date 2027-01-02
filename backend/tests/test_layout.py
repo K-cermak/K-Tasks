@@ -197,6 +197,27 @@ def test_a_block_shows_its_header_unless_told_otherwise(device: Device) -> None:
     assert device.row("blocks", block)["show_header"] is False
 
 
+def test_a_countdown_block_has_a_date_and_how_it_counts(device: Device) -> None:
+    page, _, column = _layout(device)
+    block = device.create(
+        "block",
+        {"page_id": page, "column_id": column, "position": "a0", "kind": "countdown", "date": "2027-06-14"},
+    )
+    change = {"date": "2028-02-29T09:30", "precision": "seconds", "yearly": True, "show_date": False}
+    assert device.push(device.op("block", block, change)) == ["applied"]
+    for invalid in (
+        {"date": "2027-02-29"},
+        {"date": "20270614"},
+        {"date": "2027-06-14T25:00"},
+        {"date": "0027-06-14"},
+        {"precision": "weeks"},
+    ):
+        assert device.push(device.op("block", block, invalid)) == ["rejected:invalid_field"]
+    device.pull()
+    row = device.row("blocks", block)
+    assert {key: row[key] for key in change} == change
+
+
 def test_a_weather_block_has_a_place_a_forecast_and_a_unit(device: Device) -> None:
     page, _, column = _layout(device)
     place = {"name": "Brno", "lat": 49.19522, "lon": 16.60796}

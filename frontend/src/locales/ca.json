@@ -981,6 +981,7 @@
       "page": "Pàgina",
       "screen": "Agenda",
       "clock": "Rellotge",
+      "countdown": "Compte enrere",
       "weather": "Temps"
     },
     "newDataset": "Conjunt de dades nou…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Mostra",
     "editList": "Edita la llista",
     "editClock": "Edita el rellotge",
+    "editCountdown": "Edita el compte enrere",
     "editWeather": "Edita el temps",
     "clock": {
       "face": "Esfera",
@@ -1049,6 +1051,14 @@
       "zoneMine": "El meu",
       "zoneOther": "Un altre",
       "showZone": "Mostra el fus horari"
+    },
+    "countdown": {
+      "days": "Només dies",
+      "minutes": "També hores i minuts",
+      "seconds": "També segons",
+      "yearly": "Repeteix cada any",
+      "showDate": "Mostra la data",
+      "passed": "Temps transcorregut"
     },
     "weather": {
       "place": "Lloc",

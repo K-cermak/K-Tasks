@@ -981,6 +981,7 @@
       "page": "דף",
       "screen": "סדר יום",
       "clock": "שעון",
+      "countdown": "ספירה לאחור",
       "weather": "מזג אוויר"
     },
     "newDataset": "מערך נתונים חדש…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "הצגה",
     "editList": "עריכת רשימה",
     "editClock": "עריכת שעון",
+    "editCountdown": "עריכת הספירה לאחור",
     "editWeather": "עריכת מזג אוויר",
     "clock": {
       "face": "לוח שעון",
@@ -1049,6 +1051,14 @@
       "zoneMine": "שלי",
       "zoneOther": "אחר",
       "showZone": "הצגת אזור הזמן"
+    },
+    "countdown": {
+      "days": "ימים בלבד",
+      "minutes": "גם שעות ודקות",
+      "seconds": "גם שניות",
+      "yearly": "חזרה בכל שנה",
+      "showDate": "הצגת התאריך",
+      "passed": "חלפו"
     },
     "weather": {
       "place": "מקום",

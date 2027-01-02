@@ -981,6 +981,7 @@
       "page": "Oldal",
       "screen": "Napirend",
       "clock": "Óra",
+      "countdown": "Visszaszámlálás",
       "weather": "Időjárás"
     },
     "newDataset": "Új adatkészlet…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Megjelenítés",
     "editList": "Lista szerkesztése",
     "editClock": "Óra szerkesztése",
+    "editCountdown": "Visszaszámlálás szerkesztése",
     "editWeather": "Időjárás szerkesztése",
     "clock": {
       "face": "Számlap",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Saját",
       "zoneOther": "Másik",
       "showZone": "Időzóna mutatása"
+    },
+    "countdown": {
+      "days": "Csak napok",
+      "minutes": "Órák és percek is",
+      "seconds": "Másodpercek is",
+      "yearly": "Ismétlés minden évben",
+      "showDate": "Dátum mutatása",
+      "passed": "Eltelt"
     },
     "weather": {
       "place": "Hely",

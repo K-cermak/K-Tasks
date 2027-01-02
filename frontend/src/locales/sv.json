@@ -981,6 +981,7 @@
       "page": "Sida",
       "screen": "Agenda",
       "clock": "Klocka",
+      "countdown": "Nedräkning",
       "weather": "Väder"
     },
     "newDataset": "Ny datamängd…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Visa",
     "editList": "Redigera lista",
     "editClock": "Redigera klocka",
+    "editCountdown": "Redigera nedräkning",
     "editWeather": "Redigera väder",
     "clock": {
       "face": "Urtavla",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Min",
       "zoneOther": "En annan",
       "showZone": "Visa tidszonen"
+    },
+    "countdown": {
+      "days": "Bara dagar",
+      "minutes": "Även timmar och minuter",
+      "seconds": "Även sekunder",
+      "yearly": "Upprepa varje år",
+      "showDate": "Visa datumet",
+      "passed": "Förflutet"
     },
     "weather": {
       "place": "Plats",

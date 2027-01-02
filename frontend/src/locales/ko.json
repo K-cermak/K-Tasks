@@ -981,6 +981,7 @@
       "page": "페이지",
       "screen": "일정",
       "clock": "시계",
+      "countdown": "카운트다운",
       "weather": "날씨"
     },
     "newDataset": "새 데이터셋…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "표시",
     "editList": "목록 편집",
     "editClock": "시계 편집",
+    "editCountdown": "카운트다운 편집",
     "editWeather": "날씨 편집",
     "clock": {
       "face": "시계 모양",
@@ -1049,6 +1051,14 @@
       "zoneMine": "내 시간대",
       "zoneOther": "다른 시간대",
       "showZone": "시간대 표시"
+    },
+    "countdown": {
+      "days": "일만",
+      "minutes": "시간과 분도",
+      "seconds": "초도",
+      "yearly": "매년 반복",
+      "showDate": "날짜 표시",
+      "passed": "경과"
     },
     "weather": {
       "place": "장소",

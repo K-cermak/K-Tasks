@@ -1347,6 +1347,14 @@ export interface components {
             colored: boolean;
             /** Show Header */
             show_header: boolean;
+            /** Date */
+            date: string;
+            /** Precision */
+            precision: string;
+            /** Yearly */
+            yearly: boolean;
+            /** Show Date */
+            show_date: boolean;
         };
         /** CaptchaSettings */
         CaptchaSettings: {

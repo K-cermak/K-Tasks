@@ -981,6 +981,7 @@
       "page": "Pagina",
       "screen": "Agenda",
       "clock": "Klok",
+      "countdown": "Aftelling",
       "weather": "Weer"
     },
     "newDataset": "Nieuwe dataset…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Tonen",
     "editList": "Lijst bewerken",
     "editClock": "Klok bewerken",
+    "editCountdown": "Aftelling bewerken",
     "editWeather": "Weer bewerken",
     "clock": {
       "face": "Wijzerplaat",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Mijn",
       "zoneOther": "Andere",
       "showZone": "Tijdzone tonen"
+    },
+    "countdown": {
+      "days": "Alleen dagen",
+      "minutes": "Ook uren en minuten",
+      "seconds": "Ook seconden",
+      "yearly": "Elk jaar herhalen",
+      "showDate": "Datum tonen",
+      "passed": "Verstreken"
     },
     "weather": {
       "place": "Plaats",

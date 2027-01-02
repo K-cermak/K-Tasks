@@ -24,8 +24,8 @@ export function timeIn(date: Date, zone: string): ClockTime {
   return { hours: part('hour'), minutes: part('minute'), seconds: part('second') }
 }
 
-/** Minutes the zone is ahead of UTC at that moment. */
-export function zoneOffset(date: Date, zone: string): number {
+/** The wall-clock date and time in a zone, as the milliseconds they would be in UTC. */
+export function wallClock(date: Date, zone: string): number {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: zone,
     year: 'numeric',
@@ -33,11 +33,23 @@ export function zoneOffset(date: Date, zone: string): number {
     day: 'numeric',
     hour: 'numeric',
     minute: 'numeric',
+    second: 'numeric',
     hourCycle: 'h23',
   }).formatToParts(date)
   const part = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0)
-  const wall = Date.UTC(part('year'), part('month') - 1, part('day'), part('hour'), part('minute'))
-  return Math.round((wall - Math.floor(date.getTime() / 60_000) * 60_000) / 60_000)
+  return Date.UTC(
+    part('year'),
+    part('month') - 1,
+    part('day'),
+    part('hour'),
+    part('minute'),
+    part('second'),
+  )
+}
+
+/** Minutes the zone is ahead of UTC at that moment. */
+export function zoneOffset(date: Date, zone: string): number {
+  return Math.round((wallClock(date, zone) - date.getTime()) / 60_000)
 }
 
 /** The zone's offset from UTC as people write it: "UTC+1", "UTC+5:30", "UTC-5", "UTC". */

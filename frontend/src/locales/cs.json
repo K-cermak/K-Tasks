@@ -981,6 +981,7 @@
       "page": "Stránka",
       "screen": "Agenda",
       "clock": "Hodiny",
+      "countdown": "Odpočet",
       "weather": "Počasí"
     },
     "newDataset": "Nový dataset…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Zobrazit",
     "editList": "Upravit seznam",
     "editClock": "Upravit hodiny",
+    "editCountdown": "Upravit odpočet",
     "editWeather": "Upravit počasí",
     "clock": {
       "face": "Ciferník",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Moje",
       "zoneOther": "Jiné",
       "showZone": "Zobrazit časové pásmo"
+    },
+    "countdown": {
+      "days": "Jen dny",
+      "minutes": "I hodiny a minuty",
+      "seconds": "I sekundy",
+      "yearly": "Opakovat každý rok",
+      "showDate": "Zobrazit datum",
+      "passed": "Uplynulo"
     },
     "weather": {
       "place": "Místo",

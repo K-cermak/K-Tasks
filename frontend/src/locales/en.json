@@ -981,6 +981,7 @@
       "page": "Page",
       "screen": "Agenda",
       "clock": "Clock",
+      "countdown": "Countdown",
       "weather": "Weather"
     },
     "newDataset": "New dataset…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Show",
     "editList": "Edit list",
     "editClock": "Edit clock",
+    "editCountdown": "Edit countdown",
     "editWeather": "Edit weather",
     "clock": {
       "face": "Face",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Mine",
       "zoneOther": "Another",
       "showZone": "Show the time zone"
+    },
+    "countdown": {
+      "days": "Only days",
+      "minutes": "Hours and minutes too",
+      "seconds": "Seconds too",
+      "yearly": "Repeat every year",
+      "showDate": "Show the date",
+      "passed": "Elapsed"
     },
     "weather": {
       "place": "Place",

@@ -981,6 +981,7 @@
       "page": "Halaman",
       "screen": "Agenda",
       "clock": "Jam",
+      "countdown": "Hitung mundur",
       "weather": "Cuaca"
     },
     "newDataset": "Dataset baru…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Tampilkan",
     "editList": "Edit daftar",
     "editClock": "Edit jam",
+    "editCountdown": "Edit hitung mundur",
     "editWeather": "Edit cuaca",
     "clock": {
       "face": "Muka jam",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Milik saya",
       "zoneOther": "Lainnya",
       "showZone": "Tampilkan zona waktu"
+    },
+    "countdown": {
+      "days": "Hanya hari",
+      "minutes": "Jam dan menit juga",
+      "seconds": "Detik juga",
+      "yearly": "Ulangi setiap tahun",
+      "showDate": "Tampilkan tanggal",
+      "passed": "Telah berlalu"
     },
     "weather": {
       "place": "Tempat",

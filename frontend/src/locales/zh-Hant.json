@@ -981,6 +981,7 @@
       "page": "頁面",
       "screen": "行程",
       "clock": "時鐘",
+      "countdown": "倒數計時",
       "weather": "天氣"
     },
     "newDataset": "新增資料集…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "顯示",
     "editList": "編輯清單",
     "editClock": "編輯時鐘",
+    "editCountdown": "編輯倒數計時",
     "editWeather": "編輯天氣",
     "clock": {
       "face": "錶盤",
@@ -1049,6 +1051,14 @@
       "zoneMine": "我的",
       "zoneOther": "其他",
       "showZone": "顯示時區"
+    },
+    "countdown": {
+      "days": "僅天數",
+      "minutes": "包括小時和分鐘",
+      "seconds": "包括秒",
+      "yearly": "每年重複",
+      "showDate": "顯示日期",
+      "passed": "已過去"
     },
     "weather": {
       "place": "地點",

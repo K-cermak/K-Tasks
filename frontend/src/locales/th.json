@@ -981,6 +981,7 @@
       "page": "หน้า",
       "screen": "วาระ",
       "clock": "นาฬิกา",
+      "countdown": "นับถอยหลัง",
       "weather": "สภาพอากาศ"
     },
     "newDataset": "ชุดข้อมูลใหม่…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "แสดง",
     "editList": "แก้ไขรายการ",
     "editClock": "แก้ไขนาฬิกา",
+    "editCountdown": "แก้ไขการนับถอยหลัง",
     "editWeather": "แก้ไขสภาพอากาศ",
     "clock": {
       "face": "หน้าปัด",
@@ -1049,6 +1051,14 @@
       "zoneMine": "ของฉัน",
       "zoneOther": "อื่น",
       "showZone": "แสดงเขตเวลา"
+    },
+    "countdown": {
+      "days": "เฉพาะวัน",
+      "minutes": "รวมชั่วโมงและนาที",
+      "seconds": "รวมวินาทีด้วย",
+      "yearly": "ทำซ้ำทุกปี",
+      "showDate": "แสดงวันที่",
+      "passed": "ผ่านไปแล้ว"
     },
     "weather": {
       "place": "สถานที่",

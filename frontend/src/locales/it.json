@@ -981,6 +981,7 @@
       "page": "Pagina",
       "screen": "Agenda",
       "clock": "Orologio",
+      "countdown": "Conto alla rovescia",
       "weather": "Meteo"
     },
     "newDataset": "Nuovo dataset…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Mostra",
     "editList": "Modifica elenco",
     "editClock": "Modifica orologio",
+    "editCountdown": "Modifica conto alla rovescia",
     "editWeather": "Modifica meteo",
     "clock": {
       "face": "Quadrante",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Il mio",
       "zoneOther": "Un altro",
       "showZone": "Mostra il fuso orario"
+    },
+    "countdown": {
+      "days": "Solo giorni",
+      "minutes": "Anche ore e minuti",
+      "seconds": "Anche secondi",
+      "yearly": "Ripeti ogni anno",
+      "showDate": "Mostra la data",
+      "passed": "Tempo trascorso"
     },
     "weather": {
       "place": "Luogo",

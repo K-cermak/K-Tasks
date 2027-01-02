@@ -981,6 +981,7 @@
       "page": "Lapa",
       "screen": "Darba kārtība",
       "clock": "Pulkstenis",
+      "countdown": "Laika atskaite",
       "weather": "Laikapstākļi"
     },
     "newDataset": "Jauna datu kopa…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Rādīt",
     "editList": "Rediģēt sarakstu",
     "editClock": "Rediģēt pulksteni",
+    "editCountdown": "Rediģēt laika atskaiti",
     "editWeather": "Rediģēt laikapstākļus",
     "clock": {
       "face": "Ciparnīca",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Mana",
       "zoneOther": "Cita",
       "showZone": "Rādīt laika joslu"
+    },
+    "countdown": {
+      "days": "Tikai dienas",
+      "minutes": "Arī stundas un minūtes",
+      "seconds": "Arī sekundes",
+      "yearly": "Atkārtot katru gadu",
+      "showDate": "Rādīt datumu",
+      "passed": "Pagājis"
     },
     "weather": {
       "place": "Vieta",

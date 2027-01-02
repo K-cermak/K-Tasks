@@ -192,16 +192,16 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `page_id` | uuid | Immutable |
 | `column_id` | uuid | Mutable: moving a block |
 | `position` | string | Order within the column |
-| `kind` | string | Immutable: `dataset`, `screen`, `heading`, `text`, `link`, `image`, `divider`, `web`, `clock`, `weather` |
+| `kind` | string | Immutable: `dataset`, `screen`, `heading`, `text`, `link`, `image`, `divider`, `web`, `clock`, `weather`, `countdown` |
 | `height` | int or null | Pixels; null is the default for the kind (section 7) |
 | `dataset_id` | uuid | Dataset blocks; immutable |
 | view fields | | Dataset blocks: section 6.1 |
 | `text` | string | Heading blocks and the label of a divider, at most 200 characters |
-| `icon`, `color` | string | Heading blocks: an optional icon (empty for none) in a palette colour |
+| `icon`, `color` | string | Heading blocks: an optional icon (empty for none) in a palette colour. Countdown blocks: the icon of the header |
 | `style` | string | Divider blocks: `line` (a hairline) or `space` (empty space) |
 | `screen` | string | Screen blocks: `today`, `upcoming` or `starred` |
 | `body` | JSON | Text blocks: rich text as in item notes (section 4.5), at most 100 000 characters of JSON |
-| `title` | string | Link and web blocks, at most 200 characters; empty means the target's name or the address |
+| `title` | string | Link, web and countdown blocks, at most 200 characters; empty means the target's name, the address or "Countdown" |
 | `target` | JSON | Link blocks: `{"page": id}`, `{"dataset": id}` or `{"url": "https://…"}` |
 | `url` | string | Web blocks, `https://` only, at most 2048 characters |
 | `blob_hash`, `mime`, `image_width`, `image_height` | | Image blocks: the picture, stored like an attachment (section 9) |
@@ -214,7 +214,11 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `forecast` | bool | Weather blocks: the next five days under the current weather |
 | `unit` | string | Weather blocks: `c` or `f` |
 | `colored` | bool | Weather blocks: icons in palette colours rather than in `ink` |
-| `show_header` | bool | Dataset, screen, clock, weather and web blocks: whether the header shows while viewing; default true |
+| `show_header` | bool | Dataset, screen, clock, weather, web and countdown blocks: whether the header shows while viewing; default true |
+| `date` | string | Countdown blocks: `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`, floating; empty before one is chosen |
+| `precision` | string | Countdown blocks: `days`, `minutes` or `seconds` |
+| `yearly` | bool | Countdown blocks: whether the date comes back every year |
+| `show_date` | bool | Countdown blocks: whether the date shows under the count; default true |
 
 ### 4.2 Non-synced server tables
 
@@ -451,8 +455,8 @@ A page has two modes. It opens for viewing: the blocks show their content, and w
   A block alone in a single-column row has no "same column": above or below it means a new row.
 - **Widths.** A new column takes half the width of the column it was dropped beside (if that one is narrower than 4/12, half of the widest column instead); the other columns keep theirs. A column that loses its last block disappears and its width goes to the neighbour on its left (or right). Moving a block that is alone in its column within the same row moves the column with its width. Dragging the gap between two columns changes the ratio of those two in twelfths, showing it while dragging ("1 : 2").
 - **Without a pointer.** The block menu offers Move up, Move down and Move to a new row, so the layout can be changed from the keyboard and on touch.
-- **Adding.** "Add block" (in the page header, and at the end of the page; on an empty page also while viewing, where it switches to editing) opens a dialog with the ten kinds and the fields of the chosen one; the block goes to a new row at the end of the page. Adding a dataset block offers the existing datasets and "New dataset…".
-- **Header.** "Show header" in the menu of a dataset, screen, clock, weather or web block hides its header while viewing. Editing always shows it, and so does a block whose header is all it has to show (a missing dataset, weather turned off by an admin).
+- **Adding.** "Add block" (in the page header, and at the end of the page; on an empty page also while viewing, where it switches to editing) opens a dialog with the eleven kinds and the fields of the chosen one; the block goes to a new row at the end of the page. Adding a dataset block offers the existing datasets and "New dataset…".
+- **Header.** "Show header" in the menu of a dataset, screen, clock, weather, web or countdown block hides its header while viewing. Editing always shows it, and so does a block whose header is all it has to show (a missing dataset, weather turned off by an admin).
 - **Removing.** "Remove from page" in the block menu, with Undo. It never deletes the dataset.
 
 Layout changes are ops like any other (rows, columns and blocks are synced entities) and work offline.
@@ -500,6 +504,12 @@ The weather at one place, from Open-Meteo (free, without a key or an account), a
 `GET /weather?lat=…&lon=…` returns the current temperature, apparent temperature and weather code, and the date, weather code and lowest and highest temperature of today and the next five days, always in °C; the client converts. The server keeps each answer in memory for 30 minutes per place rounded to 0.01°, sends Open-Meteo nothing but the coordinates or the search text and the language, and answers only signed-in users. When Open-Meteo cannot be reached it answers 502 `weather_unavailable`; when an admin turned weather blocks off, 403 `weather_disabled`.
 
 Header: grip, the icon of the current weather, the place's name, menu. Body: centred in the room the forecast and the footer leave, the current temperature large with the icon and a short description of the weather code (clear, partly cloudy, cloudy, fog, drizzle, rain, freezing rain, snow, showers, thunderstorm), "Feels like" and today's high and low; with the forecast, the next five days in a row of weekday, icon, high and low. The client asks again every 30 minutes while the page is open and keeps the last answer on the device, so offline or when the service fails the block shows it with the time it was fetched. A footer line reads "Updated 14:30 · Open-Meteo", the attribution its licence asks for, linking to open-meteo.com. Default height 160 px, with the forecast 240 px. When an admin turns weather blocks off, the add dialog hides them and existing ones show only the place's name. (Decided by the owner on 2026-12-26.)
+
+### 7.12 Countdown block
+
+The time left until a date, from the device's clock, so it runs offline. Chosen when adding it and changed with Edit in its menu: a title, an icon and colour (from the picker of datasets; a new block starts with an hourglass in `graphite`), a date with an optional time, whether it counts only days, also hours and minutes, or also seconds, whether it repeats every year, and whether the date shows. Header: grip, the icon, the title, menu; with the header hidden the title stands above the count.
+
+The date is read in the profile's time zone, as due dates are, and without a time it means the start of the day. Counting only days compares calendar days: "42" over "days", and the words Tomorrow, Today and Yesterday for the nearest ones. Once the date has passed the block counts up ("12 days ago", or "Elapsed" above hours and minutes). A yearly one shows the first occurrence that is not before today, never one before the date itself, so it moves on the day after; 29 February falls on 28 February in other years. It sends no notification; reminders belong to items. Default height 220 px. (Decided by the owner on 2027-01-02.)
 
 ## 8. Datasets
 

@@ -981,6 +981,7 @@
       "page": "Side",
       "screen": "Agenda",
       "clock": "Klokke",
+      "countdown": "Nedtelling",
       "weather": "Vær"
     },
     "newDataset": "Nytt datasett…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Vis",
     "editList": "Rediger liste",
     "editClock": "Rediger klokke",
+    "editCountdown": "Rediger nedtelling",
     "editWeather": "Rediger vær",
     "clock": {
       "face": "Urskive",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Min",
       "zoneOther": "En annen",
       "showZone": "Vis tidssonen"
+    },
+    "countdown": {
+      "days": "Bare dager",
+      "minutes": "Også timer og minutter",
+      "seconds": "Også sekunder",
+      "yearly": "Gjenta hvert år",
+      "showDate": "Vis datoen",
+      "passed": "Forløpt"
     },
     "weather": {
       "place": "Sted",

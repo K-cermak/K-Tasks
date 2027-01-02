@@ -1,3 +1,5 @@
+import re
+from datetime import datetime
 from typing import Annotated, Any, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
@@ -48,6 +50,19 @@ def _check_zone(value: str) -> str:
 ZoneOrEmpty = Annotated[str, AfterValidator(_check_zone)]
 
 
+def _check_moment(value: str) -> str:
+    # fromisoformat also reads other spellings of a date, which the client would not.
+    if value and not re.fullmatch(r"[1-9]\d{3}-\d{2}-\d{2}(T\d{2}:\d{2})?", value, re.ASCII):
+        raise ValueError("invalid date")
+    if value:
+        datetime.fromisoformat(value)
+    return value
+
+
+# YYYY-MM-DD or YYYY-MM-DDTHH:MM, without a zone; empty before one is chosen.
+MomentOrEmpty = Annotated[str, AfterValidator(_check_moment)]
+
+
 class Op(BaseModel):
     op_id: Uuid
     entity: str = Field(max_length=32)
@@ -92,7 +107,7 @@ PropertyType = Literal[
 ]
 StatusGroup = Literal["todo", "progress", "done"]
 BlockKind = Literal[
-    "dataset", "screen", "heading", "text", "link", "image", "divider", "web", "clock", "weather"
+    "dataset", "screen", "heading", "text", "link", "image", "divider", "web", "clock", "weather", "countdown"
 ]
 Icon = Annotated[str, StringConstraints(max_length=64, pattern=r"^[a-z0-9-]*$")]
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
@@ -253,6 +268,10 @@ class BlockFields(ViewSettings):
     unit: Literal["c", "f"] = "c"
     colored: bool = False
     show_header: bool = True
+    date: MomentOrEmpty = ""
+    precision: Literal["days", "minutes", "seconds"] = "days"
+    yearly: bool = False
+    show_date: bool = True
 
 
 # Rows as a pull returns them: every column but the user and the field metadata.
@@ -387,6 +406,10 @@ class BlockRow(_Row, ViewRow):
     unit: str
     colored: bool
     show_header: bool
+    date: str
+    precision: str
+    yearly: bool
+    show_date: bool
 
 
 class Changes(BaseModel):

@@ -74,6 +74,58 @@ test('a clock block shows the time, digital or analog, with seconds and in anoth
   await expect(clock.getByTestId('clock-date')).toBeVisible()
 })
 
+test('a countdown block counts the days to a date, and up once it has passed', async ({
+  browser,
+}) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  // The profile is in UTC, and so are these days.
+  const day = (offset: number) =>
+    new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10)
+  await overview(page)
+  await addBlock(page, 'countdown', async () => {
+    await expect(page.getByTestId('add-block-submit')).toBeDisabled()
+    await page.getByTestId('countdown-title-input').fill('Final exam')
+    await page.getByTestId('countdown-date-input').fill(day(42))
+  })
+  const block = page.locator('[data-kind=countdown]')
+  const count = block.getByTestId('countdown-count')
+  await expect(block.getByTestId('countdown-title')).toHaveText('Final exam')
+  await expect(count).toHaveText('42days')
+  await expect(block.getByTestId('countdown-date')).toContainText(day(42).slice(0, 4))
+
+  const edit = async (change: () => Promise<void>) => {
+    await block.getByTestId('block-menu').click()
+    await page.getByRole('menuitem', { name: 'Edit countdown' }).click()
+    await change()
+    await page.getByTestId('add-block-submit').click()
+  }
+  await edit(() => page.getByTestId('countdown-date-input').fill(day(1)))
+  await expect(count).toHaveText('Tomorrow')
+  await edit(async () => {
+    await page.getByTestId('countdown-date-input').fill(day(-12))
+    await page.getByTestId('countdown-show-date').click()
+  })
+  await expect(count).toHaveText('12days ago')
+  await expect(block.getByTestId('countdown-date')).toHaveCount(0)
+  await edit(() => page.getByTestId('countdown-yearly').click())
+  await expect(count).toHaveText(/^35[34]days$/)
+
+  await edit(async () => {
+    await page.getByTestId('countdown-date-input').fill(day(3))
+    await page.getByTestId('countdown-time-input').fill('12:00')
+    await page.getByRole('radio', { name: 'Seconds too' }).click()
+  })
+  await expect(count).toHaveText(/^[23]days\d+hr\d+min\d+sec$/)
+  const first = await count.textContent()
+  await expect(count).not.toHaveText(first!, { timeout: 3000 })
+
+  // Without the header the title moves above the count.
+  await block.getByTestId('block-menu').click()
+  await page.getByTestId('show-header').click()
+  await page.getByTestId('edit-done').click()
+  await expect(block.getByTestId('countdown-title')).toHaveText('Final exam')
+})
+
 test('a weather block finds its place by name, shows the forecast and keeps the last weather', async ({
   browser,
 }) => {

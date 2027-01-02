@@ -981,6 +981,7 @@
       "page": "Puslapis",
       "screen": "Darbotvarkė",
       "clock": "Laikrodis",
+      "countdown": "Atgalinis skaičiavimas",
       "weather": "Orai"
     },
     "newDataset": "Naujas duomenų rinkinys…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Rodyti",
     "editList": "Redaguoti sąrašą",
     "editClock": "Redaguoti laikrodį",
+    "editCountdown": "Redaguoti atgalinį skaičiavimą",
     "editWeather": "Redaguoti orus",
     "clock": {
       "face": "Ciferblatas",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Mano",
       "zoneOther": "Kita",
       "showZone": "Rodyti laiko juostą"
+    },
+    "countdown": {
+      "days": "Tik dienos",
+      "minutes": "Ir valandos bei minutės",
+      "seconds": "Ir sekundės",
+      "yearly": "Kartoti kasmet",
+      "showDate": "Rodyti datą",
+      "passed": "Praėjo"
     },
     "weather": {
       "place": "Vieta",

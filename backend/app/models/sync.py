@@ -154,7 +154,7 @@ class Column(Synced, Base):
 
 
 class Block(Synced, ViewFields, Base):
-    """One table for the ten kinds; the fields a kind does not use keep their defaults (SPEC 4.1)."""
+    """One table for the eleven kinds; the fields a kind does not use keep their defaults (SPEC 4.1)."""
 
     __tablename__ = "blocks"
     __table_args__ = _indexes("blocks", "page_id", "column_id", "dataset_id")
@@ -162,7 +162,7 @@ class Block(Synced, ViewFields, Base):
     page_id: Mapped[str] = mapped_column(String(36))
     column_id: Mapped[str] = mapped_column(String(36))
     position: Mapped[str] = mapped_column(String(128))
-    kind: Mapped[str] = mapped_column(String(8))
+    kind: Mapped[str] = mapped_column(String(16))
     height: Mapped[int | None]
     dataset_id: Mapped[str | None] = mapped_column(String(36))
     text: Mapped[str]
@@ -188,6 +188,10 @@ class Block(Synced, ViewFields, Base):
     unit: Mapped[str] = mapped_column(String(1))
     colored: Mapped[bool]
     show_header: Mapped[bool]
+    date: Mapped[str] = mapped_column(String(16))
+    precision: Mapped[str] = mapped_column(String(8))
+    yearly: Mapped[bool]
+    show_date: Mapped[bool]
 
 
 SYNCED_MODELS = (Dataset, Property, Option, Item, Attachment, Page, Row, Column, Block)

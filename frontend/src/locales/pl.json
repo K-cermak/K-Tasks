@@ -981,6 +981,7 @@
       "page": "Strona",
       "screen": "Agenda",
       "clock": "Zegar",
+      "countdown": "Odliczanie",
       "weather": "Pogoda"
     },
     "newDataset": "Nowy zbiór danych…",
@@ -1039,6 +1040,7 @@
     "screenLabel": "Pokaż",
     "editList": "Edytuj listę",
     "editClock": "Edytuj zegar",
+    "editCountdown": "Edytuj odliczanie",
     "editWeather": "Edytuj pogodę",
     "clock": {
       "face": "Tarcza",
@@ -1049,6 +1051,14 @@
       "zoneMine": "Moja",
       "zoneOther": "Inna",
       "showZone": "Pokazuj strefę czasową"
+    },
+    "countdown": {
+      "days": "Tylko dni",
+      "minutes": "Także godziny i minuty",
+      "seconds": "Także sekundy",
+      "yearly": "Powtarzaj co roku",
+      "showDate": "Pokazuj datę",
+      "passed": "Minęło"
     },
     "weather": {
       "place": "Miejsce",
