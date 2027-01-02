@@ -241,6 +241,42 @@ test('a table footer without calculations stays empty until the pointer is over 
   await expect(add).toHaveCSS('opacity', '1')
 })
 
+test('the first column of a table stays in place, unless the view turns that off', async ({
+  browser,
+}) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await page.setViewportSize({ width: 800, height: 800 })
+  await newDataset(page, 'books', 'Books')
+  await addInList(page, 'Dune')
+  await layout(page, 'Table')
+  /** How far the title is from the edge of the table once the others are scrolled. */
+  const offset = () =>
+    page.getByTestId('table-layout').evaluate((table) => {
+      table.scrollLeft = 200
+
+      const edge = table.getBoundingClientRect().left
+      const at = (cell: Element) => Math.round(cell.getBoundingClientRect().left - edge)
+      return [
+        at(table.querySelector('[role=columnheader]')!),
+        at(table.querySelector('[data-title=Dune] > div')!),
+      ]
+    })
+  const toggle = async () => {
+    await page.getByTestId('tool-options').click()
+    await page.getByTestId('freeze-title').click()
+    await page.keyboard.press('Escape')
+  }
+  const frozen = await offset()
+  expect(Math.min(...frozen)).toBeGreaterThanOrEqual(0)
+  await toggle()
+  await expect.poll(offset).toEqual(frozen.map((left) => left - 200))
+  await expect(page.getByTestId('sync-status')).toHaveAttribute('data-state', 'synced')
+  await page.reload()
+  await expect.poll(offset).toEqual(frozen.map((left) => left - 200))
+  await toggle()
+  await expect.poll(offset).toEqual(frozen)
+})
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 

@@ -831,6 +831,7 @@
     "options": {
       "button": "Asetukset",
       "showDone": "Näytä valmiit kohteet",
+      "freezeTitle": "Kiinnitä ensimmäinen sarake",
       "cardSize": "Kortin koko",
       "sizes": {
         "small": "Pieni",

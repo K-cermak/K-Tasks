@@ -831,6 +831,7 @@
     "options": {
       "button": "Alternativ",
       "showDone": "Visa klara poster",
+      "freezeTitle": "Lås den första kolumnen",
       "cardSize": "Kortstorlek",
       "sizes": {
         "small": "Liten",

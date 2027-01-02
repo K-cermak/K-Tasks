@@ -3,7 +3,7 @@ import type { ViewSettings } from '@/composables/useView'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import UiSegmented from '@/components/ui/UiSegmented.vue'
 
-/** The other settings of a view: done items shown, and the cards of a board or gallery (6.1). */
+/** The other settings of a view: done items shown, the title column of a table and the cards of a board or gallery (6.1). */
 defineProps<{ view: ViewSettings }>()
 const emit = defineEmits<{ update: [fields: Record<string, unknown>] }>()
 </script>
@@ -17,6 +17,14 @@ const emit = defineEmits<{ update: [fields: Record<string, unknown>] }>()
         @update:model-value="(value) => emit('update', { show_done: value === true })"
       />
       {{ $t('views.options.showDone') }}
+    </label>
+    <label v-if="view.layout === 'table'" class="flex min-h-9 cursor-pointer items-center gap-3">
+      <UiCheckbox
+        :model-value="view.freeze_title !== false"
+        data-testid="freeze-title"
+        @update:model-value="(value) => emit('update', { freeze_title: value === true })"
+      />
+      {{ $t('views.options.freezeTitle') }}
     </label>
     <template v-if="view.layout === 'board' || view.layout === 'gallery'">
       <div class="ui-field">

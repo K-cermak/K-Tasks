@@ -831,6 +831,7 @@
     "options": {
       "button": "Opzioni",
       "showDone": "Mostra gli elementi fatti",
+      "freezeTitle": "Blocca la prima colonna",
       "cardSize": "Dimensione delle schede",
       "sizes": {
         "small": "Piccola",

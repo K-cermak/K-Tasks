@@ -831,6 +831,7 @@
     "options": {
       "button": "Indstillinger",
       "showDone": "Vis færdige elementer",
+      "freezeTitle": "Fastgør første kolonne",
       "cardSize": "Kortstørrelse",
       "sizes": {
         "small": "Lille",

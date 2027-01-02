@@ -831,6 +831,7 @@
     "options": {
       "button": "Options",
       "showDone": "Show done items",
+      "freezeTitle": "Freeze the first column",
       "cardSize": "Card size",
       "sizes": {
         "small": "Small",

@@ -831,6 +831,7 @@
     "options": {
       "button": "Optionen",
       "showDone": "Erledigte Einträge anzeigen",
+      "freezeTitle": "Erste Spalte fixieren",
       "cardSize": "Kartengröße",
       "sizes": {
         "small": "Klein",

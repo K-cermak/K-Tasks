@@ -831,6 +831,7 @@
     "options": {
       "button": "گزینه‌ها",
       "showDone": "نمایش موارد انجام‌شده",
+      "freezeTitle": "ثابت نگه داشتن ستون اول",
       "cardSize": "اندازه کارت",
       "sizes": {
         "small": "کوچک",

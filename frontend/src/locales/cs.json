@@ -831,6 +831,7 @@
     "options": {
       "button": "Možnosti",
       "showDone": "Zobrazit hotové položky",
+      "freezeTitle": "Ukotvit první sloupec",
       "cardSize": "Velikost karet",
       "sizes": {
         "small": "Malé",

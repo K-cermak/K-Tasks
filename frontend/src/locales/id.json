@@ -831,6 +831,7 @@
     "options": {
       "button": "Opsi",
       "showDone": "Tampilkan item selesai",
+      "freezeTitle": "Bekukan kolom pertama",
       "cardSize": "Ukuran kartu",
       "sizes": {
         "small": "Kecil",

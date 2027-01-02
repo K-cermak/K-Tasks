@@ -831,6 +831,7 @@
     "options": {
       "button": "विकल्प",
       "showDone": "पूरे आइटम दिखाएं",
+      "freezeTitle": "पहला कॉलम फ़्रीज़ करें",
       "cardSize": "कार्ड का आकार",
       "sizes": {
         "small": "छोटा",

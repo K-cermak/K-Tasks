@@ -47,6 +47,7 @@ const VIEW_FIELDS = [
   'calcs',
   'show_done',
   'done_last',
+  'freeze_title',
   'card',
 ] as const
 

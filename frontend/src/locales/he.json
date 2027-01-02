@@ -831,6 +831,7 @@
     "options": {
       "button": "אפשרויות",
       "showDone": "הצגת פריטים שבוצעו",
+      "freezeTitle": "הקפאת העמודה הראשונה",
       "cardSize": "גודל הכרטיס",
       "sizes": {
         "small": "קטן",

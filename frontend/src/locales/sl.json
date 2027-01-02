@@ -831,6 +831,7 @@
     "options": {
       "button": "Možnosti",
       "showDone": "Prikaži končane elemente",
+      "freezeTitle": "Zamrzni prvi stolpec",
       "cardSize": "Velikost kartic",
       "sizes": {
         "small": "Majhne",

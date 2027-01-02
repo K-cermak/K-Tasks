@@ -831,6 +831,7 @@
     "options": {
       "button": "Opcions",
       "showDone": "Mostra els elements fets",
+      "freezeTitle": "Immobilitza la primera columna",
       "cardSize": "Mida de les targetes",
       "sizes": {
         "small": "Petita",

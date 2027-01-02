@@ -831,6 +831,7 @@
     "options": {
       "button": "Opcje",
       "showDone": "Pokaż ukończone elementy",
+      "freezeTitle": "Zablokuj pierwszą kolumnę",
       "cardSize": "Rozmiar kart",
       "sizes": {
         "small": "Małe",

@@ -831,6 +831,7 @@
     "options": {
       "button": "Opções",
       "showDone": "Mostrar itens concluídos",
+      "freezeTitle": "Congelar a primeira coluna",
       "cardSize": "Tamanho do cartão",
       "sizes": {
         "small": "Pequeno",

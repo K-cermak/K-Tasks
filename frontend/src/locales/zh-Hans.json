@@ -831,6 +831,7 @@
     "options": {
       "button": "选项",
       "showDone": "显示已完成的条目",
+      "freezeTitle": "冻结第一列",
       "cardSize": "卡片大小",
       "sizes": {
         "small": "小",

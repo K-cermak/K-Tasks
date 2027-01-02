@@ -831,6 +831,7 @@
     "options": {
       "button": "ตัวเลือก",
       "showDone": "แสดงรายการที่เสร็จแล้ว",
+      "freezeTitle": "ตรึงคอลัมน์แรก",
       "cardSize": "ขนาดการ์ด",
       "sizes": {
         "small": "เล็ก",

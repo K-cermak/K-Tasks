@@ -86,15 +86,19 @@ interface Column {
   width: number
 }
 
+/** The title column stays over the others while they scroll, unless the view turns that off. */
+const frozen = computed(() => props.view.freeze_title !== false)
+const titleCell = computed(() => (frozen.value ? 'sticky start-0 z-[1]' : 'relative'))
+
 const columns = computed<Column[]>(() => {
   const byId = new Map(props.data.properties.value.map((p) => [p.id, p]))
   const width = (id: string, saved: number | null | undefined, type: string) =>
     dragging.value[id] ?? saved ?? DEFAULT_WIDTH[type] ?? 180
   const title = props.view.props.find((p) => p.id === 'title')
-  // On a phone the fixed title column leaves room for the others to scroll past (SPEC 6.3).
+  // On a phone a frozen title column leaves room for the others to scroll past (SPEC 6.3).
   const titleWidth = width('title', title?.width, 'title')
   const list: Column[] = [
-    { id: 'title', width: phone.value ? Math.min(titleWidth, 160) : titleWidth },
+    { id: 'title', width: phone.value && frozen.value ? Math.min(titleWidth, 160) : titleWidth },
   ]
   for (const entry of props.view.props) {
     const property = byId.get(entry.id)
@@ -481,8 +485,8 @@ const cell = 'shrink-0 border-e border-line'
         role="row"
       >
         <div
-          class="sticky start-0 z-[1] flex items-center gap-2 bg-bg px-2.5"
-          :class="cell"
+          class="flex items-center gap-2 bg-bg px-2.5"
+          :class="[cell, titleCell]"
           :style="{ width: `${columns[0]!.width}px` }"
           role="columnheader"
         >
@@ -593,7 +597,7 @@ const cell = 'shrink-0 border-e border-line'
               </div>
             </template>
             <template v-else-if="row.entry.kind === 'new'">
-              <div class="sticky start-0 h-full" role="gridcell">
+              <div class="h-full" :class="frozen && 'sticky start-0'" role="gridcell">
                 <button
                   type="button"
                   class="flex h-full cursor-pointer items-center gap-1.5 bg-bg px-2.5 text-label text-muted hover:text-ink"
@@ -623,9 +627,10 @@ const cell = 'shrink-0 border-e border-line'
                 :data-title="entry.item.title"
               >
                 <div
-                  class="sticky start-0 z-[1] flex items-center gap-2 bg-inherit pe-1"
+                  class="flex items-center gap-2 bg-inherit pe-1"
                   :class="[
                     cell,
+                    titleCell,
                     entry.sub ? 'ps-8' : 'ps-2.5',
                     active?.row === entry.item.id &&
                       active.col === 0 &&
@@ -739,8 +744,8 @@ const cell = 'shrink-0 border-e border-line'
         role="row"
       >
         <div
-          class="sticky start-0 z-[1] bg-bg"
-          :class="[cell, !footerLines && 'border-e-transparent']"
+          class="bg-bg"
+          :class="[cell, titleCell, !footerLines && 'border-e-transparent']"
           :style="{ width: `${columns[0]!.width}px` }"
           role="gridcell"
         >

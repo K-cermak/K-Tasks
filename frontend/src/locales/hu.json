@@ -831,6 +831,7 @@
     "options": {
       "button": "Beállítások",
       "showDone": "Kész elemek megjelenítése",
+      "freezeTitle": "Első oszlop rögzítése",
       "cardSize": "Kártyaméret",
       "sizes": {
         "small": "Kicsi",

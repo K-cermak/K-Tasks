@@ -831,6 +831,7 @@
     "options": {
       "button": "Seçenekler",
       "showDone": "Tamamlanan öğeleri göster",
+      "freezeTitle": "İlk sütunu dondur",
       "cardSize": "Kart boyutu",
       "sizes": {
         "small": "Küçük",

@@ -41,6 +41,7 @@ function viewDefaults() {
     calcs: {},
     show_done: true,
     done_last: true,
+    freeze_title: true,
     card: { size: 'medium', cover: true },
   }
 }

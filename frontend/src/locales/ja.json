@@ -831,6 +831,7 @@
     "options": {
       "button": "オプション",
       "showDone": "完了したアイテムを表示",
+      "freezeTitle": "最初の列を固定",
       "cardSize": "カードのサイズ",
       "sizes": {
         "small": "小",

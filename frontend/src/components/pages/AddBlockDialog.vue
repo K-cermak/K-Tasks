@@ -338,9 +338,17 @@ function fields(): Record<string, unknown> {
       // The block starts from the dataset's own view, in the chosen layout.
       const view = dataset
         ? Object.fromEntries(
-            ['filter', 'sorts', 'group', 'props', 'calcs', 'show_done', 'done_last', 'card'].map(
-              (f) => [f, dataset[f as keyof typeof dataset]],
-            ),
+            [
+              'filter',
+              'sorts',
+              'group',
+              'props',
+              'calcs',
+              'show_done',
+              'done_last',
+              'freeze_title',
+              'card',
+            ].map((f) => [f, dataset[f as keyof typeof dataset]]),
           )
         : {}
       return { kind: 'dataset', dataset_id: datasetId.value, ...view, layout: layout.value }

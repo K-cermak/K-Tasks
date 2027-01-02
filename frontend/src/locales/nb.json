@@ -831,6 +831,7 @@
     "options": {
       "button": "Alternativer",
       "showDone": "Vis ferdige elementer",
+      "freezeTitle": "Frys første kolonne",
       "cardSize": "Kortstørrelse",
       "sizes": {
         "small": "Liten",

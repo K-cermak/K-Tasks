@@ -831,6 +831,7 @@
     "options": {
       "button": "Parinktys",
       "showDone": "Rodyti atliktus įrašus",
+      "freezeTitle": "Užfiksuoti pirmą stulpelį",
       "cardSize": "Kortelių dydis",
       "sizes": {
         "small": "Mažas",

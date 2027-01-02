@@ -831,6 +831,7 @@
     "options": {
       "button": "Mogućnosti",
       "showDone": "Prikaži gotove stavke",
+      "freezeTitle": "Zamrzni prvi stupac",
       "cardSize": "Veličina kartice",
       "sizes": {
         "small": "Mala",

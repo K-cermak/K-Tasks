@@ -1290,6 +1290,8 @@ export interface components {
             show_done: boolean;
             /** Done Last */
             done_last: boolean;
+            /** Freeze Title */
+            freeze_title: boolean;
             /** Card */
             card: {
                 [key: string]: unknown;
@@ -1627,6 +1629,8 @@ export interface components {
             show_done: boolean;
             /** Done Last */
             done_last: boolean;
+            /** Freeze Title */
+            freeze_title: boolean;
             /** Card */
             card: {
                 [key: string]: unknown;

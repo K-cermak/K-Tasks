@@ -45,6 +45,7 @@ class ViewFields:
     calcs: Mapped[Json] = mapped_column(JSON)
     show_done: Mapped[bool]
     done_last: Mapped[bool]
+    freeze_title: Mapped[bool]
     card: Mapped[Json] = mapped_column(JSON)
 
 

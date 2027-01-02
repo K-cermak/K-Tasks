@@ -831,6 +831,7 @@
     "options": {
       "button": "Opciones",
       "showDone": "Mostrar elementos hechos",
+      "freezeTitle": "Inmovilizar la primera columna",
       "cardSize": "Tamaño de tarjeta",
       "sizes": {
         "small": "Pequeño",

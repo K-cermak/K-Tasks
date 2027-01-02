@@ -831,6 +831,7 @@
     "options": {
       "button": "Opcijas",
       "showDone": "Rādīt pabeigtos ierakstus",
+      "freezeTitle": "Iesaldēt pirmo kolonnu",
       "cardSize": "Kartīšu izmērs",
       "sizes": {
         "small": "Mazs",

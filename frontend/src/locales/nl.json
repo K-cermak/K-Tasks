@@ -831,6 +831,7 @@
     "options": {
       "button": "Opties",
       "showDone": "Afgeronde items tonen",
+      "freezeTitle": "Eerste kolom vastzetten",
       "cardSize": "Kaartgrootte",
       "sizes": {
         "small": "Klein",

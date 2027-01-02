@@ -831,6 +831,7 @@
     "options": {
       "button": "Možnosti",
       "showDone": "Zobraziť hotové položky",
+      "freezeTitle": "Ukotviť prvý stĺpec",
       "cardSize": "Veľkosť kariet",
       "sizes": {
         "small": "Malé",

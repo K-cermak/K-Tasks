@@ -145,6 +145,7 @@ class ViewSettings(_Fields):
     calcs: Calcs = {}
     show_done: bool = True
     done_last: bool = True
+    freeze_title: bool = True
     card: Card = Field(default_factory=default_card)
 
 
@@ -314,6 +315,7 @@ class ViewRow(BaseModel):
     calcs: dict[str, Any]
     show_done: bool
     done_last: bool
+    freeze_title: bool
     card: dict[str, Any]
 
 

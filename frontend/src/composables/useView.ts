@@ -21,6 +21,8 @@ export interface ViewSettings {
   calcs: Record<string, Calc>
   show_done: boolean
   done_last: boolean
+  /** Missing in rows synced before the setting existed, which means on. */
+  freeze_title?: boolean
   card: { size: 'small' | 'medium' | 'large'; cover: boolean }
 }
 

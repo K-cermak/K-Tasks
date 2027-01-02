@@ -831,6 +831,7 @@
     "options": {
       "button": "Tùy chọn",
       "showDone": "Hiện mục đã xong",
+      "freezeTitle": "Cố định cột đầu tiên",
       "cardSize": "Kích thước thẻ",
       "sizes": {
         "small": "Nhỏ",

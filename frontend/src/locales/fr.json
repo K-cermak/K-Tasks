@@ -831,6 +831,7 @@
     "options": {
       "button": "Options",
       "showDone": "Afficher les éléments terminés",
+      "freezeTitle": "Figer la première colonne",
       "cardSize": "Taille des cartes",
       "sizes": {
         "small": "Petite",

@@ -305,7 +305,7 @@ The server checks the shape and the size of these fields and rejects anything el
   - `group`: null or `{"prop": id, "by": b, "hide_empty": bool, "hidden": [keys]}`; `by` is `option`, `status_group`, `day`, `week`, `month`, `year` or `due` (Overdue, Today, Tomorrow, This week, Later, No date); `hidden` lists the groups (option IDs, `none`, …) left out, which the board uses for hidden columns. The board's columns are its grouping.
   - `props`: the visible properties in order, `[{"id": id, "width": px | null}]`; `id` may be `title` to keep the width of the title column.
   - `calcs`: `{id: calc}` for property IDs and `title`, `calc` one of `count_all`, `count_values`, `count_empty`, `count_unique`, `percent_empty`, `percent_not_empty`, `sum`, `average`, `median`, `min`, `max`, `range`, `earliest`, `latest`, `date_range`, `checked`, `unchecked`, `percent_checked`, `percent_done`.
-  - `show_done`, `done_last`: bool. `card`: `{"size": "small" | "medium" | "large", "cover": bool}`.
+  - `show_done`, `done_last`, `freeze_title`: bool. `card`: `{"size": "small" | "medium" | "large", "cover": bool}`.
 - **`reminders`** (items) and **`default_reminders`** (datasets): at most 10 entries. `{"before": minutes}` (0 to 40 320) applies to a due value with a time; `{"days": n, "at": "HH:MM"}` (0 to 28 days before) to a date-only one. Entries of the other kind stay stored but do not fire, so switching a due value between the two forms and back keeps them.
 
 ### 4.9 Comparing names
@@ -406,6 +406,7 @@ A view is the way a dataset block, or a dataset's own screen, shows the dataset.
 | `calcs` | Calculation per property: table footer, group headers, board column footers |
 | `show_done` | Whether done items are shown (the list layout keeps them in its Done section) |
 | `done_last` | Done items after the others when sorting |
+| `freeze_title` | Tables: whether the title column stays in place while the others scroll sideways; on by default |
 | `card` | Gallery and board: size (small, medium, large), whether to show the cover |
 
 The client evaluates views with pure functions in `frontend/src/query/` (no Vue, no Dexie), unit-tested in depth.
@@ -423,7 +424,7 @@ Due dates read "Today", "Tomorrow", "Yesterday" or a short date, in `danger` whe
 
 ### 6.3 Table layout
 
-A header row and the title column stay in place while scrolling. Columns can be resized and reordered by dragging; widths are saved in `props`. Cells are edited in place: text and numbers by typing, which a click in the cell starts with the cursor where it landed, the other types in a small editor (popover on desktop, bottom sheet on phones). Keyboard: arrow keys move between cells, Enter edits, Escape cancels, Tab moves on, Space toggles a checkbox, typing starts editing. The marked cell is cleared when the focus leaves the table. Pasting several lines into the title column creates items. A "New" row at the end of each group; group headers stay in place while their rows scroll; a footer with the calculations. Rows are virtualised (section 14). On phones the table scrolls sideways with the title column fixed.
+A header row stays in place while scrolling, and so does the title column unless `freeze_title` is off ("Freeze the first column" in the options of a table). Columns can be resized and reordered by dragging; widths are saved in `props`. Cells are edited in place: text and numbers by typing, which a click in the cell starts with the cursor where it landed, the other types in a small editor (popover on desktop, bottom sheet on phones). Keyboard: arrow keys move between cells, Enter edits, Escape cancels, Tab moves on, Space toggles a checkbox, typing starts editing. The marked cell is cleared when the focus leaves the table. Pasting several lines into the title column creates items. A "New" row at the end of each group; group headers stay in place while their rows scroll; a footer with the calculations. Rows are virtualised (section 14). On phones the table scrolls sideways too, and a frozen title column is at most 160 px wide there.
 
 ### 6.4 Board layout
 
