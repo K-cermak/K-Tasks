@@ -145,6 +145,7 @@ defineExpose({ dataset })
         :view-key="`block:${block.id}`"
         :open-id="(route.query.item as string | undefined) ?? null"
         :height="height"
+        :fixed-calcs="!editing"
         :scroller="stretch ? null : body"
         @open="open"
         @update="updateView"

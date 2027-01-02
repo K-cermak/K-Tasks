@@ -16,6 +16,8 @@ const props = defineProps<{
   calc: string | undefined
   result: CalcResult | undefined
   hasDone: boolean
+  /** Only shows the result. */
+  fixed?: boolean
 }>()
 const emit = defineEmits<{ set: [calc: string | null] }>()
 
@@ -26,7 +28,17 @@ const text = computed(() =>
 </script>
 
 <template>
+  <div
+    v-if="fixed"
+    class="flex h-full items-center justify-end gap-1.5 px-2.5 text-meta text-muted"
+  >
+    <template v-if="calc">
+      <span>{{ $t(`views.calcs.${calc}`) }}</span>
+      <b class="font-medium text-ink tabular-nums">{{ text }}</b>
+    </template>
+  </div>
   <UiMenu
+    v-else
     :label="$t('views.calc.for', { name: property?.name ?? $t('properties.titleName') })"
     trigger-class="flex h-full w-full cursor-pointer items-center justify-end gap-1.5 px-2.5 text-meta text-muted hover:text-ink"
   >

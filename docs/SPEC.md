@@ -463,7 +463,7 @@ Layout changes are ops like any other (rows, columns and blocks are synced entit
 
 ### 7.3 Dataset block
 
-Header: grip, the dataset's icon and name (a link to its screen), and while viewing a short summary of the view (layout, filter, grouping) in `muted`; while editing the tools take its place: Filter, Sort, Group, Properties and a menu (layout, show done, card size, open the dataset, duplicate the block, move, remove). The tools open popovers on desktop and one bottom sheet on phones. The body is the layout of section 6 with the block's own view settings. Default height: 420 px. The same dataset may appear in any number of blocks, on one page or many, each with its own settings.
+Header: grip, the dataset's icon and name (a link to its screen), and while viewing a short summary of the view (layout, filter, grouping) in `muted`; a table's calculations are chosen only while editing, and while viewing its footer shows the results, or is left out when there are none; while editing the tools take its place: Filter, Sort, Group, Properties and a menu (layout, show done, card size, open the dataset, duplicate the block, move, remove). The tools open popovers on desktop and one bottom sheet on phones. The body is the layout of section 6 with the block's own view settings. Default height: 420 px. The same dataset may appear in any number of blocks, on one page or many, each with its own settings.
 
 When the block's dataset is in the trash, the block shows its name with "In the trash" and a Restore action; archived, it shows "Archived" and a link to it.
 

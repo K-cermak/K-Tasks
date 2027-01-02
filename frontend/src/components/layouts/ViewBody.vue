@@ -14,6 +14,8 @@ defineProps<{
   openId?: string | null
   /** The height a table scrolls within, as a block gives it. */
   height?: number
+  /** Shows the calculations of a table without the menus that change them. */
+  fixedCalcs?: boolean
   /** The element the other layouts scroll in, as a block on a page. */
   scroller?: HTMLElement | null
 }>()
@@ -34,6 +36,7 @@ const list = defineModel<{ focusAdd: () => void } | null>('list', { default: nul
     :view-key="viewKey"
     :open-id="openId"
     :height="height"
+    :fixed-calcs="fixedCalcs"
     @open="(id) => emit('open', id)"
     @update="(fields) => emit('update', fields)"
     @edit-property="(id) => emit('editProperty', id)"

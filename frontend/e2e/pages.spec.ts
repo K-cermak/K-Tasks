@@ -521,3 +521,30 @@ test('a second item takes the place of the open one, and closing once closes the
   await expect(detail).toHaveCount(0)
   await expect(page.getByTestId('dataset-title')).toHaveText('Books')
 })
+
+test('the calculations of a table are chosen only while the page is edited', async ({
+  browser,
+}) => {
+  const { page } = await signedIn(browser, await newUser(browser))
+  await page.getByTestId('drawer').getByRole('link', { name: 'Overview' }).click()
+  await page.getByTestId('add-row').fill('Water the plants')
+  await page.getByTestId('add-row').press('Enter')
+  await editPage(page)
+  const tasks = block(page, 'My tasks')
+  await tasks.getByTestId('tool-options').click()
+  await page.getByRole('radio', { name: 'Table' }).click()
+  await page.keyboard.press('Escape')
+  const calculate = tasks.getByText('Calculate', { exact: true })
+  await expect(calculate.first()).toBeAttached()
+  await page.getByTestId('edit-done').click()
+  await expect(tasks.getByTestId('table-layout')).toBeVisible()
+  await expect(calculate).toHaveCount(0)
+
+  await editPage(page)
+  await calculate.first().click()
+  await page.getByRole('menuitem', { name: 'Count', exact: true }).click()
+  await page.getByTestId('edit-done').click()
+  await expect(tasks.getByText('Count', { exact: true })).toBeVisible()
+  await expect(tasks.getByRole('button', { name: /Calculation/ })).toHaveCount(0)
+  await expect(calculate).toHaveCount(0)
+})

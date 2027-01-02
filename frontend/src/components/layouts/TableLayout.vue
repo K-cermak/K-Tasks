@@ -47,6 +47,8 @@ const props = defineProps<{
   openId?: string | null
   /** The height to scroll within; by default down to the bottom of the window. */
   height?: number
+  /** Only the chosen calculations, without the menus to change them. */
+  fixedCalcs?: boolean
 }>()
 const emit = defineEmits<{
   open: [id: string]
@@ -731,6 +733,7 @@ const cell = 'shrink-0 border-e border-line'
 
       <!-- Footer with the calculations. -->
       <div
+        v-if="footerLines || !fixedCalcs"
         class="group/footer sticky bottom-0 z-[3] flex h-9 border-t border-line bg-bg"
         role="row"
       >
@@ -746,6 +749,7 @@ const cell = 'shrink-0 border-e border-line'
             :calc="view.calcs.title"
             :result="calcResults.title"
             :has-done="hasDone"
+            :fixed="fixedCalcs"
             @set="(calc) => setCalc('title', calc)"
           />
         </div>
@@ -762,6 +766,7 @@ const cell = 'shrink-0 border-e border-line'
             :calc="view.calcs[column.id]"
             :result="calcResults[column.id]"
             :has-done="hasDone"
+            :fixed="fixedCalcs"
             @set="(calc) => setCalc(column.id, calc)"
           />
         </div>
