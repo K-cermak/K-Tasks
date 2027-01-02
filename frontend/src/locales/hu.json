@@ -118,6 +118,11 @@
       "label": "Időjárás-blokkok engedélyezése az oldalakon",
       "hint": "A szerver az Open-Meteótól kéri le az időjárást, és csak a helyeket küldi el neki. Kikapcsolva a meglévő időjárás-blokkok csak a helyüket mutatják."
     },
+    "calendarBlocks": {
+      "title": "Naptárblokkok",
+      "label": "Naptárblokkok engedélyezése az oldalakon",
+      "hint": "A szerver a címükről tölti le a naptárakat. Kikapcsolva a meglévő naptárblokkok csak a fejlécüket mutatják."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Arra kéri a bejelentkező és a fiókot létrehozó felhasználókat, hogy igazolják, nem robotok. Az egyszeri bejelentkezést ez nem érinti.",
@@ -1001,7 +1006,8 @@
       "screen": "Napirend",
       "clock": "Óra",
       "countdown": "Visszaszámlálás",
-      "weather": "Időjárás"
+      "weather": "Időjárás",
+      "calendar": "Naptár"
     },
     "newDataset": "Új adatkészlet…",
     "linkTo": "Cél",
@@ -1064,6 +1070,7 @@
     "editClock": "Óra szerkesztése",
     "editCountdown": "Visszaszámlálás szerkesztése",
     "editWeather": "Időjárás szerkesztése",
+    "editCalendar": "Naptár szerkesztése",
     "clock": {
       "face": "Számlap",
       "digital": "Digitális",
@@ -1081,6 +1088,18 @@
       "yearly": "Ismétlés minden évben",
       "showDate": "Dátum mutatása",
       "passed": "Eltelt"
+    },
+    "calendar": {
+      "address": "Naptár címe (.ics)",
+      "add": "Naptár hozzáadása",
+      "remove": "Naptár eltávolítása",
+      "showLocation": "Helyszín mutatása",
+      "empty": "Nincsenek események.",
+      "allDay": "Egész napos",
+      "untitled": "(Nincs cím)",
+      "unavailable": "A naptár most nem tölthető be.",
+      "internal": "A cím belső hálózatra vezet, ami nem engedélyezett.",
+      "invalid": "Ez nem iCalendar- (.ics) fájl."
     },
     "weather": {
       "place": "Hely",

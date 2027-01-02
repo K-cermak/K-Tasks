@@ -118,6 +118,11 @@
       "label": "允許在頁面中使用天氣區塊",
       "hint": "伺服器向 Open-Meteo 查詢天氣，只傳送地點。關閉後，現有天氣區塊只顯示其地點。"
     },
+    "calendarBlocks": {
+      "title": "日曆區塊",
+      "label": "允許在頁面中使用日曆區塊",
+      "hint": "伺服器從日曆的網址取得日曆。關閉後，現有日曆區塊只顯示標題列。"
+    },
     "captcha": {
       "title": "人機驗證",
       "description": "要求登入或建立帳戶的人證明自己不是機器人。單一登入不受影響。",
@@ -1001,7 +1006,8 @@
       "screen": "行程",
       "clock": "時鐘",
       "countdown": "倒數計時",
-      "weather": "天氣"
+      "weather": "天氣",
+      "calendar": "日曆"
     },
     "newDataset": "新增資料集…",
     "linkTo": "連到",
@@ -1064,6 +1070,7 @@
     "editClock": "編輯時鐘",
     "editCountdown": "編輯倒數計時",
     "editWeather": "編輯天氣",
+    "editCalendar": "編輯日曆",
     "clock": {
       "face": "錶盤",
       "digital": "數位",
@@ -1081,6 +1088,18 @@
       "yearly": "每年重複",
       "showDate": "顯示日期",
       "passed": "已過去"
+    },
+    "calendar": {
+      "address": "日曆網址 (.ics)",
+      "add": "新增日曆",
+      "remove": "移除日曆",
+      "showLocation": "顯示地點",
+      "empty": "沒有活動。",
+      "allDay": "全天",
+      "untitled": "（無標題）",
+      "unavailable": "目前無法載入日曆。",
+      "internal": "此網址指向內部網路，不允許存取。",
+      "invalid": "這不是 iCalendar（.ics）檔案。"
     },
     "weather": {
       "place": "地點",

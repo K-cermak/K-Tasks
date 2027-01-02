@@ -118,6 +118,11 @@
       "label": "Dovoli vremenske bloke na straneh",
       "hint": "Strežnik vreme pridobi od Open-Meteo in mu pošlje samo kraje. Ko je izklopljeno, obstoječi vremenski bloki prikazujejo samo svoj kraj."
     },
+    "calendarBlocks": {
+      "title": "Koledarski bloki",
+      "label": "Dovoli koledarske bloke na straneh",
+      "hint": "Strežnik prenese koledarje z njihovih naslovov. Ko je izklopljeno, obstoječi koledarski bloki prikazujejo samo svojo glavo."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Od oseb, ki se prijavijo ali ustvarijo račun, zahtevajte dokaz, da niso robot. Na enotno prijavo to ne vpliva.",
@@ -1001,7 +1006,8 @@
       "screen": "Dnevni red",
       "clock": "Ura",
       "countdown": "Odštevanje",
-      "weather": "Vreme"
+      "weather": "Vreme",
+      "calendar": "Koledar"
     },
     "newDataset": "Nova zbirka podatkov …",
     "linkTo": "Vodi na",
@@ -1064,6 +1070,7 @@
     "editClock": "Uredi uro",
     "editCountdown": "Uredi odštevanje",
     "editWeather": "Uredi vreme",
+    "editCalendar": "Uredi koledar",
     "clock": {
       "face": "Številčnica",
       "digital": "Digitalna",
@@ -1081,6 +1088,18 @@
       "yearly": "Ponavljaj vsako leto",
       "showDate": "Prikaži datum",
       "passed": "Preteklo"
+    },
+    "calendar": {
+      "address": "Naslov koledarja (.ics)",
+      "add": "Dodaj koledar",
+      "remove": "Odstrani koledar",
+      "showLocation": "Prikaži lokacijo",
+      "empty": "Ni dogodkov.",
+      "allDay": "Ves dan",
+      "untitled": "(Brez naslova)",
+      "unavailable": "Koledarja trenutno ni mogoče naložiti.",
+      "internal": "Naslov vodi v notranje omrežje, kar ni dovoljeno.",
+      "invalid": "To ni datoteka iCalendar (.ics)."
     },
     "weather": {
       "place": "Kraj",

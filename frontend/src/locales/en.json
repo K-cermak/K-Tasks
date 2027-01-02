@@ -118,6 +118,11 @@
       "label": "Allow weather blocks on pages",
       "hint": "The server asks Open-Meteo for the weather and sends it only the places. When off, existing weather blocks show only their place."
     },
+    "calendarBlocks": {
+      "title": "Calendar blocks",
+      "label": "Allow calendar blocks on pages",
+      "hint": "The server fetches the calendars from their addresses. When off, existing calendar blocks show only their header."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Ask people who sign in or create an account to prove they are not a bot. Single sign-on is not affected.",
@@ -1001,7 +1006,8 @@
       "screen": "Agenda",
       "clock": "Clock",
       "countdown": "Countdown",
-      "weather": "Weather"
+      "weather": "Weather",
+      "calendar": "Calendar"
     },
     "newDataset": "New dataset…",
     "linkTo": "Leads to",
@@ -1064,6 +1070,7 @@
     "editClock": "Edit clock",
     "editCountdown": "Edit countdown",
     "editWeather": "Edit weather",
+    "editCalendar": "Edit calendar",
     "clock": {
       "face": "Face",
       "digital": "Digital",
@@ -1081,6 +1088,18 @@
       "yearly": "Repeat every year",
       "showDate": "Show the date",
       "passed": "Elapsed"
+    },
+    "calendar": {
+      "address": "Calendar address (.ics)",
+      "add": "Add a calendar",
+      "remove": "Remove calendar",
+      "showLocation": "Show the location",
+      "empty": "No events.",
+      "allDay": "All day",
+      "untitled": "(No title)",
+      "unavailable": "The calendar can't be loaded right now.",
+      "internal": "The address leads to an internal network, which is not allowed.",
+      "invalid": "This is not an iCalendar (.ics) file."
     },
     "weather": {
       "place": "Place",

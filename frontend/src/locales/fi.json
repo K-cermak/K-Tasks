@@ -118,6 +118,11 @@
       "label": "Salli säälohkot sivuilla",
       "hint": "Palvelin kysyy säätä Open-Meteolta ja lähettää sille vain paikat. Kun asetus on pois, nykyiset säälohkot näyttävät vain paikkansa."
     },
+    "calendarBlocks": {
+      "title": "Kalenterilohkot",
+      "label": "Salli kalenterilohkot sivuilla",
+      "hint": "Palvelin hakee kalenterit niiden osoitteista. Kun asetus on pois, nykyiset kalenterilohkot näyttävät vain otsikkorivinsä."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Pyydä sisäänkirjautujia ja tilin luojia todistamaan, etteivät he ole botteja. Kertakirjautumiseen tämä ei vaikuta.",
@@ -1001,7 +1006,8 @@
       "screen": "Asialista",
       "clock": "Kello",
       "countdown": "Lähtölaskenta",
-      "weather": "Sää"
+      "weather": "Sää",
+      "calendar": "Kalenteri"
     },
     "newDataset": "Uusi tietojoukko…",
     "linkTo": "Kohde",
@@ -1064,6 +1070,7 @@
     "editClock": "Muokkaa kelloa",
     "editCountdown": "Muokkaa lähtölaskentaa",
     "editWeather": "Muokkaa säätä",
+    "editCalendar": "Muokkaa kalenteria",
     "clock": {
       "face": "Kellotaulu",
       "digital": "Digitaalinen",
@@ -1081,6 +1088,18 @@
       "yearly": "Toista joka vuosi",
       "showDate": "Näytä päivämäärä",
       "passed": "Kulunut"
+    },
+    "calendar": {
+      "address": "Kalenterin osoite (.ics)",
+      "add": "Lisää kalenteri",
+      "remove": "Poista kalenteri lohkosta",
+      "showLocation": "Näytä sijainti",
+      "empty": "Ei tapahtumia.",
+      "allDay": "Koko päivä",
+      "untitled": "(Ei otsikkoa)",
+      "unavailable": "Kalenteria ei voi ladata juuri nyt.",
+      "internal": "Osoite johtaa sisäverkkoon, mikä ei ole sallittua.",
+      "invalid": "Tämä ei ole iCalendar-tiedosto (.ics)."
     },
     "weather": {
       "place": "Paikka",

@@ -50,7 +50,7 @@ backend/
     scheduler.py     the background loop: reminders, trash purge, nightly cleanup
     models/          SQLAlchemy models
     schemas/         Pydantic request and response models
-    api/             routers (auth, oidc, me, sync, blobs, tasks, weather, admin, public)
+    api/             routers (auth, oidc, me, sync, blobs, tasks, weather, calendar, admin, public)
     services/        business logic; merge/ is the single write path (batch, values, conversions,
                      layout), notify/ sends push and e-mail
     locales/         texts written by the server: e-mail, push, the first dataset and page
@@ -64,7 +64,7 @@ frontend/
     query/           filter, sort, group, calculate: pure functions over items
     layout/          page operations: drop targets, columns, widths
     templates/       built-in dataset templates
-    widgets/         time zones and weather codes for the clock and weather blocks
+    widgets/         what the clock, weather, countdown and calendar blocks show, as pure functions
     captcha/         script of captcha.html and its messages to the form
     stores/          Pinia stores
     components/      shell, datasets, items, layouts (list, table, board, gallery), pages, blocks, ui

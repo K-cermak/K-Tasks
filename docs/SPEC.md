@@ -31,8 +31,8 @@ Do not build these, and do not add hooks or abstractions in anticipation of them
 - Repeating items. Quick add that reads dates, datasets or tags out of typed text.
 - Calendar and timeline (Gantt) layouts. Habit tracking.
 - Automation rules, webhooks.
-- Import and export of any kind (CSV, iCalendar, Google Tasks, Notion, backups); backup is copying the data directory.
-- Nested datasets, nested pages. Views across datasets other than Today, Upcoming and Starred. Blocks other than the eleven in section 7.
+- Import and export of any kind (CSV, iCalendar, Google Tasks, Notion, backups); backup is copying the data directory. The calendar block (section 7.13) only shows the events of an iCalendar address and keeps none.
+- Nested datasets, nested pages. Views across datasets other than Today, Upcoming and Starred. Blocks other than the twelve in section 7.
 - Charts, number or summary blocks, embeds other than the web block.
 - Version history of items, time tracking.
 - Any AI or LLM feature.
@@ -92,6 +92,7 @@ Base path `/api/v1`, JSON. Errors have one consistent shape with a machine-reada
 | Blobs | `HEAD`, `PUT` and `GET /blobs/{hash}` (section 9) |
 | REST API for tokens | `/datasets`, `/datasets/{id}/items`, `/items/{id}` (section 13) |
 | Weather | `GET /weather`, `GET /weather/places` (section 7.11) |
+| Calendar | `POST /calendar/events` (section 7.13) |
 | Admin | `/admin/users`, `/admin/invites`, `/admin/settings`, `/admin/captcha`, `/admin/status`, `/admin/test-email` |
 
 ## 3. Configuration
@@ -109,6 +110,7 @@ All settings are environment variables with the neutral prefix `APP_`, so a rena
 | `APP_OIDC_AUTO_PROVISION` | `false` | Create accounts for people the provider knows but the app does not |
 | `APP_VAPID_PUBLIC_KEY`, `APP_VAPID_PRIVATE_KEY` | generated | Web Push keys, kept in `settings` when generated |
 | `APP_VAPID_CONTACT` | derived from the sender address or `APP_BASE_URL` | Contact sent to push services |
+| `APP_ALLOW_PRIVATE_SUBSCRIPTION_URLS` | `false` | Calendar blocks may fetch addresses on internal networks (section 7.13) |
 | `APP_TRUSTED_PROXIES` | none | Proxies whose `X-Forwarded-*` headers are believed |
 | `APP_LOG_LEVEL` | `info` | |
 
@@ -122,10 +124,11 @@ Instance settings that an admin changes in the administration, stored in the `se
 | Allowed file types | see section 9 | list of extensions | Files other than images that may be attached |
 | Web blocks | on | on or off | Off hides the web block and shows existing ones as links (section 7.7) |
 | Weather blocks | on | on or off | Off hides the weather block, stops the server from asking the weather service, and leaves existing ones showing only their place (section 7.11) |
+| Calendar blocks | on | on or off | Off hides the calendar block, stops the server from fetching calendars, and leaves existing ones showing only their header (section 7.13) |
 | Sign people out after inactivity | `180` days | 1 to 3650 | Sliding session lifetime |
 | Registration, captcha, mail server, default storage quota | as in K-Notes and K-Calendar | | |
 
-`GET /api/v1/config` is public and returns what the client needs before login: app name, version, whether first-run setup is still needed, whether registration is open, which login methods are enabled and the OIDC label, the trash period, the image and file limits and the allowed file types, whether web and weather blocks are on, whether e-mail is configured, the VAPID public key, and the captcha (provider, site key, where it applies) or `null`.
+`GET /api/v1/config` is public and returns what the client needs before login: app name, version, whether first-run setup is still needed, whether registration is open, which login methods are enabled and the OIDC label, the trash period, the image and file limits and the allowed file types, whether web, weather and calendar blocks are on, whether e-mail is configured, the VAPID public key, and the captcha (provider, site key, where it applies) or `null`.
 
 ## 4. Data model
 
@@ -192,7 +195,7 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `page_id` | uuid | Immutable |
 | `column_id` | uuid | Mutable: moving a block |
 | `position` | string | Order within the column |
-| `kind` | string | Immutable: `dataset`, `screen`, `heading`, `text`, `link`, `image`, `divider`, `web`, `clock`, `weather`, `countdown` |
+| `kind` | string | Immutable: `dataset`, `screen`, `heading`, `text`, `link`, `image`, `divider`, `web`, `clock`, `weather`, `countdown`, `calendar` |
 | `height` | int or null | Pixels; null is the default for the kind (section 7) |
 | `dataset_id` | uuid | Dataset blocks; immutable |
 | view fields | | Dataset blocks: section 6.1 |
@@ -214,13 +217,16 @@ Every synced row has the bookkeeping columns of K-Notes: `user_id` (owner; every
 | `forecast` | bool | Weather blocks: the next five days under the current weather |
 | `unit` | string | Weather blocks: `c` or `f` |
 | `colored` | bool | Weather blocks: icons in palette colours rather than in `ink` |
-| `show_header` | bool | Dataset, screen, clock, weather, web and countdown blocks: whether the header shows while viewing; default true |
+| `show_header` | bool | Dataset, screen, clock, weather, web, countdown and calendar blocks: whether the header shows while viewing; default true |
 | `date` | string | Countdown blocks: `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM`, floating; empty before one is chosen |
 | `precision` | string | Countdown blocks: `days`, `minutes` or `seconds` |
 | `yearly` | bool | Countdown blocks: whether the date comes back every year |
 | `show_date` | bool | Countdown blocks: whether the date shows under the count; default true |
 | `background` | string | Text blocks: a palette key, or empty for none |
 | `always_edit` | bool | Text blocks: whether the text is edited while viewing too; default false |
+| `calendars` | JSON | Calendar blocks: at most 5 of `{"name": "…", "url": "https://…", "color": "…"}`, the name at most 100 characters and possibly empty, the address `http` or `https` and at most 2048 characters, the colour from the palette |
+| `days` | int | Calendar blocks: how many days show, 1, 7, 14 or 30; default 7 |
+| `show_location` | bool | Calendar blocks: whether the location shows in the list; default true |
 
 ### 4.2 Non-synced server tables
 
@@ -459,8 +465,8 @@ A page has two modes. It opens for viewing: the blocks show their content, and w
   A block alone in a single-column row has no "same column": above or below it means a new row.
 - **Widths.** A new column takes half the width of the column it was dropped beside (if that one is narrower than 4/12, half of the widest column instead); the other columns keep theirs. A column that loses its last block disappears and its width goes to the neighbour on its left (or right). Moving a block that is alone in its column within the same row moves the column with its width. Dragging the gap between two columns changes the ratio of those two in twelfths, showing it while dragging ("1 : 2").
 - **Without a pointer.** The block menu offers Move up, Move down and Move to a new row, so the layout can be changed from the keyboard and on touch.
-- **Adding.** "Add block" (in the page header, and at the end of the page; on an empty page also while viewing, where it switches to editing) opens a dialog with the eleven kinds and the fields of the chosen one; the block goes to a new row at the end of the page. Adding a dataset block offers the existing datasets and "New dataset…".
-- **Header.** "Show header" in the menu of a dataset, screen, clock, weather, web or countdown block hides its header while viewing. Editing always shows it, and so does a block whose header is all it has to show (a missing dataset, weather turned off by an admin).
+- **Adding.** "Add block" (in the page header, and at the end of the page; on an empty page also while viewing, where it switches to editing) opens a dialog with the twelve kinds and the fields of the chosen one; the block goes to a new row at the end of the page. Adding a dataset block offers the existing datasets and "New dataset…".
+- **Header.** "Show header" in the menu of a dataset, screen, clock, weather, web, countdown or calendar block hides its header while viewing. Editing always shows it, and so does a block whose header is all it has to show (a missing dataset, weather or calendars turned off by an admin).
 - **Removing.** "Remove from page" in the block menu, with Undo. It never deletes the dataset.
 
 Layout changes are ops like any other (rows, columns and blocks are synced entities) and work offline.
@@ -514,6 +520,16 @@ Header: grip, the icon of the current weather, the place's name, menu. Body: cen
 The time left until a date, from the device's clock, so it runs offline. Chosen when adding it and changed with Edit in its menu: a title, an icon and colour (from the picker of datasets; a new block starts with an hourglass in `graphite`), a date with an optional time, whether it counts only days, also hours and minutes, or also seconds, whether it repeats every year, and whether the date shows. Header: grip, the icon, the title, menu; with the header hidden the title stands above the count.
 
 The date is read in the profile's time zone, as due dates are, and without a time it means the start of the day. Counting only days compares calendar days: "42" over "days", and the words Tomorrow, Today and Yesterday for the nearest ones. Once the date has passed the block counts up ("12 days ago", or "Elapsed" above hours and minutes). A yearly one shows the first occurrence that is not before today, never one before the date itself, so it moves on the day after; 29 February falls on 28 February in other years. It sends no notification; reminders belong to items. Default height 220 px. (Decided by the owner on 2027-01-02.)
+
+### 7.13 Calendar block
+
+The next days of one to five calendars, each given by the address of an iCalendar (`.ics`) file with a name and a palette colour. It is read-only: nothing is imported, changed or reminded of. Chosen when adding it and changed with Edit in its menu: the calendars, the range (today, 7, 14 or 30 days) and whether the location shows. `webcal://` is stored as `https://`, an address without a scheme gets `https://`, and one with a user name or password is refused.
+
+`POST /calendar/events` with `{"url": …}` returns the events of one address from today on for 32 days, at most 500, as wall-clock times in the profile's time zone, with when it was fetched; the block filters its range. It is a POST because the address of a private calendar is a secret that must not end up in logs. The server fetches the file, expands repeating events as K-Calendar does (its section 5: exceptions, moved and cancelled occurrences, Windows time zone names, daily to yearly rules; an event that cannot be read is left out) and keeps the answer in memory for 15 minutes.
+
+Fetching follows K-Calendar section 10: an address that resolves to a loopback, private, link-local or otherwise not public address is refused unless `APP_ALLOW_PRIVATE_SUBSCRIPTION_URLS=true`, the resolved address is checked on every redirect hop and is the one connected to, only http and https are allowed, and the response is capped at 10 MB and the request at 30 seconds. Failures are told apart as `calendar_private`, `calendar_invalid` (not an iCalendar file) and `calendar_unavailable`.
+
+Header: grip, icon, the calendar's name when there is only one and "Calendar" otherwise, menu. A calendar without a name goes by the host of its address. Body: a list of the days that have events, under Today, Tomorrow or the date; no month grid. Each event has its calendar's colour, title, time and location; all-day events come first, an event over several days is on each of them, and what is over is muted. Clicking an event opens its detail: the date and time, location, calendar and description, as text with its web addresses as links. Under the list stand the calendars that cannot be shown with the reason, and "Updated 14:30". The client asks again every 30 minutes while the page is open and keeps the last answers on the device, so offline or when a calendar cannot be reached its last events stay. Default height 320 px. When an admin turns calendar blocks off, the add dialog hides them and existing ones show only their header. (Decided by the owner on 2027-01-02.)
 
 ## 8. Datasets
 

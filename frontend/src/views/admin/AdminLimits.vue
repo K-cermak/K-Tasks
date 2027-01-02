@@ -25,6 +25,8 @@ const webBlocks = ref(true)
 const webToggle = useSubmit()
 const weatherBlocks = ref(true)
 const weatherToggle = useSubmit()
+const calendarBlocks = ref(true)
+const calendarToggle = useSubmit()
 
 type InstanceSettings = components['schemas']['InstanceSettings']
 const LIMITS = {
@@ -64,6 +66,7 @@ async function refresh(): Promise<void> {
     defaultLimitMb.value = mbText(s.default_storage_limit_bytes)
     webBlocks.value = s.web_blocks_enabled
     weatherBlocks.value = s.weather_blocks_enabled
+    calendarBlocks.value = s.calendar_blocks_enabled
     showLimits(s)
   })
 }
@@ -141,6 +144,17 @@ async function setWeatherBlocks(value: boolean): Promise<void> {
     await instance.load()
   })
   if (!weatherToggle.error.value) snackbar.show(i18n.t('common.saved'))
+}
+
+async function setCalendarBlocks(value: boolean): Promise<void> {
+  await calendarToggle.run(async () => {
+    const result = await call(() =>
+      api.PATCH('/api/v1/admin/settings', { body: { calendar_blocks_enabled: value } }),
+    )
+    calendarBlocks.value = result.calendar_blocks_enabled
+    await instance.load()
+  })
+  if (!calendarToggle.error.value) snackbar.show(i18n.t('common.saved'))
 }
 
 onMounted(refresh)
@@ -244,6 +258,26 @@ onMounted(refresh)
     </label>
     <UiNotice v-if="weatherToggle.error.value" tone="error">{{
       weatherToggle.error.value
+    }}</UiNotice>
+  </section>
+
+  <section class="flex flex-col gap-3">
+    <h2 class="ui-section-title">{{ $t('admin.calendarBlocks.title') }}</h2>
+    <label class="flex cursor-pointer items-start gap-3">
+      <UiCheckbox
+        :model-value="calendarBlocks"
+        :disabled="calendarToggle.pending.value"
+        class="mt-0.5"
+        data-testid="calendar-blocks-toggle"
+        @update:model-value="setCalendarBlocks($event === true)"
+      />
+      <span class="flex flex-col">
+        <span>{{ $t('admin.calendarBlocks.label') }}</span>
+        <span class="text-label text-muted">{{ $t('admin.calendarBlocks.hint') }}</span>
+      </span>
+    </label>
+    <UiNotice v-if="calendarToggle.error.value" tone="error">{{
+      calendarToggle.error.value
     }}</UiNotice>
   </section>
 </template>

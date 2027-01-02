@@ -214,3 +214,120 @@ test('turned off by an admin, a weather block shows only its place', async ({ br
     })
   }
 })
+
+test('a calendar block lists the days of its calendars and shows an event, also offline', async ({
+  browser,
+}) => {
+  const { page, context } = await signedIn(browser, await newUser(browser))
+  await page.request.patch('/api/v1/me', { data: { timezone: 'Europe/Prague' } })
+  await page.reload()
+  const day = (offset: number) =>
+    new Date(Date.now() + offset * 86_400_000).toLocaleDateString('sv', {
+      timeZone: 'Europe/Prague',
+    })
+  const event = (title: string, start: string, end: string, more = {}) => ({
+    title,
+    start,
+    end,
+    all_day: false,
+    location: '',
+    description: '',
+    ...more,
+  })
+  const events: Record<string, unknown[]> = {
+    'https://example.com/family.ics': [
+      event('Holiday', `${day(0)}T00:00`, `${day(2)}T00:00`, { all_day: true }),
+      event('Dentist', `${day(1)}T09:30`, `${day(1)}T10:15`, {
+        location: 'Main Street 5',
+        description: 'Floor 2, https://example.com/map',
+      }),
+    ],
+    'https://example.com/work.ics': [event('Review', `${day(10)}T14:00`, `${day(10)}T15:00`)],
+  }
+  await context.route('**/api/v1/calendar/events', (route: Route) => {
+    const { url } = route.request().postDataJSON() as { url: string }
+    return route.fulfill({ json: { events: events[url], fetched_at: Date.now() } })
+  })
+  await overview(page)
+  await addBlock(page, 'calendar', async () => {
+    await expect(page.getByTestId('add-block-submit')).toBeDisabled()
+    await page.getByTestId('calendar-name').fill('Family')
+    await page.getByTestId('calendar-url').fill('webcal://example.com/family.ics')
+  })
+  const block = page.locator('[data-kind=calendar]')
+  await expect(block.getByTestId('calendar-title')).toHaveText('Family')
+  await expect(block.getByTestId('calendar-day')).toHaveCount(2)
+  await expect(block.getByTestId('calendar-day').first()).toContainText('Today')
+  await expect(block.getByTestId('calendar-event')).toHaveText([
+    /Holiday.*All day/,
+    /Holiday.*All day/,
+    /Dentist.*9:30.*10:15.*Main Street 5/,
+  ])
+
+  await block.getByTestId('block-menu').click()
+  await page.getByRole('menuitem', { name: 'Edit calendar' }).click()
+  await page.getByTestId('calendar-add').click()
+  await page.getByTestId('calendar-name').last().fill('Work')
+  await page.getByTestId('calendar-url').last().fill('example.com/work.ics')
+  await page.getByRole('radio', { name: '14 days' }).click()
+  await page.getByTestId('calendar-show-location').click()
+  await page.getByTestId('add-block-submit').click()
+  await expect(block.getByTestId('calendar-title')).toHaveText('Calendar')
+  await expect(block.getByTestId('calendar-event')).toHaveCount(4)
+  await expect(block).toContainText('Review')
+  await expect(block).not.toContainText('Main Street 5')
+
+  await block.getByTestId('calendar-event').filter({ hasText: 'Dentist' }).click()
+  const detail = page.getByTestId('calendar-detail')
+  await expect(detail).toContainText('Main Street 5')
+  await expect(detail).toContainText('Family')
+  await expect(detail.getByRole('link')).toHaveAttribute('href', 'https://example.com/map')
+  await page.keyboard.press('Escape')
+  await expect(detail).toHaveCount(0)
+
+  // Without an answer the last events stay, with the time they were fetched.
+  await context.unroute('**/api/v1/calendar/events')
+  await context.route('**/api/v1/calendar/events', (route: Route) =>
+    route.fulfill({ status: 502, json: { code: 'calendar_unavailable', message: '' } }),
+  )
+  await expect(page.getByTestId('sync-status')).toHaveAttribute('data-state', 'synced')
+  await page.reload()
+  await expect(block.getByTestId('calendar-event')).toHaveCount(4)
+  await expect(block.getByTestId('calendar-updated')).toBeVisible()
+  await expect(block.getByTestId('calendar-problem')).toHaveCount(0)
+  await context.close()
+})
+
+test('a calendar on an internal network is refused, and an admin can turn the blocks off', async ({
+  browser,
+}) => {
+  const { page, context } = await signedIn(browser, await newUser(browser))
+  await overview(page)
+  await addBlock(page, 'calendar', async () => {
+    await page.getByTestId('calendar-url').fill('http://127.0.0.1:9/a.ics')
+  })
+  const block = page.locator('[data-kind=calendar]')
+  await expect(block.getByTestId('calendar-problem')).toContainText('internal network')
+  await page.getByTestId('edit-done').click()
+  await expect(page.getByTestId('sync-status')).toHaveAttribute('data-state', 'synced')
+
+  const admin = await adminPage(browser)
+  const toggle = (on: boolean) =>
+    admin.page.request.patch('/api/v1/admin/settings', {
+      data: { calendar_blocks_enabled: on },
+    })
+  await toggle(false)
+  try {
+    await page.reload()
+    await expect(block.getByTestId('calendar-title')).toBeVisible()
+    await expect(block.getByTestId('calendar-problem')).toHaveCount(0)
+    await page.getByTestId('edit-page').click()
+    await page.getByTestId('add-block-button').click()
+    await expect(page.getByTestId('kind-weather')).toBeVisible()
+    await expect(page.getByTestId('kind-calendar')).toHaveCount(0)
+  } finally {
+    await toggle(true)
+    await admin.context.close()
+  }
+  await context.close()
+})

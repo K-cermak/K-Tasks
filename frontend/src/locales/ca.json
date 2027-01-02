@@ -118,6 +118,11 @@
       "label": "Permet blocs del temps a les pàgines",
       "hint": "El servidor demana el temps a Open-Meteo i només li envia els llocs. Desactivats, els blocs del temps existents només mostren el seu lloc."
     },
+    "calendarBlocks": {
+      "title": "Blocs de calendari",
+      "label": "Permet blocs de calendari a les pàgines",
+      "hint": "El servidor obté els calendaris de les seves adreces. Desactivats, els blocs de calendari existents només mostren la capçalera."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Demana a qui inicia la sessió o crea un compte que demostri que no és un bot. L’inici de sessió únic no es veu afectat.",
@@ -1001,7 +1006,8 @@
       "screen": "Agenda",
       "clock": "Rellotge",
       "countdown": "Compte enrere",
-      "weather": "Temps"
+      "weather": "Temps",
+      "calendar": "Calendari"
     },
     "newDataset": "Conjunt de dades nou…",
     "linkTo": "Porta a",
@@ -1064,6 +1070,7 @@
     "editClock": "Edita el rellotge",
     "editCountdown": "Edita el compte enrere",
     "editWeather": "Edita el temps",
+    "editCalendar": "Edita el calendari",
     "clock": {
       "face": "Esfera",
       "digital": "Digital",
@@ -1081,6 +1088,18 @@
       "yearly": "Repeteix cada any",
       "showDate": "Mostra la data",
       "passed": "Temps transcorregut"
+    },
+    "calendar": {
+      "address": "Adreça del calendari (.ics)",
+      "add": "Afegeix un calendari",
+      "remove": "Elimina el calendari",
+      "showLocation": "Mostra la ubicació",
+      "empty": "No hi ha esdeveniments.",
+      "allDay": "Tot el dia",
+      "untitled": "(Sense títol)",
+      "unavailable": "Ara no es pot carregar el calendari.",
+      "internal": "L’adreça porta a una xarxa interna, cosa que no es permet.",
+      "invalid": "No és un fitxer iCalendar (.ics)."
     },
     "weather": {
       "place": "Lloc",

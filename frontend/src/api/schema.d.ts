@@ -970,6 +970,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/calendar/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Get Calendar Events */
+        post: operations["get_calendar_events"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1359,6 +1376,54 @@ export interface components {
             background: string;
             /** Always Edit */
             always_edit: boolean;
+            /** Calendars */
+            calendars: unknown[];
+            /** Days */
+            days: number;
+            /** Show Location */
+            show_location: boolean;
+        };
+        /** CalendarEvent */
+        CalendarEvent: {
+            /** Title */
+            title: string;
+            /** Location */
+            location: string;
+            /** Description */
+            description: string;
+            /** All Day */
+            all_day: boolean;
+            /**
+             * Start
+             * @description YYYY-MM-DDTHH:MM in the user's time zone
+             */
+            start: string;
+            /**
+             * End
+             * @description As start; not part of the event any more
+             */
+            end: string;
+        };
+        /** CalendarEvents */
+        CalendarEvents: {
+            /**
+             * Events
+             * @description From today on, for at least 30 days
+             */
+            events: components["schemas"]["CalendarEvent"][];
+            /**
+             * Fetched At
+             * @description When the server asked for the calendar, in ms
+             */
+            fetched_at: number;
+        };
+        /** CalendarRequest */
+        CalendarRequest: {
+            /**
+             * Url
+             * @description Address of an iCalendar (.ics) file
+             */
+            url: string;
         };
         /** CaptchaSettings */
         CaptchaSettings: {
@@ -1622,6 +1687,8 @@ export interface components {
             web_blocks_enabled: boolean;
             /** Weather Blocks Enabled */
             weather_blocks_enabled: boolean;
+            /** Calendar Blocks Enabled */
+            calendar_blocks_enabled: boolean;
             /**
              * Default Storage Limit Bytes
              * @description None when unlimited
@@ -1649,6 +1716,8 @@ export interface components {
             web_blocks_enabled?: boolean | null;
             /** Weather Blocks Enabled */
             weather_blocks_enabled?: boolean | null;
+            /** Calendar Blocks Enabled */
+            calendar_blocks_enabled?: boolean | null;
             /** Default Storage Limit Bytes */
             default_storage_limit_bytes?: number | null;
             /** Trash Retention Days */
@@ -2030,6 +2099,11 @@ export interface components {
              * @description Off leaves weather blocks showing only their place
              */
             weather_blocks_enabled: boolean;
+            /**
+             * Calendar Blocks Enabled
+             * @description Off leaves calendar blocks showing only their header
+             */
+            calendar_blocks_enabled: boolean;
             /**
              * Email Enabled
              * @description Whether a mail server is set up; e-mail features hide without
@@ -4395,6 +4469,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WeatherPlace"][];
+                };
+            };
+            /** @description Default Response */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_calendar_events: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CalendarRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarEvents"];
                 };
             };
             /** @description Default Response */

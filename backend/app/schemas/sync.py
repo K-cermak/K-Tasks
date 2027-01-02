@@ -107,7 +107,18 @@ PropertyType = Literal[
 ]
 StatusGroup = Literal["todo", "progress", "done"]
 BlockKind = Literal[
-    "dataset", "screen", "heading", "text", "link", "image", "divider", "web", "clock", "weather", "countdown"
+    "dataset",
+    "screen",
+    "heading",
+    "text",
+    "link",
+    "image",
+    "divider",
+    "web",
+    "clock",
+    "weather",
+    "countdown",
+    "calendar",
 ]
 Icon = Annotated[str, StringConstraints(max_length=64, pattern=r"^[a-z0-9-]*$")]
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
@@ -238,6 +249,12 @@ class Place(_Fields):
     lon: Annotated[float, Field(ge=-180, le=180)]
 
 
+class CalendarSource(_Fields):
+    name: Annotated[str, StringConstraints(strip_whitespace=True, max_length=100)] = ""
+    url: HttpUrl
+    color: Color = "blue"
+
+
 class BlockFields(ViewSettings):
     page_id: Uuid = ""
     column_id: Uuid = ""
@@ -274,6 +291,9 @@ class BlockFields(ViewSettings):
     show_date: bool = True
     background: Color | Literal[""] = ""
     always_edit: bool = False
+    calendars: Annotated[list[CalendarSource], Field(max_length=5)] = []
+    days: Literal[1, 7, 14, 30] = 7
+    show_location: bool = True
 
 
 # Rows as a pull returns them: every column but the user and the field metadata.
@@ -414,6 +434,9 @@ class BlockRow(_Row, ViewRow):
     show_date: bool
     background: str
     always_edit: bool
+    calendars: list[Any]
+    days: int
+    show_location: bool
 
 
 class Changes(BaseModel):

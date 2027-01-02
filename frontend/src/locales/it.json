@@ -118,6 +118,11 @@
       "label": "Consenti i blocchi meteo nelle pagine",
       "hint": "Il server chiede il meteo a Open-Meteo e gli invia solo i luoghi. Se disattivati, i blocchi meteo esistenti mostrano solo il loro luogo."
     },
+    "calendarBlocks": {
+      "title": "Blocchi calendario",
+      "label": "Consenti i blocchi calendario nelle pagine",
+      "hint": "Il server scarica i calendari dai loro indirizzi. Se disattivati, i blocchi calendario esistenti mostrano solo la loro intestazione."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Chiedi a chi accede o crea un account di dimostrare di non essere un bot. Il Single Sign-On non è interessato.",
@@ -1001,7 +1006,8 @@
       "screen": "Agenda",
       "clock": "Orologio",
       "countdown": "Conto alla rovescia",
-      "weather": "Meteo"
+      "weather": "Meteo",
+      "calendar": "Calendario"
     },
     "newDataset": "Nuovo dataset…",
     "linkTo": "Porta a",
@@ -1064,6 +1070,7 @@
     "editClock": "Modifica orologio",
     "editCountdown": "Modifica conto alla rovescia",
     "editWeather": "Modifica meteo",
+    "editCalendar": "Modifica calendario",
     "clock": {
       "face": "Quadrante",
       "digital": "Digitale",
@@ -1081,6 +1088,18 @@
       "yearly": "Ripeti ogni anno",
       "showDate": "Mostra la data",
       "passed": "Tempo trascorso"
+    },
+    "calendar": {
+      "address": "Indirizzo del calendario (.ics)",
+      "add": "Aggiungi un calendario",
+      "remove": "Rimuovi il calendario",
+      "showLocation": "Mostra il luogo",
+      "empty": "Nessun evento.",
+      "allDay": "Tutto il giorno",
+      "untitled": "(Senza titolo)",
+      "unavailable": "Al momento il calendario non può essere caricato.",
+      "internal": "L’indirizzo porta a una rete interna, il che non è consentito.",
+      "invalid": "Questo non è un file iCalendar (.ics)."
     },
     "weather": {
       "place": "Luogo",

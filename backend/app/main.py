@@ -8,7 +8,7 @@ from pathlib import Path
 from fastapi import FastAPI
 
 from app import scheduler
-from app.api import admin, auth, blobs, me, notices, oidc, public, sync, tasks, weather
+from app.api import admin, auth, blobs, calendar, me, notices, oidc, public, sync, tasks, weather
 from app.branding import REPO_ROOT, get_branding
 from app.config import Settings, load_settings
 from app.db import Database
@@ -17,6 +17,7 @@ from app.migrations import run_migrations
 from app.security import SecurityMiddleware, install_log_redaction
 from app.services import blobs as blob_store
 from app.services import maintenance
+from app.services.calendars import CalendarClient
 from app.services.captcha import CaptchaVerifier
 from app.services.clock import DAY_MS
 from app.services.events import EventHub
@@ -102,6 +103,7 @@ def create_app(settings: Settings | None = None, static_dir: Path | None = None)
     app.state.oidc = OidcClient(settings) if settings.oidc_enabled else None
     app.state.captcha = CaptchaVerifier(settings)
     app.state.weather = WeatherClient()
+    app.state.calendars = CalendarClient(allow_private=settings.allow_private_subscription_urls)
     install_error_handlers(app)
     install_log_redaction()
     app.add_middleware(SecurityMiddleware, base_url=settings.base_url, docs_path=f"{API_PREFIX}/docs")
@@ -115,6 +117,7 @@ def create_app(settings: Settings | None = None, static_dir: Path | None = None)
         tasks.router,
         oidc.router,
         weather.router,
+        calendar.router,
     ):
         app.include_router(router, prefix=API_PREFIX)
     app.state.static_dir = static_dir or DEFAULT_STATIC_DIR

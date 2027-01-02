@@ -33,6 +33,7 @@ class PublicConfig(BaseModel):
     file_types: list[str] = Field(description="Extensions of other files that may be attached")
     web_blocks_enabled: bool = Field(description="Off shows existing web blocks as links")
     weather_blocks_enabled: bool = Field(description="Off leaves weather blocks showing only their place")
+    calendar_blocks_enabled: bool = Field(description="Off leaves calendar blocks showing only their header")
     email_enabled: bool = Field(description="Whether a mail server is set up; e-mail features hide without")
     vapid_public_key: str | None = Field(description="For subscribing to push notifications")
     captcha: PublicCaptcha | None = Field(description="None when no captcha is configured")

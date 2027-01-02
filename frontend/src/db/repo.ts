@@ -149,6 +149,9 @@ function defaults(entity: Entity, now: number): Record<string, unknown> {
         show_date: true,
         background: '',
         always_edit: false,
+        calendars: [],
+        days: 7,
+        show_location: true,
       }
   }
 }

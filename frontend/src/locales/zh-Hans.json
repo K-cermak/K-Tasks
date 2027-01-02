@@ -118,6 +118,11 @@
       "label": "允许在页面中使用天气块",
       "hint": "服务器向 Open-Meteo 查询天气，只发送地点。关闭后，现有天气块只显示其地点。"
     },
+    "calendarBlocks": {
+      "title": "日历块",
+      "label": "允许在页面中使用日历块",
+      "hint": "服务器从日历的地址获取日历。关闭后，现有日历块只显示标题栏。"
+    },
     "captcha": {
       "title": "人机验证",
       "description": "要求登录或创建账号的用户证明自己不是机器人。不影响单点登录。",
@@ -1001,7 +1006,8 @@
       "screen": "日程",
       "clock": "时钟",
       "countdown": "倒计时",
-      "weather": "天气"
+      "weather": "天气",
+      "calendar": "日历"
     },
     "newDataset": "新建数据集…",
     "linkTo": "指向",
@@ -1064,6 +1070,7 @@
     "editClock": "编辑时钟",
     "editCountdown": "编辑倒计时",
     "editWeather": "编辑天气",
+    "editCalendar": "编辑日历",
     "clock": {
       "face": "表盘",
       "digital": "数字",
@@ -1081,6 +1088,18 @@
       "yearly": "每年重复",
       "showDate": "显示日期",
       "passed": "已过去"
+    },
+    "calendar": {
+      "address": "日历地址 (.ics)",
+      "add": "添加日历",
+      "remove": "移除日历",
+      "showLocation": "显示地点",
+      "empty": "没有活动。",
+      "allDay": "全天",
+      "untitled": "（无标题）",
+      "unavailable": "现在无法加载日历。",
+      "internal": "该地址指向内部网络，不允许访问。",
+      "invalid": "这不是 iCalendar（.ics）文件。"
     },
     "weather": {
       "place": "地点",

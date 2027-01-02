@@ -1,9 +1,10 @@
-import { computed, onScopeDispose, ref, watch, type Ref } from 'vue'
+import { computed, ref, watch, type Ref } from 'vue'
 import { api, call, isFailure } from '@/api/client'
 import type { components } from '@/api/schema'
 import { db } from '@/db/schema'
 import { getMeta, setMeta } from '@/db/meta'
 import { useInstanceStore } from '@/stores/instance'
+import { useRefresh } from './useRefresh'
 
 export type Weather = components['schemas']['Weather']
 export interface Place {
@@ -11,8 +12,6 @@ export interface Place {
   lat: number
   lon: number
 }
-
-const REFRESH_MS = 30 * 60 * 1000
 
 /**
  * The weather at a place (SPEC 7.11): asked from the server every 30 minutes while shown, and the
@@ -60,24 +59,7 @@ export function useWeather(place: Ref<Place | null>) {
     { immediate: true },
   )
 
-  const timer = setInterval(() => void refresh(), REFRESH_MS)
-  const onOnline = () => void refresh()
-  // Timers sleep with a hidden page; coming back after a while asks again.
-  const onVisible = () => {
-    if (
-      document.visibilityState === 'visible' &&
-      weather.value &&
-      Date.now() - weather.value.fetched_at > REFRESH_MS
-    )
-      void refresh()
-  }
-  window.addEventListener('online', onOnline)
-  document.addEventListener('visibilitychange', onVisible)
-  onScopeDispose(() => {
-    clearInterval(timer)
-    window.removeEventListener('online', onOnline)
-    document.removeEventListener('visibilitychange', onVisible)
-  })
+  useRefresh(refresh, () => weather.value?.fetched_at)
 
   return { weather, failed, loading, enabled, refresh }
 }

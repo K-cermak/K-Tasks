@@ -118,6 +118,11 @@
       "label": "Luba ilmaplokid lehtedel",
       "hint": "Server küsib ilma Open-Meteolt ja saadab sellele ainult kohad. Kui see on väljas, näitavad olemasolevad ilmaplokid ainult oma kohta."
     },
+    "calendarBlocks": {
+      "title": "Kalendriplokid",
+      "label": "Luba kalendriplokid lehtedel",
+      "hint": "Server laadib kalendrid nende aadressidelt. Kui see on väljas, näitavad olemasolevad kalendriplokid ainult oma päist."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Palu sisselogijatel ja konto loojatel tõestada, et nad pole robotid. Ühekordset sisselogimist see ei mõjuta.",
@@ -1001,7 +1006,8 @@
       "screen": "Päevakava",
       "clock": "Kell",
       "countdown": "Taimer",
-      "weather": "Ilm"
+      "weather": "Ilm",
+      "calendar": "Kalender"
     },
     "newDataset": "Uus andmekogum…",
     "linkTo": "Sihtkoht",
@@ -1064,6 +1070,7 @@
     "editClock": "Muuda kella",
     "editCountdown": "Muuda taimerit",
     "editWeather": "Muuda ilma",
+    "editCalendar": "Muuda kalendrit",
     "clock": {
       "face": "Sihverplaat",
       "digital": "Digitaalne",
@@ -1081,6 +1088,18 @@
       "yearly": "Korda igal aastal",
       "showDate": "Näita kuupäeva",
       "passed": "Möödunud"
+    },
+    "calendar": {
+      "address": "Kalendri aadress (.ics)",
+      "add": "Lisa kalender",
+      "remove": "Eemalda kalender",
+      "showLocation": "Näita asukohta",
+      "empty": "Sündmusi pole.",
+      "allDay": "Terve päev",
+      "untitled": "(Pealkirjata)",
+      "unavailable": "Kalendrit ei saa praegu laadida.",
+      "internal": "Aadress viib sisevõrku, mis pole lubatud.",
+      "invalid": "See pole iCalendari (.ics) fail."
     },
     "weather": {
       "place": "Koht",

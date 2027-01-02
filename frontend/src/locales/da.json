@@ -118,6 +118,11 @@
       "label": "Tillad vejrblokke på sider",
       "hint": "Serveren spørger Open-Meteo om vejret og sender kun stederne. Når slået fra, viser eksisterende vejrblokke kun deres sted."
     },
+    "calendarBlocks": {
+      "title": "Kalenderblokke",
+      "label": "Tillad kalenderblokke på sider",
+      "hint": "Serveren henter kalenderne fra deres adresser. Når slået fra, viser eksisterende kalenderblokke kun deres sidehoved."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Bed personer, der logger ind eller opretter en konto, om at bevise, at de ikke er en bot. Single sign-on påvirkes ikke.",
@@ -1001,7 +1006,8 @@
       "screen": "Dagsorden",
       "clock": "Ur",
       "countdown": "Nedtælling",
-      "weather": "Vejr"
+      "weather": "Vejr",
+      "calendar": "Kalender"
     },
     "newDataset": "Nyt datasæt…",
     "linkTo": "Fører til",
@@ -1064,6 +1070,7 @@
     "editClock": "Rediger ur",
     "editCountdown": "Rediger nedtælling",
     "editWeather": "Rediger vejr",
+    "editCalendar": "Rediger kalender",
     "clock": {
       "face": "Urskive",
       "digital": "Digital",
@@ -1081,6 +1088,18 @@
       "yearly": "Gentag hvert år",
       "showDate": "Vis datoen",
       "passed": "Forløbet"
+    },
+    "calendar": {
+      "address": "Kalenderadresse (.ics)",
+      "add": "Tilføj en kalender",
+      "remove": "Fjern kalenderen",
+      "showLocation": "Vis stedet",
+      "empty": "Ingen begivenheder.",
+      "allDay": "Hele dagen",
+      "untitled": "(Ingen titel)",
+      "unavailable": "Kalenderen kan ikke indlæses lige nu.",
+      "internal": "Adressen fører til et internt netværk, hvilket ikke er tilladt.",
+      "invalid": "Dette er ikke en iCalendar-fil (.ics)."
     },
     "weather": {
       "place": "Sted",

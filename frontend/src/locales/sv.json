@@ -118,6 +118,11 @@
       "label": "Tillåt väderblock på sidor",
       "hint": "Servern frågar Open-Meteo om vädret och skickar bara platserna. Avstängt visar befintliga väderblock bara sin plats."
     },
+    "calendarBlocks": {
+      "title": "Kalenderblock",
+      "label": "Tillåt kalenderblock på sidor",
+      "hint": "Servern hämtar kalendrarna från deras adresser. Avstängt visar befintliga kalenderblock bara sitt sidhuvud."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Be den som loggar in eller skapar ett konto att bevisa att hen inte är en bot. Enkel inloggning påverkas inte.",
@@ -1001,7 +1006,8 @@
       "screen": "Agenda",
       "clock": "Klocka",
       "countdown": "Nedräkning",
-      "weather": "Väder"
+      "weather": "Väder",
+      "calendar": "Kalender"
     },
     "newDataset": "Ny datamängd…",
     "linkTo": "Leder till",
@@ -1064,6 +1070,7 @@
     "editClock": "Redigera klocka",
     "editCountdown": "Redigera nedräkning",
     "editWeather": "Redigera väder",
+    "editCalendar": "Redigera kalender",
     "clock": {
       "face": "Urtavla",
       "digital": "Digital",
@@ -1081,6 +1088,18 @@
       "yearly": "Upprepa varje år",
       "showDate": "Visa datumet",
       "passed": "Förflutet"
+    },
+    "calendar": {
+      "address": "Kalenderadress (.ics)",
+      "add": "Lägg till en kalender",
+      "remove": "Ta bort kalendern",
+      "showLocation": "Visa platsen",
+      "empty": "Inga händelser.",
+      "allDay": "Heldag",
+      "untitled": "(Ingen rubrik)",
+      "unavailable": "Kalendern kan inte läsas in just nu.",
+      "internal": "Adressen leder till ett internt nätverk, vilket inte är tillåtet.",
+      "invalid": "Det här är inte en iCalendar-fil (.ics)."
     },
     "weather": {
       "place": "Plats",

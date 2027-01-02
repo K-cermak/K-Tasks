@@ -118,6 +118,11 @@
       "label": "Zezwalaj na bloki pogody na stronach",
       "hint": "Serwer pyta o pogodę Open-Meteo i wysyła mu tylko miejsca. Po wyłączeniu istniejące bloki pogody pokazują tylko swoje miejsce."
     },
+    "calendarBlocks": {
+      "title": "Bloki kalendarza",
+      "label": "Zezwalaj na bloki kalendarza na stronach",
+      "hint": "Serwer pobiera kalendarze z ich adresów. Po wyłączeniu istniejące bloki kalendarza pokazują tylko swój nagłówek."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Przy logowaniu i tworzeniu konta sprawdzaj, czy użytkownik nie jest botem. Nie dotyczy logowania jednokrotnego.",
@@ -1001,7 +1006,8 @@
       "screen": "Agenda",
       "clock": "Zegar",
       "countdown": "Odliczanie",
-      "weather": "Pogoda"
+      "weather": "Pogoda",
+      "calendar": "Kalendarz"
     },
     "newDataset": "Nowy zbiór danych…",
     "linkTo": "Prowadzi do",
@@ -1064,6 +1070,7 @@
     "editClock": "Edytuj zegar",
     "editCountdown": "Edytuj odliczanie",
     "editWeather": "Edytuj pogodę",
+    "editCalendar": "Edytuj kalendarz",
     "clock": {
       "face": "Tarcza",
       "digital": "Cyfrowy",
@@ -1081,6 +1088,18 @@
       "yearly": "Powtarzaj co roku",
       "showDate": "Pokazuj datę",
       "passed": "Minęło"
+    },
+    "calendar": {
+      "address": "Adres kalendarza (.ics)",
+      "add": "Dodaj kalendarz",
+      "remove": "Usuń kalendarz z bloku",
+      "showLocation": "Pokazuj miejsce",
+      "empty": "Brak wydarzeń.",
+      "allDay": "Cały dzień",
+      "untitled": "(Bez tytułu)",
+      "unavailable": "Nie można teraz wczytać kalendarza.",
+      "internal": "Adres prowadzi do sieci wewnętrznej, co jest niedozwolone.",
+      "invalid": "To nie jest plik iCalendar (.ics)."
     },
     "weather": {
       "place": "Miejsce",

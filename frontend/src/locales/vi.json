@@ -118,6 +118,11 @@
       "label": "Cho phép khối thời tiết trên trang",
       "hint": "Máy chủ hỏi Open-Meteo về thời tiết và chỉ gửi các địa điểm. Khi tắt, các khối thời tiết hiện có chỉ hiện địa điểm của chúng."
     },
+    "calendarBlocks": {
+      "title": "Khối lịch",
+      "label": "Cho phép khối lịch trên trang",
+      "hint": "Máy chủ tải lịch từ địa chỉ của chúng. Khi tắt, các khối lịch hiện có chỉ hiện phần đầu của chúng."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Yêu cầu người đăng nhập hoặc tạo tài khoản chứng minh họ không phải là bot. Không ảnh hưởng đến đăng nhập một lần.",
@@ -1001,7 +1006,8 @@
       "screen": "Lịch trình",
       "clock": "Đồng hồ",
       "countdown": "Đếm ngược",
-      "weather": "Thời tiết"
+      "weather": "Thời tiết",
+      "calendar": "Lịch"
     },
     "newDataset": "Bộ dữ liệu mới…",
     "linkTo": "Dẫn đến",
@@ -1064,6 +1070,7 @@
     "editClock": "Sửa đồng hồ",
     "editCountdown": "Sửa đếm ngược",
     "editWeather": "Sửa thời tiết",
+    "editCalendar": "Chỉnh sửa lịch",
     "clock": {
       "face": "Mặt đồng hồ",
       "digital": "Số",
@@ -1081,6 +1088,18 @@
       "yearly": "Lặp lại hằng năm",
       "showDate": "Hiện ngày",
       "passed": "Đã trôi qua"
+    },
+    "calendar": {
+      "address": "Địa chỉ lịch (.ics)",
+      "add": "Thêm lịch",
+      "remove": "Gỡ lịch",
+      "showLocation": "Hiện địa điểm",
+      "empty": "Không có sự kiện.",
+      "allDay": "Cả ngày",
+      "untitled": "(Không có tiêu đề)",
+      "unavailable": "Hiện không tải được lịch.",
+      "internal": "Địa chỉ này dẫn đến mạng nội bộ, điều này không được phép.",
+      "invalid": "Đây không phải là tệp iCalendar (.ics)."
     },
     "weather": {
       "place": "Địa điểm",

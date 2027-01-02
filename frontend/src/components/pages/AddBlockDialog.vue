@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, ref, watch, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   AppWindow,
+  Calendar,
   CalendarDays,
   Clock,
   CloudSun,
@@ -39,9 +40,11 @@ import type { Place } from '@/composables/useWeather'
 import { useSessionStore } from '@/stores/session'
 import type { TemperatureUnit } from '@/widgets/weather'
 import type { Precision } from '@/widgets/countdown'
+import { calendarUrl, type CalendarSource } from '@/widgets/calendar'
 import HueRadio from '@/components/ui/HueRadio.vue'
 import UiCheckbox from '@/components/ui/UiCheckbox.vue'
 import TimezoneSelect from '@/components/TimezoneSelect.vue'
+import CalendarSources from './CalendarSources.vue'
 import PlaceSearch from './PlaceSearch.vue'
 
 /**
@@ -73,6 +76,7 @@ type Kind =
   | 'clock'
   | 'weather'
   | 'countdown'
+  | 'calendar'
 const ALL_KINDS: { kind: Kind; icon: Component }[] = [
   { kind: 'dataset', icon: Sheet },
   { kind: 'screen', icon: CalendarDays },
@@ -85,13 +89,15 @@ const ALL_KINDS: { kind: Kind; icon: Component }[] = [
   { kind: 'clock', icon: Clock },
   { kind: 'weather', icon: CloudSun },
   { kind: 'countdown', icon: Hourglass },
+  { kind: 'calendar', icon: Calendar },
 ]
-// An admin can turn web and weather blocks off (SPEC 7.7, 7.11).
+// An admin can turn web, weather and calendar blocks off (SPEC 7.7, 7.11, 7.13).
 const kinds = computed(() =>
   ALL_KINDS.filter(
     (k) =>
       (k.kind !== 'web' || (instance.config?.web_blocks_enabled ?? true)) &&
-      (k.kind !== 'weather' || (instance.config?.weather_blocks_enabled ?? true)),
+      (k.kind !== 'weather' || (instance.config?.weather_blocks_enabled ?? true)) &&
+      (k.kind !== 'calendar' || (instance.config?.calendar_blocks_enabled ?? true)),
   ),
 )
 
@@ -156,6 +162,15 @@ const icon = ref('hourglass')
 const color = ref('graphite')
 const background = ref('')
 const alwaysEdit = ref(false)
+const calendars = ref<CalendarSource[]>([])
+const days = ref('7')
+const ranges = computed(() =>
+  ['1', '7', '14', '30'].map((value) => ({
+    value,
+    label: value === '1' ? t('dates.today') : t('views.calc.days', Number(value)),
+  })),
+)
+const showLocation = ref(true)
 const dividerStyle = ref<'line' | 'space'>('line')
 const dividerStyles = computed(() => [
   { value: 'line' as const, label: t('pages.dividerStyles.line') },
@@ -205,6 +220,13 @@ watch(open, (value) => {
     showDate.value = block.show_date
     icon.value = block.icon
     color.value = block.color
+    return
+  }
+  if (block?.kind === 'calendar') {
+    kind.value = 'calendar'
+    calendars.value = (block.calendars as CalendarSource[]).map((s) => ({ ...s }))
+    days.value = String(block.days)
+    showLocation.value = block.show_location
     return
   }
   if (block?.kind === 'text') {
@@ -262,6 +284,9 @@ watch(open, (value) => {
   showDate.value = true
   icon.value = 'hourglass'
   color.value = 'graphite'
+  calendars.value = [{ name: '', url: '', color: 'blue' }]
+  days.value = '7'
+  showLocation.value = true
   background.value = ''
   alwaysEdit.value = false
   linkKind.value = 'page'
@@ -297,6 +322,7 @@ const valid = computed(() => {
     return linkKind.value === 'url' ? validUrl(url.value.trim()) : !!linkTarget.value
   if (kind.value === 'image') return !!picture.value
   if (kind.value === 'weather') return !!place.value
+  if (kind.value === 'calendar') return calendars.value.every((s) => calendarUrl(s.url))
   // A year half typed is a valid date of the first centuries.
   if (kind.value === 'countdown') return /^[1-9]\d{3}-/.test(date.value)
   // The server accepts only https:// here, which the app's frame policy also requires.
@@ -373,6 +399,17 @@ function fields(): Record<string, unknown> {
         icon: icon.value,
         color: color.value,
       }
+    case 'calendar':
+      return {
+        kind: 'calendar',
+        calendars: calendars.value.map((s) => ({
+          name: s.name.trim(),
+          url: calendarUrl(s.url)!,
+          color: s.color,
+        })),
+        days: Number(days.value),
+        show_location: showLocation.value,
+      }
     default:
       return { kind: kind.value, text: text.value.trim() }
   }
@@ -430,9 +467,11 @@ const tile =
                       ? 'pages.editWeather'
                       : editing.kind === 'countdown'
                         ? 'pages.editCountdown'
-                        : editing.kind === 'text'
-                          ? 'pages.editText'
-                          : 'pages.editLink',
+                        : editing.kind === 'calendar'
+                          ? 'pages.editCalendar'
+                          : editing.kind === 'text'
+                            ? 'pages.editText'
+                            : 'pages.editLink',
           )
         : $t('pages.addTitle', { name: pageName })
     "
@@ -587,6 +626,18 @@ const tile =
         <label class="flex cursor-pointer items-center gap-3">
           <UiCheckbox v-model="showDate" data-testid="countdown-show-date" />
           <span>{{ $t('pages.countdown.showDate') }}</span>
+        </label>
+      </template>
+
+      <template v-else-if="kind === 'calendar'">
+        <CalendarSources v-model="calendars" />
+        <div class="ui-field">
+          <span class="ui-label">{{ $t('pages.screenLabel') }}</span>
+          <UiSegmented v-model="days" :options="ranges" :label="$t('pages.screenLabel')" />
+        </div>
+        <label class="flex cursor-pointer items-center gap-3">
+          <UiCheckbox v-model="showLocation" data-testid="calendar-show-location" />
+          <span>{{ $t('pages.calendar.showLocation') }}</span>
         </label>
       </template>
 

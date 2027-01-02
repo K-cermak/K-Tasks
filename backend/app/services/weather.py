@@ -1,7 +1,6 @@
 """The weather of weather blocks, asked from Open-Meteo by the server (SPEC 7.11)."""
 
 import logging
-import threading
 import time
 from typing import Any, cast
 
@@ -9,6 +8,7 @@ import httpx2
 
 from app.errors import AppError
 from app.schemas.weather import CurrentWeather, Weather, WeatherDay, WeatherPlace
+from app.services.cache import TimedCache
 
 logger = logging.getLogger(__name__)
 
@@ -16,7 +16,6 @@ FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 WEATHER_TTL_S = 30 * 60
 PLACES_TTL_S = 24 * 60 * 60
-_MAX_ENTRIES = 2000
 
 
 class WeatherUnavailableError(AppError):
@@ -24,36 +23,13 @@ class WeatherUnavailableError(AppError):
         super().__init__(502, "weather_unavailable", "The weather service cannot be reached")
 
 
-class _Cache[K, V]:
-    """Answers kept in memory: the app is one process, and a restart only costs a fresh request."""
-
-    def __init__(self, ttl: float) -> None:
-        self._ttl = ttl
-        self._entries: dict[K, tuple[float, V]] = {}
-        self._lock = threading.Lock()
-
-    def get(self, key: K) -> V | None:
-        with self._lock:
-            entry = self._entries.get(key)
-            return entry[1] if entry and entry[0] > time.monotonic() else None
-
-    def put(self, key: K, value: V) -> None:
-        now = time.monotonic()
-        with self._lock:
-            if len(self._entries) >= _MAX_ENTRIES:
-                self._entries = {k: e for k, e in self._entries.items() if e[0] > now}
-                if len(self._entries) >= _MAX_ENTRIES:
-                    self._entries.clear()
-            self._entries[key] = (now + self._ttl, value)
-
-
 class WeatherClient:
     """Holds the HTTP transport (replaced in tests) and the caches."""
 
     def __init__(self, transport: httpx2.BaseTransport | None = None) -> None:
         self.transport = transport
-        self._weather = _Cache[tuple[float, float], Weather](WEATHER_TTL_S)
-        self._places = _Cache[tuple[str, str], list[WeatherPlace]](PLACES_TTL_S)
+        self._weather = TimedCache[tuple[float, float], Weather](WEATHER_TTL_S)
+        self._places = TimedCache[tuple[str, str], list[WeatherPlace]](PLACES_TTL_S)
 
     def _get(self, url: str, params: dict[str, str | int | float]) -> dict[str, Any]:
         try:

@@ -42,6 +42,8 @@ class Settings(BaseSettings):
     vapid_public_key: str | None = None
     vapid_private_key: str | None = None
     vapid_contact: str | None = None
+    # Whether calendar blocks may fetch addresses on internal networks (SPEC 7.13).
+    allow_private_subscription_urls: bool = False
     trusted_proxies: Annotated[list[str], NoDecode] = []
     log_level: Literal["debug", "info", "warning", "error", "critical"] = "info"
 

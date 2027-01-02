@@ -118,6 +118,11 @@
       "label": "Izinkan blok cuaca di halaman",
       "hint": "Server meminta cuaca dari Open-Meteo dan hanya mengirim tempatnya. Jika dimatikan, blok cuaca yang ada hanya menampilkan tempatnya."
     },
+    "calendarBlocks": {
+      "title": "Blok kalender",
+      "label": "Izinkan blok kalender di halaman",
+      "hint": "Server mengambil kalender dari alamatnya. Jika dimatikan, blok kalender yang ada hanya menampilkan headernya."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Minta orang yang login atau membuat akun untuk membuktikan bahwa mereka bukan bot. Single sign-on tidak terpengaruh.",
@@ -1001,7 +1006,8 @@
       "screen": "Agenda",
       "clock": "Jam",
       "countdown": "Hitung mundur",
-      "weather": "Cuaca"
+      "weather": "Cuaca",
+      "calendar": "Kalender"
     },
     "newDataset": "Dataset baru…",
     "linkTo": "Menuju ke",
@@ -1064,6 +1070,7 @@
     "editClock": "Edit jam",
     "editCountdown": "Edit hitung mundur",
     "editWeather": "Edit cuaca",
+    "editCalendar": "Edit kalender",
     "clock": {
       "face": "Muka jam",
       "digital": "Digital",
@@ -1081,6 +1088,18 @@
       "yearly": "Ulangi setiap tahun",
       "showDate": "Tampilkan tanggal",
       "passed": "Telah berlalu"
+    },
+    "calendar": {
+      "address": "Alamat kalender (.ics)",
+      "add": "Tambahkan kalender",
+      "remove": "Hapus kalender dari blok",
+      "showLocation": "Tampilkan lokasi",
+      "empty": "Tidak ada acara.",
+      "allDay": "Sepanjang hari",
+      "untitled": "(Tanpa judul)",
+      "unavailable": "Kalender tidak dapat dimuat sekarang.",
+      "internal": "Alamat ini mengarah ke jaringan internal, yang tidak diizinkan.",
+      "invalid": "Ini bukan file iCalendar (.ics)."
     },
     "weather": {
       "place": "Tempat",

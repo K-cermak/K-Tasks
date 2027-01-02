@@ -118,6 +118,11 @@
       "label": "Atļaut laikapstākļu blokus lapās",
       "hint": "Serveris jautā laikapstākļus Open-Meteo un nosūta tam tikai vietas. Ja izslēgts, esošie laikapstākļu bloki rāda tikai savu vietu."
     },
+    "calendarBlocks": {
+      "title": "Kalendāra bloki",
+      "label": "Atļaut kalendāra blokus lapās",
+      "hint": "Serveris lejupielādē kalendārus no to adresēm. Ja izslēgts, esošie kalendāra bloki rāda tikai savu galveni."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Lūgt cilvēkiem, kuri pierakstās vai izveido kontu, pierādīt, ka viņi nav roboti. Uz vienoto pierakstīšanos tas neattiecas.",
@@ -1001,7 +1006,8 @@
       "screen": "Darba kārtība",
       "clock": "Pulkstenis",
       "countdown": "Laika atskaite",
-      "weather": "Laikapstākļi"
+      "weather": "Laikapstākļi",
+      "calendar": "Kalendārs"
     },
     "newDataset": "Jauna datu kopa…",
     "linkTo": "Ved uz",
@@ -1064,6 +1070,7 @@
     "editClock": "Rediģēt pulksteni",
     "editCountdown": "Rediģēt laika atskaiti",
     "editWeather": "Rediģēt laikapstākļus",
+    "editCalendar": "Rediģēt kalendāru",
     "clock": {
       "face": "Ciparnīca",
       "digital": "Digitāls",
@@ -1081,6 +1088,18 @@
       "yearly": "Atkārtot katru gadu",
       "showDate": "Rādīt datumu",
       "passed": "Pagājis"
+    },
+    "calendar": {
+      "address": "Kalendāra adrese (.ics)",
+      "add": "Pievienot kalendāru",
+      "remove": "Noņemt kalendāru",
+      "showLocation": "Rādīt vietu",
+      "empty": "Nav notikumu.",
+      "allDay": "Visu dienu",
+      "untitled": "(Bez nosaukuma)",
+      "unavailable": "Kalendāru pašlaik nevar ielādēt.",
+      "internal": "Adrese ved uz iekšēju tīklu, kas nav atļauts.",
+      "invalid": "Šis nav iCalendar (.ics) fails."
     },
     "weather": {
       "place": "Vieta",

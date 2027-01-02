@@ -29,7 +29,7 @@ Self-hosted datasets and overview pages: small databases such as a to-do list, a
 
 - Datasets with the properties you choose: text, number, checkbox, date, select, multi-select, status, rating, link, e-mail, phone, and the created, edited and completed times. Items have notes, subtasks, images and files.
 - Four layouts with filters, sorts, grouping and calculations: a list inspired by Google Tasks, a table, a board and a gallery.
-- Pages of rows and columns of blocks: datasets, Today, Upcoming and Starred, headings, text, links, images, dividers, embedded web pages, clocks and the weather (from [Open-Meteo](https://open-meteo.com/), asked by the server).
+- Pages of rows and columns of blocks: datasets, Today, Upcoming and Starred, headings, text, links, images, dividers, embedded web pages, clocks, countdowns, the weather (from [Open-Meteo](https://open-meteo.com/), asked by the server) and the next days of calendars given by their `.ics` addresses.
 - Today, Upcoming and Starred across all datasets; reminders by Web Push and e-mail.
 - Drag to reorder, select several items for bulk actions, archive, trash with Undo, and search across all datasets that ignores case and accents.
 - Works offline: everything you can do with your data online also works without a connection, and changes sync when it comes back. Edits of the same item on two offline devices never overwrite each other silently: the losing version is kept as a conflict copy.
@@ -96,10 +96,11 @@ All settings are environment variables. Only `APP_BASE_URL` is required. The ser
 | `APP_OIDC_AUTO_PROVISION` | `false` | Create accounts for people the provider knows but the app does not |
 | `APP_VAPID_PUBLIC_KEY`, `APP_VAPID_PRIVATE_KEY` | generated | The key pair for push notifications. If unset, one is generated on first start and kept in the database; set both or neither |
 | `APP_VAPID_CONTACT` | the sender address, or `APP_BASE_URL` | A `mailto:` or `https:` address push services can reach you at |
+| `APP_ALLOW_PRIVATE_SUBSCRIPTION_URLS` | `false` | Allow calendar blocks to show calendars on private networks, such as another server at home |
 | `APP_TRUSTED_PROXIES` | | Comma-separated addresses or networks of reverse proxies whose `X-Forwarded-For` is believed, for the client address in logs and sign-in throttling |
 | `APP_LOG_LEVEL` | `info` | `debug`, `info`, `warning`, `error` or `critical` |
 
-Open registration, the captcha, the mail server, storage limits per user, how long items stay in the trash (7 days at first), the largest image (10 MB) and other file (25 MB), the file types that may be attached, whether web pages may be embedded in pages, whether weather blocks are on, and how long a sign-in lasts without use (180 days) are set by an administrator in the app, not here.
+Open registration, the captcha, the mail server, storage limits per user, how long items stay in the trash (7 days at first), the largest image (10 MB) and other file (25 MB), the file types that may be attached, whether web pages may be embedded in pages, whether weather and calendar blocks are on, and how long a sign-in lasts without use (180 days) are set by an administrator in the app, not here.
 
 ### Single sign-on (OIDC)
 

@@ -118,6 +118,11 @@
       "label": "ページで天気ブロックを許可",
       "hint": "サーバーが Open-Meteo に天気を問い合わせ、場所だけを送ります。オフにすると、既存の天気ブロックには場所だけが表示されます。"
     },
+    "calendarBlocks": {
+      "title": "カレンダーブロック",
+      "label": "ページでカレンダーブロックを許可",
+      "hint": "サーバーがカレンダーをそのアドレスから取得します。オフにすると、既存のカレンダーブロックにはヘッダーだけが表示されます。"
+    },
     "captcha": {
       "title": "CAPTCHA",
       "description": "ログインやアカウント作成の際に、ボットでないことの確認を求めます。シングルサインオンには影響しません。",
@@ -1001,7 +1006,8 @@
       "screen": "予定",
       "clock": "時計",
       "countdown": "カウントダウン",
-      "weather": "天気"
+      "weather": "天気",
+      "calendar": "カレンダー"
     },
     "newDataset": "新しいデータセット…",
     "linkTo": "リンク先",
@@ -1064,6 +1070,7 @@
     "editClock": "時計を編集",
     "editCountdown": "カウントダウンを編集",
     "editWeather": "天気を編集",
+    "editCalendar": "カレンダーを編集",
     "clock": {
       "face": "文字盤",
       "digital": "デジタル",
@@ -1081,6 +1088,18 @@
       "yearly": "毎年繰り返す",
       "showDate": "日付を表示",
       "passed": "経過"
+    },
+    "calendar": {
+      "address": "カレンダーのアドレス（.ics）",
+      "add": "カレンダーを追加",
+      "remove": "カレンダーを外す",
+      "showLocation": "場所を表示",
+      "empty": "予定はありません。",
+      "allDay": "終日",
+      "untitled": "（タイトルなし）",
+      "unavailable": "現在、カレンダーを読み込めません。",
+      "internal": "アドレスが内部ネットワークを指しているため、許可されていません。",
+      "invalid": "iCalendar（.ics）ファイルではありません。"
     },
     "weather": {
       "place": "場所",

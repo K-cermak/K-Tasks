@@ -19,6 +19,7 @@ const config: PublicConfig = {
   file_types: ['pdf'],
   web_blocks_enabled: true,
   weather_blocks_enabled: true,
+  calendar_blocks_enabled: true,
   email_enabled: false,
   vapid_public_key: null,
   captcha: null,

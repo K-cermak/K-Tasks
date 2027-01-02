@@ -118,6 +118,11 @@
       "label": "Leisti orų blokus puslapiuose",
       "hint": "Serveris orų klausia Open-Meteo ir siunčia jai tik vietas. Išjungus esami orų blokai rodo tik savo vietą."
     },
+    "calendarBlocks": {
+      "title": "Kalendoriaus blokai",
+      "label": "Leisti kalendoriaus blokus puslapiuose",
+      "hint": "Serveris atsisiunčia kalendorius iš jų adresų. Išjungus esami kalendoriaus blokai rodo tik savo antraštę."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Prašykite prisijungiančių ar paskyrą kuriančių žmonių įrodyti, kad jie nėra robotai. Prisijungimui per SSO tai netaikoma.",
@@ -1001,7 +1006,8 @@
       "screen": "Darbotvarkė",
       "clock": "Laikrodis",
       "countdown": "Atgalinis skaičiavimas",
-      "weather": "Orai"
+      "weather": "Orai",
+      "calendar": "Kalendorius"
     },
     "newDataset": "Naujas duomenų rinkinys…",
     "linkTo": "Veda į",
@@ -1064,6 +1070,7 @@
     "editClock": "Redaguoti laikrodį",
     "editCountdown": "Redaguoti atgalinį skaičiavimą",
     "editWeather": "Redaguoti orus",
+    "editCalendar": "Redaguoti kalendorių",
     "clock": {
       "face": "Ciferblatas",
       "digital": "Skaitmeninis",
@@ -1081,6 +1088,18 @@
       "yearly": "Kartoti kasmet",
       "showDate": "Rodyti datą",
       "passed": "Praėjo"
+    },
+    "calendar": {
+      "address": "Kalendoriaus adresas (.ics)",
+      "add": "Pridėti kalendorių",
+      "remove": "Pašalinti kalendorių",
+      "showLocation": "Rodyti vietą",
+      "empty": "Įvykių nėra.",
+      "allDay": "Visą dieną",
+      "untitled": "(Be pavadinimo)",
+      "unavailable": "Kalendoriaus dabar įkelti nepavyksta.",
+      "internal": "Adresas veda į vidinį tinklą, o tai neleidžiama.",
+      "invalid": "Tai ne iCalendar (.ics) failas."
     },
     "weather": {
       "place": "Vieta",

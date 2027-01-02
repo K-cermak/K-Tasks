@@ -17,6 +17,8 @@ services:
       # The proxy reaches the container from the Docker network, so its address is in this range.
       APP_TRUSTED_PROXIES: "172.16.0.0/12"
       # APP_LOG_LEVEL: info
+      # Lets calendar blocks show calendars on private networks, such as another server at home.
+      # APP_ALLOW_PRIVATE_SUBSCRIPTION_URLS: "true"
 
       # Single sign-on through any OIDC provider (Authentik, Keycloak, ...).
       # APP_OIDC_DISCOVERY_URL: https://id.example.com/application/o/tasks/.well-known/openid-configuration

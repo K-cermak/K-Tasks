@@ -55,6 +55,8 @@ import TextBlock from '@/components/pages/TextBlock.vue'
 import WebBlock from '@/components/pages/WebBlock.vue'
 import ClockBlock from '@/components/pages/ClockBlock.vue'
 import CountdownBlock from '@/components/pages/CountdownBlock.vue'
+import CalendarBlock from '@/components/pages/CalendarBlock.vue'
+import { calendarTitle, type CalendarSource } from '@/widgets/calendar'
 import WeatherBlock from '@/components/pages/WeatherBlock.vue'
 
 /**
@@ -207,6 +209,7 @@ const DEFAULT_HEIGHT: Record<string, number> = {
   clock: 220,
   countdown: 220,
   weather: 160,
+  calendar: 320,
 }
 // The forecast needs room for a row of days under the current weather (SPEC 7.11).
 const defaultHeight = (block: LocalBlock) =>
@@ -260,14 +263,28 @@ const blocksOf = (list: { id: string }[]) =>
   })
 
 // The last block of a column stretches to the row's height, unless it would only be an empty box.
-const STRETCH = new Set(['dataset', 'image', 'web', 'screen', 'clock', 'weather', 'countdown'])
+const STRETCH = new Set([
+  'dataset',
+  'image',
+  'web',
+  'screen',
+  'clock',
+  'weather',
+  'countdown',
+  'calendar',
+])
 // With web blocks turned off by an admin, a web block is a link tile (SPEC 7.7).
 const webBlocks = computed(() => instance.config?.web_blocks_enabled ?? true)
 const framed = (block: LocalBlock) => block.kind !== 'web' || webBlocks.value
 // With weather blocks turned off, a weather block is only its header (SPEC 7.11).
 const weatherBlocks = computed(() => instance.config?.weather_blocks_enabled ?? true)
+// The same goes for calendar blocks (SPEC 7.13).
+const calendarBlocks = computed(() => instance.config?.calendar_blocks_enabled ?? true)
 const stretches = (block: LocalBlock) =>
-  STRETCH.has(block.kind) && framed(block) && (block.kind !== 'weather' || weatherBlocks.value)
+  STRETCH.has(block.kind) &&
+  framed(block) &&
+  (block.kind !== 'weather' || weatherBlocks.value) &&
+  (block.kind !== 'calendar' || calendarBlocks.value)
 
 // Blocks synced before the setting existed do not have the field and keep their header (SPEC 7.2).
 const showsHeader = (block: LocalBlock) => block.show_header !== false
@@ -472,7 +489,9 @@ const label = (block: LocalBlock) =>
         ? (block.place as { name: string }).name
         : block.kind === 'countdown' && block.title
           ? block.title
-          : t(`pages.kinds.${block.kind}`)
+          : block.kind === 'calendar'
+            ? calendarTitle(block.calendars as CalendarSource[], t('pages.kinds.calendar'))
+            : t(`pages.kinds.${block.kind}`)
 </script>
 
 <template>
@@ -882,6 +901,43 @@ const label = (block: LocalBlock) =>
                     />
                   </template>
                 </WeatherBlock>
+                <CalendarBlock
+                  v-else-if="block.kind === 'calendar'"
+                  :block="block"
+                  :height="heightOf(block)"
+                  :stretch="bi === column.blocks.length - 1 && wide"
+                  :header="editing || showsHeader(block)"
+                >
+                  <template #grip>
+                    <span
+                      v-if="wide && editing"
+                      class="ms-1 grid h-8 w-5 shrink-0 cursor-grab touch-none place-items-center text-faint"
+                      aria-hidden="true"
+                      data-testid="block-grip"
+                      @pointerdown="(e) => onGripDown(e, block.id)"
+                    >
+                      <GripVertical :size="16" />
+                    </span>
+                    <span v-else class="w-2" />
+                  </template>
+                  <template #menu>
+                    <BlockMenu
+                      v-if="editing"
+                      :label="$t('pages.blockMenu', { name: label(block) })"
+                      :can-up="!!commandTarget(model, block.id, 'up')"
+                      :can-down="!!commandTarget(model, block.id, 'down')"
+                      :can-new-row="!!commandTarget(model, block.id, 'newRow')"
+                      :edit-label="$t('pages.editCalendar')"
+                      :height="sizeOf(block)"
+                      :header="showsHeader(block)"
+                      @height="(s) => setSize(block, s)"
+                      @header="(show) => update('block', block.id, { show_header: show })"
+                      @move="(c) => command(block.id, c)"
+                      @remove="remove(block)"
+                      @edit="((editingLink = block), (editingOpen = true))"
+                    />
+                  </template>
+                </CalendarBlock>
                 <div
                   v-else
                   class="flex gap-1"

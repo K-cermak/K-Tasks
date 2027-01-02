@@ -118,6 +118,11 @@
       "label": "페이지에서 날씨 블록 허용",
       "hint": "서버가 Open-Meteo에 날씨를 요청하며 장소만 보냅니다. 끄면 기존 날씨 블록에는 장소만 표시됩니다."
     },
+    "calendarBlocks": {
+      "title": "캘린더 블록",
+      "label": "페이지에서 캘린더 블록 허용",
+      "hint": "서버가 캘린더를 해당 주소에서 가져옵니다. 끄면 기존 캘린더 블록에는 헤더만 표시됩니다."
+    },
     "captcha": {
       "title": "CAPTCHA",
       "description": "로그인하거나 계정을 만드는 사용자에게 봇이 아님을 증명하도록 요청합니다. 싱글 사인온에는 영향을 주지 않습니다.",
@@ -1001,7 +1006,8 @@
       "screen": "일정",
       "clock": "시계",
       "countdown": "카운트다운",
-      "weather": "날씨"
+      "weather": "날씨",
+      "calendar": "캘린더"
     },
     "newDataset": "새 데이터셋…",
     "linkTo": "연결 대상",
@@ -1064,6 +1070,7 @@
     "editClock": "시계 편집",
     "editCountdown": "카운트다운 편집",
     "editWeather": "날씨 편집",
+    "editCalendar": "캘린더 수정",
     "clock": {
       "face": "시계 모양",
       "digital": "디지털",
@@ -1081,6 +1088,18 @@
       "yearly": "매년 반복",
       "showDate": "날짜 표시",
       "passed": "경과"
+    },
+    "calendar": {
+      "address": "캘린더 주소 (.ics)",
+      "add": "캘린더 추가",
+      "remove": "캘린더 제거",
+      "showLocation": "장소 표시",
+      "empty": "일정이 없습니다.",
+      "allDay": "종일",
+      "untitled": "(제목 없음)",
+      "unavailable": "지금은 캘린더를 불러올 수 없습니다.",
+      "internal": "이 주소는 내부 네트워크로 연결되며, 이는 허용되지 않습니다.",
+      "invalid": "iCalendar(.ics) 파일이 아닙니다."
     },
     "weather": {
       "place": "장소",

@@ -228,6 +228,29 @@ def test_a_countdown_block_has_a_date_and_how_it_counts(device: Device) -> None:
     assert {key: row[key] for key in change} == change
 
 
+def test_a_calendar_block_has_up_to_five_calendars(device: Device) -> None:
+    page, _, column = _layout(device)
+    source = {"name": "Family", "url": "https://example.com/a.ics", "color": "green"}
+    block = device.create(
+        "block",
+        {"page_id": page, "column_id": column, "position": "a0", "kind": "calendar", "calendars": [source]},
+    )
+    device.pull()
+    row = device.row("blocks", block)
+    assert (row["calendars"], row["days"], row["show_location"]) == ([source], 7, True)
+    change = {"calendars": [source] * 5, "days": 30, "show_location": False}
+    assert device.push(device.op("block", block, change)) == ["applied"]
+    for invalid in (
+        {"calendars": [source] * 6},
+        {"calendars": [{**source, "url": "file:///etc/passwd"}]},
+        {"calendars": [{**source, "color": "plaid"}]},
+        {"days": 5},
+    ):
+        assert device.push(device.op("block", block, invalid)) == ["rejected:invalid_field"]
+    device.pull()
+    assert {key: device.row("blocks", block)[key] for key in change} == change
+
+
 def test_a_weather_block_has_a_place_a_forecast_and_a_unit(device: Device) -> None:
     page, _, column = _layout(device)
     place = {"name": "Brno", "lat": 49.19522, "lon": 16.60796}

@@ -118,6 +118,11 @@
       "label": "Povoliť bloky počasia na stránkach",
       "hint": "Server sa pýta na počasie služby Open-Meteo a posiela jej len miesta. Keď je vypnuté, existujúce bloky počasia ukazujú len svoje miesto."
     },
+    "calendarBlocks": {
+      "title": "Bloky kalendára",
+      "label": "Povoliť bloky kalendára na stránkach",
+      "hint": "Server sťahuje kalendáre z ich adries. Keď je vypnuté, existujúce bloky kalendára ukazujú len hlavičku."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Pri prihlásení alebo vytvorení účtu overiť, že nejde o robota. Jednotného prihlásenia sa to netýka.",
@@ -1001,7 +1006,8 @@
       "screen": "Agenda",
       "clock": "Hodiny",
       "countdown": "Odpočet",
-      "weather": "Počasie"
+      "weather": "Počasie",
+      "calendar": "Kalendár"
     },
     "newDataset": "Nová množina údajov…",
     "linkTo": "Vedie na",
@@ -1064,6 +1070,7 @@
     "editClock": "Upraviť hodiny",
     "editCountdown": "Upraviť odpočet",
     "editWeather": "Upraviť počasie",
+    "editCalendar": "Upraviť kalendár",
     "clock": {
       "face": "Ciferník",
       "digital": "Digitálny",
@@ -1081,6 +1088,18 @@
       "yearly": "Opakovať každý rok",
       "showDate": "Zobraziť dátum",
       "passed": "Uplynulo"
+    },
+    "calendar": {
+      "address": "Adresa kalendára (.ics)",
+      "add": "Pridať kalendár",
+      "remove": "Odobrať kalendár",
+      "showLocation": "Zobraziť miesto",
+      "empty": "Žiadne udalosti.",
+      "allDay": "Celý deň",
+      "untitled": "(Bez názvu)",
+      "unavailable": "Kalendár sa teraz nedá načítať.",
+      "internal": "Adresa vedie do vnútornej siete, čo nie je povolené.",
+      "invalid": "Toto nie je súbor iCalendar (.ics)."
     },
     "weather": {
       "place": "Miesto",

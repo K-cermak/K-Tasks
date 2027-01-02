@@ -118,6 +118,11 @@
       "label": "Sayfalarda hava durumu bloklarına izin ver",
       "hint": "Sunucu hava durumunu Open-Meteo'dan ister ve ona yalnızca yerleri gönderir. Kapalıyken mevcut hava durumu blokları yalnızca yerlerini gösterir."
     },
+    "calendarBlocks": {
+      "title": "Takvim blokları",
+      "label": "Sayfalarda takvim bloklarına izin ver",
+      "hint": "Sunucu takvimleri adreslerinden alır. Kapalıyken mevcut takvim blokları yalnızca başlıklarını gösterir."
+    },
     "captcha": {
       "title": "Captcha",
       "description": "Oturum açan veya hesap oluşturan kişilerden bot olmadıklarını kanıtlamalarını isteyin. SSO ile oturum açma bundan etkilenmez.",
@@ -1001,7 +1006,8 @@
       "screen": "Ajanda",
       "clock": "Saat",
       "countdown": "Geri sayım",
-      "weather": "Hava durumu"
+      "weather": "Hava durumu",
+      "calendar": "Takvim"
     },
     "newDataset": "Yeni veri kümesi…",
     "linkTo": "Hedef",
@@ -1064,6 +1070,7 @@
     "editClock": "Saati düzenle",
     "editCountdown": "Geri sayımı düzenle",
     "editWeather": "Hava durumunu düzenle",
+    "editCalendar": "Takvimi düzenle",
     "clock": {
       "face": "Kadran",
       "digital": "Dijital",
@@ -1081,6 +1088,18 @@
       "yearly": "Her yıl tekrarla",
       "showDate": "Tarihi göster",
       "passed": "Geçen süre"
+    },
+    "calendar": {
+      "address": "Takvim adresi (.ics)",
+      "add": "Takvim ekle",
+      "remove": "Takvimi kaldır",
+      "showLocation": "Konumu göster",
+      "empty": "Etkinlik yok.",
+      "allDay": "Tüm gün",
+      "untitled": "(Başlıksız)",
+      "unavailable": "Takvim şu anda yüklenemiyor.",
+      "internal": "Adres bir iç ağa gidiyor ve buna izin verilmiyor.",
+      "invalid": "Bu bir iCalendar (.ics) dosyası değil."
     },
     "weather": {
       "place": "Yer",
